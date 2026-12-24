@@ -230,9 +230,8 @@ Scena 7, Scena 8, §7. Il resto si legge quando arriva.
 - Le **quattro schede** coi punti ferita e gli incantesimi rimasti dalla
   Sessione 1: la notte fra le due serate è passata, e i pregen hanno
   recuperato tutto (libretto §8). Le pozioni spese restano spese. Ragnhild
-  e Yrsa non hanno ancora la scheda da tavolo né le carte in `ARC08-15`: si
-  offrono ai giocatori solo se il DM ha stampato le loro schede da
-  `ARC08-02` §3.
+  e Yrsa hanno le carte dei poteri in `ARC08-15`: si offrono ai giocatori con
+  la carta e con le schede di `ARC08-02` §3 stampate.
 - Il **libretto** (`ARC08-18`): stasera si spiegano il morale (§6), la notte
   (§8), i modi di gioco (§9) e «Chi tiene cosa» (§1), più la breccia (§7) e
   le macchine (§7-bis). Il mazzo, le carte e la ferocia sono del DM
@@ -336,8 +335,8 @@ sono quelle del manuale o delle schede.
 | la palla di fuoco degli adepti (carta) | il reparto tira d20 + 5 contro **16**: se riesce, dimezza | Scene 2 e 4 |
 | la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
-| il soffio a cono sul Re | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
-| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 in Postura) contro il Re +9 | Scena 6 |
+| il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
+| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 con Postura o con *forza del toro*, +9 con tutti e due) contro il Re +9: 30, 38 o 48 volte su 100 | Scena 6 |
 | la statua del Re Antenato | Forza **CD 20**, o Conoscenze (storia) o sapere bardico **CD 15** | Scena 7 |
 | salire sulla stalagmite (Dara) | Scalare **CD 10** | Scena 8 |
 | vedere i bugbear prima del colpo | Osservare contro il loro Nascondersi (d20 + 17), −1 ogni 3 m | Scena 8 |
@@ -362,7 +361,7 @@ sono quelle del manuale o delle schede.
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
 | orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano al campo e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
-| il cavaliere | 1 | 23 | 95 | *lancia da cavaliere* +16 (1d8+7, triplo in carica) | resta in sella finché Fauci vola |
+| il cavaliere | 1 | 23 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
 | hobgoblin della diversione | 7 | 19 | 43 | spada lunga +10/+5 (1d8+2) | mai |
 | giganti delle colline (sulla strada, non sul campo) | 8 | 20 | 102 | macigno (la carta) | non si combattono: Dara può fermare un macigno (Scena 2) |
@@ -372,9 +371,9 @@ sono quelle del manuale o delle schede.
 **EL**: Gorthak coi due troll circa **13** (12,6); Grimjaw con quattro guardie circa
 **16** (15,6); l'imboscata dei bugbear circa **15** (15,0; 15,6 con la
 diversione; gli orchi, se arrivano, sono nella Scena 8); il soffio, Fauci
-col cavaliere, **15,5**. Il gruppo è di quattro
+col cavaliere, **16,5**. Il gruppo è di quattro
 eroi su sei: APL **12** senza Borin e Ragnhild, **13** con tutti e due, e il
-tetto EL ≤ APL+4 è **16**. Sono scontri duri per quattro pregen di 12° e 13°,
+tetto EL ≤ APL+4 è **16**. Con il cavaliere (EL 16,5) il soffio sfora quel tetto per i pregen di APL 12 e sta dentro quello di APL 13 (17): i nemici non cambiano; domanda aperta al DM. Sono scontri duri per quattro pregen di 12° e 13°,
 e i duelli li giocano uno o due eroi: per questo il libretto fa fuggire i
 comandanti a metà.
 
@@ -611,7 +610,7 @@ DM»]`:
 | **Harbek** | sulle Mura sopra il ponte: cura chi rientra dallo sportello, e *preghiera*; niente *barriera di lame* | cura il più ferito dei giocatori, poi i nani | AC16, sul Bastione G2: *guarigione* sul Re dopo la lancia | O19, accanto al Re: cure e *preghiera* |
 | **Nala** | sulla cinta sopra il ponte: Ispirare Coraggio dal primo round | dietro la linea: Ispirare Coraggio | D16: Ispirare Coraggio contro la Presenza | O15: il canto, che vale come l'ordine del round |
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
-| **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 4 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
+| **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 5 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
 Dara gioca sempre, e non è mai del DM. Le prove simulate non contano l'eroe
 del DM.
@@ -738,8 +737,8 @@ tutti insieme.
 - Tiene il Cancello, il settore col fronte più largo, e ha davanti Gorthak.
   Il duello sul ponte è suo, se lo vuole (Scena 2), e sul ponte la sua
   Presenza Comandante dà +2 ai TS a chi gli sta vicino.
-- Il Giorno 3 è l'unico che può prendere il soffio al posto del Re, o
-  spingerlo via (Scena 6). È la scelta della serata, e il giocatore la deve
+- Il Giorno 3 è l'unico che può spingere il Re fuori dal cono, e può
+  prendere la lancia al posto suo (Scena 6). È la scelta della serata, e il giocatore la deve
   sentire arrivare dal Giorno 1: il Re è il fratello di suo nonno.
 
 ### 🏹 DARA OCCHIOLESTO — Morte dai Picchi (LotR lead)
@@ -2395,7 +2394,9 @@ benedetta e gli allaccia l'armatura; l'armaiolo porta a Dara le frecce
 
 **In scena** — Dove: il cancello — Chi: Re Thorek · Fauci di Palude · il cavaliere
 
-**Quote**: piattaforma del Re 15 m sopra il cortile, Torre Ovest 20 m · drago a 60 m (round 1), 45 m (round 2), 30 m sopra il fossato (round 3) · caduta dalla piattaforma 5d6, dalla torre 6d6 (SRD).
+**Quote**: piattaforma del Re 15 m sopra il cortile, Torre Ovest 20 m · drago da 60 a 34,5 m (round 1), fermo a 34,5 m (round 2 e 3), a 24 m quando soffia e poi a 31,5 m (round 4), da 31,5 a 18 m (round 5), a 18 m in piano (round 6), contati dal cortile esterno al fondo del suo spazio · caduta dalla piattaforma 5d6, dalla torre 6d6 (SRD).
+
+**Domanda:** qualcuno risparmia al Re il soffio o la lancia, o il Re li prende tutti e due?
 
 **Quando**: il Day 18, dal mattino. **Durata**: 15 minuti di libretto, 25 di
 mappa.
@@ -2407,7 +2408,9 @@ mappa.
 > grida tutta insieme. Il fumo dei fuochi della notte sale ancora dalla
 > piana, dritto, perché non c'è vento. Che fate?*
 
-**Il giorno, nel libretto.** Quattro round, e poi la ritirata.
+**Il giorno, nel libretto.** Quattro round di battaglia, e poi la ritirata.
+I sei round della picchiata, più avanti, sono un'altra cosa: stanno tutti
+dentro il round 2 di battaglia.
 
 | Round | Le carte del DM | Cosa si racconta |
 |---|---|---|
@@ -2446,16 +2449,18 @@ piattaforma.
 
 > **Read-aloud (Tolkien lead) — il cielo, il corno.** *Il soffio passa lungo
 > le Mura da est a ovest, una riga verde e grigia, e dove passa la pietra
-> fuma. Poi, dall'alto, il corno del drago. Non è il corno dell'orda: è più
-> lungo, più basso, e lo suona il cavaliere. Il drago sale, nero contro il
-> sole, e lassù gira largo, piano, sopra il fumo. Sotto, sul cancello, il Re
-> è salito sulla piattaforma davanti alle sue guardie, perché i nani lo
-> vedano. Che fate?*
+> fuma. Poi, dall'alto, il corno del drago, più lungo e più basso di quello
+> dell'orda. Lo suona il cavaliere. Il drago scende in cerchio di là dal
+> fossato, dalla parte della Torre Ovest, nero contro il fumo della piana,
+> finché si distinguono le cinghie della sella. L'ombra passa sulle facce una
+> per una. Sul cancello il Re è salito sulla piattaforma con le sue guardie,
+> perché i nani lo vedano. Che fate?*
 
 `[CANONE — DM 2026-10-22]` Al corno del drago il Re sale sulla piattaforma
 sopra il cancello, fra G1 e G2, perché i nani restino ai loro posti; il
 soffio lo prende lì, e lo prende lui. Le opzioni dei pregen cambiano quanto
-lo prende, non se: in ogni ramo l'acido gli arriva sull'armatura. Se i pregen
+lo prende, non se: in ogni ramo l'acido gli arriva sull'armatura, salvo quello
+in cui una *protezione dall'energia* regge (sotto, «Il conto del Re»). Se i pregen
 gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 
 > **📎 Regia, l'eco del re** (Casa di Davide): Fauci punta il Re come il suo
@@ -2470,7 +2475,7 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 
 | Chi | Com'è | Come parla |
 |---|---|---|
-| il cavaliere | un hobgoblin in piastre nere legato alla sella sul collo del drago, la lancia in resta e lo stendardo della mano rossa | grida in goblin al drago, che non risponde |
+| il cavaliere | un hobgoblin in piastre nere legato a una sella bassa, alla spalla del drago, la lancia in resta e lo stendardo della mano rossa | grida in goblin al drago, che non risponde |
 | le Guardie Reali | dodici nani in armatura completa coi mantelli rossi del Re, intorno a lui sulla piattaforma | non dicono niente; nessuno scende se il Re non scende |
 
 **Dove sta chi** (MAPPA 2B-CORRETTA, 40 × 26 a 1,5 m):
@@ -2482,39 +2487,82 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 | **Borin** | S19, accanto al Re, se il giocatore non dice altro | nel cono |
 | **Harbek** | AC16, sul Bastione G2 | fuori dal cono |
 | **Nala** | D16, ai piedi della scala ovest | fuori dal cono |
-| **Dara** | in cima alla Torre Ovest, fuori mappa, ~45 m a ovest: dal drago sopra il fossato sono circa 80 m | fuori dal cono |
-| **Yrsa**, se c'è | U19, accanto al Re dall'altra parte di Borin, con lo stendardo `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | nel cono |
+| **Dara** | in cima alla Torre Ovest, fuori mappa, ~45 m a ovest: dal drago fermo sopra il fossato sono circa 40 m | fuori dal cono |
+| **Yrsa**, se c'è | U19, accanto al Re dall'altra parte di Borin, con lo stendardo `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | nel cono, per la card; il conto è sotto la tabella |
 | **Ragnhild**, se c'è | sul Bastione G2 accanto a Harbek, AD16 `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | fuori dal cono |
 | la Madre Superiora, le Cantitrici | U9 e AA9, nel cortile esterno | fuori dal cono, senza linea di vista sul drago dietro i bastioni |
-| **Fauci** | in quota, a sud; scende in AI26 → T24 | Enorme, 3 × 3 quadretti |
+| **Fauci** | in quota, a sud-ovest; si ferma davanti a G1, 3 m oltre il bordo sud della mappa, sul confine fra le colonne M e N | Enorme, 3 × 3 quadretti |
 
 I pregen possono essersi messi altrove, se lo hanno detto all'alba o al
 round 1: valgono le loro scelte. Chi era in un settore lontano è a un round
 di corsa: arriva al round 2 della sequenza.
 
-**La sequenza**, cinque round sulla griglia dentro il round 2 di battaglia.
+**Chi è nel cono.** La bocca è a 24 m, sopra il bastione ovest G1, sul
+confine fra le colonne M e N e fra le righe 18 e 19; il cono, 15 m, è girato
+di 66° a est e inclinato di 78° in giù. È preso chi ha tutto il suo spazio
+nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
+
+- **Presi**: il Re (il suo punto più lontano è a 13,9 m, al limite del
+  cono contando i quadretti), Borin, sei Guardie Reali (O18-T18), il servente alla balista in M20 e circa 28 nani del presidio di G1.
+- **Fuori**: Harbek, Ragnhild, Nala, Dara, e tutto dalla colonna U a est,
+  compreso il bastione G2.
+- **Yrsa** in U19 resta fuori per un quadretto; in S20 è dentro, e il soffio
+  da solo non la abbatte (114 pf contro 64 al massimo)
+  `[INFERRED — Al soffio Yrsa sta in S20 e il Re in T18, invece che in U19 e T19?; base: la card del 2026-11-25 mette Yrsa in U19 e la vuole nel cono, ma col cono di 15 m da ovest U19 è fuori (punto più lontano a 15,1 m e 48° dall'asse) e S20 è dentro (13,1 m, 43°); i conti della picchiata tengono il Re in T18, e il cono prende sia T18 sia T19]`.
+
+**La sequenza**, sei round sulla griglia dentro il round 2 di battaglia
+`[CANONE — DM 2026-12-23: picchiata in volo, niente invisibilità, Shape Breath, round fermo a fauci spalancate, cavaliere GS 11, sella bassa con carica in piano a 18 m]`. Lato ovest, bocca M/N, quote 34,5 e 31,5: `[INFERRED — scelta del lavoro sulla tattica; base: la tabella dei round e la mappa 2B; da confermare]`.
 
 | Round | Fauci e il cavaliere | Cosa possono fare i pregen |
 |---|---|---|
-| **1** | in quota, a 60 m: il soffio è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate |
-| **2** | scende a 45 m sopra il fossato e si ferma con Fluttuare, tutto in una sola azione di movimento, cercando il Re. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m. Poi *dissolvi magie* sul Re (sotto, «Il dissolvi del round 2») | Dara mira; Nala lancia l'illusione; Harbek protegge |
-| **3** | prepara il **soffio a cono** con un round completo (house-rule della scheda, 1/giorno) e si mette in posizione, a 30 m sopra il fossato, sud | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
-| **4** | **il soffio a cono**: con Attacco in Volo scende, soffia e risale nello stesso round. 18 m centrato sul Re, 16d4 acido, Riflessi **CD 29** dimezza | vedi sotto |
-| **5** | **la picchiata**: Fauci carica la piattaforma e passa senza fermarsi; il cavaliere, in sella, colpisce il Re con la lancia (+18 in carica contro CA 30, 3d8+21 con Carica Devastante, e Punire il Bene +2/+4) `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`. Un soffio e una carica non stanno nello stesso round: per questo la lancia viene dopo | l'ultimo round per mettersi davanti al Re, o per tirare al cavaliere |
+| **1** | **la spirale**: un giro da 60 a 34,5 m, a sud del fossato, sul lato ovest, con una sola azione di movimento. Il soffio in linea è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate; chi arriva a 40 m può già tirare |
+| **2** | **si ferma** in aria a 34,5 m con Fluttuare (azione di movimento), davanti a G1, a circa 27 m dal Re, e lo cerca. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m. Poi *dissolvi magie* sul Re (sotto, «Il dissolvi del round 2») | Dara tira; Nala lancia l'illusione; Harbek protegge |
+| **3** | resta nello stesso punto per un round intero, a fauci spalancate, e **prepara il cono**. È un segno di scena scelto dal DM, solo per il primo cono: *Shape Breath* non lo chiede, e colpirlo non gli fa perdere il soffio | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
+| **4** | **la picchiata e il soffio**: con Attacco in Volo scende a 45° fino a 24 m, avanza di 4,5 m in piano, soffia e risale a 31,5 m, sul bordo nord di G1. **Cono di 15 m**, 16d4 acido, Riflessi **CD 29** dimezza. Dopo un cono il soffio torna in 1d4+1 round | vedi sotto |
+| **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
+| **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
 
-Al round 2, quando il drago scende:
+- **La lancia è del cavaliere, la carica è del drago** che lo porta. È una
+  lancia da cavaliere normale, con 3 m di portata, contati dallo spazio del
+  drago: a 18 m c'è un quadretto vuoto fra lui e il Re, e ci arriva
+  `[SRD: Lance, Mounted Combat]` `[CANONE — DM 2026-12-23, la lancia dalla sella]`.
+  L'SRD scrive la regola sul cavallo: il DM la dice prima della scena.
+- **Nel +21 e nel +66 c'è già tutto**: carica, posizione più alta, *forza
+  del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. A due mani il
+  cavaliere non usa lo scudo: nella carica la sua CA scende da 24 a 22.
+- **Quanto colpisce**: 60 volte su 100 contro la CA 30 piena, da 65 a 80 se il
+  cono ha tolto 1d4 alla sua armatura. Se Fauci porta ancora il sasso con
+  l'*oscurità*, un colpo a segno su cinque va a vuoto; se il DM non lo vuole,
+  il drago lo lascia cadere al round 5.
+- **Nessun attacco di opportunità** con le armi normali: chi sta sulla
+  piattaforma arriva fino a 18 m, non al quadretto sopra.
+- **Se il cavaliere è morto o fuori combattimento** prima del round 6, il
+  drago passa sopra la piattaforma e basta.
 
-> **Read-aloud (Salvatore lead) — il round 2, il drago che cerca.** *L'ombra
-> passa sul fossato una volta, larga come il cortile, e il vento delle ali
-> vi schiaccia contro la pietra. Il drago non guarda le Mura. Gira la testa
-> lenta da una torre all'altra, e sulla sua schiena lo stendardo rosso si
-> piega nel vento. Poi gli occhi gialli si fermano sulla
-> piattaforma sopra il cancello, e restano lì.*
+`[INFERRED — Chi era fermo in aria con Fluttuare riparte al round 4 a velocità piena?; base: l'SRD dà metà velocità a chi fluttua; la picchiata costa circa 40 m su 45, e a metà velocità non ci sta: allora Fauci deve smettere di fluttuare il round prima]`
+`[INFERRED — Nella carica del round 6 Fauci morde anche?; base: col cavaliere che passa Cavalcare CD 10 (ha +15) può farlo, morso +36, 2d8+10; la sequenza scelta dal DM nomina solo la lancia]`
+
+<!-- storico -->
+*Fino al 2026-12-24 la sequenza era di cinque round: 45 m al round 2, 30 m al
+3, cono di 18 m «1/giorno» al 4, e la lancia al 5 con +18 e 3d8+21
+(`[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`). Restano del 4/11
+il cavaliere che colpisce in sella e il soffio e la carica in round diversi.*
+<!-- /storico -->
+
+Al round 2, quando il drago si ferma:
+
+> **Read-aloud (Salvatore lead) — il round 2, il drago che cerca.** *Il drago
+> smette di girare e si ferma in aria oltre il fossato, davanti al bastione
+> ovest. Le ali battono lente, e il vento schiaccia il fumo contro la pietra.
+> Sulla spalla del drago lo stendardo rosso si piega e schiocca. La testa
+> passa da una torre all'altra, poi gli occhi gialli trovano la piattaforma
+> sopra il cancello e restano lì. Dalla gola gli esce una parola sola, bassa,
+> e gli scudi delle guardie vibrano. Che fate?*
 
 **Il dissolvi del round 2** `[CANONE — DM 2026-12-24, contro le protezioni
-solo il dissolvi magie]`. Fauci scende e si ferma in aria con Fluttuare, una
+solo il dissolvi magie]`. Fauci si ferma in aria a 34,5 m con Fluttuare, una
 sola azione di movimento; gli resta l'azione standard, e lancia *dissolvi
-magie* mirato sul Re (gittata 51 m al LI 7) `[SRD: Hover, Dispel Magic]`.
+magie* mirato sul Re, a circa 27 m (gittata 51 m al LI 7) `[SRD: Hover, Dispel Magic]`.
 Il DM tira una volta per ogni incantesimo che il Re ha addosso: d20 + 7
 contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi oggetti magici restano attivi.
 
@@ -2527,7 +2575,7 @@ contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi ogg
 - **Se cade**, cade prima del soffio, e resta il round 3 per rimetterla. È a
   contatto: chi la lancia deve arrivare accanto al Re, e averne un'altra.
   Harbek ne prega una sola al giorno, e Dana pure (`ARC08-01`).
-- **Fauci può dissolvere solo al round 2**: il round 3 è tutto per il cono.
+- **Prima del soffio Fauci può dissolvere solo al round 2**: il round 3 è tutto per il cono.
   Una protezione messa sul Re dopo il suo turno del round 2 arriva intatta al
   soffio.
 - **Come lo sa, coi Rumbling Stones.** Conosce le tecniche dei nani e
@@ -2539,58 +2587,87 @@ contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi ogg
 
 Al round 3, quando prepara il cono:
 
-> **Read-aloud (Salvatore lead) — il round 3, il respiro.** *Il drago si
-> ferma in aria sopra il fossato, a sud, e le ali battono piano per tenerlo
-> fermo. Il petto si gonfia, e dentro c'è un rumore che nessuno sulle Mura
-> ha mai sentito, come una pentola enorme che comincia a bollire. Dalle narici escono due fili
-> di fumo verde che scendono fino all'acqua del fossato e la fanno
-> sfrigolare. Il Re alza lo scudo. Non si muove di un passo.*
+> **Read-aloud (Salvatore lead) — il round 3, il respiro.** *Il drago resta
+> sospeso dov'è e spalanca le fauci, quanto può una bestia e poi ancora,
+> finché si sente scattare un osso. Il petto si gonfia, e dentro c'è un rumore
+> come di una pentola enorme che comincia a bollire. Dalle narici escono due
+> fili di fumo verde che scendono fino all'acqua del fossato e la fanno
+> sfrigolare. Il Re alza lo scudo. Non si muove di un passo. Che fate?*
+
+**Una risposta, per chi non vola.** Il drago resta in aria per tutta la
+sequenza, e ogni pregen ha qualcosa da fare dal suo posto.
+
+- **Chi arriva fin lassù**: Dara con l'arco, sul drago o sul cavaliere;
+  Harbek, Nala e Ragnhild con gli incantesimi.
+- **Chi non ci arriva**: Borin e Yrsa non hanno armi a distanza, e lavorano
+  sul Re. Borin può spingerlo fuori dal cono; tutti e due possono mettersi
+  davanti alla lancia; Yrsa ha lo stendardo e Strategia.
+- **Le baliste** della Torre Ovest, se la torre non ha ceduto, tirano al round
+  della picchiata, coi numeri e la RD della Scena 2 («Il sorvolo»).
+- **Per farlo scendere** servono più di 50 danni in tutto: allora al round 7
+  atterra su un bastione, e lì Borin e Yrsa possono prenderlo in mischia
+  (sotto, Dara).
 
 **Le opzioni dei pregen**, coi numeri delle loro carte (`ARC08-15`). La
 prima stesura ne aveva alcune che le carte non hanno: sono corrette qui.
-Le carte di Ragnhild e Yrsa in `ARC08-15` non esistono ancora: le loro
+Le carte di Ragnhild (riga 363) e Yrsa (riga 421) in `ARC08-15` ci sono: le loro
 opzioni vengono dalle schede di `ARC08-02` §3.
 
 **Borin** — il sacrificio.
 - **A · Davanti alla lancia.** Il soffio non si para col corpo: in 3.5 chi
   sta nel cono tira i Riflessi, e una creatura davanti non dà copertura
   contro un'area `[CANONE — DM 2026-11-04, P16]`. Contro il soffio Borin ha
-  solo la spinta (B). Al round 5 può mettersi davanti alla lancia, se vuole:
-  la prende lui, contro la sua CA 25. È la scelta che il nipote di un re può
-  fare una volta.
+  solo la spinta (B). Al round 5, o al 6 se agisce prima di Fauci, può
+  mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 25
+  (+21: 85 volte su 100, 90 o 95 se il cono gli ha rovinato l'armatura), e
+  sono 80 danni di media su 142 pf, dopo i 40 circa del soffio. È la scelta
+  che il nipote di un re può fare una volta.
 - **B · Spingerlo via.** È una spinta (SRD, *bull rush*): Forza contrapposta,
-  Borin +5 (+7 in Postura Difensiva, +9 con la *forza del toro* di Harbek)
+  Borin +5 (+7 con la Postura Difensiva o con la *forza del toro* di Harbek, +9 con tutti e due)
   contro il Re +9 (For 20 e +4 di stabilità dei nani), perché il Re non vuole
-  scendere. Se Borin vince lo sposta di 1,5 m, più 1,5 m ogni 5 punti di
-  scarto: per la terrazza del bastione (riga 16), tre quadretti, deve vincere
-  di 10: col +5 circa una volta su venti, col +7 della Postura una su dieci,
-  col +9 una su sette. Il DM dice le probabilità prima che scelga. Se il
-  Re finisce sulla terrazza è fuori dal cono, e gli arrivano solo gli schizzi
-  sull'armatura (l'acido nelle giunture, sotto); Borin resta nel cono. Se
-  non ci arriva, tutti e due nel cono, e tutti e due col +2 della Presenza di
+  scendere. Se Borin vince lo sposta di 1,5 m, e bastano: riesce 30 volte su
+  100 col +5, 38 col +7, 48 col +9. Va preparata al round 3, per quando il
+  drago si tuffa. Il DM dice le probabilità, e dove finisce il Re, prima che
+  scelga:
+  - *coi posti della tabella* (Borin in S19, il Re in T19) la spinta va a est,
+    in **U19**: resta sulla piattaforma, fuori dal cono, e non cade. La casella
+    dev'essere libera: se c'è Yrsa, si sposta prima;
+  - *col Re in T18* la spinta va a nord-est, in **U17**, dove la piattaforma
+    non c'è: il Re **cade di 15 m nel cortile esterno** (5d6), fuori dal cono.
+    Da lì la carica in piano a 18 m non lo raggiunge, e la lancia non c'è.
+
+  In tutti e due i casi al Re arrivano solo gli schizzi sull'armatura
+  (l'acido nelle giunture, sotto), e Borin resta nel cono. Se la spinta
+  fallisce, tutti e due nel cono, e tutti e due col +2 della Presenza di
   Borin.
-- **C · Colpirlo nella picchiata.** Azione preparata al round 4, col martello
-  in mischia: Fauci è a 30 m sopra il fossato e la piattaforma è a 15 sopra
-  il cortile, e il drago non arriva a portata. Borin non lo raggiunge, e il
-  DM lo dice prima che scelga.
+- **C · Colpirlo nella picchiata.** Col martello in mischia non si può, né al
+  round 4 né al 6: al soffio il drago è a 24 m, nella carica a 18, e dalla
+  piattaforma (15 m) Borin arriva fino a 18, non al quadretto sopra. Ci
+  vorrebbero un'arma con 3 m di portata e un'azione preparata al passaggio.
+  Il DM lo dice prima che scelga.
 
 **Dara** — il tiro impossibile.
-- Al round 2 prende la mira, ma la mira non dà bonus: in 3.5 nessuna regola
-  lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Dal
-  round 3 tira con **+17**: il +21 contro i draghi di A.11 (Nemico
-  Prescelto compreso), −4 per la distanza (circa 80 m, terzo incremento). I
+- La mira non dà bonus: in 3.5 nessuna regola
+  lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Può
+  tirare dal round 1, con **+21**: il +22 contro i draghi di A.11 (Nemico
+  Prescelto compreso), −1 per la distanza (circa 40 m, secondo incremento,
+  Vista Lontana), come nella Scena 2; il drago resta fra 34 e 55 m da lei per
+  tutta la sequenza. I
   numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 40
-  colpisce solo col 20; contro CA 36, se Harbek o Nala hanno dissolto
-  l'*armatura magica*, con 19 o più (10%); contro CA 32, senza il corredo,
-  con 15 o più (30%). Con Tiro Rapido quattro frecce, già con la distanza:
-  +15/+15/+10/+5. Le prime due colpiscono la CA 32 con 17 o più (20%), la 40
-  e la 36 solo col 20.
-- **Oppure il cavaliere**: CA 23, 95 pf, a cavallo del collo. Con +15 (+19
-  senza Nemico Prescelto, −4 di distanza) colpisce con 8: con Tiro Rapido fa
-  circa 15 danni a round, e gliene servono sei. Da sola non lo abbatte prima
-  del round 5; con Harbek (*colpo infuocato*) o con le frecce di un'altra
-  torre, sì. Se il cavaliere è morto o fuori combattimento prima del
-  round 5, la picchiata non ha la lancia: Fauci passa sulla piattaforma e
+  colpisce con 19 o più (10%); contro CA 36, se Harbek o Nala hanno dissolto
+  l'*armatura magica*, con 15 o più (30%); contro CA 32, senza il corredo,
+  con 11 o più (50%). Con Tiro Rapido quattro frecce, già con la distanza:
+  +19/+19/+14/+9. Le prime due colpiscono la CA 32 con 13 o più (40%), la 36
+  con 17 o più (20%), la 40 solo col 20. Se la Presenza l'ha presa, −2 a tutto
+  dal round 2.
+- **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
+  (senza Grazia del Gatto e Nemico Prescelto, −1 di distanza) colpisce con 4: con Tiro Rapido
+  (+17/+17/+12/+7) fa circa 24 danni a round, 19 se è scossa, e gliene servono
+  cinque o sei. Da sola, tirando a lui dal round 1, lo mette giù prima della
+  carica del round 6 circa 53 volte su 100 se è scossa, 24 se c'è anche
+  l'*oscurità*; col *colpo infuocato* di Harbek 91, e 72 con l'*oscurità*
+  (conto sui cinque round prima della carica, con Dara scossa nei quattro casi). Se il cavaliere è morto o fuori combattimento prima del
+  round 6, la carica non ha la lancia: Fauci passa sulla piattaforma e
   basta. Legato alla sella, non cade: resta lì finché il drago vola.
 - Le **due frecce ammazzadraghi** dell'armeria `[CANONE — DM 2026-11-04, P16: già in gioco con la CD del 2026-10-23]`: SRD,
   *freccia assassina* (draghi): chi è colpito tira Tempra **CD 20** o muore
@@ -2603,23 +2680,33 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   altre, e quelli contano. La via vera contro Fauci è il punto qui sotto: il
   conto dei 50 danni.
 - Se gli eroi fanno a Fauci **più di 50 danni in tutto** nella scena (frecce,
-  *colpo infuocato*, baliste), al round 6 il drago atterra su un bastione
+  *colpo infuocato*, baliste), dopo la carica, al round 7, il drago atterra su un bastione
   invece di risalire (MAPPA 2B, «Tattiche»), e la scena va avanti sulla
   griglia coi suoi attacchi in mischia (Appendice A.5). Sotto i ~**230 pf**
   sale in quota e se ne va. Con *armatura magica* su (CA 40), le sole frecce di Dara ci arrivano col 19 o più: serve Harbek, o un *dissolvi magie*.
+  Quante volte ci si arriva, alla fine del round, con le sue difese già
+  contate (*armatura magica*, *immagine speculare*, *oscurità*):
+
+  | Fine del round | Ragnhild con le palle di fuoco: più di 50 / sotto 230 pf | Senza Ragnhild: più di 50 |
+  |---|---|---|
+  | 1 | 33 / 0 su 100 | 0 |
+  | 3 | 75 / 12 | 1-2 |
+  | 5 | 94 / 46 | 3-4 |
+
+  `[INFERRED — I 50 danni e i 230 pf si guardano solo dopo il passaggio del round 6?; base: consiglio dei conti della picchiata; se Fauci atterra o fugge prima, la lancia non c'è]`
 
 **Harbek** — il miracolo.
 - ***Protezione dall'energia*** (acido) sul Re, se l'ha preparata: assorbe 120
-  danni d'acido in tutto. Se regge al *dissolvi magie* del round 2 (sopra),
-  prende il soffio, e poi l'acido che resta nelle giunture, finché i 120 non
-  sono finiti: poi l'acido brucia il Re (sotto).
+  danni d'acido in tutto, e il soffio ne fa al massimo 64. Se regge al
+  *dissolvi magie* del round 2 (sopra), lo prende tutto lei, e il Re resta in
+  piedi (sotto, «Il conto del Re»).
   Se Harbek sa del drago (lo ha divinato, o se lo aspetta), è la cosa giusta
   da fare, e tre volte su quattro compra tempo. Il Re prende lo stesso la lancia del cavaliere.
-- ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, a 66 m: d20 + 10
+- ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, da circa 40 m (gittata 66): d20 + 10
   contro CD 18, uno per incantesimo, sull'*armatura magica*: CA **36** col corredo, **32** senza: Fauci non la rilancia prima del soffio.
 - *Immunità agli incantesimi* **non serve**: il soffio è una capacità
   soprannaturale, non un incantesimo (SRD). La prima stesura la dava.
-- ***Guarigione*** sul Re dopo la lancia, al round 6: 120 pf. Lo tengono vivo
+- ***Guarigione*** sul Re dopo la lancia, al round 7 (o al 6, se agisce dopo Fauci): 120 pf. Lo tengono vivo
   per tutta la ritirata (sotto, «Il conto del Re»). ***Cura ferite leggere di
   massa*** sulle guardie. La «cura ferite critiche di massa» della
   prima stesura non è sulla carta di Harbek.
@@ -2630,9 +2717,9 @@ opzioni vengono dalle schede di `ARC08-02` §3.
 **Nala** — l'inganno.
 - ***Immagine silenziosa*** al round 2: un secondo drago sul fianco, o una
   fila di baliste che si alza. Chi la guarda soltanto non tira il TS: ci
-  crede (SRD). Fauci tira Volontà +22 contro **CD 15** solo se la studia o ci
-  soffia sopra, e allora la riconosce salvo un 1; per un round il drago gira
-  invece di scendere. La sequenza slitta di un round
+  crede (SRD). Fauci tira Volontà +20 contro **CD 15** solo se la studia o ci
+  soffia sopra, e allora la riconosce salvo un 1; per un round il drago gira ancora
+  invece di fermarsi. La sequenza slitta di un round
   `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`.
 - ***Frantumare*** sulla sella del cavaliere: la sella non è di cristallo, e
   l'incantesimo spezza solo oggetti fragili (SRD). Non serve. La prima
@@ -2643,18 +2730,21 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   lancia incantesimi: o l'uno o l'altro, nel round.
 
 **Ragnhild** — il fuoco e il muro (`ARC08-02` §3). La scena non
-si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il conto del Re è fisso
+si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 contro il tetto 16 di APL 12: sfora, domanda aperta al DM), e il conto del Re è fisso
 `[CANONE — DM 2026-10-22]`. Si scrive cosa fa la maga, e cosa fa il drago.
 - **Il cavaliere.** *Palla di fuoco ritardata* (13d6, Riflessi CD 26) e
-  *palla di fuoco* rapida (10d6, Riflessi CD 22) centrate sul collo del drago: il
-  cavaliere (95 pf, Riflessi +6) ne prende in media una settantina nel
-  round, e al secondo round è giù. È una strada che il modulo ha già: senza
-  il cavaliere la picchiata non ha la lancia. Le due palle prendono anche
+  *palla di fuoco* rapida (10d6, Riflessi CD 22) al round 1, una palla nei round dopo, centrate sulla spalla del drago: il
+  cavaliere (104 pf, Riflessi +6) ne prende in media 75 nel primo
+  round; con la rapida nei round dopo è giù 57 volte su 100 alla fine del
+  round 2, quasi sempre alla fine del 3. Se Harbek ci aggiunge il *colpo infuocato* al round 1, 67 volte su
+  100 subito e 98 alla fine del round 2. È una strada che il modulo ha già:
+  senza il cavaliere la carica del round 6 non ha la lancia
+  `[INFERRED — Il cavaliere ha bevuto una pozione di resistere all'energia (fuoco) 20 prima della battaglia?; base: proposta non applicata, 700 mo, LI 7, 70 minuti; con la pozione cade molto più tardi; il conto si rifà quando la pozione è decisa]`. Le due palle prendono anche
   Fauci, che è immune all'acido e non al fuoco: per lui conta la resistenza
   agli incantesimi (RI 22: d20 + 13 della maga, passa con 9 o più), poi il
   Riflessi, che per Fauci è +19. Il fuoco che passa conta nei **50 danni** di
   sopra: se tutte e due le palle passano la RI, ci arrivano una volta su tre;
-  contando la RI, una volta su sei in tutto. Allora al round 6 il drago
+  contando la RI, una volta su sei in tutto (la tabella di sopra conta tutti i round). Allora dopo la carica, al round 7, il drago
   atterra su un bastione. Se il cavaliere muore nel fuoco, legato alla sella resta
   sul drago: l'eco del cavaliere (§9) vale solo se è vivo, e nel finale non
   lo interroga nessuno.
@@ -2701,37 +2791,40 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   Presenza terrificante (Volontà CD 25) chi è sul cancello con lei tira con
   +3. La Presenza Comandante di Borin (+2) è anche lei un bonus morale, e due
   bonus dello stesso tipo non si sommano: vale il +3 `[SRD: bonus types]`.
-- **Davanti alla lancia**, come Borin (A): con CA 32 la lancia (+18) la prende
-  con 14 o più; se il cono ha preso anche lei, la sua armatura perde 1d4 come
-  quella del Re, e la lancia la prende con 10-13 o più. Yrsa compare viva
+- **Davanti alla lancia**, come Borin (A): con CA 32 la lancia (+21) la prende
+  con 11 o più, 80 danni di media sui suoi 114 pf; se il cono ha preso anche lei, la sua armatura perde 1d4 come
+  quella del Re, la lancia la prende con 7-10 o più, e coi danni del soffio
+  un colpo a segno di solito la porta sotto zero. Yrsa compare viva
   nella Scena 2 di `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md`:
   per tutta la serata, sul ponte, alla breccia, qui e nei tunnel, un colpo
   che la porta sotto zero la mette a terra, e Yrsa non scende sotto −9,
   nemmeno col colpo di grazia di un bugbear `[CANONE — DM 2026-11-25, card
   «Yrsa non scende sotto −9»]`.
-- **Strategia** al round 4, dopo il soffio: +2 schivare alla CA del Re per un
-  round, cioè contro la lancia del round 5, se il Re è entro 9 m da lei
+- **Strategia** al round 5, o al 6 se agisce prima di Fauci: +2 schivare alla CA del Re per un
+  round, cioè contro la lancia del round 6 (dieci volte su 100 in meno), se il Re è entro 9 m da lei
   (`ARC08-01`). Vale una volta per alleato per combattimento.
 
 **Il conto del Re** `[CANONE — DM 2026-10-22: il Re arriva al Cuore a 8 pf
 fissi, per l'acido nell'armatura corrosa]`. Il Re arriva al Cuore a **8 pf**
 in ogni ramo in cui è vivo (`ARC08-01`, 3A; `ARC08-10` §5.3). I dadi dicono
-se ci arriva vivo, non con quanti pf. Il DM lo dice ai giocatori in chiaro,
+se ci arriva vivo, non con quanti pf. Fa eccezione il Re protetto (qui sotto). Il DM lo dice ai giocatori in chiaro,
 appena il Re è in ginocchio: le cure lo tengono vivo, non lo rimettono in
 piedi. Al tavolo si conta così.
 
 1. **Il soffio** (round 4). Il Re ha Riflessi +8: contro CD 29 lo prende
-   pieno quasi sempre, 16d4 (40 di media). Niente se Borin lo ha spinto sulla
-   terrazza; con la
+   pieno quasi sempre, 16d4 (40 di media). Niente se Borin lo ha spinto fuori
+   dal cono; con la
    *protezione dall'energia*, se il *dissolvi magie* del round 2 non l'ha
    tolta, lo assorbe lei.
-2. **La lancia** (round 5): +18 contro CA 30 meno l'1d4 che il cono ha tolto alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+21, più Punire il Bene se
-   il cavaliere lo spende (+2 a colpire, +4 ai danni).
+2. **La lancia** (round 6): +21 contro CA 30 meno l'1d4 che il cono ha tolto
+   alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+66 (da 69 a 90),
+   critico 5d8+110; Punire il Bene è già dentro. Ogni colpo a segno passa i
+   50 danni: il Re tira Tempra **CD 15** o muore `[SRD: Massive Damage]`. Ha
+   +17, +15 nell'Aura di Disperazione del cavaliere, e fallisce solo con 1.
 3. **L'acido nelle giunture**, dal round 6. L'acido del cono resta
-   nell'armatura ancestrale corrosa, in ogni ramo, anche dagli schizzi sulla
-   terrazza: **2d6 a round** al Re finché porta l'armatura. Con la
-   *protezione dall'energia* ancora attiva questi danni vanno prima contro i 120 che lei
-   assorbe (soffio compreso), poi contro il Re.
+   nell'armatura ancestrale corrosa, anche dagli schizzi se Borin lo ha
+   spinto via: **2d6 a round** al Re finché porta l'armatura. Una
+   *protezione dall'energia* messa dopo il soffio li assorbe fino a 120.
 4. **Le cure** lo tengono sopra lo zero. Ridanno pf come sempre, e l'acido
    continua. Se il Re va sotto zero è morente: lo si stabilizza con una cura
    qualunque o con Guarire CD 15, e l'acido continua lo stesso. A −10 muore.
@@ -2746,29 +2839,82 @@ piedi. Al tavolo si conta così.
    armatura e senza scudo, sulla barella, ha **CA 13**, e prono −4 contro
    la mischia (SRD).
 
+**Dove lo lasciano i dadi**, prima del decreto (196 pf, nessuna cura, col
+round dopo di acido). Il soffio e un colpo di lancia ne tolgono circa 120: gliene
+restano intorno a 75; se la lancia manca, circa 155.
+
+| Dopo | Senza protezione: sotto 50 pf / morto | Con la *protezione dall'energia* che regge |
+|---|---|---|
+| la lancia | 7 / 4 su 100 | 3 / 3 |
+| la lancia, e il morso se il DM lo concede | 35 / 5 | 5 / 3 |
+
+**Se la protezione regge**, il soffio non lo prende e il Re **resta in piedi**
+`[CANONE — DM 2026-12-23, card «Se un giocatore protegge il Re dall'acido»]`:
+niente ginocchio, niente barella e niente 8 pf, e il −2 al morale non c'è.
+Resta la lancia, e un colpo lo lascia a circa 116 pf. Il DM legge il box
+«il cancello, dopo il soffio, il Re in piedi», segna i pf veri sulla scheda
+della serata, e nelle Scene 7-9 la barella va adattata
+`[INFERRED — Se la protezione assorbe tutto il soffio, l'armatura del Re resta intera e nelle giunture non c'è acido?; base: la card dice solo che il Re resta in piedi; prima il master faceva correre l'acido anche contro i 120]`.
+
 Il finale lo sa: §5.3 legge «pieno» se il Re è vivo.
 
 **Gli effetti del soffio** (MAPPA 2B, «Meccanica del soffio»). Le armature nel
 cono perdono 1d4 punti di CA, per sempre `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`; i quadretti colpiti sono terreno difficile per 10
 minuti. Delle dodici Guardie Reali sulla piattaforma ne cadono **sei-otto**
-se il cono le prende scoperte. Le scelte dei pregen contano anche per loro:
+se il cono le prende scoperte
+`[INFERRED — Quante Guardie Reali cadono col cono di 15 m?; base: il sei-otto è del cono di 18 m; quello di 15 ne prende sei (O18-T18), e un soffio di 40 di media non abbatte da solo una guardia da 42 pf (MAPPA 2B) o da 48 (veterano di 5°, proposta): la loro scheda non è decisa]`. Le scelte dei pregen contano anche per loro:
 se un *muro di forza* chiude il lato da cui il drago soffia, o il *muro di
 pietra* fa da tetto sopra il Re, le guardie accanto a lui sono coperte come
 lui, e ne cadono **tre-quattro**
 `[INFERRED — Il riparo che i pregen danno al Re dimezza le Guardie Reali cadute nel cono?; base: le guardie stanno intorno al Re (U18 e la piattaforma), e il tetto di pietra copre «il Re e chi gli sta accanto» (sopra, Ragnhild); il sei-otto fisso è della prima stesura]`.
-Il DM non tira: sceglie la riga che le scelte hanno lasciato, la dice ad
+Il cono prende anche il presidio di G1, circa 28 nani, e il servente in M20:
+se i balestrieri sono scappati prima dalla scala (M14) non muore nessuno, e uno
+o due vanno a terra; se restano rannicchiati in cima, circa sette morti
+`[INFERRED — I nani di G1 da 4 DV o meno vanno nel panico al round 2, e quanti PFU perde chi ha il posto lì?; base: SRD, Frightful Presence; la Scena 2 dice che il morale non si muove perché la rocca il drago l'ha già visto; il soffio sulle Mura toglie 1d4 PFU a reparto]`.
+Per le Guardie il DM non tira: sceglie la riga che le scelte hanno lasciato, la dice ad
 alta voce e scrive le cadute nel Registro (`ARC08-03`, riquadro degli eroi e
 dei rinforzi). Le guardie vive sono la scorta della barella nella ritirata e
 all'incrocio (Scena 8, «Chi sono i dieci»).
 
-> **Read-aloud (Mercer lead) — il cancello, dopo il soffio.** *Quando l'acido
-> smette di cadere, sulla piattaforma non c'è più rumore. Il fumo sale dalle
-> pietre in fili sottili. Il Re è in ginocchio, con una mano sul parapetto,
-> e la corona sull'elmo è diventata nera. Prova ad alzarsi una volta. La
-> seconda volta non ci prova. Giù nel cortile esterno i nani hanno smesso di
-> combattere, e guardano lui. Che fate?*
+Il box dopo il soffio è uno dei due. Se l'acido ha preso il Re:
 
-**Dopo la lancia**, round 6 e 7 della sequenza: il drago risale, o atterra su
+> **Read-aloud (Mercer lead) — il cancello, dopo il soffio, il Re ferito.**
+> *Quando l'acido smette di cadere, sulla piattaforma non c'è più rumore. Il
+> fumo sale dalle pietre in fili sottili. Il Re è in ginocchio, con una mano
+> sul parapetto, e la corona sull'elmo è diventata nera. Prova ad alzarsi una
+> volta. La seconda volta non ci prova. Giù nel cortile esterno i nani hanno
+> smesso di combattere, e guardano lui. Che fate?*
+
+Se la protezione ha retto (sopra, «Se la protezione regge»):
+
+> **Read-aloud (Mercer lead) — il cancello, dopo il soffio, il Re in piedi.**
+> *L'acido smette di cadere, e per un momento si sente solo la pietra che
+> frigge. Poi il fumo si apre. Il Re è in piedi. L'acido gli scorre giù dallo
+> scudo e gocciola a terra, e lui si guarda la mano, come se fosse di un
+> altro. Giù nel cortile esterno un nano batte l'ascia sullo scudo, una volta.
+> Poi gli altri gli vanno dietro. Che fate?*
+
+I due box che seguono valgono in tutti e due i casi: non dicono come sta il
+Re. Se il cavaliere è morto o fuori combattimento, si leggono senza le frasi
+su di lui.
+
+Al round 5, quando il drago si volta:
+
+> **Read-aloud (Salvatore lead) — il round 5, la virata.** *Il drago passa
+> sopra il cortile esterno, piega un'ala e si volta, più basso di prima.
+> Sotto, i nani si buttano a terra una fila dopo l'altra. Adesso ha la bocca
+> chiusa e la testa puntata sulla piattaforma. Il cavaliere si china sulla
+> sella e prende la lancia a due mani. Che fate?*
+
+Al round 6, in apertura, prima del turno di Fauci e di qualunque tiro:
+
+> **Read-aloud (Salvatore lead) — il round 6, la lancia.** *Il drago viene
+> avanti in piano, sopra le teste, e il vento delle ali alza dal cortile
+> polvere e paglia. Il cavaliere si sporge di lato, tenuto dalle cinghie, e
+> urla qualcosa in goblin. La punta della lancia oscilla, poi si ferma sul Re.
+> Che fate?*
+
+**Dopo la lancia**, dal round 7 della sequenza: il drago risale, o atterra su
 un bastione se ha preso più di 50 danni. Il Re va portato giù: la scala
 chiusa di G1 (M14, 27 m di gradini, circa 5 round con la barella)
 `[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`, poi 45 m di
@@ -2792,7 +2938,7 @@ Se il Re muore qui, vale `ARC08-10` §2.*
 #### I round 3 e 4
 
 Il libretto riprende senza la carta. Il morale ha il **−2** del Re a terra
-`[CANONE — DM 2026-11-04, P16, il morale]`. Alla fine del round 4 suona il corno della ritirata
+`[CANONE — DM 2026-11-04, P16, il morale]`, se è a terra. Alla fine del round 4 suona il corno della ritirata
 (la carta «La ritirata»). Si contano i **reparti vivi**: è la riga
 «Posizioni tenute» (`ARC08-19` §4: tre quarti o più pieno, da un terzo a tre
 quarti parziale, meno di un terzo fallito).
@@ -2804,6 +2950,27 @@ cortile interno scavalcando la Porta Interna. Gli altri settori
 scendono per le scale della scarpa, l'ultimo a passare la Porta Interna è
 chi tiene il Cancello. La Porta Interna regge pochi minuti: l'orda la sfonda
 al round 4 della Scena 7.
+
+### Scalare lo scontro
+
+- **I nemici non cambiano** col numero dei pregen: Fauci e il cavaliere
+  restano due, e il conto del Re è fisso. Cambia chi può aiutarlo.
+- **Tre pregen, o un pregen assente**: il settore senza eroe lo tiene un
+  capitano, come nella Scena 2. Sulla griglia il posto di chi manca resta
+  vuoto, e con lui se ne va una strada:
+  - *senza Borin* nessuno spinge il Re fuori dal cono, e davanti alla lancia
+    resta Yrsa, se c'è;
+  - *senza Harbek* la *protezione dall'energia* c'è solo se Dana l'ha messa sul
+    Re prima della scena; Ragnhild ha *resistere all'energia*;
+  - *senza Dara* sul drago tirano le baliste, Harbek e Ragnhild;
+  - *senza Nala* il drago non perde il round dietro all'illusione;
+  - *senza Ragnhild* i 50 danni non arrivano quasi mai (la tabella sotto Dara).
+- **Cinque giocatori**: il quinto ha la riserva, come nella Scena 2, e tira
+  per i suoi reparti nel round 2 di battaglia, mentre gli eroi sono al
+  cancello. Se invece gioca un quinto pregen, il suo posto è nella tabella
+  «Dove sta chi».
+- **Il tavolo è in ritardo**: i round 3 e 4 si contano senza tirare, col morale
+  e la ritirata (§0, «I tempi della serata»).
 
 ### SCENA 7 — La ritirata, sulla H3-1
 
@@ -3273,10 +3440,11 @@ LA MINA            Torre Ovest: fermata □ ceduta □   Torre Est: fermata □ 
                    come: scesi □ murata □ inganno □ reparto della riserva □
                    ceduta di notte, puntelli spezzati o bruciati □
                    rune trascritte □ (da chi: ________)
-IL SOFFIO          Borin: spinto □ davanti alla lancia □ nessuno □
+IL SOFFIO          Borin: spinto □ (caduto nel cortile □) davanti alla lancia □ nessuno □
                    protezione dall'energia: messa □   dissolta □   rimessa □
                    Fauci ferito ___ danni   atterrato □   frecce di Dara: ___
-RE THOREK          vivo a 8 pf □   morto □   (dove: ________)
+                   il cavaliere: caduto al round ___ □   la lancia ha preso: ________
+RE THOREK          vivo a 8 pf □   in piedi, ___ pf □   morto □   (dove: ________)
 DANA               al Cuore con 20 pf e il muro di pietra □   senza muro □
 LA RITIRATA        nani salvi ___ su 90
 L'INCROCIO         bugbear caduti ___   nani caduti ___
@@ -3457,22 +3625,22 @@ Fino al 2026-11-26: orog Guerriero 10 / Signore della Guerra 3 · GS 14 · Iniz 
 
 **A.4 · Orog della guardia nera** (×4) · `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`, ⚠️ non SRD (orog) · GS 7 · Guerriero 6, Medio, LM · Iniz +4 · scurovisione 18 m · CA **21**, contatto 10, colto alla sprovvista 21 · pf **45** · Temp +7, Rifl +2, Vol +4 · velocità 6 m · *ascia bipenne +1* +14/+9 (1d12+12, ×3); con Attacco Poderoso a −3: +11/+6, 1d12+18 · Incalzare, Incalzare Potenziato · **guardia del corpo**: chi attacca Grimjaw in mischia deve prima superarne uno; immune alla paura finché Grimjaw è vivo. Grimjaw con quattro guardie: **EL** circa 16 (15,6).
 
-**A.5 · Fauci di Palude** · `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md` · drago nero Vecchio a 25 DV (potenziamento dichiarato) · GS 16 · Enorme · CA **36**, contatto 10 `[CANONE — DM 2026-12-01, versione A]` (**40** con *armatura magica*, lanciata ore prima e durata 7 ore; lo *scudo* non lo lancia, `ARC08-02` §1; il 36 conta l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2*) · pf **337** · Temp +24, Rifl +19, Vol +22 (*mantello della resistenza +3*) · RD 10/magia, RI **22**, immune all'acido · volare 45 m (scarsa), Fluttuare, Attacco in Volo · **soffio** in linea di 30 m, 16d4 acido, Riflessi **CD 29**, ogni 1d4 round · a terra: **morso** +34 (2d8+10, 19-20), **2 artigli** +31 (2d6+5), **2 ali** +31 (1d8+5), **colpo di coda** +31 (2d6+15); Spazio 4,5 m, Portata 3 m · **soffio a cono** di 18 m, 1/giorno, con un round completo per prepararlo (⚠️ house-rule della scheda: l'SRD dà ai draghi neri solo la linea) · **Presenza terrificante** 90 m, Volontà **CD 25** (⚠️ potenziamento: 72 m nell'SRD per il Vecchio) · *dissolvi magie*, *nube maleodorante*, *immagine speculare* da stregone di 7° · il Giorno 3 sale in quota sotto ~**230** pf; atterra su un bastione se ha preso più di 50 danni nella scena. Porta anche 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida* e 2 pozioni di *cura ferite gravi* (il corredo della card del 21/11, marca qui sopra), ma in questa sessione non le usa: il Giorno 1 vuole che le mura lo vedano, il Giorno 3 la sequenza è il cono e la lancia sul Re, e nella nebbia il Re avrebbe occultamento contro la lancia; la pozione la beve sotto i 150 pf, e qui se ne va prima, sotto ~230 `[CANONE — DM 2026-12-09, card]`.
+**A.5 · Fauci di Palude** · `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md` · drago nero Vecchio a 25 DV (potenziamento dichiarato) · GS 16 · Enorme · CA **36**, contatto 10 `[CANONE — DM 2026-12-01, versione A]` (**40** con *armatura magica*, lanciata ore prima e durata 7 ore; lo *scudo* non lo lancia, `ARC08-02` §1; il 36 conta l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2*) · pf **337** · Temp +24, Rifl +19, Vol +20 (*mantello della resistenza +3*) · RD 10/magia, RI **22**, immune all'acido · volare 45 m (scarsa), Fluttuare, Attacco in Volo · **soffio** in linea di 30 m, 16d4 acido, Riflessi **CD 29**, ogni 1d4 round · a terra: **morso** +34 (2d8+10, 19-20), **2 artigli** +31 (2d6+5), **2 ali** +31 (1d8+5), **colpo di coda** +31 (2d6+15); Spazio 4,5 m, Portata 3 m · **soffio a cono** di 15 m con *Shape Breath* (talento `[Private source — Draconomicon]`), attesa 1d4+1 round dopo il cono e 1d4 dopo la linea (`[CANONE — DM 2026-12-23]`; la riga di 18 m, house rule, è tolta) · **Presenza terrificante** 90 m, Volontà **CD 25** (⚠️ potenziamento: 72 m nell'SRD per il Vecchio) · *dissolvi magie*, *nube maleodorante*, *immagine speculare* da stregone di 7° · il Giorno 3 sale in quota sotto ~**230** pf; atterra su un bastione se ha preso più di 50 danni nella scena. Porta anche 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida* e 2 pozioni di *cura ferite gravi* (il corredo della card del 21/11, marca qui sopra), ma in questa sessione non le usa: il Giorno 1 vuole che le mura lo vedano, il Giorno 3 la sequenza è il cono e la lancia sul Re, e nella nebbia il Re avrebbe occultamento contro la lancia; la pozione la beve sotto i 150 pf, e qui se ne va prima, sotto ~230 `[CANONE — DM 2026-12-09, card]`.
 
-Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *armatura magica* / col corredo normale / senza il corredo (ring e amuleto tolti). «20» vuol dire solo il 20 naturale.
+Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie anche il *mantello della resistenza* (−3 a tutti i TS). La CA si legge così: con *armatura magica* / col corredo normale / senza il corredo (ring e amuleto tolti). «20» vuol dire solo il 20 naturale.
 
 | | con *armatura magica* (40) | col corredo (36) | senza il corredo (32) |
 |---|---|---|---|
 | CA | 40 | 36 | 32 |
 | contatto | 10 | 10 | 8 |
-| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara nella Scena 2 (arco +20 a 45 m), tiro minimo | 20 | 16 | 12 |
-| Dara nella Scena 6 (arco +19 a 80 m), tiro minimo | 20 | 17 | 13 |
+| Tempra · Riflessi · Volontà | +24 · +19 · +20 | +24 · +19 · +20 | +21 · +16 · +17 |
+| Dara nella Scena 2 (arco +21 a 45 m), tiro minimo | 19 | 15 | 11 |
+| Dara nella Scena 6 (arco +21 a circa 40 m), tiro minimo | 19 | 15 | 11 |
 | baliste (+8 a 45 m), tiro minimo | 20 | 20 | 20 |
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
-**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 6 / Guardia Nera 4 · GS 10 · CA **23**, pf **95** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +16/+11 (1d8+7, ×3; in carica in sella danni tripli con Carica Devastante) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola.
+**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
 
 **A.7 · Bugbear assassino** (×8) · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md` · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 
@@ -3496,9 +3664,8 @@ in `ARC08-15`.
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |
 
-Ragnhild e Yrsa: la fonte è una sola, `ARC08-02` §3. Le loro schede da
-tavolo e le carte dei poteri in `ARC08-15` non ci sono ancora, e il DM che le
-offre ai giocatori stampa gli statblocchi di `ARC08-02` §3.
+Ragnhild e Yrsa: gli statblocchi sono in `ARC08-02` §3, le carte dei poteri
+in `ARC08-15`. Il DM che le offre ai giocatori stampa entrambi.
 
 ### A.12 · I guastatori delle gallerie (Scena 5)
 

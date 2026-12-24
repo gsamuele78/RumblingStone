@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, terza parte: la picchiata di Fauci in Scena 6 (scelta di Jfs) | La sequenza passa da cinque a sei round: spirale, stallo con *dissolvi magie* (solo quello contro le protezioni), cono preparato a fauci spalancate, picchiata… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
 | 2026-12-22 | PIANO-COLLAUDO-E-GENERAZIONE-MAPPE | R-331: il collaudo delle mappe segnala con quattro avvisi (… | 🟡 corpus di 104 mappe: errori E 4 e 4, avvisi da 87 a 94, voto medio da 96,404 a 96,337, sette mappe a meno un punto; 11 test nuovi; non è verificato se le set… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 primo lotto: `strumenti` nel plugin, criterio della divisione verificato,… | 🟡 spento il plugin escono 3 tool (213 voci contro 216); `integrazioni --check` boccia 4 violazioni di prova; avvio `dm.py --help` 52 ms contro 61 ms su main (s… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 558 voci, l'ultima MS-0558 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 559 voci, l'ultima MS-0559 del 2026-12-24 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

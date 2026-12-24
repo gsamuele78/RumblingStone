@@ -70,16 +70,18 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 6 | zona di seppellimento, 8d6, Riflessi | 15 |
 | SCENA 6 | se è sulle Mura, tira Riflessi | 29 |
 | SCENA 6 | Volontà | 25 |
-| SCENA 6 | centrato sul Re, 16d4 acido, Riflessi | 29 |
+| SCENA 6 | di 15 m, 16d4 acido, Riflessi | 29 |
+| SCENA 6 | col cavaliere che passa Cavalcare | 10 |
 | SCENA 6 | chi è colpito tira Tempra | 20 |
 | SCENA 6 | d20 + 10 contro | 18 |
 | SCENA 6 | L'invocazione a Moradin (Carisma | 22 |
-| SCENA 6 | Fauci tira Volontà +22 contro | 15 |
+| SCENA 6 | Fauci tira Volontà +20 contro | 15 |
 | SCENA 6 | Palla di fuoco ritardata (13d6, Riflessi | 26 |
 | SCENA 6 | palla di fuoco rapida (10d6, Riflessi | 22 |
 | SCENA 6 | passa, Fauci tira Tempra +24 contro | 23 |
 | SCENA 6 | contro la Presenza terrificante (Volontà | 25 |
 | SCENA 6 | contro | 29 |
+| SCENA 6 | il Re tira Tempra | 15 |
 | SCENA 6 | una cura qualunque o con Guarire | 15 |
 | SCENA 7 | La statua si sposta con Forza | 20 |
 | SCENA 7 | con Conoscenze (storia) o sapere bardico | 15 |
@@ -111,10 +113,13 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | la Porta Interna, di notte | Casa di Davide lead | 7 |
 | SCENA 5 | le gallerie di Zeth | Tolkien lead, Salvatore support | 8 |
 | SCENA 6 | il cancello, il terzo giorno | Salvatore lead | 6 |
-| SCENA 6 | il cielo, il corno | Tolkien lead | 7 |
-| SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 6 |
+| SCENA 6 | il cielo, il corno | Tolkien lead | 8 |
+| SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 7 |
 | SCENA 6 | il round 3, il respiro | Salvatore lead | 6 |
-| SCENA 6 | il cancello, dopo il soffio | Mercer lead | 6 |
+| SCENA 6 | Quando l'acido smette di cadere, sulla piattaforma non c'è più rumore. | — | 5 |
+| SCENA 6 | L'acido smette di cadere, e per un momento si sente solo la pietra che | — | 5 |
+| SCENA 6 | il round 5, la virata | Salvatore lead | 5 |
+| SCENA 6 | il round 6, la lancia | Salvatore lead | 5 |
 | SCENA 7 | il cortile interno, la ritirata | Casa di Davide lead | 7 |
 | SCENA 8 | l'incrocio, il silenzio | Salvatore lead | 8 |
 | SCENA 9 | la porta di mithral | Tolkien lead | 6 |

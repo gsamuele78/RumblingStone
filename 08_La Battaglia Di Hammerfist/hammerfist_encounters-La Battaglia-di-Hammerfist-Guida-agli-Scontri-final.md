@@ -977,7 +977,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
 *PE: Appendice C della guida, 3.504 al gruppo per la Sessione 4 (876 a testa), ricalcolati per il 14° come nel 3B `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
 
-> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 10, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
+> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 11, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: il cavaliere non è in sella. È a terra, con Gorthak, a tenere insieme la prima linea; Fauci scende ai round 18-20 da solo, e il duello resta quello dei round 21-23.
@@ -1141,9 +1141,11 @@ SE IL CAVALIERE CADE (dal round 3)
 
 - **Tordek:** Deviare Frecce non devia una caduta; può aspettarlo dove atterra e lottarci
 - **Hella:** *caduta morbida* non è nella lista del druido (SRD: Brd 1, Mag/Str 1); per prenderlo vivo serve una pergamena o una forma selvatica che voli e lo afferri
-- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 95 pf il cavaliere arriva a terra vivo e ferito
+- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 104 pf il cavaliere arriva a terra vivo e ferito
 
 #### **ROUND 5: FAUCI RESTA IN ARIA** `[CANONE — DM 2026-10-19, D9]`
+
+> Sequenza superata dal 2026-12-23: la picchiata di Scena 6 è in `ARC08-DEF-2`.
 
 Fauci non fugge: logora in quota fino al round 17, e scende ai round 18-20 (sotto, «ROUND 18-23: LA PICCHIATA E IL DUELLO»). Il box qui sotto si legge solo se, nel duello, Fauci scende sotto i 112 pf e i PG non lo bloccano.
 
