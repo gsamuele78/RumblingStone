@@ -1348,7 +1348,7 @@ Il +8 sposta poco contro Gorthak, 0 o 2 punti sulle due cifre del comandante e
 sempre. Contro Grimjaw, che ha CA 27, sposta di più: a rampa chiusa 9 punti
 verso la fuga e 10 in meno di eroi a terra, a rampa aperta 9 e 14.
 L'azione standard in più pesa di più: contro Grimjaw a rampa chiusa toglie
-16 punti agli eroi a terra, contro Gorthak fino a 12; e contro Gorthak porta
+16 punti agli eroi a terra, contro Gorthak fino a 14; e contro Gorthak porta
 fino a 10 punti dalla fuga allo 0 pf. L'azione di movimento in più dà le
 cifre di oggi: chi la spende per arrivare sul comandante attacca una volta
 sola in quel turno, come senza il punto (regola 3, in fondo alla scena), e
@@ -1528,7 +1528,7 @@ sono volte su cento, e i round sono la media di quell'esito. <!-- storico -->Fin
 | Borin | 57 | 43 | 1,6 | 1,3 | mai |
 | Yrsa | 59 | 41 | 1,1 | 1,1 | mai |
 | Harbek | 95 | 5 | 3,9 | 3,4 | mai |
-| Nala | 92 | meno di 1 | 4,1 | 4,2 | 7 |
+| Nala | 95 | 1 | 4,0 | 3,9 | 4 |
 
 Al primo round il duello è già chiuso una volta su due con Borin (50) e
 nove su dieci con Yrsa (90), contando i due esiti.
@@ -1540,10 +1540,10 @@ nove su dieci con Yrsa (90), contando i due esiti.
 | Borin | 43 | 57 | 2,3 | 2,0 | mai |
 | Yrsa | 86 | 14 | 1,6 | 1,8 | mai |
 | Harbek | 63 | 1 | 4,6 | 4,1 | 37 |
-| Nala | 19 | mai | 4,0 | — | 82 |
+| Nala | 25 | mai | 3,9 | — | 77 |
 | Borin e Yrsa | 31 | 69 | 1,2 | 1,2 | mai |
-| Harbek, con Dara dalla riga 03 | 85 | 15 | 2,6 | 2,4 | 1 |
-| Nala, con Dara dalla riga 03 | 88 | 12 | 2,7 | 2,4 | 7 |
+| Harbek, con Dara dalla riga 03 | 77 | 23 | 2,2 | 2,0 | 0 |
+| Nala, con Dara dalla riga 03 | 77 | 23 | 2,2 | 2,0 | 2 |
 
 Quale tabella si gioca lo decide la squadra, non chi sfida. Con Borin o Yrsa
 fra i quattro eroi il sergente è quello di A.4-bis per tutta la serata, e si

@@ -419,7 +419,7 @@ danni, come sulla sua scheda: è la lettura di PF1e, ⚠️ non SRD 3.5
 (ADR-0118), che il DM ha tenuto `[CANONE — DM 2026-11-25, card «schede
 canone di Yrsa e Dara»]`. <!-- storico -->Scartato: la lettura dell'SRD 3.5, che lo dà solo
 ai danni `[SRD: Favored Enemy]`, e con cui le righe con Dara peggiorano:
-Borin, poi Yrsa, con Dara, a terra 44 volte su cento invece di 31; Dara da
+Borin, poi Yrsa, con Dara, a terra 35 volte su cento invece di 24; Dara da
 sola lo fa fuggire in 4,0 round invece di 3,0.<!-- /storico -->
 
 **Le due colonne del comandante.** Sono due esiti diversi, e un duello sta
@@ -575,8 +575,8 @@ manca il +2 della testa sinistra sull'attacco d'opportunità. Gorthak
 divide i colpi come nelle Tattiche, con due stelle del mattino Grandi a
 2d6+10 l'una `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]` (A.1). <!-- storico -->Scartato:
 il secondo braccio a 2d6+5, come sulla scheda di prima (Borin e poi Yrsa a
-terra 66 volte su cento, Yrsa e poi Borin 11), e i randelli Grandi dell'SRD,
-1d8+10 l'uno (58 e 11).<!-- /storico -->
+terra 54 volte su cento, Yrsa e poi Borin 11), e i randelli Grandi dell'SRD,
+1d8+10 l'uno (46 e 11).<!-- /storico -->
 
 <!-- storico -->
 **Gorthak Avanzato è scartato** `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`
@@ -666,8 +666,8 @@ un'azione, e in un round se ne spende al più uno.
   massimo: contro Gorthak, con Borin che esce per primo, un eroe va a terra
   57 volte su cento col +8 e 46 con l'azione standard in più, invece di
   60; con Yrsa per prima 18 e 12 invece di 19. Contro Grimjaw, a rampa
-  chiusa, 64 e 57 invece di 73<!-- storico -->; a rampa aperta, scartata dal DM, erano 12 e
-  13 invece di 28<!-- /storico -->
+  chiusa, 58 e 52 invece di 68<!-- storico -->; a rampa aperta, scartata dal DM, erano 10 e
+  10 invece di 24<!-- /storico -->
   (`plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_punto_eroe.md`).
   L'azione di movimento in più lascia le cifre di oggi: chi la spende per
   arrivare sul comandante attacca una volta sola in quel turno.
@@ -1088,12 +1088,12 @@ dell'arco, −2. Così non lascia il suo settore, che prende tacche solo se le
 avrebbe prese comunque `[CANONE — DM 2026-10-22]`.
 
 **Prima che Borin esca, il DM lo dice in chiaro.** Gorthak e i due troll sono
-uno scontro per più eroi: da solo, Borin cade sempre, e Gorthak fugge sette
-volte su cento; con le frecce di Dara dalla torre Gorthak fugge 62 volte su
-cento e va a 0 pf o meno 38, ma Borin cade 73 volte su cento. Con Yrsa conta chi esce per primo: se esce
+uno scontro per più eroi: da solo, Borin cade sempre, e Gorthak fugge 11
+volte su cento; con le frecce di Dara dalla torre Gorthak fugge 61 volte su
+cento e va a 0 pf o meno 39, ma Borin cade 65 volte su cento. Con Yrsa conta chi esce per primo: se esce
 Borin, uno dei due va a terra 60 volte su cento; se esce Yrsa, 19. E
-Gorthak non sempre fugge: va a 0 pf o meno 43 volte su cento se esce prima
-Borin, 56 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
+Gorthak non sempre fugge: va a 0 pf o meno 48 volte su cento se esce prima
+Borin, 55 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
 comandante»). Gli eroi escono dallo sportello uno a round, e accanto a Gorthak ci
 stanno in due (Tattiche, «Gorthak sul ponte»).
 Il DM ripete qui lo «Sfidare» del «Libretto» §5: Gorthak a 0 pf è abbattuto e vale +2
@@ -2710,7 +2710,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   contro un'area `[CANONE — DM 2026-11-04, P16]`. Contro il soffio Borin ha
   solo la spinta (B). Al round 5, o al 6 se agisce prima di Fauci, può
   mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 26
-  (+21: 85 volte su 100, 90 o 95 se il cono gli ha rovinato l'armatura), e
+  (+21: 80 volte su 100, 85, 90 o 95 se il cono gli ha rovinato l'armatura), e
   sono 80 danni di media su 142 pf, dopo i 40 circa del soffio. È la scelta
   che il nipote di un re può fare una volta.
 - **B · Spingerlo via.** È una spinta (SRD, *bull rush*): Forza contrapposta,
@@ -3779,7 +3779,7 @@ in `ARC08-15`.
 
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
-| **Borin** | 142 | 26 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 22, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
+| **Borin** | 142 | 26 | +5 | +15 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 22, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
 | **Dara** | 102 | 20 | +11 | +14 | +5 | **+20** (+26 orchi, +24 giganti, +22 draghi) | Tiro Rapido; *grazia del gatto* (+22, Riflessi +13); Comando Balestrieri |
 | **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+14** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
