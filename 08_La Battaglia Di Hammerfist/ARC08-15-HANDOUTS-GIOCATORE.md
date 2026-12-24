@@ -36,7 +36,7 @@
 > (una pagina, due per Harbek e per Ragnhild): ogni incantesimo e ogni
 > capacità con i numeri pronti, così nessuno deve aprire un manuale. La riga
 > **Abilità** ha le abilità che la Sessione 1 chiede, già con il totale; per
-> un'altra abilità si tira la caratteristica, se l'abilità si usa senza gradi.
+> le altre si tira la caratteristica, se la regola permette di usarle senza gradi.
 
 ### HANDOUT 1 — BORIN GIURAFERRO, *Colui che non arretra*
 *Nano Guerriero 10° / Campione Nanico 3° — GS 13*
@@ -199,7 +199,7 @@
 | **Postura Difensiva** | 2 volte al giorno (dal 3° livello di Campione Nanico), azione gratuita nel tuo turno; dura 10 round (3 + Cos 24) | **+2 For, +4 Cos** (+2 pf per livello, **+26 pf** mentre dura), **+2 a tutti i TS**, **+4 CA** di schivare; non ti muovi dal punto che difendi. Con la Postura: attacco **+22/+17/+12**, danni **1d8+10**, CA **30**, pf **168**, Tempra **+19**, Riflessi **+7**, Volontà **+10**. Alla fine sei senza fiato: −2 For fino a fine scontro, e i 26 pf in più si perdono | Combattere **+22** nel round di battaglia in cui la usi |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
@@ -208,14 +208,14 @@
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Incremento di gittata 49,5 m, −1 per ogni incremento in più. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni | Combattere +20 |
-| **Tiro Preciso** | sempre | niente −4 quando tiri su un nemico in mischia con un alleato | no |
+| **Tiro Preciso** | sempre | niente −4 quando tiri contro un nemico impegnato in mischia con un alleato | no |
 | **Frecce +2** (20) | sempre | il bonus non si somma a quello dell'arco +3: vale il più alto, +3 | no |
 | **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** | no |
 | **Tiro Multiplo** | azione standard, solo entro 9 m | tre frecce con un tiro solo a **+15** (+21 entro 9 m, −6 per tre frecce), ognuna 1d8+7 | no |
 | **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +26, +27 col +1 dei nani; nel gesto Combattere resta +26; 1d8+12), giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | no |
-| **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora | no |
-| **Capacità del Cragtop Archer** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | no |
+| **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare per l'occultamento; la copertura conta ancora | no |
+| **Capacità dell'Esploratrice dei Picchi** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | no |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | no: è per l'avvistamento |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | no |
@@ -223,7 +223,7 @@
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Harbek — il chierico di 12° livello
 
@@ -234,8 +234,8 @@ Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
 dominio (Protezione e Terra). CD del tiro salvezza
 **16 + livello** dell'incantesimo. Gli attacchi di contatto in mischia
 (*Ferire*, le cure su un non morto) si tirano a **+11**. Il talento
-Incantesimi Potenziati fa +50% a tutti i dadi, ma occupa uno spazio di due
-livelli più alto: si può fare solo con incantesimi fino al 4°.
+Incantesimi Potenziati aumenta del 50% il risultato di tutti i dadi, ma occupa uno spazio di due
+livelli più alto: si può usare solo con incantesimi fino al 4°.
 I conti qui sotto stanno in questi slot e non oltre.
 
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
@@ -274,7 +274,7 @@ I conti qui sotto stanno in questi slot e non oltre.
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+11 (livello di chierico 9, Car +2) | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Nala — il canto e la lama
 
@@ -289,7 +289,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | **Affascinare** (musica) | un uso, fino a 3 creature che ti sentono entro 27 m | restano fermi ad ascoltarti finché canti, al massimo 8 round; il TS Volontà ha come CD il risultato della tua prova di Intrattenere (d20 + 16) | nell'inganno dell'avanguardia, CD **18** |
 | **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+1d6** danni (in media 3,5) | no |
 | **Pugnali da Lancio +1** (8) | azione standard, gittata 3 m per incremento | **+14** a colpire, 1d4+3; con il furtivo +1d6 | no |
-| ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+6 m** di velocità (12 m in tutto: al massimo il doppio della velocità normale) | **+1** ai tuoi reparti per il giorno |
+| ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+9 m** di velocità (al massimo il doppio della velocità normale: un nano a 6 m arriva a 12 m) | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 54 m | tira 1d20+8 contro 11 + livello dell'incantatore nemico | no |
 | ***Immagine Maggiore*** (3°) | fino a 216 m, finché ti concentri e 3 round dopo | come l'immagine silenziosa, con in più suoni, odori e calore; sparisce se la colpiscono, a meno che tu non la faccia reagire (TS Volontà CD 17 per chi la tocca) | no |
 | ***Invisibilità*** (2°) | tocco, dura 8 minuti | una creatura invisibile finché chi la porta non attacca; per quattro compagni servono quattro incantesimi di 2° | no |
@@ -302,12 +302,12 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | ***Identificare*** (1°) | un'ora, consuma la perla da 100 mo | dice cosa fa un oggetto magico | no |
 | Trucchetti | 3 al giorno | *Suono Fantasma*, *Prestidigitazione*, *Mano Magica*, *Messaggio*, *Lettura del Magico*, *Individuazione del Magico* | no |
 | **Controcanto** | un uso di musica | tu e gli alleati entro 9 m, contro un effetto sonoro o che dipende dal linguaggio, potete usare la tua prova di Intrattenere (d20 + 16) al posto del TS, se è più alta | no |
-| **Ispirare Competenza** | un uso di musica | un alleato entro 9 m che ti vede e ti sente ha **+2** a una abilità a scelta finché canti, al massimo 2 minuti; non su di te | no |
+| **Ispirare Competenza** | un uso di musica | un alleato entro 9 m che ti vede e ti sente ha **+2** a un'abilità a scelta finché canti, al massimo 2 minuti; non su di te | no |
 | **Mobilità** | sempre | **+4** alla CA contro gli attacchi di opportunità che provochi muovendoti | no |
 | **Spia Maestra** | sempre | per te contano già i numeri della riga Abilità | no |
 | **L'inganno** (libretto della battaglia) | nell'avanguardia, un gesto | *immagine silenziosa* o *affascinare* sul reparto nemico davanti alla tua squadra: se fallisce il TS, per quel round non tira il bianco | sì, solo nell'avanguardia |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Ragnhild — la maga invocatrice di 13° livello
 
@@ -342,7 +342,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | ***Pelle di Pietra*** (4°) | tocco, dura 130 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 130 danni. Serve polvere di diamante da 250 mo, che hai nell'equipaggiamento | no |
 | ***Porta Dimensionale*** (4°) | fino a 276 m | ti sposti all'istante, con fino a 4 compagni che tocchi | no |
 | ***Scrutare*** (4°) | un'ora di rituale | vedi e senti una persona lontana (TS Volontà CD 21); serve lo specchio d'argento da 1.000 mo, che hai nell'equipaggiamento | no |
-| ***Dardo Incantato*** massimizzato (4°) | fino a 69 m | 5 dardi che non sbagliano, **5 danni** l'uno: **25** in tutto | no |
+| ***Dardo Incantato*** massimizzato (4°) | fino a 69 m | 5 dardi che vanno sempre a segno, **5 danni** l'uno: **25** in tutto | no |
 | ***Palla di Fuoco*** (3°, ×2) | fino a 276 m | **10d6** in 6 m di raggio (in media 35; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
 | ***Fulmine*** (3°) | linea di 36 m | **10d6** di elettricità (TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
 | ***Dissolvi Magie*** (3°) | fino a 69 m | tira 1d20+10 contro 11 + livello dell'incantatore nemico | no |
@@ -356,18 +356,18 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | ***Individuazione dei Pensieri*** (2°) | cono di 18 m, finché ti concentri | senti i pensieri di chi è davanti a te (TS Volontà CD 19) | no |
 | ***Vedere Invisibilità*** (2°) | su di te, dura 130 minuti | vedi le creature invisibili ed eteree | no |
 | ***Frantumare*** (2°) | fino a 16,5 m | spezza gli oggetti fragili in 1,5 m di raggio; contro una creatura di cristallo **10d6** (TS Tempra CD 21, metà) | no |
-| ***Dardo Incantato*** (1°, ×2) | fino a 69 m | 5 dardi che non sbagliano, **1d4+1** l'uno | no |
+| ***Dardo Incantato*** (1°, ×2) | fino a 69 m | 5 dardi che vanno sempre a segno, **1d4+1** l'uno | no |
 | ***Scudo*** (1°) | su di te, dura 13 minuti | **+4** alla CA (CA 22), e i *dardi incantati* non ti toccano | no |
 | ***Armatura Magica*** (1°) | tocco, dura 13 ore | +4 alla CA per chi non ha armatura; non si somma ai tuoi bracciali | no |
 | ***Mani Brucianti*** (1°) | cono di 4,5 m | **5d4** di fuoco (in media 12,5; TS Riflessi CD 20, metà) | no |
 | ***Identificare*** (1°) | un'ora | dice cosa fa un oggetto magico; serve una perla da 100 mo, che hai nell'equipaggiamento | no |
 | ***Comprensione dei Linguaggi*** (1°) | su di te, dura 130 minuti | capisci ogni lingua parlata e scritta | no |
-| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3) ×2, *Prestidigitazione* | no |
+| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3), *Prestidigitazione*, *Fiotto Acido* (1d3) | no |
 | ***Bastone del Fuoco*** (50 cariche) | quando gli spazi finiscono | *mani brucianti* (1 carica, **5d4**, CD 20), *palla di fuoco* **10d6**, CD 22 (1 carica), *muro di fuoco* (2 cariche) | la *palla di fuoco* vale come gesto Incantesimo |
 | **Perla del Potere** | una volta al giorno | ti ridà un incantesimo di 3° già lanciato | no |
 | **Pergamene** (2) e **pozioni** (3) | — | 2 *palle di fuoco ritardate*: **13d6** di fuoco, TS Riflessi CD 20; 3 *cure ferite moderate*, **2d8+3** | — |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Yrsa — lo stendardo e l'ascia
 
@@ -380,11 +380,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia (12 della sfida, 6 del bonus della classe preferita), e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
 | **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
 | **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla DMC, +4 se chi tenta la manovra è più grande di te e dell'alleato) | no: dura meno di un round di battaglia |
-| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m dai, a scelta, **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
+| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m, te compresa, dai, a scelta, **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
 | **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | no |
 | **Carica del Cavaliere, Carica Possente** | solo in sella | sulle mura non si usano | no |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
 ---
 
@@ -456,7 +456,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > dei corpi nuovi sono nella Scena 13-bis.
 
 
-> **Nota DM (non da dare)**
+> **Nota per il DM: da non dare ai giocatori**
 > - **Cosa NON dire.** Che i Rumbling Stones arrivano al Cuore della Montagna
 >   e trovano quello che i pregen lasciano: chi è vivo, le difese, i comandanti
 >   nemici stanchi. La sera del salto non si dice che cosa trovano i PG dopo
@@ -555,8 +555,8 @@ Ferry, caduti accanto a Thorik nell'Arco 00. Fonte:
 
 Versione giocatore della **MAPPA 2 / Fortezza** (master:
 `Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` MAPPA 2A, e
-`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`). **Da stampare privando
-la mappa DM di**: il tunnel segreto dei Passaggi Antichi (statua del re
+`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`). **Prima di stampare, togliere
+dalla mappa del DM**: il tunnel segreto dei Passaggi Antichi (statua del re
 spingibile — MAPPA 3X), le posizioni delle imboscate Bugbear (MAPPA
 3Z), e ogni annotazione tattica nemica.
 
