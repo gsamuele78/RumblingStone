@@ -3,8 +3,9 @@
 <!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Yrsa, Harbek, Dara, Nala), dopo la scaramuccia (ARC08-05) o anche senza averla giocata. Una copia a testa; i due fogli in fondo e la pagina del duello si stampano una volta sola. Le mosse del nemico stanno in ARC08-09, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, dette con altre parole: attacco = AU, difesa = DU, soldati = PFU, assalto = 22 + AU. Le regole di prova sono elencate in ARC08-09 §7. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
-campagna, e alla fine gli eroi tornano interi. Per giocare bastano questo
-foglio, le due mappe e la carta del vostro eroe.
+campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, le due mappe e i segnalini da ritagliare (le ultime tre pagine),
+una matita e un dado rosso e uno bianco da venti facce a testa, un dado da quattro facce per
+settore e un dado da venti facce per il DM.
 
 ## La situazione
 
@@ -66,7 +67,7 @@ se la carta ne dice un altro, vale questo foglio.
    l'esagono del suo eroe. I quadrati non si spostano mai.
 3. Il DM mette un cerchio davanti a ogni quadrato: sono i **Fanti**, reparti di
    mercenari. Accanto a ognuno scrive a matita **11**: sono i mercenari che ha.
-4. Ogni settore prende il suo foglio, che sta in fondo a queste pagine, una matita e un
+4. Ogni settore prende il suo foglio («Il foglio del Mulino» o «Il foglio del Granaio»), una matita e un
    dado da quattro facce. Ognuno prende un dado **rosso** e uno **bianco** da venti facce.
 
 ```
@@ -96,11 +97,11 @@ non li finirete.
 
 ## I due dadi
 
-Tirate sempre voi, sia per colpire sia per difendervi: **tirate il dado, sommate i
-vostri numeri, guardate se arrivate a un altro numero**. Nella battaglia l'1 e il 20
+Tirate voi, sia per colpire sia per difendervi; il DM tira solo quando deve resistere il
+nemico. Si fa sempre così: **tirate il dado, sommate il numero scritto, guardate se arrivate a un altro numero**. Nella battaglia l'1 e il 20
 sul dado non hanno niente di speciale.
 
-**Il dado rosso colpisce.** Rosso + il vostro attacco. Dovete arrivare alla
+**Il dado rosso colpisce.** Rosso + il numero del vostro ordine (più il morale), o del vostro eroe. Dovete arrivare alla
 **difesa** dei mercenari, che vi dice il DM. I Fanti hanno difesa **20**.
 
 | Il totale del rosso | Quanti mercenari cadono |
@@ -110,7 +111,7 @@ sul dado non hanno niente di speciale.
 | la supera di 5, 6, 7, 8 o 9 | **2** |
 | la supera di 10 o più | **3** |
 
-**Il dado bianco difende.** Bianco + la vostra difesa. Dovete arrivare
+**Il dado bianco difende.** Bianco + il numero del vostro ordine, più il morale. Dovete arrivare
 all'**assalto** dei mercenari, che vi dice il DM. I Fanti hanno assalto **30**.
 
 | Il totale del bianco | Quanti soldati perdete |
@@ -121,15 +122,14 @@ all'**assalto** dei mercenari, che vi dice il DM. I Fanti hanno assalto **30**.
 | resta sotto di 11 o più | **3**, e il vostro eroe è **ferito** |
 
 **Il morale** si somma a tutti i dadi dei reparti, rossi e bianchi. Cominciate con
-morale **2**: finché resta 2, ogni reparto ha +2. Può salire oltre, e vi serve da
-scorta, ma ai dadi dà **al massimo +2**. Se scende sotto zero si toglie, **al massimo
-−2**. Agli eroi non cambia niente.
+morale **2**: finché resta 2, ogni reparto ha +2. Ai dadi si somma **al massimo +2**: quello che sta sopra è di scorta.
+Se il morale è sotto zero si toglie dai dadi, **al massimo −2**. Agli eroi non cambia niente.
 
 | Che cosa succede | Il morale |
 |---|---|
 | un vostro reparto resta senza soldati | −1 |
 | un settore cade | −2 |
-| un'urgenza va male | −2, subito |
+| un'urgenza va male | −2, subito: vale già in questo round |
 | il capitano dei mercenari perde il duello | +2 |
 
 ## Le tacche: quando cade un settore
@@ -155,11 +155,13 @@ eroi passano nell'altro settore dal round dopo: lì possono solo Combattere o Co
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Non c'è niente da tenere segreto.
 3. **Dite e scrivete.** Ognuno scrive sul foglio l'ordine e il gesto. Poi non si cambia più.
 4. **I gesti.** Comincia il Mulino, poi il Granaio. Chi canta o comanda lo dice per primo.
-5. **I dadi rossi.** Uno per reparto, contro il cerchio di fronte.
+   Chi colpisce tira il suo dado rosso.
+5. **I dadi rossi.** Uno per reparto, lo tira il suo eroe, contro il cerchio di fronte.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un
    bianco contro il suo; se il suo è caduto, non tira.
-7. **Il conto.** Settore per settore: quanti sono caduti? Meno di 4, una tacca. Poi
-   aggiornate il morale, che vale dal round dopo.
+7. **Il conto.** Settore per settore: quanti sono caduti? Meno di 4, una tacca, salvo che
+   siano caduti tutti e due i cerchi. Poi aggiornate il morale per i reparti e i settori
+   persi: vale dal round dopo.
 
 ## L'ordine: che cosa fa il reparto
 
@@ -173,7 +175,7 @@ Ognuno dà l'ordine al suo, uno solo per round. A questi numeri aggiungete il mo
 
 ## Il gesto: che cosa fa l'eroe
 
-Uno solo per round. Vale nel vostro settore; solo Dara, col suo arco, può combattere
+Ogni eroe ne fa uno per round. Vale nel vostro settore; solo Dara, col suo arco, può combattere
 anche nell'altro.
 
 **Tutti:**
@@ -220,13 +222,14 @@ degli ordini, tutti insieme, decidete **chi ci va**.
 
 ## La sfida al capitano
 
-I mercenari hanno un capitano. Finché è in campo i suoi combattono meglio: i numeri
-che vi dice il DM ne tengono già conto. Quando arriva ve lo dice lui, e da quel
+I mercenari hanno un capitano. Finché è in campo dà +1 alla difesa e all'assalto dei
+suoi: i numeri che vi dice il DM ne tengono già conto. Quando arriva ve lo dice lui, e da quel
 momento lo potete sfidare.
 
-- Lo sfidate **una volta sola** in tutta la battaglia, prima di scrivere gli ordini,
+- Lo sfidate **una volta sola** in tutta la battaglia, entro il sesto round, mentre ne
+  parlate (passo 2),
   con **uno o due eroi**, di qualunque settore. Chi va perde il gesto di quel round.
-- Il duello si gioca subito, al passo 4, sull'altra mappa. In quel round il **Mulino non prende tacche**.
+- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**.
 - **Se lo vincete**, dal round dopo il capitano non c'è più e il morale è salito di 2.
 - **Se lo perdete**, il capitano resta in campo fino alla fine. Gli eroi tornano al
   loro posto, e quello che hanno subìto nel duello finisce lì.
@@ -236,8 +239,7 @@ momento lo potete sfidare.
 - **Il cerchio che dovevate colpire è già caduto in questo round.** Reparto o eroe,
   colpite l'altro cerchio del settore. Se sono caduti tutti e due, non si tira.
 - **Fate cadere più mercenari di quanti ne ha il cerchio.** Contano solo quelli che c'erano.
-- **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi gli passa. Nel
-  duello la ferita non conta.
+- **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi la ferita passa, anche se ha fatto altro. Nel duello non conta.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altro reparto del
   settore tira un bianco per ogni cerchio ancora in piedi. L'eroe rimasto senza
   reparto continua a fare il suo gesto.
@@ -315,11 +317,12 @@ Ogni colpo fa **18** danni.
 
 **Avete quattro giri.** In un giro ognuno ha un turno, gli eroi e il capitano. Vincete
 se entro la fine del quarto lo abbattete o lo mandate via. Perdete se dopo il quarto è
-ancora lì, o se gli eroi che duellano sono tutti a terra.
+ancora lì, o se gli eroi che duellano sono tutti a terra. I suoi punti ferita li tiene il
+DM: è abbattuto quando arrivano a 0.
 
 **Si comincia.** Mettete gli esagoni sulle caselle segnate. Ognuno tira un dado da
 venti facce e somma la sua **iniziativa**: si gioca dal più alto al più basso, sempre
-nello stesso ordine. Chi è pari tira di nuovo il dado, senza sommare niente: il più alto va prima.
+nello stesso ordine. Se due pareggiano, tirano di nuovo il dado, senza sommare niente: il più alto va prima.
 
 **Per colpire** tirate il dado da venti, sommate il numero dell'attacco e arrivate
 alla difesa del capitano, che vi dice il DM. Qui il **20 colpisce sempre** e l'**1 manca sempre**.
@@ -335,19 +338,24 @@ cioè a quanti danni regge, è a terra.
 | **Carica** (non con l'arco) | fino al doppio, in linea retta | solo il primo, con +2 |
 | **Corsa** | fino al doppio | niente |
 | **Incantesimo** | fino al vostro movimento | niente: fate l'incantesimo |
-| **Mollare la fune** | niente | solo il primo |
+| **Mollare la fune** | niente | solo il primo attacco |
 
 Con ascia, martello e stocco si colpisce chi è in un quadretto accanto, anche in diagonale.
 Allontanarsi dal capitano non costa niente.
 
-**Il luogo.** Sulla mappa ci sono tre cose, e valgono per tutti, anche per il capitano:
+**Il luogo.** Sulla mappa ci sono quattro cose:
 
-- **Il canale gelato** taglia il campo da parte a parte: entrare in un suo quadretto conta
+Le prime tre valgono per tutti, anche per il capitano.
+
+- **Il canale gelato** (sulla mappa «ghiaccio») taglia il campo da parte a parte: entrare in un suo quadretto conta
   due, e non si può caricare attraversandolo.
 - **La pedana**, quella dove i carri si fermano a scaricare: salirci conta due, e da lassù si ha **+2**
   a ogni attacco contro chi sta sotto.
-- **Il carico appeso**, quattro sacchi in una rete, legati a un palo: chi è accanto al palo può
-  mollare la fune, **una volta** in tutto il duello.
+- **Il carico appeso**, quattro sacchi in una rete, tenuti su da una fune legata a un palo: chi è
+  accanto al palo può mollarla, **una volta** in tutto il duello, e il carico cade sui
+  quadretti segnati.
+- **Il carro**, dietro cui parte il capitano: finché sta lì, colpirlo con l'arco è più
+  difficile. La difesa giusta ve la dice il DM.
 
 Chi è nei quadretti segnati sotto il carico, amico o nemico, prende **24** danni e cade a
 terra. Finché è a terra, chi lo attacca ha **+4**. Nel suo turno si rialza: resta dov'è, o fa un passo, e ha
@@ -368,7 +376,7 @@ un attacco solo.
 **Harbek** ha due incantesimi, uno per turno, a qualunque distanza:
 
 - ***Colpo infuocato***: 42 danni, o 21 se il capitano resiste.
-- ***Barriera di lame***: 42 danni, o niente se il capitano la schiva.
+- ***Barriera di lame***: 42 danni, o niente se il capitano resiste.
 
 **Nala** ha ***suggestione***, due volte, entro 9 quadretti: convince il capitano che
 stasera non vale la pena. Se non resiste se ne va, e avete vinto.
@@ -413,7 +421,7 @@ round | caduti qui | ordine Yrsa | gesto Yrsa    | ordine Nala | gesto Nala
   4   |  □ □ □ □   | ___________ | _____________ | ___________ | _____________
   5   |  □ □ □ □   | ___________ | _____________ | ___________ | _____________
   6   |  □ □ □ □   | ___________ | _____________ | ___________ | _____________
-         meno di 4: una tacca
+         meno di 4: una tacca, salvo cerchi tutti caduti
 
 IL ROSSO, sulla difesa          IL BIANCO, sull'assalto
 più basso        nessuno        uguale o più alto    nessuna perdita
@@ -454,7 +462,7 @@ round | caduti qui | ordine Harbek | gesto Harbek  | ordine Dara | gesto Dara
   4   |  □ □ □ □   | _____________ | _____________ | ___________ | ___________
   5   |  □ □ □ □   | _____________ | _____________ | ___________ | ___________
   6   |  □ □ □ □   | _____________ | _____________ | ___________ | ___________
-         meno di 4: una tacca
+         meno di 4: una tacca, salvo cerchi tutti caduti
 
 IL ROSSO, sulla difesa          IL BIANCO, sull'assalto
 più basso        nessuno        uguale o più alto    nessuna perdita

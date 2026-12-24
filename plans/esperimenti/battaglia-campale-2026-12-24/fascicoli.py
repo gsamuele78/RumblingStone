@@ -3,6 +3,7 @@
 i disegni a trattini diventano i disegni veri e i fogli diventano tabelle.
 
     python3 fascicoli.py CARTELLA_MAPPE MOMENTI_PDF CARTELLA_USCITA
+    python3 fascicoli.py --media CARTELLA_MAPPE_MEDIA CARTELLA_USCITA
 """
 import re
 import shutil
@@ -145,6 +146,135 @@ def master():
                       "#pagebreak(weak: true)", "= Dopo la partita", resoconto])
 
 
+def foglio_settore(testo, nome):
+    """Il foglio di un settore della battaglia media, a pagina intera."""
+    b = re.search(r"```\n(.*?)\n```", sezione(testo, f"## Il foglio del {nome}"), re.S).group(1)
+    reparti = [n for n in re.findall(r"([A-Z][\w']*(?: di \w+)?)  +(?:□ ){5}□", b)]
+    ordini = re.findall(r"(?m)^(Colpire|Caricare|Tenere) +(rosso \+ \d+|non si tira) +(bianco \+ \d+) +(rosso \+ \d+|non si tira) +(bianco \+ \d+)", b)
+    gesti = re.search(r"GESTO(.*?)\n\nround", b, re.S).group(1)
+    voci = []
+    for r in gesti.strip().splitlines():
+        parti = re.split(r" {2,}", r.strip(), maxsplit=1)
+        if len(parti) == 2 and parti[0] in ("Yrsa", "Nala", "Harbek", "Dara", "tutti", "tutte"):
+            voci.append(parti)
+        else:
+            voci[-1][1] += " " + r.strip()
+    voci = [v for v in voci if "□" not in v[1]]   # le caselle da segnare stanno sotto la tabella
+    primo, secondo = ("Yrsa", "Nala") if nome == "Mulino" else ("Harbek", "Dara")
+    out = ["#set text(size: 11pt)\n#show table: set text(size: 10.5pt)\n", f"= Il foglio del {nome}\n",
+           f"*{primo} e {secondo}.* #h(4mm) *Tacche* #h(2mm) #caselle(3) #h(2mm) alla terza il settore cade\n"]
+    if nome == "Mulino":
+        out.append("*Morale*, per tutti: comincia da 2. Cancellate e riscrivete: #h(2mm) *2* #range(5).map(i => box(width: 12mm, height: 7mm, stroke: (bottom: 0.6pt))).join(h(3mm))\n")
+    else:
+        out.append("*Morale:* lo tiene il foglio del Mulino, e vale per tutti.\n")
+    out.append("Soldati, annerite chi cade. " + " #h(6mm) ".join(f"*{r}* #h(2mm) #range(6).map(i => q).join(h(1mm))" for r in reparti) + "\n")
+    out.append(f"#table(columns: (1fr, 1fr, 1fr, 1fr, 1fr), [*Ordine*], [*{reparti[0]}: rosso*], [*bianco*], [*{reparti[1]}: rosso*], [*bianco*], "
+               + " ".join("[" + "], [".join(o) + "]," for o in ordini) + ")\nA ogni dado dei reparti sommate il morale, da −2 a +2.\n")
+    out.append("#table(columns: (18mm, 1fr), [*Chi*], [*Gesto dell'eroe*], " + " ".join(f"[{a}], [{t}]," for a, t in voci) + ")\n")
+    if nome == "Mulino":
+        out.append("#q Nala ha cantato: da adesso +1 ai dadi dei due reparti.\n")
+    else:
+        out.append("*Harbek, una volta ciascuno:* #h(2mm) #q colpo infuocato #h(3mm) #q barriera di lame #h(3mm) #q cura #h(3mm) #q muro di pietra\n")
+    righe = " ".join(f"[*{r}*], [#range(4).map(i => q).join(h(0.8mm))], [], [], [], []," for r in range(1, 7))
+    out.append(f"#table(columns: (13mm, 24mm, 1fr, 1.3fr, 1fr, 1.3fr), rows: (auto, {', '.join(['12mm'] * 6)}), align: horizon, "
+               f"[*Round*], [*Caduti qui*], [*Ordine {primo}*], [*Gesto {primo}*], [*Ordine {secondo}*], [*Gesto {secondo}*], {righe})\n"
+               "Meno di 4 caduti nel settore: una tacca, salvo che siano caduti tutti e due i cerchi. Oltre 4 non serve segnare.\n")
+    out.append("#grid(columns: (1fr, 1fr), gutter: 6mm,\n"
+               "table(columns: (1fr, auto), [*Rosso, sulla difesa*], [*Mercenari*], [più basso], [nessuno], [da uguale a +4], [1], [+5 a +9], [2], [+10 o più], [3]),\n"
+               "table(columns: (1fr, auto), [*Bianco, sull'assalto*], [*Soldati persi*], [uguale o più alto], [nessuno], [più basso di 1-5], [1], [più basso di 6-10], [2], [11 o più], [3, eroe ferito]))\n")
+    out.append("Eroe ferito (nel prossimo round, −2 a Combattere):\n#riga\n")
+    return "#[\n" + "\n".join(out) + "\n]"
+
+
+def media_giocatori():
+    t = leggi("08")
+    corpo = t[: t.index("## Come si gioca il duello")].replace("# Il mulino e il granaio\n", "", 1)
+    prima = ("#table(columns: (1fr, 1fr, 1fr), [*Prima*], [*La Guardia, Yrsa*], [*I Veterani, Nala*], "
+             "[Mercenari davanti], [11], [11], [Soldati], [6], [6], [Chi attacca chi], [Guardia e Yrsa: il cerchio di sinistra], [Veterani: il cerchio di destra], [Gesto], [Combattere], [cantare: +1 ai due reparti])")
+    dopo = ("#table(columns: (1fr, 1fr, 1fr), [*Dopo*], [*La Guardia*], [*I Veterani*], [Mercenari davanti], [9], [10], [Soldati], [6], [5])\n\n"
+            "Sul foglio del Mulino, round 1: tre caselle annerite su quattro in «Caduti qui», *una tacca* su tre, un soldato annerito ai Veterani di Nala.")
+    mappa = ('#place(auto, float: true, scope: "parent", figure(image("tavolo.png", width: 100%), '
+             'caption: [Il tavolo pronto. Il mulino a sinistra, il granaio a destra.], supplement: none, numbering: none))')
+    testo = in_typst(corpo, [mappa, prima, dopo])
+    duello = "## Come si gioca il duello" + sezione(t, "## Come si gioca il duello", r"\n## Il foglio")[len("## Come si gioca il duello"):]
+    modulo = ("#table(columns: (16mm, 1fr, 34mm), rows: (auto, 12mm, 12mm), align: horizon, [*Chi*], [*Punti ferita*], [*Incantesimi*], "
+              "[], [], [#q colpo \\\n#q barriera], [], [], [#q #q suggestione])\n\nGiri: #q 1 #h(2mm) #q 2 #h(2mm) #q 3 #h(2mm) #q 4 #h(8mm) Ordine dei turni\n#riga")
+    duello = in_typst(duello.replace("## Come si gioca il duello", "", 1), [modulo])
+    dadi = sezione(t, "## I due dadi")
+    tabelle = re.findall(r"(?m)((?:^\|.*\|\n)+)", dadi)
+    voci = re.split(r"\n(?=- )", sezione(t, "## Se succede questo").split("\n", 1)[1].strip())
+    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Rosso + ordine (e morale) o eroe, contro la difesa.*\n\n"
+           + in_typst(tabelle[0], []) + "],\n[*Bianco + ordine e morale, contro l'assalto.*\n\n" + in_typst(tabelle[1], []) + "])\n\n"
+           + "*Alla fine del round*, settore per settore: meno di 4 mercenari caduti, una tacca, salvo che siano caduti tutti e due i cerchi. Alla terza il settore cade.\n\n"
+           + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n")
+    piena = lambda f: f'#pagebreak()\n#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{f}", width: 100%, height: 100%, fit: "contain")'
+    return "\n".join([
+        TESTA, "= Il mulino e il granaio", "#columns(2, gutter: 6mm)[", testo, "]",
+        "#pagebreak(weak: true)", "= Come si gioca il duello", "#columns(2, gutter: 6mm)[", duello, "]",
+        "#pagebreak(weak: true)", "#block(stroke: 1pt, inset: 10pt, width: 100%)[#[", pro, "]]",
+        "#pagebreak()", foglio_settore(t, "Mulino"), "#pagebreak()", foglio_settore(t, "Granaio"),
+        piena("battaglia.png"), piena("duello.png"),
+        '#pagebreak()\n#set page(flipped: false, margin: 0mm)\n#image("segnalini.png", width: 297mm)' if False else
+        '#pagebreak()\n#set page(flipped: true, margin: 0mm)\n#image("segnalini.png", width: 297mm)'])
+
+
+def media_master():
+    t = leggi("09")
+    t = t[t.index("# Il mulino"):]
+    t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `battaglia_media\.py` \(20\.000 partite per riga\):\s+manca ancora la prova al tavolo\.",
+               " Sono conti al computer: manca la prova al tavolo.", t)
+    t = re.sub(r"Conto a tavolino, `\[GENERATO\]` da `duello_capitano\.py` \(20\.000 duelli\s+per riga\), coi", "Conti al computer, coi", t)
+    for da, a in (("quattro copie di `ARC08-08`, senza le ultime tre pagine", "quattro copie delle pagine 1-4 del fascicolo dei giocatori (le regole e il duello), e due della pagina 5 (il promemoria)"),
+                  ("una copia sola delle ultime tre: il duello, il foglio del Mulino, quello del Granaio", "una copia delle pagine 6 e 7, i fogli del Mulino e del Granaio, su due fogli separati"),
+                  ("l'ultima pagina di `ARC08-07`, la parte sul mulino e il granaio: si compila alla fine", "questo fascicolo, solo per voi: l'ultima pagina si compila alla fine"),
+                  ("la mappa della battaglia e quella del duello, un A4 ciascuna", "le pagine 8 e 9, solo fronte e in orizzontale: la mappa della battaglia e quella del duello"),
+                  ("i segnalini da ritagliare:", "la pagina 10, solo fronte, i segnalini da ritagliare:"),
+                  ("Poi compilate insieme la seconda parte di `ARC08-07`", "Poi compilate insieme la pagina «Dopo la battaglia»"),
+                  ("`ARC08-08`", "il fascicolo dei giocatori"), ("in il fascicolo", "nel fascicolo"), ("di il fascicolo", "del fascicolo")):
+        t, n = re.subn(r"\s+".join(map(re.escape, da.split())), a, t)
+        assert n or " il fascicolo" in da, da
+    annota = ("#table(columns: (1fr, 9mm, 9mm, 9mm, 9mm, 9mm, 9mm), rows: 9mm, [], [*R1*], [*R2*], [*R3*], [*R4*], [*R5*], [*R6*], "
+              + " ".join(f"[{r}]," + " []," * 6 for r in ("Minuti", "Caduti Mulino", "Caduti Granaio", "Morale")) + ")\n"
+              + "\n".join(f"{r}\n#riga" for r in ("Urgenza: chi è andato", "Duello: a che round, chi, giri, esito, minuti", "Muro di pietra: a che round, è servito",
+                                                   "Regola cercata per più di 30 secondi, quale", "Il calcolo sbagliato più spesso", "Ho dovuto inventare una regola: quale", "Esito")))
+    testo = in_typst(t.replace("# Il mulino e il granaio: il foglio del DM\n", "", 1), [annota])
+    r = leggi("07")
+    r = r[r.index("## La battaglia media"):].split("\n", 1)[1]
+    r = r.replace("Si compila come la prima parte, sugli appunti di `ARC08-09` §6.", "Si compila subito dopo la battaglia, con quello che avete annotato.")
+    esito = ("Data #box(width: 35mm, stroke: (bottom: 0.5pt)) #h(3mm) Esito: #q vinta #q mezza vittoria #q persa\n\n"
+             "Tacche alla fine: Mulino #q #q #q #h(4mm) Granaio #q #q #q #h(4mm) Minuti in tutto #box(width: 25mm, stroke: (bottom: 0.5pt))\n\n"
+             "Duello: #q non giocato #q vinto #q perso #h(4mm) Chi #box(width: 45mm, stroke: (bottom: 0.5pt)) round #box(width: 10mm, stroke: (bottom: 0.5pt)) giri #box(width: 10mm, stroke: (bottom: 0.5pt)) minuti #box(width: 10mm, stroke: (bottom: 0.5pt))")
+    regole = ("Morale di partenza 2: #q sì #q no. Perché\n#riga\nMuro di pietra e ispirare competenza: #q sì #q no. Perché\n#riga")
+    fine = in_typst(r, [esito, regole])
+    return "\n".join([TESTA, "= Il mulino e il granaio: il foglio del DM", "#columns(2, gutter: 6mm)[", testo, "]",
+                      "#pagebreak(weak: true)", "= Dopo la battaglia", fine])
+
+
+def scrivi(uscita, prefisso, immagini_in, sorgenti):
+    with tempfile.TemporaryDirectory() as cartella:
+        c = Path(cartella)
+        immagini_in(c)
+        uscita.mkdir(parents=True, exist_ok=True)
+        for nome, sorgente in sorgenti:
+            (c / f"{nome}.typ").write_text(sorgente)
+            pdf = uscita / f"{prefisso}-{nome}.pdf"
+            typst.compile(str(c / f"{nome}.typ"), output=str(pdf))
+            print(pdf.name, pymupdf.open(pdf).page_count, "pagine")
+
+
+def main_media(mappe, uscita):
+    mappe = Path(mappe)
+
+    def immagini(c):
+        for da, a in (("mappa-battaglia-A4", "battaglia"), ("mappa-duello-A4", "duello"), ("segnalini", "segnalini")):
+            pymupdf.open(mappe / f"{da}.pdf")[0].get_pixmap(dpi=300).save(c / f"{a}.png")
+        pagina = pymupdf.open(mappe / "mappa-battaglia-A4.pdf")[0]
+        r = pagina.rect
+        pagina.get_pixmap(dpi=300, clip=pymupdf.Rect(0, r.height * 0.17, r.width, r.height * 0.72)).save(c / "tavolo.png")
+
+    scrivi(Path(uscita), "battaglia-media", immagini, (("giocatori", media_giocatori()), ("master", media_master())))
+
+
 def main(mappe, momenti, uscita):
     mappe, uscita = Path(mappe), Path(uscita)
     with tempfile.TemporaryDirectory() as cartella:
@@ -164,4 +294,7 @@ def main(mappe, momenti, uscita):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1] == "--media":
+        main_media(*sys.argv[2:4])
+    else:
+        main(*sys.argv[1:4])
