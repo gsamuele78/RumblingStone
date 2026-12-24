@@ -67,13 +67,15 @@
         "APPENDICE A — STATISTICHE",
         "senza-immagini:APPENDICE B — MAPPE",
         "inserisci:homebrew/mappe-in-scena/indice.md"
-      ]
+      ],
+      "ruolo": "gioco"
     },
     {
       "title": "Registro perdite (foglio del DM)",
       "file": "../ARC08-03-REGISTRO-PERDITE.md",
       "tag": "dm",
-      "quando": "al tavolo, durante la campale"
+      "quando": "al tavolo, durante la campale",
+      "ruolo": "riferimento"
     }
   ],
   "schede": "prima-volta",

@@ -43,7 +43,8 @@
         "testa:Tattiche dei comandanti, round per round",
         "testa:SCENA 3 — La notte del Giorno 1"
       ],
-      "quando": "la serata 2: l'assedio e la ritirata"
+      "quando": "la serata 2: l'assedio e la ritirata",
+      "ruolo": "gioco"
     },
     {
       "title": "Giorno 2, la breccia",
@@ -51,7 +52,8 @@
       "tag": "dm",
       "sezioni": [
         "§4 — GIORNO 2"
-      ]
+      ],
+      "ruolo": "gioco"
     },
     {
       "title": "Giorno 3 e la ritirata",
@@ -72,7 +74,8 @@
         "inserisci:homebrew/mappe-in-scena/h3-1.md",
         "testa:SCENA 7 — La ritirata, sulla H3-1",
         "inserisci:homebrew/mappe-in-scena/h3-1-legenda.md"
-      ]
+      ],
+      "ruolo": "gioco"
     },
     {
       "title": "Nei tunnel e alla porta di mithral",
@@ -87,7 +90,8 @@
         "inserisci:homebrew/mappe-in-scena/3z-legenda.md",
         "testa:Scalare lo scontro@4",
         "testa:SCENA 9 — La porta di mithral"
-      ]
+      ],
+      "ruolo": "gioco"
     },
     {
       "title": "Esiti, appendici e mappe",
@@ -102,13 +106,15 @@
         "APPENDICE A — STATISTICHE",
         "senza-immagini:APPENDICE B — MAPPE",
         "inserisci:homebrew/mappe-in-scena/indice.md"
-      ]
+      ],
+      "ruolo": "riferimento"
     },
     {
       "title": "Registro perdite (foglio del DM)",
       "file": "../ARC08-03-REGISTRO-PERDITE.md",
       "tag": "dm",
-      "quando": "al tavolo, durante la campale"
+      "quando": "al tavolo, durante la campale",
+      "ruolo": "riferimento"
     }
   ],
   "schede": "prima-volta",
