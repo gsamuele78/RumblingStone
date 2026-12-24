@@ -73,8 +73,9 @@ stasera, però, sono tutti qui: se la carta ne dice un altro, vale questo foglio
 3. Sotto ogni quadrato mettete i due esagoni della coppia: a sinistra chi guida,
    a destra chi fa il gesto.
 4. Il DM mette sul ponte due cerchi col coltello: sono i **Tagliaborse**, due
-   reparti di briganti. Accanto a ognuno scrive a matita **11**: sono i briganti
-   che ha.
+   reparti di briganti. Nella casella bianca accanto a ognuno scrive a matita
+   **11**: sono i briganti che ha. Mette poi il cerchio con la mazza, i
+   **Mazzieri**, sul cerchio tratteggiato in strada: aspettano lì.
 5. Ogni coppia prende il suo foglio, che sta in fondo a queste pagine, una matita,
    un dado **rosso** e uno **bianco** da venti facce e un dado da quattro facce.
 
@@ -301,6 +302,8 @@ prima   Soldati  □ □ □ □ □ □ □      dopo   Soldati  ■ □ □ �
 
 <!-- nuova-pagina -->
 
+<!-- nuova-pagina -->
+
 ## Il foglio dei Veterani
 
 ```
@@ -340,6 +343,8 @@ da uguale a +4   1 brigante   più basso di 1-5     1 soldato
 
 Ferito (nel prossimo round, -2 a Combattere): ______________________
 ```
+
+<!-- nuova-pagina -->
 
 <!-- nuova-pagina -->
 

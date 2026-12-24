@@ -1,20 +1,22 @@
 # La scaramuccia al ponte: il foglio del DM
 
 > **Per chi**: il DM della battaglia di prova (6 gennaio). I giocatori hanno
-> `ARC08-05`; questo non lo leggono.
-> **Regole**: sono tutte in `ARC08-05`, e le parole sono le stesse. Leggetelo
+> il fascicolo dei giocatori; questo non lo leggono.
+> **Regole**: sono tutte nel fascicolo dei giocatori, e le parole sono le stesse. Leggetelo
 > prima di questo. Il libretto stasera resta chiuso.
 > **Fuori dal canone**: ponte, carro e banda sono inventati per la prova. Il
 > luogo non dice niente della battaglia vera, e nessun esito passa alla campagna.
 > **Stato**: proposta, manca la prova al tavolo.
 
+<!-- pagina: una-colonna -->
+
 ## 1. Prima della serata
 
 **Stampate:**
 
-- quattro copie di `ARC08-05`, senza le ultime due pagine;
-- una copia sola delle ultime due pagine: sono il foglio dei Veterani e quello dei
-  Balestrieri, uno per coppia;
+- quattro copie del fascicolo dei giocatori;
+- una copia in più delle sole pagine «Il foglio dei Veterani» e «Il foglio dei
+  Balestrieri», per scriverci: una per coppia;
 - la mappa del ponte e i segnalini da ritagliare: due quadrati di nani, tre
   cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni di
   eroi.
@@ -24,10 +26,10 @@ uno da quattro. Per voi uno da venti facce.
 
 **Al tavolo**, in quest'ordine:
 
-1. Fate mettere i segnalini come nel disegno di `ARC08-05`. Voi mettete due
+1. Fate mettere i segnalini come nel disegno del fascicolo dei giocatori. Voi mettete due
    Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
-2. Leggete il riquadro di `ARC08-05` e dite l'obiettivo: 18 briganti in quattro round.
+2. Leggete il riquadro del fascicolo dei giocatori e dite l'obiettivo: 18 briganti in quattro round.
 3. Fate leggere a uno di voi, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
    mentre legge. Poi rimettete tutto com'era.
 
@@ -75,7 +77,7 @@ arrotondando in giù: 5 diventano 2.
 
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
 briganti, i 18 che bastano per farli scappare, i nani a 7 e 5 soldati, l'eroe
-ferito che non subisce danni. Sull'ultima il foglio dei resoconti, `ARC08-07`, ha
+ferito che non subisce danni. Sull'ultima il foglio dei resoconti ha
 una domanda a fine partita.
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
@@ -94,7 +96,7 @@ Il cerchio rimasto resta dov'è, coi briganti che ha.
 ### Round 1 · Provano
 
 Due Tagliaborse: difesa **20**, assalto **30**. Seguite i sette passi di
-`ARC08-05` ad alta voce, uno per volta, senza fretta: chi capisce questo round ha
+fascicolo dei giocatori ad alta voce, uno per volta, senza fretta: chi capisce questo round ha
 capito il gioco.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -182,4 +184,6 @@ solo.
 2. Il momento in cui ti sei annoiato. «Mai» va bene.
 3. Una regola che non hai capito e hai fatto finta di sì.
 
-Poi compilate insieme `ARC08-07`, il foglio dei resoconti.
+Poi compilate insieme il foglio dei resoconti.
+
+<!-- /pagina -->
