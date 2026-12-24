@@ -3025,7 +3025,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **Scheda 2: DARA OCCHIOLESTO, Morte dai Picchi (Ranger/Esploratrice)**
 *   **Ruolo:** Cecchino, scout, cacciatrice di élite.
-*   **Statistiche Chiave:** PF 102, CA 21, Attacco Arco +20/+15/+10 (1d8+6/x3)
+*   **Statistiche Chiave:** PF 102, CA 20, Attacco Arco +20/+15/+10 (1d8+6/x3)
 *   **Abilità Principali:**
     *   **Nemico Prescelto:** +6 a colpire e ai danni contro gli Orchi, +4 contro i Giganti, +2 contro i Draghi.
     *   **Munizioni Speciali:** Usa le frecce anatema/ricercanti contro i bersagli giusti.
