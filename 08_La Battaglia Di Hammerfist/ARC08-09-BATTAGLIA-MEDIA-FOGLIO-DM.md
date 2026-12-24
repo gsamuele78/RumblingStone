@@ -14,6 +14,7 @@
 
 - quattro copie di `ARC08-08`, senza le ultime tre pagine;
 - una copia sola delle ultime tre: il duello, il foglio del Mulino, quello del Granaio;
+- l'ultima pagina di `ARC08-07`, la parte sul mulino e il granaio: si compila alla fine;
 - la mappa della battaglia e quella del duello, un A4 ciascuna;
 - i segnalini da ritagliare: quattro quadrati di nani, quattro cerchi di Fanti, quattro
   di Picchieri, il capitano, quattro esagoni di eroi.
@@ -171,7 +172,9 @@ due sono alla stessa distanza, sceglie quello con meno punti ferita.
 - È da 6 a 9: carica, un attacco a **+21**.
 - È più lontano: corre di 8 quadretti e non attacca.
 
-I suoi dadi li tirano i giocatori che non duellano.
+I suoi dadi li tirano i giocatori che non duellano, un attacco a testa. I suoi numeri li hanno
+solo in questa tabella: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
+il primo colpo mette a terra l'eroe, il secondo non si tira.
 
 **Quando deve resistere** tirate voi un dado da venti, senza sommare niente:
 
@@ -259,7 +262,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Il morale comincia da **2** | si parte da quello che decide la campagna |
 | ***Muro di pietra*** di Harbek: una volta, il suo settore non prende tacche in quel round | non è un gesto |
 | ***Ispirare competenza***: Nala basta da sola dove servono due eroi | non è un gesto |
-| Tacca sotto i **4** caduti per settore, due per ogni eroe che lo difende; niente tacca se sono caduti tutti i cerchi | sotto i 2 |
+| Tacca sotto i **4** caduti per settore, sempre, anche quando l'altro settore è caduto; niente tacca se sono caduti tutti i cerchi | sotto i 2 |
 | L'urgenza mancata toglie **2** di morale | toglie 1 |
 | Ogni reparto ha **6** soldati | da 9 a 12 |
 | Il canto e gli incantesimi di Harbek valgono solo nel loro settore | |
@@ -267,7 +270,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Il duello finisce in quattro giri, e il capitano va battuto fino in fondo | un comandante fugge sotto metà dei punti ferita |
 | Nel duello: danni fissi, niente colpi critici, niente attacchi gratuiti a chi si allontana, la carica non abbassa la difesa | le regole intere |
 | Harbek comincia il duello col *potere divino* già addosso; Yrsa non usa la Sfida | |
-| L'eroe ferito prende solo il −2, e quello che subisce nel duello finisce lì | 3d6 danni e −2 |
+| L'eroe ferito prende solo il −2 a Combattere, che nel duello non conta; quello che subisce nel duello finisce lì | 3d6 danni e −2 |
 
 Dara qui ha **+20** a Combattere, come nel libretto. Nella scaramuccia aveva +22, perché c'era
 dentro *grazia del gatto*: se ve lo chiedono, stasera non ce l'ha.

@@ -72,3 +72,14 @@ def test_il_duello_una_volta_sola_e_vinto_da_due_di_morale():
     assert p.duello is True and p.capitano == "cacciato" and p.morale == 4
     p.round(5)
     assert p.duello is True and p.morale == 4
+
+
+def test_chi_va_all_urgenza_non_sfida_nello_stesso_round():
+    p = partita(pol=0, urgenza=4)
+    p.r.sample = lambda *a: list(B.EROI[:3])
+    p.r.random = lambda: 0.0  # la sfida parte appena c'e' qualcuno libero
+    visti = []
+    p.chi_sfida = lambda liberi: visti.append(list(liberi)) or liberi[0]
+    p.bene = lambda: False
+    p.round(4)
+    assert visti == [["Nala"]]

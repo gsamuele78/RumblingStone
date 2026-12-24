@@ -140,6 +140,8 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 - Sono **4 o più**, o i cerchi davanti al settore sono caduti tutti e due: non succede niente.
 - Sono **meno di 4**: i mercenari guadagnano terreno, e quel settore prende **una tacca**.
 
+Il numero è sempre 4, anche quando l'altro settore è caduto e gli eroi sono tutti lì.
+
 Alla **terza tacca** il settore cade. Cade anche se tutti e due i suoi reparti
 restano senza soldati. I reparti che ci sono ancora si ritirano e non giocano più. Gli
 eroi passano nell'altro settore dal round dopo: lì possono solo Combattere o Comandare.
@@ -213,7 +215,7 @@ degli ordini, tutti insieme, decidete **chi ci va**.
 
 - Servono **due eroi**, di qualunque settore. Oppure **Nala da sola**, che usa
   *ispirare competenza* e fa lavorare insieme la gente del posto.
-- Chi va **perde il gesto** di quel round. Il suo reparto combatte lo stesso.
+- Chi va **perde il gesto** di quel round, e in quel round non può sfidare il capitano. Il suo reparto combatte lo stesso.
 - Se ci va chi serve, l'urgenza riesce: non si tira niente. Se no il morale scende di 2, subito.
 
 ## La sfida al capitano
@@ -234,7 +236,8 @@ momento lo potete sfidare.
 - **Il cerchio che dovevate colpire è già caduto in questo round.** Reparto o eroe,
   colpite l'altro cerchio del settore. Se sono caduti tutti e due, non si tira.
 - **Fate cadere più mercenari di quanti ne ha il cerchio.** Contano solo quelli che c'erano.
-- **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi gli passa.
+- **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi gli passa. Nel
+  duello la ferita non conta.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altro reparto del
   settore tira un bianco per ogni cerchio ancora in piedi. L'eroe rimasto senza
   reparto continua a fare il suo gesto.
@@ -305,7 +308,10 @@ Mulino prende la sua **prima tacca**. Il morale resta 2.
 
 Serve la mappa del duello, coi quadretti. Un quadretto è un metro e mezzo; in
 diagonale vale uno lo stesso. Il DM muove il capitano. **Chi non duella tira i dadi del
-capitano**, un attacco a testa.
+capitano.** A ogni suo turno il DM dice contro chi va, se attacca una volta, due o
+nessuna, e che numero sommare. Gli attacchi di un turno sono contro lo stesso eroe: ne
+tira uno a testa chi non duella, e deve arrivare alla **difesa** dell'eroe scritta qui sotto.
+Ogni colpo fa **18** danni.
 
 **Avete quattro giri.** In un giro ognuno ha un turno, gli eroi e il capitano. Vincete
 se entro la fine del quarto lo abbattete o lo mandate via. Perdete se dopo il quarto è
@@ -313,7 +319,7 @@ ancora lì, o se gli eroi che duellano sono tutti a terra.
 
 **Si comincia.** Mettete gli esagoni sulle caselle segnate. Ognuno tira un dado da
 venti facce e somma la sua **iniziativa**: si gioca dal più alto al più basso, sempre
-nello stesso ordine.
+nello stesso ordine. Chi è pari tira di nuovo il dado, senza sommare niente: il più alto va prima.
 
 **Per colpire** tirate il dado da venti, sommate il numero dell'attacco e arrivate
 alla difesa del capitano, che vi dice il DM. Qui il **20 colpisce sempre** e l'**1 manca sempre**.

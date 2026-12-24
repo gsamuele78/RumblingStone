@@ -143,7 +143,7 @@ gioca il duello coi quadretti e viene da
 
 Il duello, da soli: Yrsa 62, Harbek 75, Dara 75, Nala 64. In coppia da 89 a 100.
 Con la soglia del libretto per la tacca (2) la battaglia si vince il 99% delle volte:
-nella prova è 4, due per ogni eroe del settore. Con la Sfida di Yrsa, o se il
+nella prova è 4, sempre. Con la Sfida di Yrsa, o se il
 capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
 
 Limiti: chi gioca «bene» guarda un round solo; il duello è su una linea, e gli eroi
