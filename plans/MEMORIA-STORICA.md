@@ -7380,3 +7380,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il Visto si scrive con `piano_ripresa.py --visto` e cita la #604, che ha fatto il lavoro: l'automazione al merge citerebbe la #717 e aprirebbe una seconda PR. Il corpo dice «Chiude: sì» come nelle PR del bot. Il criterio sulla #604 passa da `grep -qx true`, perché `gh api` da solo esce 0 anche quando risponde `false`.
 - **Verifica:** `stato_compito.py calcola R-020 --esegui` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 285 punti; `pytest scripts/tests/test_agenti.py` passa.
 - **Questioni aperte:** nel ramo C restano aperti R-021, R-115, R-116, R-118 e, finché non entrano #718 e #715, R-144 e R-152. Resta senza nodo il banco più grande su haiku a medium per `autore-prosa-gioco` e `autore-master`. La PR è rimasta ferma dal 9/12.
+
+### MS-0596 · 2026-12-24 · R-359: i numeri di una scheda non si leggono dalle righe di storia
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0111
+- **Nodo:** R-359
+- **Temi:** lettore schede dmcore testo senza_storia statblock Boost log Benchmark era storico derive_statblocks impronta_creature Dara
+- **Origine:** la questione aperta di MS-0593.
+- **Testo:** `dmcore.testo.senza_storia` toglie, tenendo i numeri di riga, le righe «Boost log», «Benchmark», «changelog», «era:» e i blocchi `storico`; la usano `estrai`, il lettore delle creature, `derive_statblocks`, `validate_bestiario`, `verifica_scheda` (un solo lettore di file, `_leggi`) e i recinti dei master. «era:» si toglie come voce d'elenco, o in testa a un blocco come «era:» / «era (…):»: a capo di un paragrafo è prosa in uso. La fonte più grossa di numeri vecchi erano le righe «era:», più dei Boost log. Fonti citate e template dichiarati si leggono ancora dal file com'è.
+- **Decisioni:** nei dossier `[RIMANDO]` che scrivevano numeri solo nella storia non si copia niente (ADR-0021): i numeri stanno nel file d'arco. Nessun numero di scheda cambia.
+- **Misura:** `verifica_scheda --json` (Bestiario e stand-alone), `conformita_statblocchi`, `validate_bestiario` (anche `--rules`) ed `extract_statblocks --check` escono identici. `derive_statblocks` passa da 6 a 3 proposte e il cambio viene dal codice: Orion, Signore Ventolesto e zog-tar nascevano da righe di storia, e Dara passa fra i «fermi»; la fotografia è rigenerata. `impronta_creature`: 120 chiavi (58 lunghezze di `senza_note`, 62 derivazioni di schede senza blocco). Nei master d'arco `estrai` e `talenti` cambiano in DEF-3, regia di ARC-07, ARC08-02, errata di ARC08, Torneo, Sabotaggio e Upscale, tutti per righe di storia tolte. Su Varis l'attacco atteso passa da 9 a 7 (scritto 7); CA di xilthra-velssin da 24 a 30 e di dauth-commander da 26 a 28, come nel blocco.
+- **Dossier senza più numeri letti:** Dara, Borin Giuraferro, Capitano Lunapiena, Dana Forgiapietra, Harbek Runaforte, Nala Cantapietre, Orion, Re Thorek, Signore Ventolesto, Fauci di Palude, Gorthak, e il `pf-dado` di duergar-scala-di-ossa. Il dossier di Dara non scrive la CA.
+- **Questioni aperte:** il riepilogo «Scheda 2: DARA» di `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` (riga 3026) scrive CA 21 contro 20 di `ARC08-02` §3; `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`. Restano letti: una riga di storia senza una delle sue etichette, «era:» a capo di un paragrafo senza riga vuota, e una tabella di soli valori di prima sotto un titolo che non dice «Boost log» o «Benchmark».

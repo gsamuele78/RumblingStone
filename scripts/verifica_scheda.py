@@ -89,11 +89,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import verifica_talenti as VT  # noqa: E402
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import bonus as B  # noqa: E402
+from dmcore.testo import senza_storia  # noqa: E402
 
 #: campo di conformita_statblocchi → riga della scheda dove cercarlo
 ETICHETTE = {"BAB": ("bab", "base attack"), "lotta": ("lotta", "grapple", "bmc"),
              "Temp": ("temp", "fort"), "Rifl": ("rifl", "ref"), "Vol": ("vol", "will"),
              "pf": ("pf", "hp"), "iniziativa": ("iniz", "init"), "attacco": ("attacc", "attack", "melee", "mischia")}
+
+
+def _leggi(p: Path) -> str:
+    """La scheda senza la storia, con le stesse righe (R-359): da qui passa ogni conto."""
+    return senza_storia(p.read_text(encoding="utf-8", errors="replace"))
 
 
 def _riga(testo: str, campo: str) -> "int | None":
@@ -453,7 +459,7 @@ def _scheda_per_scheda(p: Path, giudica) -> "tuple[list[dict], list[dict]]":
     che precedono il pezzo nel file; `dal_nome` le parole del nome del file che
     aiutano a riconoscere la razza (vuote in un master, dove il nome del file
     non dice di chi è la scheda)."""
-    intero = p.read_text(encoding="utf-8", errors="replace")
+    intero = _leggi(p)
     righe = intero.split("\n")
     blocchi = _blocchi_dei_dati(p, intero)
     if blocchi is None:
@@ -838,7 +844,7 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
     in un dominio), `incantesimo.livello` (è scritto a un livello più basso del
     suo; più alto si accetta, è uno slot superiore o un talento di metamagia).
     Un nome che le liste non hanno (manuali, nomi propri) non è verificabile."""
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     sistema = VT.sistema_di(p, testo)
     from dmcore import sistemi as S
     try:
@@ -993,7 +999,7 @@ def incantatori(p: Path) -> "tuple[list[dict], list[dict]]":
     i non verificabili, una volta per lista."""
     from dmcore import magia as M
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     try:
         M.tabelle(sis)
@@ -1343,7 +1349,7 @@ def classe_armatura(p: Path) -> "tuple[list[dict], list[dict]]":
     """La CA dei recinti della scheda, ricostruita dalle sue voci (ADR-0126, lotto 1-bis)."""
     import conformita_statblocchi as C
     from dmcore import classe_armatura as CA
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     if sis != "dnd35":
         return [], []          # il PF1e ha già contatto, sprovvista e DMC nel cancello dei moduli
@@ -1657,7 +1663,7 @@ def _caratteristiche_col_modello(p: Path, testo: str, sis: str, blocchi: list) -
 def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
     """Dadi vita razziali e armatura naturale della creatura base dichiarata (ADR-0126, lotto 5)."""
     import conformita_statblocchi as C
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     viol, nv = [], []
     with contextlib.redirect_stderr(io.StringIO()):
@@ -1821,7 +1827,7 @@ def caratteristiche_dalla_fonte(p: Path) -> "tuple[list[dict], list[dict]]":
     .pcg, una razza che non si conosce, una scheda con più dadi vita del salvataggio
     (avanzata) o un file con più blocchi. Se la scheda cita più .pcg, basta che uno combaci."""
     import conformita_statblocchi as C
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     citati = [q for n, q in _salvataggi_pcg().items() if n in testo]
     if not citati:
         return [], []
@@ -2014,7 +2020,7 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
     """Dado, bonus e critico delle armi della tabella (ADR-0126, lotto 2)."""
     import conformita_statblocchi as C
     from dmcore import danno as D
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     viol, nv = [], []
     with contextlib.redirect_stderr(io.StringIO()):
@@ -2079,8 +2085,10 @@ def fatti(p: Path) -> dict:
     import lessico_regole as LR
     from dmcore import magia as M
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     righe = testo.splitlines()
+    # i confini delle sezioni si cercano nel file com'è: una riga «**Benchmark**» le chiude anche se non si legge
+    grezze = p.read_text(encoding="utf-8", errors="replace").splitlines()
     sistema = VT.sistema_di(p, testo)
     f = VT.leggi(p)
     scheda = L.leggi(p) is not None
@@ -2127,9 +2135,9 @@ def fatti(p: Path) -> dict:
                 ferma = _TITOLO if riga.lstrip().startswith("#") else _ALTRA_SEZIONE
                 fine = i
                 for j in range(i + 1, len(righe)):
-                    if ferma.match(righe[j]):
+                    if ferma.match(grezze[j]):
                         break
-                    if righe[j].strip():
+                    if grezze[j].strip():
                         fine = j
                 sezioni.setdefault(chiave, []).append({"inizio": i + 1, "fine": fine + 1})
     blocchi = _blocchi_dei_fatti(righe, sistema)
@@ -2393,7 +2401,8 @@ _SCRITTA_RI = re.compile(r"(?<![\w/])(?:RI|SR|resistenza agli incantesimi|spell 
 _SCRITTA_RD = re.compile(r"(?<![\w/])(?:RD|DR|riduzione del danno|damage reduction)\b[\s:*]*(\d+)\s*/\s*(?:—|–|-)(?![\w])",
                          re.I)
 #: righe che raccontano la storia della scheda, non la scheda: citazioni, «era:», registri delle correzioni
-_RIGA_DI_STORIA = re.compile(r"^\s*(?:>|[-*]\s*era\b|era\b|boost log|changelog)", re.I)
+#: le citazioni; «Boost log», «era:» e il resto della storia mancano già da `s.testo` (R-359)
+_RIGA_DI_STORIA = re.compile(r"^\s*>")
 #: ciò che dà o cambia la resistenza agli incantesimi e che il conto non sa
 _ALTRA_RI = re.compile(r"(?:manto|mantello|mantle|veste|robe) (?:della|of) (?:resistenza agli incantesimi|spell resistance)|"
                        r"\*(?:resistenza agli incantesimi|spell resistance)\*|holy aura|unholy aura|aura (?:sacra|sacrilega)",
@@ -3231,7 +3240,7 @@ def psionici(p: Path) -> "tuple[list[dict], list[dict]]":
     classe psionica (poteri razziali). Poteri conosciuti e livello massimo sono nei
     dati ma una scheda li elenca di rado: non si giudicano ancora."""
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     try:
         dati = S.dati(sis, "creature.psionici")
@@ -3338,7 +3347,7 @@ def invocazioni(p: Path) -> "tuple[list[dict], list[dict]]":
     le invocazioni (Extra Invocation, Eldritch Disciple…), i numeri «era:» e le note. Lo Swordsage ha una
     sola fonte per manovre e stanze: ogni livello scritto è un non verificabile dichiarato, mai giudicato."""
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     try:
         dati = S.dati(VT.sistema_di(p, testo), "creature.invocazioni")
     except S.ErroreSistemi:
@@ -3510,7 +3519,7 @@ def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
     scudo, naturale e deviazione (senza Destrezza). L'iniziativa è la Destrezza, più 4 con Iniziativa Migliorata
     (PRD, «Iniziativa»). La taglia vale per tutte e tre. Una voce che la regola non conosce, o una riga
     che il lettore non capisce, si dichiara fra i non verificabili."""
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     # un file con recinti ```statblocco``` lo giudica il cancello dei moduli
     if not _di_pregenerate(p, testo):
         return [], []
@@ -3564,7 +3573,7 @@ def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
 
 def _schede_lette(p: Path, letta: bool) -> int:
     """Quante schede conta il file: una per blocco nelle pregenerate, una per gli altri file letti."""
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     if _di_pregenerate(p, testo):
         return len(_blocchi_dei_fatti(testo.split("\n"), VT.sistema_di(p, testo)))
     return 1 if letta or _SCHEDA_DEI_FATTI.search(testo) else 0
