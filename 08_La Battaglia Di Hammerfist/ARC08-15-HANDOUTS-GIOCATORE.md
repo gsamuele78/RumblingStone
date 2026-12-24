@@ -289,7 +289,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | **Affascinare** (musica) | un uso, fino a 3 creature che ti sentono entro 27 m | restano fermi ad ascoltarti finché canti, al massimo 8 round; il TS Volontà ha come CD il risultato della tua prova di Intrattenere (d20 + 16) | nell'inganno dell'avanguardia, CD **18** |
 | **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+1d6** danni (in media 3,5) | no |
 | **Pugnali da Lancio +1** (8) | azione standard, gittata 3 m per incremento | **+14** a colpire, 1d4+3; con il furtivo +1d6 | no |
-| ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+6 m** di velocità (12 m in tutto: al massimo il doppio della velocità normale) | **+1** ai tuoi reparti per il giorno |
+| ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+9 m** di velocità (al massimo il doppio della velocità normale: un nano a 6 m arriva a 12 m) | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 54 m | tira 1d20+8 contro 11 + livello dell'incantatore nemico | no |
 | ***Immagine Maggiore*** (3°) | fino a 216 m, finché ti concentri e 3 round dopo | come l'immagine silenziosa, con in più suoni, odori e calore; sparisce se la colpiscono, a meno che tu non la faccia reagire (TS Volontà CD 17 per chi la tocca) | no |
 | ***Invisibilità*** (2°) | tocco, dura 8 minuti | una creatura invisibile finché chi la porta non attacca; per quattro compagni servono quattro incantesimi di 2° | no |

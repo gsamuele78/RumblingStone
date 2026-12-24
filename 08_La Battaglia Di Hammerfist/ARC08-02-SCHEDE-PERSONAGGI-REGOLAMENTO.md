@@ -790,7 +790,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
     *   **Suggestione:** Puoi influenzare le azioni di una creatura.
 *   **Incantesimi** (CD 14 + livello): al giorno 3 trucchetti, 4 di 1°, 4 di 2°, 2 di 3°; ne conosci 6, 4, 4 e 3.
 *   **Incantesimi Chiave:**
-    *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +6 m di velocità (12 m in tutto).
+    *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità (al massimo il doppio: un nano a 6 m arriva a 12 m).
     *   **Suggestione (2° liv, TS Volontà CD 16):** come quella della musica, ma dura 8 ore.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
@@ -800,7 +800,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 ---
 <div style="page-break-before:always"></div>
 
-### **RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco**
+### **RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco** `[CANONE — DM 2026-11-15]`
 **Classe:** Nana Maga Invocatrice 10°/Maestra del Sapere 3° (GS 13)
 **Ruolo:** Artiglieria arcana, controllo del campo, sapere antico.
 > *"Hai passato quarant'anni a ricopiare le rune che i chierici non sanno più leggere. Parli poco e scrivi molto. In battaglia sei l'artiglieria di Hammerfist: dove indichi col bastone, la pietra prende fuoco."*
@@ -831,7 +831,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 ---
 <div style="page-break-before:always"></div>
 
-### **YRSA PORTASTENDARDO, lo Stendardo dei Novanta**
+### **YRSA PORTASTENDARDO, lo Stendardo dei Novanta** `[CANONE — DM 2026-11-15]` `[PF1e]`
 **Classe:** Nana Cavaliera 12°, Ordine del Drago (GS 12; classe di Pathfinder 1e)
 **Ruolo:** Portastendardo, comandante di fila, supporto in mischia.
 > *"Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro. Non sei tu che uccidi il campione nemico: sei tu che fai reggere la fila mentre gli altri lo fanno."*
