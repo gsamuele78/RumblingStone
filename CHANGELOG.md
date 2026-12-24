@@ -18,7 +18,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
-- Booklet di ARC-08 per le serate 1 e 2: i due volumi del DM con un foglio di una pagina in testa e le mappe accanto alla scena, una scheda per eroe, gli eroi del DM, le sei schede insieme e l'handout. Nei manifest, `sezioni` accetta `inserisci:percorso`, `Titolo@N` e `senza-immagini:Titolo`, e la riga `<!-- indice-mappe -->` stampa l'elenco delle figure con la pagina; un salto di pagina scritto in HTML non esce più come testo.
+- Stampa di ARC-08 per i pregen: un volumetto per ciascuno dei quattro eroi scelti, gli eroi del DM, le sei schede insieme e l'handout. Nei manifest, `sezioni` accetta `inserisci:percorso`, `Titolo@N` e `senza-immagini:Titolo`, e la riga `<!-- indice-mappe -->` stampa l'elenco delle figure con la pagina; un salto di pagina scritto in HTML non esce più come testo.
 - `dm.py regola tabelle-gioco --sistema pf1e` mostra anche le regole in prosa di combattimento e magia del Core Rulebook come nomi e numeri: 12 attacchi speciali, portate, durate, bersagli e tempi di lancio (R-325).
 - `verifica_scheda` legge le sei pregenerate di PF1e e le schede di `PG/schede` come schede separate; `validate_pg` legge anche le pregenerate, senza che cambino il suo esito. Nel Drappo di Tarsilia l'iniziativa di Tesio Marca passa da +2 a +6 (R-324).
 - Il plugin `plugins/homebrewery` (R-236), acceso nel repo: spento, `dm.py hype` esce 2 e dice come riaccenderlo. I suoi quattro tool non sono esposti da MCP né dall'API. `binari.py` conosce `docker`, `node` e `npm`.
