@@ -770,6 +770,33 @@ class TestSchemaAsciiStampato(unittest.TestCase):
 
 
 @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestCopiaDelDM(unittest.TestCase):
+    """La mappa col congegno nascosto non finisce fra le pagine dei giocatori."""
+
+    def _errori(self, nome: str, tag: str, immagine: str) -> list:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / immagine).write_text("<svg/>", encoding="utf-8")
+            (base / "cap.md").write_text(f"![mappa]({immagine})\n", encoding="utf-8")
+            man = base / nome
+            man.write_text(json.dumps({"title": "prova", "chapters": [{"title": "c", "file": "cap.md", "tag": tag}]}),
+                           encoding="utf-8")
+            errori, _ = controlla_manifest(man, carica_schema())
+            return [e for e in errori if "copia del DM" in e]
+
+    def test_nel_volume_dei_giocatori_e_un_errore(self):
+        self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "m7b-copia-DM.svg"))
+
+    def test_in_un_capitolo_da_consegnare_e_un_errore(self):
+        self.assertTrue(self._errori("X-BOOKLET.manifest.json", "player", "m7b-copia-DM.svg"))
+
+    def test_nel_volume_del_dm_passa(self):
+        self.assertFalse(self._errori("X-BOOKLET.manifest.json", "dm", "m7b-copia-DM.svg"))
+
+    def test_la_copia_dei_giocatori_passa(self):
+        self.assertFalse(self._errori("X-GIOCATORI.manifest.json", "player", "m7b-giocatori.svg"))
+
+
 class TestVariantiDelTema(unittest.TestCase):
     """Le chiavi di VARIANTE (R-169, fascicolo cieco): senza --input il libro è
     quello di sempre, con l'input la scelta arriva davvero alla pagina."""

@@ -140,6 +140,17 @@ def _mappa_di_stampa(src: str, nome: str, master: Path) -> list[str]:
 APPARATO = re.compile(r"<!-- apparato -->.*?<!-- /apparato -->", re.S)
 
 
+def _copia_del_dm(mp: Path, man: dict, cap: dict, src: str) -> list[str]:
+    """Una mappa con «copia-dm» nel nome porta i segreti della scena: non entra
+    in un manifest dei giocatori né in un capitolo da consegnare."""
+    if "copia-dm" not in Path(src).name.lower():
+        return []
+    per_giocatori = "GIOCATOR" in mp.name.upper() or "GIOCATOR" in str(man.get("banner", "")).upper()
+    if per_giocatori or cap.get("tag") == "player":
+        return [f"mappa «{src}» in {cap['file']}: è la copia del DM e questo è materiale dei giocatori"]
+    return []
+
+
 def _griglie_stampate(master: Path, nome: str) -> list[str]:
     """Una griglia di mappa che il renderer sa disegnare non va in stampa: al
     suo posto va la pianta, e la griglia resta nel sorgente come apparato
@@ -246,6 +257,7 @@ def controlla_manifest(mp: Path, schema: dict) -> tuple[list[str], list[str]]:
                 errori.append(f"{rel}: immagine mancante «{src}» "
                               f"(citata in {cap['file']}, alt «{alt}»)")
             errori.extend(f"{rel}: {e}" for e in _mappa_di_stampa(src, cap["file"], f))
+            errori.extend(f"{rel}: {e}" for e in _copia_del_dm(mp, man, cap, src))
         errori.extend(f"{rel}: {e}" for e in _griglie_stampate(f, cap["file"]))
         errori.extend(f"{rel}: {e}" for e in _schemi_ascii_stampati(f, cap["file"]))
 
