@@ -2271,12 +2271,12 @@
     },
     {
       "token": "🔵",
+      "name": "Balestrieri sul muro, ovest",
+      "faction": "Nani",
       "at": [
         31.5,
         36.0
-      ],
-      "name": "Testa colonna OVEST, 12 q dal pianerottolo",
-      "faction": "Nani"
+      ]
     },
     {
       "token": "🔵",
@@ -2322,17 +2322,327 @@
     },
     {
       "token": "🔵",
-      "area": {
-        "rect": [
-          45.0,
-          12.0,
-          18.0,
-          4.5
-        ]
-      },
-      "quantity": 36,
       "name": "Nucleo (portatori, feriti, leader) (misti)",
-      "faction": "Nani"
+      "faction": "Nani",
+      "at": [
+        45.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        46.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        48.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        52.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        54.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        55.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        57.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        58.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        60.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        61.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        45.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        46.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        48.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Harbek Runaforte (Clr)",
+      "faction": "Nani",
+      "at": [
+        54.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        55.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        57.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        58.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        60.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        61.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        45.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        46.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        48.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        52.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        54.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        55.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        57.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        58.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        60.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        61.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Re Thorek XIII (barella) (8 PF, morente)",
+      "faction": "Nani",
+      "at": [
+        52.5,
+        13.5
+      ]
     },
     {
       "token": "🔵",
@@ -2345,22 +2655,26 @@
         ]
       },
       "quantity": 2,
-      "name": "Re Thorek XIII (barella) (8 PF, morente)",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
       "faction": "Nani"
     },
     {
       "token": "🔵",
-      "area": {
-        "rect": [
-          49.5,
-          6.0,
-          3.0,
-          1.5
-        ]
-      },
-      "quantity": 2,
+      "name": "Nala Cantapietre (Brd)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        6.0
+      ]
+    },
+    {
+      "token": "🔵",
       "name": "Borin Giuraferro (Ftr)",
-      "faction": "Nani"
+      "faction": "Nani",
+      "at": [
+        51.0,
+        6.0
+      ]
     },
     {
       "token": "🔵",
@@ -2423,12 +2737,12 @@
     },
     {
       "token": "🔵",
+      "name": "Balestrieri sul muro, est",
+      "faction": "Nani",
       "at": [
         84.0,
         36.0
-      ],
-      "name": "Anello difensivo — arco EST (guerrieri)",
-      "faction": "Nani"
+      ]
     },
     {
       "token": "🔵",

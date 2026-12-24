@@ -875,7 +875,7 @@ velocità, niente corsa): chi sfonda il cancello li sale sotto il tiro del muro.
 ### ZONA 5 — Il cortile interno e la statua del Re Antenato
 
 Il box è nella **Scena 7**. 90 × 30 m. La statua (BH-BI, righe 22-23) è alta
-4 m e sta appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna; dietro, il tunnel di fuga (BG21) che nessuno ha mai aperto. Le lanterne
+4 m e sta appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna; dietro, il tunnel di fuga (BH21) che nessuno ha mai aperto. Le lanterne
 della Sessione 1 bruciano ancora alla base: le hanno accese i nani, da soli,
 la notte dei fuochi.
 
@@ -2818,7 +2818,7 @@ una via da tenere, o resta col Re.
 
 | Fase | Cosa arriva | Le vie da tenere |
 |---|---|---|
-| **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dal round 4, anche gli ~80 della coda dalla Porta Interna; ~20 per lato contro le torrette | la scala est, la scala ovest, l'arco sud della Porta Interna |
+| **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dalla Porta Interna, sfondata al round 4, gli ~80 della coda (dal round 7: la domanda al DM è nella H3-1); ~20 per lato contro le torrette | la scala est, la scala ovest, l'arco sud della Porta Interna |
 | **2** (round 7-12) | gli stessi, di più | le stesse tre |
 | **3** (round 13-18) | tutti, contro la bocca del tunnel | il chokepoint (AI05 sulla H3-1), più un lato per ogni torretta caduta (sotto); gli altri dentro con la colonna |
 
@@ -2851,7 +2851,9 @@ con tutte le modifiche fatte»]`. Sono tutti dei 90 della colonna
 | nucleo, attorno alla barella | 36 | gli altri 8 balestrieri, gli altri 18 veterani, i dieci della scorta (Scena 8) |
 
 **Le torrette.** Dalle rampe della cinta gli orchi salgono anche lì. La porta
-bassa e quella alta sono di legno rinforzato di ferro, sbarrate da dentro
+bassa e quella alta sono di legno rinforzato di ferro. La bassa è sbarrata da
+dentro; l'alta ha la sbarra solo sul lato dei nani, che chi sale alza, e non
+ferma gli orchi
 `[CANONE — DM 2026-12-23, card «porte delle torrette»]`; il camminamento
 davanti alla bassa è tagliato, e il ponticello non c'è più. Restano di ferro
 le porticine dei bastioni nord (E11 e BP11). I round qui si contano
@@ -2887,7 +2889,7 @@ senza di loro, e nel Registro contano fra i caduti. Vale anche per un pregen,
 che però sceglie da solo
 `[INFERRED — Chi non è richiamato in tempo resta indietro?; proposta per il DM; base: 44 quadretti di camminamento e scale a 12 per round, più l'uscita dalla torretta]`.
 
-Dalla feritoia, a chi lo chiama, un balestriere risponde: *«Ancora uno. Questo sale piano.»*
+Dalla feritoia un balestriere risponde a chi lo chiama: *«Ancora uno. Questo sale piano.»*
 
 **L'acido a est.** Una strisciata di 30 × 1,5 m parte dalla pozza in BA17,
 attraversa la tettoia e rompe la merlatura della cinta est (BR23). Chi la

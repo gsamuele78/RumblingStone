@@ -136,12 +136,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @torretta D26-F28 ; rinforzata S ; rinforzata N
 @vuoto D29-F29
 @ponticello E29
-@zone D26-F28 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita ( circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, la alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina E11
+@zone D26-F28 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina E11
 @zone E29-E29 ; Ponticello di legno: tolto; davanti alla porta bassa il camminamento è tagliato
 @torretta BO26-BQ28 ; rinforzata S ; rinforzata N
 @vuoto BO29-BQ29
 @ponticello BP29
-@zone BO26-BQ28 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita ( circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, la alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina BP11
+@zone BO26-BQ28 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina BP11
 @zone BP29-BP29 ; Ponticello di legno: tolto; davanti alla porta bassa il camminamento è tagliato
 @mark 1 ; AM10 ; Nucleo (portatori, feriti, leader) (misti)
 @mark 2 ; AA11 ; Anello difensivo — arco OVEST (guerrieri)
@@ -186,7 +186,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @sale G30-G40 ; N ; ; 12
 @sale BN30-BN40 ; N ; ; 12
 @zone A4-F11 ; Bastione Nord B1, alto 20 m
-@acido BA17-BR23 ; Strisciata di acido (proposta): il soffio a linea di Fauci, 30 m per 1,5 m, dalla pozza in BA17 attraverso la tettoia est; rompe la merlatura della cinta est. 1d6 acido a round per chi la attraversa, evapora in 10 minuti circa
+@acido BA17-BR23 ; Strisciata di acido: il soffio a linea di Fauci, 30 m per 1,5 m, dalla pozza in BA17 attraverso la tettoia est; rompe la merlatura della cinta est. 1d6 acido a round per chi la attraversa, evapora in 10 minuti circa
 @zone E11-E11 ; Porta di ferro sbarrata da dentro, dal camminamento alla scala chiusa
 @zone BP11-BP11 ; Porta di ferro sbarrata da dentro, dal camminamento alla scala chiusa
 @zone BO4-BT11 ; B2, alto 20 m
