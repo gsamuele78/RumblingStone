@@ -96,8 +96,8 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, quarta parte: le serate 1 e 2 prima della stampa | Il Re Thorek scende dalla Porta Interna e in Scena 6 round, metri e posizioni tornano (la terrazza G1 è a 102 m, misurata sulla 2A). La mandibola si semina in… |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-225: le scene votate del salto del Rubino arrivano su main | Scene 12, 13 e 13-bis e la sequenza del 13/12, votate dal DM, stavano solo sul ramo di gruppo: ora sono su main alla lettera, senza stato di gioco. Booklet del… |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267: correzioni dalla lettura a freddo delle serate 1 e 2 | Testo e resa della mappa 2B allineati alla Scena 6, col conto del critico del cavaliere (5d8+110) scritto accanto, l'orda tre contro uno, Fauci «Vecchio», EL 1… |
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-264: schede pregen di ARC-08 corrette, cancello sulle copie delle sette sched… | 🟡 cifre riportate in DEF-1 e DEF-2; scelte del coordinatore reversibili (Yrsa +8, Postura 2/giorno, *Suggestione* di 2°) in MS-0604 |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-128, una parte: otto controlli di CI a stable con l'ok di Jfs su card; conver… | 🟡 Il ruleset di `main` non richiede i job di pedine, varianti e verificatori: diventano rossi senza fermare il merge. Scelta aperta di Jfs su… |
-| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-239: il motore di regole si sceglie dall'interfaccia (`GET /v1/motori`, enume… | 🟡 test `-k motore` verdi; prova in Chromium a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; nodo da spuntare |
 
 ## Le misure che si portano dietro
 

@@ -185,3 +185,23 @@ def test_grimjaw_del_simulatore_e_quello_del_bestiario():
     # +4 Cos: +2 pf per DV
     assert g.furia_pf == 2 * s["dv"]
     assert g.tiro == [(b, (1, 8), s["tdmg"], 20, 3, "") for b in s["tiro"]]
+
+
+# --- i pregen del simulatore sono quelli di ARC08-02 §3 ----------------
+_SCHEDE = (_RADICE / "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md")
+
+
+def _scheda_pregen(nome):
+    """La sezione «### **NOME, ...**» di §3."""
+    testo = _SCHEDE.read_text(encoding="utf-8")
+    testo = testo[testo.index("## **3. SCHEDE DEI PNG GIOCABILI"):testo.index("## **4. GUIDA RAPIDA")]
+    return next(b for b in re.split(r"(?m)^### ", testo)[1:] if b.lstrip("*").startswith(nome.upper()))
+
+
+def test_pregen_del_simulatore_sono_quelli_delle_schede():
+    for nome, e in sim.EROI.items():
+        s = _scheda_pregen(nome)
+        pf = int(re.search(r"\| \*\*PF\*\* \| \*\*(\d+)\*\*", s).group(1))
+        ca = int(re.search(r"\| \*\*CA\*\* \| \*\*(\d+)\*\*", s).group(1))
+        vol = int(re.search(r"Vol \*\*\+(\d+)\*\*", s).group(1))
+        assert (e["pf"], e["ca"], e["vol"]) == (pf, ca, vol), nome

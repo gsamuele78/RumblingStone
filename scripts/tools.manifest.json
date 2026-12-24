@@ -15949,6 +15949,76 @@
       ]
     },
     {
+      "id": "verifica_copie_pregen",
+      "path": "scripts/verifica_copie_pregen.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/verifica_copie_pregen.py",
+      "summary": "Cancello sulle copie delle sette schede pregen di ARC-08: pf, CA, contatto, sprovvista, tiri salvezza, velocità, attacco e danni principali, Attacco Poderoso, usi al giorno e danni di scacciare di ARC08-15, ARC08-01 e Bestiario/png si confrontano con ARC08-02; la storia non conta. Esce 0/1 con file:riga.",
+      "use_case": "«La scheda che il giocatore ha in mano dice gli stessi numeri di quella del DM?»",
+      "stability": "stable",
+      "stdlib_only": true,
+      "external_bins": [
+        "python3"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Radice del repo da controllare (default: questo)."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Comportamento di sempre: esce 1 se diverge."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "08_La Battaglia Di Hammerfist/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "le copie coincidono",
+        "1": "una copia diverge o una scheda manca",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": ""
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/verifica_copie_pregen.py",
+      "tests": [
+        "scripts/tests/test_verifica_copie_pregen.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
       "id": "validate_specchietti",
       "path": "scripts/validate_specchietti.py",
       "category": "C-post-session-canon",

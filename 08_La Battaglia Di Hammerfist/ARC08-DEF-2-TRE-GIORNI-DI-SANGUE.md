@@ -347,7 +347,7 @@ sono quelle del manuale o delle schede.
 | la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
 | il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
-| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 con Postura o con *forza del toro*, +9 con tutti e due) contro il Re +9: 30, 38 o 48 volte su 100 | Scena 6 |
+| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+6 con Postura, +7 con *forza del toro*, +8 con tutti e due) contro il Re +9: 30, 34, 38 o 43 volte su 100 | Scena 6 |
 | la statua del Re Antenato | Forza **CD 20**, o Conoscenze (storia) o sapere bardico **CD 15** | Scena 7 |
 | salire sulla stalagmite (Dara) | Scalare **CD 10** | Scena 8 |
 | vedere i bugbear prima del colpo | Osservare contro il loro Nascondersi (d20 + 17), −1 ogni 3 m | Scena 8 |
@@ -398,14 +398,14 @@ Le cifre sono volte su cento; i round sono la media di quell'esito.
 
 | Chi esce, in ordine | lui fugge | lui a 0 pf o meno | round alla fuga | round a 0 pf | un eroe a terra (0 pf o meno) |
 |---|---|---|---|---|---|
-| Borin da solo | 7 | mai | 3,2 | — | sempre |
+| Borin da solo | 11 | mai | 3,3 | — | sempre |
 | Yrsa da sola | 59 | 22 | 2,9 | 3,0 | una volta su due (52) |
-| Borin, poi Yrsa | 56 | 43 | 3,1 | 3,3 | 70 |
-| Yrsa, poi Borin | 43 | 56 | 2,5 | 3,0 | una volta su cinque (19) |
-| Borin, con Dara dalla torre ² | 62 | 38 | 2,4 | 2,7 | 73 |
-| Borin, poi Yrsa, con Dara ² | 24 | 76 | 1,9 | 2,3 | 31 |
-| Yrsa, poi Borin, con Dara ² | 20 | 80 | 1,7 | 2,2 | 7 |
-| Borin, poi Yrsa, con Ragnhild che apre col fuoco dalla cinta | 33 | 67 | 1,7 | 2,2 | 29 |
+| Borin, poi Yrsa | 51 | 48 | 3,0 | 3,2 | 60 |
+| Yrsa, poi Borin | 44 | 55 | 2,5 | 3,0 | una volta su cinque (19) |
+| Borin, con Dara dalla torre ² | 61 | 39 | 2,4 | 2,7 | 65 |
+| Borin, poi Yrsa, con Dara ² | 23 | 77 | 1,9 | 2,3 | 24 |
+| Yrsa, poi Borin, con Dara ² | 21 | 79 | 1,7 | 2,2 | 6 |
+| Borin, poi Yrsa, con Ragnhild che apre col fuoco dalla cinta | 30 | 70 | 1,7 | 2,2 | 19 |
 | Yrsa, poi Borin, con Ragnhild che apre | 30 | 70 | 1,4 | 2,1 | 3 |
 | Harbek, poi Nala | mai | mai | — | — | sempre |
 | Harbek, poi Nala, con Dara ² | 84 | 16 | 2,8 | 3,4 | quasi sempre (95) |
@@ -419,7 +419,7 @@ danni, come sulla sua scheda: è la lettura di PF1e, ⚠️ non SRD 3.5
 (ADR-0118), che il DM ha tenuto `[CANONE — DM 2026-11-25, card «schede
 canone di Yrsa e Dara»]`. <!-- storico -->Scartato: la lettura dell'SRD 3.5, che lo dà solo
 ai danni `[SRD: Favored Enemy]`, e con cui le righe con Dara peggiorano:
-Borin, poi Yrsa, con Dara, a terra 44 volte su cento invece di 31; Dara da
+Borin, poi Yrsa, con Dara, a terra 35 volte su cento invece di 24; Dara da
 sola lo fa fuggire in 4,0 round invece di 3,0.<!-- /storico -->
 
 **Le due colonne del comandante.** Sono due esiti diversi, e un duello sta
@@ -575,13 +575,13 @@ manca il +2 della testa sinistra sull'attacco d'opportunità. Gorthak
 divide i colpi come nelle Tattiche, con due stelle del mattino Grandi a
 2d6+10 l'una `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]` (A.1). <!-- storico -->Scartato:
 il secondo braccio a 2d6+5, come sulla scheda di prima (Borin e poi Yrsa a
-terra 66 volte su cento, Yrsa e poi Borin 11), e i randelli Grandi dell'SRD,
-1d8+10 l'uno (58 e 11).<!-- /storico -->
+terra 54 volte su cento, Yrsa e poi Borin 11), e i randelli Grandi dell'SRD,
+1d8+10 l'uno (46 e 11).<!-- /storico -->
 
 <!-- storico -->
 **Gorthak Avanzato è scartato** `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`
 (A.1-bis): il Gorthak di oggi è la versione dura. Con
-l'archetipo Borin e poi Yrsa vanno a terra 94 volte su cento, e il Gorthak
+l'archetipo Borin e poi Yrsa vanno a terra 91 volte su cento, e il Gorthak
 di oggi sta già sotto il tetto (EL 12,6 contro 16).
 <!-- /storico -->
 
@@ -591,10 +591,10 @@ l'orog `[CANONE — DM 2026-11-20, card «Serie d'élite più orog»]` scendeva 
 100 pf, e prende un livello di guerriero e Robustezza Migliorata: GS 15,
 122 pf, CA 27 (A.3). L'EL passa da 14,9 a 15,6, sotto il tetto di 16. La
 cima della rampa di Grimjaw è chiusa `[CANONE — DM 2026-11-25, card
-«rampa di Grimjaw»]`: contro Borin e Yrsa insieme Grimjaw ripiega 54 volte
-su cento, va a 0 pf o meno 19, e uno dei due va a terra 73 (Scena 4).
-<!-- storico -->Scartato dal DM: la rampa aperta, con la guardia che si aggira (70, 22 e
-28).<!-- /storico -->
+«rampa di Grimjaw»]`: contro Borin e Yrsa insieme Grimjaw ripiega 55 volte
+su cento, va a 0 pf o meno 21, e uno dei due va a terra 68 (Scena 4).
+<!-- storico -->Scartato dal DM: la rampa aperta, con la guardia che si aggira (72, 21 e
+24).<!-- /storico -->
 
 <!-- storico -->
 *Fino al quarto giro (2026-11-25) questa pagina raccontava le prove per
@@ -664,10 +664,10 @@ un'azione, e in un round se ne spende al più uno.
   giocatori (`ARC08-DEF-1`, Scena 8, regola 2).
 - **Quanto pesa**, se i due eroi lo spendono nello stesso scontro, che è il
   massimo: contro Gorthak, con Borin che esce per primo, un eroe va a terra
-  67 volte su cento col +8 e 58 con l'azione standard in più, invece di
-  70; con Yrsa per prima 17 e 11 invece di 19. Contro Grimjaw, a rampa
-  chiusa, 64 e 57 invece di 73<!-- storico -->; a rampa aperta, scartata dal DM, erano 12 e
-  13 invece di 28<!-- /storico -->
+  57 volte su cento col +8 e 46 con l'azione standard in più, invece di
+  60; con Yrsa per prima 18 e 12 invece di 19. Contro Grimjaw, a rampa
+  chiusa, 58 e 52 invece di 68<!-- storico -->; a rampa aperta, scartata dal DM, erano 10 e
+  10 invece di 24<!-- /storico -->
   (`plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_punto_eroe.md`).
   L'azione di movimento in più lascia le cifre di oggi: chi la spende per
   arrivare sul comandante attacca una volta sola in quel turno.
@@ -795,7 +795,7 @@ tutti insieme.<!-- /storico -->
 - Dalla cinta il suo fuoco apre i duelli degli altri, se lancia prima che
   Borin e Yrsa escano: Grimjaw ripiega, o va a 0 pf o meno 34 volte su
   cento, senza che un nano cada; contro Gorthak
-  uno dei due cade 3 volte su cento se esce prima Yrsa, 29 se esce prima
+  uno dei due cade 3 volte su cento se esce prima Yrsa, 19 se esce prima
   Borin (§0-bis; Scena 4). Dopo, la palla prende anche i nani, e la scelta
   è sua.
 - Il Giorno 3 ha i muri: il *muro di pietra* sopra il Re, il *muro di
@@ -1088,12 +1088,12 @@ dell'arco, −2. Così non lascia il suo settore, che prende tacche solo se le
 avrebbe prese comunque `[CANONE — DM 2026-10-22]`.
 
 **Prima che Borin esca, il DM lo dice in chiaro.** Gorthak e i due troll sono
-uno scontro per più eroi: da solo, Borin cade sempre, e Gorthak fugge sette
-volte su cento; con le frecce di Dara dalla torre Gorthak fugge 62 volte su
-cento e va a 0 pf o meno 38, ma Borin cade 73 volte su cento. Con Yrsa conta chi esce per primo: se esce
-Borin, uno dei due va a terra 70 volte su cento; se esce Yrsa, 19. E
-Gorthak non sempre fugge: va a 0 pf o meno 43 volte su cento se esce prima
-Borin, 56 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
+uno scontro per più eroi: da solo, Borin cade sempre, e Gorthak fugge 11
+volte su cento; con le frecce di Dara dalla torre Gorthak fugge 61 volte su
+cento e va a 0 pf o meno 39, ma Borin cade 65 volte su cento. Con Yrsa conta chi esce per primo: se esce
+Borin, uno dei due va a terra 60 volte su cento; se esce Yrsa, 19. E
+Gorthak non sempre fugge: va a 0 pf o meno 48 volte su cento se esce prima
+Borin, 55 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
 comandante»). Gli eroi escono dallo sportello uno a round, e accanto a Gorthak ci
 stanno in due (Tattiche, «Gorthak sul ponte»).
 Il DM ripete qui lo «Sfidare» del «Libretto» §5: Gorthak a 0 pf è abbattuto e vale +2
@@ -1677,8 +1677,8 @@ possono unirsi come per Gorthak, lasciando il loro settore alle tacche.
 
 **Il DM lo dice prima, in chiaro.** Grimjaw con quattro orog (EL circa 16)
 è uno scontro per Borin e Yrsa insieme, e anche così Grimjaw ripiega poco
-più di una volta su due (54), va a 0 pf o meno 19 volte su cento, e uno
-dei due va a terra 73; nelle
+più di una volta su due (55), va a 0 pf o meno 21 volte su cento, e uno
+dei due va a terra 68; nelle
 prove nessun nano cade solo se Ragnhild apre col fuoco dalla cinta prima che i
 due salgano. Borin da solo cade sempre, e Grimjaw non scende mai a 61;
 lo stesso Harbek e Nala senza Ragnhild. Yrsa da sola lo fa ripiegare 16
@@ -1723,8 +1723,8 @@ da solo (§0-bis, «Il comandante a 0 pf o meno»). Le cifre sono volte su cento
 |---|---|---|---|---|---|
 | Borin da solo | mai | mai | — | — | sempre |
 | Yrsa da sola | 16 | 5 | 4,5 | 4,4 | 82 |
-| Borin e Yrsa | 54 | 19 | 3,5 | 3,3 | 73 |
-| Borin, Yrsa e Harbek (senza incantesimi) | 61 | 24 | 3,4 | 3,2 | 79 |
+| Borin e Yrsa | 55 | 21 | 3,5 | 3,3 | 68 |
+| Borin, Yrsa e Harbek (senza incantesimi) | 62 | 26 | 3,5 | 3,2 | 77 |
 | Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 66 | 34 | 1,5 | 1,2 | mai |
 | Harbek e Nala | mai | mai | — | — | sempre |
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 18 |
@@ -1735,7 +1735,7 @@ da solo (§0-bis, «Il comandante a 0 pf o meno»). Le cifre sono volte su cento
 le altre righe da `esito_simulazione.md`. Le righe che tornano uguali nella tabella della rampa aperta vengono da un altro lancio dello script, e uno o due punti di differenza sono rumore.<!-- /apparato --> Ragnhild non sale: la rampa chiusa
 non la riguarda<!-- storico -->, e la sua riga è quella della rampa aperta<!-- /storico -->. Le prove con
 la regola dell'orog che si stacca (la cima chiusa dai due davanti) danno
-gli stessi numeri entro due punti, e Borin e Yrsa fanno 53, 19 e 73.
+gli stessi numeri entro due punti, e Borin e Yrsa fanno 56, 20 e 68.
 
 <!-- storico -->
 **Scartato dal DM: la rampa aperta**, dove la guardia si aggirava. La
@@ -1743,18 +1743,18 @@ tabella resta solo per confronto: al tavolo si usa quella qui sopra.
 
 | Chi lo sfida, a rampa aperta | lui ripiega | lui a 0 pf o meno | round al ripiego | round a 0 pf | un eroe a terra |
 |---|---|---|---|---|---|
-| Borin da solo | 10 | mai | 2,1 | — | 93 |
+| Borin da solo | 12 | mai | 2,2 | — | 90 |
 | Yrsa da sola | 34 | 17 | 2,4 | 2,1 | 52 |
-| Borin e Yrsa | 70 | 22 | 2,1 | 2,0 | 28 |
-| Borin, Yrsa e Harbek (senza incantesimi) | 68 | 29 | 2,0 | 2,0 | 42 |
-| Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 67 | 33 | 1,5 | 1,2 | mai |
+| Borin e Yrsa | 72 | 21 | 2,1 | 2,0 | 24 |
+| Borin, Yrsa e Harbek (senza incantesimi) | 69 | 29 | 2,0 | 2,0 | 39 |
+| Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 66 | 34 | 1,5 | 1,3 | mai |
 | Harbek e Nala | mai | mai | — | — | sempre |
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 19 |
 | nessuno sale: Ragnhild da sola dal camminamento | 92 | mai | 2,5 | — | 8: è lei |
 <!-- /storico -->
 
 Con Ragnhild che apre insieme a Borin e Yrsa, il duello è chiuso già al
-primo round più di una volta su due (61, contando il ripiego e lo 0 pf): Grimjaw ha Iniziativa +4 contro il +6 di lei, e
+primo round più di una volta su due (62, contando il ripiego e lo 0 pf): Grimjaw ha Iniziativa +4 contro il +6 di lei, e
 quattro volte su dieci ha già agito quando la palla arriva. Da sola,
 Ragnhild lo fa ripiegare 92 volte su cento, in due round e mezzo, e va a
 terra 8: Grimjaw risponde con l'arco e manda i due orog dietro sul
@@ -2709,15 +2709,15 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   sta nel cono tira i Riflessi, e una creatura davanti non dà copertura
   contro un'area `[CANONE — DM 2026-11-04, P16]`. Contro il soffio Borin ha
   solo la spinta (B). Al round 5, o al 6 se agisce prima di Fauci, può
-  mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 25
-  (+21: 85 volte su 100, 90 o 95 se il cono gli ha rovinato l'armatura), e
+  mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 26
+  (+21: 80 volte su 100, 85, 90 o 95 se il cono gli ha rovinato l'armatura), e
   sono 80 danni di media su 142 pf, dopo i 40 circa del soffio. È la scelta
   che il nipote di un re può fare una volta.
 - **B · Spingerlo via.** È una spinta (SRD, *bull rush*): Forza contrapposta,
-  Borin +5 (+7 con la Postura Difensiva o con la *forza del toro* di Harbek, +9 con tutti e due)
+  Borin +5 (+6 con la Postura Difensiva, +7 con la *forza del toro* di Harbek, +8 con tutti e due)
   contro il Re +9 (For 20 e +4 di stabilità dei nani), perché il Re non vuole
   scendere. Se Borin vince lo sposta di 1,5 m, e bastano: riesce 30 volte su
-  100 col +5, 38 col +7, 48 col +9. Va preparata al round 3, per quando il
+  100 col +5, 34 col +6, 38 col +7, 43 col +8. Va preparata al round 3, per quando il
   drago si tuffa. Il DM dice le probabilità, e dove finisce il Re, prima che
   scelga:
   - *coi posti della tabella* (Borin in S19, il Re in T19) la spinta va a est,
@@ -3779,9 +3779,9 @@ in `ARC08-15`.
 
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
-| **Borin** | 142 | 25 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 24, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
+| **Borin** | 142 | 26 | +5 | +15 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 22, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
 | **Dara** | 102 | 20 | +11 | +14 | +5 | **+20** (+26 orchi, +24 giganti, +22 draghi) | Tiro Rapido; *grazia del gatto* (+22, Riflessi +13); Comando Balestrieri |
-| **Harbek** | 114 | 22 | +7 | +13 | +16 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
+| **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+14** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |

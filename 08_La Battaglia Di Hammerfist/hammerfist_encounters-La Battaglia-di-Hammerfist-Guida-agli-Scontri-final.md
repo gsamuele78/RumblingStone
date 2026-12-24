@@ -368,17 +368,16 @@ I Troll stanno scalando i muri laterali:
 - **Round 4:** Individuare (Osservare CD 18) + primo tiro
 - **Round 5-6:** Focus fire su Troll #1 (Rigenerazione 5, deve subire fuoco/acido)
 - **Round 7-8:** Eliminare Troll #2 prima che raggiunga i balestrieri  
-- **Frecce Speciali:** Può usare frecce incendiarie per bloccare rigenerazione
 
 **HARBEK - Miracoli sul Campo**
-- **Round 4:** Divine Power su Borin (+6 For per duello)
-- **Round 5:** Flame Strike su concentrazione orchi (8d6, Riflessi CD 19)
-- **Round 6:** Mass Cure Moderate Wounds sui difensori feriti
+- **Round 4:** Potere Divino su se stesso (solo personale)
+- **Round 5:** Flame Strike su concentrazione orchi (12d6, Riflessi CD 21)
+- **Round 6:** Cura Ferite Moderate sui difensori feriti, uno per uno
 - **Round 7-8:** Controllo Pietra per riparare brecce o creare ostacoli
 
 **NALA - Sabotaggio Mobile**
 - **Round 4:** Invisibilità + movimento verso scale nemiche
-- **Round 5:** Sneak Attack su comandante orco (+3d6 danni)
+- **Round 5:** Attacco Furtivo su comandante orco (+1d6 danni)
 - **Round 6:** Shatter su scale nemiche (5d6 danni sonori, Tempra CD 16)
 - **Round 7-8:** Ritorno per supportare area più in difficoltà
 
@@ -482,7 +481,7 @@ BASTIONI CENTRALI - ATTACCO AEREO (60m x 39m)
 > *"Un'ombra colossale passa sopra i bastioni. Fauci di Palude si libra a sessanta metri d'altezza, le sue ali che bloccano il sole mattutino. Il cavaliere hobgoblin sul suo dorso alza un corno da guerra e suona tre note acute. È il segnale per l'attacco finale."*
 
 **PROVE DI INIZIATIVA SPECIALI:**
-- **Dara:** +4 bonus (training anti-drago)
+- **Dara:** iniziativa +4 (Des), nessun bonus speciale
 - **Altri PNG:** Iniziativa normale
 - **Fauci di Palude:** +6 (Vantaggio dell'altitudine)
 
@@ -525,13 +524,10 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 **OPZIONI DIFENSIVE DEI PNG:**
 
 **BORIN GIURAFERRO - "Il Sacrificio del Comandante"**
-- **Opzione A:** Interporsi tra drago e Re Thorek
-  - Subisce il soffio al posto del Re (TS Riflessi CD 29, 16d4 acido)
-  - Re Thorek subisce solo danni dimezzati da splash
-  - Borin ottiene +4 TS per atto eroico
+- **Opzione A:** esclusa dal canone del 4/11: Borin non si interpone sul soffio.
 
 - **Opzione B:** Spingere via Re Thorek  
-  - Prova di Forza CD 20 per spostare il Re fuori area
+  - Forza contrapposta: Borin contro il Re (spinta SRD), non una CD fissa
   - Entrambi subiscono il soffio ma con +2 TS
   - Possibile caduta e danni da impatto (1d6)
 
