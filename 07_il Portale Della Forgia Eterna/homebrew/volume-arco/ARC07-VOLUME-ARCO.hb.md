@@ -12282,8 +12282,9 @@ quelle scritte: 36 m dalla porta all'altare, 30 m allo schieramento.
 dell'ARC-07: i PG arrivano quando le porte cedono, e la scena finisce con la
 Scena 3. Il trigger è la fine del Round 2 dell'ultima resistenza; sul lato
 ARC-07 quei due round **non si giocano**, li raccontano i box qui sopra. Si
-giocano solo nella **regia lunga** dell'ARC-08 (Incontro 3B, MAPPA CM-1), dove i
-PG arrivano al Round 8.
+giocano solo nella **regia lunga** dell'ARC-08 (Incontro 3B, MAPPA CM-1), dove la
+sfera compare ai Round 9-10 e i PG si giocano dal Round 11 (`ARC08-DEF-3`,
+Scene 5 e 6).
 
 **Il re non muore in questo capitolo**: il colpo che lo porterebbe sotto 0 lo prende
 Dana, che gli si getta sopra. Dana ha 20 pf più i
@@ -12293,6 +12294,13 @@ Caduta Dana, il colpo che ucciderebbe il re lo prende il primo dei dieci capi
 che sale sull'altare, **Hrolf Spaccascudi**, e gli hobgoblin passano a tirare a chi è sull'altare.
 Nel ramo luminoso succede di rado, perché i tiri al re cominciano al round 6.
 
+La regola è una sola per le due regie: si mette in mezzo chi è più vicino al re.
+
+Qui Dana è in ginocchio su di lui, e tocca a lei; nella regia lunga i giocatori
+possono averla mandata alla porta, e allora il colpo lo prende Hrolf anche se
+Dana è in piedi. Le frecce sul re le prende Dana, finché è con lui, in tutto
+l'assalto
+(`ARC08-DEF-3`, Scene 3 e 4).
 
 #### Il round di sorpresa, un gesto a testa
 
@@ -12328,7 +12336,7 @@ intorno al re o verso la porta: un'azione standard, alla gittata di
 |---|---|---|
 | i novanta nani | a trenta metri dall'altare, rivolti alle porte: un blocco spesso di scudi davanti al varco e due ali più sottili piegate verso l'altare; sessanta guerrieri, venti balestrieri, dieci capi. Hanno fatto due giorni di assedio e si vede nelle braccia | fino all'apparizione non parlano, contano. Dopo gridano tutti insieme una parola sola, il nome della fortezza |
 | gli orchi | berserker entrati con le porte, sporchi di fumo e di sangue nanico. Trovano davanti una luce che non capiscono | urlano per farsi coraggio. Quando la luce li colpisce smettono, e chi scappa scappa senza voltarsi |
-| Hrolf Spaccascudi e Yrsa Portastendardo | due dei dieci capi, gli unici con un nome. Hrolf è il primo che sale sull'altare quando cade Dana. Yrsa tiene lo stendardo di Hammerfist in mezzo al blocco di scudi, e quando i novanta gridano lo alza | Hrolf non parla, si mette davanti. Yrsa grida il nome della fortezza per prima, e gli altri le vanno dietro |
+| Hrolf Spaccascudi e Yrsa Portastendardo | due dei dieci capi, gli unici con un nome. Hrolf è il primo che sale sull'altare quando Dana cade o non è accanto al re. Yrsa tiene lo stendardo di Hammerfist in mezzo al blocco di scudi, e quando i novanta gridano lo alza | Hrolf non parla, si mette davanti. Yrsa grida il nome della fortezza per prima, e gli altri le vanno dietro |
 | il capo degli orchi | il più grosso, con un elmo nanico preso sulle mura. Vuole uscire vivo e tenersi l'elmo | urla ordini in orchesco finché ha qualcuno a cui darli, poi niente |
 
 **Scheda d'entrata — Re Thorek Hammerfist, il re che doveva morire oggi** *(statistiche: Appendice A.6, e la Guida DM dell'ARC-08, PNG Alleati)*
@@ -12414,7 +12422,7 @@ della caverna, l'ultimo respiro dell'ARC-07 prima che cominci quella vera.
 **Chi resta, e chi arriva**. Dopo l'aura, nella
 caverna restano due orchi scossi. Dei circa 30 orchi berserker entrati con le
 porte, quasi tutti stanno già scappando. Lo scontro lo fanno i nemici che
-arrivano dopo, dalla riga 3-5 della tabella delle ondate, in fondo alla mappa
+arrivano dopo, dalla riga 5-6 della tabella delle ondate, in fondo alla mappa
 CM-1: **20 hobgoblin sergenti**, alla fine del round 1 della pulizia. L'aura è
 scattata prima che entrassero, e non li tocca: fanno muro di scudi alla porta.
 I tre blocchi di nani ne tengono quindici; cinque passano lo schieramento.
@@ -12893,7 +12901,7 @@ ginocchio sul re, sull'altare.
 ```
                     [SOFFITTO 40 m]
                     🌟🌟🌟🌟🌟🌟🌟🌟   stalattiti bioluminescenti
-                           │  (round 6-7: la sfera si forma e SCENDE lenta)
+                           │  (la sfera si forma sopra l'altare)
                            ▼
                       ✨✨✨✨✨
                     ✨  SFERA   ✨
@@ -12901,7 +12909,7 @@ ginocchio sul re, sull'altare.
                     ✨ oro·verde ✨      (Topazio+Smeraldo+Rubino)
                       ✨·rosso✨
                            │
-                           ▼  ROUND 8 (breve: le porte cedono): ESPLOSIONE DI LUCE
+                           ▼  ROUND 9-10 (breve: le porte cedono): ESPLOSIONE DI LUCE
                       💥💥💥💥💥
                            │
                            ▼
@@ -12926,14 +12934,15 @@ ginocchio sul re, sull'altare.
 - **Le ondate (Incontro 3B — se giocato per intero, lato ARC-08)**:
   | Round | Ondata | Note tattiche |
   |---|---|---|
-  | 1-2 | **30 Orchi berserker** | carica sconsiderata porta→altare |
-  | 3-5 | **20 Hobgoblin sergenti** | muro di scudi, **immuni a paura**, tengono impegnati i nani (nella regia breve entrano dopo l'aura, che quindi non li tocca comunque) |
-  | 6-8 | **15 Bugbear assassini** | Nascondersi +12, puntano i capi e Re Thorek — **interrotti dall'Apparizione** |
-  | 9-10 | **Grimjaw + 10 Orog** (se vivo) | vede il ribaltone: ritirata strategica O sfida personale a Thorik; se già morto → capitano minore, auto-ritirata |
+  | 3-4 | **30 Orchi berserker** | carica sconsiderata porta→altare |
+  | 5-6 | **20 Hobgoblin sergenti** | muro di scudi, **immuni a paura**, tengono impegnati i nani (nella regia breve entrano dopo l'aura, che quindi non li tocca comunque) |
+  | 7-8 | **15 Bugbear assassini** | Nascondersi +12, puntano i capi e Re Thorek — **interrotti dall'Apparizione** |
+  | 12, dopo i PG (il corno a fine 11) | **Grimjaw + 10 Orog** (se vivo) | vede il ribaltone: ritirata strategica O sfida personale a Thorik; se già morto → capitano minore, auto-ritirata |
 - **⏱️ Timing dell'Apparizione (due regie valide)**: giocando il **3B completo**
   (lato ARC-08, coi PNG giocabili Borin/Dara/Harbek/Nala; nella regia breve
-  sono fra i dieci capi al centro, e non parlano) i PG appaiono al
-  **Round 8**, nel mezzo dell'ondata 3; giocando **solo il lato ARC-07**
+  sono fra i dieci capi al centro, e non parlano) la sfera compare ai
+  **Round 9-10**, alla fine dell'ondata 3, e i PG si giocano dal **Round 11**
+  (`ARC08-DEF-3`, Scene 5 e 6); giocando **solo il lato ARC-07**
   (questo capitolo Scena 2, arrivo compresso) appaiono nell'istante in cui le porte cedono.
   Stessa scena, stesso altare: cambia solo quanto assedio si gioca prima.
 - **Effetti immediati dell'Apparizione**: nani **+6 morale** (da −4 a +2),

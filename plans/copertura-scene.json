@@ -229,128 +229,44 @@
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C3",
-      "scena": "SCENA 1",
-      "voce": "Chi: i novanta — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 2",
-      "voce": "Dove: la porta e il centro — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 2",
-      "voce": "Chi: i novanta — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
       "scena": "SCENA 3",
-      "voce": "Dove: il centro e le ali — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
+      "voce": "Dove: le ali — nessun box con quel luogo nell'etichetta",
+      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24)"
     },
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C3",
       "scena": "SCENA 4",
-      "voce": "Dove: le ali, l'altare, il condotto — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C1",
-      "scena": "SCENA 5",
-      "voce": "nessun box read-aloud",
-      "perche": "la scena è una regia per il DM senza box in-file: la prosa della sfera aspetta il voto cieco di Jfs (ADR-0093, domanda 2 di DEF-3)"
+      "voce": "Dove: le ali — nessun box con quel luogo nell'etichetta",
+      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24)"
     },
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C3",
       "scena": "SCENA 5",
       "voce": "Dove: l'altare — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 5",
-      "voce": "Chi: la sfera — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 5",
-      "voce": "Chi: i novanta — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 5",
-      "voce": "Chi: gli eroi — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
+      "perche": "il box dell'altare in questa scena è la prosa del salto della sfera, che non si scrive prima del voto cieco del DM (ADR-0093); fino ad allora il DM racconta"
     },
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C1",
       "scena": "SCENA 6",
       "voce": "nessun box read-aloud",
-      "perche": "la scena è una regia per il DM senza box in-file: il box d'arrivo sta in ARC07-DEF-5 Scena 2 e si rimanda a quello (lettura a freddo del 20/12)"
+      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24). Il box d'arrivo resta quello di ARC07-DEF-5 Scena 2, a cui la scena rimanda"
     },
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C3",
       "scena": "SCENA 6",
-      "voce": "Dove: l'altare e la porta — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
+      "voce": "Dove: l'altare — nessun box con quel luogo nell'etichetta",
+      "perche": "il box dell'altare in questa scena è la prosa del salto della sfera, che non si scrive prima del voto cieco del DM (ADR-0093); fino ad allora il DM racconta; il box d'arrivo è in ARC07-DEF-5 Scena 2"
     },
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C3",
       "scena": "SCENA 6",
-      "voce": "Chi: i Rumbling Stones — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 6",
-      "voce": "Chi: i nemici rimasti — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 7",
-      "voce": "Dove: la porta e il centro — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 7",
-      "voce": "Chi: la guardia nera — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 8",
-      "voce": "Dove: il Cuore della Montagna — nessun box con quel luogo nell'etichetta",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 8",
-      "voce": "Chi: i novanta — né scheda d'entrata né riga fra le Comparse",
-      "perche": "prima stesura di DEF-3 (R-269): i gruppi e i luoghi della battaglia stanno nelle tabelle della scena e in A.3-A.7, non come scheda d'entrata o box con etichetta; il lotto di rifinitura dopo le risposte di Jfs li chiude o li dichiara"
+      "voce": "Dove: la porta — nessun box con quel luogo nell'etichetta",
+      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24)"
     }
   ]
 }

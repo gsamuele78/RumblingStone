@@ -852,7 +852,7 @@ LEGENDA · 🟤 pavimento di caverna · ⛰ roccia viva, le pareti della caverna
 nord — unico ingresso; ward difensivi collassati) · 🗿 10 STATUE dei Re
 Ancestrali (cerchio a 20 m dall'altare, alte 4 m, occhi di rubino — copertura) ·
 🔵 90 nani (schierati a 30 m, rivolti alla porta) · ⭐⚫✨ altare +3 m con Re Thorek e sfera (la
-sfera compare in tutte e due le regie: al Round 8 nella lunga, quando le porte
+sfera compare in tutte e due le regie: ai Round 9-10 nella lunga, quando le porte
 cedono nella breve; i PG non sono segnati: compaiono sull'altare, P-Q 13-14) ·
 🟨 piattaforme laterali Est/Ovest (+1,5 m, 6×3 m — tiratori) · 🔺 stalagmiti
 (copertura parziale) · 🔴 ondata nemica, alla porta. I due orchi scossi che
@@ -871,7 +871,7 @@ BIOLUMINESCENTI (luce piena ovunque, niente *darkness*).
 ```
                     [SOFFITTO 40 m]
                     🌟🌟🌟🌟🌟🌟🌟🌟   stalattiti bioluminescenti
-                           │  (round 6-7: la sfera si forma e SCENDE lenta)
+                           │  (la sfera si forma sopra l'altare)
                            ▼
                       ✨✨✨✨✨
                     ✨  SFERA   ✨
@@ -879,7 +879,7 @@ BIOLUMINESCENTI (luce piena ovunque, niente *darkness*).
                     ✨ oro·verde ✨      (Topazio+Smeraldo+Rubino)
                       ✨·rosso✨
                            │
-                           ▼  ROUND 8 (breve: le porte cedono): ESPLOSIONE DI LUCE
+                           ▼  ROUND 9-10 (breve: le porte cedono): ESPLOSIONE DI LUCE
                       💥💥💥💥💥
                            │
                            ▼
@@ -906,14 +906,15 @@ BIOLUMINESCENTI (luce piena ovunque, niente *darkness*).
 - **Le ondate (Incontro 3B — se giocato per intero, lato ARC-08)**:
   | Round | Ondata | Note tattiche |
   |---|---|---|
-  | 1-2 | **30 Orchi berserker** | carica sconsiderata porta→altare |
-  | 3-5 | **20 Hobgoblin sergenti** | muro di scudi, **immuni a paura**, tengono impegnati i nani (nella regia breve entrano dopo l'aura, che quindi non li tocca comunque) |
-  | 6-8 | **15 Bugbear assassini** | Nascondersi +12, puntano i capi e Re Thorek — **interrotti dall'Apparizione** |
-  | 9-10 | **Grimjaw + 10 Orog** (se vivo) | vede il ribaltone: ritirata strategica O sfida personale a Thorik; se già morto → capitano minore, auto-ritirata |
+  | 3-4 | **30 Orchi berserker** | carica sconsiderata porta→altare |
+  | 5-6 | **20 Hobgoblin sergenti** | muro di scudi, **immuni a paura**, tengono impegnati i nani (nella regia breve entrano dopo l'aura, che quindi non li tocca comunque) |
+  | 7-8 | **15 Bugbear assassini** | Nascondersi +12, puntano i capi e Re Thorek — **interrotti dall'Apparizione** |
+  | 12, dopo i PG (il corno a fine 11) | **Grimjaw + 10 Orog** (se vivo) `[CANONE — DM 2026-10-19, D11]` | vede il ribaltone: ritirata strategica O sfida personale a Thorik; se già morto → capitano minore, auto-ritirata |
 - **⏱️ Timing dell'Apparizione (due regie valide)**: giocando il **3B completo**
   (lato ARC-08, coi PNG giocabili Borin/Dara/Harbek/Nala; nella regia breve
-  sono fra i dieci capi al centro, e non parlano) i PG appaiono al
-  **Round 8**, nel mezzo dell'ondata 3; giocando **solo il lato ARC-07**
+  sono fra i dieci capi al centro, e non parlano) la sfera compare ai
+  **Round 9-10**, alla fine dell'ondata 3, e i PG si giocano dal **Round 11**
+  (`ARC08-DEF-3`, Scene 5 e 6); giocando **solo il lato ARC-07**
   (DEF-5 Scena 2, arrivo compresso) appaiono nell'istante in cui le porte cedono.
   Stessa scena, stesso altare: cambia solo quanto assedio si gioca prima.
 - **Effetti immediati dell'Apparizione**: nani **+6 morale** (da −4 a +2),
