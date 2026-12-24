@@ -7,8 +7,8 @@
 > unità. **Regole (C1)**: fonte normativa `mass_combat_guide_Dm.md`;
 > quick-reference `ARC08-02` §4. Questo file è il **foglio di
 > tracciamento** del sistema canonico AU/DU/PFU.
-> **Stato**: canonico (materiale di modulo; canone di trama in
-> `campaign/state.md`, non ancora giocato — vedi piano ARC-08 A0).
+> **Stato**: canonico (materiale di modulo<!-- apparato -->; canone di trama in
+> `campaign/state.md`, non ancora giocato — vedi piano ARC-08 A0<!-- /apparato -->).
 > **Ultima revisione**: 2026-07-02.
 
 > **↩ Echi del rituale P3B (T9 — propagazione ramo del rifiuto)**: se al
@@ -39,8 +39,8 @@
 > all'indietro. Fonte e tabella completa: il master della resurrezione di
 > Hella, `ARC07-DEF-3` §5, «Il rifiuto — e cosa succede alla Collana» e la
 > tabella delle reazioni degli artefatti. Quando il rito è giocato, l'esito
-> reale va in `campaign/state.md` sul ramo di gruppo (ADR-0007) e i rami non
-> presi si chiudono lì.
+> reale si segna<!-- apparato --> in `campaign/state.md` sul ramo di gruppo (ADR-0007)<!-- /apparato --> e i rami non
+> presi si chiudono<!-- apparato --> lì<!-- /apparato -->.
 
 ### **Come Usare Queste Schede**
 Queste schede sono progettate per velocizzare il combattimento di massa.
@@ -249,7 +249,9 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 **Baliste Pesanti Naniche (10 Macchine)**
 
+<!-- apparato -->
 > Uno contro uno: `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`
+<!-- /apparato -->
 
 **AU:** +10 | **Danno:** 3d8+2 (ignora durezza con la regola opzionale)
 *Quattro serventi per balista ricaricano in 1 round, due in 2 round (`ARC08-02`). I 40 ingegneri bastano giusto per tutte e dieci: chi si stacca per riparare lascia una balista a due serventi.*
