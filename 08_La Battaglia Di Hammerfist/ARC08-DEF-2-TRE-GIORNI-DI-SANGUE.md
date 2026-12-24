@@ -347,7 +347,7 @@ sono quelle del manuale o delle schede.
 | la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
 | il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
-| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 con Postura o con *forza del toro*, +9 con tutti e due) contro il Re +9: 30, 38 o 48 volte su 100 | Scena 6 |
+| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+6 con Postura, +7 con *forza del toro*, +8 con tutti e due) contro il Re +9: 30, 34, 38 o 43 volte su 100 | Scena 6 |
 | la statua del Re Antenato | Forza **CD 20**, o Conoscenze (storia) o sapere bardico **CD 15** | Scena 7 |
 | salire sulla stalagmite (Dara) | Scalare **CD 10** | Scena 8 |
 | vedere i bugbear prima del colpo | Osservare contro il loro Nascondersi (d20 + 17), −1 ogni 3 m | Scena 8 |
@@ -398,14 +398,14 @@ Le cifre sono volte su cento; i round sono la media di quell'esito.
 
 | Chi esce, in ordine | lui fugge | lui a 0 pf o meno | round alla fuga | round a 0 pf | un eroe a terra (0 pf o meno) |
 |---|---|---|---|---|---|
-| Borin da solo | 7 | mai | 3,2 | — | sempre |
+| Borin da solo | 11 | mai | 3,3 | — | sempre |
 | Yrsa da sola | 59 | 22 | 2,9 | 3,0 | una volta su due (52) |
-| Borin, poi Yrsa | 56 | 43 | 3,1 | 3,3 | 70 |
+| Borin, poi Yrsa | 51 | 48 | 3,0 | 3,2 | 60 |
 | Yrsa, poi Borin | 43 | 56 | 2,5 | 3,0 | una volta su cinque (19) |
-| Borin, con Dara dalla torre ² | 62 | 38 | 2,4 | 2,7 | 73 |
-| Borin, poi Yrsa, con Dara ² | 24 | 76 | 1,9 | 2,3 | 31 |
-| Yrsa, poi Borin, con Dara ² | 20 | 80 | 1,7 | 2,2 | 7 |
-| Borin, poi Yrsa, con Ragnhild che apre col fuoco dalla cinta | 33 | 67 | 1,7 | 2,2 | 29 |
+| Borin, con Dara dalla torre ² | 61 | 39 | 2,4 | 2,7 | 65 |
+| Borin, poi Yrsa, con Dara ² | 23 | 77 | 1,9 | 2,3 | 24 |
+| Yrsa, poi Borin, con Dara ² | 21 | 79 | 1,7 | 2,2 | 6 |
+| Borin, poi Yrsa, con Ragnhild che apre col fuoco dalla cinta | 30 | 70 | 1,7 | 2,2 | 19 |
 | Yrsa, poi Borin, con Ragnhild che apre | 30 | 70 | 1,4 | 2,1 | 3 |
 | Harbek, poi Nala | mai | mai | — | — | sempre |
 | Harbek, poi Nala, con Dara ² | 84 | 16 | 2,8 | 3,4 | quasi sempre (95) |
@@ -1723,8 +1723,8 @@ da solo (§0-bis, «Il comandante a 0 pf o meno»). Le cifre sono volte su cento
 |---|---|---|---|---|---|
 | Borin da solo | mai | mai | — | — | sempre |
 | Yrsa da sola | 16 | 5 | 4,5 | 4,4 | 82 |
-| Borin e Yrsa | 54 | 19 | 3,5 | 3,3 | 73 |
-| Borin, Yrsa e Harbek (senza incantesimi) | 61 | 24 | 3,4 | 3,2 | 79 |
+| Borin e Yrsa | 55 | 21 | 3,5 | 3,3 | 68 |
+| Borin, Yrsa e Harbek (senza incantesimi) | 62 | 26 | 3,5 | 3,2 | 77 |
 | Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 66 | 34 | 1,5 | 1,2 | mai |
 | Harbek e Nala | mai | mai | — | — | sempre |
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 18 |
@@ -1743,11 +1743,11 @@ tabella resta solo per confronto: al tavolo si usa quella qui sopra.
 
 | Chi lo sfida, a rampa aperta | lui ripiega | lui a 0 pf o meno | round al ripiego | round a 0 pf | un eroe a terra |
 |---|---|---|---|---|---|
-| Borin da solo | 10 | mai | 2,1 | — | 93 |
+| Borin da solo | 12 | mai | 2,2 | — | 90 |
 | Yrsa da sola | 34 | 17 | 2,4 | 2,1 | 52 |
-| Borin e Yrsa | 70 | 22 | 2,1 | 2,0 | 28 |
+| Borin e Yrsa | 72 | 21 | 2,1 | 2,0 | 24 |
 | Borin, Yrsa e Harbek (senza incantesimi) | 68 | 29 | 2,0 | 2,0 | 42 |
-| Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 67 | 33 | 1,5 | 1,2 | mai |
+| Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 66 | 34 | 1,5 | 1,3 | mai |
 | Harbek e Nala | mai | mai | — | — | sempre |
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 19 |
 | nessuno sale: Ragnhild da sola dal camminamento | 92 | mai | 2,5 | — | 8: è lei |
@@ -2709,15 +2709,15 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   sta nel cono tira i Riflessi, e una creatura davanti non dà copertura
   contro un'area `[CANONE — DM 2026-11-04, P16]`. Contro il soffio Borin ha
   solo la spinta (B). Al round 5, o al 6 se agisce prima di Fauci, può
-  mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 25
+  mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 26
   (+21: 85 volte su 100, 90 o 95 se il cono gli ha rovinato l'armatura), e
   sono 80 danni di media su 142 pf, dopo i 40 circa del soffio. È la scelta
   che il nipote di un re può fare una volta.
 - **B · Spingerlo via.** È una spinta (SRD, *bull rush*): Forza contrapposta,
-  Borin +5 (+7 con la Postura Difensiva o con la *forza del toro* di Harbek, +9 con tutti e due)
+  Borin +5 (+6 con la Postura Difensiva, +7 con la *forza del toro* di Harbek, +8 con tutti e due)
   contro il Re +9 (For 20 e +4 di stabilità dei nani), perché il Re non vuole
   scendere. Se Borin vince lo sposta di 1,5 m, e bastano: riesce 30 volte su
-  100 col +5, 38 col +7, 48 col +9. Va preparata al round 3, per quando il
+  100 col +5, 34 col +6, 38 col +7, 43 col +8. Va preparata al round 3, per quando il
   drago si tuffa. Il DM dice le probabilità, e dove finisce il Re, prima che
   scelga:
   - *coi posti della tabella* (Borin in S19, il Re in T19) la spinta va a est,
@@ -3779,9 +3779,9 @@ in `ARC08-15`.
 
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
-| **Borin** | 142 | 25 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 24, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
+| **Borin** | 142 | 26 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 22, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
 | **Dara** | 102 | 20 | +11 | +14 | +5 | **+20** (+26 orchi, +24 giganti, +22 draghi) | Tiro Rapido; *grazia del gatto* (+22, Riflessi +13); Comando Balestrieri |
-| **Harbek** | 114 | 22 | +7 | +13 | +16 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
+| **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+14** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |
