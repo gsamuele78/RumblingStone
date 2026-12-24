@@ -76,6 +76,7 @@ def warn(msg: str):
 #: con la tolleranza scritta nello stesso file: un dato, un posto.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore import sistemi as S  # noqa: E402
+from dmcore.testo import senza_storia  # noqa: E402
 from dmcore.tabelle import TABELLA_1_1, TOLLERANZA_PER_GS  # noqa: E402
 
 
@@ -199,6 +200,7 @@ CA_VOCI = re.compile(r"(touch|contatto|flat-?footed|colto alla sprovvista)\s*(\d
 
 def valore(text: str, campo: str):
     """Il valore canonico, col ripiego sulla forma vecchia. Deterministico."""
+    text = senza_storia(text)          # R-359
     m = PF_CAMPO[campo].search(text)
     if m:
         return int(m.group(1))
