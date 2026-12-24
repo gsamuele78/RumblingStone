@@ -301,8 +301,8 @@
 <text x="342.4" y="908" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">camminamento, fino alle scale interne e giù: BP26</text>
 <text x="342.4" y="921" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">→ BP24 → AM24 → AM23 → AU23 → AU19</text>
 <line x1="318.4" y1="932" x2="334.4" y2="932" stroke="#6b4c36" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="342.4" y="936" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">La statua scorre a ovest quando il Re è colpito:</text>
-<text x="342.4" y="949" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">AJ6 → AH6</text>
+<text x="342.4" y="936" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">La statua scorre a ovest: si prova dal colpo al</text>
+<text x="342.4" y="949" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Re: AJ6 → AH6</text>
 <text x="14" y="1014" font-size="13.5" text-anchor="start" fill="#2e2316" font-weight="bold" font-style="normal">Legenda</text>
 <use href="#pr_anvil" x="12" y="1021" width="20" height="20"/>
 <text x="38" y="1036" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Incudine e forgia</text>

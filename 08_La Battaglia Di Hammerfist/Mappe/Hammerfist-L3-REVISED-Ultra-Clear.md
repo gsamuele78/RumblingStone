@@ -178,7 +178,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone H23-N23 ; Round 14: dalle torrette, se la torretta non è difesa
 @zone BF23-BL23 ; Round 14: dalle torrette, se la torretta non è difesa
 @zone AH5-AI6 ; Statua del Re Antenato dopo lo spostamento (tratteggio)
-@path La statua scorre a ovest quando il Re è colpito ; AJ6 AH6 ; #6b4c36
+@path La statua scorre a ovest: si prova dal colpo al Re ; AJ6 AH6 ; #6b4c36
 @zone G30-G40 ; Rampa della cinta ovest: sale a 12 m, 16,5 m in tutto; il piede è in riga 40
 @zone BN30-BN40 ; Rampa della cinta est: sale a 12 m, 16,5 m in tutto; il piede è in riga 40
 @sale G30-G40 ; N ; ; 12
@@ -226,7 +226,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 ### 📍 POSIZIONI PRECISE:
 
 **STATUA DEL RE ANTENATO 🗿 + TUNNEL SEGRETO ❔ (NORD):**
-- Statua: AJ-AK, righe 05-06, appoggiata al muro nord del nucleo del 372 e sull'asse della Porta Interna (alta 4 m, base 3 × 3 m; spingibile **Forza CD 20** oppure **Conoscenze/Storia CD 15**)
+- Statua: AJ-AK, righe 05-06, appoggiata al muro nord del nucleo del 372 e sull'asse della Porta Interna (alta 4 m, base 3 × 3 m; spingibile **Forza CD 20** oppure **Conoscenze/Storia CD 15**; un round a tentativo). Si può provare dal colpo al Re (`ARC08-DEF-2`, Scena 6) in poi `[CANONE — DM 2026-12-24, card «Quando si sposta?», la statua]`
 - Apertura tunnel: ❔ AJ04, dietro la statua, nel muro nord del nucleo → **capacità 5 nani/round** in fila indiana; scende alle gallerie e al Cuore della Montagna
 - Porta dell'atrio della cittadella 🔒: AL-AO04, sbarrata dall'interno; gli orchi la sfondano dopo la ritirata (Giorno 3)
 
@@ -243,7 +243,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 **4 PG (pregen):**
 - **Borin 🔵** (AI05): retroguardia accanto al chokepoint del tunnel (AJ05)
-- **Dara 🔵** (AK05): sulla base della statua (elevata), tiro di copertura sulla ritirata
+- **Dara 🔵** (AK05): sulla base della statua (elevata), tiro di copertura sulla ritirata; quando la statua si muove scende, e resta in AK05 senza il vantaggio di quota `[CANONE — DM 2026-12-24, card «Dara, che ci sta sopra?»]`
 - **Harbek 🔵** (AK10): fianco del Re, lo tiene in vita (*Cura Ferite Serie*); ha la *barriera di lame* per chiudere una via (canone, Scena 7)
 - **Nala 🔵** (AH05): instrada i nani nel tunnel, luci e trappole
 
@@ -272,7 +272,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Orchi:** testa della colonna sulla rampa al round 0, pianerottolo al **round 2** (12 quadretti a 6 per round con doppio movimento), **porta cade al round 4**, poi entrano dal varco gli ~80 di testa e, dietro, gli ~80 in coda
 - **Orchi dalle torrette:** ogni lato cede per conto suo. Torretta vuota, **round 14**; con 1 balestriere, 1d6+14; con 2, 1d8+17, di solito il **22** (il 27 se gli orchi non sono in furia). I round si contano dall'inizio della scena, e l'ultimo della colonna entra al 19 o al 20: con due balestrieri per parte almeno una torretta cede prima 38 volte su 100 al 19, 58 al 20. Il dado è una proposta (`ARC08-DEF-2` Scena 7, «Le torrette»)
 - **Servono ~15 round di ritardo** mentre l'evacuazione prosegue
-- **Ruoli:** Borin tiene il chokepoint del tunnel · Dara cecchina i capi dalla base della statua · Harbek *barriera di lame* per chiudere una via e tiene vivo il Re · Nala *Polvere Luccicante* e instrada la colonna · Dana *muro di pietra* su una via, a richiesta di un pregen
+- **Ruoli:** Borin tiene il chokepoint del tunnel · Dara cecchina i capi dalla base della statua, poi da terra in AK05 quando la statua si muove · Harbek *barriera di lame* per chiudere una via e tiene vivo il Re · Nala *Polvere Luccicante* e instrada la colonna · Dana *muro di pietra* su una via, a richiesta di un pregen
 
 ### 🌍 AMBIENTE (companion — regole, non prosa)
 | Elemento | Dove | Effetto meccanico 3.5 |

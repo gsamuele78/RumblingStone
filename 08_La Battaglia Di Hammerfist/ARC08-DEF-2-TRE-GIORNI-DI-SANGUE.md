@@ -744,7 +744,7 @@ tutti insieme.
 
 ### 🏹 DARA OCCHIOLESTO — Morte dai Picchi (LotR lead)
 - Dalla Torre Ovest vede tutto il fronte: il suo arco tira anche nel settore
-  vicino, e contro gli orchi vale +25. È lei che conta i giganti sulla strada,
+  vicino, e contro gli orchi vale +26. È lei che conta i giganti sulla strada,
   e col suo arco può fermare un macigno prima che parta (Scena 2, «Dara e i
   giganti»).
 - Il Giorno 3 ha il tiro impossibile: il drago in picchiata, una freccia
@@ -2806,14 +2806,19 @@ tempi, contati dall'inizio della scena: dal round 2 dalle due scale della scarpa
 4 dalla Porta Interna, che a quel punto è sfondata (90 pf); più tardi dalle
 due torrette, a ovest e a est, quando cedono (sotto, «Le torrette»).
 
-**Aprire il tunnel.** La statua si sposta con Forza **CD 20** (Borin) o con
+**Aprire il tunnel.** Si può provare a spostare la statua dal colpo al Re
+(Scena 6) in poi: quando comincia questa scena, si può già
+`[CANONE — DM 2026-12-24, card «Quando si sposta?», la statua]`.
+La statua si sposta con Forza **CD 20** (Borin) o con
 Conoscenze (storia) o *sapere bardico* **CD 15** (Nala, +10: sa dove
 spingere). Ci prova chi è lì; ogni tentativo è un round, e finché la statua
 è chiusa non passa nessuno. Le lanterne della Sessione 1 bruciano alla base,
 e Nala ha **+2**: qualcuno ha già toccato la pietra giusta, mille volte
 `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
-La statua scorre a ovest: Borin e Nala, che stanno dove va a finire, si fanno
-di lato, e Nala continua a instradare i nani.
+Se la prova riesce, la statua scorre a ovest: Borin e Nala, che stanno dove
+va a finire, si fanno di lato, e Nala continua a instradare i nani. Dara tira dalla base della
+statua: quando la statua si muove scende, e resta in AK05 senza il vantaggio
+di quota `[CANONE — DM 2026-12-24, card «Dara, che ci sta sopra?»]`.
 
 **Le tre fasi**, sei round l'una. All'inizio di ogni fase ogni pregen sceglie
 una via da tenere, o resta col Re.

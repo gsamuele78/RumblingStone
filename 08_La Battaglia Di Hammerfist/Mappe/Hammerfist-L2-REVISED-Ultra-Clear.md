@@ -322,7 +322,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BH23 BH22 BH21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
 @zone BF22-BG23 ; Statua del Re Antenato dopo lo spostamento (tratteggio)
-@path La statua scorre a ovest quando il Re è colpito ; BH23 BF23 ; #6b4c36
+@path La statua scorre a ovest: si prova dal colpo al Re ; BH23 BF23 ; #6b4c36
 @zone BF66-BF66 ; Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
 @zone BK66-BK66 ; Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
 @zone AT70-AV72 ; Gradini dal camminamento (12 m) al bastione G1 (15 m): 3 m di salita, scala graduale, velocità piena, varco nei merli del bastione
@@ -515,7 +515,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Dara:** ancora AD69, +20 m (copre la ritirata)
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
 - **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
-- **Nala:** BG22, accanto alla statua (apre il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
+- **Nala:** BG22, accanto alla statua (dal colpo al Re può provare a spostarla, per aprire il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
 - **Re Thorek:** BH34 (morente a 8 PF, va portato)
 
 ---
@@ -610,7 +610,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 nel primo assalto) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
 | C — Breccia Muro Est | −120 PF da giganti e catapulte (240 → 120, metà Giorno 2) | breccia di 7,5 m nel Muro Est (CM-CP, righe 59-63) | secondo punto d'ingresso; Bastione G2 preso alle spalle |
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
-| E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; Nala apre il tunnel dietro la statua (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
+| E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
 
 > Gli stati sono esiti aperti (D13): il trigger è dei dadi e delle scelte
 > dei PG (quanto riescono a rallentare i danni strutturali), mai del
