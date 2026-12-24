@@ -345,8 +345,16 @@ def cmd_handout(args: argparse.Namespace, extra: list[str]) -> int:
 
 def cmd_hype(args: argparse.Namespace, extra: list[str]) -> int:
     # Homebrewery self-hosted (K-B4/K-B5, K-D5): wrapper sui comandi ufficiali
-    script = {"setup": "setup.sh", "start": "start.sh",
-              "docker": "setup-docker.sh", "docker-stop": "stop-docker.sh"}[args.action]
+    # Gli script sono tool del plugin «homebrewery» (R-236): spento il plugin, non parte niente.
+    tool, script = {"setup": ("homebrewery_setup", "setup.sh"), "start": ("homebrewery_start", "start.sh"),
+                    "docker": ("homebrewery_docker", "setup-docker.sh"),
+                    "docker-stop": ("homebrewery_docker_stop", "stop-docker.sh")}[args.action]
+    from dmcore import integrazioni as ig
+    plugin, acceso = ig.appartenenza().get(tool, ("", True))
+    if not acceso:
+        print(f"[dm] ✗ hype {args.action}: il plugin «{plugin}» è spento ({ig.FILE}). Per riaccenderlo: "
+              f"python3 scripts/dm.py integrazioni abilita {plugin}", file=sys.stderr)
+        return 2
     return run(f"homebrew-local/{script}", *extra)
 
 

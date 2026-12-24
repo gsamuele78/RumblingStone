@@ -340,11 +340,14 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 ## 5. Ondata C · Contesto
 
-- [ ] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
-  - Padre: C · Ordine: 38 · Milestone: continuo
+- [x] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
+  - Padre: C · Ordine: 38 · Milestone: continuo · Visto: #604 · ef89d534 · 2026-12-24 · claude
   - Resp: thread omonimo · Dip: — · Dal: 2026-11-27 · Fonte: memoria del progetto, stato-aperto
-  - Chiusura: soddisfatta nel codice: `effort: low` nel frontmatter dei cinque agenti haiku misurati pari alla baseline (ADR-0165), con il test e la misura in `plans/contesto/effort.json`. Manca solo la PR, e con lei il Visto per il [x].
+  - Chiusura: soddisfatta nel codice: `effort: low` nel frontmatter dei cinque agenti haiku misurati pari alla baseline (ADR-0165), con il test e la misura in `plans/contesto/effort.json`. Su main con la #604.
   - Misura: banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`; tabella in `plans/contesto/effort-banco-2026-11-29.tsv`). I cinque agenti a low (`art-director`, `cartografo`, `impaginatore`, `piattaforma`, `regolista`) fanno 1,00 come la baseline a effort di default, a 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low scende da 1,00 a 0,83 e resta senza effort. `max` non ha mai migliorato su haiku e costa da 10 a 20 volte medium: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67. Gli agenti sonnet e opus non sono stati misurati sul proprio modello a effort diversi e non cambiano. `python3 -m pytest scripts/tests/test_agenti.py scripts/tests/test_agents_conf.py scripts/tests/test_scala_modelli.py -q` passa (23); `gate_locale.py --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto. Questione aperta: haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale; serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo).
+  - Criteri:
+    - [x] i cinque agenti haiku misurati pari alla baseline (`art-director`, `cartografo`, `impaginatore`, `piattaforma`, `regolista`) hanno `effort: low`, e ogni `effort:` ha la sua voce in `plans/contesto/effort.json` · `for a in art-director cartografo impaginatore piattaforma regolista; do grep -qx 'effort: low' .claude/agents/$a.md || exit 1; done; python3 -m pytest -q scripts/tests/test_agenti.py`
+    - [x] la #604 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/604 --jq .merged | grep -qx true`
 
 - [ ] **R-021** Misura di Serena contro il lavoro senza Serena, prima di adottarla (ADR-0160)
   - Padre: C · Ordine: 41 · Milestone: continuo
@@ -690,9 +693,10 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] `dm.py sistemi --json`, `doctor --json` e `bestiario --json` scrivono solo JSON su stdout · `python3 -m pytest -q scripts/tests/test_esecutore.py -k json_dm`
     - [ ] i codici di uscita sono nel manifest · `python3 scripts/tools_manifest.py --check`
 
-- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono da `integrazioni.toml` con schema, e pluggy gestisce gli hook
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235, R-312 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0193 (entry point bocciati con la misura del 21/12; pluggy per gli hook, non per la scoperta) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-236** Le integrazioni di `dm.py` si accendono e si spengono da `integrazioni.toml` con schema, e pluggy gestisce gli hook
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235, R-312 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0193 (entry point bocciati con la misura del 21/12; pluggy per gli hook, non per la scoperta) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1091 · b82af43a · 2026-12-24 · claude
   - Chiusura: `integrazioni.toml` ha una tabella `[plugin.NOME]` per plugin con `attivo = true|false`, ogni chiave spiegata da un commento con un esempio, e uno schema JSON; una chiave sconosciuta, un tipo sbagliato o un plugin inesistente sono un errore con file e riga. Il caricamento è `importlib.util.spec_from_file_location` solo da cartelle del repo, con controllo di percorso (prova ostile: un modulo fuori dalle cartelle o non in elenco non si carica). pluggy (MIT) entra in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, con le specifiche `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche alla foto di R-235. Primo lotto: elenco, schema, caricatore con prova ostile, pluggy fissato e `dm.py integrazioni`; il lotto dei piloti segue, perché i due tool oggi girano dall'esecutore e passarli da un plugin chiede di decidere come un comando di plugin raggiunge l'esecutore.
+  - Lotto dei piloti (2026-12-23): un tool del manifest raggiunge il plugin con `strumenti` in `plugin.toml`. ComfyUI sta in `plugins/immagini` (R-317); Homebrewery in `plugins/homebrewery`, con i quattro script di `scripts/homebrew-local/` come tool `system: true`, che MCP e API non espongono. `dm.py hype` a plugin spento esce 2; acceso lancia lo stesso comando di prima (provato con `subprocess` finto; il 23/12 `stop-docker.sh` è stato eseguito con un demone Docker vero, l'installazione non si completa per la rete). MS-0592.
   - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `python3 -m pytest -q scripts/tests/test_integrazioni.py` passa, compresa la prova ostile.
   - Criteri:
     - [ ] la scelta fra entry point, importlib e pluggy ha le misure ed è scritta · `ls plans/adr/ADR-0193-*.md && ls plans/esperimenti/plugin-dm-2026-12-21/misura.py`
@@ -725,8 +729,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] i sei gruppi di funzioni essenziali hanno ciascuno una schermata provata con risposte registrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali`
     - [x] funziona senza rete · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
 
-- [ ] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1079 · 6a2a279b · 2026-12-23 · claude
   - Chiusura: l'API espone l'elenco dei sistemi attivi di `sistemi.py` e il parametro `motore` (srd35, dnd35, pf1e, rumblingstone) come enumerazione del contratto; l'interfaccia mostra un selettore e lo passa ai tool; un valore fuori elenco è rifiutato con un errore del contratto. Parte dopo R-175 e R-178, che definiscono il parametro e lo espongono nel server MCP.
   - Misura: `python3 -m pytest -q scripts/tests/test_api.py -k motore` e `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore` passano.
   - Lotti: 1 fatto (23/12/2026: `GET /v1/motori`, enumerazione `Motore` nel contratto, menu del motore nell'interfaccia, corretto il 403 sui moduli senza JavaScript di #1073). La prova in Chromium è a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; il `--sistema` di `regola_consulta` non è toccato.
@@ -757,8 +761,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 
 Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina minimale (scelta di Jfs del 16/12, «A»), e lo stato di una scena è un dato del repo. La variante A+B, con la nebbia di Dungeon Revealer, si prova solo in testing e solo dopo che A è in stable (R-281). Ogni nodo che ha un'interfaccia si misura contro Foundry e Fantasy Grounds per numero di passi, e deve farne meno: Jfs vuole uno strumento che aiuti il DM e non lo complichi. Scelte e fonti in `docs/audit/ricerca-tavolo-del-dm.md`. Il numero R-274 è quello che il thread ARC-08 chiama da R-267, non ancora su main.
 
-- [ ] **R-311** Il registro unico dei comandi: nome, schema, uscita e se scrive, da cui nascono tutte le interfacce
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-311** Il registro unico dei comandi: nome, schema, uscita e se scrive, da cui nascono tutte le interfacce
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1011 · 5f506bd3 · 2026-12-24 · claude
   - Chiusura: `dmcore/registro.py` ha una voce per ogni comando di `dm.py` e per ogni tool del manifest (nome, schema di ingresso, schema di uscita, `scrive`, plugin di appartenenza); parte dal manifest di R-235 e nessun comando ha due voci. `dm.py registro --json` lo stampa e `dm.py registro --check` esce 0 se il registro e il manifest coincidono. Misura prima e dopo con il banco prima/dopo di R-235: le uscite dei tool restano identiche.
   - Misura: `python3 scripts/dm.py registro --check` esce 0 e `python3 -m pytest -q scripts/tests/test_registro.py` passa.
   - Criteri:
@@ -766,8 +770,8 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] le uscite dei tool sono identiche alla foto di prima · `python3 scripts/tests/cattura_uscite_tool.py`
     - [ ] una voce doppia o senza schema è rifiutata · `python3 -m pytest -q scripts/tests/test_registro.py -k ostile`
 
-- [ ] **R-312** Il contratto del plugin: `plugin.toml` con schema, esempio e validatore
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-312** Il contratto del plugin: `plugin.toml` con schema, esempio e validatore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1015 · 5c80cef9 · 2026-12-24 · claude
   - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON sta in `scripts/schemas/plugin.schema.json`, `docs/reference/RIFERIMENTO-PLUGIN-DM.md` ne descrive le chiavi e il plugin di esempio commentato è in `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.
   - Misura: `python3 -m pytest -q scripts/tests/test_plugin_manifest.py` passa, compresa la prova ostile.
   - Criteri:
@@ -784,16 +788,16 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] un plugin sano passa e dichiara i controlli saltati · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k sano`
     - [ ] `doctor --json` ha la forma del contratto · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k json`
 
-- [ ] **R-314** I permessi di scrittura dei plugin si applicano e si provano
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-314** I permessi di scrittura dei plugin si applicano e si provano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1019 · a09add9d · 2026-12-24 · claude
   - Chiusura: un comando che scrive ha `scrive: true` nel registro; l'esecutore lo rifiuta in sola lettura e il test di contratto lancia il comando e confronta i file toccati con la dichiarazione, come ha fatto R-235 sui sei tool trovati marcati di sola lettura. Chi scrive canone passa sempre da `dm.py` (ADR-0007) e non da un plugin diretto.
   - Misura: `python3 -m pytest -q scripts/tests/test_permessi_plugin.py` passa.
   - Criteri:
     - [ ] un comando che dichiara di non scrivere e scrive fa fallire il test · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k dichiarazione_falsa`
     - [ ] un comando che scrive è rifiutato in sola lettura · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k sola_lettura`
 
-- [ ] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1024 · dad85f91 · 2026-12-24 · claude
   - Chiusura: il server MCP, il contratto dell'API REST (il server è R-237) e i sottocomandi di `dm.py` si generano dal registro; un cancello in CI boccia il disallineamento fra registro, `openapi.json` e catalogo MCP. Il Dip e il testo di R-237 (contratto generato dal registro e non dal manifest) cambiano in una PR sua: un nodo per PR. Nessuna rotta e nessun tool scritti a mano: aggiungere una voce al registro li fa comparire tutti. Misura prima e dopo: tool e sottocomandi identici alla foto di R-235.
   - Misura: `python3 scripts/dm.py registro --check-interfacce` esce 0.
   - Criteri:
@@ -961,6 +965,20 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] il rapporto confronta i tre candidati sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/lettore-audio-video.md`
     - [ ] nessun estrattore né scaricatore di flussi di YouTube entra nel repo · `! grep -rIl "yt_dlp\|youtube_dl\|pytube" scripts/ interfacce/ --include=*.py --include=*.toml`
     - [ ] un candidato diverso dal browser è un'integrazione spenta per difetto · `grep -q "enabled = false" docs/audit/lettore-audio-video.md`
+
+- [x] **R-356** Il server dei tool in sola lettura nega tutto, salvo una lista di ammessi provata
+  - Padre: R-234 · Canale: testing · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-24 · Fonte: revisioni a freddo del server dei tool nel ramo del nodo (ADR-0200) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1089 · 04156837 · 2026-12-24 · azione piano
+  - Chiusura: senza `--allow-write` parte solo ciò che `scripts/sola_lettura.toml` elenca, e ogni voce gira in prova su una copia del repo senza cambiare file; nomi senza cartelle, nessun percorso in `.git/` o con `~`, nessun valore testuale che cominci per «-», tool di sistema non esposti, stdin chiuso, albero dei processi fermato da timeout e segnali. La scelta è in ADR-0200.
+  - Misura: `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py scripts/tests/test_mcp_sola_lettura.py scripts/tests/test_esecutore.py`; tool che partono senza il permesso: 163 su 184 prima, 75 su 177 dopo.
+  - Limiti: la prova non vede i processi non Python fuori dalle cartelle fotografate, i rami non percorsi e le combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; `taskkill` non è provato su Windows. Restano da riammettere con la loro prova i tool negati di uso comune.
+  - Criteri:
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 1 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_1`
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 2 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_2`
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 3 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_3`
+    - [x] la lista nega ciò che non nomina · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k TestLista`
+    - [x] i rifiuti e i censimenti passano · `python3 -m pytest -q scripts/tests/test_mcp_sola_lettura.py`
+    - [x] timeout e segnali fermano l'albero dei processi · `python3 -m pytest -q scripts/tests/test_esecutore.py`
+    - [x] la decisione è scritta · `test -f plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md`
 
 ## 7. Ondata E · ARC-08 e gioco
 
@@ -1171,9 +1189,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [!] **R-056** Chiusura piano STANDARD-STAMPA (proposta dell'audit W49)
   - Padre: F · Milestone: continuo
-  - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1
+  - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1 · Thread: Chiudere il piano standard stampa
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
-  - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
+  - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (al 30/11 era ~40% e fermo dal 13/11; il 24/12 è 🟡 ~53%, con il residuo dichiarato nel piano).
+  - Criteri:
+    - [x] il piano dichiara cosa resta, con le misure del 2026-12-21 · `grep -q "Cosa resta il 2026-12-21" plans/PIANO-STANDARD-STAMPA.md`
+    - [x] le tre scelte aperte sono recepite: ADR-0133 da Jfs, D2/I1/I5 e V3 dal coordinatore (2026-12-22, reversibile) · `grep -q "Non perseguiti (scelta del coordinatore" plans/PIANO-STANDARD-STAMPA.md`
+    - [ ] le 47 misure del volume sotto soglia (erano 46 il 21/12) hanno un nodo con `autore-prosa-gioco` · non verificabile: il nodo non esiste ancora
+  - Nodo proposto (numero da assegnare al coordinatore): «Portare lo standard del volume sotto soglia sui 12 booklet», Resp `autore-prosa-gioco` con la skill di stile (introduzioni S1, descrizioni vicine alle mappe S3, appendici di regione S4), poi `impaginatore` e `lettore-a-freddo`; prima i 2 booklet della serata Notte e Alba (S1 e S3), poi gli altri. Misura: `python3 scripts/misura_distanza_pagine.py --volume --tutti --check` da 47 a 0; prosa passata dal voto cieco (ADR-0093). Sblocca VOL-5.
 
 - [x] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
   - Padre: F · Ordine: 35 · Milestone: continuo · Visto: #739 · f41665dc · 2026-12-10 · azione piano
@@ -1401,14 +1424,14 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Chiusura: `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` e `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` sono su `main`, rimandate dal README e da `docs/INDEX.md`; ogni modo di `piano_ripresa.py` e ogni job di `piano.yml` vi è nominato (lo prova la classe `TestGuida`). La guida dichiara che il test dei diagrammi Mermaid controlla parola chiave e parentesi e non la sintassi: finché R-081 non compila i diagrammi, il limite resta scritto. Si chiude con il Visto della PR che la porta su `main`.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k TestGuida` passa (4 prove).
 
-- [ ] **R-174** Il README e l'indice della documentazione citano ogni cartella di primo livello e ogni modulo di `10-stand-alone/`, e la CI boccia una cartella nuova che nessuno cita
-  - Padre: H · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 16:36 (il README non cita le tre stand-alone e dal rilascio 1.1.0 si aspettava la documentazione completa); coordinatore 5/12; ADR-0153 · Budget: 15 · Milestone: v1.5.0
+- [x] **R-174** Il README e l'indice della documentazione citano ogni cartella di primo livello e ogni modulo di `10-stand-alone/`, e la CI boccia una cartella nuova che nessuno cita
+  - Padre: H · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 16:36 (il README non cita le tre stand-alone e dal rilascio 1.1.0 si aspettava la documentazione completa); coordinatore 5/12; ADR-0153 · Budget: 15 · Milestone: v1.5.0 · Visto: #669 · 0116bbde · 2026-12-24 · claude
   - Chiusura: `scripts/documentazione_allineata.py` (ADR-0153) riconosce due tipi nuovi, la cartella di primo livello e il modulo di `10-stand-alone/`, e li cerca nel `README.md` (con `--rispetto-a` per le cartelle aggiunte da una PR, con `--debito` per quelle già scoperte); una cartella si conta citata solo con la barra finale se il nome è corto, e «Calce» non vale per «Calce PF1e». Il README ha la tabella delle cartelle con `10-stand-alone/`, `converters/` e `asset-esterni/`, la sezione «I moduli autonomi» con i quattro moduli, e `docs/INDEX.md` la sezione «Moduli autonomi»; AGENTS.md descrive le stand-alone com'è oggi; `docs/how-to/RILASCIO.md` ha il passo che lancia il controllo prima del tag. Il blocco del README scritto dal bot (#666, #667) non si tocca. Limite dichiarato: il controllo non guarda i file di primo livello (MEMORIA.md, CENSIMENTO-*, PIANO-*.md, sistemi.toml).
   - Misura: prima `--debito` dava 111 con l'estensione e il README fermo (5 lacune: `asset-esterni/`, `converters/` e tre stand-alone), dopo 106 come il tetto di `plans/debito-documentazione.json`; `python3 -m pytest scripts/tests/test_documentazione_allineata.py -q` passa; `python3 scripts/documentazione_allineata.py --debito --check` esce 0.
   - Criteri:
-    - [ ] il controllo trova cartelle e stand-alone non citate e passa quando sono citate · `python3 -m pytest -q scripts/tests/test_documentazione_allineata.py`
-    - [ ] il debito resta al tetto dopo l'aggiornamento del README · `python3 scripts/documentazione_allineata.py --debito --check`
-    - [ ] le regole sempre caricate restano sotto il tetto · `python3 scripts/regole_claude.py --check-tetto`
+    - [x] il controllo trova cartelle e stand-alone non citate e passa quando sono citate · `python3 -m pytest -q scripts/tests/test_documentazione_allineata.py`
+    - [x] il debito resta al tetto dopo l'aggiornamento del README · `python3 scripts/documentazione_allineata.py --debito --check`
+    - [x] le regole sempre caricate restano sotto il tetto · `python3 scripts/regole_claude.py --check-tetto`
 
 - [ ] **R-182** I fatti che il README dichiara (diagrammi, skill) sono un cancello: la CI e la verifica del rilascio bocciano un numero diverso dal disco, e la guida al rilascio ha il passo «revisione della documentazione»
   - Padre: H · Resp: `sviluppatore` con `autore-documenti` · Dip: R-174 · Dal: 2026-12-06 · Fonte: Jfs 6/12 05:31 «il README è ancora vecchio e non c'era un trigger»; coordinatore 6/12; ADR-0176 · Budget: 15 · Milestone: v1.5.0
@@ -2238,6 +2261,24 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei talenti si leggono dal `.pcg` citato in testa alla scheda, solo se i livelli di classe coincidono · `python3 -m pytest -q scripts/tests/test_verifica_talenti_pcgen.py`
     - [x] lotto 5: la balista si legge dalla tabella Siege Engines dell'SRD quando non è nella tabella delle armi, con un dado che non scala con chi la serve; i `PREMULT` di razza e regione si leggono dal `.pcg`; ciò che i lettori non capiscono resta non verificabile · `python3 -m pytest -q scripts/tests/test_balista_assedio.py scripts/tests/test_revisione_freddo_r322.py scripts/tests/test_verifica_talenti_pcgen.py`
     - [ ] il resto della composizione dei DV, le razze senza fonte (githyanki, orog, Krusk, gnoll in sella, ogre micelio, Azarr Kul), la scelta del DM su Lorana e Varis, il `PREMULT` con `PREABILITY` di Strong Soul, il gnoll senza export PCGen, i casi Des, Shield Proficiency e Improved Unarmed Strike che cambierebbero numeri e talenti, e i lotti successivi con quanto resta di avanzamento, razze e CA/incantatori/psionici, più i gialli del lotto 2 (attributi del loxo, talenti e fonte dello skullcrusher) · `non verificabile: lavoro non ancora fatto; la misura intera dura oltre 120 s`
+- [ ] **R-358** La CI confronta le impronte dei sistemi
+  - Padre: R-319 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: seguito di R-319 (MS-0593): `impronte.py --confronta` usciva 1 su main senza che nessun controllo lo vedesse · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: un passo bloccante del job `validate` di `ci.yml` lancia `impronte.py --confronta`, `gate_locale.py --pre-push` lo eredita, e una riga rossa dice che cosa è cambiato e che cosa fare prima di `--scrivi`. La fotografia committata è rigenerata dopo la prova incrociata.
+  - Misura: `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta` esce 0 (12 uscite, 5,8-6,0 s).
+  - Limiti: non provato su un runner GitHub. Ogni PR che cambia l'uscita di quegli strumenti rigenera `IMPRONTE.json` dopo la prova incrociata, e due PR che lo fanno insieme possono entrare in conflitto su quel file. Sui rami `campaign-group` `update_xp_check` legge `campaign/sessions`, quindi il hook pre-push potrebbe fermare un push dopo una sessione (deduzione non provata).
+  - Criteri:
+    - [x] il passo è bloccante, entra nel pre-push e il rosso si spiega · `python3 -m pytest -q scripts/tests/test_impronte_sistemi.py`
+    - [x] la fotografia committata combacia con le uscite · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
+    - [ ] il passo gira verde su un runner GitHub · `non verificabile: si vede alla prima PR`
+- [ ] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
+  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: le righe «Boost log», «Benchmark», «changelog», «era:» e i blocchi `storico` non entrano nelle letture numeriche: `dmcore.testo.senza_storia` le toglie tenendo i numeri di riga, per `estrai`, il lettore delle creature, `derive_statblocks`, `validate_bestiario`, `verifica_scheda` e i recinti dei master. Fonti citate e template dichiarati si leggono ancora dal file com'è. Nessun numero di scheda cambia.
+  - Misura: `python3 -m pytest -q scripts/tests/test_numeri_dalla_storia.py`; proposte di `derive_statblocks` da 6 a 3 (Orion, Signore Ventolesto e zog-tar nascevano da righe di storia).
+  - Limiti: restano letti una riga di storia senza etichetta, «era:» a capo di un paragrafo senza riga vuota e i valori di prima in una tabella sotto un titolo qualunque. `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`, e su skullcrusher legge «barbaro 14» dalla prosa senza effetto sulle uscite scritte. Il riepilogo «Scheda 2: DARA» di `ARC08-01-GUIDA-DM.md` scrive ancora CA 21 contro 20 di `ARC08-02` §3: è contenuto, non toccato.
+  - Criteri:
+    - [x] il lettore salta le righe di storia e la prova lo dice · `python3 -m pytest -q scripts/tests/test_numeri_dalla_storia.py`
+    - [x] le uscite cambiate sono nella fotografia delle impronte · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
+    - [x] il Bestiario resta valido · `python3 scripts/validate_bestiario.py`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri
   - Padre: R-298 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-298, R-297 · Dal: 2026-12-21 · Fonte: richiesta di Jfs del 21/12 (prova estesa su 5.x e PF2e dopo i lotti di R-292); via del coordinatore delle 14:08; rapporto `/mnt/project-files/regole-copertura-2026-12-20/PROVA-ESTESA-5X-PF2E.md` · Budget: 80 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: ogni lotto porta una capacità del catalogo per 5.x o per PF2e, con estrattore `--scrivi` e `--check` e cache via variabile (ADR-0126), e misura prima e dopo con l'audit a quattro sistemi. Le fonti sono l'indice di Archives of Nethys (PF2e) e l'API dnd5eapi.co (5.x, SRD 5.2.1 sotto CC-BY-4.0, letta dal PDF il 21/12). Niente testo di regole: solo nomi e numeri. Dove la fonte è d'avventura (Product Identity di Paizo) i nomi non entrano nel repo, che è pubblico: resta il conto per fonte. Prima di far uscire qualcosa dal repo si passa il gate di `rumblingstone-edizione`.
@@ -2322,13 +2363,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] `validate_pg` legge le sei pregenerate senza cambiare l'esito sui quattro PG del 3.5 · `python3 scripts/validate_pg.py`
 
 - [ ] **R-325** Le regole in prosa di PF1e (combattimento, magia, esplorazione) come nomi e numeri, a pari del lotto 20 del 3.5
-  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e; Portare a zero le schede non verificabili · Milestone: v1.6.0
   - Chiusura: `sistemi/pf1e/dati/` ha il suo `regole_prosa.toml`, scritto da un estrattore con `--scrivi` e `--check` dal Core Rulebook del PRD (Open Game License, la fonte che il sistema PF1e già usa per condizioni e abilità), con gli attacchi speciali del combattimento (le manovre di combattimento al posto delle prove di lotta del 3.5), le portate degli incantesimi, le etichette di durata, di bersaglio e i tempi di lancio, solo nomi e numeri e mai il testo delle regole. Le differenze dal 3.5 sono scritte nell'intestazione del file, come per le condizioni. Entra come dato di `regole.tabelle_gioco`, senza capacità nuova.
   - Misura: `python3 scripts/dm.py regola tabelle-gioco --sistema pf1e`. Prima: nessuna voce di prosa per PF1e (3.5: 13 attacchi speciali). Dopo: il conto per PF1e, dichiarato nella PR insieme a ciò che il PRD non scrive come numero.
+  - Esito (23/12): `dm.py regola tabelle-gioco --sistema pf1e` da 24 voci a 42 (12 attacchi speciali, 3 portate, 3 gruppi di magia; MS-0590). `--check` dell'estrattore esce 0 sulla cache del PRD 76ea4784.
   - Criteri:
-    - [ ] l'estrattore PF1e ha `--scrivi` e `--check` e il file corrisponde alla fonte · `python3 -m pytest -q scripts/tests/test_regole_prosa_pf1e.py`
-    - [ ] il lettore `dm.py regola` mostra le voci PF1e · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k prosa_pf1e`
-    - [ ] la fonte e la licenza sono in `LICENSES.md` e nel riferimento dei dati delle regole · `python3 scripts/validate_docs.py`
+    - [x] l'estrattore PF1e ha `--scrivi` e `--check` e il file corrisponde alla fonte · `python3 -m pytest -q scripts/tests/test_regole_prosa_pf1e.py`
+    - [x] il lettore `dm.py regola` mostra le voci PF1e · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k prosa_pf1e`
+    - [x] la fonte e la licenza sono in `LICENSES.md` e nel riferimento dei dati delle regole · `python3 scripts/validate_docs.py`
 
 - [ ] **R-326** D&D 5e 2014 (SRD 5.1) accanto alla 2024: la scelta di Jfs è aggiungerla
   - Padre: R-292 · Canale: unstable · Resp: `Jfs`, con il coordinatore che porta la card · Dip: R-320, R-317 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §4 (la 5e del repo è solo la 2024, SRD 5.2.1 sotto CC-BY-4.0); richiesta di Jfs (via coordinatore, 22/12) · Budget: 30 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: continuo

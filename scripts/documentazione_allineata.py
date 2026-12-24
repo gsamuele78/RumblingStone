@@ -259,9 +259,9 @@ def elementi_cartelle(primo: "list[str]", moduli: "list[str]") -> "list[tuple[st
 
 
 def elementi_aggiunti(radice: Path, ref: str) -> "list[tuple[str, str, str, str]]":
-    _git(radice, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+    _git(radice, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}")
     nomi = _git(radice, "diff", "--diff-filter=A", "--no-renames", "--name-only",
-                f"{ref}...HEAD").splitlines()
+                "--end-of-options", f"{ref}...HEAD").splitlines()
     out = []
     for p in nomi:
         e = elemento(p.strip())
@@ -272,7 +272,7 @@ def elementi_aggiunti(radice: Path, ref: str) -> "list[tuple[str, str, str, str]
     out += elementi_cartelle([n for n in primo if n not in primo_prima],
                              [n for n in moduli if n not in moduli_prima])
     try:
-        prima = _git(radice, "show", f"{ref}:{SETTINGS}")
+        prima = _git(radice, "show", "--end-of-options", f"{ref}:{SETTINGS}")
     except ErroreUso:
         prima = "{}"
     vecchi = set(script_degli_hook(prima))

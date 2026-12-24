@@ -108,6 +108,7 @@ class Lavori:
 
     def chiudi(self) -> None:
         self._p.shutdown(wait=False, cancel_futures=True)
+        e.ferma_tutti()   # i lavori in corso stanno in un thread: il Ctrl+C non li raggiunge
 
 
 class Server(ThreadingHTTPServer):
@@ -218,7 +219,7 @@ class Richiesta(BaseHTTPRequestHandler):
             return self._json(200, {"versione": VERSIONE, "sola_lettura": not self.server.scrittura,
                                     "tool": len(self.server.catalogo)})
         if percorso == "/v1/tool" and metodo == "GET":
-            r = ifc.registro_di_catalogo(self.server.catalogo)
+            r = ifc.registro_di_catalogo(e.visibile(self.server.catalogo, self.server.scrittura))
             return self._json(200, {"versione": VERSIONE, "tool": ifc.catalogo_mcp(r)})
         if percorso == "/v1/motori":
             r = ifc.registro_di_catalogo(self.server.catalogo)
@@ -307,6 +308,7 @@ def serve(porta: int, scrittura: bool, token: str | None, timeout: int, verboso:
         print(f"[api] DM_API_TOKEN è troppo corto: servono almeno {TOKEN_MINIMO} caratteri", file=sys.stderr)
         return 2
     s = crea_server(None, scrittura, token, porta, timeout, verboso)
+    e.ferma_ai_segnali()
     print(f"[api] in ascolto su {s.indirizzo} ({'scrittura abilitata' if scrittura else 'sola lettura'}, "
           f"{len(s.catalogo)} tool)", file=sys.stderr)
     try:

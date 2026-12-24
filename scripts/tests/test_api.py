@@ -47,6 +47,11 @@ class Base(unittest.TestCase):
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
         cls.catalogo = cls.crea_catalogo(Path(cls._tmp.name))
+        # i tool finti sono fra gli ammessi come quelli veri: senza, la sola lettura li nega tutti
+        finti = mock.patch.object(e, "ammessi",
+                                  lambda vera=e.ammessi(): {**vera, "lento": {}, "svelto": {}})
+        finti.start()
+        cls.addClassCleanup(finti.stop)
         cls.server = api_rotte.crea_server(cls.catalogo, cls.scrittura, TOKEN, 0)
         cls.porta = cls.server.server_address[1]
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
@@ -224,6 +229,24 @@ class TestScrittura(Base):
         self.assertEqual(self.chiedi("GET", "/v1/salute")[1]["sola_lettura"], False)
 
 
+class TestSistema(Base):
+    """Un tool che cambia la macchina (`side_effects.system`) non parte dall'API, nemmeno con --allow-write."""
+
+    scrittura = True
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return api_rotte.e.carica()                 # il catalogo vero, quello di `dm.py api`
+
+    def test_sistema_homebrewery_e_404_e_non_lancia_niente(self):
+        with mock.patch.object(api_rotte.e.subprocess, "run") as run:
+            for nome in ("homebrewery_setup", "homebrewery_start", "homebrewery_docker",
+                         "homebrewery_docker_stop"):
+                stato, _, corpo = self.chiedi("POST", f"/v1/tool/{nome}", {})
+                self.assertEqual(stato, 404, (nome, corpo))
+        run.assert_not_called()
+
+
 class TestMotore(Base):
     """R-239: il motore di regole nel contratto e nell'API (ADR-0181 §7)."""
 
@@ -272,6 +295,21 @@ class TestContratto(unittest.TestCase):
     def test_contratto_non_si_abilita_la_scrittura_in_sola_lettura(self):
         self.assertEqual(dm.main(["--sola-lettura", "api", "--allow-write"]), 2)
 
+
+class TestCosaNonEsceDallApi(Base):
+    """Con la scrittura abilitata e il catalogo vero: i server e gli scarichi non ci sono."""
+
+    scrittura = True
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return e.carica()
+
+    def test_server_e_scarichi_non_partono_dall_api(self):
+        for nome in ("avvia_languagetool", "mcp_server", "mcp_server_sdk"):
+            with self.subTest(nome):
+                stato, corpo = self.chiedi("POST", f"/v1/tool/{nome}", corpo={})[:2]
+                self.assertEqual(stato, 404, corpo)
 
 if __name__ == "__main__":
     unittest.main()

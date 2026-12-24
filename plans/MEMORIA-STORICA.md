@@ -6204,7 +6204,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
-
 ### MS-0507 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
 - **Data:** 2026-12-21
 - **PR:** —
@@ -7297,7 +7296,106 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** pregenerate da 1 scheda, 0 violazioni, 3 non verificabili a 6 schede, 1 violazione, 3 non verificabili; dopo la correzione 0 violazioni. `PG/schede` da 0 a 4 schede. Bestiario 129 schede, 0 violazioni, 67 non verificabili, prima e dopo. 74 test verdi in `test_verifica_scheda.py` e `test_validate_pg.py`.
 - **Questioni aperte:** le 3 voci non verificabili delle pregenerate restano. La rilettura a freddo di c108e011 aveva trovato quattro difetti (titoli e conteggi spostati nei master, meno tipografico, riga illeggibile taciuta, voce «taglia» mancante), corretti in un commit a parte.
 
-### MS-0593 · 2026-12-23 · R-346: i simboli delle mappe entrano accesi per mappa
+### MS-0590 · 2026-12-23 · R-325: le regole in prosa di PF1e come nomi e numeri
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-325
+- **Temi:** pf1e regole prosa estrattore attacchi speciali portate durate manovre
+- **Origine:** richiesta di Jfs del 22/12: PF1e a pari del lotto 20 del 3.5.
+- **Testo:** `estrai_regole_prosa_pf1e.py` legge `book-cr.db` di PSRD-Data 76ea4784 (Core Rulebook) e scrive `sistemi/pf1e/dati/regole_prosa.toml` con `--scrivi`; `--check` lo confronta con la fonte. Il dato entra in `regole.tabelle_gioco`, senza capacità nuova. Nessuna frase del PRD è copiata, e i test usano esempi inventati.
+- **Decisioni:** 12 attacchi speciali, perché nel Core anche Throw Splash Weapon, Mounted Combat e Two-Weapon Fighting stanno sotto Special Attacks. `modificatori` tiene solo i numeri generali dell'attacco: quelli legati a un caso (Bull Rush oltre la prima creatura, Grapple per Tie Up e Move, il +1 di BAB di Charge) sono esclusi. «does not provoke» non conta come provoca.
+- **Misura:** `dm.py regola tabelle-gioco --sistema pf1e` da 24 a 42 voci. `--check` esce 0.
+- **Questioni aperte:** il tipo d'azione resta vuoto dove il primo capoverso non lo dice (Disarm, Sunder, Trip, Throw Splash Weapon, Mounted Combat, Two-Weapon Fighting); durate, bersagli e tempi di lancio sono sole etichette. La verifica separata aveva trovato 5 difetti, corretti prima del commit.
+
+### MS-0591 · 2026-12-24 · R-356: in sola lettura il server dei tool nega tutto, salvo gli ammessi
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0200, ADR-0030, ADR-0148
+- **Nodo:** R-356
+- **Temi:** sicurezza server MCP API sola lettura lista degli ammessi default deny processi percorsi
+- **Origine:** revisioni a freddo del server dei tool dal ramo del nodo.
+- **Testo:** `scripts/sola_lettura.toml` è la sola fonte di ciò che parte senza `--allow-write`; `scripts/tests/test_sola_lettura_ammessi.py` lancia ogni voce su una copia del repo con un gancio di audit. Timeout e segnali fermano l'albero dei processi.
+- **Decisioni:** tutto negato salvo gli ammessi, al posto delle esclusioni caso per caso: cinque revisioni, ognuna con un varco nuovo. Sette tool non sono più esposti (cambiano la macchina, installano o non terminano).
+- **Misura:** tool che partono senza il permesso 163 su 184 → 75 su 177 (39 con tutti gli argomenti). La prova sulle voci dura 204 s su 4 core.
+- **Questioni aperte:** la prova non vede processi non Python fuori dalle cartelle fotografate, rami non percorsi e combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; in CI una libreria mancante lascia il percorso non provato; `taskkill` non provato su Windows; `ciclo_prosa` è fuori dagli ammessi (prendeva il sottocomando da un file); le schermate «materiali» e «mappa» dell'interfaccia chiedono `--allow-write`; i tool negati di uso comune (mappe, booklet, `state_sync`) si riammettono con la prova.
+
+### MS-0592 · 2026-12-23 · R-236: l'editor Homebrewery passa dal meccanismo dei plugin
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0004, ADR-0181, ADR-0193
+- **Nodo:** R-236
+- **Temi:** plugin integrazioni homebrewery dm.py hype side_effects system MCP API languagetool timeout
+- **Origine:** il secondo pilota chiesto dalla «Chiusura» di R-236 (ComfyUI era già in `plugins/immagini`); numero di voce provvisorio fino al merge.
+- **Testo:** `plugins/homebrewery` (acceso nel repo) possiede `homebrewery_setup`, `homebrewery_start`, `homebrewery_docker` e `homebrewery_docker_stop`, sugli script di `scripts/homebrew-local/`. Spento, `dm.py hype` esce 2 e dice `dm.py integrazioni abilita homebrewery`; acceso, lancia lo stesso comando di prima. `docker`, `node` e `npm` sono nel registro di `binari.py`.
+- **Decisioni:** i quattro tool sono `system: true`, perché cambiano la macchina (clone, `npm install`, container, un server che non termina) e solo marcati come scrittura partivano da MCP e API con `--allow-write`. Si lanciano da `dm.py hype` o dalla shell. `hype_homebrew.py` resta nel nucleo: non usa rete né eseguibili esterni.
+- **Misura:** contro main con #1089, tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 177 e percorsi di `openapi.json` 181 invariati; i 75 ammessi di `sola_lettura.toml` non cambiano e nessuno è di Homebrewery.
+- **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto. Prova vera del 23/12: `stop-docker.sh` eseguito con un demone Docker vero funziona; l'installazione non si completa su quella macchina (rete).
+- **Questioni aperte:** il codice di Homebrewery scaricato dagli script richiede Node >=26.4 mentre `setup.sh` controlla >=16 (difetto preesistente, non corretto; il clone non è fissato a una versione); `setup.sh`, `start.sh` e `setup-docker.sh` restano da provare fino in fondo su una macchina con rete. `avvia_languagetool` esposto e timeout che lasciava vivi i nipoti, trovati in questo lavoro, li chiude #1089 (MS-0591).
+
+### MS-0593 · 2026-12-21 · STANDARD-STAMPA riconciliato: non si chiude, si dichiara cosa resta (R-056)
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0187
+- **Nodo:** R-056
+- **Temi:** stampa standard-stampa r-056 volume misure riconciliazione adr-0133
+- **Origine:** richiesta della routine «Audit settimanale PR e decisioni» del 21/12; riga del 2026-12-21 «R-056» in `plans/CHANGELOG.md`
+- **Testo:** il piano diceva «~40%, fermo dal 13/11» e la prova di ADR-0133 è scaduta il 28/11 senza risposta scritta (cercato in memoria storica, coda e piano ripresa). Il lavoro è andato avanti altrove: ADR-0145, ADR-0184, ADR-0187 (chiude il cieco di I6: corpo 10,8 pt, box «leggi» in tondo) e ADR-0188. Misura su main `b78e2818`: `misura_stampa --tutti --check` verde su 22 booklet; `misura_distanza_pagine --volume --tutti --check` rosso, 46 misure sotto soglia in 12 booklet (S1 14, S2 9, S3 10, S4 12, S5 1), quindi VOL-5 (stable) è bloccata. Le 46 sono prosa di gioco e appendici, non impaginazione
+- **Decisioni:** non si scrive ✅. Tre card a Jfs con la consigliata: ADR-0133 tenere; D2/I1/I5 chiudere come non perseguiti; V3 a carico di Jfs. L'esito va aggiunto alla voce dopo le risposte
+- **Verifica:** `check_plans_discipline.py` passa; le due misure sopra sono rilanciabili con i comandi citati
+- **Questioni aperte:** le 46 misure del volume (nodo con `autore-prosa-gioco`); I4, la migrazione del Bestiario allo schema, non è misurata
+- **Trovato nel repo:** `plans/PIANO-STANDARD-STAMPA.md` · `docs/audit/volume-booklet.json` · `docs/audit/stampa-booklet.json`
+- **Solo qui:** la cifra ~47% è 9 caselle su 19, conteggio mio; Il 2026-12-22 Jfs sceglie sulla card «Tenere: ADR-0133 accettata», dopo la stampa di prova. Riletto il 2026-12-24 dopo l'unione di main `457c78bb`: `misura_stampa --tutti --check` verde su 22 booklet; volume 47 misure (S1 14, S2 9, S3 11, S4 12, S5 1) in 12 booklet, la differenza dal 46 è la S3 per codice della serata Notte e Alba; I2 torna parziale (righe sotto 7 pt ammesse dai tetti: Abbazia 102, Palio 97, Drappo DM 29), quindi 8 caselle su 15, ~53% affiancata in `/mnt/project-files/stampa-prova-adr0133/`. Lo stesso giorno il coordinatore (non Jfs) ritira le altre due card e sceglie le consigliate: D2, I1, I5 e A4 non perseguiti (si riaprono se HTML/Homebrewery divergono dal PDF al tavolo), V3 fuori piano; cifra ~60%, 9 caselle su 15
+
+### MS-0594 · 2026-12-24 · Le impronte dei sistemi rigenerate dopo due scelte sulle schede
+
+- **Data:** 2026-12-24
+- **PR:** #1097
+- **ADR:** ADR-0111
+- **Nodo:** R-358
+- **Temi:** impronte banco d'invarianza CI ci.yml gate_locale conformita_statblocchi derive_statblocks dmcore statblock Boost log Benchmark
+- **Origine:** `impronte.py --confronta` usciva 1 su main 457c78bb; la fotografia era ferma al commit 42ccaea0 (12 su 12, #870).
+- **Testo:** `conformita_statblocchi` cambia con 926bd2d5 (#1023, R-319 lotto 3, 22/12): il Myconid Sovereign passa da «come la fonte» (Temp +14 contro 15, Vol +8 contro 9) a «torna», le schede che tornano salgono da 119 a 120 e quelle uguali alla fonte scendono da 1 a 0. `derive_statblocks` cambia con 739568b8 (#911, R-264, 18/12): Dara Occhiolesto esce dalle proposte scrivibili (proposte da 7 a 6, scrivibili da 4 a 3).
+- **Decisioni:** si rigenera con `--scrivi`, perché entrambi i cambi vengono da scelte di Jfs sulle schede. Cambiano solo quelle due chiavi.
+- **Misura:** prova incrociata (metodo di MS-0185): dati di 42ccaea0 con `scripts/` e `sistemi/` di main ridanno le impronte vecchie (9a001f04, 6b7e1727); dati di main con `scripts/` e `sistemi/` di 42ccaea0 danno le nuove (ac104324, 08ee9170). La differenza viene solo dai dati, e nessuna delle due viene da R-324 (#1086) o R-325 (#1087).
+- **Perché la CI non l'aveva fermato:** `impronte.py` non era in nessun workflow. È il banco d'invarianza dei lotti di ADR-0111, lanciato a mano, e confronta con una fotografia che cambia a ogni modifica legittima di una scheda. `test_impronta_creature.py`, che è in CI, è un'altra impronta.
+- **La CI ora lo lancia (R-358):** passo bloccante del job `validate` di `ci.yml`, dopo «Sistemi di gioco»; `gate_locale.py --pre-push` lo eredita. La riga rossa dice byte, codice d'uscita, hash prima e dopo, il comando e che cosa fare prima di `--scrivi`; il formato di `IMPRONTE.json` non cambia. Il passo dura 5,8-6,0 s ed è verde su Python 3.11-3.14, in un clone in un'altra cartella e con `env -i`; non è provato su un runner GitHub.
+- **Costo:** su 240 commit first-parent 4 hanno cambiato le impronte (926bd2d5, 739568b8, 3e0003cf, 3546917e). Ogni PR che cambia l'uscita di quegli strumenti deve rigenerare `IMPRONTE.json` dopo la prova incrociata, e due PR insieme possono entrare in conflitto su quel file.
+- **Rami `campaign-group`:** `update_xp_check` legge `campaign/sessions`, quindi il hook pre-push potrebbe fermare un push dopo una sessione. È una deduzione, non provata.
+- **Questioni aperte:** `dmcore.statblock.estrai` legge numeri anche dalle righe «Boost log» e «Benchmark», che sono storia. Su Dara legge CA 21 (la scheda dice 20) e TS Temp +6, Rifl +6, Vol +2 (le basi del ranger; i totali sono +14, +11, +5), e per questo `derive_statblocks` la considera completa. Con e senza quelle righe, 12 schede su 84 che le hanno cambiano CA, pf o TS letti; in diverse la riga di storia è l'unica fonte del numero, quindi non sono tutte letture sbagliate. Il lettore serve `derive_statblocks`, `impronta_creature` ed `extract_statblocks` (righe 223 e 327). Non legge solo quelle righe: senza di esse Dara dà pf 98, presi dal blocco `<!-- storico -->`, quindi il nodo deve coprire anche quello. Difetto preesistente, non corretto qui: la correzione vuole un nodo suo.
+
+### MS-0595 · 2026-12-24 · R-020: il Visto e i criteri del lotto 3 effort, già su main
+
+- **Data:** 2026-12-24
+- **PR:** #717
+- **ADR:** ADR-0161
+- **Nodo:** R-020
+- **Temi:** piano-ripresa visto criteri contesto effort agenti
+- **Origine:** Jfs ha chiesto se il lavoro «Ridurre il consumo di contesto nei thread» fosse finito; il coordinatore ha chiesto il Visto con rimando per i nodi già su main e i criteri dove mancavano.
+- **Testo:** il frontmatter `effort: low` dei cinque agenti haiku misurati e la sua voce in `plans/contesto/effort.json` sono su main dalla #604, ma nel piano R-020 restava `[ ]` senza «Criteri:». Ora è `[x]` con il Visto e due criteri, verificati prima di segnarli.
+- **Decisioni:** il Visto si scrive con `piano_ripresa.py --visto` e cita la #604, che ha fatto il lavoro: l'automazione al merge citerebbe la #717 e aprirebbe una seconda PR. Il corpo dice «Chiude: sì» come nelle PR del bot. Il criterio sulla #604 passa da `grep -qx true`, perché `gh api` da solo esce 0 anche quando risponde `false`.
+- **Verifica:** `stato_compito.py calcola R-020 --esegui` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 285 punti; `pytest scripts/tests/test_agenti.py` passa.
+- **Questioni aperte:** nel ramo C restano aperti R-021, R-115, R-116, R-118 e, finché non entrano #718 e #715, R-144 e R-152. Resta senza nodo il banco più grande su haiku a medium per `autore-prosa-gioco` e `autore-master`. La PR è rimasta ferma dal 9/12.
+
+### MS-0596 · 2026-12-24 · R-359: i numeri di una scheda non si leggono dalle righe di storia
+
+- **Data:** 2026-12-24
+- **PR:** #1098
+- **ADR:** ADR-0111
+- **Nodo:** R-359
+- **Temi:** lettore schede dmcore testo senza_storia statblock Boost log Benchmark era storico derive_statblocks impronta_creature Dara
+- **Origine:** la questione aperta di MS-0593.
+- **Testo:** `dmcore.testo.senza_storia` toglie, tenendo i numeri di riga, le righe «Boost log», «Benchmark», «changelog», «era:» e i blocchi `storico`; la usano `estrai`, il lettore delle creature, `derive_statblocks`, `validate_bestiario`, `verifica_scheda` (un solo lettore di file, `_leggi`) e i recinti dei master. «era:» si toglie come voce d'elenco, o in testa a un blocco come «era:» / «era (…):»: a capo di un paragrafo è prosa in uso. La fonte più grossa di numeri vecchi erano le righe «era:», più dei Boost log. Fonti citate e template dichiarati si leggono ancora dal file com'è.
+- **Decisioni:** nei dossier `[RIMANDO]` che scrivevano numeri solo nella storia non si copia niente (ADR-0021): i numeri stanno nel file d'arco. Nessun numero di scheda cambia.
+- **Misura:** `verifica_scheda --json` (Bestiario e stand-alone), `conformita_statblocchi`, `validate_bestiario` (anche `--rules`) ed `extract_statblocks --check` escono identici. `derive_statblocks` passa da 6 a 3 proposte e il cambio viene dal codice: Orion, Signore Ventolesto e zog-tar nascevano da righe di storia, e Dara passa fra i «fermi»; la fotografia è rigenerata. `impronta_creature`: 120 chiavi (58 lunghezze di `senza_note`, 62 derivazioni di schede senza blocco). Nei master d'arco `estrai` e `talenti` cambiano in DEF-3, regia di ARC-07, ARC08-02, errata di ARC08, Torneo, Sabotaggio e Upscale, tutti per righe di storia tolte. Su Varis l'attacco atteso passa da 9 a 7 (scritto 7); CA di xilthra-velssin da 24 a 30 e di dauth-commander da 26 a 28, come nel blocco.
+- **Dossier senza più numeri letti:** Dara, Borin Giuraferro, Capitano Lunapiena, Dana Forgiapietra, Harbek Runaforte, Nala Cantapietre, Orion, Re Thorek, Signore Ventolesto, Fauci di Palude, Gorthak, e il `pf-dado` di duergar-scala-di-ossa. Il dossier di Dara non scrive la CA.
+- **Questioni aperte:** il riepilogo «Scheda 2: DARA» di `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` (riga 3026) scrive CA 21 contro 20 di `ARC08-02` §3; `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`. Restano letti: una riga di storia senza una delle sue etichette, «era:» a capo di un paragrafo senza riga vuota, e una tabella di soli valori di prima sotto un titolo che non dice «Boost log» o «Benchmark».
+
+### MS-0597 · 2026-12-23 · R-346: i simboli delle mappe entrano accesi per mappa
 
 - **Data:** 2026-12-23
 - **PR:** —

@@ -47,7 +47,7 @@ Le fonti OGC sono **tre** (le prime due da sempre, Pathfinder 2e dal 21/12/2026,
 | Fonte | Cosa ne viene | Dove sta |
 |---|---|---|
 | **SRD 3.5** (d20 System Reference Document) | regole, incantesimi, classi, mostri, oggetti — il sistema su cui la campagna gira | ovunque |
-| **Pathfinder 1e** (PRD, OGL) | i bersagli per GS e i template semplici (Bestiary Table 1-1), la ricchezza per livello del PNG (Core Rulebook), le liste di incantesimi APG; i dati del plugin PF1e: classi, talenti, razze, creature (Core, APG, ACG, ARG, UM, UC, UCampaign, UE, Mythic Adventures, Bestiary 1-4, GMG, NPC e Monster Codex, Technology Guide) | `skills/pathfinder-1e-srd/`, `scripts/dmcore/tabelle.py`, `scripts/dmcore/incantesimi.py`, `sistemi/pf1e/dati/` |
+| **Pathfinder 1e** (PRD, OGL) | i bersagli per GS e i template semplici (Bestiary Table 1-1), la ricchezza per livello del PNG (Core Rulebook), le liste di incantesimi APG, e i nomi e i numeri delle regole in prosa di combattimento e magia del Core Rulebook (`sistemi/pf1e/dati/regole_prosa.toml`, R-325: nessun testo copiato); i dati del plugin PF1e: classi, talenti, razze, creature (Core, APG, ACG, ARG, UM, UC, UCampaign, UE, Mythic Adventures, Bestiary 1-4, GMG, NPC e Monster Codex, Technology Guide) | `skills/pathfinder-1e-srd/`, `scripts/dmcore/tabelle.py`, `scripts/dmcore/incantesimi.py`, `sistemi/pf1e/dati/` |
 
 > **La catena della Sezione 15 sta in [`OGL.txt`](OGL.txt)**, insieme al testo
 > integrale della licenza. Sono le voci del materiale da cui il repo deriva
