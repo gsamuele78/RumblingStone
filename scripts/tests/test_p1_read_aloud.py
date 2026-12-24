@@ -32,6 +32,10 @@ import misura_craft as mc  # noqa: E402
 #:     (il sogno di Thorik in DEF-2 non e' piu' contato dal 2026-10-18) e,
 #:     dal 2026-11-30, il corpo nuovo di Hella in `ARC07-DEF-4` Scena 13-bis
 #:     («Tu scendi piano»: l'essenza che cade, testo votato da Jfs il 25/11);
+#:   * **testo votato, il mondo che agisce** (2) — dal 2026-12-24, in
+#:     `ARC07-DEF-4` Scena 13-bis: la voce dell'incudine («Sentite tutti») e
+#:     la piena della caduta («Vedete gli alberi»), scelte da Jfs col voto
+#:     cieco SCHEDA-2: nessuna delle due presuppone un'azione del giocatore;
 #:   * **falso positivo del rilevatore** (5) — «chiunque *tocchi*» e' terza
 #:     persona congiuntiva («chiunque lo *guardi*» in DEF-3 non c'e' piu' dal
 #:     2026-10-18); «*VEDI* PARTE 2»,
@@ -55,7 +59,7 @@ ATTESI = {
     "Arco-Post-Hammerfist-HANDOUTS.md": 1,
     "00_corona_di_adamantio_i_rituali_descrizioni_interventi_divini.md": 1,
     "05_Bracieri_Gemelli_Scheda_PG_Completa.md": 1,
-    "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 2,
+    "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 4,
 }
 
 

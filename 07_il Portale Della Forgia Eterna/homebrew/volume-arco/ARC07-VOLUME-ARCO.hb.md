@@ -3550,7 +3550,8 @@ Smeraldo** (che i PG ora hanno), ma **non adesso**: se provano ad attraversarlo
 prima del rito, il varco non si apre: conta quattro, cioè si apre per i quattro
 Custodi insieme (cap. III §8-ter), e Hella è ancora morta. Lo apre la Corona alla soglia
 del cap. III; il **Rubino NON apre il portale** — si
-accende **solo alla vittoria antica** e riporta i PG al 1372 (cucitura al
+accende **solo dopo la vittoria antica**, dopo il rito, la forgia, il vento e
+la voce di Moradin («Il Viaggio a 1.000 Anni fa» Scene 12-13), e riporta i PG al 1372 (cucitura al
 Cuore della Montagna → cap. VII).
 - **Interazione (Artemis — NON la visione divina).** L'Anello vibra sul caos
   temporale; **Sapienza Magica CD 18**: Artemis capisce che la porta si sta
@@ -3562,7 +3563,8 @@ Cuore della Montagna → cap. VII).
   scalda appena. Sotto la mano il portale dorato pulsa quattro volte, e il
   quarto battito è più debole degli altri:
   è la porta fisica del nodo N3 (§4-bis).
-- **Sviluppi.** Alla vittoria del cap. IV, A6 va al 100% e il Rubino si accende: la
+- **Sviluppi.** Alla vittoria del cap. IV, A6 va al 100%; il Rubino si accende dopo il rito,
+  alla Scena 13: la
   scena si unifica in una sola linea temporale — la profezia compiuta.
 
 ### A7 — «La Battaglia di Hammerfist» (SUD-EST · LIVE)
@@ -5765,14 +5767,18 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 >
 > **Quando si gioca**: **dopo** la resurrezione di Hella (cap. III):
 > il party è di **4 PG** (Hella tornata), **APL 13 pieno**. Alla vittoria il
-> **Rubino** si accende e riporta i PG al 1372 → **cap. VII** (raccordo al
+> **Rubino** compare sulla Corona (rito, Scena 12); si accende dopo la forgia,
+> il vento e la voce di Moradin (Scena 13) e riporta i PG al 1372 col salto
+> (Scena 13-bis). Dopo le tre serate coi pregen, **cap. VII** (raccordo al
 > Cuore della Montagna).
 >
 > **Da dove riparte il gruppo di oggi**: dalla
 > notte del 372, con **3 tacche segnate** (§4, «Dove si riprende»). Consiglio e
 > giro della fortezza sono giocati; della Scena 5 restano solo le scelte della
 > notte (sosta, sonno, veglia dei semi), poi il campo (Scena 6). Un gruppo nuovo parte dalla Scena 1. **Canone**: la Corona ha Topazio + Smeraldo (aprono il
-> portale del Tempo); il **Rubino si accende SOLO alla vittoria antica**.
+> portale del Tempo); il **Rubino compare sulla Corona SOLO alla vittoria antica**
+> (rito, Scena 12) e **si accende** solo nella Scena 13, dopo la forgia e il
+> vento.
 >
 
 ---
@@ -5827,8 +5833,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > tabella «Dalla notte», le tre vie e la tabella dei successi (5 min) · Scena 11, la scheda d'entrata,
 > il giro round per round, «Chi sceglie» e le corde, con l'Appendice A.1-bis,
 > il Vecchio che si usa stasera, e le wyvern di A.6 (15 min). Il resto si apre quando serve. Gli scontri possibili per strada
-> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Ci si ferma sull'esito del duello, prima
-> della Scena 12. Al tavolo sono circa tre ore; la
+> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Dopo l'esito del duello la serata continua
+> col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis). Al tavolo sono circa tre ore; la
 > regia della serata, nel suo booklet, dice dove tagliare. Il resto del master
 > (Atto I, la fortezza, il banco) è già giocato: lo apri solo se ti chiedono
 > qualcosa.
@@ -5891,10 +5897,13 @@ Thorek, da dare al consiglio (Scena 4, handout in §9); l'**Appendice A**; le
 Eroi** i giocatori le hanno già in mano: si consegnano alla soglia, prima di
 partire (cap. III §8-ter).
 
-**Come si chiude.** Vinta la battaglia antica, il **Rubino** si accende («la
-Possanza Nanica»): la profezia è compiuta — era sempre stata vostra. La luce vi
-strappa al passato. → **cap. VII: il ritorno a Hammerfist** (riemersione al
-Cuore della Montagna, Giorno 3 dell'assedio del 1372).
+**Come si chiude.** Vinta la battaglia antica, il **Rubino** («la Possanza
+Nanica») compare sulla Corona nel rito (Scena 12) e si accende dopo la forgia,
+il vento e la voce di Moradin (Scena 13): la profezia è compiuta — era
+sempre stata vostra. La luce vi strappa al passato nel salto (Scena 13-bis),
+poi vengono le tre serate coi pregen (`ARC08-DEF-1`). → **cap. VII: il ritorno
+a Hammerfist** (riemersione al Cuore della Montagna, Giorno 3 dell'assedio del
+1372).
 
 ---
 
@@ -9106,7 +9115,8 @@ paura»). I nomi non li chiede: un PG sano di mente non glieli darebbe.
 - **Farlo fuggire.** Alla prima paura (⅓ dei pf, Scena 11) non passa sopra il
   campo: va basso, verso le paludi, sotto la sua *oscurità*, per non farsi
   vedere. È l'unica volta che la usa nel duello. L'orda lo vede lo
-  stesso, ed è da lì che comincia a sfaldarsi (Scena 13).
+  stesso, ma resta al suo posto: a farla fuggire sono la voce e il vento
+  della Scena 13.
 
 #### Come si combatte, se si arriva a combatterlo
 
@@ -10399,10 +10409,10 @@ quello che cambia davvero.
   leccarsi le ferite e a generare la stirpe che, mille anni dopo, culminerà in
   **Fauci di Palude**. Se **ucciso**, la stirpe nasce comunque (aveva già figli):
   la profezia non spezza il sangue, lo **segna** (carry-over B4). In ogni caso,
-  con il drago via, l'orda perde lo sprone e si sfalda entro poche ore (→ Scena
-  13). Se Skullcrusher ha **visto** Aegis Fang scagliata, il terrore di
-  quell'arma entra nel sangue: Fauci, mille anni dopo, la riconoscerà (gancio
-  inverso B4).
+  con il drago via, l'orda resta senza sprone; fugge alla voce e al vento della
+  Scena 13, e si sfalda entro poche ore. Se Skullcrusher ha **visto** Aegis
+  Fang scagliata, il terrore di quell'arma entra nel sangue: Fauci, mille anni
+  dopo, la riconoscerà (gancio inverso B4).
 
 #### 🧭 Dove sono i PG all'alba — dove cala il drago, e come
 
@@ -10624,8 +10634,8 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 | **Attaccano la pattuglia di Durin** (Scena 2) | Durin è un Guerriero 6 con sei veterani: contro PG di 13° livello non regge un round, e lo sa. Alla prima ferita grave getta l'ascia e grida *«Se siete dei nostri, dimostratelo!»*. I PG arrivano alla porta lo stesso, con Durin ferito, e al consiglio (Scena 4) la CD della prova sale di **+4**. Se Durin muore, un veterano senza nome prende il suo posto, e il DM annota Durin fra i caduti del 372 |
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
-| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
+| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il rito (Scena 12) e la Scena 13 si fanno comunque, e il Rubino si accende dopo la forgia, il vento e la voce di Moradin (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
+| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
 
@@ -10645,7 +10655,7 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 | **Tono del Rubino** (esito duello) | «nessuna pietà» (UCCISO) / «dovere» (FERITO) / «vigile» (FUGGITO) → colore della Corona in ARC-08 (vedi sotto) | ARC-08 ingresso | registro delle conseguenze dell'arco |
 | **La Senzienza arriva calda o fredda** (cap. VII §3, dopo il Rubino) | il ramo lo ha deciso cap. III §5: se Thorik ha donato il +2 di deflessione la Corona **commenta**, se ha rifiutato **informa e basta**. ⚠️ Il freddo è **reversibile** | ARC-08 e ARC-09, ogni volta che la Corona parla | stato degli artefatti · registro delle conseguenze |
 | **Aegis Fang allo Stage 1** (Scena 12) | l'ascia ha smesso di interrogare Thorik — **oppure** lo giudica, e il giudizio finisce la prima volta che lui rischia qualcosa di suo per Hella | ARC-08, alla prima scena che riguarda Hella o nani da proteggere | scheda di Aegis Fang + stato degli artefatti |
-| **La prima frase dell'ascia, detta dal giocatore** (`[HDYWTDT]`, Scena 12) | quella frase è canone: ottocento nani l'hanno sentita, e a Hammerfist qualcuno la **ripeterà storta** | ARC-08, arrivo al Cuore della Montagna | registro delle conseguenze |
+| **La prima frase dell'ascia, detta dal giocatore** (Scena 12) | quella frase è canone: ottocento nani l'hanno sentita, e a Hammerfist qualcuno la **ripeterà storta** | ARC-08, arrivo al Cuore della Montagna | registro delle conseguenze |
 | **La fucina** (Scena 5): monete, oggetti venduti, l'ascia del gelo, i due pezzi del capo fabbro | monete di re non ancora nati murate nella fortezza; le cose vendute tornano come reliquie | ARC-08, a Hammerfist | registro delle conseguenze |
 | **Il dado dei caduti** (Scena 5): i difensori del 372 morti per le cure comprate dai PG | nessuna perdita nel 1372: solo i nomi, nel pannello in più della Sala degli affreschi | ARC-08 | registro di fine serata |
 | **Cronache dei Quattro Eroi compiute** | fama crescente presso i nani → Custodi Eterni | ARC-08 E5 / Cerimonia 100 Asce | ARC-08 |
@@ -10682,7 +10692,9 @@ della Corona.
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
 > persa. Il livello si prende nel salto del Rubino, che vale
-> come una notte di sonno (cap. VII §8, `ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
+> come una notte di sonno (cap. VII §8, `ARC08-11` §3.2-bis). Artemis, se ha fallito la
+> Tempra del pegno, sale al 14° con il livello negativo addosso: livello
+> effettivo 13 fino all'alba (Scena 13-bis). Le parti giocate non si ritoccano.
 >
 > 
 
@@ -10749,8 +10761,10 @@ gliela portano la riprende in cambio della sua parola, non di monete.
 
 ## §9 — PONTE verso il ritorno a Hammerfist + HANDOUT & ASSET
 
-**Ponte.** Il Rubino acceso, la profezia compiuta, la Corona a **tre gemme**: la
-luce strappa i quattro al passato. Ma non tornano nella Sala della Forgia da cui
+**Ponte.** Il Rubino acceso nella Scena 13, la profezia compiuta, la Corona a
+**tre gemme**: nel salto (Scena 13-bis) la luce strappa i quattro al passato.
+Fra il salto e l'arrivo il tavolo gioca le tre serate coi pregen
+(`ARC08-DEF-1`). Ma non tornano nella Sala della Forgia da cui
 erano partiti — il Rubino, «la Possanza Nanica», li deposita **dove serve**:
 al **Cuore della Montagna**, sotto Hammerfist, il **Giorno 3 dell'assedio del
 1372**, mentre la fortezza brucia sopra di loro. → **il Ritorno a
@@ -11792,8 +11806,10 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > cedono. Le griglie sono due: CM-1, la caverna intera **a 3 m per quadretto**,
 > e CM-2, il lato nord dalla porta all'altare a 1,5 m, dove si gioca la pulizia.
 >
-> **Quando si gioca**: subito dopo la vittoria del −1000 (cap. IV). Chiude
-> l'ARC-07 e apre l'ARC-08 (Battaglia di Hammerfist).
+> **Quando si gioca**: dopo il salto del Rubino («Il Viaggio a 1.000 Anni fa», Scena 13-bis) e dopo
+> le tre serate coi pregen (da `ARC08-DEF-1` in poi), come dice la Scena 1.
+> Chiude l'ARC-07 e apre l'ARC-08 (Battaglia di
+> Hammerfist).
 >
 > **Canone in uscita** : Corona 3 gemme
 > accese; Cuore di Moradin SPESO; Thorik −4 DES / +2 COS / +4 CAR
@@ -11826,7 +11842,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 ## §0 — QUICKSTART DM
 
-> 🧭 **La serata in tre frasi.** Il Rubino strappa i PG dalla vittoria del
+> 🧭 **La serata in tre frasi.** Il Rubino, acceso dopo il rito, la forgia, il
+> vento e la voce di Moradin («Il Viaggio a 1.000 Anni fa», Scene 12-13), strappa i PG dal
 > −1000 e li posa sull'altare del Cuore della Montagna, la caverna sacra sotto
 > Hammerfist, il Giorno 3 dell'assedio del 1372, nell'istante in cui le porte
 > di mithral cedono agli orchi. La loro apparizione mette in fuga gli orchi,
@@ -11836,9 +11853,10 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > indica in alto, verso il drago, e **Madre Dana** apre il portale per i
 > bastioni dell'ARC-08.
 
-**Dove siete.** I PG hanno appena vinto la battaglia antica (cap. IV). Sulla
-fronte di Thorik il **Rubino**, la Possanza Nanica, si è acceso, e la sua
-luce li strappa via dal −1000. Non li riporta in un interludio tranquillo: li
+**Dove siete.** I PG hanno vinto la battaglia antica (cap. IV). Dopo il rito,
+la forgia, il vento e la voce di Moradin, sulla fronte di Thorik il **Rubino**,
+la Possanza Nanica, si è acceso, e la sua luce li ha strappati via dal −1000;
+fra il salto e questa serata ci sono le tre coi pregen. Non li riporta in un interludio tranquillo: li
 deposita **dove serve**, al **Cuore della Montagna**, il **Giorno 3
 dell'assedio del 1372**, mentre la fortezza sta per cadere.
 
@@ -12130,11 +12148,12 @@ potenti (*terremoto* e simili): 4d6 contundenti, raggio 3 m, Riflessi CD 18 annu
 
 ## §3 — L'ACCENSIONE DEL RUBINO & IL RITORNO (la regia del salto)
 
-> Riusa la regia di P5-DEFINITIVO §4.2-4.3. Il Rubino si accende **alla vittoria
-> antica** («Il Viaggio a 1.000 Anni fa» Scene 12-13): è il **motore del ritorno**, si usa **una volta
+> Riusa la regia di P5-DEFINITIVO §4.2-4.3. Il Rubino compare sulla Corona
+> **alla vittoria antica**, nel rito («Il Viaggio a 1.000 Anni fa» Scena 12), e si accende dopo la
+> forgia, il vento e la voce di Moradin (Scena 13): è il **motore del ritorno**, si usa **una volta
 > sola**, e dopo l'uso **la Corona si completa** (Scena 2,).
 
-**Meccanica.** Alla vittoria, il potere del Rubino, la *Possanza Nanica*, e la **Forgia del 1372**, che
+**Meccanica.** Quando il Rubino si accende («Il Viaggio a 1.000 Anni fa» Scena 13), il suo potere, la *Possanza Nanica*, e la **Forgia del 1372**, che
 fa da ancora, agganciano i loro spiriti e li tirano attraverso le ere. Il Cuore
 di Moradin è speso nella resurrezione e fa parte della Forgia: non entra in
 questa meccanica. **Non atterrano nella Sala
@@ -12181,7 +12200,11 @@ gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
   la CD di incantesimi e capacità speciali; un incantatore perde anche un
   incantesimo o uno slot del livello più alto che può lanciare. Qui **non
   diventa permanente**: all'alba successiva se ne va da solo, senza il tiro
-  di Tempra che l'SRD chiede dopo 24 ore.
+  di Tempra che l'SRD chiede dopo 24 ore. Il salto del Rubino, che vale come
+  una notte di sonno, non lo toglie: per il DM, la
+  forza ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
+  Artemis è salito al 14° nel salto: livello reale 14, livello effettivo 13
+  fino all'alba.
 - *Affaticato* `[SRD: Fatigued]`: −2 a Forza e Destrezza, e non può correre
   né caricare; passa con otto ore di riposo completo. Affaticato su
   affaticato dà **esausto**: se Artemis fa o subisce qualcosa che affatica,
@@ -12364,8 +12387,8 @@ intorno al re o verso la porta: un'azione standard, alla gittata di
 
 #### La Corona si completa, dopo l'uso
 
-Il Rubino è arrivato sull'incudine del 372 (il −1000) da solo, alla vittoria, e la Corona
-l'ha preso; ma finché non era speso era soltanto il motore del viaggio, e la
+Il Rubino è comparso da solo nell'incasso della Corona, all'incudine del 372 (il −1000), alla vittoria;
+ma finché non era speso era soltanto il motore del viaggio, e la
 Corona restava a +2 e muta («Il Viaggio a 1.000 Anni fa» Scena 12). Il viaggio lo spende: quel fuoco
 non torna. La pietra però resta nell'incasso, e **da quel momento la Corona è
 intera**.
@@ -12690,7 +12713,9 @@ Ogni fallimento di questo master è un costo, non un blocco.
 > alla volta.
 > Il salto del Rubino vale come una notte di sonno, e il livello si prende
 > lì, all'arrivo nel Cuore della Montagna: i pf però sono solo quelli di una
-> notte (`ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
+> notte (`ARC08-11` §3.2-bis). Il livello negativo
+> del pegno resta: Artemis ha livello effettivo 13 fino all'alba (§8)
+>. Le parti giocate non si ritoccano.
 > 
 
 ### B. Tesoro pregenerato (in uscita — handoff agli audit a valle)

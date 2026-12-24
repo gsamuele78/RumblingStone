@@ -7486,3 +7486,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la partenza del Re due round di griglia prima della caduta del cancello è [INFERRED]. Le scelte del 24/12 su DEF-3 restano fuori da questa PR (ramo di DEF-3).
 - **Misura:** lettura a freddo: due difetti gravi su tempi e distanze del Re, corretti; cancelli dei contenuti verdi.
 - **Questioni aperte:** la frase del Re; la prosa nuova non votata dal DM; seconda lettura a freddo sulla Scena 6; se i 27 round della barella contino anche i 13,5 m da M14.
+
+### MS-0604 · 2026-12-24 · R-225: le scene votate del salto del Rubino erano solo sul ramo di gruppo
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-225
+- **Temi:** arc07 salto rubino scene-12 scene-13 ramo-di-gruppo voto-cieco
+- **Origine:** Jfs, 24/12: controllare che le migliorie degli altri lavori ci siano, col raccordo del salto del Rubino.
+- **Testo:** `ARC07-DEF-4` Scene 12, 13 e 13-bis (voto cieco SCHEDA-2 e scelte del 12 e 13/12) portate su main alla lettera. Il PDF della serata 1 costruito da main prima di questa voce porta la versione del 30/11.
+- **Decisioni:** nessuno stato di partita su main: quello resta sul ramo di gruppo.
+- **Misura:** box read-aloud 609 → 611, residui 22 → 24.
+- **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2) aspetta il sì del DM; se il salto sia già stato giocato.
