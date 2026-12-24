@@ -943,7 +943,7 @@ i giocatori fanno quello che i capitani non osano: dicono al Re che ha torto.
 > Consiglio di Guerra si riunisce nella Sala del Trono Ancestrale. Il Re siede
 > sul trono di pietra intagliata, e intorno al grande tavolo rotondo si
 > raccolgono i capitani, i chierici e voi quattro. Prima che qualcuno parli,
-> il Re vi guarda uno per uno, e su ciascuno si ferma il tempo di un respiro,
+> il Re vi guarda uno per uno, e si ferma su ciascuno per un respiro,
 > come fa un fabbro quando conta i lingotti prima della colata. Le torce
 > fumano contro i pilastri neri. La Madre Superiora batte il bastone sulla
 > pietra, una volta, e la sala tace.*
@@ -1422,7 +1422,7 @@ All'arrivo dei lupi, nel round 1:
 Al round 3:
 
 > **Read-aloud (Andor lead) — il pendio, la pattuglia avanzata.** *Un
-> tamburo, da sotto la cresta, e poi un passo solo, fatto da cento piedi. Le
+> tamburo, da sotto la cresta, e poi cento piedi che fanno un passo solo. Le
 > file degli hobgoblin salgono il pendio scudo contro scudo, senza fretta.
 > Davanti cammina uno più alto degli altri, in un'armatura di piastre che
 > qualcuno ha forgiato per un nano, e porta due spade. Che fate?*
