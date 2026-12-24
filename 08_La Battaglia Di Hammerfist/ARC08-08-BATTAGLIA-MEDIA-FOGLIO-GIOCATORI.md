@@ -311,8 +311,10 @@ Mulino prende la sua **prima tacca**. Il morale resta 2.
 Serve la mappa del duello, coi quadretti. Un quadretto è un metro e mezzo; in
 diagonale vale uno lo stesso. Il DM muove il capitano. **Chi non duella tira i dadi del
 capitano.** A ogni suo turno il DM dice contro chi va, se attacca una volta, due o
-nessuna, e che numero sommare. Gli attacchi di un turno sono contro lo stesso eroe: ne
-tira uno a testa chi non duella, e deve arrivare alla **difesa** dell'eroe scritta qui sotto.
+nessuna, e che numero
+sommare a ogni attacco. Gli attacchi di un turno sono contro lo stesso eroe. Si tira un dado
+per attacco, non di più: lo tira uno di chi non duella, e con due attacchi ne tirano due,
+uno a testa. Ogni dado deve arrivare alla **difesa** dell'eroe scritta qui sotto.
 Ogni colpo fa **18** danni.
 
 **Avete quattro giri.** In un giro ognuno ha un turno, gli eroi e il capitano. Vincete

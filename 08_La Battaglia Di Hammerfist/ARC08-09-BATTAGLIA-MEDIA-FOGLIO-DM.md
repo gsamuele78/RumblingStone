@@ -181,7 +181,8 @@ dritto, e se la strada passa sotto il carico ci passa. Se cade, nel suo turno si
 attacco, a +19, contro un eroe a 1 o 2 quadretti; se nessuno è così vicino, si rialza e si ferma.
 Se i giocatori non parlano delle tre cose, indicatele sulla mappa e rileggete le frasi. Fermatevi lì.
 
-I suoi dadi li tirano i giocatori che non duellano, un attacco a testa. I suoi numeri li hanno
+I suoi dadi li tirano i giocatori che non duellano: un dado per attacco, e con due attacchi
+due giocatori diversi. I suoi numeri li hanno
 solo in questa tabella: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
 il primo colpo mette a terra l'eroe, il secondo non si tira.
 
