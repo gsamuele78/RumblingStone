@@ -34,7 +34,9 @@ import argparse
 import os
 from pathlib import Path, PurePosixPath
 
+import contextlib
 import re
+import sys
 import unicodedata
 
 __all__ = ["slug", "piega_ascii", "senza_storia", "RIGA_DI_STORIA"]
@@ -1056,6 +1058,7 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
             lambda m: m.group(1) if not md[:m.start()].strip() else "<!-- nuova-pagina -->\n\n" + m.group(1), md)
     else:
         md = togli_schede_da_tavolo(_SEGNO_SENZA_SCHEDA.sub("", md))
+    md = togli_note_di_lavoro(md, f.name)
     return togli_etichette_pilastri(traduci_rimandi(guida_capitoli(md, capitoli), f, capitoli))
 
 
@@ -1069,6 +1072,100 @@ _VOCE_PILASTRO = re.compile(rf"^(?:{_PILASTRO}\s+(?:lead|support)(?:\s+qui)?|pil
 _PARENTESI = re.compile(r"[ \t]?(?P<e>)\((?P<d>[^()\n]*)\)")
 #: la stessa parentesi in corsivo o in grassetto: si toglie con i suoi asterischi
 _PARENTESI_ENFASI = re.compile(r"[ \t]?(?P<e>[*_]{1,2})\((?P<d>[^()\n]*)\)(?P=e)")
+
+
+# Le note di lavoro `[INFERRED …]` (R-362): nel sorgente segnano ciò che non è
+# canone, al tavolo sono un buco. La stampa le toglie e dice quante e da dove,
+# così la scelta aperta non si perde. Un livello di parentesi quadre annidate
+# («base: [SRD: Grapple]»); la marca non attraversa una riga vuota.
+_NOTA_APERTA = re.compile(
+    r"[ \t]*\(?`?\[INFERRED\b(?:[^\[\]\n]|\[[^\[\]\n]*\]|\n(?![ \t>]*\n)){0,600}\]`?\)?")
+#: segno che marca il posto di una nota tolta, per pulire solo quelle righe
+_TOLTA = "\x00"
+#: la riga rimasta con il solo segno d'elenco o di citazione. Il numero d'elenco
+#: ha al più due cifre: «1372.» a capo è un anno, non un elenco
+_RIGA_SVUOTATA = re.compile(
+    r"^[ \t]*(?:(?:[-*+]|\d{1,2}\.|>)[ \t]*)?\x00[ \t\x00]*[.,;:]?[ \t]*\n", re.M)
+_NOTE_DETTE: "set[tuple[str, int]]" = set()
+#: titolo del capitolo che chiude il volume del DM
+TITOLO_SCELTE = "Scelte ancora da confermare"
+#: dove finiscono le note tolte mentre si compone un volume (`raccogli_scelte`)
+_RACCOLTA: "list[tuple[str, str]] | None" = None
+
+
+@contextlib.contextmanager
+def raccogli_scelte():
+    """Raccoglie (domanda, scena) delle note tolte dentro il blocco."""
+    global _RACCOLTA
+    prima, _RACCOLTA = _RACCOLTA, []
+    try:
+        yield _RACCOLTA
+    finally:
+        _RACCOLTA = prima
+
+
+def _scelta(m: "re.Match[str]") -> "tuple[str, str]":
+    """La domanda di una nota, senza la base, e il titolo sotto cui sta."""
+    corpo = m.group(0).split("INFERRED", 1)[1].rsplit("]", 1)[0]
+    corpo = re.split(r";\s*base\b", corpo)[0]
+    domanda = " ".join(corpo.replace("`", "").replace("**", "").split()).strip(" —:-")
+    domanda = re.sub(r"^card aperta:\s*", "", domanda)
+    if not domanda:  # marca senza testo: resta la frase che segnava
+        inizio = m.string.rfind("\n", 0, m.start()) + 1
+        domanda = "da confermare: " + m.string[inizio:m.start()].strip(" |>-*")[-90:]
+    titoli = re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", m.string[:m.start()], re.M)
+    scena = titoli[-1] if titoli else ""
+    scena = re.sub(r"<!--.*?-->|[*_`§]|[^\w\s«»'’.,:;()—–-]", "", scena)
+    # la parentesi in coda a un titolo è apparato di regia
+    scena = re.sub(r"\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$", "", " ".join(scena.split()))
+    return domanda[:1].upper() + domanda[1:], scena
+
+
+def appendice_scelte(man: dict, scelte: "list[tuple[str, str]]") -> str:
+    """L'elenco «Scelte ancora da confermare» del solo volume del DM.
+
+    Un volume è del DM se ha almeno un capitolo `tag: dm`; in quelli dei
+    giocatori l'elenco non esiste.
+    """
+    if not scelte or not any(c.get("tag") == "dm" for c in man.get("chapters", [])):
+        return ""
+    righe: "dict[str, list[str]]" = {}
+    for domanda, scena in scelte:
+        scene = righe.setdefault(domanda, [])
+        if scena and scena not in scene:
+            scene.append(scena)
+    voci = [f"- {d}" + (f" (vedi {', '.join(f'«{x}»' for x in s)})" if s else "")
+            for d, s in righe.items()]
+    return ("Sono scelte che il DM non ha ancora confermato: nel testo del volume "
+            "stanno scritte come le altre.\n\n" + "\n".join(voci) + "\n")
+
+
+
+
+def togli_note_di_lavoro(md: str, da: str) -> str:
+    """Il testo senza le note `[INFERRED …]`; su stderr quante e da quale file.
+
+    La marca nuda fra apici inversi resta: è una frase che parla della marca.
+    """
+    n = 0
+
+    def togli(m: "re.Match[str]") -> str:
+        nonlocal n
+        if m.group(0).strip(" \t()") == "`[INFERRED]`":
+            return m.group(0)
+        n += 1
+        if _RACCOLTA is not None:
+            _RACCOLTA.append(_scelta(m))
+        return _TOLTA
+
+    md = _NOTA_APERTA.sub(togli, md)
+    if not n:
+        return md
+    md = _RIGA_SVUOTATA.sub("", md).replace(_TOLTA, "")
+    if (da, n) not in _NOTE_DETTE:
+        _NOTE_DETTE.add((da, n))
+        print(f"  ⚠ {n} note di lavoro [INFERRED] escluse dalla stampa: {da}", file=sys.stderr)
+    return md
 
 
 def togli_etichette_pilastri(md: str) -> str:
