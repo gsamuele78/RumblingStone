@@ -378,7 +378,7 @@ partono così quando il flashback non si gioca:
 
 L'eroe rifiutato lo muove il DM sullo sfondo, con le tre righe di tattica di `ARC08-01-GUIDA-DM.md` («Se un giocatore non vuole guidare un eroe»). Il giocatore non guarda: sceglie fra i due posti del libretto (`ARC08-18` §9, «Chi non vuole un pregen»), il **capitano** (modo C, tre reparti suoi e nessuna scheda d'eroe; nella ricognizione due esploratori di scorta, prove di gruppo a +8) o **l'orda**, col DM accanto.
 
-**Dara meglio se la gioca qualcuno** `[CANONE — DM 2026-11-30]`: se nessun giocatore la prende, la muove il DM come guida del gruppo di ricognizione, e dove andare lo decidono i giocatori; nell'assedio la sua torre non resta mai senza di lei (`ARC08-DEF-1`, Scena 8, «Sei eroi, quattro giocatori»; `ARC08-DEF-2`, §0-bis).
+**Dara: meglio se la gioca qualcuno** `[CANONE — DM 2026-11-30]`: se nessun giocatore la prende, la muove il DM come guida del gruppo di ricognizione, e dove andare lo decidono i giocatori; nell'assedio la sua torre non resta mai senza di lei (`ARC08-DEF-1`, Scena 8, «Sei eroi, quattro giocatori»; `ARC08-DEF-2`, §0-bis).
 
 <!-- storico -->
 *Fino al 2026-12-15 questa riga finiva con «il giocatore guarda o guida

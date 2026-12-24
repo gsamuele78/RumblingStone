@@ -1223,7 +1223,7 @@ che il DM legge al tavolo.
 | il capitano, se c'è | veterani, senza eroe: scava e non combatte | 10 | 21 | 11 |
 
 **Sei eroi, quattro giocatori.** Vale in `ARC08-DEF-1` e in `ARC08-DEF-2`.
-Dara meglio se la gioca qualcuno; altrimenti, se nessuno ha preso la gemma
+Dara: meglio se la gioca qualcuno; altrimenti, se nessuno ha preso la gemma
 viola, la muove il DM come guida del gruppo di ricognizione. Porta il gruppo sul crinale, e dove andare
 lo decidono i giocatori `[CANONE — DM 2026-11-30]`. Chi prende Ragnhild o Yrsa prende la squadra, e nell'assedio il
 settore, di Borin, Harbek o Nala, quello che nessuno ha scelto, coi suoi

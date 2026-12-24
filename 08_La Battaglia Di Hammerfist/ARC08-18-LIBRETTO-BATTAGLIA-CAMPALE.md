@@ -268,7 +268,7 @@ Nella Sessione 1 la battaglia campale c'è solo nell'avanguardia (§13).
   esploratori della Mano Rossa. Nell'avanguardia pesca le carte e decide su
   quale squadra cadono i lupi. Dei segreti dell'orda gli si dà solo la parte
   dell'avanguardia (`ARC08-19` §2).
-- Dara meglio se la gioca qualcuno; altrimenti la muove il DM, come guida del
+- Dara: meglio se la gioca qualcuno; altrimenti la muove il DM, come guida del
   gruppo di ricognizione: porta il gruppo sul crinale, e dove andare lo
   decidono i giocatori `[CANONE — DM 2026-11-30]`.
 
