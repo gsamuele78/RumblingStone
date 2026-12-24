@@ -517,8 +517,8 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 Il testo e gli effetti che il giocatore legge sono nell'Handout 5, sopra. Per il DM:
 
-- <!-- storico -->Il canone degli effetti è del DM, 2026-10-18 (`ARC08-10-ESITI-E-CONTINGENZE.md`
-  §6.2). Il titolo che i nani del Vale riconoscono è Custode Eterno.<!-- /storico -->
+- <!-- apparato -->Il canone degli effetti è del DM, 2026-10-18 (`ARC08-10-ESITI-E-CONTINGENZE.md`
+  §6.2). Il titolo che i nani del Vale riconoscono è Custode Eterno.<!-- /apparato -->
 - È dalla runa che Sorella Maewen riconoscerà Tordek in ARC-09.
 
 > **Prompt immagine** (per generare l'handout): *"Una runa circolare di
