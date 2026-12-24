@@ -8,22 +8,15 @@
 > sono **giocabili senza aprire i file 00_/ARC08-01/02** (tutto il
 > necessario è qui).
 > **Stato**: canonico (handout; piano ARC-08 C4). **Ultima revisione**:
-> 2026-10-21 (abilità, lingue e carte dopo il giro sulla Sessione 1). Verifica meccanica dei pregen: `ERRATA-ARC08-35-
+> 2026-12-24 (Handout 0). Verifica meccanica dei pregen: `ERRATA-ARC08-35-
 > Verification.md` §3.
 
 ---
 
 ## HANDOUT 0 — Tre giorni dalla parte delle mura
 
-> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
-> duello i giocatori hanno scelto le gemme e ricevuto le schede
-> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
-> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
-> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
-> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
-> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
-> Il box della visione non si legge più: i testi della caduta, delle gemme e
-> dei corpi nuovi sono nella Scena 13-bis.
+> **Quando darlo**: in apertura della Sessione 1. Le note per il DM sono
+> nella pagina DM, in fondo al file.
 
 **Al tavolo, in chiaro.**
 
@@ -31,9 +24,10 @@
   Gli altri due eroi di Hammerfist li muove il DM.
 - I vostri personaggi non rischiano niente: non perdono punti ferita,
   incantesimi né oggetti, e non guadagnano PE.
-- Quello che i quattro ottengono, i vostri personaggi lo trovano nel
-  finale: chi è ancora vivo, quali difese reggono, quanto sono stanchi i
-  comandanti nemici. Quello che i quattro perdono, lo trovano perso.
+- Quello che i quattro fanno conta, e resta fatto. Da una serata all'altra
+  non si ricomincia: chi è ancora vivo, quali difese reggono, quanto sono
+  stanchi i comandanti nemici, tutto si segna e pesa su quello che viene
+  dopo. Quello che i quattro perdono è perso.
 - Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
   della vostra gemma.
 - Se il tuo eroe muore, per il resto delle serate giochi da capitano
@@ -47,29 +41,6 @@
   giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco
   (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della
   Sessione 2.
-
-> **Nota DM (non da dare)**
-> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
->   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
->   `[CANONE — DM 2026-11-30]`.
->   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
->   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
->   accaduto così»): quello che il tavolo fa con i pregen è quello che è
->   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
->   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
->   `ARC08-11-PONTE-ARRIVO.md` §3.
-> - **La Mente Vuota di Thorik non blocca la visione**, perché la visione
->   viene dalla Corona stessa `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.
->   <!-- storico -->Fino al 2026-11-04 era una proposta in attesa del DM; confermata con la card «Dopo la battaglia» di P16 (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
-> - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
->   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
->   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
-> - **I nomi che si somigliano** (Thorek e Thorik; Dara e Dana) sono
->   canone e non si cambiano. Al tavolo e nei box il re è «il Re» o «Thorek
->   Hammerfist», Dana è «la Madre Superiora», il pregen è «Runaforte».
-> - **La posta, in numeri**, sta in `ARC08-10-ESITI-E-CONTINGENZE.md` §5:
->   non va data ai giocatori. Se il tavolo non vuole i pregen, vale il
->   ripiego dello stesso file, §5.5.
 
 ---
 
@@ -491,6 +462,12 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 
 > **Nota DM (non da dare)**
+> - **Cosa NON dire.** Che i Rumbling Stones arrivano al Cuore della Montagna
+>   e trovano quello che i pregen lasciano: chi è vivo, le difese, i comandanti
+>   nemici stanchi. La sera del salto non si dice che cosa trovano i PG dopo
+>   (`ARC07-DEF-4`, Scena 13-bis), e vale fino alla sfera, in fondo alla 3A.
+>   Il foglio dice solo che quello che fanno resta. Se chiedono dei loro
+>   personaggi, si risponde col foglio e basta: non rischiano niente.
 > - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
 >   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
 >   `[CANONE — DM 2026-11-30]`.
@@ -501,7 +478,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 >   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
 >   `ARC08-11-PONTE-ARRIVO.md` §3.
 > - **La Mente Vuota di Thorik** non c'entra col salto: non è una visione della Corona ma il passaggio del Rubino `[CANONE — DM 2026-11-30]`.
->   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.<!-- /storico -->
+>   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
 > - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
 >   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
 >   Artemis. Ognuno resta vicino al ruolo che sa già giocare.

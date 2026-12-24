@@ -134,16 +134,17 @@
 <!-- /apparato -->
 
 > 🧭 **La serata in tre frasi.** Per tre giorni l'orda della Mano Rossa sale la
-> strada e si getta sulle mura di Hammerfist, e i quattro nani della visione
+> strada e si getta sulle mura di Hammerfist, e i quattro eroi scelti
 > tengono i loro settori finché possono. Il terzo giorno il drago sceglie il
 > Re, e il Re lo aspetta sopra il cancello. Poi la fortezza si svuota dentro
 > la montagna, e la posta è portare il Re vivo al Cuore della Montagna,
 > mentre nel buio dei tunnel gli assassini dell'orda lo aspettano.
 
 > **La cornice.** I giocatori non giocano i loro personaggi: giocano quattro
-> dei sei eroi di Hammerfist di mille anni fa (Borin, Dara, Harbek, Nala,
-> Ragnhild e Yrsa; Dara c'è sempre), dentro la visione che la Corona dei Re
-> mostra ai Rumbling Stones (Handout 0). Chi tiene cosa: §0-bis.
+> dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala, Ragnhild
+> e Yrsa; Dara c'è sempre), nei cui corpi li ha portati il salto del Rubino
+> (`ARC07-DEF-4`, Scena 13-bis) `[CANONE — DM 2026-11-30]`. Chi tiene cosa:
+> §0-bis.
 >
 > **Quando si gioca**: la serata dopo `ARC08-DEF-1`, con la scheda della
 > Sessione 1 compilata. Il flashback coi pregen sta fra il salto della sera del duello

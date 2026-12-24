@@ -35,9 +35,10 @@
 > della Mano Rossa non le scaccia. Quello che portano a casa decide come
 > comincia l'assedio.
 >
-> **Quando si gioca**: subito dopo il box dello strappo di `ARC07-DEF-5`
-> (Scena 1). Il flashback coi pregen viene prima della Scena 2 di quel master
-> e dura tre serate `[CANONE — DM 2026-10-21]`.
+> **Quando si gioca**: dopo il salto della sera del duello (`ARC07-DEF-4`,
+> Scena 13-bis) e prima dell'arrivo al Cuore della Montagna (`ARC07-DEF-5`,
+> Scena 1). Coi pregen si giocano tre serate
+> `[CANONE — DM 2026-10-21; DM 2026-11-30]`.
 >
 > **Party**: quattro dei sei pregen, livello 12-13 (Borin e Ragnhild 13;
 > Dara, Harbek, Nala e Yrsa 12). Non guadagnano PX e non ne fanno perdere ai Rumbling Stones.
@@ -465,10 +466,11 @@ Il box è nella **Scena 8**. La griglia è la MAPPA 1D (Appendice B).
 
 Si comincia con i giocatori, non coi personaggi. Un minuto in chiaro:
 
-1. «Stasera, e per altre due serate, non giocate i vostri personaggi.
+1. «Da stasera, e per un po', non giocate i vostri personaggi.
    Giocate quattro nani di Hammerfist, nei giorni in cui la fortezza si
    prepara all'assedio. I vostri personaggi non rischiano niente, e quello
    che fate resta fatto.»
+   Quante serate sono non si dice (`ARC07-DEF-4`, Scena 13-bis).
 2. Si dà l'**Handout 0** (`ARC08-15`). Il box della visione della Corona non si
    legge più: il passaggio l'ha già fatto il salto della sera del duello, con
    la caduta, le sei gemme e i quattro corpi nuovi (`ARC07-DEF-4`, Scena
