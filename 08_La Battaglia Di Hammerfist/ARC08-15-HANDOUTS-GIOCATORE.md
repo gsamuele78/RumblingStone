@@ -380,7 +380,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia (12 della sfida, 6 del bonus della classe preferita), e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
 | **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
 | **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla DMC, +4 se chi tenta la manovra è più grande di te e dell'alleato) | no: dura meno di un round di battaglia |
-| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m dai, a scelta, **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
+| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m, te compresa, dai, a scelta, **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
 | **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | no |
 | **Carica del Cavaliere, Carica Possente** | solo in sella | sulle mura non si usano | no |
 

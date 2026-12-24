@@ -855,7 +855,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
 *   **Sfida (4/giorno, azione veloce):** scegli un nemico. Contro di lui fai **+18 danni** in mischia (12 della sfida, 6 del bonus della classe preferita), i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri. Tu hai −2 alla CA contro tutti gli altri.
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, +2 alla DMC, +4 se chi tenta la manovra è più grande di te e dell'alleato): uno per uso.
-*   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
+*   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m, te compresa, dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.
 *   **Carica del Cavaliere e Carica Possente** valgono solo in sella: sulle mura non si usano.
 *   **Attacco Poderoso:** −4 a colpire e +8 ai danni (regola PF1e della scheda canone, Bestiario/png/Yrsa): **+19/+14/+9** (1d10+18).
