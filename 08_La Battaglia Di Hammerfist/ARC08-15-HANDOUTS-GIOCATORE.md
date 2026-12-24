@@ -1,15 +1,8 @@
 # ARC-08 — Handout Giocatore (Battaglia di Hammerfist)
 
-> **Scopo**: i documenti che i giocatori ricevono/usano fisicamente
-> nell'arco, resi **stampabili** e leggibili al tavolo — ciascuno con
-> una nota **"quando darlo"**. Gemello di
-> `09_.../Arco-Post-Hammerfist-HANDOUTS.md`.
-> **Regola**: nessun handout rivela informazioni lato DM; i 6 pregen
-> sono **giocabili senza aprire i file 00_/ARC08-01/02** (tutto il
-> necessario è qui).
-> **Stato**: canonico (handout; piano ARC-08 C4). **Ultima revisione**:
-> 2026-12-24 (Handout 0, 5, 6 e 7). Verifica meccanica dei pregen: `ERRATA-ARC08-35-
-> Verification.md` §3.
+> I fogli che i giocatori ricevono, uno per volta. Quando darli e le note per
+> il DM stanno in fondo, dalla «PAGINA DM» in poi: quella parte non si stampa
+> per il tavolo. Ultima revisione: 2026-12-24.
 
 ---
 
@@ -24,23 +17,15 @@
   Gli altri due eroi di Hammerfist li muove il DM.
 - I vostri personaggi non rischiano niente: non perdono punti ferita,
   incantesimi né oggetti, e non guadagnano PE.
-- Quello che i quattro fanno conta, e resta fatto. Da una serata all'altra
-  non si ricomincia: chi è ancora vivo, quali difese reggono, quanto sono
-  stanchi i comandanti nemici, tutto si segna e pesa su quello che viene
-  dopo. Quello che i quattro perdono è perso.
+- Quello che i quattro fanno conta, e resta fatto: da una serata all'altra
+  non si ricomincia. Quello che perdono è perso.
 - Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
   della vostra gemma.
 - Se il tuo eroe muore, da quel momento giochi da capitano
   («Libretto» §9, modo C). Nella Sessione 1, dopo la ricognizione, guidi
   nell'avanguardia la squadra di guastatori del caduto, senza gesto.
 - Alla fine della Sessione 1 c'è una battaglia a reparti, col libretto della
-  battaglia campale. Le regole si spiegano a pezzi: trenta secondi in
-  apertura; più tardi, subito prima della scaramuccia, dieci-quindici minuti
-  sui paragrafi 1, 3 e 4 (con Scavare), sul gesto Combattere e Comandare del
-  5, sulla tacca del 7 e sulle regole del pendio del 13, e poi un primo round
-  giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco
-  (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'alba del primo
-  giorno d'assedio.
+  battaglia campale. Le regole si spiegano a pezzi, quando servono.
 
 ---
 
@@ -530,23 +515,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > finisce il viaggio dei quattro. Un handout fisico per ciascun PG
 > reale (Thorik, Tordek, Artemis, Hella).
 
-> *Una runa di pietra scura, larga cinque centimetri, incisa con il
-> simbolo del martello e dell'incudine di Hammerfist. Pende da un
-> cordone di cuoio intrecciato. Al tatto è calda, come se la pietra
-> ricordasse la forgia. Chi la porta è, per i nani del Vale, un**
-> Custode Eterno**: uno dei quattro che tornarono quando le porte si
-> spezzavano.*
+Il testo e gli effetti che il giocatore legge sono nell'Handout 5, sopra. Per il DM:
 
-**Effetto (regola)** (canone del DM 2026-10-18, vedi
-`ARC08-10-ESITI-E-CONTINGENZE.md` §6.2):
-- **+2 di circostanza a Diplomazia** con i nani del Vale (e con chi
-  riconosce il titolo) mentre la runa è portata a vista.
-- **Ospitalità a Hammerfist**: vitto, alloggio, accesso all'armeria e
-  alle fucine a costo nullo.
-- **Riconoscimento** da PNG nanici (è così che Sorella Maewen
-  riconoscerà Tordek in ARC-09).
-- **Non** è un oggetto magico: nessun bonus in combattimento, non
-  commerciabile.
+- Il canone degli effetti è del DM, 2026-10-18 (`ARC08-10-ESITI-E-CONTINGENZE.md`
+  §6.2). Il titolo che i nani del Vale riconoscono è Custode Eterno.
+- È dalla runa che Sorella Maewen riconoscerà Tordek in ARC-09.
 
 > **Prompt immagine** (per generare l'handout): *"Una runa circolare di
 > pietra basaltica scura, 5 cm, incisa con martello e incudine nani in
@@ -555,22 +528,16 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ---
 
-## HANDOUT 6 — Il Canto della Cantillazione
+## Handout 6
 
 > **Quando darlo**: solo al rito finale, la **Cerimonia delle 100 Asce** (Atto 2
 > i nomi, Atto 4 il Giuramento), per farlo recitare ai giocatori a voce se lo
 > desiderano. È il rito funebre nanico. **Mai prima**, e mai insieme agli altri
 > fogli delle serate: porta il conto dei caduti, e dice come finisce l'assedio.
 
-> *Ricordato.*
-> *Ricordato.*
-> *Ricordato.*
->
-> *(I nani anziani lo ripetono per ognuno dei 210 caduti. Al termine, i
-> 90 sopravvissuti pronunciano il **Giuramento delle 90**:)*
->
-> **"Per i centodiciotto. Per i novantadue. Per i nove di Drellin's
-> Ferry. Camminiamo."**
+Il testo da consegnare è l'Handout 6, sopra. Al rito i nani anziani ripetono
+«Ricordato» per ognuno dei 210 caduti; al termine i 90 sopravvissuti
+pronunciano il **Giuramento delle 90**, che è la riga in grassetto del foglio.
 
 *(210 caduti = 118 a Hammerfist + 92 nei mesi precedenti + 9 a Drellin's
 Ferry, caduti accanto a Thorik nell'Arco 00. Fonte:
@@ -578,7 +545,7 @@ Ferry, caduti accanto a Thorik nell'Arco 00. Fonte:
 
 ---
 
-## HANDOUT 7 — Mappa Giocatore della Fortezza di Hammerfist
+## Handout 7 — Mappa Giocatore della Fortezza di Hammerfist
 
 > **Quando darlo**: quando i giocatori (pregen) prendono posizione per
 > l'assedio, all'alba del Giorno 1 (Sessione 2; `ARC08-DEF-2` §11). **Non è un
