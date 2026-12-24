@@ -123,7 +123,7 @@ quali incantesimi hanno speso gli eroi, e se Grimjaw è ancora in campo.
 | Chi | In che stato | Cosa vuole |
 |---|---|---|
 | i 4 pregen giocati | coi pf e gli incantesimi rimasti dai tunnel: dopo l'incrocio non hanno dormito (`ARC08-DEF-2` §7) | lo decidono i giocatori |
-| i 2 eroi del DM | come sopra | tenere il punto che il DM assegna loro (§0-bis) |
+| i 2 eroi del DM | come sopra | tenere il punto che il DM assegna loro: combattono e aiutano, ma non rubano la scena. Le righe di tattica, eroe per eroe, sono in `ARC08-01`, «Se un giocatore non vuole guidare un eroe» |
 | **Re Thorek Hammerfist** | **8 pf** (128 dopo la *guarigione* di Harbek), ferito dall'acido, sulla barella `[CANONE — DM 2026-10-22]`; può morire prima della sfera `[CANONE — DM 2026-11-26, card «Resta com'è: può morire»]` | arrivare vivo all'alba; non riesce a stare in piedi |
 | **la Madre Superiora Dana** | **20 pf**, un solo *muro di pietra* `[CANONE — DM 2026-10-18; DM 2026-10-19, D12]` | tenere il Re in vita con le mani; il *muro* lo tiene per la porta |
 | **le Cantitrici della Pietra** | quante ne ha lasciate la Sessione 2 | cantare finché c'è voce |
@@ -459,13 +459,13 @@ I posti sono proposte: i giocatori li cambiano nei round 1-2.
 minuti.
 
 > **Read-aloud (Tolkien lead) — il Cuore della Montagna.** *La porta si
-> chiude alle spalle con un suono basso, e la galleria finisce. La pietra si
-> apre in una sala così alta che le torce non arrivano alla volta. Lassù
-> pendono cristalli lunghi come lance, e mandano una luce fredda, senza
-> ombre. Dieci re di pietra stanno in cerchio con le asce sulle ginocchia, e
-> al posto degli occhi hanno rubini spenti. In mezzo sale l'altare, nero e
-> rigato d'oro, alto quanto due nani. Dietro corre dell'acqua. Dopo tre
-> giorni di corni, quel rumore pesa più di un urlo.*
+> chiude alle vostre spalle con un suono basso, e la galleria finisce. La
+> pietra si apre in una sala così alta che la luce delle torce non arriva alla
+> volta. Lassù pendono cristalli lunghi come lance, che mandano una luce
+> fredda, senza ombre. Dieci re di pietra stanno in cerchio con le asce sulle
+> ginocchia, e al posto degli occhi hanno rubini spenti. In mezzo c'è l'altare,
+> nero e rigato d'oro, alto quanto due nani. Dietro l'altare si sente correre
+> l'acqua. Dopo tre giorni di corni, quel rumore pesa più di un urlo.*
 
 **Scheda d'entrata — Re Thorek Hammerfist, il Re sulla barella** *(A.10;
 `ARC07-DEF-5`, Scena 2, la sua scheda intera)*
@@ -491,7 +491,7 @@ minuti.
 | **Sa** | che ha un solo *muro di pietra*, che le serve per la porta, e che da qui ci arriva (Scena 4) |
 | **Se le chiedono di lasciare il Re** | non lo lascia. Se un eroe prende il suo posto alla barella, lei va dove la mandano, alla porta o fra i feriti |
 
-**La Madre Superiora (alle mani di chi le sta accanto):** *«Premi qui. La
+**La Madre Superiora (a chi le sta accanto):** *«Premi qui. La
 magia tienila per dopo: l'acido la beve.»*
 
 **Comparse**
@@ -545,11 +545,11 @@ carica, sfondatori e cozzo nello stesso round, e gli hobgoblin restano al 5.
 **Durata**: 25 minuti.
 
 > **Read-aloud (Salvatore lead) — la porta e il centro, i cardini cedono.** *Il primo colpo sulla
-> porta arriva come un tuono dentro la pietra, e dopo il terzo nessuno conta
-> più. Il mithral regge e i cardini no. I battenti si piegano verso
-> l'interno, e dalla fessura entra l'odore di sudore e di fumo, e subito
-> dopo le urla. Gli orchi passano a mucchio, a petto nudo, le asce alte, e
-> corrono verso le file come se le file non ci fossero. Dietro gli scudi un
+> porta arriva come un tuono dentro la pietra, e dopo il terzo nessuno li
+> conta più. Il mithral regge, i cardini no. I battenti si piegano verso
+> l'interno, e dalla fessura entrano prima un odore di sudore e di fumo, poi
+> le urla. Gli orchi passano tutti insieme, a petto nudo, le asce alte, e
+> corrono contro la linea dei nani come se non ci fosse. Dietro gli scudi un
 > nano comincia a pregare a voce alta, e un altro gli dice di stare zitto.
 > Che fate?*
 
@@ -563,7 +563,7 @@ carica, sfondatori e cozzo nello stesso round, e gli hobgoblin restano al 5.
 
 | Round | Cosa succede | Il tiro |
 |---|---|---|
-| **3 · La carica** (4, con la barricata) | i 30 orchi entrano dalla porta: 16 sul centro, 7 per ala. Carica: +2 a colpire, poi Ira (A.1) | gli **sfondatori**: 4 dal centro, 2 per ala senza eroe. Se c'è la *palla di fuoco ritardata*, esplode qui: tutti nell'imbuto, Riflessi CD 26 |
+| **3 · La carica** (4, con la barricata) | i 30 orchi entrano dalla porta: 16 sul centro, 7 per ala. Carica: +2 a colpire, poi Ira (A.1) | gli **sfondatori**: 4 dal centro, 2 per ala. Dove c'è un eroe li ha addosso lui, dove non c'è vanno verso l'altare (§0-bis). Se c'è la *palla di fuoco ritardata*, esplode qui: tutti nell'imbuto, Riflessi CD 26 |
 | **4 · Il cozzo** (con la barricata, nello stesso round della carica) | la linea tiene o non tiene; gli orchi non hanno tattica: attaccano il più vicino | si contano i nani persi per lato (§0-bis); il Re, la prova |
 | **fine 4** | gli orchi in piedi oltre la linea arrivano all'altare il round dopo, se nessuno li ferma | |
 
@@ -580,7 +580,7 @@ passano tutti verso l'altare).
 **Vie non combattive.** Nessuna con gli orchi: non trattano. Una via
 c'è comunque: cedere un'ala di proposito, aprire un corridoio e farli
 correre verso l'altare fra due file di balestrieri. Se un eroe lo ordina
-(Intimidire in prova contrapposta contro i suoi nani, che devono fidarsi), gli sfondatori
+(Intimidire in prova contrapposta contro i suoi nani, che devono fidarsi: 1d20 + 5 di DV + 1 di Saggezza, i veterani di `ARC08-01`), gli sfondatori
 dell'ala diventano 4, ma i balestrieri dei due lati tirano su di loro senza
 che arrivino: i nani persi di quell'ala si dimezzano.
 
@@ -602,24 +602,23 @@ che arrivino: i nani persi di quell'ala si dimezzano.
 
 **Quando**: round 5-6. **Durata**: 30 minuti.
 
-> **Read-aloud (Andor lead) — il centro, il fischietto.** *Dopo gli orchi viene un
-> silenzio corto, e nel silenzio un fischietto. Gli hobgoblin entrano al
+> **Read-aloud (Andor lead) — il centro, il fischietto.** *Dopo gli orchi c'è un
+> attimo di silenzio, e nel silenzio un fischietto. Gli hobgoblin entrano al
 > passo, in file di quattro, gli scudi dipinti di rosso e le lance tutte alla
-> stessa altezza. Nessuno urla. Scavalcano i morti senza guardarli e si
-> fermano a venti passi dalle file, dove un orco moribondo si trascina
-> ancora. Il primo della fila lo finisce con la punta della lancia, senza
-> rompere il passo. Il fischietto suona due volte, e le file si aprono in
-> due. Che fate?*
+> stessa altezza. Nessuno urla. Scavalcano i morti senza guardarli. Un orco
+> moribondo si trascina ancora, e il primo della fila lo finisce con la punta
+> della lancia, senza rallentare. A venti passi dai nani si fermano. Il
+> fischietto suona due volte, e le file si aprono in due. Che fate?*
 
 **Quando un eroe va a tenere un'ala** per la prima volta, anche se è già
 successo nella Scena 1 o nella 2, si legge questo:
 
 > **Read-aloud (Andor lead) — le ali.** *Lontano dalla porta la sala si allarga
-> e la linea si fa sottile, pochi scudi piegati all'indietro verso l'altare. Di
-> fianco c'è un terrazzo basso, irto di stalagmiti, dove qualcuno ha posato un
-> fagotto di bende ancora pulite. Un pilastro della volta, largo quanto un carro
-> coi buoi, taglia via metà della vista. La luce dei cristalli cade fredda e
-> uguale dappertutto, tranne lì dietro: dietro il pilastro c'è ombra.*
+> e la linea dei nani si assottiglia: pochi scudi, piegati all'indietro verso
+> l'altare. Di fianco c'è un terrazzo basso, irto di stalagmiti, dove qualcuno
+> ha posato un fagotto di bende ancora pulite. Un pilastro della volta, largo
+> quanto un carro coi buoi, copre metà della sala. La luce dei cristalli cade
+> fredda e uguale dappertutto, ma dietro il pilastro non arriva: lì c'è ombra.*
 
 **Scheda d'entrata — il sergente hobgoblin, il fischietto** *(A.2;
 `Bestiario/mostri/hobgoblin-sergente-cr5.md`)*
@@ -713,9 +712,13 @@ essere portato fuori vivo, e lo dice in Comune.
 > verso la porta, e per un momento nessuno viene avanti. Nella sala resta il
 > fumo delle torce cadute, che sale piano verso i cristalli. I nani contano i
 > morti a mezza voce. Il Re ha smesso di lamentarsi, e chi gli sta accanto
-> non sa se è un buon segno. Dietro l'altare l'acqua del condotto cambia
-> suono, per un attimo, come quando qualcuno ci mette un piede. Poi niente.
-> Che fate?*
+> non sa se sia un buon segno. Dietro l'altare, per un attimo, l'acqua del
+> condotto cambia suono, come se qualcuno ci avesse messo un piede. Poi
+> niente. Che fate?*
+
+Due frasi dipendono da com'è andata: se il sergente è vivo e i venti spingono
+ancora (Scena 3), si salta la prima; se il Re è già guarito, o è morto, si
+salta quella sul Re.
 
 Il box è il segnale. Chi lo dice al tavolo («ascolto l'acqua») tira
 Ascoltare CD 15 (§0-bis); chi sta già alla bocca del condotto lo sente senza tiro.
@@ -723,11 +726,11 @@ Ascoltare CD 15 (§0-bis); chi sta già alla bocca del condotto lo sente senza t
 **Al round 8**, a chi sta su un'ala, si legge questo; a chi ha superato
 l'Osservare, già al round 7:
 
-> **Read-aloud (Salvatore lead) — le ali, le lame.** *Prima arriva l'odore, di
-> pelo bagnato, e nessun rumore. Poi un pezzo dell'ombra dietro il pilastro si
-> stacca dalla pietra: è alto, peloso, stretto in un cuoio annerito, e il ferro
-> che tiene basso è unto e non manda luce. Alza due dita, le piega di lato, e
-> dal buio un'altra mano risponde. Che fate?*
+> **Read-aloud (Salvatore lead) — le ali, le lame.** *Prima arriva un odore di
+> pelo bagnato, senza un rumore. Poi un pezzo dell'ombra dietro il pilastro si
+> stacca dalla pietra: è alto, peloso, stretto in un cuoio annerito. Tiene
+> l'arma bassa, e il ferro unto non manda un riflesso. Alza due dita, le piega
+> di lato, e dal buio un'altra mano risponde. Che fate?*
 
 **Comparse**
 
@@ -744,7 +747,7 @@ i morti, la gente.
 
 | Round | Cosa succede | Il tiro |
 |---|---|---|
-| **7 · L'aggiramento** | 5 bugbear per ala girano intorno ai pilastri ovest (Y11-Y18) ed est (AP11-AP18); i 5 del condotto arrivano alla bocca sud (AH49) | **Osservare** contro il Nascondersi (+17) sulle ali; **Ascoltare** CD 15 sul condotto. Chi supera agisce prima di loro al round 8 |
+| **7 · L'aggiramento** | 5 bugbear per ala girano intorno ai pilastri ovest (Y11-Y18) ed est (AP11-AP18); i 5 del condotto arrivano alla bocca sud (AH49) | **Osservare** contro il Nascondersi (+17) sulle ali: il DM tira una volta per ala, e ogni eroe che è lì tira il suo Osservare, come in `ARC08-DEF-2`, Scena 8; **Ascoltare** CD 15 sul condotto. Chi supera agisce prima di loro al round 8 |
 | **8 · Le lame** | ogni ala senza eroe lascia passare 3 bugbear verso l'altare; con un eroe, l'eroe ne ha 2 addosso. I 5 del condotto salgono dietro l'altare: ad AH30 ci sono 30 m, e al round 9 colpiscono il Re solo se sono già adiacenti (sotto) | furtivo +4d6 su chi è fiancheggiato o colto alla sprovvista; sul Re sulla barella **a ogni colpo** `[CANONE — DM 2026-11-25, card «il Re sulla barella»]` |
 | **9 (sotto la sfera)** | l'ordine della Scena 5: chi è già adiacente al Re agisce, poi la luce, poi nessuno si avvicina più all'altare | **attacco mortale** sul primo colpo, se è un furtivo: Tempra CD 16; sul Re uccide, sui pregen paralizza `[CANONE — DM 2026-10-22]` |
 
@@ -898,8 +901,8 @@ racconta con la riga delle Comparse qui sotto, senza leggere il box della Guida
 (§0-ter). Il ritorno visto dai Rumbling Stones apre la serata dopo (Scena 6).
 
 **Il round 10: le schede.** I giocatori posano le schede dei pregen. È il
-momento in cui sanno: le quattro figure sull'altare sono i loro personaggi.
-Il DM non spiega altro.
+momento in cui sanno: nella sfera stanno arrivando i loro personaggi, che
+compaiono sull'altare al round 11 (Scena 6). Il DM non spiega altro.
 
 **Comparse**
 
@@ -941,7 +944,7 @@ Scena 8; il congegno è del master, per dare un congedo all'eroe]`.
 
 | Eroe | Chi lo chiama | Che cosa fa di solito |
 |---|---|---|
-| Borin | chi l'ha giocato | si mette fra Grimjaw e il Re |
+| Borin | chi l'ha giocato; se lo muoveva il DM, nessuno | si mette fra Grimjaw e il Re |
 | Dara | chi l'ha giocata: Dara ha sempre un giocatore, o la muove il DM come guida `[CANONE — DM 2026-11-30]` | una freccia sulla guardia che copre Grimjaw |
 | Harbek | chi l'ha giocato | una cura su un PG |
 | Nala | chi l'ha giocata | Ispirare Coraggio: +2, e +3 ai nani col Canto di Guerra Nanico (`ARC08-15`) |
@@ -995,13 +998,13 @@ lo dice una Cantitrice. I PG sono sull'altare, a +3 m.
 qui, e si toglie dal box d'arrivo:
 
 > **Read-aloud (Salvatore lead) — la porta, dopo la luce.** *Sulla soglia gli
-> orchi si accalcano uno sull'altro per uscire, e hanno smesso di urlare. Gli
-> hobgoblin arretrano al passo, a scudi alti, senza voltarsi. Fra le file dei
-> nani e la porta il pavimento è pieno di armi lasciate cadere, e un'ascia gira
-> ancora su se stessa, piano. Che fate?*
+> orchi si accalcano uno sull'altro per uscire, e non urlano più. Gli hobgoblin
+> arretrano al passo, a scudi alti, senza voltare le spalle. Fra i nani e la
+> porta il pavimento è pieno di armi abbandonate, e un'ascia gira ancora su se
+> stessa, piano. Che fate?*
 
 Se Dana ha alzato il *muro*, la prima frase diventa: *Dove c'era il varco adesso
-c'è pietra, e gli orchi ci battono contro coi pugni, e hanno smesso di urlare.*
+c'è un muro di pietra: gli orchi ci battono contro coi pugni, e non urlano più.*
 
 **Comparse**
 
@@ -1125,17 +1128,17 @@ trova scoperto (Scena 7, chi Grimjaw cerca per primo).
 | **Grimjaw fuggito ferito** | Grimjaw e 10 guardie nere | **97** (122 × 0,8, troncato), il 20% in meno `[CANONE — DM 2026-11-04, P16]` (`ARC08-10` §5.5) |
 | **Grimjaw abbattuto** nell'assedio | **il capitano hobgoblin**, GS 8, e 10 guardie; esce al suo turno del round 13 `[CANONE — DM 2026-11-26, card «Chi entra al posto di Grimjaw abbattuto»]` | il capitano 52 (A.6). Grimjaw torna al finale, debole `[CANONE — DM 2026-11-27]`: se era inabile o morente, GS 15 e **97** pf; se era morto ed è rianimato, GS 14 e **113** pf, Presenza CD 18 (`ARC08-DEF-2` §0-bis, «I bonus»). L'orda porta −3 al morale, che al finale, con Grimjaw di nuovo in campo, scende a −1 (`ARC08-DEF-2` §7, «La tabella dei bonus») |
 
-> **Read-aloud (Casa di Davide lead) — dalla porta all'altare, il corno.** *Dal tunnel arriva un
-> corno, lungo, e i nemici in fuga si fermano ad ascoltarlo. Poi passi
-> pesanti, tutti insieme. La luce della sala arriva fino alla soglia e si
-> ferma su un'armatura nera. Dietro vengono dieci guardie, le asce bipenni
-> sulla spalla. Il capo entra per primo e si copre gli occhi col braccio, e
-> per la prima volta in tre giorni il suo passo si spezza. Quando abbassa il
-> braccio cerca l'altare, e trova chi ci sta sopra. Che fate?*
+> **Read-aloud (Casa di Davide lead) — dalla porta all'altare, il corno.** *Dal tunnel arriva il
+> suono di un corno, lungo, e i nemici in fuga si fermano ad ascoltarlo. Poi
+> passi pesanti, tutti insieme. La luce della sala arriva fino alla soglia e si
+> ferma su un'armatura nera. Dietro vengono dieci guardie, le asce bipenni in
+> spalla. Il capo entra per primo, si copre gli occhi col braccio, e per la
+> prima volta in tre giorni perde il passo. Quando abbassa il braccio cerca
+> l'altare con gli occhi, e vede chi c'è sopra. Che fate?*
 
 Se entra il capitano, l'ultima frase cambia: *Quando abbassa il braccio
-guarda l'altare, poi guarda la porta dietro di sé, e alza la mano per
-fermare i suoi.* Il capitano non viene a vincere: viene a portare via
+guarda l'altare, poi la porta da cui è entrato, e alza la mano per fermare i
+suoi.* Il capitano non viene a vincere: viene a portare via
 quelli che restano.
 
 **Scheda d'entrata — Grimjaw, il signore della guerra della Mano Rossa**
@@ -1173,8 +1176,8 @@ riguarda i PG: vuole tornare al campo con qualcosa da mostrare.
 | **15+** | sotto 61 ripiega dietro due guardie e beve una *cura ferite gravi*; sotto 30 si ritira per il tunnel, e le guardie coprono la ritirata finché ne restano due | immuni alla paura finché Grimjaw vive; senza di lui, si ritirano combattendo | — |
 
 **Se volano, se spariscono, se tacciono.** Le guardie e Grimjaw non hanno
-armi da tiro se non l'arco di Grimjaw (+15/+10/+5): chi vola sopra la
-volta di 40 m resta fuori dalla mischia, e Grimjaw lo cerca con l'arco
+armi da tiro se non l'arco di Grimjaw (+15/+10/+5): chi vola alto,
+sotto la volta a 40 m, resta fuori dalla mischia, e Grimjaw lo cerca con l'arco
 solo dopo il round 13. Un PG invisibile non lo vede nessuno: la luce
 piena non rivela gli invisibili, e la scurovisione nemmeno; Grimjaw ha
 Ascoltare −1. Il silenzio non serve: la guardia entra comunque, e il corno
@@ -1255,12 +1258,12 @@ liberata]`.
 
 > **Read-aloud (Casa di Davide lead) — il Cuore della Montagna, la caverna liberata.** *Quando
 > l'ultimo nemico sparisce nel tunnel, nella sala resta il rumore
-> dell'acqua. I nani non esultano. Si guardano intorno, contano, si
+> dell'acqua. I nani non esultano. Si guardano intorno, si contano, si
 > appoggiano gli uni agli altri. Uno raccoglie un elmo che non è il suo e lo
 > pulisce con la manica. Sull'altare la luce dei cristalli si è fatta calda,
 > e i rubini dei dieci re sono ancora accesi. Molto in alto, sopra la volta,
-> la montagna trema: un colpo, e poi un altro, di qualcosa di enorme che
-> cammina sui bastioni.*
+> la montagna trema: un colpo, poi un altro. Qualcosa di enorme cammina sui
+> bastioni.*
 
 **Il passaggio di consegne.** Si gioca come in `ARC07-DEF-5`, Scena 3, «Il
 passaggio di consegne»: Re Thorek indica in alto e lo dice lui, «SOPRA»; la
@@ -1440,7 +1443,7 @@ qui c'è quello che si tira stasera. Se cambiano, cambiano lì.
 
 **A.1 · Orco berserk** (×30) · `Bestiario/mostri/orco-berserk-barbaro2-cr2.md` · GS 2 · CA 15 · pf **23** · grande ascia +7 (1d12+6, ×3) · Ira: CA 13, pf 27, +9 (1d12+9) · carica +2 a colpire · velocità 12 m · Vol +0 · scurovisione, sensibilità alla luce (`ARC08-DEF-2`, A.9). Tutti e trenta: **EL 11,8**.
 
-**A.2 · Hobgoblin** (×20) · `Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md` · GS 2 · CA 19, contatto 11, colto alla sprovvista 18 · pf **23** · Temp +6, Rifl +3, Vol +1 · *spada lunga perfetta* +6 (1d8+1, 19-20) · formazione: +2 CA, +2 fiancheggiando (Guida, 3A). **Il sergente** · `Bestiario/mostri/hobgoblin-sergente-cr5.md` · GS 5 · CA 21 · pf **37** · *spada lunga perfetta* +9 (1d8+4) · arco lungo +6 · comando: +1 di morale agli hobgoblin entro 3 m (la scheda del Bestiario è marcata «inferred»). Venti e il sergente: **EL 11,0**.
+**A.2 · Hobgoblin** (×20) · `Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md` · GS 2 · CA 19, contatto 11, colto alla sprovvista 18 · pf **23** · Temp +6, Rifl +3, Vol +1 · *spada lunga perfetta* +6 (1d8+1, 19-20) · arco lungo composito +4 (1d8+1, ×3) · formazione: +2 CA, +2 fiancheggiando (Guida, 3A). **Il sergente** · `Bestiario/mostri/hobgoblin-sergente-cr5.md` · GS 5 · CA 21 · pf **37** · *spada lunga perfetta* +9 (1d8+4) · arco lungo +6 · comando: +1 di morale agli hobgoblin entro 3 m (la scheda del Bestiario è marcata «inferred»). Venti e il sergente: **EL 11,0**.
 
 **A.3 · Bugbear assassino** (×15) · come `ARC08-DEF-2`, A.7: GS 9 · CA 20 · pf **58** · Rifl +13, Vol +2 · *morning star perfetta* +11 (1d8+3) · furtivo +4d6 · attacco mortale Tempra **CD 16** · Nascondersi +17, Muoversi Silenziosamente +21 · *foschia occultante* 2/giorno · se è scoperto prima del colpo, o se cade metà della squadra, sparisce nei tunnel; dopo l'Apparizione cerca la fuga (Bestiario, «Morale»). Nove: **EL 15,3**; quindici: 16,8.
 
