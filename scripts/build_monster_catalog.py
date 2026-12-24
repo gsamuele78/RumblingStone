@@ -535,6 +535,9 @@ def scan_directory(root):
             'piano-revisione',
             'timeline',
             'consequenze', 'conseguenze', 'esiti',
+            # I fogli dei giocatori riportano il GS dei pregen: non sono la
+            # fonte di uno statblocco, e il loro titolo entrava come mostro.
+            'handouts-giocatore',
         ]
         if any(b in rel_lower for b in BLOCK_SUBSTR):
             continue
