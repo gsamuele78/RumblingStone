@@ -4046,9 +4046,6 @@ che l'incontro ha appena scelto.
 - **Chi vuole cosa**: i nani antichi vogliono contare chi manca e chiudere il rito; Thorik può parlare con l'ascia, la Corona tace perché non è ancora intera.
 - **Come finisce**: nella voce che l'esito ha scelto (la tabella qui sopra); si passa alla forgia, al vento caldo e alla voce di Moradin (Scena 13).
 
-![Re Thorek I, il re di una fortezza giovane](Immagini/ritratti/re-thorek-i.jpg)
-
-
 #### La scena, i primi tre momenti
 
 > ✏️ *Da dove viene il Rubino `[CANONE — DM, D6]`: **nessuno lo porta**. Appare
@@ -4253,8 +4250,6 @@ due»), e la pietra entra solo al Rituale della Scena 12.*
 - **Succede**: il Rubino porta i quattro avanti di mille anni e il suo ultimo fuoco si divide in sei gemme; ognuno ne prende una e il suo spirito entra nel corpo di uno dei sei nani di Hammerfist.
 - **Chi vuole cosa**: i giocatori scelgono una gemma, cioè un pregen; Artemis, che non è un nano, tira Tempra CD 20 alla partenza e si porta addosso il pegno del salto.
 - **Come finisce**: ognuno ha in mano scheda e carta del suo nano; il DM dice solo che Artemis è stanco, e la serata si ferma qui.
-
-![Il portale del Tempo](Immagini/tavola-portale-del-tempo.jpg)
 
 `[CANONE — DM 2026-11-30, serata del duello]` Il Rubino porta i quattro avanti
 di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
