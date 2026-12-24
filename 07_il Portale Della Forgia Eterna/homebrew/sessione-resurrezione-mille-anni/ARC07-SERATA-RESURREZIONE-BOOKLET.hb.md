@@ -3587,14 +3587,12 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 > **Una sessione-leggenda a montaggio**, con **un solo scontro tattico** (il
 > duello con Skullcrusher). Il viaggio è a **1.000 anni prima, ≈372 DR**.
->
 > **Quando si gioca**: **dopo** la resurrezione di Hella (cap. IV):
 > il party è di **4 PG** (Hella tornata), **APL 13 pieno**. Alla vittoria il
 > **Rubino** compare sulla Corona (rito, Scena 12); si accende dopo la forgia,
 > il vento e la voce di Moradin (Scena 13) e riporta i PG al 1372 col salto
 > (Scena 13-bis). Dopo le tre serate coi pregen, **«Il Ritorno a Hammerfist»** (raccordo al
 > Cuore della Montagna).
->
 > **Da dove riparte il gruppo di oggi**: dalla
 > notte del 372, con **3 tacche segnate** (§4, «Dove si riprende»). Consiglio e
 > giro della fortezza sono giocati; della Scena 5 restano solo le scelte della
@@ -3602,7 +3600,6 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > portale del Tempo); il **Rubino compare sulla Corona SOLO alla vittoria antica**
 > (rito, Scena 12) e **si accende** solo nella Scena 13, dopo la forgia e il
 > vento.
->
 
 ---
 
@@ -4010,7 +4007,6 @@ arriva solo con una torre d'assedio. Sul fronte sud la cima delle mura sta
 > colori si rovesciano, e vi passano davanti vite intere di nani: nascono,
 > battono il ferro, invecchiano, in un tempo più corto di un respiro. Poi torna
 > il peso, e con il peso il freddo. Le ferite non ci sono più.*
->
 > *Siete in piedi in un bosco. Gli alberi sono vecchi, le radici grosse come un
 > uomo sdraiato, e l'aria sa di foglie marce e di fumo lontano. Il sole è già
 > dietro il crinale. Uno di voi ha le ginocchia bagnate e non si ricorda di
@@ -6015,7 +6011,6 @@ Balvar è morto da mille anni comunque vada. Ma:
 > dal seggio, e i teschi inchiodati sbattono fra loro come nacchere. Non grida
 > subito. Prima gira la testa, e la pietra nera dove dovrebbe esserci l'occhio
 > si ferma sul più vicino di voi. Poi l'ascia scende dalla spalla.*
->
 > **Che fate?**
 
 **Il round di sorpresa.** I PG che nessuno ha visto, invisibili o nascosti, hanno il **round di sorpresa**, cioè
@@ -6508,7 +6503,6 @@ L'artefatto che stringe al petto è in **Appendice B**.
 
 > **Il percorso dell'atto.** Dal primo ariete al ritorno. Le mura, il drago che
 > cala sul cortile, il rito all'incudine, la luce del Rubino.
->
 > 🛑 **Dove si ferma una serata**: per chi gioca l'arco da capo, la prima serata si ferma al primo box della Scena 10,
 > e il resto dell'atto è della sessione dopo. Un gruppo che riprende a metà
 > si ferma dove dice la regia della sua serata, sul suo ramo di gruppo.
@@ -6542,7 +6536,6 @@ caricano il fianco dell'orda mentre il primo ariete arriva (Scena 5).
 > nelle mani e riprende l'ascia senza dire niente; quello dopo di lui ha la
 > barba incastrata nella cinghia dell'elmo, e non ha il tempo di liberarla. In
 > basso, le scale salgono.*
->
 > **Che fate?**
 
 **Dove sale l'assalto**. Dal camminamento la
@@ -6566,7 +6559,6 @@ Poi, quando le prime scale arrivano in cima, arriva il capitano delle mura.
 > urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha
 > lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un
 > altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi.*
->
 > **Che fate?**
 
 **Le tre vie, e nessuna è quella giusta.** La prova è **collettiva**: il party
@@ -6781,10 +6773,8 @@ rovesciati, con la stessa prova.
 > tira indietro, e le braci della forgia si piegano tutte nella stessa
 > direzione. Un nano vicino a voi lascia
 > cadere lo scudo e non si china a raccoglierlo.*
->
 > *Dove il drago passa basso, la pietra fuma. L'acido gli cola dalle fauci chiuse e si mangia il selciato come acqua
 > nella neve.*
->
 > **Che fate?**
 
 🎚️ **Se e solo se Thorik tiene Aegis Fang in mano**, un secondo box, corto, e
@@ -6834,7 +6824,6 @@ I numeri di ogni riga sono nella tabella «La tattica, round per round» di A.5.
 
 #### 🎬 La regia dei primi due round — una battuta per attore
 
->
 > **Non sono numeri nuovi.** CD e danni restano quelli dell'Appendice A. Qui c'è solo
 > **cosa leggere, quando**, e sono sei secondi a testa.
 
@@ -6860,7 +6849,6 @@ accorcia, il primo passo indietro che il drago fa senza volerlo.
 > **Round 1 — apertura da leggere.** *L'ombra passa sul cortile prima del
 > rumore. Quando il rumore arriva, è un grido solo, da ottocento nani che hanno
 > smesso di combattere per guardare in alto.*
->
 > **Che fate?**
 
 ⚠️ **Dal round 3 si smette.** La regia serve a far **atterrare** l'inizio; se la
@@ -7096,7 +7084,6 @@ quello che cambia davvero.
   Aegis Fang lo ha imparato all'affresco A7 contro Fauci di Palude, e contro
   il suo capostipite tace. Contro Skullcrusher l'ascia ha la *Dragondoom* e
   basta: il +2, i 3d6, il critico ×4 e lo *Scosso* tornano contro Fauci, nel
-  1372.
 - **La Cintura di Tordek RIFIUTA di attivarsi** qui (*«il vero scontro appartiene
   al futuro»*): coerenza col 1372, non nerf. È voluto — Tordek vince senza.
 - **Sviluppi.** Comunque finisca (ucciso/ferito/fuggito), il sangue di
@@ -7324,11 +7311,9 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 
 > **Regia: che cos'è.** Questo viaggio è il quarto rituale della Corona, l'Assedio
 > della Forgia Eterna: **qui si sblocca il Rubino**; la **Corona +3** e la **Senzienza** arrivano **dopo che il Rubino è stato speso**, cioè all'arrivo nel 1372 («Il Ritorno a Hammerfist» §3).
->
 > ⏱️ **Quando**: **dopo il combattimento**, sull'esito
 > dell'incontro. Non è una prova sotto pressione ed è **senza ulteriori costi** —
 > il prezzo di questo arco Thorik lo ha già versato altrove.
->
 > 🧭 **Dal drago alla forgia**. Quando il drago cade o fugge, il duello è
 > finito ma l'orda resta al suo posto, senza sprone. Si gioca il rito: il Rubino
 > compare sulla Corona di Thorik (Momento 1), la Corona tace, Aegis Fang si
@@ -7781,7 +7766,6 @@ della Corona.
 > come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Artemis, se ha fallito la
 > Tempra del pegno, sale al 14° con il livello negativo addosso: livello
 > effettivo 13 fino all'alba (Scena 13-bis). Le parti giocate non si ritoccano.
->
 > 
 
 ⚠️ **Il conto SRD è più basso.** La tabella dei PX della DMG dà il totale

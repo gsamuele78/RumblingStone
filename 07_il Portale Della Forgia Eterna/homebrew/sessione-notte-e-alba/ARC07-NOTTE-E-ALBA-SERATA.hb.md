@@ -4406,10 +4406,8 @@ rovesciati, con la stessa prova.
 > tira indietro, e le braci della forgia si piegano tutte nella stessa
 > direzione. Un nano vicino a voi lascia
 > cadere lo scudo e non si china a raccoglierlo.*
->
 > *Dove il drago passa basso, la pietra fuma. L'acido gli cola dalle fauci chiuse e si mangia il selciato come acqua
 > nella neve.*
->
 > **Che fate?**
 
 🎚️ **Se e solo se Thorik tiene Aegis Fang in mano**, un secondo box, corto, e
@@ -4459,7 +4457,6 @@ I numeri di ogni riga sono nella tabella «La tattica, round per round» di A.5.
 
 #### 🎬 La regia dei primi due round — una battuta per attore
 
->
 > **Non sono numeri nuovi.** CD e danni restano quelli dell'Appendice A. Qui c'è solo
 > **cosa leggere, quando**, e sono sei secondi a testa.
 
@@ -4485,7 +4482,6 @@ accorcia, il primo passo indietro che il drago fa senza volerlo.
 > **Round 1 — apertura da leggere.** *L'ombra passa sul cortile prima del
 > rumore. Quando il rumore arriva, è un grido solo, da ottocento nani che hanno
 > smesso di combattere per guardare in alto.*
->
 > **Che fate?**
 
 ⚠️ **Dal round 3 si smette.** La regia serve a far **atterrare** l'inizio; se la
@@ -4721,7 +4717,6 @@ quello che cambia davvero.
   Aegis Fang lo ha imparato all'affresco A7 contro Fauci di Palude, e contro
   il suo capostipite tace. Contro Skullcrusher l'ascia ha la *Dragondoom* e
   basta: il +2, i 3d6, il critico ×4 e lo *Scosso* tornano contro Fauci, nel
-  1372.
 - **La Cintura di Tordek RIFIUTA di attivarsi** qui (*«il vero scontro appartiene
   al futuro»*): coerenza col 1372, non nerf. È voluto — Tordek vince senza.
 - **Sviluppi.** Comunque finisca (ucciso/ferito/fuggito), il sangue di
