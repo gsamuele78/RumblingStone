@@ -647,7 +647,8 @@ duello è lo stesso.
 scappi, è abbattuto e non torna più. In tutti e due i casi il morale sale di 2.
 Se cadete o vi ritirate, resta dov'è.»*
 
-Poi dite quanto è duro. Le cifre sono volte su cento, dalle prove simulate di
+La tabella è per voi. Non dite ai giocatori chi mandare né quanto è duro il nemico (DM,
+2026-12-09): il pericolo lo mostrate in quello che i personaggi vedono. Le cifre sono volte su cento, dalle prove simulate di
 `ARC08-DEF-2` (§0-bis e Scena 4). «Vinto» somma fuga e abbattimento.
 
 | Chi va | Gorthak: vinto | un eroe a terra | Grimjaw: vinto | un eroe a terra |
@@ -659,7 +660,7 @@ Poi dite quanto è duro. Le cifre sono volte su cento, dalle prove simulate di
 | **Yrsa, poi Borin**, se un giocatore ha Borin | 99 | 19 | 76 | 68 |
 
 Yrsa e Dara insieme contro Gorthak non sono nella tabella, ma Dara da sola lo
-caccia già sempre. Per il vostro gruppo Grimjaw è troppo forte, e dovete dirlo. Il Giorno 2 c'è
+caccia già sempre. Per il vostro gruppo Grimjaw è troppo forte: fatelo vedere nel mondo, prima che scelgano. Il Giorno 2 c'è
 un'altra via: se entro la fine del round 2 nessuno lo sfida, lo ricaccia il Re.
 Le prove non contano gli incantesimi di Harbek e Nala, che al tavolo aiutano.
 

@@ -349,7 +349,8 @@ Le prime tre valgono per tutti, anche per il capitano.
 
 - **Il canale gelato** (sulla mappa «ghiaccio») taglia il campo da parte a parte: entrare in un suo quadretto conta
   due, e non si può caricare attraversandolo.
-- **La pedana**, quella dove i carri si fermano a scaricare: salirci conta due, e da lassù si ha **+2**
+- **La pedana**, quella dove i carri si fermano a scaricare: salirci costa due quadretti del vostro movimento invece
+  di uno, e se non vi bastano ci arrivate il turno dopo. Da lassù si ha **+2**
   a ogni attacco contro chi sta sotto.
 - **Il carico appeso**, quattro sacchi in una rete, tenuti su da una fune legata a un palo: chi è
   accanto al palo può mollarla, **una volta** in tutto il duello, e il carico cade sui

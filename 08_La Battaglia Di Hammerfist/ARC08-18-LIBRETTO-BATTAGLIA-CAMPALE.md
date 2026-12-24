@@ -316,7 +316,7 @@ A ogni round il tuo eroe fa **una** di queste cose. Se risponde a un'urgenza
   ricomincia da capo: puoi comandare nell'ultimo round e nel primo del giorno
   dopo.
 - **Incantesimo.** L'eroe spende un incantesimo di 3° livello o più, oppure un
-  uso del canto da bardo. Borin, il guerriero, Dara, la ranger, e Yrsa, la
+  uso del canto da bardo (Nala ne ha 8 al giorno). Borin, il guerriero, Dara, la ranger, e Yrsa, la
   portastendardo, non hanno né l'uno né l'altro, e non possono scegliere questo
   gesto. Ogni incantesimo ha il suo effetto scritto
   sulla carta dei poteri, e gli effetti sono di tre tipi.

@@ -1188,7 +1188,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 - [ ] **R-368** Il booklet del DM della campale (ARC08-19 e ciò che gli sta intorno)
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
   - Resp: `autore-master` con `regolista`, `custode-canone` e `lettore-a-freddo` · Dip: R-264, R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
-  - Avanzamento 24/12: non scritto; ARC08-19 ha solo le aggiunte di questa serie; gli appunti su chi muove chi sono fuori dal repo.
+  - Avanzamento 24/12: ARC08-19 ha chi muove chi, urgenze, comandanti e pause; un lettore simulato l'ha provato. Domanda al DM, dopo il 6/1: il presagio di Dara toglie agli orchi il +1 AU e il −2 DU al primo round? Consigliata: sì, tutti e due.
   - Chiusura: il DM ha un documento unico per arbitrare, con chi muove chi, urgenze, posture, comandanti e pause, e le frasi dell'arco che contraddicono il libretto sono allineate (DEF-1 sulla consegna del libretto, ARC08-19 sul sorvolo, DEF-2 su Dara).
   - Misura: `python3 scripts/validate_modules.py` e la lettura di Jfs, non verificabile da comando.
   - Criteri:
