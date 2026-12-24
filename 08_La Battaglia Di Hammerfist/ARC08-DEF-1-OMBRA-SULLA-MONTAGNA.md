@@ -56,7 +56,7 @@
 | §2 | Hammerfist in tre giorni | Atlante: le zone della fortezza nel 1372, chi si trova dove |
 | §3 | Giorno −4 e Giorno −3, mattina | Scene 1-4: l'apertura, la notte prima, il rapporto, la ricognizione (1A) |
 | §4 | Giorno −3, sera, e Giorno −2 | Scene 5-6: il Consiglio di guerra (1B-1), la Preparazione delle difese (1B-2) |
-| §5 | Il libretto, a pezzi | cosa si spiega stasera e quando (come il libretto §12) |
+| §5 | Il libretto, a pezzi | cosa si spiega stasera e quando (come il «Libretto» §12) |
 | §6 | Giorno −1 | Scene 7-9: il drago (1C), l'avanguardia (1D), i presagi (1E) |
 | §7 | La notte dei fuochi e i risultati | Scena 10: il box di chiusura, la scheda, la tabella delle leve |
 | §8 | Contingenze & fallimento | «se i pregen fanno X», cosa costa ogni fallimento |
@@ -64,7 +64,7 @@
 | §10 | Avanzamento | Budget PX (zero) e tesoro |
 | §11 | Handout & Asset | cosa dare, cosa mostrare, cosa suonare |
 | App. A | Statistiche | la pattuglia, gli scout, il sergente, Fauci in una riga, i pregen |
-| App. B | Mappe | 1D Il pendio (nuova); 1A-1, 1A-2, 1A-3 in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` |
+| App. B | Mappe | 1D Il pendio (nuova); 1A-1, 1A-2, 1A-3 <!-- apparato -->in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`<!-- /apparato --> |
 
 ---
 
@@ -115,11 +115,11 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 - Le **sei schede** con le **carte dei poteri** (Handout 1-4b e 1-4b bis):
   i giocatori le hanno già, scelte con le gemme la sera del duello; le altre
   due restano al DM con i loro eroi. L'**Handout 0**, in apertura.
-- Il **libretto** (`ARC08-18`), che si spiega a pezzi: stasera §1, §3, §4,
-  Combattere e Comandare del §5, la tacca del §7 e il §13 (libretto §12 e §5
-  di questo master). Il mazzo, le carte e la ferocia sono del DM (`ARC08-19` §4).
+- Il **libretto** (`ARC08-18`), che si spiega a pezzi: stasera i paragrafi 1, 3
+  e 4, Combattere e Comandare del 5, la tacca del 7 e il 13. L'ordine è al §5 di
+  questo master, ripreso dal «Libretto» §12. Il mazzo, le carte e la ferocia sono del DM (`ARC08-19` §4).
 - **Quattro d20 rossi e quattro bianchi**; il **foglio dei reparti**
-  (libretto §14), una riga a testa; il **tracciatore dell'avanguardia**
+  («Libretto» §14), una riga a testa; il **tracciatore dell'avanguardia**
   (`ARC08-19` §2), a matita.
 - Le mappe **1A-1**, **1A-2** e **1A-3** (`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`)
   e la mappa **1D** del pendio (Appendice B e lo stesso file).
@@ -145,7 +145,7 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 | 6 · La Preparazione (1B-2) | 20-30' | un'azione a testa invece di due |
 | pausa | 10' | |
 | 7 · Il drago (1C) | 10-15' | le tre opzioni diventano una domanda: «lo attaccate?» |
-| il libretto, il pezzo della scaramuccia (§5) | 10-15' | il primo round si gioca piano, e l'esempio del §10 non si legge |
+| il libretto, il pezzo della scaramuccia (§5) | 10-15' | il primo round si gioca piano, e l'esempio del «Libretto» §10 non si legge |
 | 8 · L'avanguardia (1D) | 30-40', più 15' se qualcuno sfida il sergente | il corno al round 4 invece che al 5 |
 | 9 · I presagi (1E) | 10' | il box, e un presagio solo |
 | 10 · La notte dei fuochi e i risultati | 5' | niente: la scheda si compila comunque |
@@ -244,15 +244,15 @@ punto intero)», e «tutti e due insieme **10** circa». Il conto coi worg dà
 >   «più dura» della tabella round per round, e il colpo che lo uccide deve
 >   portarlo sotto zero da sopra i 31 pf, non da sopra i 25.
 > - Appendice B, MAPPA 1D: la scorta sono i due veterani.
-> - A.4-bis porta il Benchmark e la riga `Boost log:`, che sta anche in
->   `Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`.
+> <!-- apparato -->- A.4-bis porta il Benchmark e la riga `Boost log:`, che sta anche in
+>   `Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`.<!-- /apparato -->
 >
 > La base: archetipo semplice Avanzato di PF1e sul sergente di A.4, ⚠️ non
-> SRD 3.5, con la CA ricostruita a 23, contatto 12, sprovvista 22
+> SRD 3.5, con la CA ricostruita a 23, contatto 12, sprovvista 22<!-- apparato -->
 > (ADR-0118); i veterani da
 > `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md`; prove simulate in
-> `plans/esperimenti/scontri-epici-pregen-2026-11-25/`. Scartato: le regole
-> rapide, «+4 alla CA», che davano 25, 16 e 24.
+> `plans/esperimenti/scontri-epici-pregen-2026-11-25/`<!-- /apparato -->. <!-- storico -->Scartato: le regole
+> rapide, «+4 alla CA», che davano 25, 16 e 24.<!-- /storico -->
 
 ### I numeri dell'avanguardia (Scena 8)
 
@@ -351,7 +351,7 @@ numerazione della prima stesura, per chi legge un file d'archivio.
 ### 🎭 NALA CANTAPIETRE — la barda che sa tutto di tutti (Game of Thrones lead)
 - Parla orchesco e goblin: dietro una roccia, a 9 m dagli scout, capisce gli
   ordini (Scena 4). È lei che sa cosa farà l'avanguardia prima che salga.
-- Sul pendio ha l'inganno (libretto §13): un'*immagine silenziosa* che fa
+- Sul pendio ha l'inganno («Libretto» §13): un'*immagine silenziosa* che fa
   saltare un round a un reparto nemico. Nel Consiglio la sua Diplomazia +23
   sposta i reparti; fra le truppe alza il morale.
 
@@ -403,8 +403,7 @@ dose di polvere di diamante a chi la chiede per i feriti).
 I box sono nelle **Scene 2, 7 e 9**.
 
 **Dati per il DM (non da leggere).** La cinta esterna a 12 m, i bastioni a
-15 m, le torri Ovest ed Est a 20 m (`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`,
-VISTA 3). Le baliste sono sulle torri. Dal camminamento la valle si vede fino
+15 m, le torri Ovest ed Est a 20 m (MAPPA 2A, VISTA 3<!-- apparato -->, in `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->). Le baliste sono sulle torri. Dal camminamento la valle si vede fino
 all'orizzonte, ma a molte miglia l'orda è polvere e fuochi: la composizione
 la vede solo Dara, dal torrione (Scena 4).
 
@@ -422,14 +421,14 @@ alta 3 m. Sopra l'arco c'è la targa di bronzo che il re incise mille anni fa,
 nera di fumo: le lettere non si leggono più, ma il Re le sa a memoria
 (`ARC08-17-BANCO-HAMMERFIST-1372.md`). I pregen non ne conoscono il senso, e
 il box non lo spiega. La porta antica è la Porta Interna
-`[CANONE — DM 2026-10-21]` (`plans/esperimenti/a3-arc08/ZONE-HAMMERFIST-372-1372.md`, riga 7).
+`[CANONE — DM 2026-10-21]`<!-- apparato --> (`plans/esperimenti/a3-arc08/ZONE-HAMMERFIST-372-1372.md`, riga 7)<!-- /apparato -->.
 
 ### ZONA 3 — Il cortile interno e la statua del Re Antenato
 
 Il box è nella **Scena 6**; la statua torna nella **Scena 10**.
 
 **Dati per il DM.** 90 × 30 m, fra la Porta Interna e la montagna
-(`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`, righe 21-40). Al nord, contro
+(MAPPA 2A, righe 21-40<!-- apparato -->, in `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->). Al nord, contro
 la roccia, la statua del Re Antenato, il nonno di Thorek I: 4 m di pietra
 grigia, annerita. Dietro la base c'è il tunnel di fuga, che i pregen
 conoscono di nome e nessuno ha mai aperto: si apre il Giorno 3, non stasera.
@@ -478,7 +477,7 @@ Si comincia con i giocatori, non coi personaggi. Un minuto in chiaro:
 3. Le **schede** e le **carte dei poteri** i giocatori le hanno già: le ha
    date la gemma. Le due schede rimaste restano al DM.
 4. **Chi non vuole un pregen lo dice adesso.** Non si obbliga nessuno: ha due
-   posti (libretto §9). Il **capitano**: nella ricognizione guida due
+   posti («Libretto» §9). Il **capitano**: nella ricognizione guida due
    esploratori nani di scorta, con prove di gruppo a **+8** e nessuna scheda;
    sull'avanguardia guida una squadra di veterani in più, senza eroe, che
    scava e non combatte. L'**orda**: nella ricognizione tira Osservare e
@@ -560,7 +559,7 @@ come un re che ha già deciso.
 > di bronzo nera di fumo, così nera che le lettere sono solo ombre. Qualcuno
 > l'ha lucidata in un angolo, una volta, e ha smesso.*
 
-**Scheda d'entrata — Re Thorek Hammerfist, il re di Hammerfist** *(statistiche: `ARC08-01`, PNG alleati; `Bestiario/png/Re_Thorek_Hammerfist.md`)*
+**Scheda d'entrata — Re Thorek Hammerfist, il re di Hammerfist** *(statistiche: `ARC08-01`, PNG alleati<!-- apparato -->; `Bestiario/png/Re_Thorek_Hammerfist.md`<!-- /apparato -->)*
 
 | | |
 |---|---|
@@ -639,7 +638,7 @@ contrapposte le tira il DM, o il giocatore dell'orda se c'è.
 
 #### Fase 1 — Il sentiero (MAPPA 1A-1)
 
-> 🗺️ `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 REVISED: 20 ×
+> 🗺️ <!-- apparato -->`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → <!-- /apparato -->MAPPA 1A-1 REVISED: 20 ×
 > 100 quadretti da 1,5 m. I pregen partono dalla riga 99, la pattuglia fa
 > avanti e indietro sul sentiero fra le righe 50 e 95, un giro ogni cinque
 > minuti. Le rocce 1-7 sono i ripari.
@@ -712,8 +711,8 @@ round (la ragione è al §0-bis).
   danno la distanza: fra la pattuglia e gli scout ci sono **90 m**
   `[CANONE — DM 2026-11-25, card «pattuglia e scout»]`, e lì l'Ascoltare
   degli scout va contro CD 20; con +3 (A.3) sentono con 17 o più, una volta
-  su cinque. Il tiro unico è una scelta del modulo, che il DM ha tenuto
-  sulla stessa card, ⚠️ non SRD: nell'SRD ognuno tira il suo Ascoltare. Coi tiri uno per uno
+  su cinque. Il tiro unico è una scelta del modulo<!-- apparato -->, che il DM ha tenuto
+  sulla stessa card<!-- /apparato -->, ⚠️ non SRD: nell'SRD ognuno tira il suo Ascoltare. Coi tiri uno per uno
   ascoltano in tre, le due guardie di ronda (+3) e il sergente al fuoco
   (+1), perché chi dorme tira a −10 e non arriva a 20: almeno uno sente
   quattro volte su dieci (42 su cento: le guardie sentono con 17 o più, il
@@ -738,7 +737,7 @@ Il primo a vederli, se li vede:
 
 #### Fase 2 — Il torrione (MAPPA 1A-2)
 
-> 🗺️ `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-2 REVISED: 40 ×
+> 🗺️ <!-- apparato -->`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → <!-- /apparato -->MAPPA 1A-2 REVISED: 40 ×
 > 40 quadretti da 1,5 m. Il torrione occupa le colonne N-Q, righe 10-13, alto
 > 18 m. Gli scout sono a sud-est: il sergente sveglio al fuoco, due guardie
 > che girano, sette che dormono in tre tende. I pregen arrivano dalla riga 37.
@@ -815,7 +814,7 @@ dorme mai». È la leva contro Gorthak (§7).
 
 #### Fase 3 — La vista sul campo (MAPPA 1A-3)
 
-> 🗺️ `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED, vista
+> 🗺️ <!-- apparato -->`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → <!-- /apparato -->MAPPA 1A-3 REVISED, vista
 > strategica a 3 m per quadretto, con la tabella delle forze. È una mappa da
 > guardare, non da giocare.
 
@@ -875,7 +874,7 @@ al Cancello, segnato dagli zoccoli dei worg: è da lì che salirà
 l'avanguardia. Non serve una prova, e non dà una leva: dice ai giocatori dove
 scaveranno.
 
-**Scheda d'entrata — Grimjaw, il generale della Mano Rossa** *(statistiche: `ARC08-01`, PNG nemici; `Bestiario/villain/Generale_Grimjaw.md`. CA 27, 122 pf `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`)*
+**Scheda d'entrata — Grimjaw, il generale della Mano Rossa** *(statistiche: `ARC08-01`, PNG nemici<!-- apparato -->; `Bestiario/villain/Generale_Grimjaw.md`<!-- /apparato -->. CA 27, 122 pf `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`)*
 
 | | |
 |---|---|
@@ -885,7 +884,7 @@ scaveranno.
 | **Sa** | che i nani lo stanno guardando: lo sa sempre |
 | **Teme** | niente che i pregen possano vedere |
 
-**Scheda d'entrata — Gorthak il Trifronte, l'ettin del Cancello** *(statistiche: `ARC08-01`, PNG nemici; `Bestiario/villain/Gorthak_il_Trifronte.md`. CA 25, 202 pf, fugge sotto 101)*
+**Scheda d'entrata — Gorthak il Trifronte, l'ettin del Cancello** *(statistiche: `ARC08-01`, PNG nemici<!-- apparato -->; `Bestiario/villain/Gorthak_il_Trifronte.md`<!-- /apparato -->. CA 25, 202 pf, fugge sotto 101)*
 
 | | |
 |---|---|
@@ -895,7 +894,7 @@ scaveranno.
 | **Sa** | come si sfonda una porta |
 | **Teme** | la testa di destra teme le trappole; le altre due no |
 
-**Scheda d'entrata — Fauci di Palude, il drago nero dell'orda** *(statistiche: `ARC08-01`, PNG nemici; `Bestiario/villain/Fauci_di_Palude.md`)*
+**Scheda d'entrata — Fauci di Palude, il drago nero dell'orda** *(statistiche: `ARC08-01`, PNG nemici<!-- apparato -->; `Bestiario/villain/Fauci_di_Palude.md`<!-- /apparato -->)*
 
 | | |
 |---|---|
@@ -949,10 +948,10 @@ i giocatori fanno quello che i capitani non osano: dicono al Re che ha torto.
 
 Il box vale per qualunque quattro dei sei eroi: non nomina nessuno
 `[CANONE — DM 2026-11-26, voto cieco «box del Consiglio», Y 1 · X 2 · Z 3]`.
-Scartati: il box del 2026-10-21 coi quattro epiteti, e quello con una riga
-per eroe.
+<!-- storico -->Scartati: il box del 2026-10-21 coi quattro epiteti, e quello con una riga
+per eroe.<!-- /storico -->
 
-**Scheda d'entrata — Madre Superiora Dagmar Forgiapietra, detta Dana, la voce di Moradin a Hammerfist** *(statistiche: `ARC08-01`, PNG alleati; `Bestiario/png/Dana_Forgiapietra.md`)*
+**Scheda d'entrata — Madre Superiora Dagmar Forgiapietra, detta Dana, la voce di Moradin a Hammerfist** *(statistiche: `ARC08-01`, PNG alleati<!-- apparato -->; `Bestiario/png/Dana_Forgiapietra.md`<!-- /apparato -->)*
 
 | | |
 |---|---|
@@ -983,8 +982,8 @@ e una prova la sostiene.
 | **4 · Evacuazione dei civili** | quanti scendono nelle gallerie, e quando | Diplomazia **CD 18** | riuscita, la riga «Evacuazione» di `ARC08-10` §5.3 non scende sotto «parziale» |
 
 Il Consiglio non usa il libretto, che i giocatori non hanno ancora. Come si
-combatte (i modi A, B e C del libretto §9) e chi tiene quale settore (la
-tabella «Chi tiene cosa» del §1) si scelgono all'alba del Giorno 1, all'inizio
+combatte (i modi A, B e C del «Libretto» §9) e chi tiene quale settore (la
+tabella «Chi tiene cosa», «Libretto» §1) si scelgono all'alba del Giorno 1, all'inizio
 della Sessione 2, quando il libretto lo chiede; lì si applicano anche i due
 reparti scambiati.
 
@@ -1076,17 +1075,17 @@ pezzo del libretto viene dopo il drago (§5).
 ## §5 — IL LIBRETTO, A PEZZI `[CANONE — DM 2026-10-21]`
 
 Il libretto si spiega quando serve, non tutto in apertura. Tre pezzi, gli
-stessi del libretto §12 («Cosa si spiega quando») e dell'Handout 0: se
+stessi del «Libretto» §12 («Cosa si spiega quando») e dell'Handout 0: se
 cambiano lì, si cambiano qui.
 
 | Quando | Quanto | Cosa si spiega |
 |---|---|---|
 | **in apertura** (Scena 1) | 30 secondi | che stasera c'è una battaglia a reparti, con un dado rosso e uno bianco, e che le regole arrivano prima della battaglia |
-| **dopo il drago, prima della scaramuccia** (fra la Scena 7 e la Scena 8) | 10-15 minuti | §1 (in una pagina), §3 (la tabella unica), §4 (gli ordini) con lo **Scavare**, il gesto Combattere e Comandare del §5, la tacca del §7 e le regole del pendio del §13; poi il primo round giocato piano, come l'esempio del §10. Il morale non si spiega: il DM dice quanto vale sui dadi («+1 a tutti i vostri dadi») |
-| **all'inizio della Sessione 2** | il resto | il morale (§6), la notte (§8), i modi di gioco (§9) con «Chi tiene cosa» del §1 |
+| **dopo il drago, prima della scaramuccia** (fra la Scena 7 e la Scena 8) | 10-15 minuti | i paragrafi 1 (in una pagina), 3 (la tabella unica) e 4 (gli ordini) con lo **Scavare**, il gesto Combattere e Comandare del 5, la tacca del 7 e le regole del pendio del 13; poi il primo round giocato piano, come l'esempio del 10. Il morale non si spiega: il DM dice quanto vale sui dadi («+1 a tutti i vostri dadi») |
+| **all'inizio della Sessione 2** | il resto | il morale (paragrafo 6), la notte (8), i modi di gioco (9) con «Chi tiene cosa» (1) |
 
-Quello che il libretto §12 non nomina (§2, il resto del §5, §7-bis, §11,
-§14) i giocatori lo leggono da sé, e il DM lo richiama quando serve.
+Quello che il «Libretto» §12 non nomina (i paragrafi 2, 7-bis, 11 e
+14, e il resto del 5) i giocatori lo leggono da sé, e il DM lo richiama quando serve.
 
 **Il primo round si gioca lento.** Nel round 1 dell'avanguardia il DM
 chiama i passi uno alla volta («l'orda avanza», «gli ordini», «i rossi», «i
@@ -1094,7 +1093,7 @@ bianchi», «il conto») e dice ogni bersaglio ad alta voce. Dal round 2 il
 tavolo va da solo.
 
 Il mazzo, le carte e la ferocia non si spiegano: sono del DM (`ARC08-19`
-§4). La riga che fa fede è il libretto §12.
+§4). La riga che fa fede è il «Libretto» §12.
 
 ---
 
@@ -1181,7 +1180,7 @@ scaramuccia (§5) e il foglio dei reparti.
 **In scena** — Dove: il pendio — Chi: il sergente · i guastatori · Grimjaw
 
 **Quando**: il pomeriggio del Giorno −1. **Durata**: 30-40 minuti, 15 in più
-se qualcuno sfida il sergente. La regola è il libretto §13; qui c'è quello
+se qualcuno sfida il sergente. La regola è il «Libretto» §13; qui c'è quello
 che il DM legge al tavolo.
 
 > **Read-aloud (Salvatore lead) — il pendio.** *Il pendio sotto le mura
@@ -1232,13 +1231,13 @@ dalla cinta»]`.
 **I due eroi non scelti** li muove il DM (`ARC08-01`, «Se un giocatore non
 vuole guidare un eroe»; `ARC08-10` §5.6). Nella battaglia campale del
 libretto stanno in linea, non tirano e non fanno gesti, come il pregen del
-capitano (libretto §9). Sulla griglia combattono e aiutano con le righe di
+capitano («Libretto» §9). Sulla griglia combattono e aiutano con le righe di
 tattica di `ARC08-01`, senza rubare la scena `[CANONE — DM 2026-11-15]`.
 Stasera non vanno in ricognizione: restano alla rocca, e la Scena 4 la
 giocano i quattro eroi scelti. Sul pendio stanno in linea, nessuna squadra
 guadagna dadi per loro, e non scendono al duello col sergente `[CANONE —
 DM 2026-11-25, card «i due eroi non scelti»]`: la Scena 4 ha due scontri a
-griglia e prove di furtività contati su quattro eroi (libretto §9, il
+griglia e prove di furtività contati su quattro eroi («Libretto» §9, il
 pregen del capitano).
 L'eccezione è Dara: se nessuno ha preso la gemma viola, va in ricognizione
 come guida, mossa dal DM `[CANONE — DM 2026-11-30]`. Non ruba la scena: le
@@ -1249,7 +1248,7 @@ I loro posti nell'assedio sono in `ARC08-DEF-2`, §0-bis.
 Nella battaglia campale Yrsa combatte a **+23**, il suo bonus senza Attacco
 Poderoso (con Attacco Poderoso e lo scudo tira +19/+14/+9: `ARC08-01`);
 Ragnhild a **+5**, e il suo gesto vero
-è l'incantesimo (libretto §5: 1d4+1 PFU, TS d20 + 4 contro la CD, che per la
+è l'incantesimo («Libretto» §5: 1d4+1 PFU, TS d20 + 4 contro la CD, che per la
 *palla di fuoco* è 22). La *palla di fuoco* rapida non è un secondo gesto:
 il round di battaglia ne ha uno `[CANONE — DM 2026-11-25, card «palla di
 fuoco rapida»]`.
@@ -1259,8 +1258,8 @@ card «gesto da leggenda»]`. È scritto solo qui, e vale in `ARC08-DEF-2`:
 ognuno dei sei eroi ha **un punto eroe**, uno solo per tutto l'assedio, e
 il punto nasce **all'alba del Giorno 1** `[CANONE — DM 2026-11-25, card «da
 quando vale il punto eroe»]`. Nella serata della ricognizione e contro il
-sergente non c'è. Scartato: un punto solo per le due serate, già dalla
-ricognizione. È la regola opzionale dei punti eroe di Pathfinder 1e
+sergente non c'è. <!-- storico -->Scartato: un punto solo per le due serate, già dalla
+ricognizione.<!-- /storico --> È la regola opzionale dei punti eroe di Pathfinder 1e
 (*Advanced Player's Guide*, «Hero Points», OGL:
 <https://www.d20pfsrd.com/gamemastering/other-rules/hero-points/>), adottata
 per i pregen: ⚠️ non SRD 3.5, che i punti eroe non li ha (ADR-0118). Dalla
@@ -1299,7 +1298,7 @@ il round di battaglia non ha turni, e ha un gesto solo (regola 1, in fondo
 alla scena).
 
 **Cosa il punto non fa.** Non vale sui dadi rossi e bianchi dei reparti, e
-quindi non annulla una tacca né una breccia (libretto §7): quello lo fanno
+quindi non annulla una tacca né una breccia («Libretto» §7): quello lo fanno
 le trappole. Non toglie il Re dagli 8 pf con cui arriva al Cuore, che sono
 un punto fisso `[CANONE — DM 2026-10-22]` (`ARC08-DEF-2`, Scena 6, «Il conto
 del Re»; `ARC07-DEF-5`, Scena 2): nemmeno l'uso Speciale li sposta. Il Re e
@@ -1307,17 +1306,17 @@ gli altri PNG non hanno punti, perché la fonte li dà solo ai personaggi dei
 giocatori. I due eroi mossi dal DM il punto non lo spendono (regola 2, in
 fondo alla scena). Un eroe morto porta via il suo punto.
 
-**Quanto pesa.** Le prove
-(`plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_punto_eroe.md`,
-4.000 duelli per riga, seme 7) fanno spendere il punto a ogni eroe della
+**Quanto pesa.** Le prove simulate
+(<!-- apparato -->`plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_punto_eroe.md`,
+seme 7, <!-- /apparato -->4.000 duelli per riga) fanno spendere il punto a ogni eroe della
 riga in quello scontro. Il punto però è uno per tutto l'assedio: ogni cifra
 è il massimo che quell'uso può dare su quello scontro, e chi lo spende
 contro Gorthak non lo ha più contro Grimjaw. Contro il sergente il punto
-non c'è, perché nasce all'alba del Giorno 1: le righe del sergente restano
-nel file delle prove, e al tavolo non valgono. In ogni casella tre cifre,
+non c'è, perché nasce all'alba del Giorno 1<!-- apparato -->: le righe del sergente restano
+nel file delle prove, e al tavolo non valgono<!-- /apparato -->. In ogni casella tre cifre,
 su cento duelli: il comandante fugge · va a 0 pf o meno · un eroe va a
-terra. Le prime due sono esiti diversi, e un duello sta in uno solo: fino
-al 2026-11-25 una cifra sola li sommava. A 0 pf o meno Gorthak o Grimjaw è
+terra. Le prime due sono esiti diversi, e un duello sta in uno solo<!-- storico -->: fino
+al 2026-11-25 una cifra sola li sommava<!-- /storico -->. A 0 pf o meno Gorthak o Grimjaw è
 abbattuto, e nell'assedio non torna
 `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`:
 la regola è in `ARC08-DEF-2`, §0-bis, «Il comandante a 0 pf o meno».
@@ -1327,12 +1326,12 @@ la regola è in `ARC08-DEF-2`, §0-bis, «Il comandante a 0 pf o meno».
 | Gorthak | Borin, poi Yrsa | 56 · 43 · 70 | 55 · 44 · 67 | 49 · 51 · 58 | 56 · 43 · 70 |
 | | Yrsa, poi Borin | 43 · 56 · 19 | 44 · 55 · 17 | 33 · 66 · 11 | 43 · 56 · 19 |
 | Grimjaw, la rampa chiusa | Borin e Yrsa | 54 · 19 · 73 | 61 · 20 · 64 | 65 · 18 · 57 | 54 · 19 · 73 |
-| Grimjaw, la rampa aperta (scartata dal DM) | Borin e Yrsa | 70 · 22 · 28 | 81 · 18 · 12 | 64 · 33 · 13 | 70 · 22 · 28 |
+| Grimjaw, la rampa aperta (scartata dal DM) <!-- storico: riga --> | Borin e Yrsa | 70 · 22 · 28 | 81 · 18 · 12 | 64 · 33 · 13 | 70 · 22 · 28 |
 
 Il +8 sposta poco contro Gorthak, 1 punto sulle due cifre del comandante e
 2 o 3 sugli eroi a terra, perché Borin e Yrsa lo colpiscono già quasi
 sempre. Contro Grimjaw, che ha CA 27, sposta di più: a rampa chiusa 7 punti
-verso la fuga e 9 in meno di eroi a terra, a rampa aperta 11 e 16.
+verso la fuga e 9 in meno di eroi a terra<!-- storico -->, a rampa aperta 11 e 16<!-- /storico -->.
 L'azione standard in più pesa di più: contro Grimjaw a rampa chiusa toglie
 16 punti agli eroi a terra, contro Gorthak fino a 12; e contro Gorthak porta
 fino a 10 punti dalla fuga allo 0 pf. L'azione di movimento in più dà le
@@ -1371,7 +1370,7 @@ guastatori, e sono loro che prendono le tacche. *Invisibilità* e *silenzio*
 servono al duello col sergente, sulla mappa; nella battaglia campale
 l'unico trucco che ferma un reparto è l'inganno, qui sotto.
 
-**Cosa vale sul pendio, e cosa no** (libretto §13).
+**Cosa vale sul pendio, e cosa no** («Libretto» §13).
 
 | Regola dell'assedio | Sul pendio |
 |---|---|
@@ -1438,8 +1437,8 @@ dell'arco di Dara (330 m). Guarda, e ricorda chi ha visto.
   c'è nessuno da sfidare.
 - **Unirsi al duello** `[CANONE — DM 2026-11-25, card «secondo eroe nel
   duello col sergente»]`. Un secondo eroe può unirsi, come sul ponte di
-  Gorthak (`ARC08-DEF-2`, Scena 2, «Chi lo sfida»); il libretto §13 mandava
-  un eroe solo. Chi si unisce lascia la squadra, che in quel round
+  Gorthak (`ARC08-DEF-2`, Scena 2, «Chi lo sfida»); il «Libretto» §13 ne manda
+  uno solo, e qui si fa eccezione. Chi si unisce lascia la squadra, che in quel round
   tira senza di lui e **prende le tacche**: il «non prende tacche» vale
   solo per l'eroe che sfida. Dara tira dalla riga 03 senza lasciare i
   balestrieri, e rinuncia al suo gesto del round. Round per round, nelle
@@ -1492,11 +1491,11 @@ attacco solo, e a chi parte da lontano il giro costa il round. Le prove qui
 sotto non la contano: lì ogni eroe che va sul sergente prende il colpo di un
 veterano. La strada resta aperta: i veterani stanno in F10 e G10, come
 nelle prove `[CANONE — DM 2026-11-25, card «strada larga verso il
-sergente»]`. Scartato: un veterano spostato da F10 a E10 per chiuderla.
+sergente»]`. <!-- storico -->Scartato: un veterano spostato da F10 a E10 per chiuderla.<!-- /storico -->
 
-**Cosa dicono le prove.** Prove simulate del 2026-11-25, sesto giro (4.000
-duelli per riga, iniziativa tirata; script ed esito in
-`plans/esperimenti/scontri-epici-pregen-2026-11-25/`). La versione più dura
+**Cosa dicono le prove.** Prove simulate<!-- apparato --> del 2026-11-25, sesto giro<!-- /apparato --> (4.000
+duelli per riga, iniziativa tirata<!-- apparato -->; script ed esito in
+`plans/esperimenti/scontri-epici-pregen-2026-11-25/`<!-- /apparato -->). La versione più dura
 vale se fra gli eroi c'è Borin o Yrsa (§0-bis).
 
 Il duello si chiude in due modi, e le prove li contano separati. «Fugge»:
@@ -1504,8 +1503,8 @@ al suo turno il sergente è sotto la soglia e scende il sentiero. «A 0 pf o
 meno»: l'eroe lo porta a 0 pf o sotto prima di quel turno, e vale la regola
 qui sopra («Se il sergente va a terra nel duello»); le prove non
 distinguono inabile, morente e morto `[SRD: Injury and Death]`. Le cifre
-sono volte su cento, e i round sono la media di quell'esito. Fino al
-2026-11-25 una colonna sola, «fugge in», sommava i due esiti.
+sono volte su cento, e i round sono la media di quell'esito. <!-- storico -->Fino al
+2026-11-25 una colonna sola, «fugge in», sommava i due esiti.<!-- /storico -->
 
 **Oggi (A.4)**: il sergente, la scorta non entra.
 
@@ -1537,7 +1536,7 @@ legge la tabella «più dura» anche quando a sfidarlo scende Harbek o Nala
 (§0-bis). La tabella «oggi» si gioca solo senza Borin e senza Yrsa: lì le
 loro due righe restano per confronto.
 
-Il libretto (§13) manda un eroe solo; le righe a due valgono con la regola
+Il «Libretto» §13 manda un eroe solo; le righe a due valgono con la regola
 dell'unirsi, qui sopra. I limiti delle prove: Harbek e Nala sono provati
 senza incantesimi, solo con le armi; mancano l'Ispirare Coraggio di Nala,
 la Presenza Comandante e la Postura di Borin, e sono assenze che pendono
@@ -1581,7 +1580,7 @@ trappole sicure e nessuna squadra persa. Dopo il **3**, in media cinque
 trappole, una volta su tre sei o più, e una squadra travolta ogni quattro
 serate. Dopo il **4**, lo stesso numero di trappole e quasi una squadra
 travolta ogni volta. Chi resta fino al **6** ne porta a casa due, e perde tre
-squadre su quattro (libretto §13).
+squadre su quattro («Libretto» §13).
 
 **Il conto alla ritirata.** Le mezze trappole delle squadre non travolte,
 divise per due, per difetto: quelle delle squadre travolte le ha disfatte
@@ -1603,7 +1602,7 @@ soglie diventano **5 / 2-4 / meno di 2**. Con **cinque**, il quinto guida una
 squadra di veterani senza eroe, e le soglie salgono a **7 / 4-6 / meno di 4**.
 
 **Cosa portano all'assedio.** Ogni trappola **annulla una tacca del Giorno 1
-o del Giorno 2**, nel settore che vogliono, quando vogliono (libretto §7-bis).
+o del Giorno 2**, nel settore che vogliono, quando vogliono («Libretto» §7-bis).
 Ogni squadra travolta o a 0 PFU ha tolto 1 al morale.
 
 ### Scalare lo scontro
@@ -1627,7 +1626,7 @@ si chiudono sull'ultimo nano. Poi la notte (Scena 9).
 1. Nel round di battaglia del libretto il punto eroe vale solo sul d20 del
    gesto Combattere: +8 dichiarato prima, +4 dopo, oppure quel d20 si
    ritira. Richiamare ridà l'incantesimo speso per il gesto Incantesimo. Il
-   round ha un gesto solo (libretto §5) `[CANONE — DM 2026-11-26, card
+   round ha un gesto solo («Libretto» §5) `[CANONE — DM 2026-11-26, card
    «punto eroe nel round di battaglia»]`.
 2. I due eroi mossi dal DM non spendono il loro punto eroe: lo spende solo
    un giocatore (`ARC08-01`, «combatte e aiuta, ma non ruba la scena»)
@@ -1663,8 +1662,9 @@ per l'assedio.
 | **Nala** | Ascoltare **CD 18** | un canto di marcia in goblin, col nome del Trifronte dentro, e dove canta | **+2** al primo attacco nel duello Sfidare contro Gorthak |
 
 Ragnhild e Yrsa non hanno un presagio con la leva `[CANONE — DM 2026-11-25,
-card «presagio con leva per Ragnhild e Yrsa»]`: i tre presagi sono sui
-pregen del 2026-10-21, e le due eroine sono entrate il 2026-11-15. Se il
+card «presagio con leva per Ragnhild e Yrsa»]`: i tre presagi sono
+di Harbek, Dara e Nala<!-- apparato -->, i
+pregen del 2026-10-21, e le due eroine sono entrate il 2026-11-15<!-- /apparato -->. Se il
 giocatore lo chiede, il DM dà senza prova e senza leva
 quello che dà a Borin: il ruggito fra le vette.
 
@@ -1733,19 +1733,19 @@ da **+1**; le leve di morale si sommano, tetto ±5, sui dadi ±2.
 
 | Esito della serata | Leva nell'assedio (libretto) | Riga di `ARC08-10` §5 |
 |---|---|---|
-| 1A · Osservare 25 o più (l'«Intelligence completa») | il Giorno 1, ogni giocatore vede all'inizio di ogni round il primo reparto del mazzo del suo settore | §5.1 Ricognizione «pieno» |
-| 1A · Osservare 20-24 | nessuna | §5.1 Ricognizione «parziale» |
-| 1A · Osservare sotto 20, senza allarme | nessuna | §5.1 Ricognizione «parziale» («fallito» vuole l'allarme; le righe non elencate valgono «parziale», `ARC08-10` §5.5) |
-| 1A · allarme, e nessuna vista | nella Scena 8 i lupi hanno fronte due dal round 1 | §5.1 Ricognizione «fallito» (+50 rinforzi nel finale) |
+| 1A · Osservare 25 o più (l'«Intelligence completa») | il Giorno 1, ogni giocatore vede all'inizio di ogni round il primo reparto del mazzo del suo settore | `ARC08-10` §5.1 Ricognizione «pieno» |
+| 1A · Osservare 20-24 | nessuna | `ARC08-10` §5.1 Ricognizione «parziale» |
+| 1A · Osservare sotto 20, senza allarme | nessuna | `ARC08-10` §5.1 Ricognizione «parziale» («fallito» vuole l'allarme; le righe non elencate valgono «parziale», `ARC08-10` §5.5) |
+| 1A · allarme, e nessuna vista | nella Scena 8 i lupi hanno fronte due dal round 1 | `ARC08-10` §5.1 Ricognizione «fallito» (+50 rinforzi nel finale) |
 | 1A · «visti ma via» | nella Scena 8 i lupi hanno fronte due dal round 1 | |
 | 1A · «pulito» («Eliminazione silenziosa») | la carta **I giganti** non si gioca il Giorno 1 | |
 | 1A · il prigioniero ha parlato (Intimidire CD 23) | +2 a colpire nei primi 3 round del duello **Sfidare** contro Gorthak | |
 | 1A · il sergente morto o preso | nella Scena 8 il round 3 arriva senza il suo +1 | |
 | 1B-1 · Diplomazia CD 18, le forze | all'alba del Giorno 1 il gruppo scambia due reparti fra i settori di «Chi tiene cosa» | |
 | 1B-1 · il Re convinto (Diplomazia CD 18, o una ragione) | il Re comanda dal cortile il Giorno 1; se no, è al Cancello accanto a Borin | |
-| 1B-1 · Diplomazia CD 18, l'evacuazione | | §5.3 Evacuazione non sotto «parziale» |
+| 1B-1 · Diplomazia CD 18, l'evacuazione | | `ARC08-10` §5.3 Evacuazione non sotto «parziale» |
 | 1B-2 · Artigianato (pietra) CD 20, o *scolpire pietra* | +1 al bianco in un settore a scelta, il Giorno 2 | |
-| 1B-2 · trappole progettate (Sopravvivenza o Artigianato CD 18) | **+1 trappola**, sommata a quelle della Scena 8 | §5.1 Difese preparate |
+| 1B-2 · trappole progettate (Sopravvivenza o Artigianato CD 18) | **+1 trappola**, sommata a quelle della Scena 8 | `ARC08-10` §5.1 Difese preparate |
 | 1B-2 · Diplomazia CD 16 (Nala fra le truppe) | morale **+1** all'alba del Giorno 1 | |
 | 1B-2 · Intimidire CD 20 (Borin) | round 1 del Giorno 1: −1 AU all'orda in tutti i settori | |
 | 1B-2 · Sapienza Magica CD 22, *rune di potere*, o un incantesimo di 3° o più | +1 al bianco nel settore di chi lo fa, round 1 del Giorno 1 | |
@@ -1753,7 +1753,7 @@ da **+1**; le leve di morale si sommano, tetto ±5, sui dadi ±2.
 | 1C · Attaccare, con almeno 1 danno effettivo (oltre RD 10/magia o RI 22) `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «1C · Attaccare, con un colpo a segno», dal P16 del 2026-11-04<!-- /storico --> | morale **+2** (netto +1); il drago soffia sulla postazione | |
 | 1C · Rispondere con la magia (3° o più, visibile) | morale **+1** (netto 0); l'incantesimo è speso per la Scena 8 | |
 | 1C · Ignorare | resta il −1; chi lo ha proposto fa Comandare in più nel round 1 della Scena 8 | |
-| 1D · le trappole portate a casa | ognuna annulla una tacca **del Giorno 1 o del Giorno 2**, nel settore scelto | §5.1 Difese preparate: 6 o più «pieno», 3-5 «parziale», meno di 3 «fallito» |
+| 1D · le trappole portate a casa | ognuna annulla una tacca **del Giorno 1 o del Giorno 2**, nel settore scelto | `ARC08-10` §5.1 Difese preparate: 6 o più «pieno», 3-5 «parziale», meno di 3 «fallito» |
 | 1D · una squadra travolta o a 0 PFU | morale **−1** ciascuna | |
 | 1D · il sergente fuggito, o morto nel duello | nessuna nell'assedio: il racconto lo ricorda | |
 | 1E · Harbek | il TS contro «La palla di fuoco» a +2, il Giorno 1 | |
@@ -1774,13 +1774,13 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono scendere al campo** dell'orda, di notte, a sabotare | il campo è a 400 m dal torrione, e ha novecento paia d'occhi. Il DM lo dice prima che scendano: è difficile, e se va male costa la ricognizione. Chi scende tira Nascondersi e Muoversi Silenziosamente contro l'Osservare e l'Ascoltare delle sentinelle del campo; basta che uno fallisca. Le sentinelle sono hobgoblin regolari come gli scout (A.3): Osservare +2 e Ascoltare +3, che prendendo 10 fanno CD 12 e CD 13. Se il DM le vuole combattenti di 4° con Allerta e i gradi massimi, sono +4 e CD 14, e lo dichiara prima che scendano. L'*invisibilità* dà il suo +20 a Nascondersi in movimento `[INFERRED — Le sentinelle del campo sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`. <!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico --> Se riescono tutti, tornano non visti con una cosa in più: il box del gradino 30, la palude e il drago, che non dà leve, e la ricognizione resta com'era. Se uno fallisce, il campo dà l'allarme: la ricognizione diventa «visti ma via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del ritorno. Il gradino di Dara resta quello che ha tirato |
+| **vogliono scendere al campo** dell'orda, di notte, a sabotare | il campo è a 400 m dal torrione, e ha novecento paia d'occhi. Il DM lo dice prima che scendano: è difficile, e se va male costa la ricognizione. Chi scende tira Nascondersi e Muoversi Silenziosamente contro l'Osservare e l'Ascoltare delle sentinelle del campo; basta che uno fallisca. Le sentinelle sono hobgoblin regolari come gli scout (A.3): Osservare +2 e Ascoltare +3, che prendendo 10 fanno CD 12 e CD 13. Se il DM le vuole combattenti di 4° con Allerta e i gradi massimi, sono +4 e CD 14, e lo dichiara prima che scendano. L'*invisibilità* dà il suo +20 a Nascondersi in movimento<!-- apparato --> `[INFERRED — Le sentinelle del campo sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`<!-- /apparato -->. <!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico --> Se riescono tutti, tornano non visti con una cosa in più: il box del gradino 30, la palude e il drago, che non dà leve, e la ricognizione resta com'era. Se uno fallisce, il campo dà l'allarme: la ricognizione diventa «visti ma via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del ritorno. Il gradino di Dara resta quello che ha tirato |
 | **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è il sergente, che fugge sotto i 25 pf (31 nella versione più dura) col corno. Se lo fermano prima che suoni, «scontro aperto»; se suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
 | **vogliono interrogare il sergente fuggito** | il sergente non si insegue oltre il pendio: le file degli hobgoblin si chiudono dietro di lui |
 | **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «sette contro uno». Poi ci pensa, e dice no |
-| **qualcuno non vuole più giocare il pregen** | passa al capitano (libretto §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
+| **qualcuno non vuole più giocare il pregen** | passa al capitano («Libretto» §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento
 
@@ -1864,7 +1864,7 @@ scena alla fine della Sessione 3, con quello che hanno addosso
 | **il libretto**, da spiegare a pezzi | `ARC08-18` | dopo il drago, prima dell'avanguardia (§5) |
 | **il foglio dei reparti** | `ARC08-18` §14 | dopo il drago, prima dell'avanguardia |
 
-### Immagini (da `immagini/`, atlante `ARC08-14-ATLANTE-IMMAGINI.md`)
+### Immagini<!-- apparato --> (da `immagini/`, atlante `ARC08-14-ATLANTE-IMMAGINI.md`)<!-- /apparato -->
 
 | Immagine | Momento |
 |---|---|
@@ -1888,23 +1888,25 @@ che lasciano.
 
 Fonti nell'ordine del DM: SRD 3.5, poi PF1e, poi il resto. Le schede di *Red
 Hand of Doom* sono D&D 3.5 ma ⚠️ **non SRD** (WotC): sono nel Bestiario come
-PCGen in `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/`, trascritte
-in `Bestiario/mostri/`. Gli statblocchi qui sono quelli di `ARC08-19` §2, in
+PCGen<!-- apparato --> in `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/`, trascritte
+in `Bestiario/mostri/`<!-- /apparato -->. Gli statblocchi qui sono quelli di `ARC08-19` §2, in
 forma compatta: se cambiano, cambiano lì.
 
-**A.1 · Goblin cavalcatore di worg** (×3, la pattuglia) · `Bestiario/mostri/goblin-worg-raider-ftr5-cr5.md`, *goblin worg raider*, ⚠️ non SRD · GS 5 · goblin guerriero 5°, Piccolo, LM · Iniz +4 · scurovisione 18 m · Ascoltare +1, Osservare +3, Nascondersi +9, Muoversi Silenziosamente +9, Cavalcare +17 · CA 19, contatto 15, colto alla sprovvista 15 · pf 42 · Temp +6, Rifl +5, Vol +1 · *arco corto composito perfetto* +12 (1d4, ×3), entro 9 m +13 (1d4+1); *scimitarra perfetta* +7 (1d4, 18-20) · Tiro in Sella, Combattere in Sella, Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata (arco corto) · Comune, Draconico, Goblin.
+**A.1 · Goblin cavalcatore di worg** (×3, la pattuglia)<!-- apparato --> · `Bestiario/mostri/goblin-worg-raider-ftr5-cr5.md`<!-- /apparato -->, *goblin worg raider*, ⚠️ non SRD · GS 5 · goblin guerriero 5°, Piccolo, LM · Iniz +4 · scurovisione 18 m · Ascoltare +1, Osservare +3, Nascondersi +9, Muoversi Silenziosamente +9, Cavalcare +17 · CA 19, contatto 15, colto alla sprovvista 15 · pf 42 · Temp +6, Rifl +5, Vol +1 · *arco corto composito perfetto* +12 (1d4, ×3), entro 9 m +13 (1d4+1); *scimitarra perfetta* +7 (1d4, 18-20) · Tiro in Sella, Combattere in Sella, Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata (arco corto) · Comune, Draconico, Goblin.
 
-**A.2 · Worg** (×3, le cavalcature) · `Bestiario/mostri/worg-cavalcatura-cr2.md`, avanzato a 6 DV (⚠️ potenziamento: l'SRD dà 4 DV e 30 pf) · bestia magica Media, NM · Iniz +2 · scurovisione 18 m, visione crepuscolare, **fiuto** (9 m; 18 m se il vento gli porta l'odore, 4,5 m se lo porta via) · Ascoltare +7, Osservare +7, Nascondersi +4, Muoversi Silenziosamente +7, Sopravvivenza +2 (+6 seguendo col fiuto) · CA 14 · pf 51 · Temp +7, Rifl +7, Vol +4 · velocità 15 m · morso +9 (1d8+4) e **sbilanciare** gratuito (+3) · Allerta, Attacco Naturale Migliorato (morso), Robustezza Migliorata (⚠️ non SRD).
+**A.2 · Worg** (×3, le cavalcature)<!-- apparato --> · `Bestiario/mostri/worg-cavalcatura-cr2.md`<!-- /apparato -->, avanzato a 6 DV (⚠️ potenziamento: l'SRD dà 4 DV e 30 pf) · bestia magica Media, NM · Iniz +2 · scurovisione 18 m, visione crepuscolare, **fiuto** (9 m; 18 m se il vento gli porta l'odore, 4,5 m se lo porta via) · Ascoltare +7, Osservare +7, Nascondersi +4, Muoversi Silenziosamente +7, Sopravvivenza +2 (+6 seguendo col fiuto) · CA 14 · pf 51 · Temp +7, Rifl +7, Vol +4 · velocità 15 m · morso +9 (1d8+4) e **sbilanciare** gratuito (+3) · Allerta, Attacco Naturale Migliorato (morso), Robustezza Migliorata (⚠️ non SRD).
 
-La pattuglia intera: **EL 9** (tre GS 5 fanno 8,2; i tre worg GS 2 la portano a 9,0). Il conto, qui e in A.4-bis, è derivato dalla DMG 3.5: EL = 2 log2 della somma di 2^(GS/2), lo stesso di `scripts/suggest_encounter.py`.
+La pattuglia intera: **EL 9** (tre GS 5 fanno 8,2; i tre worg GS 2 la portano a 9,0). Il conto, qui e in A.4-bis, è derivato dalla DMG 3.5: EL = 2 log2 della somma di 2^(GS/2)<!-- apparato -->, lo stesso di `scripts/suggest_encounter.py`<!-- /apparato -->.
 
-**A.3 · Hobgoblin regolare** (×9, sei con tre pregen; gli scout) · `Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`, *hobgoblin regular*, ⚠️ non SRD · GS 2 · hobgoblin combattente 3°, Medio, LM · Iniz +1 · scurovisione 18 m · Ascoltare +3, Osservare +2 · CA 19 (cotta di maglia perfetta, scudo pesante +1), contatto 11, colto alla sprovvista 18 · pf 23 · Temp +6, Rifl +3, Vol +1 · velocità 6 m · *spada lunga perfetta* +6 (1d8+1, 19-20); arco lungo composito (+1) +4 (1d8+1, ×3) · Allerta, Arma Focalizzata (spada lunga) · *mantello della resistenza +1*, una pozione di *cura ferite moderate* · Comune, Goblin.
+**A.3 · Hobgoblin regolare** (×9, sei con tre pregen; gli scout)<!-- apparato --> · `Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`<!-- /apparato -->, *hobgoblin regular*, ⚠️ non SRD · GS 2 · hobgoblin combattente 3°, Medio, LM · Iniz +1 · scurovisione 18 m · Ascoltare +3, Osservare +2 · CA 19 (cotta di maglia perfetta, scudo pesante +1), contatto 11, colto alla sprovvista 18 · pf 23 · Temp +6, Rifl +3, Vol +1 · velocità 6 m · *spada lunga perfetta* +6 (1d8+1, 19-20); arco lungo composito (+1) +4 (1d8+1, ×3) · Allerta, Arma Focalizzata (spada lunga) · *mantello della resistenza +1*, una pozione di *cura ferite moderate* · Comune, Goblin.
 
-**A.4 · Il sergente** (la ricognizione e l'avanguardia: è lo stesso) · `Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`, *hobgoblin bladebearer*, ⚠️ non SRD, con l'armatura completa al posto della corazza di piastre +1 · GS 6 · hobgoblin guerriero 6°, Medio, LM · Iniz +4 · scurovisione 18 m · Ascoltare +1, Osservare +1 · CA **21** (armatura completa +8, Des +1 fino al tetto, anello di protezione +1, Difesa con Due Armi +1), contatto 12, colto alla sprovvista 20 · pf **50** · Temp +8, Rifl +7, Vol +6 (RC-001, Build B: col *mantello della resistenza +1*) · velocità 6 m · *spada lunga +1* +11/+6 (1d8+6, 19-20); con due spade +9/+4 (1d8+6) e *spada lunga perfetta* +9/+4 (1d8+3) · Combattere con Due Armi e Migliorato, Difesa con Due Armi, Arma Focalizzata e Specializzata (spada lunga), Volontà di Ferro, *Oversized Two-Weapon Fighting* (⚠️ non SRD) · *mantello della resistenza +1*, tre pozioni di *cura ferite moderate* (RC-001, Build B), il corno · Comune, Goblin. **Fugge sotto i 25 pf.** Nell'avanguardia: +1 ad AU e DU di tutti i reparti dal round 3.
+**A.4 · Il sergente** (la ricognizione e l'avanguardia: è lo stesso)<!-- apparato --> · `Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`<!-- /apparato -->, *hobgoblin bladebearer*, ⚠️ non SRD, con l'armatura completa al posto della corazza di piastre +1 · GS 6 · hobgoblin guerriero 6°, Medio, LM · Iniz +4 · scurovisione 18 m · Ascoltare +1, Osservare +1 · CA **21** (armatura completa +8, Des +1 fino al tetto, anello di protezione +1, Difesa con Due Armi +1), contatto 12, colto alla sprovvista 20 · pf **50** · Temp +8, Rifl +7, Vol +6 (RC-001, Build B: col *mantello della resistenza +1*) · velocità 6 m · *spada lunga +1* +11/+6 (1d8+6, 19-20); con due spade +9/+4 (1d8+6) e *spada lunga perfetta* +9/+4 (1d8+3) · Combattere con Due Armi e Migliorato, Difesa con Due Armi, Arma Focalizzata e Specializzata (spada lunga), Volontà di Ferro, *Oversized Two-Weapon Fighting* (⚠️ non SRD) · *mantello della resistenza +1*, tre pozioni di *cura ferite moderate* (RC-001, Build B), il corno · Comune, Goblin. **Fugge sotto i 25 pf.** Nell'avanguardia: +1 ad AU e DU di tutti i reparti dal round 3.
 
-**A.4-bis · Il sergente Avanzato, la versione più dura** `[CANONE — DM 2026-11-25, card «sergente Avanzato»]` · base: archetipo semplice Avanzato di PF1e, regole rapide: +2 a tutti i tiri e ai danni, +4 alla CA, +2 pf per DV; ⚠️ non SRD 3.5; per tutta la serata, se fra gli eroi c'è Borin o Yrsa (§0-bis) · lo stesso sergente di A.4, con l'archetipo · GS **7** · Iniz +6 · Ascoltare +3, Osservare +3 (in A.4 sono +1 e +1, la sola Saggezza; con la regola intera la Sag sale di 4 e il modificatore di 2, e le regole rapide danno lo stesso +2) · CA **23**, contatto 12, colto alla sprovvista 22, ricostruita con la regola intera (+4 a tutte le caratteristiche, +2 armatura naturale) sull'armatura completa, che tiene la Des a +1 (ADR-0118); scartato: le regole rapide, «+4 alla CA», che darebbero 25 / 16 / 24 · pf **62** (50 + 2 × 6 DV) · Temp +10, Rifl +9, Vol +8 · *spada lunga +1* +13/+8 (1d8+8, 19-20); con due spade +11/+6 (1d8+8) e *spada lunga perfetta* +11/+6 (1d8+4: con la regola intera la mano secondaria somma metà Forza, +2, e la Specializzazione, +2) · **fugge sotto i 31 pf** (metà, libretto §13). La scorta: **due hobgoblin veterani** (`Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md`, ⚠️ non SRD) · GS 5 · CA 19, contatto 11, colto alla sprovvista 18 · pf 43 · Temp +8, Rifl +4, Vol +2 · *spada lunga perfetta* +10/+5 (1d8+2, 19-20); arco lungo composito (+1) +7/+2 (1d8+1, ×3) · combattono fino in fondo, e coprono la fuga del sergente. Duello: **EL 9** (9,0; oggi è 6, il sergente da solo, perché la scorta non entra). Gli scout col sergente Avanzato fanno 9,7; pattuglia e scout insieme 11,4.
+**A.4-bis · Il sergente Avanzato, la versione più dura** `[CANONE — DM 2026-11-25, card «sergente Avanzato»]` · base: archetipo semplice Avanzato di PF1e, regole rapide: +2 a tutti i tiri e ai danni, +4 alla CA, +2 pf per DV; ⚠️ non SRD 3.5; per tutta la serata, se fra gli eroi c'è Borin o Yrsa (§0-bis) · lo stesso sergente di A.4, con l'archetipo · GS **7** · Iniz +6 · Ascoltare +3, Osservare +3 (in A.4 sono +1 e +1, la sola Saggezza; con la regola intera la Sag sale di 4 e il modificatore di 2, e le regole rapide danno lo stesso +2) · CA **23**, contatto 12, colto alla sprovvista 22, ricostruita con la regola intera (+4 a tutte le caratteristiche, +2 armatura naturale) sull'armatura completa, che tiene la Des a +1 (ADR-0118)<!-- storico -->; scartato: le regole rapide, «+4 alla CA», che darebbero 25 / 16 / 24<!-- /storico --> · pf **62** (50 + 2 × 6 DV) · Temp +10, Rifl +9, Vol +8 · *spada lunga +1* +13/+8 (1d8+8, 19-20); con due spade +11/+6 (1d8+8) e *spada lunga perfetta* +11/+6 (1d8+4: con la regola intera la mano secondaria somma metà Forza, +2, e la Specializzazione, +2) · **fugge sotto i 31 pf** (metà, «Libretto» §13). La scorta: **due hobgoblin veterani** (<!-- apparato -->`Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md`, <!-- /apparato -->⚠️ non SRD) · GS 5 · CA 19, contatto 11, colto alla sprovvista 18 · pf 43 · Temp +8, Rifl +4, Vol +2 · *spada lunga perfetta* +10/+5 (1d8+2, 19-20); arco lungo composito (+1) +7/+2 (1d8+1, ×3) · combattono fino in fondo, e coprono la fuga del sergente. Duello: **EL 9** (9,0; oggi è 6, il sergente da solo, perché la scorta non entra). Gli scout col sergente Avanzato fanno 9,7; pattuglia e scout insieme 11,4.
+<!-- apparato -->
 Benchmark: PF T1-1 riga 7: CA 23 contro 20 (sopra) / pf 62 contro 85 (sotto) / attacco +13 contro +13 (pari): GS 7 regge.
 Boost log: 2026-11-25 — archetipo semplice Avanzato di PF1e sul sergente, e due veterani (GS 5, Bestiario) al posto dei due regolari della scorta — GS 6 → 7, EL del duello 6 → 9 — adottato dal DM sulla card del 2026-11-25 («sergente Avanzato»), per la serata in cui fra gli eroi c'è Borin o Yrsa: contro di loro il duello di oggi si chiude in 1,7 round se il sergente fugge e in 1,3 se va a 0 pf o meno con Borin, in 1,1 con Yrsa; coi veterani in 2,3 e 2,0 con Borin, in 1,6 e 1,8 con Yrsa (prove del sesto giro in `plans/esperimenti/scontri-epici-pregen-2026-11-25/`).
+<!-- /apparato -->
 
 Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** circa 11 (11,2).
 
@@ -1922,8 +1924,8 @@ Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** 
 ### A.6 · I pregen: quello che si tira stasera
 
 Gli statblocchi completi stanno in `ARC08-01`, PNG giocabili; le schede dei
-giocatori in `ARC08-15`. Il conto delle abilità, grado per grado, è in
-`plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`.
+giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per grado, è in
+`plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`.<!-- /apparato -->
 
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
@@ -1936,8 +1938,8 @@ giocatori in `ARC08-15`. Il conto delle abilità, grado per grado, è in
 
 Le righe di Ragnhild e Yrsa hanno una fonte sola, `ARC08-02` §3;
 Nascondersi, Muoversi Silenziosamente e Furtività sono il conto della Scena
-4, Fase 1. Le loro schede da tavolo in `ARC08-15` non esistono ancora: al
-tavolo si legge da `ARC08-02` §3.
+4, Fase 1. Le loro schede da tavolo sono gli Handout 4a e 4b di `ARC08-15`,
+nello stesso file delle loro carte dei poteri.
 
 **Gli incantesimi che contano stasera.** Dara: *passare senza tracce*,
 *intralciare*, *grazia del gatto* (la carta di Dara). Harbek: *silenzio*,
@@ -1951,10 +1953,12 @@ dimensionale*. Yrsa: la Sfida (quattro al giorno), Tattico (tre), Strategia, e
 lo stendardo (+3 ai TS contro la paura entro 18 m, cioè contro la Presenza di
 Fauci nella Scena 7).
 
+<!-- apparato -->
 **Restano da verificare** `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`: il punto in più di Dara a Osservare e Ascoltare (+18 sullo
 statblocco, +17 dal conto: lo si legge come un bonus dell'Esploratrice dei
 Picchi); i punti abilità della Spia Maestra di Nala (8 + Int a livello) e se
 Osservare è un'abilità di classe della Spia Maestra.
+<!-- /apparato -->
 
 <!-- /pagina -->
 
@@ -1970,11 +1974,22 @@ Le mappe della ricognizione sono già in griglia, e non si ricopiano:
 - **MAPPA 1A-2** — Il Torrione di Vedetta, 40 × 40 a 1,5 m;
 - **MAPPA 1A-3** — Il campo della Mano Rossa, vista strategica, 60 × 60 a 3 m;
 
-tutte in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`, con gli SVG in
-`Mappe/rendered/`. Sotto c'è la mappa nuova del pendio, la stessa che sta in
-quel file come MAPPA 1D, con il suo SVG.
+e si stampano a parte<!-- apparato -->: tutte in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`, con gli SVG in
+`Mappe/rendered/`<!-- /apparato -->. Sotto c'è la mappa del pendio<!-- apparato -->, la stessa che sta in
+quel file come MAPPA 1D, con il suo SVG<!-- /apparato -->.
 
 ### MAPPA 1D — IL PENDIO: l'avanguardia (Scena 8, tattica)
+
+![MAPPA 1D — Il pendio sotto le mura](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura.svg)
+
+<!-- nuova-pagina -->
+
+![MAPPA 1D — Il pendio sotto le mura — Luoghi, zone e legenda](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura_legenda.svg)
+
+<!-- nuova-pagina -->
+
+<!-- apparato -->
+La griglia ASCII da cui è generata la pianta (si modifica la griglia, poi si rigenera):
 
 ```
 MAPPA 1D: Il pendio sotto le mura
@@ -2013,13 +2028,16 @@ LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa
 @quota 595 m ; s.l.m., il piede della cinta
 @dislivello +75 m ; sulla piana, che comincia 300 m più a sud
 ```
+<!-- /apparato -->
 
 - **Tipo / scala**: tattica, 12 × 12 quadretti da 1,5 m, cioè 18 × 18 m.
   Gli oggetti sono a grandezza vera; lo spazio intorno è un tratto di pendio,
   e le quattro squadre lavorano lungo duecento metri: la mappa ne mostra il
   pezzo dove si gioca il duello col sergente.
 - **Terreno**: il pendio scende verso sud, verso la valle. Chi sale verso le
-  mura muove in salita (terreno difficile solo dove c'è il tronco, D-H03). La
+  mura muove in salita (terreno difficile solo dove c'è il tronco, D-H03,
+  7,5 m). La boscaglia dà occultamento 20%, e ogni fossa a metà è un cantiere
+  di 3 × 1,5 m. La
   cinta (riga 01) è alta 12 m: dalle mura i balestrieri di guardia vedono il
   pendio, ma a quella distanza non tirano.
 - **La frana**: tagliare le corde è un'azione standard da E05-G06. I sassi

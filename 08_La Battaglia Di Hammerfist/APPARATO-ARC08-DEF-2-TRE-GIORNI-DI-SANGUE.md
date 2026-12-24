@@ -74,7 +74,6 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 6 | col cavaliere che passa Cavalcare | 10 |
 | SCENA 6 | chi è colpito tira Tempra | 20 |
 | SCENA 6 | d20 + 10 contro | 18 |
-| SCENA 6 | L'invocazione a Moradin (Carisma | 22 |
 | SCENA 6 | Fauci tira Volontà +20 contro | 15 |
 | SCENA 6 | Palla di fuoco ritardata (13d6, Riflessi | 26 |
 | SCENA 6 | palla di fuoco rapida (10d6, Riflessi | 22 |
