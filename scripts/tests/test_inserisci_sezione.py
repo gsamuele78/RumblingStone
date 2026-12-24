@@ -72,10 +72,6 @@ class TestIndiceMappe(unittest.TestCase):
         self.assertIn("#indice-mappe()", typ)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestOccorrenza(unittest.TestCase):
     """Un titolo che torna uguale nel master (ARC-08: «Scalare lo scontro» quattro volte)
     si prende per occorrenza: `testa:Scalare lo scontro@2` è la seconda."""
@@ -98,3 +94,7 @@ class TestOccorrenza(unittest.TestCase):
     def test_occorrenza_fuori_range_ferma(self):
         with self.assertRaises(ValueError):
             self.estrai(self.md, ["testa:Scalare lo scontro@3"])
+
+
+if __name__ == "__main__":
+    unittest.main()
