@@ -229,30 +229,9 @@
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
       "regola": "C3",
-      "scena": "SCENA 3",
-      "voce": "Dove: le ali — nessun box con quel luogo nell'etichetta",
-      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24)"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 4",
-      "voce": "Dove: le ali — nessun box con quel luogo nell'etichetta",
-      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24)"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
       "scena": "SCENA 5",
       "voce": "Dove: l'altare — nessun box con quel luogo nell'etichetta",
       "perche": "il box dell'altare in questa scena è la prosa del salto della sfera, che non si scrive prima del voto cieco del DM (ADR-0093); fino ad allora il DM racconta"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C1",
-      "scena": "SCENA 6",
-      "voce": "nessun box read-aloud",
-      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24). Il box d'arrivo resta quello di ARC07-DEF-5 Scena 2, a cui la scena rimanda"
     },
     {
       "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
@@ -260,13 +239,6 @@
       "scena": "SCENA 6",
       "voce": "Dove: l'altare — nessun box con quel luogo nell'etichetta",
       "perche": "il box dell'altare in questa scena è la prosa del salto della sfera, che non si scrive prima del voto cieco del DM (ADR-0093); fino ad allora il DM racconta; il box d'arrivo è in ARC07-DEF-5 Scena 2"
-    },
-    {
-      "file": "08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md",
-      "regola": "C3",
-      "scena": "SCENA 6",
-      "voce": "Dove: la porta — nessun box con quel luogo nell'etichetta",
-      "perche": "box segnaposto: il master ne elenca il contenuto («⚠ BOX DA SCRIVERE» nella scena), lo scrive autore-prosa-gioco; il residuo si toglie quando il box entra (R-269, 2026-12-24)"
     }
   ]
 }

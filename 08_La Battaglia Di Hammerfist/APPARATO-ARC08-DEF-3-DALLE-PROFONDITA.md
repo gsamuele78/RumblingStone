@@ -64,7 +64,10 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 1 | il Cuore della Montagna | Tolkien lead | 8 |
 | SCENA 2 | la porta e il centro, i cardini cedono | Salvatore lead | 8 |
 | SCENA 3 | il centro, il fischietto | Andor lead | 8 |
+| SCENA 3 | le ali | Andor lead | 6 |
 | SCENA 4 | l'altare e il condotto, l'acqua | Salvatore lead | 7 |
+| SCENA 4 | le ali, le lame | Salvatore lead | 5 |
 | SCENA 5 | il veterano | Salvatore lead | 4 |
+| SCENA 6 | la porta, dopo la luce | Salvatore lead | 5 |
 | SCENA 7 | dalla porta all'altare, il corno | Casa di Davide lead | 7 |
 | SCENA 8 | il Cuore della Montagna, la caverna liberata | Casa di Davide lead | 8 |

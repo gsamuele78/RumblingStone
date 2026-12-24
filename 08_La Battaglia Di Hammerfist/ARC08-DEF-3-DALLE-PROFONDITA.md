@@ -254,8 +254,10 @@ via migliore per salvare il Re, e il master la premia.
 
 **Quanti sono, e chi l'ha detto.** I trenta orchi e i venti hobgoblin sono
 quelli dell'ARC-07 `[CANONE — DM 2026-10-03, D38; DM 2026-10-12, D77]`; il
-sergente viene dalla Guida e dalla MAPPA 5. I quindici bugbear:
-`[INFERRED — Domanda 7, dedotta: i bugbear sono 15, e non 20?; base: la card P16 del 2026-11-04 sul condotto ne fa salire «5 dei 15»; MAPPA 5; nessuna card chiede il numero da sola]`
+sergente viene dalla Guida e dalla MAPPA 5; i quindici bugbear sono i «15» della
+card sul condotto `[CANONE — DM 2026-11-04, P16]`. Le tre ondate, più Grimjaw e
+le sue dieci guardie, sono confermate insieme `[CANONE — DM 2026-12-24, i nemici
+per ondata della MAPPA 5]`.
 
 ### La linea dei novanta `[INFERRED — Domanda 5, consigliata applicata: va bene risolvere i nani a lato, per sfondatori?; base: le ondate della Guida e la MAPPA 5, che non dicono quanti nemici arrivano agli eroi; il metodo è quello dell'anello di `ARC08-DEF-2`, Scena 8]`
 
@@ -505,7 +507,7 @@ eroe fa due turni pieni, e ogni turno è una scelta che si vede al round 3:
 
 | Gesto | Cosa cambia | → dove |
 |---|---|---|
-| prendere un lato della linea | quel lato non si apre (§0-bis) | Scene 2-4 |
+| prendere un lato della linea | quel lato non si apre (§0-bis) | Scene 2-4; per un'ala, il box «le ali» della Scena 3 |
 | *guarigione* di Harbek sul Re | il conto si ferma; il Re apre gli occhi, +2 al morale dei nani | Scena 1, sotto |
 | *preghiera* di Harbek | +1 a tutto per i nani entro 12 m `[SRD: Prayer]` | Scene 2-3 |
 | canto di Nala, stendardo di Yrsa | il morale dei nani conta 2 in meno per la paura; lo stendardo dà +3 ai TS contro la paura | Scene 2, 5 |
@@ -608,20 +610,15 @@ che arrivino: i nani persi di quell'ala si dimezzano.
 > rompere il passo. Il fischietto suona due volte, e le file si aprono in
 > due. Che fate?*
 
-<!-- apparato -->
-**⚠ BOX DA SCRIVERE — «le ali»** (segnaposto: lo scrive `autore-prosa-gioco`).
-Etichetta: `Read-aloud (Andor lead) — le ali`. Box di luogo, tre o quattro
-frasi, sotto i 500 caratteri. Si legge la prima volta che un eroe va a tenere
-un'ala.
+**Quando un eroe va a tenere un'ala** per la prima volta, anche se è già
+successo nella Scena 1 o nella 2, si legge questo:
 
-- **Deve contenere**: il lato della sala lontano dalla porta, dove la linea è
-  sottile e si piega verso l'altare; il pilastro della volta, grosso, che
-  taglia la vista; il terrazzo basso con le stalagmiti; la luce fredda e
-  uguale dei cristalli, e l'unica ombra della sala, quella dietro il pilastro.
-- **Chiude** sull'ombra dietro il pilastro: è da lì che arriva la Scena 4.
-- **Non deve contenere**: misure, numeri di nani, nomi propri nuovi, i
-  bugbear o qualunque nemico, il condotto, un'azione degli eroi, «Che fate?».
-<!-- /apparato -->
+> **Read-aloud (Andor lead) — le ali.** *Lontano dalla porta la sala si allarga
+> e la linea si fa sottile, pochi scudi piegati all'indietro verso l'altare. Di
+> fianco c'è un terrazzo basso, irto di stalagmiti, dove qualcuno ha posato un
+> fagotto di bende ancora pulite. Un pilastro della volta, largo quanto un carro
+> coi buoi, taglia via metà della vista. La luce dei cristalli cade fredda e
+> uguale dappertutto, tranne lì dietro: dietro il pilastro c'è ombra.*
 
 **Scheda d'entrata — il sergente hobgoblin, il fischietto** *(A.2;
 `Bestiario/mostri/hobgoblin-sergente-cr5.md`)*
@@ -674,11 +671,12 @@ G2-31]`, ⚠ Non SRD.
   succede: è il round che gli eroi hanno per arrivare agli arcieri, o per
   mettere qualcosa fra loro e l'altare.
 - **Se gli hobgoblin vedono il Re sveglio**, perché Harbek l'ha curato, hanno
-  −2 a tutti i tiri per 5 round, come sotto la luce della sfera. I due −2 non
-  si sommano `[INFERRED — Domanda 3, estensione: il −2 vale
-  anche alla vista del Re che apre gli occhi e comanda?; base: la card del
-  2026-12-20 dà il −2 per l'Apparizione; nessuna scheda del Bestiario li dà
-  immuni alla paura]`.
+  −2 a tutti i tiri per 5 round, senza prova, come sotto la luce della sfera
+  `[CANONE — DM 2026-12-24, gli hobgoblin e la paura: «va bene sono daccordo»]`.
+  Se poi arriva la sfera, il −2 resta −2 e i 5 round ripartono dal 9
+  `[INFERRED — Chi ha già il −2 per il Re resta a −2 sotto la sfera?; base: SRD,
+  la paura è cumulativa e uno scosso scosso di nuovo diventa spaventato; qui il
+  −2 è una penalità fissa della card, che non fa fuggire gli hobgoblin]`.
 - **Se Dana cade**: Scena 4, «Se cade la Madre Superiora».
 
 Al round 6, se il sergente è vivo, i venti spingono; se è a terra si
@@ -689,7 +687,7 @@ messi in fuga: Intimidire in **prova contrapposta** contro **1d20 + 3 DV + 0** d
 Intimidate]` `[INFERRED — Intimidire vale contro un gruppo intero?; base:
 SRD, Intimidate si usa su un bersaglio; il master lo estende ai venti
 quando il loro capo è caduto]`. Gli hobgoblin hanno paura come gli
-altri (domanda 3). Un hobgoblin che si arrende chiede di
+altri `[CANONE — DM 2026-12-24]`. Un hobgoblin che si arrende chiede di
 essere portato fuori vivo, e lo dice in Comune.
 
 **Scalare lo scontro.**
@@ -721,20 +719,14 @@ essere portato fuori vivo, e lo dice in Comune.
 Il box è il segnale. Chi lo dice al tavolo («ascolto l'acqua») tira
 Ascoltare CD 15 (§0-bis); chi sta già alla bocca del condotto lo sente senza tiro.
 
-<!-- apparato -->
-**⚠ BOX DA SCRIVERE — «le ali, le lame»** (segnaposto: lo scrive
-`autore-prosa-gioco`). Etichetta: `Read-aloud (Salvatore lead) — le ali, le
-lame`. Box di round, due o tre frasi. Si legge al round 8, a chi sta su
-un'ala, o a chi ha superato l'Osservare al round 7.
+**Al round 8**, a chi sta su un'ala, si legge questo; a chi ha superato
+l'Osservare, già al round 7:
 
-- **Deve contenere**: l'odore di bagnato prima del rumore; l'ombra dietro il
-  pilastro che si muove; una sagoma alta e pelosa, il cuoio annerito, la lama
-  unta; il silenzio, perché si parlano a segni.
-- **Chiude** su «Che fate?».
-- **Non deve contenere**: quanti sono, la parola «bugbear» o «assassino», il
-  condotto e l'altare (li ha il box qui sopra), la paralisi, la morte di un
-  nano che il conto del lato non abbia già deciso.
-<!-- /apparato -->
+> **Read-aloud (Salvatore lead) — le ali, le lame.** *Prima arriva l'odore, di
+> pelo bagnato, e nessun rumore. Poi un pezzo dell'ombra dietro il pilastro si
+> stacca dalla pietra: è alto, peloso, stretto in un cuoio annerito, e il ferro
+> che tiene basso è unto e non manda luce. Alza due dita, le piega di lato, e
+> dal buio un'altra mano risponde. Che fate?*
 
 **Comparse**
 
@@ -751,7 +743,7 @@ i morti, la gente.
 
 | Round | Cosa succede | Il tiro |
 |---|---|---|
-| **7 · L'aggiramento** | 5 bugbear per ala girano intorno ai pilastri ovest (Y11-Y18) ed est (AQ11-AQ18); i 5 del condotto arrivano alla bocca sud (AH49) | **Osservare** contro il Nascondersi (+17) sulle ali; **Ascoltare** CD 15 sul condotto. Chi supera agisce prima di loro al round 8 |
+| **7 · L'aggiramento** | 5 bugbear per ala girano intorno ai pilastri ovest (Y11-Y18) ed est (AP11-AP18); i 5 del condotto arrivano alla bocca sud (AH49) | **Osservare** contro il Nascondersi (+17) sulle ali; **Ascoltare** CD 15 sul condotto. Chi supera agisce prima di loro al round 8 |
 | **8 · Le lame** | ogni ala senza eroe lascia passare 3 bugbear verso l'altare; con un eroe, l'eroe ne ha 2 addosso. I 5 del condotto salgono dietro l'altare: ad AH30 ci sono 30 m, e al round 9 colpiscono il Re solo se sono già adiacenti (sotto) | furtivo +4d6 su chi è fiancheggiato o colto alla sprovvista; sul Re sulla barella **a ogni colpo** `[CANONE — DM 2026-11-25, card «il Re sulla barella»]` |
 | **9 (sotto la sfera)** | l'ordine della Scena 5: chi è già adiacente al Re agisce, poi la luce, poi nessuno si avvicina più all'altare | **attacco mortale** sul primo colpo, se è un furtivo: Tempra CD 16; sul Re uccide, sui pregen paralizza `[CANONE — DM 2026-10-22]` |
 
@@ -815,7 +807,7 @@ Come arriva viva alla Cerimonia:
 |---|---|
 | subito | una cura qualunque, di Harbek o delle Cantitrici: da 1 pf in su riapre gli occhi e torna alla barella |
 | round 9, la luce | i 2d8 pf dei nani toccano anche a lei: bastano, se non era vicina a −9 |
-| round 11, i PG | il *Condotto Divino* di Aegis Fang, o una cura di Hella (Scene 6 e 8) |
+| round 11, i PG | il *Condotto Divino* di Aegis Fang, se è allo Stadio 1 (Scena 6), o una cura di Hella (Scene 6 e 8) |
 | Scena 8 | se è ancora a terra, il portale lo apre una Cantitrice `[CANONE — DM 2026-10-15, D91]`. Dana resta nel Cuore con loro, e ai bastioni non sale |
 | Giorno 21, la Cerimonia | è in piedi: fra la battaglia e la festa passano due giorni, e le Cantitrici hanno di nuovo i loro incantesimi |
 
@@ -926,7 +918,7 @@ solo questi: il resto della Guida (3C: *benedizione*, armi naniche +1) no.
 | il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato (`ARC07-DEF-5` §1, D77). Se Harbek l'ha curato ha 128 pf (98 con LI 9) e non è più esausto `[SRD: Heal]`; se no resta a 8 pf ed esausto. Se è vivo apre gli occhi, e al round 11 riconosce Thorik |
 | le statue | gli occhi di rubino si accendono |
 | gli orchi nella caverna | Volontà **CD 25** `[CANONE — DM 2026-10-03, D38]`: chi fallisce è in panico e fugge verso la porta; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale |
-| gli hobgoblin e il sergente | nessuna prova: −2 a tutti i tiri per 5 round, dal 9 al 13 (Guida, 3C). Hanno paura come gli altri: nessuna scheda del Bestiario li dà immuni (domanda 3) |
+| gli hobgoblin e il sergente | nessuna prova: −2 a tutti i tiri per 5 round, dal 9 al 13 (Guida, 3C). Hanno paura come gli altri `[CANONE — DM 2026-12-20; DM 2026-12-24]` |
 | i bugbear | nessuna prova e nessun malus; dopo la luce cercano la fuga (Bestiario, «Morale») |
 | Grimjaw, quando entra al round 12 | Volontà CD 18 o perde 1 round per lo shock `[CANONE — DM 2026-10-19, D11]` |
 | i PG | un round di sorpresa, il round 11 (Scena 6) |
@@ -998,21 +990,17 @@ che è 18.
 giocatori li hanno vissuti: si saltano. Se Dana è a terra, il «Sono tornati»
 lo dice una Cantitrice. I PG sono sull'altare, a +3 m.
 
-<!-- apparato -->
-**⚠ BOX DA SCRIVERE — «la porta, dopo la luce»** (segnaposto: lo scrive
-`autore-prosa-gioco`). Etichetta: `Read-aloud (Salvatore lead) — la porta, dopo
-la luce`. Box di round, due o tre frasi. Si legge dopo il box d'arrivo e prima
-dei gesti: dice al tavolo che cosa c'è davanti.
+**Poi, prima dei gesti**, si legge che cosa c'è davanti. Il «Che fate?» si dice
+qui, e si toglie dal box d'arrivo:
 
-- **Deve contenere**: gli orchi che si accalcano sulla soglia e hanno smesso di
-  urlare; gli hobgoblin che arretrano al passo, a scudi alti, senza voltarsi;
-  a terra, fra le file e la porta, le armi lasciate cadere.
-- **Una frase di ricambio**, se Dana ha alzato il *muro*: al posto del varco
-  c'è la pietra, e i fuggiaschi ci battono contro.
-- **Chiude** su «Che fate?», che allora si toglie dal box d'arrivo.
-- **Non deve contenere**: la sfera, il salto, i corpi o le sensazioni dei PG
-  (li hanno i box di `ARC07-DEF-5`); i bugbear; Grimjaw e il corno (Scena 7).
-<!-- /apparato -->
+> **Read-aloud (Salvatore lead) — la porta, dopo la luce.** *Sulla soglia gli
+> orchi si accalcano uno sull'altro per uscire, e hanno smesso di urlare. Gli
+> hobgoblin arretrano al passo, a scudi alti, senza voltarsi. Fra le file dei
+> nani e la porta il pavimento è pieno di armi lasciate cadere, e un'ascia gira
+> ancora su se stessa, piano. Che fate?*
+
+Se Dana ha alzato il *muro*, la prima frase diventa: *Dove c'era il varco adesso
+c'è pietra, e gli orchi ci battono contro coi pugni, e hanno smesso di urlare.*
 
 **Comparse**
 
@@ -1056,16 +1044,29 @@ libera, chi lo tiene li ha in trappola.
 
 | PG | Il gesto | Cosa cambia stasera |
 |---|---|---|
-| **Thorik** | Aegis Fang è sveglia, allo **Stadio 1**: +4 sacra ritornante, +2d6 contro i malvagi, e *Dragondoom* come prima `[CANONE — DM 2026-10-21, D5: «Stadio 1 all'arrivo»]`. Un lancio sul nemico scosso più vicino al Re, un ordine ai nani, o il **Condotto Divino**: 1/giorno, azione standard, *guarigione* a livello d'incantatore 15 (**150 pf**) su tutti i nani alleati entro 9 m | col Condotto si rialzano insieme il Re (158 pf se era a 8, non più esausto), Dana e gli eroi intorno all'altare. L'Aura della Forgia è ancora addosso: *Possenza Divina* e *Protezione dal Male* fino all'alba del 1372 (`ARC07-DEF-5` §1, D17 e D91) |
+| **Thorik** | col Rituale 4 fatto (sotto), Aegis Fang è allo **Stadio 1**: +4 sacra ritornante, +2d6 contro i malvagi, e *Dragondoom* come prima `[CANONE — DM 2026-10-21, D5: «Stadio 1 all'arrivo»]`. Un lancio sul nemico scosso più vicino al Re, un ordine ai nani, o il **Condotto Divino**: 1/giorno, azione standard, *guarigione* a livello d'incantatore 15 (**150 pf**) su tutti i nani alleati entro 9 m | col Condotto si rialzano insieme il Re (158 pf se era a 8, non più esausto), Dana e gli eroi intorno all'altare. L'Aura della Forgia è ancora addosso: *Possenza Divina* e *Protezione dal Male* fino all'alba del 1372 (`ARC07-DEF-5` §1, D17 e D91) |
 | **Tordek** | atterra fra i nemici e la porta e apre il varco: raffica, pugno stordente | i fuggiaschi contro il *muro* non passano senza di lui |
 | **Hella** | i Treant dalla pietra (`ARC07-DEF-5`, A.3); *pelle coriacea*; niente *intralciare* (Guida, round 11) | Durik arriva con lei, legato alla Collana, e va dove lei lo manda (`ARC07-DEF-5`, Scena 2) |
 | **Artemis** | si leva in volo e trasforma l'imbuto della porta in un killbox di deflagrazioni; la luce piena annulla la sua *oscurità* (Guida, round 11) | col pegno fallito ha un livello negativo e un −1 in più a tutto; è affaticato comunque `[CANONE — DM 2026-11-25, card «pegno di Artemis»]` |
 
-**Aegis Fang, perché è già sveglia.** L'assedio che la sveglia è quello del
-−1000, vinto prima del salto (`ARC07-DEF-4`, Scena 12): il Rituale 4 è giocato
-`[CANONE — DM 2026-12-03, R-054]`. Il Condotto torna col salto, che vale una
-notte (`ARC08-11` §3.2-bis). Se il tavolo non ha giocato il −1000, l'ascia è
-allo Stadio 0: +2 ritornante, *Dragondoom*, e niente Condotto.
+**Aegis Fang, sveglia o no.** A svegliarla è il **Rituale 4**, che si gioca nel
+−1000 a battaglia vinta (`ARC07-DEF-4`, Scena 12). È quasi obbligato: non si
+fallisce, e nello stesso momento si accende il Rubino, quello che riporta gli
+eroi qui. Per il gruppo RumblingStone è stato giocato, quindi **Stadio 1**
+`[CANONE — DM 2026-12-24, «per il gruppo il rituale è stato giocato»]`. Il
+Condotto torna col salto, che vale una notte (`ARC08-11` §3.2-bis).
+
+**Se il rito non è stato fatto**, perché il tavolo ha saltato il −1000, la sfera
+arriva lo stesso al round 9 `[INFERRED — Senza il Rituale 4, che cosa riporta gli
+eroi?; base: `ARC08-10` §5.5 li fa arrivare anche se il −1000 non è stato
+giocato, e non dice come; `ARC07-DEF-4`, Scena 12, accende il Rubino solo col
+rito]`, e cambia questo:
+
+| Che cosa | Senza il Rituale 4 |
+|---|---|
+| Aegis Fang | **Stadio 0**: +2 ritornante e *Dragondoom*; niente danni sacri, niente Condotto Divino |
+| il Re, Dana, gli eroi a terra | nessuno li rialza tutti insieme al round 11. Restano le cure di Harbek, delle Cantitrici e di Hella; senza una cura il Re resta a 8 pf ed esausto, e in §7 è la riga «parziale» |
+| l'Aura della Forgia | non c'è, perché viene dallo stesso rito: niente *Possenza Divina* e *Protezione dal Male* addosso ai PG |
 
 **Re Thorek (aprendo gli occhi, a fatica):** *«Moradin ha… ascoltato… la
 Forgia… eterna…»* `[INFERRED — Domanda 15, aperta: il Re dice a Thorik questa
@@ -1492,20 +1493,24 @@ precedenti, o sono regia che si può cambiare senza toccare il canone.
   deciso `[CANONE — DM 2026-10-12, D77]`: resta da scegliere la frase.
   - A) «Moradin ha… ascoltato… la Forgia… eterna…» (`ARC08-11` §3.2).
   - B) «Tu… portatore… degno.» (`ARC07-DEF-5`, Scena 2).
-  - **Consigliata: A.** Dove si vede: Scena 6.
+  - C) una fusione delle due, sulla traccia data dal DM il 2026-12-24: è in
+    preparazione, e non entra nel testo prima del suo sì.
+  - Nel testo, intanto, c'è la A. Dove si vede: Scena 6.
 
 ### Chiuse da una scelta del DM o dal canone
 
 | N. | Che cosa vale | Fonte |
 |---|---|---|
 | **2** · gli effetti dell'Apparizione | gli orchi tirano Volontà CD 25; gli hobgoblin hanno −2 per 5 round senza prova; i bugbear niente; i nani 2d8 pf e +6 di morale; Grimjaw CD 18 al round 12. Il resto della Guida (3C) non si applica | `[CANONE — DM 2026-12-20, card «D38 orchi, −2 hobgoblin»]`; D38, D11, DM 2026-10-18 |
+| **3** · la paura degli hobgoblin | come gli altri: −2 a tutti i tiri per 5 round sotto la luce, e lo stesso se vedono il Re sveglio; Intimidire funziona. Scene 3 e 5 | `[CANONE — DM 2026-12-24, «va bene sono daccordo»]` |
 | **4** · i pf del Re dopo la *guarigione* | si seguono le regole: 8 + 120 = **128** con livello d'incantatore 12, 8 + 90 = **98** con 9; non è più esausto. Resta da leggere sul manuale il livello di Harbek (sotto) | `[CANONE — DM 2026-12-20, domanda 4: si seguono le regole]`; `[SRD: Heal]` |
+| **7** · quanti nemici sfondano | 30 orchi, 20 hobgoblin e il sergente, 15 bugbear, poi Grimjaw e 10 guardie. §0-bis | `[CANONE — DM 2026-12-24, i nemici per ondata della MAPPA 5]`; D38, D77, P16 |
 | **9** · Grimjaw morto nella caverna | torna rianimato al finale (GS 14, 113 pf) solo se una sua guardia ne porta fuori il corpo; se il corpo resta, è fuori per sempre. Scena 7, §7 | `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]` |
 | **10** · il livello dei PG | tutti e quattro al 14° dall'arrivo, Hella compresa (91.066 PX); APL 14, tetto EL 18 | `ARC08-11` §3.2-bis; `ARC08-10` §1 |
 | **11** · Durik e l'Aura della Forgia al round 11 | ci sono: l'Aura dura fino all'alba del 1372, Durik arriva con la Collana. L'«alba vera» di `ARC08-11` §3.2-bis riguarda solo quello che si ricarica col salto | `ARC07-DEF-5` §1 e Scena 2, D17 e D91 |
 | **12** · il libretto, §12 | il Giorno 3 chiude alla porta di mithral; la resistenza al Cuore è questa serata. Il libretto (`ARC08-18`) si allinea a questo | `[CANONE — DM 2026-10-22]`, `ARC08-DEF-2` |
 | **16** · il colpo destinato al Re | lo prende Dana se è accanto alla barella, Hrolf se Dana è alla porta; caduta Dana, Hrolf. Scena 4 | `[CANONE — DM 2026-12-24, card «chi si prende il colpo destinato al Re»: «Chi è più vicino»]` |
-| **18** · Aegis Fang al round 11 | Stadio 1: +4 sacra ritornante, *Dragondoom*, Condotto Divino 1/giorno. Il «finché il Rituale 4 non è giocato» del 2026-12-05 e lo «Stadio 1 all'arrivo» vanno d'accordo: il Rituale 4 si gioca nel −1000, prima di questa scena. Scena 6 | `[CANONE — DM 2026-10-21, D5]`; `[CANONE — DM 2026-12-03, R-054]` |
+| **18** · Aegis Fang al round 11 | dipende dal Rituale 4, che si gioca nel −1000 ed è quasi obbligato. Fatto, come per il gruppo RumblingStone: Stadio 1 (+4 sacra ritornante, *Dragondoom*, Condotto Divino 1/giorno). Non fatto: Stadio 0, e la Scena 6 dice che cosa manca | `[CANONE — DM 2026-12-24]`; D5 del 2026-10-21 |
 | **19** · le frecce sul Re | le prende Dana, finché è accanto al Re; può cadere prima del finale. Scene 3 e 4 | `[CANONE — DM 2026-12-24, card «Dana fa scudo al Re anche contro le frecce»: «Sì, finché è col Re»]` |
 
 ### Dedotte da scelte precedenti
@@ -1516,8 +1521,6 @@ marca della scelta quando la copre per intero.
 
 | N. | Che cosa fa il master | Da dove viene |
 |---|---|---|
-| **7** · quanti nemici sfondano | 30 orchi, 20 hobgoblin e il sergente, 15 bugbear | orchi e hobgoblin: D38 e D77. Bugbear: la card P16 del 2026-11-04 parla di «5 dei 15» |
-| **3** · la paura degli hobgoblin | come gli altri: −2 sotto la luce, e lo stesso −2 (non si somma) se vedono il Re sveglio; Intimidire funziona | la card del 2026-12-20 copre l'Apparizione; il Re e Intimidire sono un'estensione |
 | — · se Dana cade | non scende sotto −9, e arriva viva alla Cerimonia. Scena 4 | DM 2026-10-18 («cade, non muore») e 2026-10-21, D5 («Dana viva») |
 | — · quanti tirano al Re | solo gli sfondatori, sei al massimo. Scena 3 | D77 e D92, come nell'ARC-07 |
 
@@ -1562,7 +1565,9 @@ prima» e «sempre Hrolf». Un secondo controllo ha trovato risposte già date:
 la 7 era un'alternativa con 50 orchi, 30 hobgoblin e 20 bugbear; la 3 li dava
 immuni sulla sola parola della MAPPA 5 e della CM-1; la 15 poteva far svenire
 il Re; la 18 dava ad Aegis Fang il profilo +2, leggendo come «assedio» quello
-del 1372. Il *muro* di Dana le faceva lasciare la barella.*
+del 1372. Il *muro* di Dana le faceva lasciare la barella. Sempre il 24 Jfs ha
+confermato la 3 e i nemici per ondata, e ha detto che il Rituale 4 è condizione
+di modulo; l'aggiramento est passava per AQ11-AQ18, dentro il pilastro.*
 <!-- /storico -->
 
 ### Restano aperte, fuori dalle domande
@@ -1574,6 +1579,10 @@ del 1372. Il *muro* di Dana le faceva lasciare la barella.*
   1-6, righe 18-25) invece che a 30 m `[CANONE — DM 2026-10-30]`. La prima
   fila va verso la riga 6, i capi verso la riga 11, e Yrsa con loro. Si
   corregge nel lotto delle mappe (R-267/R-268), non qui.
+- **Le due frecce dell'aggiramento sulla MAPPA 5**: la rotta est è disegnata
+  AJ5, AQ11, AQ18, parte dal muro della porta e attraversa il pilastro
+  AQ12-AS14; quella giusta è AI5, AI6, AP11, AP18. La ovest taglia l'angolo in
+  AE6 e va fatta passare da AF6. Le corregge il lotto delle mappe.
 
 **Da segnalare, fuori da questo file.** `ARC08-15`, Handout 0 (r.29-33),
 dice ai giocatori che i loro personaggi trovano nel finale quello che i

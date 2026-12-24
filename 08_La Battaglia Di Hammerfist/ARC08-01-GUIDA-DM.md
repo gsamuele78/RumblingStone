@@ -1605,8 +1605,7 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 **Nemici che Sfondano:**
 - **30 Orchi Berserker** (prima ondata) `[CANONE — DM 2026-10-03, D38]`
 - **20 Hobgoblin + Sergente** (seconda ondata) `[CANONE — DM 2026-10-03, D38; DM 2026-10-12, D77]`
-- **15 Bugbear Assassini** (terza ondata), 5 dal condotto: il numero è dedotto dalla card P16 del 2026-11-04 (`ARC08-DEF-3`, domanda 7)
-<!-- storico: fino al 2026-12-24 qui si leggeva 50 orchi, 30 hobgoblin élite, 20 bugbear, contro le «Condizioni iniziali» di questa stessa Guida -->
+- **15 Bugbear Assassini** (terza ondata), 5 dal condotto `[CANONE — DM 2026-11-04, P16; DM 2026-12-24, i nemici per ondata della MAPPA 5]`
 - **Generale Grimjaw + 10 Guardie** (se ancora vivo): un corno nel tunnel al round 11, l'ingresso al round 12 `[CANONE — DM 2026-10-19, D11]`. Schede: `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md` (le guardie) e `ARC08-02` §1 (Grimjaw)
 
 
