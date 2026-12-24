@@ -127,48 +127,84 @@
     28.5
    ]
   },
-  {"type": "🪜", "at": [18.0, 19.5], "label": "Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro"},
-  {"type": "🪜", "at": [40.5, 19.5], "label": "Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro"},
   {
    "type": "🪜",
-   "rect": [
-    6.0,
-    21.0,
-    6.0,
-    4.5
-   ],
-   "label": "Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m"
+   "at": [
+    18.0,
+    19.5
+   ]
   },
   {
    "type": "🪜",
-   "rect": [
-    49.5,
-    21.0,
-    6.0,
-    4.5
-   ],
-   "label": "Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m"
+   "at": [
+    40.5,
+    19.5
+   ]
   },
-  {"type": "🪜", "at": [7.5, 25.5], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [9.0, 25.5], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [10.5, 25.5], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [7.5, 27.0], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [9.0, 27.0], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [10.5, 27.0], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [7.5, 28.5], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [9.0, 28.5], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [10.5, 28.5], "label": "gradini al bastione G1"},
-  {"type": "🪜", "at": [48.0, 25.5], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [49.5, 25.5], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [51.0, 25.5], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [48.0, 27.0], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [49.5, 27.0], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [51.0, 27.0], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [48.0, 28.5], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [49.5, 28.5], "label": "gradini al bastione G2"},
-  {"type": "🪜", "at": [51.0, 28.5], "label": "gradini al bastione G2"}
+  {
+   "type": "🪜",
+   "at": [
+    4.5,
+    24.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    54.0,
+    24.0
+   ]
+  }
  ],
- "hazards": [],
+ "hazards": [
+  {
+   "type": "🟥",
+   "rect": [
+    19.5,
+    25.5,
+    21.0,
+    3.0
+   ],
+   "label": "Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza",
+   "effect": "16d4 acido, Riflessi CD 29 dimezza; dopo, terreno difficile per 10 minuti"
+  },
+  {
+   "type": "🟥",
+   "rect": [
+    21.0,
+    24.0,
+    6.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🟥",
+   "rect": [
+    33.0,
+    24.0,
+    6.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🟥",
+   "rect": [
+    21.0,
+    28.5,
+    18.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🟥",
+   "rect": [
+    22.5,
+    30.0,
+    15.0,
+    1.5
+   ]
+  }
+ ],
  "units": [
   {
    "faction": "Mano Rossa",

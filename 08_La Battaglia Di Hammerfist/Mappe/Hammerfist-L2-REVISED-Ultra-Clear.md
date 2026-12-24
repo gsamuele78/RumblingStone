@@ -742,7 +742,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 **Quando si usa:** Giorno 3, round speciale (guida: `../ARC08-01-GUIDA-DM.md` § Incontro 2B/2E e "MAPPA 2B-CORRETTA")
 **Dove sta nella 2A:** è il tratto centrale del fronte sud, colonne AO-CB e righe 53-78 della 2A (colonna 2B = colonna 2A − 40, riga 2B = riga 2A − 52). Nord in alto: il cortile esterno sopra, il fossato e l'orda sotto.
 
-### 🎯 COMPRENSIONE: i bastioni G1 e G2 e la piattaforma sopra il cancello, visti dall'alto nel round della picchiata. Al corno del drago il Re è salito sul cancello per tenere i nani ai loro posti, e il soffio lo prende lì: lo prende lui, per scelta del DM. Il drago arriva da sud, dal fossato; il cono disegnato è l'area del soffio, che parte dal drago e va verso il Re. Chi è nel cono decide ADESSO (opzioni PNG sotto).
+### 🎯 COMPRENSIONE: i bastioni G1 e G2 e la piattaforma sopra il cancello, visti dall'alto nel round della picchiata. Al corno del drago il Re è salito sul cancello per tenere i nani ai loro posti, e il soffio lo prende lì: lo prende lui, per scelta del DM. Il drago arriva da sud, dal fossato; il cono rosso è l'area del soffio centrata su Re Thorek. Chi è nel cono decide ADESSO (opzioni PNG sotto).
 
 ### VISTA 1: GRIGLIA COMPLETA CON CONO DEL SOFFIO (40×26)
 
@@ -764,13 +764,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 12 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 13 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-15 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
-16 🟫 🟫 🟫 🔵 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
-17 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
-18 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
-19 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
-20 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
-21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
+15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+17 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫
+18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🔵 🔵 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
 22 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🪵 🪵 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 23 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 24 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
@@ -793,27 +793,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; AA9 ; Cantitrici della Pietra (Clr/Brd)
 @mark 9 ; K26 ; Orchi sulla riva del fossato
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
-@path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 T24 ; #1d6fd8
+@path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 V24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
-@zone M14-M14 ; Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
-@zone AB14-AB14 ; Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
-@zone F18-H20 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
-@zone AG18-AI20 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
-@zone E15-H17 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m
-@zone AH15-AK17 ; Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
 @zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m
-@zone A18-H20 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
-@zone AG18-AN20 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
-@zone S18-V21 ; Camminamento sopra il cancello: piano del corpo di guardia a +95 m, unisce i bastioni G1 e G2, merlatura a sud; sotto, il passaggio del cancello sfondato
 @zone S18-V20 ; Sopra il cancello, 15 m sul cortile esterno: il cancello è sotto, sfondato
 @zone S22-V25 ; Relitto del ponte levatoio nel fossato (crollato il Giorno 2)
 @zone N18-AA19 ; Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza
 ```
 
 ### ⚡ MECCANICA DEL SOFFIO (round 4 della sequenza della guida):
-- **Arrivo di Fauci sulla griglia:** l'ingombro 3×3 è S-U 23-25, con il centro su **T24** (il segnalino). Il percorso di picchiata finisce su T24: con il centro su V24 il drago occuperebbe U-W 23-25, fuori dal segnalino.
-- **Area:** cono di acido 18 m che parte dal drago (vertice fra T e U, sul bordo nord del drago, fra le righe 22 e 23) e va verso il Re (T19), in sagoma di 12 quadretti: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (M-AB, righe 11-21). **Limite:** la sagoma è in pianta. Con il drago 15 m sopra la piattaforma, in tre dimensioni i 18 m arrivano al piano della piattaforma solo fino a circa 10 m dalla sua verticale (riga 16 circa); il testo non fissa la quota nell'istante del soffio, e il disegno non è corretto per questo.
+- **Area:** cono di acido 18 m centrato su **Re Thorek (T19)**: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (N-AA, righe 17-21)
 - **Danni:** 16d4 acido (media 40) · **TS:** Riflessi **CD 29** dimezza (scheda del Bestiario)
 - **Bersagli tipici:** Re Thorek + Borin + 12 Guardie Reali sulla piattaforma (6-8 guardie KO probabili)
 - **Effetti collaterali:** armature 1d4 danni permanenti CA; armi metalliche 25% corrose; quadretti colpiti = terreno difficile (acido residuo, 10 min)
@@ -822,7 +812,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re (For CD 25; entrambi +2 TS; 1d6 da caduta) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
 - **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 2 mira (+1), round 3 tiro in picchiata CD 25; freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
 - **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · *Mass Cure Critical* round 4 · Invocazione a Moradin (Car CD 22: +4 sacro ai TS di tutti / fallita: −2)
-- **NALA (D16, ai piedi della rampa ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 17 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
+- **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 17 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
 
 ### 🌍 AMBIENTE
 | Elemento | Dove | Effetto |
@@ -830,9 +820,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Bastioni G1, G2, 15 m sul cortile esterno | I-R e W-AF, righe 14-21 (15 × 12 m ciascuno) | caduta 15 m = 5d6 (SRD, 1d6 ogni 3 m); nessun riparo dal soffio dall'alto |
 | Piattaforma sopra il cancello, 15 m sul cortile esterno (615 m s.l.m.) | S-V, righe 18-20 | il cancello è sotto, già sfondato; qui stanno il Re e la guardia: il Re ci è salito al corno del drago per tenere i nani ai posti (MAPPA 2A, posizioni del Giorno 3) |
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
-| Merlature 🧱 | riga 21 | copertura (+4 CA, +2 ai TS su Riflessi) SOLO vs attacchi dal basso — inutili contro il cono |
-| Cono del soffio | 18 m, M-AB righe 11-22 in pianta (vertice fra T e U sul bordo nord del drago) | disegnato dalla riga «@zone Cono del soffio»; vedi meccanica sopra |
-| Scale 🪜 | M14 e AB14 (bastioni), E15-H17 e AH15-AK17 (camminamento) | dai bastioni al cortile esterno (−15 m) per la scala chiusa nel bastione, 27 m di gradini: **5 round** (3 col doppio movimento), circa 5 col Re in barella; dentro non si è sotto tiro né nel cono `[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`; dal camminamento (−12 m) per le rampe piegate E15-H17 e AH15-AK17, 16,5 m: 3 round (2 col doppio movimento) |
+| Merlature 🧱 | riga 21 | copertura 3/4 SOLO vs attacchi dal basso — inutili contro il cono |
+| Cono del soffio 🟥 | N-AA, righe 17-21 | vedi meccanica sopra |
+| Scale 🪜 | M14 e AB14 (bastioni), D17 e AK17 (camminamento) | discesa al cortile esterno (−15 m) in 1 round |
 | Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |
 
 ### ⚔️ TATTICHE (Fauci di Palude)
@@ -844,8 +834,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Stato | Trigger | Cosa cambia | Effetto |
 |---|---|---|---|
 | A — Picchiata | com'è disegnata | — | opzioni PNG round 1-3 |
-| B — Soffio | round 4 | nel cono resta acido (terreno difficile); 6-8 guardie a terra | Re −80 PF circa, Cos ridotta |
-| C — Conseguenze | round 5-6 | evacuazione: scala chiusa di G1 (M14, circa 5 round con la barella), poi 45 m di cortile esterno fino alla Porta Interna, il cortile interno e la statua; morale nanico −4 per 24h | trigger Ritirata Disperata → `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1 |
+| B — Soffio | round 4 | cono 🟥 = acido residuo (terreno difficile); 6-8 guardie a terra | Re −80 PF circa, Cos ridotta |
+| C — Conseguenze | round 5-6 | evacuazione: scala di G1 (M14), poi 45 m di cortile esterno fino alla Porta Interna, il cortile interno e la statua; morale nanico −4 per 24h | trigger Ritirata Disperata → `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1 |
 | C′ — Re morto | se Thorek muore | crollo morale totale | resa immediata — vedi `../ARC08-10-ESITI-E-CONTINGENZE.md` PRIMA di permetterlo |
 
 ---
