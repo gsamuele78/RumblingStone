@@ -793,8 +793,8 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] un comando che dichiara di non scrivere e scrive fa fallire il test · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k dichiarazione_falsa`
     - [ ] un comando che scrive è rifiutato in sola lettura · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k sola_lettura`
 
-- [ ] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1024 · dad85f91 · 2026-12-24 · claude
   - Chiusura: il server MCP, il contratto dell'API REST (il server è R-237) e i sottocomandi di `dm.py` si generano dal registro; un cancello in CI boccia il disallineamento fra registro, `openapi.json` e catalogo MCP. Il Dip e il testo di R-237 (contratto generato dal registro e non dal manifest) cambiano in una PR sua: un nodo per PR. Nessuna rotta e nessun tool scritti a mano: aggiungere una voce al registro li fa comparire tutti. Misura prima e dopo: tool e sottocomandi identici alla foto di R-235.
   - Misura: `python3 scripts/dm.py registro --check-interfacce` esce 0.
   - Criteri:
