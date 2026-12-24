@@ -362,5 +362,150 @@ class TestPercorsiDifficili(unittest.TestCase):
         self.assertEqual(C.main([str(p), "--strict"]), 0)
 
 
+class TestDisegnoMancante(unittest.TestCase):
+    """Un marcatore che nomina una struttura o un oggetto vuole un disegno."""
+
+    @classmethod
+    def setUpClass(cls):          # segni di R-346: opt-in
+        cls._stile, C.R.STILE = C.R.STILE, "simboli"
+        cls.addClassCleanup(lambda: setattr(C.R, "STILE", cls._stile))
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _codici_di(self, direttive, righe=STANZA):
+        return _codici(_master(self.tmp, "d.md", righe, ["@north N", *direttive]))
+
+    def test_morde_sul_marcatore_di_un_oggetto_sul_solo_pavimento(self):
+        self.assertIn("disegno/mancante", self._codici_di(["@mark 1 ; B2 ; La statua del re"]))
+
+    def test_tace_se_il_nome_e_solo_un_luogo_di_riferimento(self):
+        self.assertNotIn("disegno/mancante", self._codici_di(["@mark 1 ; B2 ; Il chierico, accanto alla statua"]))
+
+    def test_tace_se_la_casella_ha_il_suo_simbolo(self):
+        righe = [STANZA[0], "🏰🗿⬜⬜⬜🏰", *STANZA[2:]]
+        self.assertNotIn("disegno/mancante", self._codici_di(["@mark 1 ; B2 ; La statua del re"], righe))
+
+class TestSimboloCoperto(unittest.TestCase):
+    """R-346: nessun segnalino o riquadro copre una balista, una chiocciola o un altro riquadro."""
+
+    @classmethod
+    def setUpClass(cls):          # segni di R-346: opt-in
+        cls._stile, C.R.STILE = C.R.STILE, "simboli"
+        cls.addClassCleanup(lambda: setattr(C.R, "STILE", cls._stile))
+
+    setUp = TestDisegnoMancante.setUp
+    _codici_di = TestDisegnoMancante._codici_di
+
+    def test_morde_sul_segnalino_accanto_alla_balista(self):
+        righe = [STANZA[0], "🏰🔵🎯⬜⬜🏰", *STANZA[2:]]
+        self.assertIn("posa/coperta", self._codici_di(["@zone C2-C2 ; balista"], righe))
+
+    def test_tace_a_due_quadretti(self):
+        righe = [STANZA[0], "🏰🔵⬜🎯⬜🏰", *STANZA[2:]]
+        self.assertNotIn("posa/coperta", self._codici_di(["@zone D2-D2 ; balista"], righe))
+
+
+class TestPortaSottoIlCamminamento(unittest.TestCase):
+    """Un muro col camminamento in cima: per le regole 🔳, disegnato 🏰 (@veste).
+    La porta che ci passa sotto sta fra due muri."""
+
+    RIGHE = [
+        "⬜⬜⬜⬜⬜⬜",
+        "🔳🔳🚪🚪🔳🔳",
+        "⬜⬜⬜⬜⬜⬜",
+    ]
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def test_la_veste_di_muro_regge_la_porta(self):
+        p = _master(self.tmp, "v.md", self.RIGHE,
+                    ["@north N", "@veste A2-B2 ; 🔳 ; 🏰", "@veste E2-F2 ; 🔳 ; 🏰"])
+        self.assertNotIn("posa/nel-muro", _codici(p))
+
+    def test_senza_veste_la_porta_resta_sospesa(self):
+        p = _master(self.tmp, "p.md", self.RIGHE, ["@north N"])
+        self.assertIn("posa/nel-muro", _codici(p))
+
+    def test_un_muro_da_un_lato_solo_non_basta(self):
+        p = _master(self.tmp, "u.md", self.RIGHE, ["@north N", "@veste A2-B2 ; 🔳 ; 🏰"])
+        self.assertIn("posa/nel-muro", _codici(p))
+
+
+class TestFreccePercorso(unittest.TestCase):
+    """Una freccia di @path passa solo dove si cammina e arriva libera (stile simboli)."""
+
+    RIGHE = [
+        "🏰❔🏰🏰🏰🏰",
+        "⬜⬜🗿⬜⬜⬜",
+        "⬜⬜🗿⬜⬜⬜",
+        "⬜⬜⬜⬜⬜⬜",
+    ]
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def codici(self, *direttive):
+        p = _master(self.tmp, "f.md", self.RIGHE, ["@north N", "@stile simboli", *direttive])
+        return _codici(p).count("freccia/bloccata")
+
+    def test_la_freccia_libera_arriva_al_tunnel(self):
+        self.assertEqual(self.codici("@path Fuga ; A4 B3 B1 ; #2c8c3c"), 0)
+
+    def test_non_attraversa_una_statua(self):
+        self.assertEqual(self.codici("@path Fuga ; D4 C2 B1 ; #2c8c3c"), 1)
+
+    def test_non_taglia_l_angolo_di_un_muro(self):
+        self.assertEqual(self.codici("@path Fuga ; A2 B1 ; #2c8c3c"), 1)
+
+    def test_non_finisce_nel_muro(self):
+        self.assertEqual(self.codici("@path Fuga ; A4 A2 A1 ; #2c8c3c"), 1)
+
+    def test_nessuna_pedina_nominata_all_arrivo(self):
+        self.assertEqual(self.codici("@path Fuga ; A4 B3 B1 ; #2c8c3c", "@mark 1 ; B2 ; Borin ; BG"), 1)
+
+    def test_la_cosa_che_si_muove_non_blocca_se_stessa(self):
+        self.assertEqual(self.codici("@path La statua scorre ; C3 D3 ; #6b4c36"), 0)
+
+    def test_senza_lo_stile_nuovo_non_si_controlla(self):
+        p = _master(self.tmp, "v.md", self.RIGHE, ["@north N", "@path Fuga ; D4 C2 B1 ; #2c8c3c"])
+        self.assertNotIn("freccia/bloccata", _codici(p))
+
+
+class TestOggettoSpostabile(unittest.TestCase):
+    """«@spostabile c1-c2 ; motivo»: la statua davanti alla porta segreta si
+    sposta, quindi la porta non e' murata e la freccia ci passa."""
+
+    RIGHE = [
+        "🏰🏰❔🏰🏰🏰",
+        "⬜⬜🗿⬜⬜⬜",
+        "⬜⬜⬜⬜⬜⬜",
+        "⬜⬜⬜⬜⬜⬜",
+    ]
+    FUGA = "@path Fuga ; C4 C1 ; #2c8c3c"
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def codici(self, *direttive):
+        p = _master(self.tmp, "s.md", self.RIGHE, ["@north N", "@stile simboli", self.FUGA, *direttive])
+        return _codici(p)
+
+    def test_senza_dichiararlo_la_porta_e_murata_e_la_freccia_bloccata(self):
+        c = self.codici()
+        self.assertIn("posa/nel-muro", c)
+        self.assertIn("freccia/bloccata", c)
+
+    def test_dichiarato_spostabile_la_porta_si_apre_e_la_freccia_passa(self):
+        c = self.codici("@spostabile C2-C2 ; la statua scorre e scopre la porta")
+        self.assertNotIn("posa/nel-muro", c)
+        self.assertNotIn("freccia/bloccata", c)
+
+    def test_senza_un_motivo_non_vale(self):
+        self.assertIn("posa/nel-muro", self.codici("@spostabile C2-C2 ; si"))
+
+
 if __name__ == "__main__":
     unittest.main()
+
