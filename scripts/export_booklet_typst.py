@@ -56,7 +56,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore import chi_si_incontra  # noqa: E402
 from dmcore.testo import (  # noqa: E402
-    capitoli_del_volume, con_apertura, con_chiusura, fondi_contratto_e_scheda, leggi_per_la_stampa, piega_ascii, sigle_d_appendice, slug, togli_storico, traduci_rimandi,
+    TITOLO_SCELTE, appendice_scelte, capitoli_del_volume, raccogli_scelte, con_apertura, con_chiusura, fondi_contratto_e_scheda, leggi_per_la_stampa, piega_ascii, sigle_d_appendice, slug, togli_storico, traduci_rimandi,
 )
 from dmcore.schede import Scheda, SchedaError, leggi_schede  # noqa: E402
 from dmcore import carte_tavolo  # noqa: E402
@@ -1690,55 +1690,61 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             for c in chi_si_incontra.mappe_stampate(leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))):
                 volume["native"].setdefault(c, f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»")
     citate = citate_nel_volume(base, elenco, nel_volume)
-    for cap, titolo, f in elenco:
-        if cap.get("layout") == "schede":
-            parti.append(schede(cap, base, f))
-            parti.append("")
-            continue
-        if cap.get("layout") == "carte":
-            parti.append(carte(cap, base, f))
-            parti.append("")
-            continue
-        fr = fregio_per(titolo, f, base, man.get("fregio"))
-        parti.append(f"#capitolo-aperto({json.dumps(titolo, ensure_ascii=False)}, "
-                     f"{'none' if not fr else json.dumps(fr, ensure_ascii=False)})")
-        if f.name not in etichettati:
-            etichettati.add(f.name)
-            parti.append(f"#metadata(\"capitolo\") <{RIMANDI[f.name]}>")
-        md = leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))
-        # la regia e la cassetta nominano tutti, ma lì non si incontra nessuno
-        if indice is not None and not chi_si_incontra.CONSULTAZIONE.search(titolo):
+    with raccogli_scelte() as scelte:
+        for cap, titolo, f in elenco:
+            if cap.get("layout") == "schede":
+                parti.append(schede(cap, base, f))
+                parti.append("")
+                continue
+            if cap.get("layout") == "carte":
+                parti.append(carte(cap, base, f))
+                parti.append("")
+                continue
+            fr = fregio_per(titolo, f, base, man.get("fregio"))
+            parti.append(f"#capitolo-aperto({json.dumps(titolo, ensure_ascii=False)}, "
+                         f"{'none' if not fr else json.dumps(fr, ensure_ascii=False)})")
+            if f.name not in etichettati:
+                etichettati.add(f.name)
+                parti.append(f"#metadata(\"capitolo\") <{RIMANDI[f.name]}>")
+            md = leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))
+            # la regia e la cassetta nominano tutti, ma lì non si incontra nessuno
+            if indice is not None and not chi_si_incontra.CONSULTAZIONE.search(titolo):
+                if volume is not None:
+                    m_ = re.match(r"^\s*([IVXLC]+)\s*·", titolo)
+                    volume["capitolo"] = f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»"
+                md, fatto = chi_si_incontra.arricchisci(md, f, indice, pg, volume=volume)
+                # quel che arriva da un altro master parla ancora di «DEF-4»
+                md = traduci_rimandi(md, f, nel_volume)
+                for riga in fatto:
+                    print(f"  · {titolo[:40]}: {riga}", file=sys.stderr)
+            # `"apertura"` (ADR-0122, S1): l'introduzione del capitolo, scritta a
+            # parte perché il master letto per `sezioni` non ne ha una. Dopo il
+            # riquadro «Chi si incontra», così gli sta davanti
+            if cap.get("apertura"):
+                md = con_apertura(md, (base / cap["apertura"]).read_text(encoding="utf-8"))
+            # `"chiusura"`: i PX del capitolo e chi sale, in fondo (§2-quater, punto 5)
+            if cap.get("chiusura"):
+                md = con_chiusura(md, (base / cap["chiusura"]).read_text(encoding="utf-8"))
+            if cap.get("sezioni"):
+                md = fondi_contratto_e_scheda(md)
             if volume is not None:
-                m_ = re.match(r"^\s*([IVXLC]+)\s*·", titolo)
-                volume["capitolo"] = f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»"
-            md, fatto = chi_si_incontra.arricchisci(md, f, indice, pg, volume=volume)
-            # quel che arriva da un altro master parla ancora di «DEF-4»
-            md = traduci_rimandi(md, f, nel_volume)
-            for riga in fatto:
-                print(f"  · {titolo[:40]}: {riga}", file=sys.stderr)
-        # `"apertura"` (ADR-0122, S1): l'introduzione del capitolo, scritta a
-        # parte perché il master letto per `sezioni` non ne ha una. Dopo il
-        # riquadro «Chi si incontra», così gli sta davanti
-        if cap.get("apertura"):
-            md = con_apertura(md, (base / cap["apertura"]).read_text(encoding="utf-8"))
-        # `"chiusura"`: i PX del capitolo e chi sale, in fondo (§2-quater, punto 5)
-        if cap.get("chiusura"):
-            md = con_chiusura(md, (base / cap["chiusura"]).read_text(encoding="utf-8"))
-        if cap.get("sezioni"):
-            md = fondi_contratto_e_scheda(md)
-        if volume is not None:
-            md = sigle_d_appendice(md)
-        corpo = md_to_typ(md, f.parent, citate=citate,
-                          capolettera=bool(cap.get("capolettera", predefinito)))
-        corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
-        if man.get("pagine_nei_rimandi"):
-            corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
-        parti.append(corpo)
-        parti.append("")
+                md = sigle_d_appendice(md)
+            corpo = md_to_typ(md, f.parent, citate=citate,
+                              capolettera=bool(cap.get("capolettera", predefinito)))
+            corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
+            if man.get("pagine_nei_rimandi"):
+                corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
+            parti.append(corpo)
+            parti.append("")
     if appendice:
         parti.append("#appendice-creature()")
     if volume is not None and volume["mappe"] and indice is not None:
         parti.append(appendice_mappe(volume["mappe"], indice, base))
+    # R-362: solo nel volume intero del DM, in fondo
+    aperte = appendice_scelte(man, scelte) if tutti else ""
+    if aperte:
+        parti.append(f'#capitolo-aperto("{TITOLO_SCELTE}", none)')
+        parti.append(md_to_typ(aperte, base))
     testo = "\n".join(parti)
     # L'indice analitico e' opt-in dal manifest: non tutti i volumi lo vogliono
     # (un teaser di due pagine con un indice analitico e' una presa in giro).
