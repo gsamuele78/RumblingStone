@@ -218,6 +218,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 ### **Nani d'Élite (Guardia del Cancello)**
 **Quantità Totale:** 5 Unità | **Statistiche Chiave:** AU: **+9** | DU: **20** | Morale Base: **+2**
+*Valori di base, come nella scheda di `ARC08-02` §6: il morale si somma ad AU e DU, quindi in scena (`ARC08-18` §11, `ARC08-DEF-1`) la Guardia è AU 11, DU 22.*
 **Abilità Speciali:** Guardia del Re (+2 Morale), Tenere la Posizione (DU 23), Spezzare la Carica (1/battaglia, 1d4 PFU).
 
 | # | Punti Ferita Unità (PFU) | Note / Status Attuale |
@@ -274,13 +275,13 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 | Nome Eroe/Comandante | PF Attuali / PF Massimi | Status / Note (Abilità usate, incantesimi attivi, condizioni) |
 | :--- | :--- | :--- |
-| **Re Thorek Hammerfist** | _______ / 195 | Chiamata alle Armi `[ ] [ ] [ ]` |
+| **Re Thorek Hammerfist** | _______ / 196 | Chiamata alle Armi `[ ] [ ] [ ]` |
 | **Madre Sup. Dana** | _______ / 142 | Canto di Battaglia `[ ]` |
 | **Le Cantitrici della Pietra** | _______ / 98 (ciascuna) | Coro della Montagna: Terremoto `[ ]` Cura di Massa `[ ]` Urlo `[ ]` |
 | | | |
 | **Generale Grimjaw** | _______ / 122 (150 in Furia) | Furia Comandante `[ ]` · sotto 61 ripiega e beve, sotto 30 si ritira |
-| **Gorthak il Trifronte** | _______ / 195 | Furia sotto 97 PF |
-| **Fauci di Palude** | _______ / 337 (meno il carry-over, `ARC08-10` §4.1) | Soffio a Cono `[ ]` · Presa di Thorik `[ ]` |
+| **Gorthak il Trifronte** | _______ / 202 | Furia sotto 101 PF |
+| **Fauci di Palude** | _______ / 337 (meno il carry-over, `ARC08-10` §4.1) | Soffio (linea o cono, talento *Shape Breath*) `[ ]` · Presa di Thorik `[ ]` |
 | | | |
 | **ARRIVO RINFORZI (SESSIONE 4)** | | |
 | **Signore Ventolesto** | _______ / 95 | Punire il Male `[ ]` |

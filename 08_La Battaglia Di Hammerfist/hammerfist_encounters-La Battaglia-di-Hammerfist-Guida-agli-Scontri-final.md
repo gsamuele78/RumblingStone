@@ -574,7 +574,7 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 - **Area:** Cono 60ft centrato su Re Thorek
 - **Danni:** 16d4 acido (media 40 danni)
 - **Tiro Salvezza:** Riflessi CD 29 per dimezzare
-- **Bersagli nell'Area:** Re Thorek + Borin + 15 Guardie Reali
+- **Bersagli nell'Area:** Re Thorek + Borin + 12 Guardie Reali
 
 **EFFETTI SPECIALI:**
 - **Armature:** Subiscono 1d4 danni permanenti alla CA
@@ -624,7 +624,8 @@ EVACUAZIONE VERSO TUNNELS (Round 5-6)
 **INSEGUITORI NEMICI:**
 - **150 Orchi Berserker:** Velocità 12m, raggiungono tunnel in 3 round
 - **80 Hobgoblin:** Organizzano blocchi stradali nei tunnel
-- **Grimjaw + Élite:** Se ancora vivo, guida caccia sistematica
+<!-- storico -->- **Grimjaw + Élite:** Se ancora vivo, guida caccia sistematica<!-- /storico -->
+- La Scena 7 non mette capi nell'inseguimento; Grimjaw torna nella 3A (round 12, se non è abbattuto) e al finale (ARC08-DEF-2, §0-bis e §9).
 
 ---
 
@@ -976,7 +977,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
 *PE: Appendice C della guida, 3.504 al gruppo per la Sessione 4 (876 a testa), ricalcolati per il 14° come nel 3B `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
 
-> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 10, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
+> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 11, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: il cavaliere non è in sella. È a terra, con Gorthak, a tenere insieme la prima linea; Fauci scende ai round 18-20 da solo, e il duello resta quello dei round 21-23.
@@ -1140,9 +1141,11 @@ SE IL CAVALIERE CADE (dal round 3)
 
 - **Tordek:** Deviare Frecce non devia una caduta; può aspettarlo dove atterra e lottarci
 - **Hella:** *caduta morbida* non è nella lista del druido (SRD: Brd 1, Mag/Str 1); per prenderlo vivo serve una pergamena o una forma selvatica che voli e lo afferri
-- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 95 pf il cavaliere arriva a terra vivo e ferito
+- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 104 pf il cavaliere arriva a terra vivo e ferito
 
 #### **ROUND 5: FAUCI RESTA IN ARIA** `[CANONE — DM 2026-10-19, D9]`
+
+> Sequenza superata dal 2026-12-23: la picchiata di Scena 6 è in `ARC08-DEF-2`.
 
 Fauci non fugge: logora in quota fino al round 17, e scende ai round 18-20 (sotto, «ROUND 18-23: LA PICCHIATA E IL DUELLO»). Il box qui sotto si legge solo se, nel duello, Fauci scende sotto i 112 pf e i PG non lo bloccano.
 
@@ -1303,7 +1306,7 @@ Fauci resta in aria e logora fino al round 17, e scende quando lo decide lui.
 - **Thorik** non subisce la Presenza terrificante: il *Mind Blank* della Corona la blocca (scheda di Fauci).
 - **Sotto i 112 pf tenta la fuga** `[CANONE — DM 2026-11-15]` (`ARC08-10` §4), e i PG in volo possono inseguirlo.
 
-**Il duello (round 21-23):** Fauci atterra accanto a Thorik caduto, per finirlo, e a terra fa l'attacco completo intero, sei attacchi con le ali. Sotto i 50 pf, il default è che rompa il contatto e decolli verso sud; è **ucciso** solo se i PG lo bloccano oltre quel punto. Si decide al tavolo, e i due rami sono in `ARC08-10` §4. In tutti e due l'orda vede il drago fuori gioco, ed è la rotta.
+**Il duello (round 21-23):** Fauci atterra accanto a Thorik caduto, per finirlo, e a terra fa l'attacco completo intero, sei attacchi con le ali. Sotto i 150 pf beve una pozione di *cura ferite gravi* (scheda) `[CANONE — DM 2026-11-21, card]`. Sotto i 112 pf, il default è che rompa il contatto e decolli verso sud; è **ucciso** solo se i PG lo bloccano oltre quel punto. Si decide al tavolo, e i due rami sono in `ARC08-10` §4. In tutti e due l'orda vede il drago fuori gioco, ed è la rotta.
 
 **Che cosa sa il cavaliere, e se lo divinano:** `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2.
 

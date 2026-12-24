@@ -76,7 +76,7 @@
 
 **CA:** 36 (-2 taglia, +24 naturale, +2 potenziamento all'armatura naturale, +2 deviazione), contatto 10, colto alla sprovvista 36; **40 con *Armatura Magica***, lanciata ore prima (7 ore), che è la CA con cui arriva. Lo *Scudo* non lo lancia: con CA 44 la mischia colpisce solo col 20 naturale `[CANONE — scelta di Jfs, card del 2026-12-01]`
 **PF:** 337 (25d12+175)
-**TS:** Tempra +24, Riflessi +19, Volontà +22 (+3 del *mantello della resistenza*; il trucchetto *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
+**TS:** Tempra +24, Riflessi +19, Volontà +20 (+3 del *mantello della resistenza*; il trucchetto *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
 **Immunità:** Acido, Paralisi, Sonno; **RD:** 10/magia; **RI:** 22
 
 **Velocità:** 18m, Nuotare 18m, Volare 45m (scarsa)
@@ -88,8 +88,7 @@
 **Caratteristiche:** For 31, Des 10, Cos 25, Int 16, Sag 17, Car 16
 
 **Attacchi Speciali:**
-*   **Soffio (Sop):** Linea di 30 m di acido, 1/1d4 round. Danno 16d4 acido, TS Riflessi CD 29 dimezza.
-*   **Soffio a Cono (Str):** 1/giorno, può spendere un'azione di round completo per preparare un soffio a cono di 18m. ⚠️ *Errata B5 — HOUSE-RULE*: i draghi neri SRD hanno **solo il soffio in linea**; il cono non è 3.5 standard. Mantenuto come house-rule per la scena della picchiata (Sessione 2); se il DM preferisce l'aderenza SRD, rimuovere e usare solo il soffio in linea.
+*   **Soffio (Sop):** linea di 30 m di acido, oppure, con *Shape Breath* (talento, sotto), cono di 15 m. Attesa dopo il soffio: 1d4 round dopo una linea, 1d4+1 dopo un cono; la forma si sceglie a ogni soffio. Danno 16d4 acido, TS Riflessi CD 29 dimezza.
 *   **Presenza Terrificante (Str):** Raggio 90m (potenziamento: l'SRD dà 9 m per categoria d'età, 72 m al Vecchio, e la stirpe di Skullcrusher ne aggiunge 18), creature con meno di 25 DV: TS Volontà CD 25 o in preda al panico per 4d6 round (4 DV o meno) o scosse per 4d6 round (5 DV o più).
 *   **Odio della stirpe (Str):** +4 ai tiri per colpire e ai danni contro Thorik, il portatore della Corona e di Aegis Fang, sempre: odia la stirpe che porta le armi dei nani, comunque sia andata all'alba del −1000 (non SRD, canone del DM 2026-10-18). Vale sul morso che apre la presa e sui danni dei morsi in presa; e anche sulle prove di lotta di Fauci contro Thorik, che l'SRD tratta «come un tiro per colpire in mischia» `[CANONE — DM 2026-10-20]`.
 *   **Corrompere Acqua (Mag):** A volontà (potenziamento: l'SRD dice 1/giorno).
@@ -100,7 +99,7 @@
     *   *1° (CD 14):* *Armatura Magica*, *Colpo Accurato*, *Dardo Incantato*, *Protezione dal Bene*, *Scudo*
     *   *0° (CD 13):* *Frastornare*, *Individuazione del Magico*, *Luce*, *Mano Magica*, *Prestidigitazione*, *Raggio di Gelo*, *Lettura del Magico* `[CANONE — DM 2026-11-21, card]`
 
-**Talenti:** Arma Focalizzata (morso), Attacco in Volo, Critico Migliorato (Morso), Iniziativa Migliorata, Multiattacco, Volontà di Ferro, Riflessi Fulminei, Fluttuare, Ghermire (gli ultimi tre confermati dal DM, 2026-10-18). Arma Focalizzata (morso) ha preso il posto di Allerta, la scelta più forte tra le due versioni confrontate: morso +34, Ascoltare e Osservare +27 `[CANONE — DM 2026-11-09, INVENTARIO D4]`.
+**Talenti:** Arma Focalizzata (morso), Attacco in Volo, Critico Migliorato (Morso), Iniziativa Migliorata, Multiattacco, Riflessi Fulminei, Fluttuare, Ghermire (gli ultimi tre confermati dal DM, 2026-10-18), *Shape Breath* `[Private source — Draconomicon]` `[CANONE — DM 2026-12-23]`, al posto di *Volontà di Ferro*. Arma Focalizzata (morso) ha preso il posto di Allerta, la scelta più forte tra le due versioni confrontate: morso +34, Ascoltare e Osservare +27 `[CANONE — DM 2026-11-09, INVENTARIO D4]`.
 
 **Equipaggiamento** `[CANONE — DM 2026-11-21, card: «A · Signore dell'assedio»]`: *anello di protezione +2* (8.000 mo), *amuleto dell'armatura naturale +2* (8.000 mo), *mantello della resistenza +3* (9.000 mo); 2 pergamene di *nebbia acida* (LI 11°, 1.650 mo l'una), 2 pergamene di *invisibilità superiore* (LI 7°, 700 mo l'una), 2 pozioni di *cura ferite gravi* (LI 5°, 750 mo l'una), una *bacchetta di nube di nebbia* (Sor/Mag 2°, LI 3°, 50 cariche: 4.500 mo) e una *pozione di velocità* (LI 5°, 750 mo) `[CANONE — DM 2026-12-01, card «versione A»]`. Prezzi dell'SRD. In tutto 36.450 mo, il 43% del suo tesoro: un drago nero ha tesoro triplo (SRD, «Treasure: Triple standard»), e a GS 16 il tesoro standard è 28.000 mo (Guida del DM 3.5, «Treasure Values per Encounter»): 3 × 28.000 = 84.000 mo; il resto, 47.550 mo, è il covo.
 - **Le pergamene (SRD, *Scrolls*).** *Nebbia acida* e *invisibilità superiore* sono incantesimi arcani della lista dello stregone, e Fauci lancia come uno stregone (SRD, *Dragon*): le può usare. Car 16 basta anche per il 6° livello (serve 10 + il livello). *Invisibilità superiore* ha il suo LI, 7°, e non chiede prove. *Nebbia acida* ha LI 11°, sopra il suo: prova di livello dell'incantatore CD 12, d20 + 7, che riesce 80 volte su 100; se fallisce, la pergamena è persa e una prova di Saggezza CD 5 evita l'incidente. Leggerla è un'azione standard, come lanciare un incantesimo, e provoca attacchi di opportunità. Prima va decifrata, e Fauci lo fa prima della battaglia con *lettura del magico* `[CANONE — DM 2026-11-21, card]`.
@@ -118,12 +117,14 @@
 > (25d12+175, contro i 287 dell'SRD), la CD 29 del soffio (27 nell'SRD) e la
 > CD 25 della Presenza (24); la Presenza a 90 m e *corrompere acqua* a
 > volontà, segnati sulle loro righe. Attacchi, TS e talenti non cambiano: il
-> BAB e i DV sono gli stessi. La CA 36 e i TS +24/+19/+22 vengono dagli
-> oggetti (card del 2026-11-21): senza, CA 32 e TS +21/+16/+19.
+> BAB e i DV sono gli stessi. La CA 36 e i TS +24/+19/+20 vengono dagli
+> oggetti (card del 2026-11-21): senza, CA 32 e TS +21/+16/+17.
 
 **Boost log** (npc-villain-boosting): adulto maturo avanzato a 25 DV (GS 15) → capacità del Vecchio (GS 16), più bacchetta e pozione. Motivo: il gruppo fa circa 55 danni a round e ha Bane e Dragondoom contro di lui, e con la fuga a 112 pf la scheda canone arrivava alla soglia in 3 round. EL 16 contro APL 14 (+2, il gruppo è al 14° dal salto del Rubino): sotto il tetto di APL+4 = 18. Benchmark: SRD drago nero Vecchio, GS 16. `[CANONE — DM 2026-12-01, card «versione A»]`
 
 <!-- storico -->
+**Boost log** (2026-12-23, scelta di Jfs): *Volontà di Ferro* sostituito da *Shape Breath*. GS 16 → 16; Volontà +22 → +20 (senza il *mantello*: +17); soffio in linea di 30 m o cono di 15 m; la riga *Soffio a Cono* di 18 m, house rule, è tolta. EL e benchmark invariati. `[CANONE — DM 2026-12-23]`
+
 Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*; CA 33 (41 con *armatura magica* e *scudo*), RI 21, soffio 14d4 (CD 29), *oscurità* a 21 m, Presenza a 63 m; tesoro 31.200 mo, covo 34.800; Boost log 2026-11-21 e «EL 16 contro APL 13: +3» della card di versione A, che ora vale APL 14 (+2).
 <!-- /storico -->
 
@@ -132,9 +133,9 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 - **Prima del combattimento.** Inizia con *Armatura Magica* attiva, e prima di farsi vedere lancia *Immagine Speculare* `[CANONE — DM 2026-11-15]`. Al LI 7° durano 7 ore la prima e 7 minuti la seconda (SRD), più di tutto lo scontro: quando si fa vedere le ha già addosso tutte e due, e in Sessione 4 questo è il round 1, quando il box lo fa ruggire contro i gufi. Invisibile non lo è ancora: l'*invisibilità superiore* viene dopo (qui sotto, «Picchiata»). Prima di avvicinarsi alle mura mette *Oscurità* su un sasso che tiene fra gli artigli: chi gli tira contro ha il 20% di mancarlo, anche con la scurovisione (SRD 3.5), mentre il soffio e la nube colpiscono un'area e non ne risentono. Non la mette sulle baliste: l'occultamento andrebbe ai serventi, non a lui, e le baliste (+10) lo colpiscono solo col 20 naturale. Le cisterne di Hammerfist non le tocca: *corrompere acqua* resta fuori dalla tattica `[CANONE — DM 2026-11-15]`.
 - **Assedio.** Finché non riconosce Aegis Fang combatte da drago d'assedio: Soffio sui difensori ammassati e *Nube Maleodorante* dall'alto; con Fluttuare resta sospeso sopra le mura e soffia senza atterrare. Nell'assedio legge *nebbia acida* sul camminamento dei difensori `[CANONE — DM 2026-11-21, card]`; in Sessione 4 la legge sui bastioni in uno dei round 1-3, mentre il cuneo si forma, e a quel punto si è già fatto vedere `[CANONE — DM 2026-11-21, card]`. Fauci è immune all'acido, ma la nebbia rallenterebbe anche lui: non ci entra. Che cosa fa la nebbia è nella nota qui sotto.
 - **Dal riconoscimento di Aegis Fang.** Dal turno dopo il primo canto di Aegis Fang, o il primo colpo dell'ascia, sa chi ha davanti e ha un bersaglio solo: Thorik. Lo prende in bocca, una volta, quando lo decide lui. Il soffio che non serve alla presa va su chi cura: ha visto chi tiene in piedi i nani `[CANONE — DM 2026-11-15]`.
-- **Fuori dalla portata dell'ascia** `[proposta A — Jfs 2026-12-01]`. Dal riconoscimento di Aegis Fang non va mai a portata di Thorik se non per la presa (round 18) e per finirlo a terra (round 21-23). Con *Fluttuare* resta fermo in aria almeno 18 m sopra il punto più alto dove sta un PG: col camminamento delle mura a 10 m sono 28 m dal suolo. Aegis Fang è ritornante e Thorik la può lanciare ogni round, ma come arma da lancio improvvisata ha incremento 3 m e al massimo 15 m (canone verificato il 2026-10-19, `plans/esperimenti/giro-arc08-2026-10-19/VERIFICA.md` r.25).
+- **Fuori dalla portata dell'ascia** `[proposta A — Jfs 2026-12-01]`. Dal riconoscimento di Aegis Fang non va mai a portata di Thorik se non per la presa (round 18) e per finirlo a terra (round 21-23). Con *Fluttuare* resta fermo in aria almeno 18 m sopra il punto più alto dove sta un PG: col camminamento della cinta a 12 m sono 30 m dal suolo (33 dai bastioni, 38 dalle torri). Aegis Fang è ritornante e Thorik la può lanciare ogni round, ma come arma da lancio improvvisata ha incremento 3 m e al massimo 15 m (canone verificato il 2026-10-19, `plans/esperimenti/giro-arc08-2026-10-19/VERIFICA.md` r.25).
 - **Il soffio dall'alto costa** `[proposta A — Jfs 2026-12-01]`. Da 18 m sopra il bersaglio una linea di 30 m scende in diagonale ripida e tocca terra solo in fondo: prende chi sta lì, pochi quadretti, non una fila di difensori. È il prezzo della prudenza, e Fauci lo paga: dall'alto soffia su un bersaglio solo, chi cura (come già vuole la scheda); per spazzare una fila deve scendere a 9-12 m, e lo fa solo dove Thorik non c'è.
-- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino a 3 m più su (4,5 m da Grande: SRD *Jump*, 8 e 16 piedi arrotondati al quadretto), quindi 16,5 m. La quota si conta dal punto di partenza, non dal suolo: dal camminamento a 10 m vuol dire 28 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
+- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino a 3 m più su (4,5 m da Grande: SRD *Jump*, 8 e 16 piedi arrotondati al quadretto), quindi 16,5 m. La quota si conta dal punto di partenza, non dal suolo: dal camminamento della cinta, a 12 m, vuol dire 28,5 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
 - **La nebbia su chi vola** `[proposta A — Jfs 2026-12-01]`. La prima volta che un PG in volo lo ferisce da lontano (Artemis, o chi beve una pozione di *volare*), nel suo turno dopo usa la bacchetta di *nube di nebbia* su di lui, se non è un round già scritto qui sotto. Chi è dentro non lo vede: per tirargli deve uscire dalla nebbia o indovinare il quadretto. Se Hella la disperde con *folata di vento*, la rimette la volta dopo che le serve, finché ha cariche e non ha di meglio.
 - **La pozione** `[proposta A — Jfs 2026-12-01]`. La beve sempre al round 14: vale dal 14 al 18. Gli dà +1 al morso della presa (+39 contro Thorik, +41 invisibile), +1 alla CA e il volo a 54 m (52 m se ha la cicatrice della tabella B4, che gli toglie 2 m), che al round 18 gli lascia più strada per risalire dopo il morso.
 - **Picchiata (in Sessione 4, round 15-17).** Leggere una pergamena o lanciare un incantesimo è un'azione standard (SRD), e prima della picchiata ne fa una per round: round 15 *immagine speculare* (o *dissolvi magie*), round 16 *nebbia acida*, round 17 *invisibilità superiore*, che dura fino al round 23 e copre la presa e il duello `[CANONE — DM 2026-11-21, card]`. Se gli servono sia *immagine speculare* sia *dissolvi magie*, l'immagine passa al round 13.
@@ -202,20 +203,23 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 <div style="page-break-before:always"></div>
 
 ### **CAVALIERE HOBGOBLIN DI FAUCI DI PALUDE**
-*Guerriero 6°/Guardia Nera 4°, GS 10*
+*Guerriero 7°/Guardia Nera 4°, GS 11*
 **LM Umanoide Medio (Goblinoide)**
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22
-**PF:** 95 (10d10+40)
-**TS:** Tempra +15, Riflessi +6, Volontà +6
+**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22; 21 senza scudo
+**PF:** 104 (11d10+44)
+**TS:** Tempra +15, Riflessi +6, Volontà +6 (Tempra: Gue 5, Cos 4, GN 4, Car 2; Riflessi: Gue 2, Des 1, GN 1, Car 2; Volontà: Gue 2, Sag 1, GN 1, Car 2. Guardia Nera = Blackguard SRD, Tempra buona, Riflessi e Volontà deboli)
 
 **Velocità:** 6m (in armatura completa)
-**Attacco Base:** +10; **Lotta:** +14
-**Attacco:** *Lancia da cavaliere +1* +16 in mischia (1d8+7/x3; in carica in sella danni tripli) o *Spada bastarda +1* a due mani +15 (1d10+7/19-20)
-**Attacco Completo:** *Lancia da cavaliere +1* +16/+11 in mischia (1d8+7/x3)
+**Attacco Base:** +11; **Lotta:** +15
+**Attacco:** *Lancia da cavaliere +1* +17 in mischia (1d8+7/x3; in carica in sella, con Carica Devastante (*Spirited Charge*, SRD), danni tripli) o *Spada bastarda +1* a due mani +16 (1d10+7/19-20)
+**Attacco Completo:** *Lancia da cavaliere +1* +17/+12/+7 in mischia (1d8+7/x3)
+**Carica in sella:** +21, 3d8+66, critico 5d8+110 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): ×5, quindi 5d8+110.
 
 **Caratteristiche:** For 18, Des 13, Cos 18, Int 12, Sag 12, Car 14
+
+**Gradi (42 punti):** Cavalcare 14 (+15 totale), Nascondersi 5, Conoscenze (religioni) 2, Ascoltare 3, Osservare 3, Addestrare Animali 2.
 
 **Attacchi Speciali:**
 *   **Punire il Bene (Sop):** 1/giorno. +2 (Car) al tiro per colpire e +4 (livello di Guardia Nera) ai danni contro un bersaglio buono.
@@ -229,16 +233,9 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 
 **Talenti:** Attacco Poderoso, Incalzare, Spezzare Migliorato, Combattere in Sella, Attacco in Sella, Carica Devastante, Arma Focalizzata (lancia da cavaliere), Arma Specializzata (lancia da cavaliere) (la scheda non li elencava; i primi tre sono i requisiti della Guardia Nera).
 
-**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 95 pf).
+**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), e una pozione di *forza del toro* (300 mo); in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
 
-> **Verifica 3.5 (versione più forte)**: Guerriero 6/Guardia Nera 4 rende
-> legali l'Aura di Disperazione della prima stesura (arriva al 3° livello di
-> Guardia Nera) e l'attacco furtivo che l'errata B5 dava a un Guardia Nera di
-> 2° (arriva al 4°). Un 5/5 avrebbe anche Punire il Bene 2/giorno, ma la
-> Guardia Nera chiede BAB +6 per entrare, e un Guerriero 5 non ce l'ha. Il
-> +10 ai danni della prima stesura non ha una via legale: il bonus è il
-> livello di Guardia Nera. BAB, TS, CA e attacchi sono ricontati sull'SRD
-> (la Benedizione oscura somma il Car ai TS).
+> **Verifica 3.5 (scelta del DM, 2026-12-23)**: Guerriero 7/Guardia Nera 4 è legale. La Guardia Nera chiede BAB +6, Nascondersi 5 e Conoscenze (religioni) 2, e il guerriero li copre; Aura di Disperazione (arriva al 3° livello di Guardia Nera) e attacco furtivo (4°) restano. BAB, TS, CA e attacchi sono ricontati sull'SRD (la Benedizione oscura somma il Car ai TS). La carica in sella usa il +1 di terreno più alto (SRD, *Combat while Mounted*), Attacco Poderoso a due mani +2 per punto (SRD), e i moltiplicatori separati dal danno originale (SRD, *Multiplying Damage*).
 
 **Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Lancia *Incuti Paura* sul primo difensore che lo vede arrivare. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
 > Tattiche scritte da un agente sui poteri della scheda.
@@ -249,6 +246,7 @@ era Guerriero 8/Guardia Nera 2; CA 22, colto alla sprovvista 21; TS Temp +10, Ri
 era (errata B5, ARC08-02): Punire il Bene 1/giorno +2, Attacco Furtivo +1d6 a GN 2°, Aura di Disperazione rimossa.
 era (prima stesura, ARC08-01): Punire il Bene 2/giorno +10 ai danni, Aura di Disperazione a GN 2°.
 Boost log: ricostruzione di classe (Gue 6/GN 4) — GS 10 → 10 — tornano aura e furtivo in modo legale, e i conti sull'SRD.
+Boost log: 2026-12-23 — Guerriero 7/Guardia Nera 4 (scelta del DM) — GS 10 → 11 — CA 23 invariata, PF 95 → 104, BAB +10 → +11, lancia +17/+12/+7, carica in sella +21 (3d8+66, critico 5d8+110). Aperti: pozione contro il fuoco; esito del duello con Skullcrusher.
 <!-- /storico -->
 
 ---

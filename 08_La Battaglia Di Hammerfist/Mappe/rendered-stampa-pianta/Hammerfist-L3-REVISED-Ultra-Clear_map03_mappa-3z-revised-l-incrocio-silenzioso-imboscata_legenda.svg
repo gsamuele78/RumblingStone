@@ -85,9 +85,9 @@
 <line x1="14" y1="382" x2="30" y2="382" stroke="#e0a100" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="386" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Round 1: diversione hobgoblin (NO → anello nord): E4 → I8 → M9</text>
 <line x1="14" y1="397" x2="30" y2="397" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="401" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Round 2: bugbear EST → Re Thorek: AE17 → Z18 → U19 → R20</text>
+<text x="38" y="401" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Round 2 (anello) e Round 3 (bersagli): bugbear EST → Re Thorek: AE17 → Z18 → U19 → R20</text>
 <line x1="14" y1="412" x2="30" y2="412" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="416" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Round 2: bugbear OVEST → comandanti: C18 → H18 → N17</text>
+<text x="38" y="416" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Round 2 (anello) e Round 3 (bersagli): bugbear OVEST → comandanti: C18 → H18 → N17</text>
 <line x1="14" y1="427" x2="30" y2="427" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="431" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Round 4 (eventuale): 30 orchi inseguitori dal SUD: Q33 → Q29 → Q25</text>
 <text x="14" y="470" font-size="13.5" text-anchor="start" fill="#2e2316" font-weight="bold" font-style="normal">Legenda</text>

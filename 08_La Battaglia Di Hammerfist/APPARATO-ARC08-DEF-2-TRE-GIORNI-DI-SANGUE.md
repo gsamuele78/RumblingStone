@@ -24,6 +24,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | i guastatori | SCENA 5 | — | in goblin, a mezza voce; l'ogre conta i colpi in gigante |
 | il cavaliere | SCENA 6 | — | grida in goblin al drago, che non risponde |
 | le Guardie Reali | SCENA 6 | — | non dicono niente; nessuno scende se il Re non scende |
+| i pregen | SCENA 6 | — | con la voce di chi li gioca |
 | i portatori | SCENA 7 | — | contano i passi a voce bassa |
 | i bugbear assassini | SCENA 8 | — | non parlano: si fanno segni con le dita nel buio |
 | gli hobgoblin della diversione | SCENA 8 | — | urlano tutti insieme, apposta |
@@ -32,6 +33,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
+| SCENA 2 | nel fossato si nuota | 15 |
 | SCENA 2 | con un Riflessi per la barriera | 22 |
 | SCENA 2 | Gorthak tira Volontà | 15 |
 | SCENA 2 | corda annodata contro il muro (Scalare | 0 |
@@ -65,20 +67,22 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | tempo del ritorno, tira Sapienza Magica | 15 |
 | SCENA 5 | +25, Harbek +16) o Decifrare Scritture | 20 |
 | SCENA 5 | lì si sa con Conoscenze (storia) | 18 |
+| SCENA 6 | dentro il cono, e tira Riflessi | 29 |
 | SCENA 6 | nella zona di scivolamento (3d6, Riflessi | 15 |
 | SCENA 6 | zona di seppellimento, 8d6, Riflessi | 15 |
 | SCENA 6 | se è sulle Mura, tira Riflessi | 29 |
 | SCENA 6 | Volontà | 25 |
-| SCENA 6 | centrato sul Re, 16d4 acido, Riflessi | 29 |
+| SCENA 6 | di 15 m, 16d4 acido, Riflessi | 29 |
+| SCENA 6 | col cavaliere che passa Cavalcare | 10 |
 | SCENA 6 | chi è colpito tira Tempra | 20 |
 | SCENA 6 | d20 + 10 contro | 18 |
-| SCENA 6 | L'invocazione a Moradin (Carisma | 22 |
-| SCENA 6 | Fauci tira Volontà +22 contro | 15 |
+| SCENA 6 | Fauci tira Volontà +20 contro | 15 |
 | SCENA 6 | Palla di fuoco ritardata (13d6, Riflessi | 26 |
 | SCENA 6 | palla di fuoco rapida (10d6, Riflessi | 22 |
 | SCENA 6 | passa, Fauci tira Tempra +24 contro | 23 |
 | SCENA 6 | contro la Presenza terrificante (Volontà | 25 |
 | SCENA 6 | contro | 29 |
+| SCENA 6 | il Re tira Tempra | 15 |
 | SCENA 6 | una cura qualunque o con Guarire | 15 |
 | SCENA 7 | La statua si sposta con Forza | 20 |
 | SCENA 7 | con Conoscenze (storia) o sapere bardico | 15 |
@@ -109,11 +113,15 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il cortile esterno, la riserva | Casa di Davide lead | 6 |
 | SCENA 5 | la Porta Interna, di notte | Casa di Davide lead | 7 |
 | SCENA 5 | le gallerie di Zeth | Tolkien lead, Salvatore support | 8 |
+| SCENA 6 | la Porta Interna, il Re scende | Casa di Davide lead | 7 |
 | SCENA 6 | il cancello, il terzo giorno | Salvatore lead | 6 |
-| SCENA 6 | il cielo, il corno | Tolkien lead | 7 |
-| SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 6 |
+| SCENA 6 | il cielo, il corno | Tolkien lead | 8 |
+| SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 8 |
 | SCENA 6 | il round 3, il respiro | Salvatore lead | 6 |
-| SCENA 6 | il cancello, dopo il soffio | Mercer lead | 6 |
+| SCENA 6 | Quando l'acido smette di cadere, sulla piattaforma non c'è più rumore. | — | 5 |
+| SCENA 6 | L'acido smette di cadere, e per un momento si sente solo la pietra che | — | 5 |
+| SCENA 6 | il round 5, la virata | Salvatore lead | 5 |
+| SCENA 6 | il round 6, la lancia | Salvatore lead | 5 |
 | SCENA 7 | il cortile interno, la ritirata | Casa di Davide lead | 7 |
 | SCENA 8 | l'incrocio, il silenzio | Salvatore lead | 8 |
 | SCENA 9 | la porta di mithral | Tolkien lead | 6 |

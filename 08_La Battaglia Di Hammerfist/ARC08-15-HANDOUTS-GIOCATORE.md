@@ -8,22 +8,15 @@
 > sono **giocabili senza aprire i file 00_/ARC08-01/02** (tutto il
 > necessario è qui).
 > **Stato**: canonico (handout; piano ARC-08 C4). **Ultima revisione**:
-> 2026-10-21 (abilità, lingue e carte dopo il giro sulla Sessione 1). Verifica meccanica dei pregen: `ERRATA-ARC08-35-
+> 2026-12-24 (Handout 0, 5, 6 e 7). Verifica meccanica dei pregen: `ERRATA-ARC08-35-
 > Verification.md` §3.
 
 ---
 
 ## HANDOUT 0 — Tre giorni dalla parte delle mura
 
-> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
-> duello i giocatori hanno scelto le gemme e ricevuto le schede
-> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
-> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
-> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
-> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
-> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
-> Il box della visione non si legge più: i testi della caduta, delle gemme e
-> dei corpi nuovi sono nella Scena 13-bis.
+> **Quando darlo**: in apertura della Sessione 1. Le note per il DM sono
+> nella pagina DM, in fondo al file.
 
 **Al tavolo, in chiaro.**
 
@@ -31,13 +24,14 @@
   Gli altri due eroi di Hammerfist li muove il DM.
 - I vostri personaggi non rischiano niente: non perdono punti ferita,
   incantesimi né oggetti, e non guadagnano PE.
-- Quello che i quattro ottengono, i vostri personaggi lo trovano nel
-  finale: chi è ancora vivo, quali difese reggono, quanto sono stanchi i
-  comandanti nemici. Quello che i quattro perdono, lo trovano perso.
+- Quello che i quattro fanno conta, e resta fatto. Da una serata all'altra
+  non si ricomincia: chi è ancora vivo, quali difese reggono, quanto sono
+  stanchi i comandanti nemici, tutto si segna e pesa su quello che viene
+  dopo. Quello che i quattro perdono è perso.
 - Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
   della vostra gemma.
-- Se il tuo eroe muore, per il resto delle serate giochi da capitano
-  (libretto, §9, modo C). Nella Sessione 1, dopo la ricognizione, guidi
+- Se il tuo eroe muore, da quel momento giochi da capitano
+  («Libretto» §9, modo C). Nella Sessione 1, dopo la ricognizione, guidi
   nell'avanguardia la squadra di guastatori del caduto, senza gesto.
 - Alla fine della Sessione 1 c'è una battaglia a reparti, col libretto della
   battaglia campale. Le regole si spiegano a pezzi: trenta secondi in
@@ -45,31 +39,8 @@
   sui paragrafi 1, 3 e 4 (con Scavare), sul gesto Combattere e Comandare del
   5, sulla tacca del 7 e sulle regole del pendio del 13, e poi un primo round
   giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco
-  (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della
-  Sessione 2.
-
-> **Nota DM (non da dare)**
-> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
->   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
->   `[CANONE — DM 2026-11-30]`.
->   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
->   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
->   accaduto così»): quello che il tavolo fa con i pregen è quello che è
->   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
->   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
->   `ARC08-11-PONTE-ARRIVO.md` §3.
-> - **La Mente Vuota di Thorik non blocca la visione**, perché la visione
->   viene dalla Corona stessa `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.
->   <!-- storico -->Fino al 2026-11-04 era una proposta in attesa del DM; confermata con la card «Dopo la battaglia» di P16 (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
-> - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
->   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
->   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
-> - **I nomi che si somigliano** (Thorek e Thorik; Dara e Dana) sono
->   canone e non si cambiano. Al tavolo e nei box il re è «il Re» o «Thorek
->   Hammerfist», Dana è «la Madre Superiora», il pregen è «Runaforte».
-> - **La posta, in numeri**, sta in `ARC08-10-ESITI-E-CONTINGENZE.md` §5:
->   non va data ai giocatori. Se il tavolo non vuole i pregen, vale il
->   ripiego dello stesso file, §5.5.
+  (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'alba del primo
+  giorno d'assedio.
 
 ---
 
@@ -436,6 +407,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ## HANDOUT 5 — La Runa di Pietra dei Custodi Eterni
 
+<!-- consegna -->
+> **Quando darlo**: solo alla Cerimonia delle 100 Asce, non prima. Le note per
+> il DM sono nella pagina DM, in fondo al file.
+<!-- /consegna -->
+
 > *Una runa di pietra scura, larga cinque centimetri, incisa con il
 > simbolo del martello e dell'incudine di Hammerfist. Pende da un
 > cordone di cuoio intrecciato. Al tatto è calda, come se la pietra
@@ -456,6 +432,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 ---
 
 ## HANDOUT 6 — Il Canto della Cantillazione
+
+<!-- consegna -->
+> **Quando darlo**: solo alla Cerimonia delle 100 Asce, non prima. Le note per
+> il DM sono nella pagina DM, in fondo al file.
+<!-- /consegna -->
 
 > *Ricordato.*
 > *Ricordato.*
@@ -491,6 +472,12 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 
 > **Nota DM (non da dare)**
+> - **Cosa NON dire.** Che i Rumbling Stones arrivano al Cuore della Montagna
+>   e trovano quello che i pregen lasciano: chi è vivo, le difese, i comandanti
+>   nemici stanchi. La sera del salto non si dice che cosa trovano i PG dopo
+>   (`ARC07-DEF-4`, Scena 13-bis), e vale fino alla sfera, in fondo alla 3A.
+>   Il foglio dice solo che quello che fanno resta. Se chiedono dei loro
+>   personaggi, si risponde col foglio e basta: non rischiano niente.
 > - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
 >   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
 >   `[CANONE — DM 2026-11-30]`.
@@ -501,7 +488,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 >   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
 >   `ARC08-11-PONTE-ARRIVO.md` §3.
 > - **La Mente Vuota di Thorik** non c'entra col salto: non è una visione della Corona ma il passaggio del Rubino `[CANONE — DM 2026-11-30]`.
->   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.<!-- /storico -->
+>   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
 > - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
 >   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
 >   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
@@ -542,7 +529,8 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ## Handout 5
 > **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),
-> quando Re Thorek riconosce i 4 PG. Un handout fisico per ciascun PG
+> quando Re Thorek riconosce i 4 PG, e **non prima**: il testo dice come
+> finisce il viaggio dei quattro. Un handout fisico per ciascun PG
 > reale (Thorik, Tordek, Artemis, Hella).
 
 > *Una runa di pietra scura, larga cinque centimetri, incisa con il
@@ -572,8 +560,10 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ## HANDOUT 6 — Il Canto della Cantillazione
 
-> **Quando darlo**: alla Cerimonia (Atto 2 / Atto 4), per farlo recitare
-> ai giocatori a voce se lo desiderano. È il rito funebre nanico.
+> **Quando darlo**: solo al rito finale, la **Cerimonia delle 100 Asce** (Atto 2
+> i nomi, Atto 4 il Giuramento), per farlo recitare ai giocatori a voce se lo
+> desiderano. È il rito funebre nanico. **Mai prima**, e mai insieme agli altri
+> fogli delle serate: porta il conto dei caduti, e dice come finisce l'assedio.
 
 > *Ricordato.*
 > *Ricordato.*
@@ -594,7 +584,8 @@ Ferry, caduti accanto a Thorik nell'Arco 00. Fonte:
 ## HANDOUT 7 — Mappa Giocatore della Fortezza di Hammerfist
 
 > **Quando darlo**: quando i giocatori (pregen) prendono posizione per
-> l'assedio (Sessione 2). È la vista **lato giocatore**: mostra la
+> l'assedio, all'alba del Giorno 1 (Sessione 2; `ARC08-DEF-2` §11). **Non è un
+> foglio pronto**: si prepara prima della serata con le istruzioni qui sotto. È la vista **lato giocatore**: mostra la
 > fortezza e i suoi settori, **NON** le informazioni segrete (tunnel di
 > fuga, posizioni delle imboscate, meccanismi nascosti).
 
