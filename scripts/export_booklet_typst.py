@@ -644,6 +644,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     # livello o superiore, cioè quando finisce la sezione della mappa.
     auto: int | None = None
     forza_tabella: str | None = None
+    pesi_tabella: list[str] = []
     presenta = ""                  # la riga che presenta la tabella che viene
     i = 0
 
@@ -685,7 +686,6 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 # vale per la prima tabella che segue: `larga` la fa scavalcare
                 # le due colonne, `colonna` la tiene dentro anche se la misura
                 # direbbe il contrario
-                pesi_tabella: list[str] = []
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
             elif d.group(1).startswith("colonne"):
                 # larghezze relative per la prima tabella che segue
