@@ -556,7 +556,7 @@ come un re che ha già deciso.
 
 > **Read-aloud (Casa di Davide lead) — la Porta Interna.** *La porta è più
 > vecchia delle mura che la circondano. L'arco è basso, la pietra consumata a
-> conca dove mille anni di carri l'hanno strisciata, e i battenti di quercia
+> conca dove i carri l'hanno strisciata per mille anni, e i battenti di quercia
 > sono rinforzati con ferro di tre epoche diverse. Sopra l'arco c'è una targa
 > di bronzo nera di fumo, così nera che le lettere sono solo ombre. Qualcuno
 > l'ha lucidata in un angolo, una volta, e ha smesso.*
@@ -746,8 +746,8 @@ Il primo a vederli, se li vede:
 
 > **Read-aloud (LotR lead) — il torrione.** *Il torrione è un dente di pietra
 > spezzato a mezza altezza, più vecchio di qualunque nome che gli si dia. La
-> scala dentro è crollata, ma le pietre della parete esterna sporgono come
-> gradini, e in cima resta un pezzo di merlatura, abbastanza per due. Più in
+> scala interna è crollata, ma le pietre della parete esterna sporgono come
+> gradini, e in cima resta un pezzo di merlatura, quanto basta per starci in due. Più in
 > basso, verso la valle, un filo di fumo sale da un fuoco tenuto basso, e
 > accanto al fumo c'è la tela grigia di tre tende.*
 
@@ -836,7 +836,7 @@ grosso dell'orda sono hobgoblin, e la prova si tira a +18.
 > **Read-aloud (LotR lead) — il campo, il primo sguardo.** *La valle sotto
 > il crinale è piena da un fianco all'altro. Tende, fuochi, carri, bestie,
 > uomini che non sono uomini, fino a dove il cannocchiale smette di
-> distinguere. Sono più di quanti sappiate contare. Orchi e hobgoblin, e il
+> distinguere. Sono tanti che non riuscite a contarli. Orchi e hobgoblin, e il
 > fumo di cento fuochi che il vento non riesce a portare via.*
 
 Con **Osservare 20 o più**:
@@ -943,7 +943,7 @@ i giocatori fanno quello che i capitani non osano: dicono al Re che ha torto.
 > Consiglio di Guerra si riunisce nella Sala del Trono Ancestrale. Il Re siede
 > sul trono di pietra intagliata, e intorno al grande tavolo rotondo si
 > raccolgono i capitani, i chierici e voi quattro. Prima che qualcuno parli,
-> il Re vi guarda uno per uno, e si ferma su ciascuno per un respiro,
+> il Re vi guarda uno per uno, e si ferma su ciascuno il tempo di un respiro,
 > come fa un fabbro quando conta i lingotti prima della colata. Le torce
 > fumano contro i pilastri neri. La Madre Superiora batte il bastone sulla
 > pietra, una volta, e la sala tace.*
@@ -1019,7 +1019,7 @@ del giorno dopo: la Preparazione (Scena 6).
 > dietro l'altro, le ruote cerchiate di ferro sul selciato. Una forgia da
 > campo è accesa contro il muro est, e il fumo sale dritto, perché l'aria non
 > si muove. Ai piedi della statua del Re Antenato qualcuno ha messo in fila
-> le botti d'acqua per il fuoco, e la pietra annerita della statua guarda
+> le botti d'acqua contro gli incendi, e la pietra annerita della statua guarda
 > sopra le teste di tutti verso la valle.*
 
 **Chi si trova qui**
@@ -1201,9 +1201,9 @@ che il DM legge al tavolo.
 > **Read-aloud (Salvatore lead) — il pendio.** *Il pendio sotto le mura
 > scende verso la valle a gradoni di terra e di sasso, e i pini ci crescono
 > storti, piegati dal vento di monte. Sul sentiero ci sono già i primi tronchi
-> abbattuti, con le radici all'aria. Le fosse sono a metà: pareti di terra
+> abbattuti, con le radici all'aria. Le fosse sono scavate a metà: pareti di terra
 > fresca, pali appuntiti accatastati accanto. Più su, legata con le corde, una
-> frana di sassi aspetta solo che qualcuno tagli. Le mura sono alle spalle,
+> frana di sassi aspetta solo che qualcuno le tagli. Le mura sono alle spalle,
 > così vicine che l'ombra della cinta arriva fino alla prima fossa.*
 
 **Comparse**
@@ -1713,7 +1713,7 @@ che fra i pregen non ci sono, e dava a Grimjaw una «magia demoniaca»: Grimjaw
 > Nessuno l'ha ordinato. A mezzanotte la base della statua è un cerchio di
 > fiammelle, e i nani passano a toccare la pietra prima di salire sulle mura,
 > come si tocca la spalla di un vecchio. Fuori, la valle brucia. Dentro, la
-> montagna tiene il fiato.*
+> montagna trattiene il fiato.*
 
 Poi il DM compila la scheda, ad alta voce, coi giocatori.
 

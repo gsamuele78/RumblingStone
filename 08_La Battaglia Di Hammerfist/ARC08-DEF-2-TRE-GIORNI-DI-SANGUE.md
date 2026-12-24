@@ -927,7 +927,7 @@ mezz'ora di marcia dalla statua.
 > il fumo dei fuochi della notte, e la polvere che non si posa. Sulla strada a
 > tornanti i giganti trascinano qualcosa di pesante. Più su, fra gli
 > stendardi rossi, un orog sopra un lupo nero non si muove; accanto a lui una
-> sagoma più alta degli altri discute con se stessa in tre voci. Sulle mura
+> sagoma più alta degli altri discute con se stessa a tre voci. Sulle mura
 > nessuno parla. Poi, da laggiù, un corno.*
 
 <!-- storico -->Il box sostituisce l'introduzione della prima stesura, che metteva «la spada
@@ -1870,7 +1870,7 @@ Il canto non è una carta: è la ragione per cui le Mura devono reggere.
   canto:
 
 > **Read-aloud (Tolkien lead) — le Mura, al tramonto.** *L'ultima nota non
-> finisce. Passa dalle voci alla pietra, e la pietra la tiene. Sotto i piedi
+> finisce. Passa dalle voci alla pietra, e la pietra la trattiene. Sotto i piedi
 > il camminamento vibra come una corda pizzicata, e lungo tutta la cinta la
 > polvere si alza dalle fessure e ricade. Giù, sulla rampa, un gigante perde
 > l'appoggio. Sigrun Cantoprofondo apre gli occhi, e per la prima volta dal
@@ -2119,8 +2119,8 @@ giunzione era aperta.*
 
 > **Read-aloud (Tolkien lead, Salvatore support) — le gallerie di Zeth.** *Dietro
 > le pietre smosse l'aria è più fredda della cantina, e sa di polvere
-> bagnata. La scala scende diritta e stretta, un nano alla volta, fra pareti
-> lavorate a scalpello, a tacche piccole e pari, e in una fessura è rimasto
+> bagnata. La scala scende diritta, così stretta che ci passa un nano alla volta, fra pareti
+> lavorate a scalpello, a tacche piccole e regolari, e in una fessura è rimasto
 > un anello di ferro con un capo di corda marcita. In fondo, subito sotto le
 > fondamenta, la roccia è aperta di fresco, a scaglie chiare, e c'è odore di
 > legno appena tagliato. Dal buio, lontani, arrivano i colpi del piccone: due,
@@ -2542,8 +2542,8 @@ piattaforma.
 > dell'orda. Lo suona il cavaliere. Il drago scende in cerchio di là dal
 > fossato, dalla parte della Torre Ovest, nero contro il fumo della piana,
 > finché si distinguono le cinghie della sella. L'ombra passa sulle facce una
-> per una. Dentro la scala del bastione ovest si sente salire il ferro della
-> Guardia. Che fate?*
+> per una. Dentro la scala del bastione ovest si sente la Guardia che sale,
+> con un gran rumore di ferro. Che fate?*
 
 Se nessuno lo ha trattenuto, al corno il Re è all'ultima rampa della scala di
 G1, e al round 2 è sulla piattaforma sopra il cancello, fra G1 e G2, dietro gli
@@ -2680,8 +2680,8 @@ contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi ogg
 Al round 3, quando prepara il cono:
 
 > **Read-aloud (Salvatore lead) — il round 3, il respiro.** *Il drago resta
-> sospeso dov'è e spalanca le fauci, quanto può una bestia e poi ancora,
-> finché si sente scattare un osso. Il petto si gonfia, e dentro c'è un rumore
+> sospeso dov'è e spalanca le fauci, quanto può una bestia, e anche oltre,
+> finché si sente schioccare un osso. Il petto si gonfia, e dentro c'è un rumore
 > come di una pentola enorme che comincia a bollire. Dalle narici escono due
 > fili di fumo verde che scendono fino all'acqua del fossato e la fanno
 > sfrigolare. Il Re alza lo scudo. Non si muove di un passo. Che fate?*
@@ -2981,7 +2981,7 @@ Se la protezione ha retto (sopra, «Se la protezione regge»):
 
 > **Read-aloud (Mercer lead) — il cancello, dopo il soffio, il Re in piedi.**
 > *L'acido smette di cadere, e per un momento si sente solo la pietra che
-> frigge. Poi il fumo si apre. Il Re è in piedi. L'acido gli scorre giù dallo
+> sfrigola. Poi il fumo si apre. Il Re è in piedi. L'acido gli scorre giù dallo
 > scudo e gocciola a terra, e lui si guarda la mano, come se fosse di un
 > altro. Giù nel cortile esterno un nano batte l'ascia sullo scudo, una volta.
 > Poi gli altri gli vanno dietro. Che fate?*
@@ -3269,7 +3269,7 @@ minuti.
 > **Read-aloud (Salvatore lead) — l'incrocio, il silenzio.** *Il tunnel si
 > apre in una caverna più grande, e le torce non arrivano alle pareti. Sei
 > bocche nere intorno, e in mezzo una colonna di roccia viva coperta di rune
-> di direzione. Le stalagmiti salgono dal pavimento come alberi pietrificati,
+> che indicano la strada. Le stalagmiti salgono dal pavimento come alberi pietrificati,
 > e le ombre delle torce ci girano intorno. Le urla degli orchi sono lontane,
 > adesso. Troppo lontane. Sulla barella il Re respira piano, a scatti. Nessuno
 > dice niente, perché nessuno vuole essere il primo a dire che c'è troppo
@@ -3533,10 +3533,10 @@ ordini dei pregen.*
 
 > **Read-aloud (Tolkien lead) — la porta di mithral.** *Il tunnel finisce
 > contro una porta che non ha maniglie. È di un metallo pallido che alla
-> luce delle torce resta bianco, e sulla porta sono incisi re che nessun
-> vivo ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
+> luce delle torce resta bianco, e sulla porta sono incisi re che nessuno,
+> fra i vivi, ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
 > primo dei portatori ci appoggia la mano, la porta si apre verso l'interno
-> senza un suono. Dentro, molto più in basso, si sente l'acqua.*
+> senza fare rumore. Dentro, molto più in basso, si sente l'acqua.*
 
 La porta si apre perché sulla barella c'è il Re con la Corona: risponde al
 sangue di Hammerfist, e il primo portatore è solo la mano che tocca. Se il
