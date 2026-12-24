@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# COPIA CONGELATA del renderer com'era su main prima di R-346 (ADR-0200). Disegna le mappe che non
+# COPIA CONGELATA del renderer com'era su main prima di R-346 (ADR-0201). Disegna le mappe che non
 # dichiarano «@stile simboli». Non si modifica: si cancella quando tutte le mappe sono passate allo stile nuovo.
-# Un'eccezione (ADR-0200, punto 11): la legenda da stampa che non entra in una pagina va su più fogli
+# Un'eccezione (ADR-0201, punto 11): la legenda da stampa che non entra in una pagina va su più fogli
 # (`legenda_pagine.py`), perché la soglia dei 7 pt vale per tutte le mappe.
 """render_map_pianta.py — il tema «pianta» delle mappe tattiche (ADR-0102).
 

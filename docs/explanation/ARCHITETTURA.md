@@ -841,7 +841,7 @@ girano in CI.
 
 I segni che dicono chi è chi, quanto è grande e da che parte si sale si
 accendono mappa per mappa con `@stile simboli`
-([ADR-0200](../../plans/adr/ADR-0200-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md),
+([ADR-0201](../../plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md),
 proposta). Senza la riga, `render_map_svg` passa la mappa alle copie congelate
 `render_map_classico.py` e `render_map_classico_pianta.py`, che ridanno l'SVG di
 prima. Con la riga entrano anche `rosa_venti.py` (rosa e NORD/SUD nel margine) e

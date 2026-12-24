@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# COPIA CONGELATA del renderer com'era su main prima di R-346 (ADR-0200). Disegna le mappe che non
+# COPIA CONGELATA del renderer com'era su main prima di R-346 (ADR-0201). Disegna le mappe che non
 # dichiarano «@stile simboli». Non si modifica: si cancella quando tutte le mappe sono passate allo stile nuovo.
 """
 render_map_svg.py — render the campaign's emoji-grid tactical maps to SVG.

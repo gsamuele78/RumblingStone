@@ -37,7 +37,7 @@ categorie, barra di scala. Per un output da manuale cura nel master:
 - **Unità** solo dove servono al primo round: la mappa è uno stato iniziale,
   l'evoluzione sta nel blocco companion.
 
-## 3-bis. Lo stile dei simboli (opt-in, ADR-0200)
+## 3-bis. Lo stile dei simboli (opt-in, ADR-0201)
 
 La riga `@stile simboli` nel blocco della griglia accende i segni nuovi su quella
 mappa. Senza, la mappa resta com'era. Prima di aggiungerla a un master, il DM

@@ -5744,7 +5744,7 @@ def _eroi(grid: dict) -> dict:
     return {**grid, "rows": rows} if rows else grid
 
 
-# Lo stile nuovo (R-346, ADR-0200) si accende mappa per mappa con «@stile simboli». Senza, la
+# Lo stile nuovo (R-346, ADR-0201) si accende mappa per mappa con «@stile simboli». Senza, la
 # mappa passa dalla copia congelata e il suo SVG resta byte per byte quello di prima. La variabile
 # d'ambiente serve alle prove e ai fogli di confronto: non si usa per rigenerare il repo.
 STILE = os.environ.get("RS_STILE_MAPPE", "classico")

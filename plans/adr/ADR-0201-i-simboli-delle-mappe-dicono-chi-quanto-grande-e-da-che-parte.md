@@ -1,4 +1,4 @@
-# ADR-0200 · I simboli delle mappe dicono chi, quanto è grande e da che parte si sale
+# ADR-0201 · I simboli delle mappe dicono chi, quanto è grande e da che parte si sale
 
 **Stato**: proposta (2026-12-23)
 **Data**: 2026-12-23

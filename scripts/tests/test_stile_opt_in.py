@@ -1,4 +1,4 @@
-"""R-346 (ADR-0200): lo stile nuovo si accende per mappa; senza «@stile simboli» nulla cambia."""
+"""R-346 (ADR-0201): lo stile nuovo si accende per mappa; senza «@stile simboli» nulla cambia."""
 import sys
 import unittest
 from pathlib import Path

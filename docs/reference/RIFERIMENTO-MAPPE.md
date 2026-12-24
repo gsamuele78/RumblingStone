@@ -7,7 +7,7 @@
 ## Lo stile dei simboli si accende per mappa
 
 Le direttive e i segni di R-346 valgono solo nelle mappe il cui blocco porta
-`@stile simboli` (ADR-0200). Le altre si disegnano con la copia congelata del
+`@stile simboli` (ADR-0201). Le altre si disegnano con la copia congelata del
 renderer e le loro SVG non cambiano. `RS_STILE_MAPPE=simboli` accende lo stile
 per tutte, solo per i fogli di confronto: non si usa per rigenerare il repo.
 

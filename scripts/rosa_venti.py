@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rosa dei venti e NORD/SUD nel margine di una mappa (R-346, ADR-0200).
+"""Rosa dei venti e NORD/SUD nel margine di una mappa (R-346, ADR-0201).
 
 `nord` sono i gradi, in senso orario dall'alto del disegno, verso cui punta il
 nord: è il dato `@north` della mappa. Le lettere restano dritte. Solo stdlib.

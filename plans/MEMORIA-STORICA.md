@@ -7301,7 +7301,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-23
 - **PR:** —
-- **ADR:** ADR-0200
+- **ADR:** ADR-0201
 - **Nodo:** R-346
 - **Temi:** mappe simboli segnalini taglie scale torrette soffio quote opt-in Hammerfist
 - **Origine:** commenti di Jfs sulle immagini delle mappe, 22 e 23/12.
@@ -7309,4 +7309,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni del DM, riportate nel thread:** casella 1,5 m, Media 1, Grande 4, Enorme 9; segnalini dorati per pregenerati e Re; scale architettoniche; due porte ferrate per torre sud; porte delle torrette di legno rinforzato; due balestrieri per torretta; H3-1 a 72×40. Lo stile nel suo insieme è approvato sulla H3-1, non sulle altre mappe.
 - **Misura:** con il renderer nuovo `validate_maps` lascia allineate tutte le SVG del repo (prima dell'opt-in: 328 da rigenerare).
 - **Questioni aperte:** approvazione mappa per mappa; scheda di resa da rimisurare per le mappe accese; libreria di posa al banco; mappa 1 a 7,5 m, tavole e tende di pelle restano prove fuori dal repo; il contratto JSON non ha un campo per `@stile` né per `@tavola`, che a ogni ricompilazione si perdono.
-- **Rimandi:** `plans/adr/ADR-0200-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md`, `/mnt/project-files/simboli-mappe/`.
+- **Rimandi:** `plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md`, `/mnt/project-files/simboli-mappe/`.

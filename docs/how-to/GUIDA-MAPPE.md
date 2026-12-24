@@ -146,7 +146,7 @@ colonne → 🟪, acqua → 🟦, note numerate → ⭐ (elencate sotto la grigl
 
 ### 2.7 Accendere i segni che dicono chi è chi
 
-Una mappa tattica nasce senza i segni di [ADR-0200](../../plans/adr/ADR-0200-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md).
+Una mappa tattica nasce senza i segni di [ADR-0201](../../plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md).
 Si accendono mappa per mappa; prima di farlo su un master, il DM vede il prima
 e il dopo.
 
