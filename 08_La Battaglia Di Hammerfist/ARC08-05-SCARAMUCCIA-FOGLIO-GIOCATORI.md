@@ -3,8 +3,9 @@
 <!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Nala, Harbek, Dara, Yrsa), anche se non hanno mai giocato a niente. Una copia a testa; i due fogli in fondo si stampano una volta sola, uno per coppia. Le mosse del nemico stanno in ARC08-06, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, ridotte e dette con altre parole: attacco = AU, difesa = DU, soldati = PFU, assalto = 22 + AU. Nomi, simboli e posti sono quelli della mappa. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
-campagna, e alla fine gli eroi tornano interi. Per giocare bastano questo
-foglio e la mappa.
+campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa e i segnalini da ritagliare (le ultime due pagine),
+una matita, un dado rosso e uno bianco da venti facce e un dado da quattro facce per coppia,
+e un dado da venti facce per il DM.
 
 ## La situazione
 
@@ -27,7 +28,8 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
   e il round non si finisce.
 - **Perdete** se dopo il quarto round ne sono caduti meno di 18: avete finito i
   quadrelli, i dardi delle balestre.
-- **Perdete** se alla fine di un round non vi resta più un soldato.
+- **Perdete** se alla fine di un round non resta un soldato né ai Veterani né ai
+  Balestrieri.
 
 ## Le parole di stasera
 
@@ -108,26 +110,26 @@ quadrati non si spostano mai.
 
 | Cerchio | Briganti | Difesa | Assalto | Quando c'è |
 |---|---|---|---|---|
-| **Tagliaborse**, col coltello | 11 | 20 | 30 | due, dal primo round |
-| **Mazzieri**, con la mazza | 10 | 22 | 34 | uno solo, dopo che è caduto il primo Tagliaborse |
+| **Tagliaborse**, col coltello | 11 | 20 | 30 | due, dal round 1 |
+| **Mazzieri**, con la mazza | 10 | 22 | 34 | uno, dopo il primo caduto |
 
 **Quando entrano i Mazzieri.** Appena cade un cerchio di Tagliaborse, il suo posto
 resta vuoto fino alla fine del round; all'inizio del round dopo il DM ci mette i
-Mazzieri. Se cadono tutti e due i cerchi, avete già vinto: erano 22 briganti.
+Mazzieri. 
 
 Un cerchio cade quando non ha più briganti. Fino a quel momento attacca con gli
-stessi numeri, anche se gliene resta uno. **Vale anche per voi**: un reparto con un
-soldato solo tira come uno al completo.
+stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come da completi.
 
 <!-- nuova-pagina -->
 
 ## I due dadi
 
-Tirate sempre voi, sia per colpire sia per difendervi. Si fa ogni volta la stessa
+Tirate voi, sia per colpire sia per difendervi. Il DM tira un dado solo per due
+incantesimi di Harbek. Si fa ogni volta la stessa
 cosa: **tirate il dado, sommate un numero, guardate se arrivate a un altro
 numero**. L'1 e il 20 sul dado non hanno niente di speciale.
 
-**Il dado rosso colpisce.** Rosso + il vostro attacco. Dovete arrivare alla
+**Il dado rosso colpisce.** Rosso + il numero del vostro ordine, o del vostro eroe. Dovete arrivare alla
 **difesa** dei briganti. I Tagliaborse hanno difesa **20**.
 
 | Il totale del rosso | Quanti briganti cadono |
@@ -137,7 +139,7 @@ numero**. L'1 e il 20 sul dado non hanno niente di speciale.
 | lo supera di 5, 6, 7, 8 o 9 | **2** |
 | lo supera di 10 o più | **3** |
 
-**Il dado bianco difende.** Bianco + la vostra difesa. Dovete arrivare
+**Il dado bianco difende.** Bianco + il numero del vostro ordine. Dovete arrivare
 all'**assalto** dei briganti. I Tagliaborse hanno assalto **30**.
 
 | Il totale del bianco | Quanti soldati perdete |
@@ -161,7 +163,8 @@ sul foglio della vostra coppia.
 3. **Dite e scrivete.** Chi guida dice l'ordine. Chi fa il gesto dice il gesto e, se
    colpisce qualcuno, contro quale cerchio: sinistra o destra. Poi ognuno scrive il
    suo sul foglio, e non si cambia più.
-4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala.
+4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
+   tira il dado rosso della sua coppia.
 5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
    briganti sono 18, avete vinto e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un
@@ -184,7 +187,7 @@ vostro foglio trovate che cosa aggiungere al dado.
 
 ## Il gesto: che cosa fa l'eroe
 
-Lo sceglie chi fa il gesto, uno solo per round.
+Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
 
 - **Combattere**, tutti. L'eroe attacca un cerchio a scelta, anche quello
   dell'altra coppia. Tira il dado rosso, somma il suo numero e guarda la tabella
@@ -194,10 +197,10 @@ Lo sceglie chi fa il gesto, uno solo per round.
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti hanno
   **+1** ai dadi, rossi e bianchi.
 - **Lanciare un incantesimo**, solo Harbek. Ne ha tre, una volta ciascuno.
-  - ***Colpo infuocato*** e ***barriera di lame***. Scegliete un cerchio, tirate il
+  - ***Colpo infuocato*** e ***barriera di lame***: fanno la stessa cosa, sono due usi. Scegliete un cerchio, tirate il
     dado da quattro facce e aggiungete 1: tanti briganti cadono. Poi il DM tira un
     dado da venti facce: con **17 o più** ne cade solo la metà, arrotondata in giù.
-  - ***Cura ferite leggere di massa***. Scegliete un reparto e tirate il dado da
+  - ***Cura ferite leggere di massa***. Scegliete un reparto, il vostro o l'altro, e tirate il dado da
     quattro facce: tornano in piedi altrettanti soldati. Cancellate una
     casella annerita per ognuno; se non ce ne sono abbastanza, il resto si perde. Un reparto già tolto dalla mappa non torna.
 
@@ -217,12 +220,11 @@ tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
 - **Fate cadere più briganti di quanti ne ha il cerchio.** Contano solo quelli che
   c'erano.
 - **Un eroe è ferito.** Vale solo per il round dopo: se sceglie Combattere, toglie
-  2 dal totale. Poi gli passa, anche se ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
+  2 dal totale. Poi la ferita passa, anche se ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
   perdere.
-- **Un reparto resta senza soldati.** Togliete il quadrato. Da adesso l'altro
-  reparto toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta e tira un
-  bianco per ogni cerchio in piedi. I due eroi rimasti senza reparto fanno il gesto
-  tutti e due, a ogni round.
+- **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
+  gesto. Da adesso il suo reparto toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta e tira un
+  bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
@@ -272,8 +274,7 @@ scrive 7 a sinistra e 9 a destra.
 - Dara tira per i Balestrieri. Il dado fa 12, e 12 + 19 + 1 del canto = **32**.
   Ci arriva: nessuna perdita.
 
-**7 · Fine.** Sei caselle su 18, ne mancano 12. Harbek e Yrsa si scambiano il
-posto, e anche Dara e Nala: al secondo round guidano Yrsa e Nala.
+**7 · Fine.** Sei caselle su 18, ne mancano 12. Harbek e Yrsa si scambiano gli esagoni, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
 
 ```
    DOPO
@@ -294,7 +295,7 @@ posto, e anche Dara e Nala: al secondo round guidano Yrsa e Nala.
 Il foglio dei Veterani, prima e dopo:
 
 ```
-        round | guida  | gesto | difesa e assalto | ordine   | che gesto
+        round | guida  | gesto | cerchio: dif/ass | ordine   | che gesto
 prima     1   | Harbek | Yrsa  |  ____  /  ____   | ________ | __________________
 dopo      1   | Harbek | Yrsa  |   20   /   30    | Colpire  | Combattere, sinistra
 
@@ -322,15 +323,16 @@ Tenere      non si tira        bianco + 28
 
 GESTO       Yrsa     Combattere: rosso + 23
             Harbek   Combattere: rosso + 13
-            Harbek   incantesimo: colpo, barriera (dado da quattro + 1), cura
+            Harbek   colpo infuocato o barriera di lame (dado da quattro + 1), cura
             tutti    Comandare: +2 ai dadi dei due reparti, questo round
 
 Harbek, una volta ciascuno. Annerite quando lo usate.
 □ colpo infuocato    □ barriera di lame    □ cura
 
 □ Nala ha cantato: da adesso + 1 a tutti i dadi del reparto
+□ L'altro reparto è caduto: da adesso − 1 a tutti i dadi del reparto
 
-round | guida  | gesto  | difesa e assalto | ordine     | che gesto, e contro chi
+round | guida  | gesto | cerchio: dif/ass | ordine     | che gesto, e contro chi
   1   | Harbek | Yrsa   |  ____  /  ____   | __________ | _______________________
   2   | Yrsa   | Harbek |  ____  /  ____   | __________ | _______________________
   3   | Harbek | Yrsa   |  ____  /  ____   | __________ | _______________________
@@ -367,8 +369,9 @@ GESTO       Dara     Combattere: rosso + 22
             tutti    Comandare: +2 ai dadi dei due reparti, questo round
 
 □ Nala ha cantato: da adesso + 1 a tutti i dadi del reparto
+□ L'altro reparto è caduto: da adesso − 1 a tutti i dadi del reparto
 
-round | guida  | gesto  | difesa e assalto | ordine     | che gesto, e contro chi
+round | guida  | gesto | cerchio: dif/ass | ordine     | che gesto, e contro chi
   1   | Dara   | Nala   |  ____  /  ____   | __________ | _______________________
   2   | Nala   | Dara   |  ____  /  ____   | __________ | _______________________
   3   | Dara   | Nala   |  ____  /  ____   | __________ | _______________________

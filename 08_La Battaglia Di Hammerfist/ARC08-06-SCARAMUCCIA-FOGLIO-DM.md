@@ -14,22 +14,22 @@
 
 **Stampate:**
 
-- quattro copie del fascicolo dei giocatori;
-- una copia in più delle sole pagine «Il foglio dei Veterani» e «Il foglio dei
-  Balestrieri», per scriverci: una per coppia;
-- la mappa del ponte e i segnalini da ritagliare (l'ultima pagina del fascicolo dei giocatori): due quadrati di nani, tre
+- dal fascicolo dei giocatori, le pagine 1-3 in quattro copie (le regole);
+- la pagina 4, il promemoria, in due copie: una per coppia;
+- le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
+- le pagine 7 e 8, solo fronte, la 7 in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
   cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni di
   eroi.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
-uno da quattro. Per voi uno da venti facce.
+uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo per voi.
 
 **Al tavolo**, in quest'ordine:
 
 1. Fate mettere i segnalini come nel disegno del fascicolo dei giocatori. Voi mettete due
    Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
-2. Leggete il riquadro del fascicolo dei giocatori e dite l'obiettivo: 18 briganti in quattro round.
+2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 18 briganti in quattro round.
 3. Fate leggere a uno di voi, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
    mentre legge. Poi rimettete tutto com'era.
 
@@ -45,7 +45,7 @@ annotate alla fine.
 | round 3 | 6-9 |
 | round 4 | 6-9 |
 | le tre domande | 3-5 |
-| **in tutto** | **40-65** |
+| **in tutto** | **42-64** |
 
 ## 2. I briganti
 
@@ -72,13 +72,13 @@ la volta dopo le portano via anche il cappello. Non si può sfidare.
 
 **L'unico dado vostro.** I briganti non tirano: tirano i giocatori. Voi tirate
 solo quando Harbek lancia *colpo infuocato* o *barriera di lame*: un dado da venti,
-senza sommare niente. Con **17 o più** i briganti caduti si dimezzano,
-arrotondando in giù: 5 diventano 2.
+senza sommare niente. Prima il giocatore tira il dado da quattro facce e aggiunge 1:
+tanti briganti cadono. Se il vostro dado fa **17 o più**, i caduti si dimezzano, arrotondando
+in giù: 5 diventano 2. L'altro incantesimo, la cura, non chiede dadi a voi.
 
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
 briganti, i 18 che bastano per farli scappare, i nani a 7 e 5 soldati, l'eroe
-ferito che non subisce danni. Sull'ultima il foglio dei resoconti ha
-una domanda a fine partita.
+ferito che non subisce danni. Sull'ultima c'è una domanda nella pagina «Dopo la partita».
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
 I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gli hobgoblin (ARC08-18 §11): difesa = DU, assalto = 22 + AU, briganti in ognuno = PFU. Le capacità di ARC08-19 qui non si usano. Tolte il 2026-12-24 perché chiedevano troppe righe: l'ordine Copertura dei Balestrieri; preghiera di Harbek e velocità di Nala, doppioni del canto; il divieto di comandare due round di fila; il potere divino di Harbek; lo scambio di posto fra i reparti; due dei tre Mazzieri, che non entravano mai. La zattera al round 3 (un eroe va altrove), il paiolo al round 4 e la carica con i numeri cambiati sono tenuti per la battaglia media: il testo completo è nel commit bf73c23c di questo file. La grazia del gatto è già nel +22 di Dara. Il tiro contro la barriera di lame ha lo stesso numero del colpo infuocato (17, cioè d20 + 4 contro 21; col libretto sarebbe 18).
@@ -106,8 +106,8 @@ capito il gioco.
 
 ### Round 2 · Arrivano i Mazzieri
 
-Se è caduto un cerchio entrano i Mazzieri: difesa **22**, assalto **34**. Se no,
-i Tagliaborse attaccano come prima, e i Mazzieri entrano al primo posto vuoto.
+Se è caduto un cerchio entrano i Mazzieri: difesa **22**, assalto **34**. Se no, i Mazzieri restano sulla strada e i Tagliaborse attaccano come prima:
+entreranno quando cade il primo cerchio.
 
 **Da leggere ad alta voce** quando entrano i Mazzieri, a qualunque round.
 <!-- Read-aloud (Salvatore) -->
@@ -144,7 +144,7 @@ briganti non attaccano più. La sconfitta si controlla solo dopo i dadi bianchi.
 - **Vinta**: 18 caselle entro il quarto round. Può finire già al
   terzo. I briganti lasciano le mazze sul ponte e la donna resta un momento da
   sola, sull'altra riva, prima di voltarsi. Nessuno la insegue.
-- **Persa perché è finito il tempo**: il quarto round finisce prima. I quadrelli sono
+- **Persa perché è finito il tempo**: il quarto round finisce con meno di 18 caselle annerite. I quadrelli sono
   finiti: i nani si ritirano dietro il posto di guardia e il carro se ne va
   con tre ruote.
 - **Persa sul campo**: tutti e due i reparti dei nani sono distrutti. Lo stesso
@@ -184,6 +184,6 @@ solo.
 2. Il momento in cui ti sei annoiato. «Mai» va bene.
 3. Una regola che non hai capito e hai fatto finta di sì.
 
-Poi compilate insieme il foglio dei resoconti.
+Poi, a voce, compilate insieme la pagina «Dopo la partita».
 
 <!-- /pagina -->
