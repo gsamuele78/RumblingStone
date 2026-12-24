@@ -167,8 +167,7 @@ loro, a 14 quadretti da lui.
 **Che cosa fa.** Sempre la stessa cosa: va dall'eroe **più vicino** e lo colpisce. Se
 due sono alla stessa distanza, sceglie quello con meno punti ferita.
 
-Contate i quadretti che servono al capitano per arrivare accanto all'eroe, più uno. Quello di ghiaccio conta doppio; la
-pedana, se può, la aggira.
+Contate i quadretti che servono al capitano per arrivare accanto all'eroe, più uno. Quello di ghiaccio conta doppio; la pedana per lui è un quadretto come gli altri.
 
 - È a 1 o 2 quadretti: fa un passo se serve, e tira tutti gli attacchi.
 - È a 3, 4 o 5: si muove e tira solo il primo.

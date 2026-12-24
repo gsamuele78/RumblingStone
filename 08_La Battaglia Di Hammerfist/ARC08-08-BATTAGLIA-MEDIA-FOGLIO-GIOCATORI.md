@@ -143,7 +143,7 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 Il numero è sempre 4, anche quando l'altro settore è caduto e gli eroi sono tutti lì.
 
 Alla **terza tacca** il settore cade. Cade anche se tutti e due i suoi reparti
-restano senza soldati. I reparti che ci sono ancora si ritirano e non giocano più. Gli
+restano senza soldati. I reparti che ci sono ancora si ritirano e non giocano più, e i suoi cerchi escono dal gioco. Gli
 eroi passano nell'altro settore dal round dopo: lì possono solo Combattere o Comandare.
 
 <!-- nuova-pagina -->
@@ -224,7 +224,8 @@ degli ordini, tutti insieme, decidete **chi ci va**.
 
 I mercenari hanno un capitano. Finché è in campo dà +1 alla difesa e all'assalto dei
 suoi: i numeri che vi dice il DM ne tengono già conto. Il DM vi dice quando arriva, e
-da quel momento potete sfidare il capitano.
+da quel momento potete sfidare il capitano. Il
+capitano non è un cerchio: in battaglia non lo si colpisce, lo si affronta solo in duello.
 
 - Lo sfidate **una volta sola** in tutta la battaglia, entro il sesto round, mentre ne
   parlate (passo 2),
@@ -329,7 +330,7 @@ nello stesso ordine. Se due pareggiano, tirano di nuovo il dado, senza sommare n
 **Per colpire** tirate il dado da venti, sommate il numero dell'attacco e arrivate
 alla difesa del capitano, che vi dice il DM. Qui il **20 colpisce sempre** e l'**1 manca sempre**.
 Chi colpisce fa i danni scritti, senza tirarli. Un eroe che arriva a 0 **punti ferita**,
-cioè a quanti danni regge, è a terra.
+cioè a quanti danni regge, è a terra e ci resta fino alla fine del duello.
 
 **Nel vostro turno scegliete una riga sola:**
 

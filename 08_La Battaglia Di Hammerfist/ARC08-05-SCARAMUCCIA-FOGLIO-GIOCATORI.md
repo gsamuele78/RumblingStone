@@ -164,7 +164,7 @@ sul foglio della vostra coppia.
    colpisce qualcuno, contro quale cerchio: sinistra o destra. Poi ognuno scrive la sua
    scelta sul foglio, e non si cambia più.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
-   tira il dado rosso della sua coppia.
+   tira un dado rosso della sua coppia, a parte da quello del reparto.
 5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
    briganti sono 18, avete vinto e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un bianco contro il suo
@@ -223,8 +223,7 @@ tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
   2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
   perdere.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il reparto di quella coppia toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta e tira un
-  bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
+  gesto. Da adesso il reparto di quella coppia toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
