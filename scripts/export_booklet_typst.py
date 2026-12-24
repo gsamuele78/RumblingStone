@@ -487,14 +487,52 @@ def _orizzontale(f: Path) -> bool:
 
 
 # Ciò che, risalendo dalla mappa al suo titolo, non è più testo della sezione.
-_NON_TESTO = ("#page", "#griglia", "#figura", "#tabella", "#statblocco", "#pagebreak", "  [")
+_NON_TESTO = ("#page", "#griglia", "#etichette", "#figura", "#tabella", "#statblocco", "#pagebreak", "  [")
+
+
+# R-056: un blocco FATTO/LETTURA/NOME/PORTE è prosa con l'etichetta in testa, non
+# una griglia. Si stampa come elenco con rientro sospeso (`#etichette`): stesse
+# parole, a capo sotto l'etichetta, e resta in colonna a 7 pt.
+_ETICHETTA = re.compile(r"^(FATTO|LETTURA|NOME|PORTE)\s{2,}(\S.*)$")
+
+
+# il seguito di una voce sta sotto il testo, non è un elenco né una riga a colonne
+_SEGUITO = re.compile(r"^ {7,}(?![-*•·] )(?:(?!\S {3,}\S).)+$")
+
+
+def e_etichette(blocco: list[str]) -> bool:
+    righe = [r for r in blocco if r.strip()]
+    return bool(righe) and bool(_ETICHETTA.match(righe[0])) and all(
+        _ETICHETTA.match(r) or _SEGUITO.match(r) for r in righe)
+
+
+def etichette_typ(blocco: list[str]) -> str:
+    gruppi: list[list[list[str]]] = [[]]
+    for r in blocco:
+        if not r.strip():
+            if gruppi[-1]:
+                gruppi.append([])
+            continue
+        m = _ETICHETTA.match(r)
+        if m:
+            gruppi[-1].append([m.group(1), m.group(2).strip()])
+        elif gruppi[-1]:
+            gruppi[-1][-1][1] += " " + r.strip()
+    uscita = []
+    for g in gruppi:
+        if g:
+            voci = ", ".join("(" + json.dumps(l, ensure_ascii=False) + ", "
+                             + json.dumps(t, ensure_ascii=False) + ")" for l, t in g)
+            uscita.append("#etichette(" + voci + ")")
+    return "\n#v(4pt)\n".join(uscita)
 
 
 # Uno schema o un comando più largo della colonna non è una mappa: scende di
-# corpo fino a 5,5 pt dentro la colonna, e sotto quel corpo (78 celle) scavalca
+# corpo fino a 7 pt dentro la colonna, e sotto quel corpo (61 celle) scavalca
 # le due colonne come una tabella larga. Una pagina A4 per una riga di `bash`
 # lascerebbe mezza colonna vuota.
-CELLE_COLONNA_MINIMO = 78
+# R-056: a 7 pt la colonna tiene 48 * 9 / 7 = 61 celle.
+CELLE_COLONNA_MINIMO = int(CELLE_COLONNA * 9 / 7)
 RIGHE_FLOTTANTE = 40
 # Una tabella da quattro colonne in su scavalca le due colonne come float, e un
 # float non si spezza. Misurato sui volumi del repo il 2026-09-25: le tabelle da
@@ -676,6 +714,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 sezioni, i = sezioni_leggibili(righe, i)
                 out.append(statblocco_typ("\n".join(blocco), ultimo_titolo, sezioni))
                 continue
+            if e_etichette(blocco):
+                out.append(etichette_typ(blocco))
+                continue
             celle = max((larghezza_visiva(r) for r in blocco), default=0)
             larga = False
             if not aperte and celle > CELLE_COLONNA:
@@ -689,8 +730,18 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                       f"(«{ultimo_titolo or 'senza titolo'}»): accorcia le annotazioni a "
                       f"{CELLE_PAGINA} celle", file=sys.stderr)
             testo = "\n".join(blocco).replace("`", "\u0060")
+            # R-056: una griglia che scavalca le colonne porta con sé il suo titolo
+            # (la riga di testa appena prima), altrimenti il float lo lascerebbe solo
+            titolo = ""
+            if larga:
+                k = len(out) - 1
+                while k >= 0 and not out[k].strip():
+                    k -= 1
+                if k >= 0 and out[k].startswith("=") and not out[k].startswith("#"):
+                    titolo = out.pop(k)
             out.append("#griglia(" + json.dumps(testo, ensure_ascii=False)
-                       + (", larga: true" if larga else "") + ")")
+                       + (", larga: true" if larga else "")
+                       + (", titolo: [\n" + titolo + "\n]" if titolo else "") + ")")
             continue
 
         if ln.strip().startswith("|") and i + 1 < len(righe) and re.match(

@@ -229,7 +229,7 @@ class TestMappeCheNonEntranoInColonna(unittest.TestCase):
         cmd = "```bash\npython3 scripts/export_booklet_typst.py STANDALONE/homebrew/X.json\n```"
         typ = md_to_typ("### Cosa stampare\n\n" + cmd)
         self.assertNotIn("#page(", typ)
-        self.assertNotIn("larga: true", typ)
+        self.assertIn("larga: true", typ)  # R-056: a 7 pt non entra in colonna
 
     def test_uno_schema_larghissimo_scavalca_le_colonne(self):
         schema = "```\n" + "─" * 90 + "\n```"
@@ -658,6 +658,102 @@ class TestColophon(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestEtichetteAMargineSette(unittest.TestCase):
+    """R-056, seconda prova: i blocchi FATTO/LETTURA/NOME/PORTE sono prosa, non
+    una griglia. Restano in colonna a 7 pt, a capo con rientro sospeso sotto
+    l'etichetta, e il titolo sta con loro (nessun blocco sale sopra il suo titolo)."""
+
+    BLOCCO = (
+        "FATTO    Regina, la mula di ventidue anni, batte lo zoccolo contro l'asse e\n"
+        "         non smette.\n"
+        "LETTURA  Non ha fame e non ha paura del buio.\n"
+        "NOME     È passato TRE volte.\n"
+        "PORTE    Addestrare Animali CD 12 · COS (dormirci accanto una notte)\n"
+    )
+
+    def test_un_blocco_di_etichette_non_e_una_griglia(self):
+        typ = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n")
+        self.assertIn("#etichette(", typ)
+        self.assertNotIn("#griglia(", typ)
+        self.assertNotIn("larga: true", typ)
+
+    def test_il_testo_resta_quello_del_master(self):
+        typ = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n")
+        for parola in ("Regina, la mula", "batte lo zoccolo", "non smette.", "TRE volte", "COS (dormirci"):
+            self.assertIn(parola, typ)
+
+    def test_il_titolo_precede_il_blocco(self):
+        righe = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n").split("\n")
+        titolo = next(i for i, r in enumerate(righe) if "A4" in r and r.startswith("="))
+        blocco = next(i for i, r in enumerate(righe) if r.startswith("#etichette("))
+        self.assertLess(titolo, blocco)
+
+    def test_una_mappa_resta_griglia(self):
+        mappa = "```\n" + "+----+----+\n|    |    |\n+----+----+\n" * 3 + "```\n"
+        typ = md_to_typ("### Sala\n\n" + mappa)
+        self.assertIn("#griglia(", typ)
+        self.assertNotIn("#etichette(", typ)
+
+    def test_il_tema_ha_la_funzione_etichette(self):
+        tema = (REPO / "scripts" / "typst" / "tema-rumblingstone.typ").read_text(encoding="utf-8")
+        self.assertIn("#let etichette(", tema)
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestGrigliaLargaNonSuperata(unittest.TestCase):
+    """R-056: un riquadro largo in attesa si colloca prima del testo che lo segue
+    (`place.flush()`), altrimenti nel PDF le sezioni successive lo scavalcano."""
+
+    def test_il_testo_seguente_non_scavalca_il_riquadro(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            riquadro = "\\n".join(f"riga {i:02d} del riquadro largo" for i in range(30))
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4", columns: 2)\n'
+                '#for i in range(40) [#par[prima]]\n'
+                f'#griglia("{riquadro}", larga: true)\n'
+                '#context [#metadata(here().page()) <dopo>]\nDOPO\n', encoding="utf-8")
+            opzioni = dict(root=REPO, font=REPO / "scripts" / "fonts",
+                           pacchetti=REPO / "scripts" / "typst" / "packages")
+            dopo = typst_motore.valuta(typ, "query(<dopo>).first().value", **opzioni)
+        # con 40 paragrafi davanti il riquadro va a pagina 2: il testo seguente con lui
+        self.assertEqual(int(dopo), 2)
+
+
+class TestSeguitoDelleEtichette(unittest.TestCase):
+    def test_un_sotto_elenco_o_una_riga_a_colonne_resta_griglia(self):
+        for coda in ("  - due\n", "         a      b      c\n"):
+            typ = md_to_typ("### X\n\n```\nFATTO    uno CD 12\n" + coda + "```\n")
+            self.assertNotIn("#etichette(", typ, coda)
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestPavimentoDellaGriglia(unittest.TestCase):
+    """R-056: 7 pt è il pavimento; si scende solo se a 7 pt andrebbe a capo."""
+
+    def _altezza(self, celle: int) -> float:
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4")\n'
+                '#let segno(n) = context [#metadata(here().position().y.pt()) #label(n)]\n'
+                f'#segno("a")\n#griglia("{"m" * celle}\\n{"m" * celle}")\n#segno("b")\n',
+                encoding="utf-8")
+            return float(typst_motore.valuta(
+                typ, "query(<b>).first().value - query(<a>).first().value",
+                root=REPO, font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages"))
+
+    def test_fra_61_celle_e_la_pagina_si_stampa_a_7_punti(self):
+        self.assertGreater(self._altezza(100), self._altezza(200))
+
+    def test_una_griglia_troppo_larga_non_va_a_capo(self):
+        # due righe restano due: l'altezza è quella delle righe piccole
+        self.assertLess(self._altezza(160), self._altezza(100))
 
 
 class TestSchemaAsciiStampato(unittest.TestCase):
