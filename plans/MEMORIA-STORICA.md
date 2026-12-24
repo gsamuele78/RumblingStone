@@ -7486,3 +7486,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la partenza del Re due round di griglia prima della caduta del cancello è [INFERRED]. Le scelte del 24/12 su DEF-3 restano fuori da questa PR (ramo di DEF-3).
 - **Misura:** lettura a freddo: due difetti gravi su tempi e distanze del Re, corretti; cancelli dei contenuti verdi.
 - **Questioni aperte:** la frase del Re; la prosa nuova non votata dal DM; seconda lettura a freddo sulla Scena 6; se i 27 round della barella contino anche i 13,5 m da M14.
+
+### MS-0604 · 2026-12-20 · R-269: ARC08-DEF-3, la Sessione 3 come master e 23 domande per Jfs
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-269
+- **Temi:** arc08 def-3 sessione-3 grimjaw re-thorek apparizione mappa-5 canone
+- **Origine:** Jfs 16/12 (DEF dell'ARC-08 al livello delle AP); l'audit di R-265 (MS-0457).
+- **Testo:** `ARC08-DEF-3` non esisteva: la Sessione 3 viveva nella Guida DM. La prima stesura è passata da regolista (4 correzioni: Intimidire è prova contrapposta), custode del canone (20 errori: PX del 3B 1.980 e non 2.600; Grimjaw ha due rami, 97 pf se inabile e 113 se rianimato; i novanta stanno in linea, non in cerchio; Hella al 14°; eroi del 1372 e non di mille anni fa) e lettore a freddo (ordine del round 9, CD dell'Apparizione, barricata, elenco di lettura, tagli per scena).
+- **Decisioni:** nessuna di canone: le scelte aperte sono le domande 1-23 della sezione «Decisioni per il DM» con la consigliata.
+- **Misura:** `validate_modules.py` 0 errori su 8 master; `verifica_rimandi.py` 66 rimandi, 0 violazioni; box 6, nessuno oltre 500 caratteri.
+- **Questioni aperte:** il box della sfera aspetta il voto cieco; i posti della MAPPA 5 sono a 4,5-15 m dall'altare e non a 30 (lotto mappe); l'Handout 0 di ARC08-15 dice ai giocatori del finale; ARC08-11 §3.2 e DEF-2 A.10 vanno allineati dopo le risposte di Jfs.

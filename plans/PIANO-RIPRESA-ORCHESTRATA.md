@@ -2011,6 +2011,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] i quattro edifici e la posizione delle unità sono confermati da Jfs · `non verificabile: la risposta sta nella chat`
     - [ ] Jfs decide su nucleo aperto e porta spostata di 9 m, torre nord e B2, altezza e parapetto del muro della Porta Interna, pf del cancello all'alba del Giorno 3, guastatori a ovest e costo di una via vuota · `non verificabile: la risposta sta nella chat`
 
+- [ ] **R-269** ARC08-DEF-3 «Dalle profondità»: la Sessione 3 come master definitivo
+  - Padre: E · Ordine: 94 · Milestone: continuo
+  - Resp: `autore-master` poi `regolista`, `custode-canone`, `lettore-a-freddo`, `autore-documenti` · Dip: — · Dal: 2026-12-16 · Fonte: audit di R-265 (#905); Jfs 16/12 (DEF dell'ARC-08 al livello delle AP) · Budget: 40 · Thread: Rendere giocabile l'ARC-08 a livello AP
+  - Chiusura: `08_La Battaglia Di Hammerfist/ARC08-DEF-3-DALLE-PROFONDITA.md` porta le scene della Sessione 3 dalla Guida DM a un master con le sezioni di `rumblingstone-module-standard`, le scelte di canone aperte come domande numerate per Jfs nella sezione «Decisioni per il DM», e l'apparato generato. Il master resta provvisorio finché Jfs non decide le domande, il box della sfera non passa il voto cieco (ADR-0093) e i posti della MAPPA 5 non sono corretti nel lotto delle mappe.
+  - Misura: `validate_modules.py` 8 master conformi, 0 errori; `verifica_rimandi.py` 66 rimandi, 0 violazioni; `conformita_statblocchi.py --master` 0 conti che non tornano; box 6, nessuno oltre 12 righe o 500 caratteri; congegni ARC-08 15/15; EL ricalcolati con la formula del DMG.
+  - Criteri:
+    - [ ] il master è conforme alla checklist · `python3 scripts/validate_modules.py`
+    - [ ] i rimandi tornano · `python3 scripts/verifica_rimandi.py`
+    - [ ] i conti degli statblocchi tornano · `python3 scripts/conformita_statblocchi.py --master`
+    - [ ] le scelte di canone (domande 1-23) hanno risposta di Jfs · `non verificabile: la risposta sta nella chat`
 - [ ] **R-286** ARC-08 DEF-2 senza railroad: il fronte sotterraneo dalle gallerie di Zeth, le correzioni del report esterno e le scelte di Jfs del 15 e 16/12
   - Padre: E · Ordine: 93 · Milestone: continuo
   - Resp: thread dell'arco con `autore-master`, `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, `autore-documenti` · Dip: R-265 · Dal: 2026-12-16 · Fonte: Jfs 15/12 («analizza e integra correggendo gli errori nell'ARC-08 per eliminare il railroad») e 16/12 (card: gallerie di Zeth, Morale della rocca come unico contatore, mina nella notte del Giorno 2, frattura sotto lo sfiato murato, rete mista, +1 al morale solo con danno effettivo); coordinatore 16/12 12:28

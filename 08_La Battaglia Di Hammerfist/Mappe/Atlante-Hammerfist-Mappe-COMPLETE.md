@@ -1152,7 +1152,7 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
   - 200 Fanteria orchesca (Shaken, ready rout)
   - 80 Giganti/Ettin/lite (Ancora formidabili)
   - 20 Maghi/Chierici (Support flebile)
-- **Leadership:** Grimjaw morto nel 3B, oppure in campo con le guardie rimaste se nel 3B ha suonato la ritirata (`ARC08-02` §1, *Morale*); Gorthak present (Ultimo boss standing). Il dettaglio delle unità, con la fonte di ogni numero: guida § Sessione 4, «Chi è ancora in campo» `[CANONE — DM 2026-10-19, D13]`
+- **Leadership:** Grimjaw morto nel 3B e rimasto nella caverna; oppure in campo, rianimato (GS 14, 113 pf), se una sua guardia ne ha portato fuori il corpo `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]`; oppure in campo con le guardie rimaste se nel 3B ha suonato la ritirata (`ARC08-02` §1, *Morale*); Gorthak present (Ultimo boss standing). Il dettaglio delle unità, con la fonte di ogni numero: guida § Sessione 4, «Chi è ancora in campo» `[CANONE — DM 2026-10-19, D13]`
 
 **Schieramento Nanico:**
 - **90 Guerrieri Veterani:** Formazione cuneo (Wedge charge optimal)
@@ -1298,7 +1298,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 - **Se Fauci è ucciso (ramo alternativo):** **Orda vede:** Drago morto = ROUT completo.
 - **400 Superstiti:** Flee panic (100% casualties se pursued O 80% escape) — invariato in entrambi i rami.
 - **Gorthak:** Surrender O death (PG choice)
-- **Grimjaw:** Fled già (Se vivo) O corpse (Se morto Sessione 2-3)
+- **Grimjaw:** Fled già (Se vivo) O corpse (se morto nella Sessione 3 e il corpo è rimasto nella caverna, `ARC08-DEF-3`, Scena 7)
 
 **VITTORIA HAMMERFIST:**
 Banner Hammerfist re-raised mura. Nani cheer. PG heroes celebrated. Campagna conclusa SUCCESSO.

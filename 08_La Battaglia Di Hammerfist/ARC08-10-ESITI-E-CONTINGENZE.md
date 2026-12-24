@@ -256,7 +256,7 @@ maturati e si applicano al finale.
 | Obiettivo | Pieno | Parziale | Fallito |
 |---|---|---|---|
 | **Breccia contenuta** (Assedio Mura) | La fortezza regge più a lungo → **1 incontro del finale a −1 CR** (meno nemici filtrati all'interno) | Breccia rallentata → mezzo bonus (−1 CR a un solo round) | Breccia aperta subito → il finale inizia con **+1 ondata** |
-| **Comandanti nemici logorati** (Grimjaw / Gorthak fuggiti feriti o abbattuti durante l'assedio) | Grimjaw e/o Gorthak arrivano al finale **feriti**: −20% pf iniziali, −2 morale all'orda. Gorthak abbattuto al finale manca, e per lui il −20% non vale; Grimjaw abbattuto, la guardia lo riporta al campo, e al finale c'è, curato (−20% pf) o rianimato con un livello in meno `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`; come il suo −3 sta col −2 è in `ARC08-DEF-2`, §0-bis, «I bonus». ⚠️ **Grimjaw abbattuto nell'assedio manca alla 3A**: all'ondata finale, al round 12, entra al suo posto il **capitano hobgoblin** (`Bestiario/mostri/hobgoblin-captain-cr8.md`) con le dieci guardie nere, non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral; il duello fra Thorik e Grimjaw non si gioca `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»; card «Sessione 3 senza Grimjaw»]` | Uno solo dei due logorato | Entrambi freschi al finale |
+| **Comandanti nemici logorati** (Grimjaw / Gorthak fuggiti feriti o abbattuti durante l'assedio) | Grimjaw e/o Gorthak arrivano al finale **feriti**: −20% pf iniziali, −2 morale all'orda. Gorthak abbattuto al finale manca, e per lui il −20% non vale; Grimjaw abbattuto, la guardia lo riporta al campo, e al finale c'è, curato (−20% pf) o rianimato con un livello in meno `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`; come il suo −3 sta col −2 è in `ARC08-DEF-2`, §0-bis, «I bonus». Lo stesso se Grimjaw cade dopo, nella caverna (`ARC08-DEF-3`, Scena 7): morto, torna rianimato (GS 14, 113 pf) solo se una sua guardia ne porta fuori il corpo; se il corpo resta, al finale manca `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]`. ⚠️ **Grimjaw abbattuto nell'assedio manca alla 3A**: all'ondata finale, al round 12, entra al suo posto il **capitano hobgoblin** (`Bestiario/mostri/hobgoblin-captain-cr8.md`) con le dieci guardie nere, non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral; il duello fra Thorik e Grimjaw non si gioca `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»; card «Sessione 3 senza Grimjaw»]` | Uno solo dei due logorato | Entrambi freschi al finale |
 | **Cantitrici della Pietra protette** (Soffio del Drago) | Le Cantitrici sopravvivono → nel finale forniscono **Cura Ferite Gravi di Massa 1/incontro** + Ispirare Coraggio ai 90 | Metà Cantitrici → un solo uso di cura | Cantitrici perse → nessun supporto divino di massa nel finale |
 
 ### 5.3 Sessione 3a — Ultima Resistenza (pregen, fino al passaggio di testimone)
@@ -264,7 +264,7 @@ maturati e si applicano al finale.
 | Obiettivo | Pieno | Parziale | Fallito |
 |---|---|---|---|
 | **Posizioni difensive tenute** (ritirata ordinata al Cuore della Montagna) | La colonna (al più 90, sotto) arriva al finale **in formazione** → cuneo di carica ottimale, +2 morale iniziale | Ritirata caotica → formazione ma senza bonus morale | Rotta → la colonna inizia il finale **shaken** (−2), la carica costa un round in più |
-| **Re Thorek stabilizzato** (Harbek Runaforte lo tiene in vita) | Re Thorek vivo a 8 pf per la riscossa (E6, default) → pronuncia il discorso della carica finale (+4 morale) | Thorek incosciente ma vivo → nessun discorso, +0 | Thorek muore prima della riemersione → **ramo vittoria costosa** (§2) |
+| **Re Thorek stabilizzato** (Harbek Runaforte lo tiene in vita) | Re Thorek vivo, curato da Harbek (98 pf a LI 9, 128 a LI 12, non più esausto) per la riscossa (E6, default) → pronuncia il discorso della carica finale (+4 morale) | Thorek incosciente ma vivo → nessun discorso, +0 | Thorek muore prima della riemersione → **ramo vittoria costosa** (§2) |
 | **Evacuazione dei civili/feriti** (Passaggi Antichi) | Tutti evacuati → nessun ostaggio, i PG combattono liberi | Evacuazione parziale → 1 round del finale speso a proteggere feriti | Evacuazione fallita → il finale ha un obiettivo secondario "proteggi i feriti" sotto pressione |
 
 **Quanti arrivano al Cuore.** Lo dice il Registro (`ARC08-03`): la 3A
@@ -355,7 +355,7 @@ Sul ramo di gruppo l'Arco 08 non è giocato, né le sessioni coi pregen né il P
 (`campaign/state.md` §0). Finché il DM non decide se giocarli, il finale parte
 da qui:
 
-- **Re Thorek stabilizzato**: riga «pieno», cioè il default E6. Re Thorek è a 8 pf per la riscossa.
+- **Re Thorek stabilizzato**: riga «pieno», cioè il default E6. Re Thorek arriva alla riscossa dopo la *guarigione* di Harbek: 98 pf (LI 9) o 128 (LI 12), non più esausto `[CANONE — DM 2026-12-20, domanda 4 di ARC08-DEF-3: si seguono le regole]`; il livello d'incantatore di Harbek, 12 o 9, è la marca di `ARC08-DEF-3` §0-bis.
 - **Tutte le altre righe** di §5.1-§5.3: «parziale».
 - **Comandanti logorati**: Grimjaw e Gorthak sono vivi; Grimjaw è quello logorato (−20% pf iniziali).
 - **Cantitrici**: metà, un solo uso di cura.
@@ -457,7 +457,7 @@ di campagna) da aggiungere a
 
 | Esito | Superstiti | Re Thorek | Perdite orda | Custodi/Cerimonia | 150 lance | ARC-09 |
 |---|---|---|---|---|---|---|
-| **Vittoria piena** (default) | 90 al più: la somma dei PFU del Registro (D17, §5.3) `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` | Vivo (8 pf) | −900 | Sì | Condizionale (D4) | Baseline E1-E8 |
+| **Vittoria piena** (default) | 90 al più: la somma dei PFU del Registro (D17, §5.3) `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` | Vivo (98 o 128 pf dopo la cura di Harbek) | −900 | Sì | Condizionale (D4) | Baseline E1-E8 |
 | **Vittoria costosa** | <50 | Morto | −900 | Sì (officiata da Dana) | Complicate (+CD) | Hook Thorik cambiano tono |
 | **Caduta** | Sparsi | Morto/in fuga | ~−300 | No | Perse | Orda +600 a Rethmar; rinegoziare |
 

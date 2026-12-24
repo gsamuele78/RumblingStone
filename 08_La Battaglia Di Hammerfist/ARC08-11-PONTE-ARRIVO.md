@@ -134,7 +134,7 @@ Ogni PG entra in scena con un beat proprio (il DM li distribuisce nel
 Round dell'apparizione):
 
 - **Thorik** (guerriero, Corona con Topazio e Smeraldo; il Rubino si è consumato nel salto): tocca terra per primo, la
-  Corona che brucia tricolore; Re Thorek — a 8 pf — apre gli occhi e lo
+  Corona che brucia tricolore; Re Thorek — curato da Harbek, a 98 o 128 pf — apre gli occhi e lo
   **riconosce** (stesso sangue, la Corona che risponde). Ha fiato per una
   frase sola, prima di perdere i sensi: *«Moradin ha… ascoltato… la
   Forgia… eterna…»* (`Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md`,

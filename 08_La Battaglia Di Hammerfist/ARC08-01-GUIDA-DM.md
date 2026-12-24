@@ -1603,9 +1603,9 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 - **I PG** come ultima speranza
 
 **Nemici che Sfondano:**
-- **50 Orchi Berserker** (prima ondata)
-- **30 Hobgoblin Elite** (seconda ondata)  
-- **20 Bugbear Assassini** (terza ondata)
+- **30 Orchi Berserker** (prima ondata) `[CANONE — DM 2026-10-03, D38]`
+- **20 Hobgoblin + Sergente** (seconda ondata) `[CANONE — DM 2026-10-03, D38; DM 2026-10-12, D77]`
+- **15 Bugbear Assassini** (terza ondata), 5 dal condotto `[CANONE — DM 2026-11-04, P16; DM 2026-12-24, i nemici per ondata della MAPPA 5]`
 - **Generale Grimjaw + 10 Guardie** (se ancora vivo): un corno nel tunnel al round 11, l'ingresso al round 12 `[CANONE — DM 2026-10-19, D11]`. Schede: `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md` (le guardie) e `ARC08-02` §1 (Grimjaw)
 
 
@@ -1972,7 +1972,7 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° e 15° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
-- **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
+- **Aegis Fang** (Stadio 1: +4 Sacra Ritornante *Dragondoom*, 1d10; Condotto Divino 1/giorno) `[CANONE — DM 2026-10-21, D5]`: un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.
 
 **HELLA (ranger 1 / druida 13, Ibrido Treant)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
@@ -2056,7 +2056,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 
 **DUELLO FINALE:**
 - **Grimjaw:** Furia Comandante attiva, +4 For/Cos, ispira guardie
-- **Thorik:** Aegis Fang +2 Ritornante *Dragondoom*, i poteri della Corona che ha sulla scheda
+- **Thorik:** Aegis Fang allo Stadio 1 (+4 Sacra Ritornante *Dragondoom*), i poteri della Corona che ha sulla scheda
 - **Condizioni:** Terreno sacro (PG +1 att/danni), audience eroica
 
 **SUPPORTO ALTRI PG:**
@@ -2097,7 +2097,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 > | Capitani su worg | 4, coi loro worg | strafing («4 rimanenti»); quante unità di worg riders restano, il Registro non lo dice `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Altre «élite» | ~70 | l'Atlante dà 80 fra «giganti, ettin ed élite»: tolti i 10 qui sopra ne restano 70 senza nome. Proposta: le unità di worg riders dei 4 capitani (40) e 30 sergenti hobgoblin `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Incantatori | ~20 | Atlante («20 Maghi/Chierici»): i 15 Doom Hand warpriests delle strafing e 5 war adepts `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
-> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato al campo, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto, nell'assedio o nel 3B, e la guardia lo ha riportato al campo, indebolito (nel 3B, da morto, solo se ne ha portato fuori il corpo: `ARC08-DEF-3`, Scena 7 `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]`; `ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 > | Fauci di Palude e il cavaliere | 1 + 1 | `ARC08-02` §1; pf di partenza qui sotto, «FAUCI DI PALUDE» |
 >
 > Della rotta del 3B arrivano al campo solo quelli usciti dalla porta di mithral prima che si chiudesse: sono già contati nei ~400.

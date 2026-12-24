@@ -29,6 +29,9 @@ attacchi:
   - Distanza arco lungo composito +1 +15/+10/+5 (1d8+7/x3)
 voci:
   - Talenti: Arma Focalizzata (spada bastarda), Arma Specializzata (spada bastarda), Critico Migliorato (spada bastarda), Volontà di Ferro, Attacco Poderoso, Incalzare, Arma Focalizzata Superiore (spada bastarda), Competenza nelle Armi Esotiche (spada bastarda), Robustezza, Robustezza Migliorata, Iniziativa Migliorata
+  - Furia Comandante (Str, ⚠ Non SRD): 1/giorno, 8 round; +4 For e +4 Cos (spada +26/+21/+16, 1d10+12; +28 pf; Tempra +16); alleati entro 6 m +2 morale ad attacchi e danni
+  - Presenza Intimidatoria (Str, ⚠ Non SRD): nemici entro 9 m −2 ai tiri per colpire, Volontà CD 19 nega
+  - Tattico Superiore (Str, ⚠ Non SRD): azione gratuita; +2 a un tipo di tiro (attacco, danno o TS) a tutti gli alleati entro 18 m, 1 round
   - Equipaggiamento da combattimento: 2 pozioni di cura ferite gravi
   - Altro equipaggiamento: armatura completa +2, scudo pesante di acciaio +1, spada bastarda +1, mantello della resistenza +2, amuleto dell'armatura naturale +1, anello di protezione +1
 fonte: ricostruzione del repo, 2026-11-26 — ⚠ Non SRD (orog, Signore della Guerra, Robustezza Migliorata)
@@ -41,13 +44,14 @@ fonte: ricostruzione del repo, 2026-11-26 — ⚠ Non SRD (orog, Signore della G
 - *Attacco*: BAB +14 (Guerriero 11, Signore della Guerra 3 a BAB pieno), Lotta +21. Spada 14 + 7 + 1 arma + 1 Arma Focalizzata + 1 Arma Focalizzata Superiore = **+24/+19/+14**, danno 7 + 2 Arma Specializzata + 1 = **1d10+10/17-20, +1d6 fuoco sul critico**. In Furia (For 28) **+26/+21/+16, 1d10+12**, Lotta +23. Arco 14 + 0 + 1 = **+15/+10/+5**, 1d8+7/x3 (poderoso +6, arma +1).
 - *TS*: Guerriero 11 +7/+3/+3; Signore della Guerra 3 +3/+1/+1 `[CANONE — DM 2026-12-09, card]`; poi Cos +2, Sag −1, mantello +2, Volontà di Ferro +2: Temp +14, Rifl +6, Vol +7. In Furia Temp +16.
 - *Presenza intimidatoria*: CD 10 + 7 (½ di 14) + Car 2 = **19**.
+- *Privilegi del Signore della Guerra* ⚠ **Non SRD**: Furia Comandante, Presenza Intimidatoria e Tattico Superiore sono trascritti da `ARC08-02` §1, che li dà per confermati dal DM il 2026-10-18; il manuale d'origine non è identificato. `ARC08-DEF-2` (A.3) e `ARC08-DEF-3` (Scena 7) li usano con questi numeri. Nel rianimato di GS 14 cambiano solo i numeri della tabella più sotto.
 - *Talenti*: 14 livelli = 5 generici + 6 da guerriero (1°, 2°, 4°, 6°, 8°, 10°) = 11. Robustezza Migliorata prende il posto di Incalzare Potenziato, Volontà di Ferro quello di Schivare.
 - *Abilità*: Intimidire +16 (14 gradi), Cavalcare +3 (3 gradi), Ascoltare −1, Osservare −1: 14 punti dal Guerriero 11 con Int 8 (Int −1, minimo 1 per livello, quadruplo al 1°) più 3 dal Signore della Guerra (2 + Int, minimo 1 per livello), 17 gradi in tutto `[CANONE — DM 2026-12-09, card]`.
 - *Equipaggiamento*: in più di prima c'è solo l'anello. L'armatura completa +2 del recinto è quella di `ARC08-02`, che le dà resistenza al fuoco 10.
 
 **Morale** `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: sotto metà dei pf (**61**) ripiega dietro la guardia e poi beve una *cura ferite gravi*; sotto un quarto (**30**), o se cade Fauci, si ritira del tutto. Resta solo se Thorik lo ha sfidato davanti all'esercito.
 
-**Variante: Grimjaw rianimato (GS 14)** `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`. Vale solo se Grimjaw muore durante l'assedio e i sacerdoti guerrieri di Tiamat del campo gli lanciano *rianimare morti* prima del finale della Sessione 4 (`ARC08-DEF-2`, §0-bis, «I bonus»). Se era soltanto morente resta la scheda di GS 15, coi pf del finale meno il 20%. Al tavolo si legge il recinto qui sopra, sostituendo le voci di questa tabella; il recinto resta uno solo perché gli strumenti del repo leggono il primo `gs:` del file.
+**Variante: Grimjaw rianimato (GS 14)** `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`. Vale solo se Grimjaw muore durante l'assedio, o nella caverna durante la 3B, una sua guardia ne porta fuori il corpo `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]`, e i sacerdoti guerrieri di Tiamat del campo gli lanciano *rianimare morti* prima del finale della Sessione 4 (`ARC08-DEF-2`, §0-bis, «I bonus»). Se era soltanto morente resta la scheda di GS 15, coi pf del finale meno il 20%. Al tavolo si legge il recinto qui sopra, sostituendo le voci di questa tabella; il recinto resta uno solo perché gli strumenti del repo leggono il primo `gs:` del file.
 
 *Che cosa fa l'incantesimo* `[SRD: Raise Dead]`: chi torna perde un livello, come per un risucchio di energia, e quel livello non si recupera in nessun modo; si rialza con tanti pf quanti sono i suoi DV attuali, cioè 13; l'equipaggiamento non cambia; non funziona se è morto per un effetto di morte; il chierico spende diamanti per 5.000 mo. La perdita di incantesimi preparati non lo riguarda, perché Grimjaw non ne lancia. Quale livello perde l'ha deciso il DM, sulla card citata sopra.
 
