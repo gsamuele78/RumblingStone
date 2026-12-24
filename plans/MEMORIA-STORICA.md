@@ -7540,7 +7540,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il nodo del piano è da proporre; il gate d'uscita non è passato (v0.1-prova nel colophon). Per la PR delle serate, misurato sulla prova locale: serate di 56 e 88 pagine, 3 rilievi d'apparato ciascuna da ARC08-03 (li corregge la PR di MS-0605); `### Scalare lo scontro` di DEF-2 non stava in nessuna voce e spariva dalla stampa senza avviso, e nessun controllo lo cerca; la versione da stampa della 2A approvata non è stata trovata; la legenda della H3-1 occupa tre pagine semivuote; la testatina di pagina 1 esce dal margine; la frase di DEF-1 «Sotto c'è la mappa del pendio» non vale con le mappe spostate.
 
 
-### MS-0610 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
+### MS-0608 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
 
 - **Data:** 2026-12-24
 - **PR:** —

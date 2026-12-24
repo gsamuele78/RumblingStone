@@ -1148,7 +1148,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-364** La battaglia campale di Hammerfist: libretto dei giocatori, booklet del DM, simulatore e prova al tavolo
   - Padre: E · Ramo: campagna · Milestone: continuo
-  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: libretto dei giocatori e scaramuccia in proposta, letti solo da lettori simulati; booklet del DM non scritto; nessuna prova al tavolo.
   - Chiusura: i nodi figli sono chiusi: i due booklet sono scritti sull'arco esistente, le soglie sono misurate, la prova del 6/1/2027 è stata giocata e i resoconti sono entrati nei testi.
   - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` passa; la prova al tavolo non è verificabile da un comando.
@@ -1157,7 +1157,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-365** Urgenze, esiti e posture dell'orda: regole scritte per giocatori e DM
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
-  - Resp: thread della battaglia campale con `regolista` e `custode-canone` · Dip: — · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: thread della battaglia campale con `regolista` e `custode-canone` · Dip: — · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: urgenze nel libretto §12 e nel gradino 3; taratura nel simulatore (il secondo e il terzo giorno restano fuori soglia).
   - Chiusura: due urgenze al giorno (una da due eroi) con esito scritto, le posture dell'orda con i loro segnali, orsi delle carogne e fumo sono nel libretto e in ARC08-19, e il DM ha detto sì su ciò che è ancora proposta.
   - Misura: `grep -c "rgenz" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"` trova la regola in entrambi i file.
@@ -1167,7 +1167,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-366** Simulatore e misure della battaglia campale
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
-  - Resp: `sviluppatore` con `regolista` · Dip: R-264 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: `sviluppatore` con `regolista` · Dip: R-264 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: sim.py, urgenze.py e scaramuccia.py con le misure in plans/esperimenti; senza brecce G1-2 73% bene e 19% a caso con le regole di partenza; non tutte le soglie passano; urgenze.py risolve il comandante col solo invio, il libretto chiede il duello.
   - Chiusura: il simulatore di riferimento gioca le regole del libretto (compreso il duello col comandante nelle urgenze) e le soglie fissate prima delle misure sono rispettate, oppure lo scarto è accettato dal DM.
   - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` (62 test il 24/12).
@@ -1177,7 +1177,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-367** Il libretto dei giocatori della campale (ARC08-18): tutorial a gradini, fogli e regole
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
-  - Resp: `autore-prosa-gioco` con `lettore-a-freddo` e `custode-canone` · Dip: R-264, R-365 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: `autore-prosa-gioco` con `lettore-a-freddo` e `custode-canone` · Dip: R-264, R-365 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: tre giri di lettori simulati, punti oscuri 4/4/11, poi 3/3/3, poi 0/0/0; consegna ai giocatori prevista il 30/12 e non fatta.
   - Chiusura: i lettori a freddo giocano senza punti oscuri, i giocatori lo hanno ricevuto e le loro critiche sull'italiano e sulle regole sono entrate.
   - Misura: `python3 scripts/validate_prosa.py --documenti "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"` e le risposte dei giocatori, non verificabili da comando.
@@ -1187,7 +1187,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-368** Il booklet del DM della campale (ARC08-19 e ciò che gli sta intorno)
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
-  - Resp: `autore-master` con `regolista`, `custode-canone` e `lettore-a-freddo` · Dip: R-264, R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: `autore-master` con `regolista`, `custode-canone` e `lettore-a-freddo` · Dip: R-264, R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: ARC08-19 ha chi muove chi, urgenze, comandanti e pause; un lettore simulato l'ha provato. Domanda al DM, dopo il 6/1: il presagio di Dara toglie agli orchi il +1 AU e il −2 DU al primo round? Consigliata: sì, tutti e due.
   - Chiusura: il DM ha un documento unico per arbitrare, con chi muove chi, urgenze, posture, comandanti e pause, e le frasi dell'arco che contraddicono il libretto sono allineate (DEF-1 sulla consegna del libretto, ARC08-19 sul sorvolo, DEF-2 su Dara).
   - Misura: `python3 scripts/validate_modules.py` e la lettura di Jfs, non verificabile da comando.
@@ -1198,7 +1198,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-369** Fogli delle perdite e pause fra le sessioni
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
-  - Resp: `autore-master` con `regolista` e `impaginatore` · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: `autore-master` con `regolista` e `impaginatore` · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: nel libretto ci sono il foglio delle perdite e il gradino sulla pausa; manca la parte del DM.
   - Chiusura: ogni eroe ha il suo foglio delle perdite e il DM il suo, con gli eventi e il rapporto perdite fra una sessione e l'altra, e le pagine stanno nei booklet.
   - Misura: non verificabile: la resa a stampa la giudica Jfs a vista.
@@ -1208,7 +1208,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-373** Prove della campale: letture a freddo, scaramuccia al ponte e tavolo del 6/1/2027
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
-  - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: fogli scritti e provati da lettori simulati (terzo giro: due senza punti oscuri, uno con uno solo, poi chiuso); vittorie simulate 74/80/86% con scelte buone al 50/60/70; regole di prova, non canone; mappa da fare.
   - Chiusura: la scaramuccia ha la sua mappa disegnata, è giocata al tavolo il 6/1/2027 e il foglio dei resoconti (ARC08-07) è compilato e portato nei testi.
   - Misura: non verificabile: la prova è al tavolo; `python3 scripts/validate_maps.py` dirà se la mappa entra.
@@ -1219,7 +1219,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-374** Dopo la prova: la storia che segue la campale del 6/1/2027
   - Padre: E · Ramo: campagna · Milestone: continuo
-  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0608 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: non iniziato.
   - Chiusura: ciò che la prova e le serate della campale cambiano (regole tenute, perdite, esiti) è scritto in ARC08-10 e nelle serate successive, e il giocato è sul ramo di gruppo.
   - Misura: non verificabile: dipende dal tavolo.
