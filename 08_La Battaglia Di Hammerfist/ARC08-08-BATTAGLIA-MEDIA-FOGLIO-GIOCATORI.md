@@ -335,9 +335,23 @@ cioè a quanti danni regge, è a terra.
 | **Carica** (non con l'arco) | fino al doppio, in linea retta | solo il primo, con +2 |
 | **Corsa** | fino al doppio | niente |
 | **Incantesimo** | fino al vostro movimento | niente: fate l'incantesimo |
+| **Mollare la fune** | niente | solo il primo |
 
 Con ascia, martello e stocco si colpisce chi è in un quadretto accanto, anche in diagonale.
 Allontanarsi dal capitano non costa niente.
+
+**Il luogo.** Sulla mappa ci sono tre cose, e valgono per tutti, anche per il capitano:
+
+- **Il canale gelato** taglia il campo da parte a parte: entrare in un suo quadretto conta
+  due, e non si può caricare attraversandolo.
+- **La pedana**, quella dove i carri si fermano a scaricare: salirci conta due, e da lassù si ha **+2**
+  a ogni attacco contro chi sta sotto.
+- **Il carico appeso**, quattro sacchi in una rete, legati a un palo: chi è accanto al palo può
+  mollare la fune, **una volta** in tutto il duello.
+
+Chi è nei quadretti segnati sotto il carico, amico o nemico, prende **24** danni e cade a
+terra. Finché è a terra, chi lo attacca ha **+4**. Nel suo turno si rialza: resta dov'è, o fa un passo, e ha
+un attacco solo.
 
 | | Yrsa | Harbek | Dara | Nala |
 |---|---|---|---|---|

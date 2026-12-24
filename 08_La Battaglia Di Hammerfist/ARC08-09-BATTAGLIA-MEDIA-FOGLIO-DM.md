@@ -167,10 +167,19 @@ loro, a 14 quadretti da lui.
 **Che cosa fa.** Sempre la stessa cosa: va dall'eroe **più vicino** e lo colpisce. Se
 due sono alla stessa distanza, sceglie quello con meno punti ferita.
 
+Contate i quadretti che gli servono per arrivargli accanto, più uno. Quello di ghiaccio conta due; la
+pedana, se può, la aggira.
+
 - È a 1 o 2 quadretti: fa un passo se serve, e tira tutti gli attacchi.
 - È a 3, 4 o 5: si muove e tira solo il primo.
-- È da 6 a 9: carica, un attacco a **+21**.
+- È da 6 a 9: carica, un attacco a **+21**. Se di mezzo c'è il canale non può: corre di 8 quadretti,
+  si ferma accanto all'eroe se ci arriva, e non attacca.
 - È più lontano: corre di 8 quadretti e non attacca.
+
+**Canale, pedana e carico.** Le regole sono in `ARC08-08`. Il capitano non le usa e non le evita: tira
+dritto, e se la strada passa sotto il carico ci passa. Se cade, nel suo turno si rialza e tira solo il primo
+attacco, a +19, contro un eroe a 1 o 2 quadretti; se nessuno è così vicino, si rialza e si ferma.
+Se i giocatori non parlano delle tre cose, indicatele sulla mappa e rileggete le frasi. Fermatevi lì.
 
 I suoi dadi li tirano i giocatori che non duellano, un attacco a testa. I suoi numeri li hanno
 solo in questa tabella: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
@@ -193,17 +202,25 @@ il primo colpo mette a terra l'eroe, il secondo non si tira.
 - **Perso, o finiti i quattro giri.** Torna in mezzo ai suoi e resta fino all'ultimo round.
 
 **Quanto è incerto.** Conto a tavolino, `[GENERATO]` da `duello_capitano.py` (20.000 duelli
-per riga), con gli eroi che fanno sempre la mossa più ovvia:
+per riga), coi quattro giri e le distanze della mappa. «Va avanti» vuol dire che l'eroe ignora pedana
+e carico; il canale c'è sempre:
 
-| Da solo | Vince | In coppia | Vince |
-|---|---|---|---|
-| **Yrsa** | 62% | Yrsa e Nala | 89% |
-| **Harbek** | 75% | Harbek e Nala | 90% |
-| **Dara** | 75% | Dara e Nala | 95% |
-| **Nala** | 64% | le altre tre coppie | quasi sempre |
+| Da solo | Va avanti | Combatte dalla pedana | Aspetta alla fune | Senza le tre cose |
+|---|---|---|---|---|
+| **Yrsa** | 65% | **71%** | 9% | 62% |
+| **Harbek** | 75% | 33% | **82%** | 75% |
+| **Dara** | 71% | 12% | 71% | 75% |
+| **Nala** | 64% | 64% | 64%, e non finisce mai a terra | 64% |
 
-In due si vince quasi di sicuro, e si pagano due gesti. Nala da sola è l'unica che
-rischia di finire a terra, una volta su quattro. Se vi chiedono chi mandare, non
+| In coppia | Vanno avanti | Col piano migliore |
+|---|---|---|
+| Yrsa e Nala | 88% | 93%: Yrsa sulla pedana |
+| Harbek e Nala | 90% | 99%: Nala alla fune |
+| Dara e Nala | 92% | quasi sempre: Nala alla fune |
+| le altre tre | quasi sempre | quasi sempre |
+
+In due si vince quasi di sicuro, e si pagano due gesti. Da sola, Nala che va avanti
+finisce a terra una volta su cinque. Se vi chiedono chi mandare, non
 rispondete: è la scelta che stiamo provando.
 
 ## 5. Quando finisce
@@ -269,6 +286,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Il capitano dà +1 a tutti, e si sfida una volta sola | ogni comandante ha la sua scheda |
 | Il duello finisce in quattro giri, e il capitano va battuto fino in fondo | un comandante fugge sotto metà dei punti ferita |
 | Nel duello: danni fissi, niente colpi critici, niente attacchi gratuiti a chi si allontana, la carica non abbassa la difesa | le regole intere |
+| Canale gelato, pedana (+2) e carico appeso (24 danni, senza tiro) | dalla posizione più alta si ha +1 |
 | Harbek comincia il duello col *potere divino* già addosso; Yrsa non usa la Sfida | |
 | L'eroe ferito prende solo il −2 a Combattere, che nel duello non conta; quello che subisce nel duello finisce lì | 3d6 danni e −2 |
 
@@ -279,5 +297,6 @@ dentro *grazia del gatto*: se ve lo chiedono, stasera non ce l'ha.
 Fanti = guerrieri hobgoblin, Picchieri = hobgoblin (ARC08-18 §11): difesa = DU, assalto = 22 + AU, mercenari = PFU. Il capitano ha i numeri di Bestiario/mostri/teschio-nero-commander-cr10.md senza nome, fazione e tatuaggio, già in ira (+4 For e Cos, +2 Volontà, −2 CA): CA 23−2, pf 95+20, spadone +17/+12 → +19/+14, 2d6+8 → 2d6+11, in media 18. Il test test_duello_capitano.py lega i numeri alla scheda. La CA 23 della scheda conta uno scudo che lo spadone a due mani non lascia portare: qui si tiene il numero scritto.
 Perché la Sfida di Yrsa resta fuori: con +18 danni vince il 100% dei duelli. Perché niente fuga sotto metà: con quella regola Yrsa, Harbek e Dara vincono il 100%. Perché la soglia 4: con quella del libretto si vince il 99% (misure in battaglia_media.txt).
 [INFERRED — Restano nella battaglia vera il morale di partenza 2 e i gesti Muro di pietra e Ispirare competenza?; base: configurazione «morale 2 + gesti» di sim.py; senza Muro la prova scende dal 74 al 60%, senza Ispirare competenza al 72%]
-[INFERRED — In coppia il duello si vince quasi sempre: va bene, o in due il capitano ha più punti ferita?; base: duello_capitano.py, 89-100%]
+[INFERRED — In coppia il duello si vince quasi sempre: va bene, o in due il capitano ha più punti ferita?; base: duello_capitano.py, 88-100%]
+[INFERRED — Vanno bene pedana a +2 e carico da 24 danni senza tiro?; base: SRD 3.5, +1 dalla posizione più alta e +4 in mischia contro chi è a terra, qui esteso alle frecce; i 24 danni sono scelti con duello_capitano.py perché nessun eroe passi l'82%]
 [INFERRED — La soglia della tacca deve crescere con gli eroi del settore, 2 per eroe, anche nel libretto?; base: ARC08-18 §5 dice 2 sempre; con 2 la prova si vince il 99%] -->

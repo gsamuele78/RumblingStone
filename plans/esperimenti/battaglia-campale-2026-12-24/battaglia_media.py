@@ -23,7 +23,7 @@ VETERANI = ("Harbek", "Nala")  # Tenere +6 invece di +4
 # AU, DU, PFU di ARC08-18 §11: i Fanti sono i guerrieri, i Picchieri gli hobgoblin
 NEMICI = dict(F=(8, 20, 11), P=(12, 22, 10))
 # probabilita' che il duello sia vinto, da duello_capitano.py
-DUELLO = {("Yrsa",): .63, ("Harbek",): .74, ("Dara",): .75, ("Nala",): .65}
+DUELLO = {("Yrsa",): .64, ("Harbek",): .75, ("Dara",): .71, ("Nala",): .66}
 CFG = dict(round=6, morale=2, code=dict(mulino="FF", granaio="FF"), urgenza=3, costo=2,
            capitano=4, ultimo=6, posto="mulino", tacca=4, muro=True, competenza=True, duello=True,
            soldati=None, gesti=True)

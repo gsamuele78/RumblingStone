@@ -32,11 +32,43 @@ def test_in_due_si_vince_piu_che_da_soli():
 
 def test_movimento_e_attacchi():
     att = (19, 14)
-    assert D.Duello.avanza(1, 4, att) == (0, att)
-    assert D.Duello.avanza(2, 4, att) == (1, att)
-    assert D.Duello.avanza(5, 4, att) == (4, (19,))
-    assert D.Duello.avanza(9, 4, att) == (8, (21,))
-    assert D.Duello.avanza(10, 4, att) == (8, ())
+    d = D.Duello(("Yrsa",), random.Random(1), gelo=False)
+    assert d.verso(1, 0, 4, att) == (1, att)
+    assert d.verso(2, 0, 4, att) == (1, att)
+    assert d.verso(5, 0, 4, att) == (1, (19,))
+    assert d.verso(9, 0, 4, att) == (1, (21,))
+    assert d.verso(10, 0, 4, att) == (2, ())
+
+
+def test_il_canale_conta_due_e_ferma_la_carica():
+    att = (19, 14)
+    d = D.Duello(("Yrsa",), random.Random(1))
+    assert d.verso(9, 6, 4, att) == (7, (19,))  # 8 e il ghiaccio: tre quadretti
+    assert d.verso(9, 2, 4, att) == (3, ())  # sette quadretti, ma niente carica
+    assert d.verso(8, 6, 4, att) == (7, (19,))  # il passo sul ghiaccio non c'e'
+
+
+def test_la_pedana_da_due_a_chi_sta_sopra():
+    d = D.Duello(("Yrsa",), random.Random(1), piano=dict(Yrsa="pedana"))
+    d.turno_eroe("Yrsa")
+    assert d.pos["Yrsa"] == D.PEDANA and d.alto("Yrsa") == 2
+
+
+def test_il_carico_una_volta_danni_fissi_e_un_attacco_solo():
+    d = D.Duello(("Dara",), random.Random(1), piano=dict(Dara="carico"))
+    d.d20 = lambda: 1  # manca sempre
+    d.cap, d.mosso = 1, True
+    d.turno_eroe("Dara")
+    assert d.vita == D.CAPITANO["pf"] - D.CARICO and d.giu and not d.carico
+    colpi = []
+    d.colpisce = lambda b, ca: bool(colpi.append(b))
+    d.turno_capitano()
+    assert colpi == [19] and not d.giu
+
+
+def test_ogni_eroe_da_solo_resta_in_una_fascia_con_ogni_piano_sensato():
+    for h, p in (("Yrsa", "pedana"), ("Harbek", "carico"), ("Dara", "carico"), ("Nala", "carico")):
+        assert 60 <= D.misura((h,), 6000, piano={h: p})["vinti"] <= 86, h
 
 
 def test_il_carro_copre_finche_il_capitano_non_si_muove():

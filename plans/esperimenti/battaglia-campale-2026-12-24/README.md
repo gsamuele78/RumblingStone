@@ -141,7 +141,11 @@ gioca il duello coi quadretti e viene da
 | 60% | 74 | 25 | 1 |
 | 0%, a caso | 37 | 56 | 7 |
 
-Il duello, da soli: Yrsa 62, Harbek 75, Dara 75, Nala 64. In coppia da 89 a 100.
+Il duello, da soli, andando avanti: Yrsa 65, Harbek 75, Dara 71, Nala 64. Sulla mappa ci
+sono un canale gelato, una pedana e un carico appeso. La pedana porta Yrsa a 71; il carico
+porta Harbek a 82, lascia Dara a 71 e toglie a Nala il rischio di finire a terra. Il canale
+costa 4 punti a Dara. In coppia da 88 a 100 andando avanti, da 93 a 100 col piano migliore.
+Usato dall'eroe sbagliato un elemento costa caro (Dara sulla pedana 12, Yrsa alla fune 9).
 Con la soglia del libretto per la tacca (2) la battaglia si vince il 99% delle volte:
 nella prova è 4, sempre. Con la Sfida di Yrsa, o se il
 capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
