@@ -168,7 +168,7 @@
 - **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus; non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi (Shield Wall), Difesa Coordinata (Coordinated Defense)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
-- **Battaglia campale**: Combattere **+23**. **Il Cancello** è tuo, con **due reparti di Guardia del Cancello** (fronte 3).
+- **Battaglia campale**: Combattere **+23**. Settore: il Cancello. Reparti: due di Guardia del Cancello (AU 11, DU 22, PFU 12 l’uno); il Giorno 1 hai davanti fino a 3 reparti nemici.
 
 ---
 

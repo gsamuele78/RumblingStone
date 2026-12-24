@@ -956,6 +956,8 @@
       set par(justify: false)
       it
     }
+    // tabella dei poteri (colonne pesate): la riga non si spezza fra due pagine
+    set table.cell(breakable: false) if pesi != none
     misurata
   }
   let corpo = {
