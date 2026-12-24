@@ -242,6 +242,13 @@ PIANO_DAG = """**Schema**: 1
 """
 
 
+def carica_modulo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_tetto", SCRIPT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
 def sezioni_di(testo):
     import importlib.util
     spec = importlib.util.spec_from_file_location("piano_ripresa_sezioni", SCRIPT)
@@ -328,6 +335,53 @@ class Grafo(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_thread_tsv_del_piano_titolo_stato_ultimo_movimento(self):
+        # R-140: il coordinatore esporta thread.tsv (titolo, stato, ultimo movimento)
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("titolo\tstato\tultimo movimento\n"
+                    "Un thread che non c'è\tworking\t2026-12-20T13:19:00Z\n"
+                    "Un thread già chiuso\tdone\t2026-12-01T10:00:00Z\n\n")
+        r = esegui(dag(), "--check", "--thread", f.name)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Un thread che non c'è", r.stdout + r.stderr)
+        self.assertNotIn("già chiuso", r.stdout + r.stderr)
+        self.assertNotIn("«titolo»", r.stdout + r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
+    def test_thread_tsv_con_soli_thread_chiusi_passa(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("Un thread già chiuso\tdone\t2026-12-01T10:00:00Z\n")
+        self.assertEqual(esegui(dag(), "--check", "--thread", f.name).returncode, 0)
+
+    def _esito_thread(self, nome, contenuto):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / nome
+            f.write_text(contenuto, encoding="utf-8")
+            r = esegui(dag(), "--check", "--thread", str(f))
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def test_thread_tsv_senza_righe_di_dati_esce_2(self):
+        # un export troncato non deve passare per «nessun thread senza nodo»
+        for testo in ("", " \n\n", "titolo\tstato\tultimo movimento\n"):
+            with self.subTest(testo=testo):
+                self.assertEqual(self._esito_thread("t.tsv", testo).returncode, 2)
+
+    def test_thread_tsv_senza_tabulazioni_esce_2(self):
+        r = self._esito_thread("t.tsv", "Un thread   working   2026-12-20\n")
+        self.assertEqual(r.returncode, 2)
+
+    def test_thread_tsv_con_bom_e_thread_di_nome_titolo(self):
+        r = self._esito_thread("t.tsv", "\ufefftitolo\tstato\nTitolo\tworking\n")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("«Titolo»", r.stdout + r.stderr)
+        self.assertNotIn("«\ufefftitolo»", r.stdout + r.stderr)
+
+    def test_thread_json_non_valido_esce_2_come_prima(self):
+        for testo in ("", "null", '"abc"', "123", "[rotto", "testo libero"):
+            with self.subTest(testo=testo):
+                self.assertEqual(self._esito_thread("t.json", testo).returncode, 2)
+
     def test_thread_non_elenco_di_stringhe_esce_2(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump([{"titolo": "a"}], f)
@@ -371,6 +425,67 @@ class Grafo(unittest.TestCase):
 
     def test_ordine_check_esce_1_se_rotto(self):
         self.assertEqual(esegui(dag(padre="Z"), "--ordine", "--check").returncode, 1)
+
+    def test_ordine_ha_un_tetto_e_tiene_il_primo_pronto(self):
+        # R-117, quarto lotto: dodici nodi in sequenza, il primo pronto è l'ultimo
+        nodi = [punto(f"R-{n:03d}", dip="R-099").replace("Resp: Jfs", f"Padre: A · Ordine: {n} · Resp: Jfs")
+                for n in range(10, 22)]
+        pronto = punto("R-030").replace("Resp: Jfs", "Padre: A · Ordine: 30 · Resp: Jfs")
+        testo = dag() + "\n" + "\n".join(nodi) + "\n" + pronto + "\n" + punto("R-099", casella="!").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(testo, "--ordine", "--limite", "3")
+        seq = r.stdout.split("Sequenza concordata")[1].split("Attendono Jfs")[0]
+        self.assertIn("R-030", seq)
+        self.assertIn("… e altri 9 (`--limite 0` per tutti)", seq)
+        self.assertNotIn("R-013", seq)
+        tutte = esegui(testo, "--ordine", "--limite", "0").stdout
+        self.assertIn("R-021", tutte)
+        self.assertNotIn("e altri", tutte)
+
+    def test_rientro_ha_un_tetto(self):
+        sospesi = "\n".join(punto(f"R-{n:03d}", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+                             for n in range(10, 15))
+        r = esegui(dag(extra="\n" + sospesi), "--rientro", "--limite", "2")
+        self.assertEqual(r.stdout.count("attende Jfs e non ha una card"), 2)
+        self.assertIn("… e altri 3 (`--limite 0` per tutti)", r.stdout)
+        r = esegui(dag(extra="\n" + sospesi), "--rientro", "--limite", "0")
+        self.assertEqual(r.stdout.count("attende Jfs e non ha una card"), 5)
+
+    def test_il_tetto_non_scambia_un_visto_mancante_per_il_prossimo(self):
+        """«pronto, ma ha già una PR su main» non è il prossimo nodo: resta visibile quello pronto davvero."""
+        m = carica_modulo()
+        punti = [{"id": f"R-{n:03d}", "stato": " ", "titolo": "t", "campi": {"Ordine": str(n), "Padre": "A", "Resp": "x"}}
+                 for n in range(1, 8)]
+        lavoro = {f"R-{n:03d}": ("abc", "no") for n in range(1, 6)}
+        out = m.ordine(punti, lavoro, 2)
+        pronti, seq = "\n".join(out).split("Sequenza concordata")
+        for parte in (pronti, seq):
+            self.assertIn("R-006", parte)
+            self.assertNotIn("R-004", parte)
+            self.assertIn("… e altri 4 (", parte)
+
+    def test_il_tetto_di_rientro_vale_per_tipo(self):
+        m = carica_modulo()
+        punti = [{"id": f"R-{n:03d}", "stato": " ", "titolo": "t", "campi": {"Padre": "A", "Resp": "x"}} for n in range(1, 8)]
+        r = m.rientri(punti, m.dt.date(2026, 12, 2), {}, ["Un thread inventato"], {p["id"]: ("abc", "no") for p in punti})
+        out = m.taglia_rientri(r, 2)
+        self.assertEqual(sum("PR entrata" in x for x in out), 2)
+        self.assertTrue(any("Un thread inventato" in x for x in out), out)
+        self.assertIn("… e altri 5 (`--limite 0` per tutti)", out)
+        self.assertEqual(m.taglia_rientri(r, 0), r)
+
+    def test_ogni_deviazione_ha_un_tipo(self):
+        """Un messaggio nuovo di rientri() senza il suo tipo finirebbe in coda agli altri."""
+        import inspect
+        m = carica_modulo()
+        corpo = inspect.getsource(m.rientri)
+        self.assertEqual(corpo.count("out.append("), len(m.TIPI_RIENTRO))
+        for t in m.TIPI_RIENTRO:
+            self.assertIn(t, corpo)
+
+    def test_limite_negativo_esce_2(self):
+        r = esegui(dag(), "--ordine", "--limite", "-1")
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("Traceback", r.stderr)
 
     def test_rientro_card_mancante(self):
         r = esegui(dag(extra="\n" + punto("R-004", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")), "--rientro")
@@ -484,6 +599,73 @@ class Automatismi(unittest.TestCase):
         self.assertIn("manca il visto di Jfs", esegui(senza_ok, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
         giovane = piano.replace("2026-11-01", "2026-11-25")
         self.assertIn("età 7 giorni su 14", esegui(giovane, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
+
+    def _stable(self, ok="", scheda="", visto="2026-11-01"):
+        """R-004 sale a stable da R-003 (testing, chiuso il `visto`)."""
+        sotto = punto("R-003", casella="x").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs").replace(
+            "Fonte: prova", f"Visto: #1 · abcdef01 · {visto} · a · Fonte: prova")
+        extra = (f" · Ok: {ok}" if ok else "") + (f" · Scheda-ok: {scheda}" if scheda else "")
+        su = punto("R-004", dip="R-003").replace("Resp: Jfs", f"Padre: A · Canale: stable{extra} · Resp: Jfs")
+        return dag() + "\n" + sotto + "\n" + su
+
+    def _promozioni(self, piano, *args):
+        return esegui(piano, "--promozioni", "--oggi", "2026-12-02", "--corse", "10", *args).stdout
+
+    def test_solo_il_visto_mancante_dice_aspetta_jfs(self):
+        out = self._promozioni(self._stable())
+        self.assertIn("R-004 testing → stable: ASPETTA JFS · manca il visto di Jfs (Ok: Jfs)\n", out)
+        self.assertNotRegex(out, r"(?m): PRONTO$")
+
+    def test_con_altri_motivi_resta_fermo(self):
+        out = self._promozioni(self._stable(visto="2026-11-25"))
+        self.assertIn("R-004 testing → stable: fermo · età 7 giorni su 14", out)
+        self.assertNotIn("ASPETTA JFS", out)
+
+    def test_scheda_gia_inviata_non_si_richiede(self):
+        piano = self._stable(scheda="2026-11-30")
+        out = self._promozioni(piano)
+        self.assertIn("R-004 testing → stable: fermo · scheda già inviata il 2026-11-30, manca la risposta", out)
+        self.assertEqual(esegui(piano, "--check").returncode, 0, esegui(piano, "--check").stdout)
+        self.assertIn("R-004 testing → stable: PRONTO", self._promozioni(self._stable(ok="Jfs", scheda="2026-11-30")))
+
+    def test_scheda_ok_vuole_una_data(self):
+        r = esegui(self._stable(scheda="ieri"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Scheda-ok «ieri» non è una data", r.stdout)
+
+    def test_ok_deve_iniziare_con_jfs(self):
+        self.assertIn("Jfs ha detto no", self._promozioni(self._stable(ok="no Jfs")))
+        self.assertIn(": PRONTO", self._promozioni(self._stable(ok="Jfs (card del 1/12)")))
+
+    def test_scheda_di_promozione(self):
+        r = esegui(self._stable(), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "12")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for pezzo in ("Promuovo R-004 «Titolo R-004» a stable?", "31 giorni in testing", "12 corse verdi di piano.yml su main",
+                      "bloccante", "canale stable", "«Sì, a stable»", "«No, resta in testing (dimmi il motivo)»",
+                      "Consigliata", "falsi allarmi", "+5%", "non li misura", "prima di inviar",
+                      "Scheda-ok: 2026-12-02"):
+            self.assertIn(pezzo, r.stdout)
+
+    def test_il_no_di_jfs_si_legge(self):
+        out = self._promozioni(self._stable(ok="no, rumore", scheda="2026-11-30"))
+        self.assertIn("Jfs ha detto no, resta in testing: no, rumore", out)
+
+    def test_ok_jfs_seguito_da_un_no_non_promuove(self):
+        self.assertNotIn(": PRONTO", self._promozioni(self._stable(ok="Jfs ha detto no")))
+
+    def test_il_no_vale_anche_senza_scheda_ok(self):
+        self.assertIn("Jfs ha detto no", self._promozioni(self._stable(ok="no, rumore")))
+        self.assertIn("scheda già inviata", self._promozioni(self._stable(ok="nota: vedi log", scheda="2026-11-30")))
+
+    def test_schede_senza_corse_si_ferma(self):
+        r = esegui(self._stable(), "--schede-promozione", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--corse", r.stderr)
+
+    def test_nessuna_scheda_lo_dice(self):
+        r = esegui(self._stable(scheda="2026-11-30"), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "10")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), "Nessuna scheda di promozione da inviare.")
 
     def test_proponi_scrive_solo_il_nodo_e_non_due_volte(self):
         piano = self._catena()

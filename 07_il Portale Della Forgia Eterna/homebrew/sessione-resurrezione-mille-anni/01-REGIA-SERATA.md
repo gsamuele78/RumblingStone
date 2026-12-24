@@ -1,4 +1,5 @@
 # Regia della serata — dalla Sala della Forgia all'alba di mille anni fa
+<!-- detto: regia -->
 
 > **Cos'è.** La scaletta della serata, in ordine di gioco. Non riscrive i
 > master: dice **quale paragrafo aprire, quando, per quanto**, cosa consegnare
@@ -13,6 +14,7 @@
 ---
 
 ## §0 · La serata in una tabella
+<!-- rimandi: master 3 -->
 
 | Atto | Cosa | Master | Minuti | Si consegna | Musica / immagine |
 |---|---|---|---:|---|---|
@@ -94,6 +96,7 @@ Quello che non è stato giocato è **cosa hanno sognato** e **cosa la Sala ha
 inciso** mentre dormivano.
 
 ### I.1 · I sogni delle quattro ore *(8 minuti)*
+<!-- rimandi: master 3 -->
 
 `DEF-2` §7-bis. Niente tiri, niente CD, nessun effetto meccanico.
 
@@ -142,6 +145,7 @@ detta da te mentre si alzano.
 ---
 
 ## §3 · Atto II — La resurrezione di Hella *(90 minuti, `DEF-3` per intero)*
+<!-- rimandi: master 3 -->
 
 Qui non c'è niente da tagliare: è la scena per cui l'arco esiste. La regia sta
 già dentro il master, in ordine. Questa pagina aggiunge **tre cose**: quando

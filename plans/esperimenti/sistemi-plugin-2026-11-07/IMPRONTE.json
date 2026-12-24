@@ -1,12 +1,12 @@
 {
  "conformita_statblocchi": {
-  "byte": 314,
-  "sha256": "9a001f048baa08c6314290fe864f83cee6c19e4e7dc6b59deeab4b48aa1524fb",
+  "byte": 212,
+  "sha256": "ac1043244e4b1eb89cc0c751e7a57e91c6545f1662db22d1725e5f19125771f1",
   "uscita": 0
  },
  "derive_statblocks": {
-  "byte": 1057,
-  "sha256": "6b7e1727b08ff87be4c2d759705e8587393be9ffa1cd276b68be163a790b1107",
+  "byte": 571,
+  "sha256": "67c98472c8d6d7ccb3cf302e0560b808b6d0b23e171670a200024c5c61cd22f6",
   "uscita": 0
  },
  "domande_developer": {

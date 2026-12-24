@@ -694,7 +694,73 @@ class Qualita:
         if chiave not in _PROFONDE:
             import qualita_mappe_profonde as P
             _PROFONDE[chiave] = P.misura(self.c, F, MODO, FUORI)
+            _PROFONDE[chiave].update(self._vie_e_controllo())
         return _PROFONDE[chiave]
+
+    def _percorso(self, origini, perc, vieta=frozenset()):
+        """Dijkstra come _distanze, ma con le celle vietate e i predecessori."""
+        dist = {o: 0.0 for o in origini}
+        prec: dict = {}
+        coda = [(0.0, o) for o in origini]
+        heapq.heapify(coda)
+        while coda:
+            d, (x, y) = heapq.heappop(coda)
+            if d > dist.get((x, y), math.inf):
+                continue
+            for q in self.c.vicini(x, y, perc):
+                if q in vieta:
+                    continue
+                passo = 1.5 if q[0] != x and q[1] != y else 1.0
+                nd = d + passo * max(1, F.get(self.G.at(*q), {}).get("move_cost") or 1)
+                if nd < dist.get(q, math.inf):
+                    dist[q] = nd
+                    prec[q] = (x, y)
+                    heapq.heappush(coda, (nd, q))
+        return dist, prec
+
+    def _vie_e_controllo(self) -> dict:
+        """Due metriche di level design senza soglia, solo nel JSON (lotto C1).
+        `ridondanza_vie`: costo della seconda via dai PG al nemico piu' vicino,
+        senza un corridoio di 2 celle attorno alla prima, diviso il costo della
+        prima (Jaquays, «more than one route»); null se non esiste una seconda
+        via, assente se la prima sta tutta entro 3 celle dagli estremi (niente
+        da vietare). `controllo_pg`: quota delle celle raggiunte da una delle
+        due parti che sono piu' vicine ai PG che ai nemici, a pari distanza
+        di nessuno (Liapis, Yannakakis e Togelius 2013, «area control»).
+        Senza PG o senza nemici raggiungibili: assenti."""
+        perc = self.c.percorribili()
+        pg = [(x, y) for x, y, c in self.G.tutte() if c == PG]
+        nemici = [(x, y) for x, y, c in self.G.tutte() if c in NEMICI]
+        if not (pg and nemici and perc):
+            return {}
+        d1, prec = self._percorso(pg, perc)
+        vivi = [n for n in nemici if n in d1]
+        if not vivi:
+            return {}
+        t = min(vivi, key=d1.get)
+        via, p = [t], t
+        while p in prec:
+            p = prec[p]
+            via.append(p)
+        estremi = (via[0], via[-1])
+        def lontana(c):
+            return all(max(abs(c[0] - e[0]), abs(c[1] - e[1])) > 3 for e in estremi)
+
+        # il corridoio si allarga di 2 passi sul grafo: oltre un muro non arriva
+        vieta = {c for c in via if lontana(c)}
+        fronte = vieta
+        for _ in range(2):
+            fronte = {q for c in fronte for q in self.c.vicini(*c, perc)
+                      if q not in vieta and lontana(q)}
+            vieta |= fronte
+        dn, _ = self._percorso(nemici, perc)
+        raggiunte = d1.keys() | dn.keys()
+        vicine = sum(1 for c in raggiunte if d1.get(c, math.inf) < dn.get(c, math.inf))
+        esito = {"controllo_pg": round(vicine / len(raggiunte), 2)}
+        if vieta:
+            d2, _ = self._percorso(pg, perc, frozenset(vieta))
+            esito["ridondanza_vie"] = round(d2[t] / d1[t], 2) if t in d2 else None
+        return esito
 
     def come_dato(self, profonde: bool = False) -> dict:
         base = self.c.come_dato()

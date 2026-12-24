@@ -417,15 +417,17 @@ un'orda. La tenda del comando è un padiglione a tre pali,
 Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle due
 sessioni del viaggio<!-- storico --> (la serata del 2026-09-25)<!-- /storico -->.
 
-**Terreno (callout):** camminamenti sopraelevati (+4,5 m); brecce dove gli
+**Terreno (callout):** camminamento in cima alle mura (+10,5 m,
+largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C15 a ovest, col pianerottolo in C16, e V06-V14 a est, col pianerottolo in V05) `[CANONE — DM 2026-12-22]`; brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
 **Dove sale l'assalto** `[CANONE — DM 2026-11-04, P16, le mura del 372]`. Gli arieti si
 montano sulla spianata degli arieti, a +80, e salgono alla porta, a +100, per
-una rampa addossata al gradone. Le scale salgono sul tratto est, dove il fianco
-della montagna arriva al piede delle mura; sul fronte sud le mura stanno sul
-ciglio, 24,5 m sopra la spianata, e le scale non ci arrivano.
+una rampa addossata al gradone. Le scale, di circa 11 m, salgono sul tratto est, dove il fianco
+della montagna arriva al piede delle mura; alle torri d'angolo, alte 15 m, si
+arriva solo con una torre d'assedio<!-- apparato --> `[INFERRED — Quanto sono lunghe le scale d'assedio?; base: mura a 10,5 m, appoggio 1:4]`<!-- /apparato -->. Sul fronte sud la cima delle mura sta
+30,5 m sopra la spianata, e le scale non ci arrivano.
 
 ---
 
@@ -916,6 +918,8 @@ il bivio, ed è **vero** — non una finta scelta con una risposta giusta.
 ### SCENA 5 — La notte nella fortezza
 
 **In scena** — Dove: i quartieri ospiti · la cappella · la bottega · le gallerie · la fucina — Chi: Durin · Sorella Brynja · Kettra · Zeth · Gunnvor · il pesatore
+
+**Quote:** quartieri, cappella, bottega, fucina e armeria al livello −1, gallerie di Zeth al −2, fucina grande al −3 (si vede dall'affaccio) · da un livello all'altro si scende per scale · caduta **1d6 ogni 3 m** (SRD)
 
 **Chi si trova qui** *(di notte, mentre la fortezza si prepara all'alba)*
 
@@ -1620,6 +1624,7 @@ qui. Quello che hanno **venduto** resta qui, e ritorna come **reliquia** (§7).
 
 | Scena 6 · EL 10 se arriva la pattuglia | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
+| **Quote** | Postierla a **+100 m** sulla piana, per un pendio ripido. In volo, sopra i **20 m** nessuno li vede. Chi perde il *volare* scende di 18 m a round per 1d6 round, poi cade per il tratto che resta: **1d6 ogni 3 m**, massimo 20d6 (SRD) |
 | **Succede** | Dalla postierla alla tenda del generale, al centro del campo, di notte: è la prova di gruppo del viaggio |
 | **Chi c'è** | L'orda che dorme: cavalieri dei lupi fuori, ronde di orchi, squadroni hobgoblin e vedette goblin dentro. Grask col corno davanti alla tenda. La **pattuglia** di 8 hobgoblin Guerriero 4 (EL 10) solo al terzo fallimento |
 | **Chi vuole cosa** | L'orda dorme e non aspetta nessuno. Grask non lascia il corno; il corridore porta le notizie alla tenda |
@@ -2554,6 +2559,7 @@ Balvar è morto da mille anni comunque vada. Ma:
 
 | Scena 8 · EL 17, 16 senza Balvar | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
+| **Quote** | Tenda alta **6 m** al palo centrale e **3 m** ai lati, sulla piana: nessun dislivello. Caduta dal colmo: **2d6** (SRD) |
 | **Succede** | Lo scontro nella tenda, da quando Zog'tar si alza dal seggio |
 | **Chi c'è** | Zog'tar Deatheye: 283 pf, CA 26 (24 in Ira), iniziativa +9, ascia +29/+24/+19 in Ira (3d6+20). Le quattro guardie; il sacerdote dell'orda, che dorme dietro il seggio; Balvar, se non è passato ai PG. **EL 17** con Balvar, 16 senza. Grask è fuori col corno |
 | **Chi vuole cosa** | Zog'tar vuole abbattere chi è entrato, davanti ai suoi. Le guardie lo coprono; Grask non lascia il corno |
@@ -3136,7 +3142,8 @@ L'artefatto che stringe al petto è in **Appendice B**.
 | **Sabotare gli arieti** | Disattivare o Artigianato **CD 20**: due arieti fuori uso. Costo: il duello comincia fuori dalle mura, con i PG separati di 18 m |
 | **Dalla notte** | Si applica dopo i tiri. **Un successo in meno**: campo pre-allertato; Zog'tar vivo all'alba; il boato del barile. **Un successo in più**: Zog'tar catturato e portato alle mura; i due Treant sul fianco dell'orda. Zog'tar umiliato annulla il successo in meno dell'allarme. Cure comprate alla cappella: il dado dei caduti, 1d4 difensori con un nome per ogni tipo di cura |
 | **Successi su 4** | **4**: le mura reggono, il re è in piedi dietro i PG. **2-3**: reggono a stento, duello normale. **1**: il camminamento est è perso, il re è a 8 pf. **0**: la breccia cede; il re a 8 pf, e su M7-B sei quadretti di terreno difficile e due nani a terra |
-| **Zog'tar sulla breccia** | Sul camminamento Zog'tar si stringe: −4 al colpire e −4 alla CA. **Separa e finisce**: round 1 Ira, l'Occhio su Tordek e un colpo; dal round 2 il Colpo Terrificante butta Thorik nel cortile, poi l'attacco completo −5/+10 su chi resta davanti. Dopo il barile parte da 283 pf (le due pozioni della notte, A.2) e sa che i nani volano. Muore in circa 3 round; un PG muore una volta su tre. Se il drago cala, scende dalla scala. I PE sono quelli della Scena 8 e non si sommano |
+| **Quote** | Mura **10,5 m**, camminamento largo **3 m** (due nani) `[CANONE — DM 2026-12-22]`. Caduta **3d6**, nel cortile o sul pendio est; dal muro sud alla spianata sono 30,5 m, **10d6** (SRD) |
+| **Zog'tar sulla breccia** | Le macerie della breccia stringono il passo, e Zog'tar si stringe: −4 al colpire e −4 alla CA. **Separa e finisce**: round 1 Ira, l'Occhio su Tordek e un colpo; dal round 2 il Colpo Terrificante butta Thorik nel cortile, poi l'attacco completo −5/+10 su chi resta davanti. Dopo il barile parte da 283 pf (le due pozioni della notte, A.2) e sa che i nani volano. Muore in 3-4 round; un PG muore una volta su tre. Se il drago cala, scende dalla scala. I PE sono quelli della Scena 8 e non si sommano |
 | **Sviluppo** | Il fallimento è un costo, mai uno stop: comunque vada, il drago cala (Scena 11). I nomi dei caduti vanno nel registro |
 | **Come finisce** | Mura tenute saldamente, tenute a stento o breccia ceduta; poi il drago cala sul cortile |
 | **Dove guardare** | «Dove sale l'assalto»; la tabella «Dalla notte»; «Come combatte sulla breccia»; la riga di scala per tre o cinque PG |
@@ -3171,7 +3178,7 @@ leggende venute dal futuro»*. Due difetti dichiarati, non questioni di gusto:
 
 <!-- /storico -->
 **Dove sale l'assalto** `[CANONE — DM 2026-10-22]`. Dal camminamento la
-piana si vede tutta, 100 m sotto. Il primo ariete sale dalla spianata alla
+piana si vede tutta, circa 110 m sotto. Il primo ariete sale dalla spianata alla
 porta per la rampa del fronte sud; le scale arrivano sul tratto est, dove il
 fianco della montagna tocca il piede delle mura, ed è lì che sta Hrodgar
 `[CANONE — DM 2026-11-04, P16, le mura del 372]` (M7-A, «La rampa della porta»).
@@ -3187,7 +3194,7 @@ Poi, quando le prime scale arrivano in cima, arriva il capitano delle mura.
 | **Zog'tar Deatheye, se è vivo all'alba** | il generale mezzo-ogre, l'ascia in mano e la pietra nera al posto dell'occhio destro, che guida l'orda sotto le mura; con 0-1 successi sale sulla breccia (la tattica sul camminamento è sotto la tabella «Dalla notte», la scheda d'entrata nella Scena 7) | conta, sempre: *«due file», «tre ore», «cento»*. In ira: *«A ME, CANI! ABBATTETE LE OMBRE!»* |
 
 > **Read-aloud (Salvatore lead) — il camminamento.** *Il camminamento è largo
-> quanto un tavolo da pranzo e lungo quanto la fortezza. Sotto, l'orda non
+> quanto due nani spalla a spalla e lungo quanto la fortezza. Sotto, l'orda non
 > urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha
 > lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un
 > altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi.*
@@ -3236,9 +3243,9 @@ tiene: Schivare Prodigioso Migliorato (Appendice A.2) non lo lascia colto alla
 sprovvista nemmeno contro un invisibile.
 
 **Come combatte sulla breccia** `[CANONE — DM 2026-10-12]`. Il
-camminamento è largo quanto un tavolo da pranzo: ci si sta in uno, al massimo
-in due. Zog'tar è Grande e arriva a 3 m, quindi colpisce oltre il primo nano. Lassù
-**si stringe** (SRD): −4 al colpire e −4 alla CA finché resta sul camminamento,
+camminamento è largo 3 m, due nani affiancati, ma sulla breccia le macerie
+stringono il passo `[CANONE — DM 2026-12-22]`. Zog'tar è Grande e arriva a 3 m, quindi colpisce oltre il primo nano. Lassù
+**si stringe** (SRD): −4 al colpire e −4 alla CA finché resta fra le macerie,
 ed è per questo che vuole buttare giù chi ha davanti.
 
 **Che cosa sa all'alba.** Il generale che sale sulla breccia non è quello della
@@ -3263,26 +3270,27 @@ Sale lo stesso: ai suoi ha detto che chi ha attraversato il fuoco vince (BARILE
   due nani gli stanno davanti, il **Colpo Terrificante** (Appendice A.2) butta
   **Thorik** giù dal camminamento: è quello che non si piega, e senza di lui
   Tordek resta solo. Con Thorik nel cortile (due round per rialzarsi e
-  risalire la scala), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
+  risalire la scala se atterra entro 4,5 m dal primo gradino, tre se cade più
+  lontano), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
   resta davanti, Tordek se è in piedi. Quando Thorik torna in linea, lo butta
   giù di nuovo. **Spingere Migliorato** solo se il bersaglio è già al bordo. Thorik e Tordek hanno la stabilità dei nani,
   +4 contro la spinta (SRD). Sul camminamento non c'è dove arretrare, e un PG
   scagliato oltre il bordo cade nel cortile o fuori, fra l'orda: le mura sono
-  alte **4,5 m** (mappa M7-B), cioè 1d6 di caduta (SRD). Fa poco male; il
+  alte **10,5 m** (mappa M7-B) `[CANONE — DM 2026-12-22]`, cioè 3d6 di caduta (SRD). Fa poco male; il
   guaio è dove si atterra. Chi cade fuori ha un round per rialzarsi, e intorno
   ci sono scale e uncini. Vale per il tratto est, dove fuori c'è il pendio. Dal
-  muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 24,5 m più
-  in basso: 8d6 `[CANONE — DM 2026-11-04, P16, già risolta, SRD caduta]`.
+  muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 30,5 m più
+  in basso (i 20 del gradone e i 10,5 delle mura): 10d6 (SRD)<!-- storico -->; con le mura a 4,5 m erano 24,5 m e 8d6 `[CANONE — DM 2026-11-04, P16, già risolta, SRD caduta]`<!-- /storico -->.
 - **Contro chi vola**: i giavellotti, come nella tenda. Non lascia la breccia
   per inseguire nessuno: la breccia è sua.
 - **Quanto dura, misurato** (20.000 prove, PG della carta del 05/11, bonus
   d'attacco dei nani stimati<!-- apparato -->; `plans/esperimenti/tattiche-2026-11-15/`<!-- /apparato -->). Stretto
   a CA 20, con Artemis e Hella che lo colpiscono dall'alto, Zog'tar muore
-  **quasi sempre, in circa 3 round**. Con «separa e finisce» e i 283 pf delle
-  due pozioni un PG muore in una prova su tre (35%) `[CANONE — DM 2026-11-19, card]`<!-- storico -->; a 264 pf, senza pozioni, era il 28%<!-- /storico -->; con 264 pf ai PG
-  restava circa il 76% dei pf per il drago; con il
-  solo Colpo su chi ha davanti era l'11% e l'81%. **Se combatte fuori dal
-  camminamento**, dove non si stringe, le morti salgono al 69%: sulla breccia
+  **quasi sempre, in 3-4 round**. Con «separa e finisce» e i 283 pf delle
+  due pozioni un PG muore in una prova su tre (36%) `[CANONE — DM 2026-11-19, card]`<!-- storico -->; a 264 pf, senza pozioni, era il 28%<!-- /storico -->; con 264 pf ai PG
+  restava circa il 75% dei pf per il drago; con il
+  solo Colpo su chi ha davanti era il 9% e l'80%. **Se combatte fuori dalle
+  macerie**, dove non si stringe, le morti salgono al 70%: sulla breccia
   il generale è forte quanto lo spazio che ha.
 - **Sotto il 30% dei pf** fa come nella tenda: cerca di portarsi via qualcuno.
 - **Se il drago cala mentre lui è vivo**, Zog'tar scende dalla scala e resta
@@ -3341,7 +3349,7 @@ successo in più o in meno, si applica allo stesso modo.
 | Scena 11 · EL 17 | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
 | **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
-| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13 `[CANONE — DM 2026-11-21]`. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile; in campo come esca vale A.5 |
+| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13 `[CANONE — DM 2026-11-21]`. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. Re Thorek è nel cortile; in campo come esca vale A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
 | **Si comincia** | Dopo il barile il drago guarda in alto: chi lo aspetta in volo non ha la sorpresa. Dalle mura arrivano: −2 alla prima iniziativa se hanno tenuto la breccia; duello fuori dalle mura, senza fucina né campane, se hanno sabotato gli arieti |
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
@@ -3349,7 +3357,7 @@ successo in più o in meno, si applica allo stesso modo.
 | **Chi sceglie** | La lista «Chi sceglie, se più cose lo chiamano», qui sotto; il re in campo, se lo ha sfidato, viene prima (A.5). Se nessuno lo chiama: balestre o campane, poi il re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
 | **Le corde** | Solo senza il re in campo. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
-| **Il cortile** | La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
+| **Quote, cortile** | Mura **10,5 m**, camminamento **3 m**; caduta **3d6**, muro sud **10d6**. La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
 | **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG `[CANONE — DM 2026-11-27, serata-30-11 n. 16]`, e quel round non attacca. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia intera passa a metà dei pf, circa 168 `[CANONE — DM 2026-11-27, serata-30-11 n. 7]` |
 | **Se va male** | Due PG a terra nello stesso round, o il gruppo si ritira dal cortile: intervengono gli avi, ed è «vinto sporco» |
@@ -3422,7 +3430,7 @@ tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
 dal campo) `[CANONE — DM 2026-10-07, Q32]`.
 M7-B non serve: si gioca sulla spianata davanti alla porta, aperta e senza
 copertura, con le carcasse degli arieti come unico riparo. I nani sono sulle
-mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 delle mura), e
+mura, a 18 m in piano e 30,5 m più in alto (i 20 m del gradone e i 10,5 delle mura), e
 le balestre tirano da lì. La fucina, la cisterna e le campane
 della tabella del cortile qui sotto non ci sono; le corde sì, quelle degli arieti
 rovesciati, con la stessa prova.
@@ -3813,7 +3821,7 @@ duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 | Dove sono i PG | Dove cala | Come combatte |
 |---|---|---|
 | **Nel cortile, col re** | il cortile, M7-B | come scritto qui sopra |
-| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (4,5 m di scala). Da lì vale M7-B |
+| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (10,5 m di dislivello, 13,5 m di scala). Da lì vale M7-B |
 | **Fuori dalle mura** | la spianata davanti alla porta | come «Se il duello comincia fuori dalle mura», più sopra |
 | **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili `[CANONE — DM 2026-11-15, dalla simulazione del duello]`. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
@@ -3876,7 +3884,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 | Nel cortile c'è | Se qualcuno lo usa |
 |---|---|
-| **Le corde delle gru sulle mura**, tese e bagnate `[CANONE — DM 2026-10-07, Q33]` | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani `[CANONE — DM 2026-10-12, D74]`. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve `[CANONE — DM, D18]` |
+| **Le corde delle gru sul ciglio del cortile**, tese e bagnate `[CANONE — DM 2026-10-07, Q33]` | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani `[CANONE — DM 2026-10-12, D74]`. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve `[CANONE — DM, D18]` |
 | **La fucina originale**, accesa da stanotte | ci si può spingere dentro qualcosa. Il drago è **immune all'acido, non al calore della forgia**: 4d6 e — più utile — il fumo gli toglie l'olfatto per 1d4 round |
 | **La cisterna sotto il pozzo** | l'acido colpisce l'acqua e **ribolle**: nuvola che oscura, −4 agli attacchi di tutti. Danneggia i PG quanto lui. È una **scelta**, non un trucco |
 | **Le campane della torre nord** | il suono nell'aria fredda copre il battito d'ali: con le campane suonate il drago **perde il round di sorpresa** della picchiata: Ascoltare CD 20 per sentirlo arrivare `[CANONE — DM 2026-09-30, D25]` (e chi le suona si fa **bersagliare**) |
@@ -3928,11 +3936,10 @@ Per tutti, tre cose SRD:
   nello stesso momento**, con azioni preparate sullo stesso innesco: *«quando
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
   nel cortile. I ruoli:
-  - **chi lancia il gancio** (sul camminamento, accanto alla gru): attacco di
+  - **chi lancia il gancio** (nel cortile, accanto alla gru): attacco di
     contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**13** col Vecchio, che ha l'anello di protezione `[CANONE — DM 2026-11-21]`; **10** con l'Adulto)<!-- storico --> (fino al 2026-11-21: 10 per entrambi)<!-- /storico -->.
     È un'arma da lancio, quindi arriva a cinque incrementi, 15 m, con −2 al
-    tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in
-    B10 e W10 il gancio prende il drago quando picchia entro 15 m da una
+    tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in D12 e U12 il gancio prende il drago quando picchia entro 15 m da una
     delle due, contando anche la quota;
   - **chi tira** (a terra, alla corda): se il gancio prende, **Forza CD 25**
     subito, nella stessa azione preparata; chi tira insieme aiuta, +2 a testa
@@ -5094,9 +5101,9 @@ scelta generica di chierico, non legata al drago.
 **Il congegno** `[CANONE — DM 2026-12-05, scelta A: esca, tre cavi, drago a terra ma libero]`.
 Il re fa da esca nel cortile (dove sta e quando avanza: Scena 11, «Ordine di
 scena col re»). Ogni argano sta in una fossa coperta di
-assi, con la sua balista accanto: argano 1 in C-E 9-11 con la balista B1 in
-D10, il cavo ancorato alla gru B10; argano 2 in T-V 9-11 con B2 in U10,
-ancorato alla gru W10; argano 3 in N-P 14-16 con B3 in O15, ancorato
+assi, con la sua balista accanto: argano 1 in D-F 9-11 con la balista B1 in
+D10, il cavo ancorato alla gru D12; argano 2 in S-U 9-11 con B2 in U10,
+ancorato alla gru U12; argano 3 in N-P 14-16 con B3 in O15, ancorato
 all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
 Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
 (Scena 11). Le posizioni vengono dalla mappa
@@ -5110,7 +5117,7 @@ delle gru.
 
 **Le quote dei luoghi** `[CANONE — DM 2026-12-09, 18:41]`. Dalla lavagna del 5/12: le
 torri agli angoli sono alte **15 m**, la balista dentro la montagna sta a **12 m**,
-le mura a **10 m** `[CANONE — DM 2026-12-09, 21:04]`: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta `[CANONE — DM 2026-12-09, 20:49]`: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.<!-- apparato -->`[INFERRED — La balista a sinistra della lavagna è la B1?; base: la lavagna numera le baliste in un altro ordine del master]`<!-- /apparato -->
+le mura a **10,5 m**, con il camminamento in cima largo 3 m `[CANONE — DM 2026-12-22]`.<!-- storico --> Superata dalla decisione del 22/12: «le mura a **10 m**» `[CANONE — DM 2026-12-09, 21:04]`: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne).<!-- /storico --> La balista a 12 m è una delle tre, non una quarta `[CANONE — DM 2026-12-09, 20:49]`: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.<!-- apparato -->`[INFERRED — La balista a sinistra della lavagna è la B1?; base: la lavagna numera le baliste in un altro ordine del master]`<!-- /apparato -->
 
 | Pezzo | Numeri | Base |
 |---|---|---|
@@ -5601,31 +5608,38 @@ La griglia ASCII da cui è generata la pianta (si modifica la griglia, poi si ri
 COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1)
 02    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️   zona aerea: serve volo o gittata
-03    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️
-04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🗼🔔🏰🏰🏰🏰   mura +4,5 m · O-P porta alla montagna · S torre nord, T campane
-05    🏰⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🟫🟫🏰   B-E fucina originale (C-D forgia) · L-M la statua del re
-06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
-07    🏰🟫⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   C l'incudine del rito (Scena 12)
-08    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🟫🏰   T il pozzo: sotto c'è la cisterna
-09    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   impronta del drago, 4,5 m
-10    🏰🏗🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰   B e W le gru: dal camminamento la corda scende qui
-11    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-12    🏰🟫🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
-13    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🟫🟫🟫🏰   i 4 PG
-17    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜🏰   Re Thorek I, alle spalle dei PG
-18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
+03    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳
+04    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🗼🔔🔳🔳🔳🔳   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · S torre nord, T campane
+05    🔳⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🔳🔳🔳   B-E fucina originale (C-D forgia) · L-M la statua del re
+06    🔳⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🪜🔳🔳   macerie: copertura +4 CA
+07    🔳🔳🟫⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
+08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
+09    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   impronta del drago, 4,5 m
+10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D e U le gru, con le corde; C e V le scale
+11    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   macerie: copertura +4 CA
+13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🔳🔳
+16    🔳🔳🔳🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
+17    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔵⬜🔳🔳🔳🔳🔳🔳🔳🔳⬜⬜🔳   Re Thorek I, alle spalle dei PG
+18    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
-LEGENDA · ☁️ zona aerea (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
+LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🏰 mura e camminamenti (+4,5 m, arcieri nani) · 🔵 PG e Re Thorek I ·
+🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
+salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale (L-M18), postierla
+(W18) e porta della montagna (O-P04), tutte a livello del cortile · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
+@nome 🔳 ; Camminamento sulle mura, +10,5 m
+@nome 🪜 ; Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)
+@nome 🚪 ; A terra: porta principale, della montagna, postierla
 @north N
+@deroga posa/nel-muro ; porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
 @mark 3 ; G16 ; Tordek
@@ -5637,8 +5651,12 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @mark 9 ; T4 ; Le campane della torre nord
 @mark 10 ; W18 ; La postierla
 @mark 11 ; U16 ; Durik, accanto a Hella
-@mark 12 ; W2 ; Wyvern 1, di scorta: entra dal round 2
-@mark 13 ; X2 ; Wyvern 2, di scorta: entra dal round 2
+@mark 12 ; N2 ; Wyvern 1, di scorta: entra dal round 2
+@mark 13 ; O2 ; Wyvern 2, di scorta: entra dal round 2
+@zone A03-X04 ; CAMMINAMENTO +10,5 m
+@zone A17-X18 ; CAMMINAMENTO +10,5 m
+@zone A08-B16 ; +10,5 m
+@zone W05-X16 ; +10,5 m
 @tipo tattica esterno
 @luogo Hammerfist ≈372 DR, il cortile interno e la porta principale
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
@@ -5652,16 +5670,16 @@ prende tutti. Il re è alle loro spalle, a L17.
 
 Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
-C-E 9-11 (B1 in D10, ancorato alla gru B10), T-V 9-11 (B2 in U10, ancorato
-alla gru W10), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
+D-F 9-11 (B1 in D10, ancorato alla gru D12), S-U 9-11 (B2 in U10, ancorato
+alla gru U12), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
 resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
 ancora: la pianta con gli argani è
-<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->, e va
+<!-- apparato -->`Immagini/mappa-argani-m7b.png` (li disegna ancora in C-E e T-V, sopra le gru: vale il testo)<!-- /apparato -->, e va
 portata nella griglia di M7-B prima della stampa.<!-- apparato -->`[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B]`<!-- /apparato -->
 
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud si guarda
-giù: la spianata degli arieti 20 m più in basso, nuda, e oltre il ciglio la
-piana, 100 m sotto, con le tende fino all'orizzonte.
+giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre il ciglio la
+piana, circa 110 m sotto, con le tende fino all'orizzonte.
 
 ### Sotto la montagna: la Scena 5
 
@@ -5699,7 +5717,8 @@ La griglia e i tre blocchi di accompagnamento stanno in
 `Mappe/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.md`, compilati dal contratto JSON
 `Mappe/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.json` (modalità 3 della skill delle
 mappe: la griglia non si scrive a mano).
-<!-- /apparato --> La tenda misura 13,5 m × 7,5 m di pavimento, 16,5 m ×
+<!-- /apparato -->
+La tenda misura 13,5 m × 7,5 m di pavimento, 16,5 m ×
 10,5 m col telo: un padiglione di pelle nera a tre pali in fila sotto il colmo,
 alto 6 m al colmo e 3 m alle pareti. Sta sola in mezzo allo spiazzo del
 capo, terra battuta senza recinto, come il campo di un capo nomade: davanti

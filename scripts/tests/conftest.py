@@ -21,7 +21,6 @@ xdist è salito a stable nel job principale, ne sono entrati altri tre
 
 SCRIVONO_NEL_REPO = {
     "test_archivi_non_indicizzati.py",  # scripts/monster_catalog.yaml
-    "test_dm_volume.py",                # l'HTML homebrew dell'abbazia
     "test_norme_editoriali.py",         # skills/REGISTRO-NORME-EDITORIALI.md
     "test_orchestrazione_skill.py",     # skills/ORCHESTRAZIONE.md
     "test_validate_docs.py",            # ADR finti in plans/adr/, fixtures/_tmp_*
@@ -35,6 +34,12 @@ SCRIVONO_NEL_REPO = {
     "test_booklets.py",
     # TestLeInclusioni scrive in build/ se manca, e il modulo scandisce il repo
     "test_componenti.py",
+    # fotografa il repo con `git status` prima e dopo: i file che gli altri test
+    # creano e tolgono nello stesso istante sarebbero «toccati» da un comando di
+    # sola lettura (R-314). Gira in serie.
+    "test_permessi_plugin.py",
+    # il PDF e il .typ delle schede del Drappo, gli stessi nomi di test_pdfua (R-354)
+    "test_schede_pg_linguetta.py",
 }
 
 

@@ -28,7 +28,12 @@ Scopo
     creatura_base  dadi vita razziali e armatura naturale della creatura base
              che la fonte della scheda dichiara («SRD *Ogre* + …»), e il dado
              dei suoi attacchi naturali nel conto del danno (capacità
-             `creature.base`; ADR-0126, lotto 5)
+             `creature.base`; ADR-0126, lotto 5). Una scheda di taglia uguale
+             alla base si giudica com'è; un passo in su (Medium fino a
+             Colossal) aggiunge l'incremento di armatura naturale delle taglie;
+             per l'armatura naturale due passi o più, e un passo in giù, restano
+             non verificabili. Il dado dell'attacco naturale segue invece la
+             taglia in su e in giù, lungo la catena dei dadi singoli
     grado_di_sfida  il grado di sfida scritto contro livelli di classe (da PG o
              da PNG), eccezioni di razza e creatura base (tabella `[gs]` della
              capacità `creature.costruzione`; ADR-0126, lotto 5)
@@ -84,11 +89,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import verifica_talenti as VT  # noqa: E402
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import bonus as B  # noqa: E402
+from dmcore.testo import senza_storia  # noqa: E402
 
 #: campo di conformita_statblocchi → riga della scheda dove cercarlo
 ETICHETTE = {"BAB": ("bab", "base attack"), "lotta": ("lotta", "grapple", "bmc"),
              "Temp": ("temp", "fort"), "Rifl": ("rifl", "ref"), "Vol": ("vol", "will"),
              "pf": ("pf", "hp"), "iniziativa": ("iniz", "init"), "attacco": ("attacc", "attack", "melee", "mischia")}
+
+
+def _leggi(p: Path) -> str:
+    """La scheda senza la storia, con le stesse righe (R-359): da qui passa ogni conto."""
+    return senza_storia(p.read_text(encoding="utf-8", errors="replace"))
 
 
 def _riga(testo: str, campo: str) -> "int | None":
@@ -102,6 +113,50 @@ def _riga(testo: str, campo: str) -> "int | None":
 #: Tolleranza zero su tiri salvezza e attacco (DM, 2026-11-12). `--tolleranza`
 #: la rimette com'era: TS fino a +4 sopra l'atteso, attacco fra −1 e +2.
 SEVERO = True
+
+
+#: R-319. Le classi di prestigio che la lettura non conosce contano zero in BAB e
+#: tiri salvezza: se la scheda scrive i loro valori **con la fonte**
+#: («Cantore delle tempeste 3 Temp +1, Rifl +3, Vol +3 `[Private source — …]`»), lo
+#: scarto che la lettura vede si controlla contro quella somma. Nessuna tabella
+#: nostra: il numero è quello della scheda, la verifica è che la somma torni.
+#: Il BAB si scrive «BAB di classe +1»: un «BAB +1» nudo lo leggerebbe la lettura come
+#: il BAB della creatura (`BAB_SCRITTO`).
+_VALORI_CLASSE = re.compile(r"(?P<v>(?:(?:BAB di classe|Temp|Rifl|Vol)\s*[+-]\d+\s*,?\s*)+)")
+_FONTE_DICHIARATA = re.compile(r"\[(?:Private source|Fonte|SRD|PRD)[^\]]*\]", re.I)
+#: «amuleto dei pugni possenti +1» (3.5: *amulet of mighty fists*; la scheda di Maewen scrive anche
+#: «potenti»): potenziamento ai colpi senz'armi, e solo a quelli.
+_AMULETO_PUGNI = re.compile(r"(?:amulet of mighty fists|amuleto dei pugni (?:possenti|potenti))\s*\+(\d)", re.I)
+_COLPO_SENZ_ARMI = re.compile(r"\b(?:colpo senz['’]armi|senz['’]armi|unarmed strike|pugno|pugni)\b", re.I)
+
+
+def _prestigio_dichiarato(testo: str, tipo: str, sistema: str) -> "dict[str, int]":
+    """{campo: bonus} che le classi del `tipo` ignote alla lettura portano, se dichiarati con la fonte."""
+    import conformita_statblocchi as C
+    regole = C.regole_conformita(sistema)
+    fuori: "dict[str, int]" = {}
+    for pezzo in re.split(r"[/,]", tipo.split("·")[0]):
+        m = re.match(r"^\s*(?P<nome>[^\d]+?)\s+(?P<liv>\d+)\s*$", pezzo)
+        if not m or C._livelli_di_classe(pezzo, regole):
+            continue        # non è una classe, o la lettura la conta già
+        nome, liv = m.group("nome").strip(), m.group("liv")
+        for clausola in re.split(r"[;\n]", testo):
+            q = re.search(rf"(?<!\w){re.escape(nome)}\s+{liv}\s+{_VALORI_CLASSE.pattern}(?P<resto>[^;\n]*)",
+                          clausola, re.I)
+            if not q or not _FONTE_DICHIARATA.search(q.group("resto")):
+                continue
+            for campo, v in re.findall(r"(BAB|Temp|Rifl|Vol)(?: di classe)?\s*([+-]\d+)", q.group("v")):
+                fuori[campo] = fuori.get(campo, 0) + int(v)
+            break
+    return fuori
+
+
+def _potenziamento_a_mani_nude(testo: str, mischia: str) -> int:
+    """Il bonus dell'amuleto dei pugni dichiarato, se il primo attacco è un colpo senz'armi."""
+    m = _AMULETO_PUGNI.search(testo)
+    if not m or not _COLPO_SENZ_ARMI.search(re.split(r"[+-]\d", mischia, maxsplit=1)[0]):
+        return 0
+    return int(m.group(1))
 
 
 def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
@@ -122,7 +177,12 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
     if not g["verificabile"]:
         nv.append({"file": g["file"], "riga": None, "verifica": "numeri", "regola": "lettura",
                    "testo": "dadi vita o caratteristiche non leggibili: nessun conto parte", "fonte": "srd"})
+    prestigio = _prestigio_dichiarato(L.senza_note(s.testo), s.tipo, VT.sistema_di(p, s.testo))
     for campo, (scritto, atteso, scarto) in g["scarti"].items():
+        if isinstance(scarto, int) and scarto and (
+                scarto == prestigio.get(campo)
+                or (campo == "attacco" and scarto == _potenziamento_a_mani_nude(L.senza_note(s.testo), s.mischia))):
+            continue        # lo scarto è tutto del bonus che la scheda dichiara con la sua fonte
         voce = {"file": g["file"], "riga": _riga(s.testo, campo), "verifica": "numeri",
                 "regola": f"numero.{campo}", "atteso": atteso, "ha": scritto,
                 "testo": f"{campo} {scritto}, la regola dà {atteso} (scarto {scarto:+d})"
@@ -375,6 +435,21 @@ def _penalita_di_prova(testo: str, regole: dict, sistema: str) -> "tuple[int, st
     return trovate[0] if len(trovate) == 1 else (0, "")
 
 
+def _blocchi_dei_dati(p: Path, intero: str) -> "list[dict] | None":
+    """Le schede di un file che si giudicano una per una, o None se il file è una scheda sola.
+
+    Un master con più recinti ```statblocco``` si taglia coi suoi recinti (come sempre); un file di
+    pregenerate (`_di_pregenerate`) si taglia coi blocchi di `_blocchi_dei_fatti`. Ogni altro file
+    resta intero, come prima."""
+    import conformita_statblocchi as C
+    with contextlib.redirect_stderr(io.StringIO()):
+        recinti = list(C._recinti_del_master(intero))
+    blocchi = _blocchi_dei_fatti(intero.split("\n"), VT.sistema_di(p, intero))
+    if len(recinti) > 1 or (len(blocchi) > 1 and _di_pregenerate(p, intero)):
+        return blocchi
+    return None
+
+
 def _scheda_per_scheda(p: Path, giudica) -> "tuple[list[dict], list[dict]]":
     """Applica `giudica(p, testo, riga0, dal_nome)` al file, o a ognuna delle sue schede.
 
@@ -384,15 +459,13 @@ def _scheda_per_scheda(p: Path, giudica) -> "tuple[list[dict], list[dict]]":
     che precedono il pezzo nel file; `dal_nome` le parole del nome del file che
     aiutano a riconoscere la razza (vuote in un master, dove il nome del file
     non dice di chi è la scheda)."""
-    import conformita_statblocchi as C
-    intero = p.read_text(encoding="utf-8", errors="replace")
-    with contextlib.redirect_stderr(io.StringIO()):
-        recinti = list(C._recinti_del_master(intero))
-    if len(recinti) <= 1:
-        return giudica(p, intero, 0, p.stem.replace("-", " "))
+    intero = _leggi(p)
     righe = intero.split("\n")
+    blocchi = _blocchi_dei_dati(p, intero)
+    if blocchi is None:
+        return giudica(p, intero, 0, p.stem.replace("-", " "))
     viol, nv = [], []
-    for b in _blocchi_dei_fatti(righe, VT.sistema_di(p, intero)):
+    for b in blocchi:
         v, n = giudica(p, "\n".join(righe[b["inizio"] - 1:b["fine"]]), b["inizio"] - 1, "")
         viol += [dict(x, scheda=b["titolo"]) for x in v]
         nv += [dict(x, scheda=b["titolo"]) for x in n]
@@ -771,7 +844,7 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
     in un dominio), `incantesimo.livello` (è scritto a un livello più basso del
     suo; più alto si accetta, è uno slot superiore o un talento di metamagia).
     Un nome che le liste non hanno (manuali, nomi propri) non è verificabile."""
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     sistema = VT.sistema_di(p, testo)
     from dmcore import sistemi as S
     try:
@@ -926,7 +999,7 @@ def incantatori(p: Path) -> "tuple[list[dict], list[dict]]":
     i non verificabili, una volta per lista."""
     from dmcore import magia as M
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     try:
         M.tabelle(sis)
@@ -1276,7 +1349,7 @@ def classe_armatura(p: Path) -> "tuple[list[dict], list[dict]]":
     """La CA dei recinti della scheda, ricostruita dalle sue voci (ADR-0126, lotto 1-bis)."""
     import conformita_statblocchi as C
     from dmcore import classe_armatura as CA
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     if sis != "dnd35":
         return [], []          # il PF1e ha già contatto, sprovvista e DMC nel cancello dei moduli
@@ -1325,6 +1398,64 @@ def _nome_del_titolo(testo: str) -> str:
     return re.split(r"\s*(?:[(\[]|\s[—–-]\s)", primo, maxsplit=1)[0].strip().lower()
 
 
+def _base_dal_titolo_esatto(testo: str, sistema: str) -> "tuple[str, dict] | None":
+    """La base che il titolo dichiara: solo se il titolo è il suo nome esatto (R-322, lotto B3).
+
+    «Myconid Sovereign (sovrano miconide)» dichiara «myconid sovereign». Non la dichiara un titolo che
+    contiene la base con un nome proprio o un archetipo («Ogre Skullcrusher», «Flind (Gnoll Elite)»),
+    né un titolo il cui nome la riga Source fa dire a un'altra base. I livelli di classe nel titolo
+    («Loxo Warrior 4») non sono il nome: si tolgono prima del confronto."""
+    from dmcore import creature_base as CB
+    if CB._ARCHETIPO.search(testo.split("\n", 1)[0]):
+        return None
+    nome = re.sub(r"\s+[a-zà-ú]+\s+\d+$", "", _nome_del_titolo(testo))
+    chiave = next((k for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
+    if chiave is None:
+        return None
+    m = _FONTE_SCHEDA.search(testo)
+    altra = CB.dichiarata(m.group(1), sistema) if m and m.group(1).strip() else None
+    if altra is not None and altra[0] != chiave:
+        return None
+    return chiave, CB.tabella(sistema)[chiave]
+
+
+#: «Large animal (forma selvatica: orso bruno), Druido 10»: la scheda è la forma dell'animale
+_FORMA_SELVATICA = re.compile(r"forma selvatica\s*:\s*([^),;]+)", re.I)
+
+
+#: SRD 3.5, «Druid», Wild Shape: livello da druido minimo per la taglia dell'animale
+_LIVELLO_FORMA = {"Small": 5, "Medium": 5, "Large": 8, "Tiny": 11, "Huge": 15}
+
+
+def _forma_selvatica(sb, sistema: str) -> "tuple[str, dict, bool] | None":
+    """La creatura che il `tipo` dichiara come forma selvatica del druido, o None.
+
+    SRD 3.5, «Druid», Wild Shape: chi la assume prende gli attacchi naturali della forma, e il dado è
+    quello dell'animale. La forma deve essere un nome che la tabella conosce per intero, mai una parte."""
+    from dmcore import creature_base as CB
+    m = _FORMA_SELVATICA.search(sb.tipo or "")
+    if not m:
+        return None
+    nome = m.group(1).strip().lower()
+    chiave = next((k for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
+    voce = CB.tabella(sistema).get(chiave) if chiave else None
+    if not voce or voce.get("tipo") != "animal":
+        return None
+    # SRD 3.5, «Druid», Wild Shape: la taglia della forma dipende dal livello da druido; sotto la soglia
+    # (o per una taglia che la tabella qui sotto non ha) la forma non è legale o non si sa: non verificabile
+    liv = re.search(r"\b(?:druido|druid)\s+(\d+)\b", sb.tipo or "", re.I)
+    minimo = _LIVELLO_FORMA.get(voce.get("taglia", ""))
+    if not liv or minimo is None or int(liv.group(1)) < minimo:
+        return None
+    # e i dadi vita dell'animale non superano il livello da druido (SRD 3.5, Wild Shape)
+    if not isinstance(voce.get("dv"), int) or voce["dv"] > int(liv.group(1)):
+        return None
+    dove = ((sb.taglia or "") + " " + (sb.tipo or "")).lower()
+    taglia = next((en for it, en in _TAGLIE_IT.items() if re.search(rf"\b{it}\b", dove)), None) or next(
+        (en for en in _TAGLIE_IT.values() if re.search(rf"\b{en.lower()}\b", dove)), None)
+    return chiave, voce, taglia == voce["taglia"]
+
+
 def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
                      dal_titolo: bool = False, col_modello: bool = False) -> "tuple[str, dict, bool] | None":
     """(nome, voce, stessa taglia) della creatura base che la scheda dichiara, o None.
@@ -1348,8 +1479,7 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
     if trovata is None and un_blocco and dal_titolo:
         # il titolo è il nome della creatura e basta («Bebilith (guardiano) [SRD]»): vale solo se
         # è proprio il nome di una creatura base, mai se la contiene («Ogre Skullcrusher»)
-        nome = _nome_del_titolo(testo)
-        trovata = next(((k, CB.tabella(sistema)[k]) for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
+        trovata = _base_dal_titolo_esatto(testo, sistema)
     if trovata is None and ("dragon" in tipo_ or (not tipo_ and un_blocco)):
         # un drago vero: il colore sta nel tipo o, con un blocco solo, nel titolo della scheda
         trovata = CB.drago((sb.tipo or "") + (" " + testo.split("\n", 1)[0] if un_blocco else ""), taglia, sistema)
@@ -1380,6 +1510,14 @@ def _variante_del_dm(schema: "re.Pattern", testo: str, numero: str) -> bool:
 
 
 _NATURALE_SCRITTA = re.compile(r"([+-]?\d+)\s*(?:naturale|natural|nat\b)", re.I)
+
+
+def _passo_dalla_base(trovata, sb, sistema: str) -> "dict | None":
+    """Il passo di taglia (SRD, *Improving Monsters*) fra la creatura base e la scheda, se la tabella lo dà."""
+    from dmcore import creature_base as CB
+    if not trovata or trovata[2] or "taglia" not in trovata[1]:
+        return None
+    return CB.passo_di_taglia(trovata[1]["taglia"], _taglia_del_blocco(sb) or "", sistema)
 
 
 def _taglia_del_blocco(sb) -> "str | None":
@@ -1525,7 +1663,7 @@ def _caratteristiche_col_modello(p: Path, testo: str, sis: str, blocchi: list) -
 def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
     """Dadi vita razziali e armatura naturale della creatura base dichiarata (ADR-0126, lotto 5)."""
     import conformita_statblocchi as C
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     viol, nv = [], []
     with contextlib.redirect_stderr(io.StringIO()):
@@ -1539,33 +1677,41 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
     for b in blocchi:
         sb = b["sb"]
         trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis)
+        solo_ca = False
+        if trovata is None and len(blocchi) == 1:
+            # una scheda avanzata («avanzato a 8 DV e taglia Grande») non dichiara la base nella fonte, ma
+            # la nomina il titolo: vale solo per il passo di taglia, dove i dadi vita non sono quelli della base
+            dal_titolo = _base_del_blocco(testo, sb, True, sis, dal_titolo=True)
+            if dal_titolo and not dal_titolo[2] and _passo_dalla_base(dal_titolo, sb, sis):
+                trovata, solo_ca = dal_titolo, True
         if trovata is None:
             continue
         nome, voce, stessa = trovata
         if "dv" not in voce:
             continue               # un drago vero: dalla taglia vengono solo gli attacchi
         base = {"file": VT_rel(p), "riga": b["riga"], "verifica": "creatura_base", "fonte": "srd"}
-        # dadi vita razziali: «4d8» dell'ogre deve stare nei dadi scritti
-        dadi = " ".join(x for x in (sb.pf_dado or "", sb.tipo or "") if x)
-        scritti = re.findall(r"(\d+)d(\d+)", dadi)
-        if scritti and voce.get("drago") and not any(n == str(voce["dv"]) for n, _ in scritti):
-            # un drago vero cresce di dadi vita dentro la sua età (riga «Advancement»): non è un errore
-            nv.append(dict(base, regola="numero.dv.razziali",
-                           testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)} contro i {voce['dv']}d12 di "
-                                 f"{nome}: avanzato per dadi vita o di un'altra categoria d'età"))
-        elif scritti and isinstance(voce["dv"], int):
-            fonte = _FONTE_SCHEDA.search(testo) if len(blocchi) == 1 else None
-            av = _AVANZAMENTO_DICHIARATO.search(fonte.group(1)) if fonte else None
-            if av and int(av.group(1)) > voce["dv"] and (av.group(1), str(voce["dado"])) in scritti:
-                pass  # la fonte dichiara l'avanzamento («avanzamento a 8 DV») e i dadi scritti sono quelli
-            elif (str(voce["dv"]), str(voce["dado"])) not in scritti:
-                viol.append(dict(base, regola="numero.dv.razziali", atteso=f"{voce['dv']}d{voce['dado']}",
-                                 ha="+".join(f"{n}d{f}" for n, f in scritti),
-                                 testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)}: la creatura base "
-                                       f"{nome} porta {voce['dv']}d{voce['dado']} razziali"))
-        elif not scritti:
-            nv.append(dict(base, regola="numero.dv.razziali",
-                           testo=f"la scheda non scrive i dadi vita: i {voce['dv']}d{voce['dado']} di {nome} non si riscontrano"))
+        if not solo_ca:
+            # dadi vita razziali: «4d8» dell'ogre deve stare nei dadi scritti
+            dadi = " ".join(x for x in (sb.pf_dado or "", sb.tipo or "") if x)
+            scritti = re.findall(r"(\d+)d(\d+)", dadi)
+            if scritti and voce.get("drago") and not any(n == str(voce["dv"]) for n, _ in scritti):
+                # un drago vero cresce di dadi vita dentro la sua età (riga «Advancement»): non è un errore
+                nv.append(dict(base, regola="numero.dv.razziali",
+                               testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)} contro i {voce['dv']}d12 di "
+                                     f"{nome}: avanzato per dadi vita o di un'altra categoria d'età"))
+            elif scritti and isinstance(voce["dv"], int):
+                fonte = _FONTE_SCHEDA.search(testo) if len(blocchi) == 1 else None
+                av = _AVANZAMENTO_DICHIARATO.search(fonte.group(1)) if fonte else None
+                if av and int(av.group(1)) > voce["dv"] and (av.group(1), str(voce["dado"])) in scritti:
+                    pass  # la fonte dichiara l'avanzamento («avanzamento a 8 DV») e i dadi scritti sono quelli
+                elif (str(voce["dv"]), str(voce["dado"])) not in scritti:
+                    viol.append(dict(base, regola="numero.dv.razziali", atteso=f"{voce['dv']}d{voce['dado']}",
+                                     ha="+".join(f"{n}d{f}" for n, f in scritti),
+                                     testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)}: la creatura base "
+                                           f"{nome} porta {voce['dv']}d{voce['dado']} razziali"))
+            elif not scritti:
+                nv.append(dict(base, regola="numero.dv.razziali",
+                               testo=f"la scheda non scrive i dadi vita: i {voce['dv']}d{voce['dado']} di {nome} non si riscontrano"))
         # armatura naturale: la base, se la taglia è la stessa
         if col_modello:
             continue               # l'armatura naturale l'ha giudicata il modello
@@ -1589,6 +1735,14 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
                 viol.append(dict(base, regola="numero.CA.naturale", atteso=voce["naturale"], ha=ha,
                                  testo=f"armatura naturale {ha:+d}: la creatura base {nome} ha {voce['naturale']:+d} "
                                        f"(un bonus in più va dichiarato con la sua sorgente)"))
+        elif nat and (passo := _passo_dalla_base(trovata, sb, sis)):
+            atteso = voce["naturale"] + passo["naturale"]
+            ha = int(nat.group(1))
+            if ha != atteso and not _variante_del_dm(_VARIANTE_NATURALE, testo, f"{ha:+d}"):
+                viol.append(dict(base, regola="numero.CA.naturale", atteso=atteso, ha=ha,
+                                 testo=f"armatura naturale {ha:+d}: la creatura base {nome} ha {voce['naturale']:+d}, "
+                                       f"più {passo['naturale']:+d} per la taglia {_taglia_del_blocco(sb)} "
+                                       f"(SRD, Improving Monsters): {atteso:+d}"))
         elif nat and not stessa:
             nv.append(dict(base, regola="numero.CA.naturale",
                            testo=f"taglia diversa da quella di {nome} ({voce['taglia']}): l'armatura naturale non si riscontra"))
@@ -1673,7 +1827,7 @@ def caratteristiche_dalla_fonte(p: Path) -> "tuple[list[dict], list[dict]]":
     .pcg, una razza che non si conosce, una scheda con più dadi vita del salvataggio
     (avanzata) o un file con più blocchi. Se la scheda cita più .pcg, basta che uno combaci."""
     import conformita_statblocchi as C
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     citati = [q for n, q in _salvataggi_pcg().items() if n in testo]
     if not citati:
         return [], []
@@ -1797,7 +1951,7 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
     dv_razziali = max(0, dv_razziali - max(0, sum(livelli.values()) - classi_nei_gruppi))
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(s.testo))
-    trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema) if blocchi else None
+    trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, dal_titolo=True) if blocchi else None
     if trovata is None and blocchi and "undead" in (blocchi[0]["sb"].tipo or "").lower():     # la base dichiarata accanto a un modello, che qui sa applicare il suo grado
         trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, col_modello=True)
     dove = " ".join((s.tipo or "", righe[0] if righe else "", p.stem.replace("-", " ")))
@@ -1818,7 +1972,17 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
     esito = GS.atteso(livelli, dv_razziali, voce, dove, tabella, dichiarata=trovata is not None,
                       stessa_taglia=trovata[2] if trovata else None)
     if "perche" in esito:
-        return [], [dict(base, regola="numero.gs", testo=esito["perche"])]
+        # la variante che il DM ha deciso (riga «Grado di sfida diverso dalla regola: N», DM-canon) vale
+        # anche dove la regola non ha la base: il numero è la decisione, non un conto da rifare
+        if _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
+            return [], []
+        perche = esito["perche"]
+        if trovata is None and "avanzata per dadi vita" in perche:
+            # il titolo non dichiara la base (R-322, lotto B3): nessun avanzamento si conta da una base solo trovata per nome
+            perche = (f"la scheda non dichiara la sua base: il titolo «{_nome_del_titolo(s.testo)}» non è il nome "
+                      f"esatto di una creatura base (archetipo, nome proprio o altra base nella fonte): "
+                      f"il conto dei dadi vita non si fa")
+        return [], [dict(base, regola="numero.gs", testo=perche)]
     if esito["min"] <= ha <= esito["max"] or _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
         return [], []
     atteso = GS.scritto(esito["min"]) if esito["min"] == esito["max"] else (
@@ -1856,7 +2020,7 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
     """Dado, bonus e critico delle armi della tabella (ADR-0126, lotto 2)."""
     import conformita_statblocchi as C
     from dmcore import danno as D
-    testo = p.read_text(encoding="utf-8")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     viol, nv = [], []
     with contextlib.redirect_stderr(io.StringIO()):
@@ -1873,11 +2037,22 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
             riga = next((n + 1 for n in range(b["riga"] - 1, min(len(righe), b["riga"] + 60))
                          if att.strip()[:40] in righe[n]), b["riga"])
             base = {"file": VT_rel(p), "riga": riga, "verifica": "numeri", "fonte": "srd"}
-            trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
+            # la forma selvatica dichiarata nel tipo vince su titolo e fonte: la forma non è la razza,
+            # serve solo ai dadi degli attacchi, e i DV e il GS restano al druido
+            trovata = _forma_selvatica(sb, sis) if len(blocchi) == 1 else None
+            if trovata is None:
+                trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
             if trovata is None and len(blocchi) == 1:
                 trovata = _base_col_modello_di_attacchi(p, testo, sb, sis)
+            passo = _passo_dalla_base(trovata, sb, sis)
+            # il dado di un attacco naturale segue la taglia in su e in giù, sulla scala intera
+            passi_dado = None
+            if trovata and "taglia" in trovata[1]:
+                from dmcore import creature_base as CB
+                passi_dado = CB.passi_tra(trovata[1]["taglia"], _taglia_del_blocco(sb) or "")
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
-                                    creatura=trovata[:2] if trovata and trovata[2] else None)
+                                    creatura=trovata[:2] if trovata and (trovata[2] or passo or passi_dado is not None) else None,
+                                    passi_dalla_base=passi_dado if passi_dado is not None else (passo["passi"] if passo else 0))
             for x in scarti:
                 viol.append(dict(base, regola=f"numero.{x['campo']}", atteso=x["atteso"], ha=x["scritto"],
                                  testo=f"{x['campo']} {x['scritto']}, la regola dà {x['atteso']} ({x['nota']})"))
@@ -1910,8 +2085,10 @@ def fatti(p: Path) -> dict:
     import lessico_regole as LR
     from dmcore import magia as M
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     righe = testo.splitlines()
+    # i confini delle sezioni si cercano nel file com'è: una riga «**Benchmark**» le chiude anche se non si legge
+    grezze = p.read_text(encoding="utf-8", errors="replace").splitlines()
     sistema = VT.sistema_di(p, testo)
     f = VT.leggi(p)
     scheda = L.leggi(p) is not None
@@ -1958,9 +2135,9 @@ def fatti(p: Path) -> dict:
                 ferma = _TITOLO if riga.lstrip().startswith("#") else _ALTRA_SEZIONE
                 fine = i
                 for j in range(i + 1, len(righe)):
-                    if ferma.match(righe[j]):
+                    if ferma.match(grezze[j]):
                         break
-                    if righe[j].strip():
+                    if grezze[j].strip():
                         fine = j
                 sezioni.setdefault(chiave, []).append({"inizio": i + 1, "fine": fine + 1})
     blocchi = _blocchi_dei_fatti(righe, sistema)
@@ -1975,7 +2152,21 @@ def blocco_di(blocchi: "list[dict]", riga: int) -> "int | None":
 
 
 _RECINTO_SB = re.compile(r"^```statblocco\s*$")
+_CA_DI_PREGEN = re.compile(r"^\*\*CA\*\*[^\n]*contatto[^\n]*colto alla sprovvista", re.M)
 _INTESTAZIONE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
+_TITOLO_DI_SCHEDA = re.compile(r"^#{1,2}\s")
+#: la scheda dei fatti di un PG (`PG/schede/*.md`, generata da render_pg.py): una scheda, senza blocchi
+_SCHEDA_DEI_FATTI = re.compile(r"^#\s+.+?\s+—\s+scheda dei fatti\s*$", re.M)
+
+
+def _ha_forma_di_pregenerate(testo: str) -> bool:
+    """Nessun recinto statblocco e la riga «**CA** …, contatto …» delle pregenerate."""
+    return bool(_CA_DI_PREGEN.search(testo)) and not any(map(_RECINTO_SB.match, testo.split("\n")))
+
+
+def _di_pregenerate(p: Path, testo: str) -> bool:
+    """Un master di pregenerate: non la sua copia generata `.hb.md`, che ripeterebbe le stesse schede (R-324)."""
+    return not p.name.endswith(".hb.md") and _ha_forma_di_pregenerate(testo)
 
 
 def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
@@ -1990,6 +2181,7 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
     file. Un recinto senza talenti seguito dai talenti in prosa è una scheda
     sola. I talenti sono quelli della prima riga «Talenti» non citata del blocco."""
     partenze: "list[int]" = []          # indice (da 0) della riga che apre un blocco
+    pregen = _ha_forma_di_pregenerate("\n".join(righe))
     dentro, ultimo, suoi = False, -1, None          # `suoi`: i talenti del blocco aperto, o None
     for i, r in enumerate(righe):
         m = None if r.lstrip().startswith(">") else VT.RIGA.match(r)
@@ -2014,14 +2206,16 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
     inizi = []
     for k, i in enumerate(partenze):
         prima = partenze[k - 1] if k else -1
-        t = next((j for j in range(i, prima, -1) if _INTESTAZIONE.match(righe[j])), None)
+        sopra = [j for j in range(i, prima, -1) if _INTESTAZIONE.match(righe[j])]
+        # nelle pregenerate il titolo della scheda è il «##», non il «### Statistiche» che gli sta sotto
+        t = next((j for j in sopra if pregen and _TITOLO_DI_SCHEDA.match(righe[j])), sopra[0] if sopra else None)
         # con una scheda sola il blocco è il file; con più schede parte dal suo titolo
         inizi.append(0 if len(partenze) == 1 else (t if t is not None else i))
     fuori = []
     for k, i in enumerate(inizi):
         fine = (inizi[k + 1] if k + 1 < len(inizi) else len(righe)) - 1
-        t = next((m.group(1) for j in range(partenze[k], i - 1, -1) if (m := _INTESTAZIONE.match(righe[j]))),
-                 fuori[-1]["titolo"] if fuori else "")
+        t = next((m.group(1) for j in range(i if pregen else partenze[k], i - 1, -1)
+                  if (m := _INTESTAZIONE.match(righe[j]))), fuori[-1]["titolo"] if fuori else "")
         n, riga = next(((j + 1, m.group(1)) for j in range(i, fine + 1)
                         if not righe[j].lstrip().startswith(">") and (m := VT.RIGA.match(righe[j]))), (None, ""))
         fuori.append({"titolo": re.sub(r"[*#`]", "", t).strip() if k >= len(fuori) else t, "inizio": i + 1, "fine": fine + 1,
@@ -2207,7 +2401,8 @@ _SCRITTA_RI = re.compile(r"(?<![\w/])(?:RI|SR|resistenza agli incantesimi|spell 
 _SCRITTA_RD = re.compile(r"(?<![\w/])(?:RD|DR|riduzione del danno|damage reduction)\b[\s:*]*(\d+)\s*/\s*(?:—|–|-)(?![\w])",
                          re.I)
 #: righe che raccontano la storia della scheda, non la scheda: citazioni, «era:», registri delle correzioni
-_RIGA_DI_STORIA = re.compile(r"^\s*(?:>|[-*]\s*era\b|era\b|boost log|changelog)", re.I)
+#: le citazioni; «Boost log», «era:» e il resto della storia mancano già da `s.testo` (R-359)
+_RIGA_DI_STORIA = re.compile(r"^\s*>")
 #: ciò che dà o cambia la resistenza agli incantesimi e che il conto non sa
 _ALTRA_RI = re.compile(r"(?:manto|mantello|mantle|veste|robe) (?:della|of) (?:resistenza agli incantesimi|spell resistance)|"
                        r"\*(?:resistenza agli incantesimi|spell resistance)\*|holy aura|unholy aura|aura (?:sacra|sacrilega)",
@@ -3045,7 +3240,7 @@ def psionici(p: Path) -> "tuple[list[dict], list[dict]]":
     classe psionica (poteri razziali). Poteri conosciuti e livello massimo sono nei
     dati ma una scheda li elenca di rado: non si giudicano ancora."""
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     sis = VT.sistema_di(p, testo)
     try:
         dati = S.dati(sis, "creature.psionici")
@@ -3152,7 +3347,7 @@ def invocazioni(p: Path) -> "tuple[list[dict], list[dict]]":
     le invocazioni (Extra Invocation, Eldritch Disciple…), i numeri «era:» e le note. Lo Swordsage ha una
     sola fonte per manovre e stanze: ogni livello scritto è un non verificabile dichiarato, mai giudicato."""
     from dmcore import sistemi as S
-    testo = p.read_text(encoding="utf-8", errors="replace")
+    testo = _leggi(p)
     try:
         dati = S.dati(VT.sistema_di(p, testo), "creature.invocazioni")
     except S.ErroreSistemi:
@@ -3303,6 +3498,87 @@ def dal_libro(voci: "list[dict]") -> "tuple[list[dict], list[dict]]":
     return restano, chiuse
 
 
+_CA_PREGEN = re.compile(r"\*\*CA\*\*\s*(\d+),\s*contatto\s*(\d+),\s*colto alla sprovvista\s*(\d+)"
+                        r"(?:\s*\*?\(([^)]*)\))?")
+_DES_PREGEN = re.compile(r"\*\*Des\*\*\s*\d+\s*\(([+-]\d+)\)")
+_INIZ_PREGEN = re.compile(r"\*\*Iniziativa\*\*\s*([+-]\d+)")
+_VOCE_CA_PREGEN = re.compile(r"([+-]\d+)\s+([\w ]+?)\s*(?=,|$)")
+#: i bonus che la CA elenca (dove entrano): la CA intera, il contatto (senza armatura, scudo, naturale),
+#: la sprovvista (senza Destrezza e schivata). PF1e, Core Rulebook, «Classe Armatura».
+_CA_ENTRA = {"armatura": {"ca", "sprovvista"}, "scudo": {"ca", "sprovvista"}, "naturale": {"ca", "sprovvista"},
+             "Des": {"ca", "contatto"}, "deviazione": {"ca", "contatto", "sprovvista"},
+             "schivata": {"ca", "contatto"}, "taglia": {"ca", "contatto", "sprovvista"}}
+
+
+def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
+    """(violazioni, non verificabili) della CA e dell'iniziativa delle schede senza recinti (R-324).
+
+    Le pregenerate scrivono «**CA** 18, contatto 11, colto alla sprovvista 17 (+5 armatura, +2 scudo, +1 Des)»
+    e «**Iniziativa** +5» accanto alle caratteristiche. La CA è 10 più le voci elencate, più la Destrezza se la
+    lista non la nomina; il contatto è 10 più Destrezza, deviazione e schivata; la sprovvista è 10 più armatura,
+    scudo, naturale e deviazione (senza Destrezza). L'iniziativa è la Destrezza, più 4 con Iniziativa Migliorata
+    (PRD, «Iniziativa»). La taglia vale per tutte e tre. Una voce che la regola non conosce, o una riga
+    che il lettore non capisce, si dichiara fra i non verificabili."""
+    testo = _leggi(p)
+    # un file con recinti ```statblocco``` lo giudica il cancello dei moduli
+    if not _di_pregenerate(p, testo):
+        return [], []
+    sis = VT.sistema_di(p, testo)
+    fonte = "prd" if sis == "pf1e" else "srd"
+    righe = testo.split("\n")
+    viol, nv = [], []
+    for b in _blocchi_dei_fatti(righe, sis):
+        # il meno tipografico «−» vale come il trattino
+        blocco = "\n".join(righe[b["inizio"] - 1:b["fine"]]).replace("\u2212", "-")
+        base = {"file": VT_rel(p), "verifica": "difese", "fonte": fonte, "scheda": b["titolo"]}
+        des = _DES_PREGEN.search(blocco)
+        m = _CA_PREGEN.search(blocco)
+        it = _INIZ_PREGEN.search(blocco)
+        for etichetta, campo, letta in (("**CA**", "numero.CA", m and des),
+                                        ("**Iniziativa**", "numero.iniziativa", it and des)):
+            if etichetta in blocco and not letta:
+                riga = b["inizio"] + blocco[:blocco.index(etichetta)].count("\n")
+                nv.append(dict(base, riga=riga, regola=campo,
+                               testo=f"riga {etichetta} o Destrezza in una forma che il lettore non capisce"))
+        if not des:
+            continue
+        mod = int(des.group(1))
+        if m:
+            voci = [(int(x.group(1)), x.group(2).strip()) for x in _VOCE_CA_PREGEN.finditer(m.group(4) or "")]
+            ignote = sorted({n for _, n in voci if n not in _CA_ENTRA})
+            riga = b["inizio"] + blocco[:m.start()].count("\n")
+            if ignote:
+                nv.append(dict(base, riga=riga, regola="numero.CA",
+                               testo=f"voci di CA che la regola non legge: {', '.join(ignote)}"))
+            else:
+                nomina_des = any(n == "Des" for _, n in voci)
+                attese = {
+                    "CA": 10 + sum(v for v, _ in voci) + (0 if nomina_des else mod),
+                    "contatto": 10 + mod + sum(v for v, n in voci if "contatto" in _CA_ENTRA[n] and n != "Des"),
+                    "sprovvista": 10 + sum(v for v, n in voci if "sprovvista" in _CA_ENTRA[n]),
+                }
+                scritte = {"CA": int(m.group(1)), "contatto": int(m.group(2)), "sprovvista": int(m.group(3))}
+                for campo, atteso in attese.items():
+                    if scritte[campo] != atteso:
+                        viol.append(dict(base, riga=riga, regola=f"numero.{campo}", atteso=atteso,
+                                         ha=scritte[campo], testo=f"{campo} {scritte[campo]}, la regola dà {atteso}"))
+        if it:
+            atteso = mod + (4 if re.search(r"Iniziativa\s+Migliorata", blocco) else 0)
+            if int(it.group(1)) != atteso:
+                riga = b["inizio"] + blocco[:it.start()].count("\n")
+                viol.append(dict(base, riga=riga, regola="numero.iniziativa", atteso=atteso,
+                                 ha=int(it.group(1)), testo=f"iniziativa {it.group(1)}, la regola dà {atteso:+d}"))
+    return viol, nv
+
+
+def _schede_lette(p: Path, letta: bool) -> int:
+    """Quante schede conta il file: una per blocco nelle pregenerate, una per gli altri file letti."""
+    testo = _leggi(p)
+    if _di_pregenerate(p, testo):
+        return len(_blocchi_dei_fatti(testo.split("\n"), VT.sistema_di(p, testo)))
+    return 1 if letta or _SCHEDA_DEI_FATTI.search(testo) else 0
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -3368,8 +3644,12 @@ def main(argv: "list[str] | None" = None) -> int:
         rv, rn = ricchezza(p)
         sv, sn = psionici(p)
         wv, wn = invocazioni(p)
-        lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
-                      or pv or pn or L.leggi(p))
+        kv, kn = pregen_pf1e(p)
+        viol += kv
+        nv += kn
+        letta = bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
+                     or pv or pn or L.leggi(p))
+        lette += _schede_lette(p, letta)
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
         restano, chiuse = dal_libro(tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn)
         dal_libro_chiuse += chiuse

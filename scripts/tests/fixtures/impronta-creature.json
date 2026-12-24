@@ -173,7 +173,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4763,
+    "senza_note": 4457,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -773,7 +773,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 4460,
+    "senza_note": 3762,
     "sestine_citate": [],
     "taglia": -2,
     "talenti": {
@@ -1035,7 +1035,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5599,
+    "senza_note": 5052,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -1955,7 +1955,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 5200,
+    "senza_note": 4692,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -2805,7 +2805,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5396,
+    "senza_note": 4094,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -3280,7 +3280,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 3033,
+    "senza_note": 1657,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -3515,7 +3515,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 3797,
+    "senza_note": 2001,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -3767,7 +3767,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5187,
+    "senza_note": 4098,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -5968,7 +5968,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4267,
+    "senza_note": 3858,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -6409,7 +6409,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 1483,
+    "senza_note": 1122,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -8629,7 +8629,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4416,
+    "senza_note": 4049,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
@@ -8870,7 +8870,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 2888,
+    "senza_note": 2472,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/00_Hell Hound-mezzoimmondi-cr4.pcg",
@@ -9106,7 +9106,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1750,
+    "senza_note": 1752,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/hobgoblin bladebearer 6 liv.htm",
@@ -10712,7 +10712,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1667,
+    "senza_note": 1669,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/hobgoblin veterans 6 liv.htm",
@@ -11344,7 +11344,7 @@
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 4) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 10 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 16 **ricavata da pf 51 su 6 DV** — il vincolo batte l'array",
+     "Cos 16 **ricavata da pf 67 su 9 DV** — il vincolo batte l'array",
      "For 20 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -11353,36 +11353,36 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      6,
-      6,
+      9,
+      9,
       0
      ],
      "Rifl": [
-      4,
-      4,
+      5,
+      5,
       0
      ],
      "Temp": [
-      7,
-      7,
+      8,
+      8,
       0
      ],
      "Vol": [
-      6,
-      6,
+      7,
+      7,
       0
      ],
      "lotta": [
-      15,
-      15,
+      18,
+      18,
       0
      ],
      "pf": [
-      51,
-      "24-66",
+      67,
+      "36-99",
       0
      ],
-     "pf_media": 45
+     "pf_media": 67
     },
     "file": "Bestiario/mostri/loxo-warrior3-cr4.md",
     "provenienza": "copiate",
@@ -11401,7 +11401,7 @@
         "vol"
        ],
        "dado": 8,
-       "n": 3,
+       "n": 5,
        "nome": "monstrous humanoid"
       },
       {
@@ -11410,7 +11410,7 @@
         "temp"
        ],
        "dado": 8,
-       "n": 3,
+       "n": 4,
        "nome": "Warrior"
       }
      ],
@@ -11418,26 +11418,26 @@
     ],
     "dadi_di_pf": [
      [
-      3,
+      5,
       8
      ],
      [
-      3,
+      4,
       8
      ]
     ],
     "dadi_vita": [
      [
       [
-       3,
+       5,
        8
       ],
       [
-       3,
+       4,
        8
       ]
      ],
-     18,
+     27,
      "formula scritta"
     ],
     "dalla_fonte": null,
@@ -11452,35 +11452,37 @@
      },
      "letta dalla riga delle caratteristiche della scheda stessa"
     ],
-    "dv_totali": 6,
+    "dv_totali": 9,
     "iniziativa_ambigua": null,
     "numeri_della_fonte": {},
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 906,
+    "senza_note": 942,
     "sestine_citate": [],
     "taglia": -1,
-    "talenti": {},
+    "talenti": {
+     "init": 4
+    },
     "template_dichiarati": [],
     "tetti_dai_ts": {
      "Cos": [
       3,
-      "ricavata da Temp +7 (base +4)"
+      "ricavata da Temp +8 (base +5)"
      ],
      "Des": [
       0,
-      "ricavata da Rifl +4 (base +4)"
+      "ricavata da Rifl +5 (base +5)"
      ],
      "Sag": [
       2,
-      "ricavata da Vol +6 (base +4)"
+      "ricavata da Vol +7 (base +5)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       16,
-      "ricavata da pf 51 su 6 DV"
+      "ricavata da pf 67 su 9 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -11498,16 +11500,16 @@
     "bonus": "è quello scritto nella formula",
     "dadi": "dalla formula che la scheda scrive",
     "fascia": [
-     24,
-     66
+     36,
+     99
     ],
     "file": "Bestiario/mostri/loxo-warrior3-cr4.md",
     "legale": true,
-    "media": 45,
+    "media": 67,
     "motivo": null,
-    "nuovo": "3d8+3d8+18",
-    "pf": 51,
-    "vecchio": "3d8+3d8+18"
+    "nuovo": "5d8+4d8+27",
+    "pf": 67,
+    "vecchio": "5d8+4d8+27"
    },
    "scheda": {
     "attributi": {
@@ -11518,7 +11520,7 @@
      "Int": 10,
      "Sag": 14
     },
-    "bab": 6,
+    "bab": 9,
     "composizione_nota": true,
     "gruppi": [
      {
@@ -11528,7 +11530,7 @@
        "vol"
       ],
       "dado": 8,
-      "n": 3,
+      "n": 5,
       "nome": "monstrous humanoid"
      },
      {
@@ -11537,20 +11539,20 @@
        "temp"
       ],
       "dado": 8,
-      "n": 3,
+      "n": 4,
       "nome": "Warrior"
      }
     ],
     "gs": 4.0,
-    "lotta": 15,
+    "lotta": 18,
     "mischia": "",
-    "pf": 51,
+    "pf": 67,
     "provenienza": "copiate",
-    "tipo": "Large monstrous humanoid HD 3d8+3d8+18 (51 HP)",
+    "tipo": "Large monstrous humanoid HD 5d8+4d8+27 (67 HP)",
     "ts": [
-     7,
-     4,
-     6
+     8,
+     5,
+     7
     ]
    }
   },
@@ -11692,7 +11694,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 3501,
+    "senza_note": 3157,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {
@@ -12035,8 +12037,9 @@
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Des +1, Sag −1",
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 7) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 18 **ricavata da pf 85 su 10 DV** — il vincolo batte l'array",
+     "Cos 18 **ricavata da pf 105 su 12 DV** — il vincolo batte l'array",
      "For 24 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -12045,41 +12048,41 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      7,
-      7,
+      9,
+      9,
       0
      ],
      "Rifl": [
-      5,
-      5,
+      6,
+      6,
       0
      ],
      "Temp": [
-      11,
-      11,
+      12,
+      12,
       0
      ],
      "Vol": [
-      6,
-      6,
+      7,
+      7,
       0
      ],
      "attacco": [
-      14,
-      14,
+      15,
+      15,
       0
      ],
      "lotta": [
-      14,
-      14,
+      20,
+      20,
       0
      ],
      "pf": [
-      85,
-      "50-120",
+      105,
+      "63-147",
       0
      ],
-     "pf_media": 85
+     "pf_media": 105
     },
     "file": "Bestiario/mostri/myconid-elite-guard-cr5.md",
     "provenienza": "trascritte",
@@ -12097,7 +12100,7 @@
         "temp"
        ],
        "dado": 8,
-       "n": 10,
+       "n": 12,
        "nome": "plant"
       }
      ],
@@ -12105,18 +12108,18 @@
     ],
     "dadi_di_pf": [
      [
-      10,
+      12,
       8
      ]
     ],
     "dadi_vita": [
      [
       [
-       10,
+       12,
        8
       ]
      ],
-     40,
+     51,
      "pf-dado"
     ],
     "dalla_fonte": [
@@ -12131,7 +12134,7 @@
      "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome"
     ],
     "dalla_scheda": null,
-    "dv_totali": 10,
+    "dv_totali": 12,
     "iniziativa_ambigua": null,
     "numeri_della_fonte": {
      "BAB": 10,
@@ -12144,7 +12147,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1270,
+    "senza_note": 1405,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12212,7 +12215,7 @@
       ]
      ]
     ],
-    "taglia": 0,
+    "taglia": -1,
     "talenti": {
      "Vol": 1,
      "init": 4
@@ -12221,21 +12224,21 @@
     "tetti_dai_ts": {
      "Cos": [
       4,
-      "ricavata da Temp +11 (base +7)"
+      "ricavata da Temp +12 (base +8)"
      ],
      "Des": [
       2,
-      "ricavata da Rifl +5 (base +3)"
+      "ricavata da Rifl +6 (base +4)"
      ],
      "Sag": [
       2,
-      "ricavata da Vol +6 (base +4)"
+      "ricavata da Vol +7 (base +5)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       18,
-      "ricavata da pf 85 su 10 DV"
+      "ricavata da pf 105 su 12 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -12250,19 +12253,19 @@
    },
    "pf_dado_corretto": null,
    "pf_dado_corretto_forzato": {
-    "bonus": "da Cos 18",
+    "bonus": "da Cos 18 e Robustezza",
     "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
     "fascia": [
-     50,
-     120
+     63,
+     147
     ],
     "file": "Bestiario/mostri/myconid-elite-guard-cr5.md",
     "legale": true,
-    "media": 85,
+    "media": 105,
     "motivo": null,
-    "nuovo": "10d8+40",
-    "pf": 85,
-    "vecchio": "10d8+40"
+    "nuovo": "12d8+51",
+    "pf": 105,
+    "vecchio": "12d8+51"
    },
    "scheda": {
     "attributi": {
@@ -12273,7 +12276,7 @@
      "Int": 10,
      "Sag": 14
     },
-    "bab": 7,
+    "bab": 9,
     "composizione_nota": true,
     "gruppi": [
      {
@@ -12282,24 +12285,24 @@
        "temp"
       ],
       "dado": 8,
-      "n": 10,
+      "n": 12,
       "nome": "plant"
      }
     ],
     "gs": 7.0,
-    "lotta": 14,
-    "mischia": "schianto +14 (1d8+7)",
-    "pf": 85,
+    "lotta": 20,
+    "mischia": "schianto +15 (1d8+7)",
+    "pf": 105,
     "provenienza": "trascritte",
-    "tipo": "Medium plant, 10d8+40",
+    "tipo": "Large plant, 12d8+51",
     "ts": [
-     11,
-     5,
-     6
+     12,
+     6,
+     7
     ]
    }
   },
-  "Bestiario/mostri/myconid-guard-cr4.md": {
+  "Bestiario/mostri/myconid-guard-cr6.md": {
    "controlla": [],
    "genera": [
     {
@@ -12312,24 +12315,27 @@
     },
     [
      "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome",
+     "⚠ la CA di contatto suggerisce Des 10, la fonte dice 12: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare.",
      "⚠ Cos 18 ricavata da pf 68 su 8 DV: la fonte dice 16, lo statblocco è stato adattato e vince lo statblocco",
-     "⚠ For 22 ricavata da BAB e lotta: la fonte dice 18, lo statblocco è stato adattato e vince lo statblocco"
+     "⚠ For 22 ricavata da BAB e lotta: la fonte dice 18, lo statblocco è stato adattato e vince lo statblocco",
+     "⚠ Des al più 11 ricavata da Rifl +2 (base +2), ma 12 viene da un dato più forte: si tiene, da verificare."
     ]
    ],
    "genera_senza_fonte": [
     {
-     "Car": 10,
+     "Car": 9,
      "Cos": 18,
-     "Des": 12,
+     "Des": 10,
      "For": 22,
      "Int": 9,
      "Sag": 12
     },
     [
      "array elite del Manuale del DM (creatura)",
-     "variazione a seme fisso: Int +1, Des −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 5) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
-     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
+     "variazione a seme fisso: Int +1, Car −1",
+     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 6) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
+     "Des 10 **derivata dalla CA di contatto** — il vincolo batte l'array",
      "Cos 18 **ricavata da pf 68 su 8 DV** — il vincolo batte l'array",
      "For 22 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
@@ -12344,8 +12350,8 @@
       0
      ],
      "Rifl": [
-      3,
-      3,
+      2,
+      2,
       0
      ],
      "Temp": [
@@ -12359,13 +12365,13 @@
       0
      ],
      "attacco": [
-      12,
-      12,
+      11,
+      11,
       0
      ],
      "lotta": [
-      12,
-      12,
+      16,
+      16,
       0
      ],
      "pf": [
@@ -12375,8 +12381,8 @@
      ],
      "pf_media": 68
     },
-    "file": "Bestiario/mostri/myconid-guard-cr4.md",
-    "provenienza": "trascritte",
+    "file": "Bestiario/mostri/myconid-guard-cr6.md",
+    "provenienza": "a mano",
     "scarti": {},
     "template": null,
     "template_dichiarati": [],
@@ -12437,8 +12443,8 @@
     },
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
-    "provenienza": "trascritte",
-    "senza_note": 1245,
+    "provenienza": "a mano",
+    "senza_note": 1658,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12506,7 +12512,7 @@
       ]
      ]
     ],
-    "taglia": 0,
+    "taglia": -1,
     "talenti": {},
     "template_dichiarati": [],
     "tetti_dai_ts": {
@@ -12515,8 +12521,8 @@
       "ricavata da Temp +10 (base +6)"
      ],
      "Des": [
-      1,
-      "ricavata da Rifl +3 (base +2)"
+      0,
+      "ricavata da Rifl +2 (base +2)"
      ],
      "Sag": [
       2,
@@ -12530,8 +12536,8 @@
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
-      12,
-      "letta da ca-dettaglio"
+      10,
+      "derivata dalla CA di contatto"
      ],
      "for_da_lotta": [
       22,
@@ -12541,13 +12547,13 @@
    },
    "pf_dado_corretto": null,
    "pf_dado_corretto_forzato": {
-    "bonus": "da Cos 18",
+    "bonus": "da Cos 19",
     "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
     "fascia": [
      40,
      96
     ],
-    "file": "Bestiario/mostri/myconid-guard-cr4.md",
+    "file": "Bestiario/mostri/myconid-guard-cr6.md",
     "legale": true,
     "media": 68,
     "motivo": null,
@@ -12557,12 +12563,12 @@
    },
    "scheda": {
     "attributi": {
-     "Car": 12,
-     "Cos": 18,
-     "Des": 12,
+     "Car": 14,
+     "Cos": 19,
+     "Des": 10,
      "For": 22,
-     "Int": 10,
-     "Sag": 14
+     "Int": 11,
+     "Sag": 15
     },
     "bab": 6,
     "composizione_nota": true,
@@ -12577,15 +12583,15 @@
       "nome": "plant"
      }
     ],
-    "gs": 5.0,
-    "lotta": 12,
-    "mischia": "schianto +12 (1d8+6)",
+    "gs": 6.0,
+    "lotta": 16,
+    "mischia": "schianto +11 (1d8+6)",
     "pf": 68,
-    "provenienza": "trascritte",
-    "tipo": "Medium plant, 8d8+32",
+    "provenienza": "a mano",
+    "tipo": "Large plant, 8d8+32",
     "ts": [
      10,
-     3,
+     2,
      4
     ]
    }
@@ -12602,9 +12608,7 @@
      "Sag": 16
     },
     [
-     "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome",
-     "⚠ Cos al più 17 ricavata da Temp +14 (base +11), ma 18 viene da un dato più forte: si tiene, da verificare.",
-     "⚠ Sag al più 15 ricavata da Vol +8 (base +6), ma 16 viene da un dato più forte: si tiene, da verificare."
+     "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome"
     ]
    ],
    "genera_senza_fonte": [
@@ -12623,15 +12627,11 @@
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 10 **derivata dalla CA di contatto** — il vincolo batte l'array",
      "Cos 18 **ricavata da pf 119 su 14 DV** — il vincolo batte l'array",
-     "For 26 **ricavata da BAB e lotta** — il vincolo batte l'array",
-     "⚠ Cos al più 17 ricavata da Temp +14 (base +11), ma 18 viene da un dato più forte: si tiene, da verificare."
+     "For 26 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
    "giudica": {
-    "come_la_fonte": [
-     "Temp",
-     "Vol"
-    ],
+    "come_la_fonte": [],
     "decisione": null,
     "esito": {
      "BAB": [
@@ -12640,19 +12640,19 @@
       0
      ],
      "Rifl": [
-      5,
+      4,
       4,
       0
      ],
      "Temp": [
-      14,
       15,
-      -1
+      15,
+      0
      ],
      "Vol": [
-      8,
       9,
-      -1
+      9,
+      0
      ],
      "attacco": [
       17,
@@ -12673,18 +12673,7 @@
     },
     "file": "Bestiario/mostri/myconid-sovereign-cr7.md",
     "provenienza": "trascritte",
-    "scarti": {
-     "Temp": [
-      14,
-      15,
-      -1
-     ],
-     "Vol": [
-      8,
-      9,
-      -1
-     ]
-    },
+    "scarti": {},
     "template": null,
     "template_dichiarati": [],
     "verificabile": true
@@ -12822,16 +12811,16 @@
     "template_dichiarati": [],
     "tetti_dai_ts": {
      "Cos": [
-      3,
-      "ricavata da Temp +14 (base +11)"
+      4,
+      "ricavata da Temp +15 (base +11)"
      ],
      "Des": [
-      1,
-      "ricavata da Rifl +5 (base +4)"
+      0,
+      "ricavata da Rifl +4 (base +4)"
      ],
      "Sag": [
-      2,
-      "ricavata da Vol +8 (base +6)"
+      3,
+      "ricavata da Vol +9 (base +6)"
      ]
     },
     "vincoli": {
@@ -12895,9 +12884,9 @@
     "provenienza": "trascritte",
     "tipo": "Large plant, 14d8+56",
     "ts": [
-     14,
-     5,
-     8
+     15,
+     4,
+     9
     ]
    }
   },
@@ -13329,7 +13318,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1771,
+    "senza_note": 1773,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -14290,7 +14279,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 2240,
+    "senza_note": 1931,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/orco berserk 2liv .htm",
@@ -14507,7 +14496,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1380,
+    "senza_note": 1199,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/orc_regular.pcg",
@@ -14724,7 +14713,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5762,
+    "senza_note": 4355,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -16325,7 +16314,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5213,
+    "senza_note": 4795,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -17690,6 +17679,26 @@
     "come_la_fonte": [],
     "decisione": null,
     "esito": {
+     "BAB": [
+      3,
+      3,
+      0
+     ],
+     "Rifl": [
+      3,
+      3,
+      0
+     ],
+     "Temp": [
+      5,
+      5,
+      0
+     ],
+     "Vol": [
+      6,
+      6,
+      0
+     ],
      "attacco": [
       6,
       5,
@@ -17704,7 +17713,13 @@
       4,
       4,
       0
-     ]
+     ],
+     "pf": [
+      37,
+      "21-48",
+      0
+     ],
+     "pf_media": 34
     },
     "file": "Bestiario/mostri/underdark-dovil-runecaster-cr7.md",
     "provenienza": "trascritte",
@@ -17716,6 +17731,15 @@
    "letture": {
     "composizione": [
      [
+      {
+       "bab": 0.5,
+       "buoni": [
+        "vol"
+       ],
+       "dado": 4,
+       "n": 5,
+       "nome": "Wizard"
+      },
       {
        "bab": 0.5,
        "buoni": [
@@ -17735,7 +17759,7 @@
        "nome": "Fighter"
       }
      ],
-     false
+     true
     ],
     "dadi_di_pf": [],
     "dadi_vita": null,
@@ -17765,7 +17789,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2242,
+    "senza_note": 2251,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Underdark dovil runecaster deep diviner cr7.htm",
@@ -17786,7 +17810,20 @@
      "init": 4
     },
     "template_dichiarati": [],
-    "tetti_dai_ts": {},
+    "tetti_dai_ts": {
+     "Cos": [
+      2,
+      "ricavata da Temp +5 (base +3)"
+     ],
+     "Des": [
+      2,
+      "ricavata da Rifl +3 (base +1)"
+     ],
+     "Sag": [
+      0,
+      "ricavata da Vol +6 (base +6)"
+     ]
+    },
     "vincoli": {
      "cos_da_pf": null,
      "des_da_iniziativa": [
@@ -17815,8 +17852,17 @@
      "Sag": 10
     },
     "bab": 3,
-    "composizione_nota": false,
+    "composizione_nota": true,
     "gruppi": [
+     {
+      "bab": 0.5,
+      "buoni": [
+       "vol"
+      ],
+      "dado": 4,
+      "n": 5,
+      "nome": "Wizard"
+     },
      {
       "bab": 0.5,
       "buoni": [
@@ -17841,7 +17887,7 @@
     "mischia": "spadone +1 a due mani +6 (2d6+2/19-20)",
     "pf": 37,
     "provenienza": "trascritte",
-    "tipo": "Medium humanoid (dwarf, hill), Diviner 5 / Deep Diviner 1 / Fighter 1, N",
+    "tipo": "Medium humanoid (dwarf, hill), Wizard 5 (Diviner) / Deep Diviner 1 / Fighter 1, N",
     "ts": [
      5,
      3,
@@ -18458,7 +18504,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6035,
+    "senza_note": 4356,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -18702,7 +18748,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5824,
+    "senza_note": 4632,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -18940,7 +18986,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6645,
+    "senza_note": 5703,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -19167,7 +19213,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5574,
+    "senza_note": 5102,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -19412,7 +19458,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6644,
+    "senza_note": 5284,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/druido Avarthel cr9.htm",
@@ -19666,7 +19712,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5109,
+    "senza_note": 3906,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/00-underdark-grr6-Bothor-Malvur.pcg",
@@ -19930,7 +19976,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4306,
+    "senza_note": 3432,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/regolari/cavalcatura martello di moradin ariete.htm",
@@ -20172,7 +20218,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5014,
+    "senza_note": 4573,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -20416,7 +20462,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5894,
+    "senza_note": 5457,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
@@ -20682,7 +20728,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4731,
+    "senza_note": 3843,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Jorr Natherson 8liv.htm",
@@ -20945,7 +20991,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5197,
+    "senza_note": 4176,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Lómyn redTongue bard 8.pcg",
@@ -21208,7 +21254,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 7647,
+    "senza_note": 6218,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/nano Morlin Coalhewer cr12.htm",
@@ -21481,7 +21527,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6173,
+    "senza_note": 5190,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Rurik Gorunn martello di moradin 10 liv.htm",
@@ -21697,7 +21743,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5879,
+    "senza_note": 5384,
     "sestine_citate": [],
     "taglia": -2,
     "talenti": {
@@ -21930,7 +21976,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 9270,
+    "senza_note": 8613,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -22174,7 +22220,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 6974,
+    "senza_note": 5546,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {
@@ -22407,7 +22453,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 8600,
+    "senza_note": 7202,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {
@@ -22639,7 +22685,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 4401,
+    "senza_note": 3312,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -22863,7 +22909,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 13117,
+    "senza_note": 11712,
     "sestine_citate": [],
     "taglia": -2,
     "talenti": {
@@ -23089,7 +23135,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 6427,
+    "senza_note": 4566,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -23333,7 +23379,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6308,
+    "senza_note": 5618,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
@@ -23581,7 +23627,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6874,
+    "senza_note": 5682,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -23849,7 +23895,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 11057,
+    "senza_note": 7300,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -24114,7 +24160,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6079,
+    "senza_note": 4313,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Epic_fight_dwarf_duergar.txt",
@@ -24412,7 +24458,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5912,
+    "senza_note": 4497,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Epic_fight_dwarf_duergar.txt",
@@ -24717,7 +24763,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 6109,
+    "senza_note": 5608,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Arbitrax Drago Rosso.htm",
@@ -24969,7 +25015,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6228,
+    "senza_note": 4932,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -25228,7 +25274,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 4712,
+    "senza_note": 3933,
     "sestine_citate": [
      [
       "pregen-pcgen/00_cr10_guardiano_delle_rovine_prima della cattedrale_SRD_Bebilith - D&D Wiki.htm",
@@ -25450,7 +25496,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5816,
+    "senza_note": 4461,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
@@ -25669,7 +25715,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5557,
+    "senza_note": 4319,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Draxoksus hobgoblin shamano draconico mezzo-immondo cr7.htm",
@@ -25913,7 +25959,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6311,
+    "senza_note": 5409,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -26175,7 +26221,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 4869,
+    "senza_note": 4059,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/signore dei Dragoni Koth.htm",
@@ -26454,7 +26500,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 8855,
+    "senza_note": 8209,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {
@@ -26739,7 +26785,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5109,
+    "senza_note": 3820,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Minotaur karkilan cr5.htm",
@@ -27012,7 +27058,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 13103,
+    "senza_note": 10324,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Ozzyrandion green 8 liv.htm",
@@ -27273,7 +27319,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 3826,
+    "senza_note": 2994,
     "sestine_citate": [
      [
       "pregen-pcgen/Phantom Fungus d20srd.org.html",
@@ -27518,7 +27564,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4975,
+    "senza_note": 4205,
     "sestine_citate": [
      [
       "pregen-pcgen/00_cr11_retriever_ordinato_dai_chierici_di_abbator_ri_prendere_eagis_fangDemon __ d20srd.org.htm",
@@ -27873,7 +27919,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 8208,
+    "senza_note": 7612,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -28114,7 +28160,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 7440,
+    "senza_note": 6910,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -28349,7 +28395,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6568,
+    "senza_note": 6370,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -43138,7 +43184,7 @@
     "manca": [],
     "nome": "xorn-anziano-fauci-di-diamante-cr12",
     "scudo": 0,
-    "taglia": "grande",
+    "taglia": "medium",
     "tipo": "elemental"
    },
    "manca": [
@@ -43217,7 +43263,7 @@
    "blocco": null,
    "conti": [
     "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 3 da DV/4 → For 17, Cos 15, Des 13",
-    "pf: 12d8 media 54.0 + Cos +2×13 = 80",
+    "pf: 12d8 media 54.0 + Cos +2×12 = 78",
     "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +10, Rifl +5, Vol +9"
    ],
    "lettura": {
@@ -43233,13 +43279,13 @@
       12
      ]
     ],
-    "dado": 8,
-    "dv": 1,
+    "dado": null,
+    "dv": null,
     "elite": true,
     "gs": 14,
     "manca": [],
     "nome": "Dana_Forgiapietra",
-    "scudo": 2,
+    "scudo": 0,
     "taglia": "medium",
     "tipo": null
    },
@@ -43248,20 +43294,14 @@
    ]
   },
   "Bestiario/png/Dara_Occhiolesto.md": {
-   "blocco": "```statblocco\ngs: 12\nca: 14\npf: 96\nts: Temp +9, Rifl +7, Vol +3\nfonte: derivato-SRD — caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 5 da DV/4 → For 18, Cos 16, Des 13 · pf: 8d8 media 36.0 + Cos +3×20 = 96 · TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +9, Rifl +7, Vol +3 · CA: 10 + taglia +0 + Des +1 + armatura +3 = 14 · collaudo GS 12 [PF1e Tab. 1–1]: atteso CA 27, pf 160 → -13 CA, -64 pf ⚠ FUORI BERSAGLIO per GS 12: la tabella attende CA 27 e pf 160 (-13 / -64)\n```",
+   "blocco": null,
    "conti": [
-    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 5 da DV/4 → For 18, Cos 16, Des 13",
-    "pf: 8d8 media 36.0 + Cos +3×20 = 96",
-    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +9, Rifl +7, Vol +3",
-    "CA: 10 + taglia +0 + Des +1 + armatura +3 = 14",
-    "collaudo GS 12 [PF1e Tab. 1–1]: atteso CA 27, pf 160 → -13 CA, -64 pf ⚠ FUORI BERSAGLIO per GS 12: la tabella attende CA 27 e pf 160 (-13 / -64)"
+    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 2 da DV/4 → For 16, Cos 15, Des 13",
+    "pf: 8d8 media 36.0 + Cos +2×8 = 52",
+    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +8, Rifl +7, Vol +3"
    ],
-   "derivati": [],
    "lettura": {
-    "armatura": [
-     3,
-     5
-    ],
+    "armatura": null,
     "base_ts": {
      "rifl": 6,
      "temp": 6,
@@ -43273,8 +43313,8 @@
       8
      ]
     ],
-    "dado": 8,
-    "dv": 12,
+    "dado": null,
+    "dv": null,
     "elite": true,
     "gs": 12,
     "manca": [],
@@ -43283,15 +43323,16 @@
     "taglia": "medium",
     "tipo": null
    },
-   "manca": [],
-   "scrivibile": false
+   "manca": [
+    "ca (nessuna armatura nominata e nessuna armatura naturale dalla taglia: il numero sarebbe inventato)"
+   ]
   },
   "Bestiario/png/Harbek_Runaforte.md": {
    "blocco": null,
    "conti": [
-    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 5 da DV/4 → For 18, Cos 16, Des 13",
-    "pf: 9d8 media 40.5 + Cos +3×21 = 103",
-    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +9, Rifl +4, Vol +7"
+    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 2 da DV/4 → For 16, Cos 15, Des 13",
+    "pf: 9d8 media 40.5 + Cos +2×9 = 58",
+    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +8, Rifl +4, Vol +7"
    ],
    "lettura": {
     "armatura": null,
@@ -43306,8 +43347,8 @@
       9
      ]
     ],
-    "dado": 8,
-    "dv": 12,
+    "dado": null,
+    "dv": null,
     "elite": true,
     "gs": 12,
     "manca": [],
@@ -43404,9 +43445,9 @@
   "Bestiario/png/Nala_Cantapietre.md": {
    "blocco": null,
    "conti": [
-    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 5 da DV/4 → For 18, Cos 16, Des 13",
-    "pf: 8d6 media 28.0 + Cos +3×20 = 88",
-    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +5, Rifl +7, Vol +7"
+    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 2 da DV/4 → For 16, Cos 15, Des 13",
+    "pf: 8d6 media 28.0 + Cos +2×8 = 44",
+    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +4, Rifl +7, Vol +7"
    ],
    "lettura": {
     "armatura": null,
@@ -43421,8 +43462,8 @@
       8
      ]
     ],
-    "dado": 6,
-    "dv": 12,
+    "dado": null,
+    "dv": null,
     "elite": true,
     "gs": 12,
     "manca": [],
@@ -43436,16 +43477,11 @@
    ]
   },
   "Bestiario/png/Orion_Pelleorsa.md": {
-   "blocco": "```statblocco\ngs: 14\nca: 12\npf: 91\nts: Temp +11, Rifl +5, Vol +10\nfonte: derivato-SRD — caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 3 da DV/4 → For 17, Cos 15, Des 13 · pf: 14d8 media 63.0 + Cos +2×14 = 91 · TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +11, Rifl +5, Vol +10 · CA: 10 + taglia -1 + Des +1 + naturale +2 (grande) = 12 · collaudo GS 14 [PF1e Tab. 1–1]: atteso CA 29, pf 200 → -17 CA, -109 pf ⚠ FUORI BERSAGLIO per GS 14: la tabella attende CA 29 e pf 200 (-17 / -109)\n```",
+   "blocco": null,
    "conti": [
     "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 3 da DV/4 → For 17, Cos 15, Des 13",
     "pf: 14d8 media 63.0 + Cos +2×14 = 91",
-    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +11, Rifl +5, Vol +10",
-    "CA: 10 + taglia -1 + Des +1 + naturale +2 (grande) = 12",
-    "collaudo GS 14 [PF1e Tab. 1–1]: atteso CA 29, pf 200 → -17 CA, -109 pf ⚠ FUORI BERSAGLIO per GS 14: la tabella attende CA 29 e pf 200 (-17 / -109)"
-   ],
-   "derivati": [
-    "ts"
+    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +11, Rifl +5, Vol +10"
    ],
    "lettura": {
     "armatura": null,
@@ -43467,11 +43503,12 @@
     "manca": [],
     "nome": "Orion_Pelleorsa",
     "scudo": 0,
-    "taglia": "grande",
-    "tipo": "animal"
+    "taglia": "medium",
+    "tipo": "dragon"
    },
-   "manca": [],
-   "scrivibile": true
+   "manca": [
+    "ca (nessuna armatura nominata e nessuna armatura naturale dalla taglia: il numero sarebbe inventato)"
+   ]
   },
   "Bestiario/png/Ragnhild_Mantoferro.md": {
    "blocco": null,
@@ -43520,7 +43557,7 @@
     "gs": 16,
     "manca": [],
     "nome": "Re_Thorek_Hammerfist",
-    "scudo": 2,
+    "scudo": 0,
     "taglia": "medium",
     "tipo": null
    },
@@ -43529,37 +43566,25 @@
    ]
   },
   "Bestiario/png/Signore_Ventolesto.md": {
-   "blocco": "```statblocco\ngs: 8\nca: 12\npf: 75\nts: Temp +9, Rifl +4, Vol +4\nfonte: derivato-SRD — caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 2 da DV/4 → For 16, Cos 15, Des 13 · pf: 10d10 media 55.0 + Cos +2×10 = 75 · TS: tipo «giant», TS buoni ('temp',) → Temp +9, Rifl +4, Vol +4 · CA: 10 + taglia -1 + Des +1 + naturale +2 (grande) = 12 · collaudo GS 8 [PF1e Tab. 1–1]: atteso CA 21, pf 100 → -9 CA, -25 pf ⚠ FUORI BERSAGLIO per GS 8: la tabella attende CA 21 e pf 100 (-9 / -25)\n```",
-   "conti": [
-    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 2 da DV/4 → For 16, Cos 15, Des 13",
-    "pf: 10d10 media 55.0 + Cos +2×10 = 75",
-    "TS: tipo «giant», TS buoni ('temp',) → Temp +9, Rifl +4, Vol +4",
-    "CA: 10 + taglia -1 + Des +1 + naturale +2 (grande) = 12",
-    "collaudo GS 8 [PF1e Tab. 1–1]: atteso CA 21, pf 100 → -9 CA, -25 pf ⚠ FUORI BERSAGLIO per GS 8: la tabella attende CA 21 e pf 100 (-9 / -25)"
-   ],
-   "derivati": [
-    "ts"
-   ],
+   "blocco": null,
+   "conti": [],
    "lettura": {
     "armatura": null,
-    "base_ts": {
-     "rifl": 3,
-     "temp": 7,
-     "vol": 3
-    },
+    "base_ts": {},
     "classi": [],
-    "dado": 10,
-    "dv": 10,
+    "dado": null,
+    "dv": null,
     "elite": true,
     "gs": 8,
     "manca": [],
     "nome": "Signore_Ventolesto",
     "scudo": 0,
-    "taglia": "grande",
+    "taglia": "medium",
     "tipo": "giant"
    },
-   "manca": [],
-   "scrivibile": true
+   "manca": [
+    "DV o livelli di classe"
+   ]
   },
   "Bestiario/png/Therysol/therysol-tiefling-mezzodrago-cr9.md": {
    "blocco": null,
@@ -44234,21 +44259,13 @@
   },
   "Bestiario/villain/Gorthak_il_Trifronte.md": {
    "blocco": null,
-   "conti": [
-    "caratteristiche: matrice elite (15, 14, 13, 12, 10, 8) + 3 da DV/4 → For 17, Cos 15, Des 13",
-    "pf: 15d8 media 67.5 + Cos +2×15 = 97",
-    "TS: tipo «dragon», TS buoni ('temp', 'rifl', 'vol') → Temp +11, Rifl +10, Vol +10"
-   ],
+   "conti": [],
    "lettura": {
     "armatura": null,
-    "base_ts": {
-     "rifl": 9,
-     "temp": 9,
-     "vol": 9
-    },
+    "base_ts": {},
     "classi": [],
-    "dado": 8,
-    "dv": 15,
+    "dado": null,
+    "dv": null,
     "elite": true,
     "gs": 12,
     "manca": [],
@@ -44258,7 +44275,7 @@
     "tipo": "dragon"
    },
    "manca": [
-    "ca (nessuna armatura nominata e nessuna armatura naturale dalla taglia: il numero sarebbe inventato)"
+    "DV o livelli di classe"
    ]
   },
   "Bestiario/villain/Il_Collezionista_Rakshasa/il-collezionista-rakshasa-cr18.md": {
@@ -44720,19 +44737,24 @@
    "blocco": null,
    "conti": [
     "caratteristiche: matrice standard (13, 12, 11, 10, 9, 8) + 3 da DV/4 → For 15, Cos 13, Des 11",
-    "pf: 14d4 media 35.0 + Cos +1×14 = 49",
-    "TS: tipo «dragon», TS buoni ('temp', 'rifl', 'vol') → Temp +10, Rifl +9, Vol +9"
+    "pf: 14d12 media 91.0 + Cos +1×14 = 105",
+    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +10, Rifl +4, Vol +4"
    ],
    "lettura": {
     "armatura": null,
     "base_ts": {
-     "rifl": 9,
+     "rifl": 4,
      "temp": 9,
-     "vol": 9
+     "vol": 4
     },
-    "classi": [],
-    "dado": 4,
-    "dv": 14,
+    "classi": [
+     [
+      "barbaro",
+      14
+     ]
+    ],
+    "dado": null,
+    "dv": null,
     "elite": false,
     "gs": 14,
     "manca": [],
@@ -44801,22 +44823,14 @@
    ]
   },
   "Bestiario/villain/zog-tar-deatheye-cr15.md": {
-   "blocco": "```statblocco\ngs: 15\nca: 18\npf: 111\nts: Temp +12, Rifl +4, Vol +4\nfonte: derivato-SRD — caratteristiche: matrice standard (13, 12, 11, 10, 9, 8) + 3 da DV/4 → For 15, Cos 13, Des 11 · pf: 14d12 + 1d10 media 96.5 + Cos +1×15 = 111 · TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +12, Rifl +4, Vol +4 · CA: 10 + taglia +0 + Des +0 + armatura +8 = 18 · collaudo GS 15 [PF1e Tab. 1–1]: atteso CA 30, pf 220 → -12 CA, -109 pf ⚠ FUORI BERSAGLIO per GS 15: la tabella attende CA 30 e pf 220 (-12 / -109)\n```",
+   "blocco": null,
    "conti": [
     "caratteristiche: matrice standard (13, 12, 11, 10, 9, 8) + 3 da DV/4 → For 15, Cos 13, Des 11",
     "pf: 14d12 + 1d10 media 96.5 + Cos +1×15 = 111",
-    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +12, Rifl +4, Vol +4",
-    "CA: 10 + taglia +0 + Des +0 + armatura +8 = 18",
-    "collaudo GS 15 [PF1e Tab. 1–1]: atteso CA 30, pf 220 → -12 CA, -109 pf ⚠ FUORI BERSAGLIO per GS 15: la tabella attende CA 30 e pf 220 (-12 / -109)"
-   ],
-   "derivati": [
-    "ts"
+    "TS: somma dei TS base di ogni classe (SRD: multiclasse si sommano) → Temp +12, Rifl +4, Vol +4"
    ],
    "lettura": {
-    "armatura": [
-     8,
-     1
-    ],
+    "armatura": null,
     "base_ts": {
      "rifl": 4,
      "temp": 11,
@@ -44842,21 +44856,22 @@
     "taglia": "medium",
     "tipo": null
    },
-   "manca": [],
-   "scrivibile": true
+   "manca": [
+    "ca (nessuna armatura nominata e nessuna armatura naturale dalla taglia: il numero sarebbe inventato)"
+   ]
   }
  },
  "gate": {
   "conformita_controlla_pf_dado": [],
   "conformita_proponi_pf_dado": [],
   "conformita_riepilogo": {
-   "come_la_fonte": 1,
+   "come_la_fonte": 0,
    "da_correggere": 0,
    "decisioni_aperte": 0,
    "del_generatore": 0,
    "spiegati_da_template": 0,
    "statblocchi": 121,
-   "tornano": 119,
+   "tornano": 120,
    "verificabili": 120
   },
   "genera_attributi_controlla": [],
@@ -45164,23 +45179,10 @@
     "scritta": "attributi: For 24 Des 14 Cos 18 Int 10 Sag 14 Car 12"
    },
    {
-    "file": "Bestiario/mostri/myconid-guard-cr4.md",
-    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`. ⚠ Cos 18 ricavata da pf 68 su 8 DV: la fonte dice 16, lo statblocco è stato adattato e vince lo statblocco ⚠ For 22 ricavata da BAB e lotta: la fonte dice 18, lo statblocco è stato adattato e vince lo statblocco",
-    "note": [
-     "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome",
-     "⚠ Cos 18 ricavata da pf 68 su 8 DV: la fonte dice 16, lo statblocco è stato adattato e vince lo statblocco",
-     "⚠ For 22 ricavata da BAB e lotta: la fonte dice 18, lo statblocco è stato adattato e vince lo statblocco"
-    ],
-    "riga": "attributi: For 22 Des 12 Cos 18 Int 10 Sag 14 Car 12",
-    "scritta": "attributi: For 22 Des 12 Cos 18 Int 10 Sag 14 Car 12"
-   },
-   {
     "file": "Bestiario/mostri/myconid-sovereign-cr7.md",
-    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`. ⚠ Cos al più 17 ricavata da Temp +14 (base +11), ma 18 viene da un dato più forte: si tiene, da verificare. ⚠ Sag al più 15 ricavata da Vol +8 (base +6), ma 16 viene da un dato più forte: si tiene, da verificare.",
+    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`.",
     "note": [
-     "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome",
-     "⚠ Cos al più 17 ricavata da Temp +14 (base +11), ma 18 viene da un dato più forte: si tiene, da verificare.",
-     "⚠ Sag al più 15 ricavata da Vol +8 (base +6), ma 16 viene da un dato più forte: si tiene, da verificare."
+     "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome"
     ],
     "riga": "attributi: For 26 Des 10 Cos 18 Int 14 Sag 16 Car 16",
     "scritta": "attributi: For 26 Des 10 Cos 18 Int 14 Sag 16 Car 16"
@@ -45608,25 +45610,6 @@
       }
      ],
      [
-      "myconid-guard-cr4.md",
-      {
-       "Car": 12,
-       "Cos": 16,
-       "Des": 12,
-       "For": 18,
-       "Int": 10,
-       "Sag": 14
-      },
-      {
-       "Car": 10,
-       "Cos": 18,
-       "Des": 12,
-       "For": 22,
-       "Int": 9,
-       "Sag": 12
-      }
-     ],
-     [
       "myconid-sovereign-cr7.md",
       {
        "Car": 16,
@@ -45742,17 +45725,17 @@
      ]
     ],
     "entro_1_mod": 0.88,
-    "file": 19,
+    "file": 18,
     "insieme": "fonti",
-    "mae": 1.17,
-    "mae_mod": 0.52,
+    "mae": 1.13,
+    "mae_mod": 0.49,
     "per_caratteristica": {
-     "Car": 1.63,
-     "Cos": 0.89,
-     "Des": 0.32,
-     "For": 0.84,
-     "Int": 2.11,
-     "Sag": 1.21
+     "Car": 1.61,
+     "Cos": 0.83,
+     "Des": 0.33,
+     "For": 0.67,
+     "Int": 2.17,
+     "Sag": 1.17
     }
    },
    "schede": {

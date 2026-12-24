@@ -175,6 +175,20 @@ OPZIONALI = (
          "presentazione e non canone. Le tessere degli oggetti si fanno una "
          "volta e si committano: senza Blender il tema texture le legge lo "
          "stesso, e dove mancano restano i glifi."),
+    _opz("docker", "l'editor Homebrewery in container (`dm.py hype docker` e `docker-stop`, "
+                   "ADR-0004), con Docker Compose",
+         "  Linux          https://docs.docker.com/engine/install/\n"
+         "  Windows/macOS  https://docs.docker.com/desktop/",
+         "resta la via nativa (`dm.py hype setup` e `start`, con Node e MongoDB); "
+         "recap, handout e booklet non lo usano."),
+    _opz("node", "l'editor Homebrewery in installazione nativa (`dm.py hype setup` e `start`), "
+                 "Node 16 o superiore",
+         "  https://nodejs.org/en/",
+         "resta la via Docker (`dm.py hype docker`); senza nessuna delle due il "
+         "`.hb.md` si incolla nel sito di Homebrewery."),
+    _opz("npm", "installare e avviare l'editor Homebrewery nativo (`dm.py hype setup` e `start`)",
+         "  arriva con Node: https://nodejs.org/en/",
+         "come per `node`: la via Docker non lo chiede."),
     _opz("distrobox", "il container di ComfyUI con la GPU dell'host "
                       "(`scripts/comfyui-local/`, `ambiente.py installa --con comfyui`)",
          "  Debian/Ubuntu  sudo apt install distrobox podman\n"
@@ -270,6 +284,16 @@ LIBRERIE = (
         ripiego="nessuno: `misura_resa.py` esce con 2 e la CI lo installa. Le mappe "
                 "si disegnano e si renderizzano senza.",
     ),
+    # R-288 (ADR-0186): fissata in requirements-dev.txt (canale testing, ADR-0099).
+    Libreria(
+        nome="opencv-python-headless", modulo="cv2",
+        a_cosa_serve="i passi sulla CPU delle mappe dipinte (`mappa_dipinta.py`): "
+                     "colore, CLAHE, Canny, unione dei muri",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="`dm.py mappa-dipinta piano` e `pittura` funzionano; `prepara`, `cpu` e "
+                "`misure` escono con 3 e dicono cosa installare.",
+    ),
     # ADR-0154: le metriche dell'instradamento (F1, kappa, baseline) sono di
     # scikit-learn, fissata in requirements-dev.txt (canale testing, ADR-0099).
     Libreria(
@@ -281,6 +305,29 @@ LIBRERIE = (
         obbligatoria=False,
         ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
                 "non misurano senza; l'hook dei prompt gira lo stesso.",
+    ),
+    # R-302 (ADR-0192): il manifest dei tool si valida contro lo schema con jsonschema,
+    # in requirements.txt e quindi nel bundle offline, con le sue quattro dipendenze.
+    Libreria(
+        nome="jsonschema", modulo="jsonschema",
+        a_cosa_serve="la validazione contro gli schemi di `scripts/tools.manifest.json` "
+                     "(`tools_manifest.py --check`) e del frontmatter delle skill "
+                     "(`validate_skills.py`, solo avviso finché la libreria è in testing)",
+        installa="  pip install -r requirements.txt",
+        obbligatoria=False,
+        ripiego="`tools_manifest.py --check` esce con 2 senza; `validate_skills.py` avvisa e "
+                "salta il confronto con lo schema. La CI la installa da requirements.txt.",
+    ),
+    # R-305 (ADR-0192): il server MCP con l'SDK ufficiale, accanto a quello a mano,
+    # canale testing (ADR-0099), fissata in requirements-mcp-sdk.txt.
+    Libreria(
+        nome="mcp", modulo="mcp",
+        a_cosa_serve="il server MCP con l'SDK ufficiale (`mcp_server_sdk.py`) e la sua misura "
+                     "contro quello a mano (`misura_mcp_sdk.py`)",
+        installa="  pip install -r requirements-mcp-sdk.txt",
+        obbligatoria=False,
+        ripiego="il server a mano `mcp_server.py`, stable e senza dipendenze: "
+                "`mcp_server_sdk.py` esce con 2 senza l'SDK.",
     ),
     # R-139 (ADR-0180): il modo completo di `piano_ripresa.py --colloca`, canale
     # unstable (ADR-0099), versioni fissate in requirements-completo.txt.
@@ -422,8 +469,9 @@ CATENE = {
     "mappe PNG": ("chromium",),
     "collaudo mappe": ("tcod", "scipy"),
     "misura della resa": ("scikit-image", "chromium"),
+    "mappe dipinte (passi CPU)": ("opencv-python-headless", "scikit-image"),
     "recap in PDF": ("pandoc", "xelatex"),
-    "skill per gli agenti": ("pyyaml",),
+    "skill per gli agenti": ("pyyaml", "jsonschema"),
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
     "coerenza fra scene e archi": ("pyyaml",),
     "sintassi della prosa": ("spacy",),
@@ -530,6 +578,9 @@ CANALI = {
     "tcod": ("stable", None, "collaudo delle mappe"),
     "numpy": ("stable", None, "collaudo delle mappe"),
     "scipy": ("stable", None, "collaudo delle mappe"),
+    "opencv-python-headless": ("testing", "2026-12-21", "passi CPU delle mappe dipinte (R-288, ADR-0186), ==5.1.0.95"),
+    "jsonschema": ("testing", "2026-12-21", "validazione contro schema del manifest dei tool (R-302, ADR-0192) e del frontmatter delle skill (R-307); porta rpds-py compilata"),
+    "mcp": ("testing", "2026-12-21", "SDK ufficiale del server MCP accanto a quello a mano (R-305, ADR-0192), non bloccante"),
     "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
     "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),
     "fonttools": ("stable", None, "font delle mappe"),

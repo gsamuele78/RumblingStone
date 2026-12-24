@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 185,
+  "tool_count": 201,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -430,7 +430,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome del pacchetto (default: dal nome dello zip)."
+          "desc": "Nome del pacchetto (default: dal nome dello zip).",
+          "nome": true
         }
       ],
       "inputs": [
@@ -647,10 +648,10 @@
         "notes": "commit di Noto fissato"
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": true,
-        "notes": "solo senza --check: raw.githubusercontent.com"
+        "notes": "solo senza --check: raw.githubusercontent.com Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive scripts/emoji-noto/indice.json; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -939,7 +940,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "solo senza --check, --rendi, --elenca-quaternius e --misura-stile: api.polyhaven.com, dl.polyhaven.org"
+        "notes": "solo senza --check, --rendi, --elenca-quaternius e --misura-stile: api.polyhaven.com, dl.polyhaven.org. Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_vietati": [
+          "--blender"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1121,7 +1125,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1208,7 +1215,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": "scripts/schemas/tactical_map.schema.json",
@@ -1356,7 +1366,13 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json",
+          "--svg",
+          "--estrai",
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1473,7 +1489,15 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--inkscape",
+          "--browser"
+        ],
+        "notes": "Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1579,7 +1603,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1675,7 +1702,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1784,7 +1814,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o",
+          "--json-report"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1866,7 +1900,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1876,6 +1913,230 @@
       "docs": [
         "scripts/README-automation.md",
         "plans/RICERCA-GENERATORI-MAPPE-QUALITA-RHOD.md"
+      ]
+    },
+    {
+      "id": "mappa_dipinta",
+      "path": "scripts/mappa_dipinta.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/mappa_dipinta.py [--parametri F] (piano | prepara --pianta PNG --uscita DIR | pittura [--kernel v3|v5] [--lancia] [--registro F] | cpu --dettaglio PNG --colore PNG [--muri PNG] [--contratto JSON] --uscita DIR [--stile S] | misure --pittura PNG [--contratto JSON] [--pagine-ap DIR] [--controllo])",
+      "summary": "La pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
+      "use_case": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»",
+      "stability": "internal",
+      "stdlib_only": false,
+      "external_bins": [
+        "kaggle"
+      ],
+      "external_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "optional_deps": [
+        "opencv-python-headless",
+        "scikit-image"
+      ],
+      "args": [
+        {
+          "name": "--parametri",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "PARAMETRI-P4.json (predefinito: quello di plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18)."
+        },
+        {
+          "name": "--pianta",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "prepara: PNG del render a pianta, fuori dal repo."
+        },
+        {
+          "name": "--uscita",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "prepara e cpu: cartella delle immagini prodotte (fuori dal repo)."
+        },
+        {
+          "name": "--kernel",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "v3",
+            "v5"
+          ],
+          "repeatable": false,
+          "desc": "pittura: v3 o v5; senza, stampa i comandi di tutti e due."
+        },
+        {
+          "name": "--lancia",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pittura: registro dei lanci (predefinito quello di kaggle_attesa.py)."
+        },
+        {
+          "name": "--dettaglio",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura v5, da cui viene la luminosità."
+        },
+        {
+          "name": "--colore",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura v3, da cui vengono il colore e, senza --muri, le celle muro."
+        },
+        {
+          "name": "--muri",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura da cui prendere le celle muro."
+        },
+        {
+          "name": "--contratto",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu e misure: contratto JSON della mappa (predefinito: Stanza della Corona)."
+        },
+        {
+          "name": "--stile",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "marcata",
+            "ciano",
+            "ap"
+          ],
+          "repeatable": false,
+          "desc": "cpu: stile della griglia."
+        },
+        {
+          "name": "--pittura",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: la sola scacchiera senza margini (3-contrasto.png)."
+        },
+        {
+          "name": "--pagine-ap",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: cartella dei ritagli PNG delle pagine AP, che stanno solo in /mnt; se mancano il passo si salta."
+        },
+        {
+          "name": "--controllo",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: anche il controllo negativo del gate (oggetti spostati: deve bocciare)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/PARAMETRI-P4.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-STANZA-DELLA-CORONA.json",
+          "kind": "json",
+          "required": false,
+          "schema": "scripts/schemas/tactical_map.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<--uscita>/*.png",
+          "kind": "png",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        },
+        {
+          "path": "/mnt/project-files/consumi/kaggle-attesa.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "regola delle 4 ore non rispettata con --lancia, push fallito, gate sugli oggetti non superato, Canny diverso da quello dei kernel",
+        "2": "uso errato o file mancante",
+        "3": "manca una libreria facoltativa (il messaggio dice quale)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "i passi sulla CPU sono deterministici a parità di versione di OpenCV; la pittura su Kaggle non è qui"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true,
+        "mcp_vietati": [
+          "--lancia"
+        ],
+        "notes": "--lancia spinge un kernel su Kaggle: si lancia dalla shell",
+        "mcp_scrittura": [
+          "--uscita",
+          "--registro"
+        ]
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/mappa_dipinta.py piano",
+      "tests": [
+        "scripts/tests/test_mappa_dipinta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPA-DIPINTA.md",
+        "plans/adr/ADR-0186-la-mappa-si-dipinge-dalla-pianta-e-la-griglia-si-disegna-dal-json.md",
+        "skills/rumblingstone-mapmaking/references/hero-map-comfyui.md"
       ]
     },
     {
@@ -2045,7 +2306,13 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna",
+          "-o",
+          "--celle",
+          "--registra"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2126,7 +2393,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "al primo uso piq scarica i pesi da GitHub"
+        "notes": "al primo uso piq scarica i pesi da GitHub",
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true
     },
@@ -2237,7 +2507,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2419,7 +2692,14 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--blender"
+        ],
+        "notes": "Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true
     },
@@ -2538,7 +2818,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2701,7 +2984,7 @@
       "exit_codes": {
         "0": "rapporto prodotto, anche con rilievi",
         "1": "rilievi non dichiarati con --strict",
-        "2": "errore d'uso, dati o master illeggibili"
+        "2": "errore d'uso; dati, master o contratti illeggibili o malformati; --json non scrivibile"
       },
       "determinism": {
         "deterministic": true,
@@ -2712,7 +2995,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Sola lettura; scrive solo il JSON di --json."
+        "notes": "Sola lettura; scrive solo il JSON di --json.",
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2723,6 +3009,103 @@
       ],
       "docs": [
         "plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md"
+      ]
+    },
+    {
+      "id": "stato_scena",
+      "path": "scripts/stato_scena.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/stato_scena.py STATO.json",
+      "summary": "Controlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+      "use_case": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [],
+      "external_deps": [
+        "jsonschema",
+        "pillow"
+      ],
+      "args": [
+        {
+          "name": "stati",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "File di stato di scena (JSON)."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla gli esempi di scripts/schemas/esempi/."
+        },
+        {
+          "name": "--immagine",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Boccia un'immagine con celle non quadrate oltre il 2%."
+        },
+        {
+          "name": "--vista",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Due id di token: dice se la linea di vista è libera (un solo stato)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "scripts/schemas/esempi/stato_scena.json",
+          "kind": "json",
+          "required": true,
+          "schema": "scripts/schemas/stato_scena.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "nessun errore",
+        "1": "almeno un errore",
+        "2": "un file non si legge o uso errato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Aritmetica intera sulla griglia."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": "scripts/schemas/stato_scena.schema.json",
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/stato_scena.py --check",
+      "tests": [
+        "scripts/tests/test_stato_scena.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-MAPPE.md"
       ]
     },
     {
@@ -2806,6 +3189,106 @@
       "tests": [],
       "docs": [
         "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "verifica_mappe",
+      "path": "scripts/verifica_mappe.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/verifica_mappe.py [FILE ...] [--json OUT]",
+      "summary": "La verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
+      "use_case": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_deps": [
+        "tcod",
+        "scipy"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "files",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura)."
+        },
+        {
+          "name": "--json",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scrive il rapporto in JSON (schema map_check/1)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "**/*.md",
+          "kind": "markdown",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "scripts/legend.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/sovrapposizione-372-1372.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false
+        },
+        {
+          "path": "<--json>",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "nessun rilievo bloccante",
+        "1": "almeno un rilievo bloccante",
+        "2": "errore d'uso, file illeggibile o con una griglia non letta, file passato a mano senza mappe, dipendenze mancanti, --json non scrivibile"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Stesso input, stesso rapporto al byte."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "mcp_scrittura": [
+          "--json"
+        ]
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/verifica_mappe.py --help",
+      "tests": [
+        "scripts/tests/test_verifica_mappe.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md"
       ]
     },
     {
@@ -2920,7 +3403,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "(ensure) nome gruppo la prima volta."
+          "desc": "(ensure) nome gruppo la prima volta.",
+          "nome": true
         }
       ],
       "inputs": [
@@ -2954,7 +3438,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "ensure puo' creare/cambiare branch git."
+        "notes": "ensure crea o cambia il ramo del gruppo, scrive campaign/group.yaml e committa: vuole il permesso di scrittura. status e guard leggono",
+        "mcp_scrittura": [
+          "ensure"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2962,6 +3449,156 @@
       "ci_smoke": "python scripts/campaign_branch.py --help",
       "tests": [
         "scripts/tests/test_campaign_branch.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "cerca_scheda",
+      "path": "scripts/cerca_scheda.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/cerca_scheda.py",
+      "summary": "Cerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+      "use_case": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--cerca",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Parole che il nome della scheda deve contenere, tutte."
+        },
+        {
+          "name": "--file",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Percorso della scheda da stampare, dentro Bestiario/."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "Bestiario/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok (anche senza esiti)",
+        "1": "scheda inesistente",
+        "2": "errore d'uso o percorso fuori da Bestiario/"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Legge file del repo, ordine stabile."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/cerca_scheda.py --cerca kul",
+      "tests": [
+        "scripts/tests/test_cerca_scheda.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "leggi_stato",
+      "path": "scripts/leggi_stato.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/leggi_stato.py",
+      "summary": "Stampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+      "use_case": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--sezione",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Numero della sezione (§N)."
+        },
+        {
+          "name": "--elenco",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa i titoli delle sezioni."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "campaign/state.md",
+          "kind": "markdown",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "sezione o file inesistente",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Legge file del repo, ordine stabile."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/leggi_stato.py --elenco",
+      "tests": [
+        "scripts/tests/test_leggi_stato.py"
       ],
       "docs": [
         "scripts/README-automation.md"
@@ -3038,10 +3675,10 @@
         "notes": "Aggregatore puro; nomi file e intestazioni includono la data corrente (timbro wall-clock)."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive artefatti generati sotto next/, non canone."
+        "notes": "Scrive artefatti generati sotto next/, non canone. Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea campaign/next/; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3112,7 +3749,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive solo i .md accanto ai .yaml."
+        "notes": "Scrive solo i .md accanto ai .yaml.",
+        "mcp_a_secco": [
+          "--check"
+        ]
       },
       "idempotent": true,
       "consumes_schema": "scripts/schemas/pg_scheda.schema.json",
@@ -3221,6 +3861,24 @@
       ],
       "args": [
         {
+          "name": "--domande",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive."
+        },
+        {
+          "name": "--risposte-json",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Le risposte come JSON inline (oggetto), in alternativa a --answers."
+        },
+        {
           "name": "--answers",
           "type": "path",
           "required": false,
@@ -3236,7 +3894,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome file esplicito sotto sessions/."
+          "desc": "Nome file esplicito sotto sessions/.",
+          "nome": true
         },
         {
           "name": "--no-commit",
@@ -3281,7 +3940,8 @@
       "exit_codes": {
         "0": "ok",
         "1": "errore (guardia branch / scrittura)",
-        "130": "interrotto dall'utente"
+        "130": "interrotto dall'utente",
+        "2": "uso: risposte non valide (JSON non oggetto, tipi sbagliati, date o number non accettati), --answers illeggibile o --out che non è un nome .md semplice"
       },
       "determinism": {
         "deterministic": true,
@@ -3335,7 +3995,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "File sessione (default: l'ultimo)."
+          "desc": "File sessione (default: l'ultimo).",
+          "nome": true
         },
         {
           "name": "--check",
@@ -3471,7 +4132,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Analizza solo questo file sotto sessions/."
+          "desc": "Analizza solo questo file sotto sessions/.",
+          "nome": true
         }
       ],
       "inputs": [
@@ -3562,10 +4224,10 @@
         "notes": ""
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": false,
-        "notes": "xp-ledger e' un file derivato, non canone editato a mano."
+        "notes": "xp-ledger e' un file derivato, non canone editato a mano. Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea campaign/pg/; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "sistema": {
@@ -3904,7 +4566,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3992,7 +4657,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o",
+          "--all",
+          "--serie"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4302,7 +4972,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--out",
+          "--forza",
+          "--fissa-seed"
+        ]
       },
       "idempotent": true
     },
@@ -4355,9 +5030,10 @@
         "notes": "Contenuto estratto alla lettera da state.md; l'header stampa la data di generazione (timbro wall-clock)."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive campaign/DM-DOSSIER.hb.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4473,7 +5149,14 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--browser"
+        ],
+        "notes": "Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_scrittura": [
+          "--outdir"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4709,7 +5392,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4749,7 +5435,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Veste dell'ultimo recap per-PG."
+          "desc": "Veste dell'ultimo recap per-PG.",
+          "nome": true
         },
         {
           "name": "--handout",
@@ -4758,7 +5445,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Tipo di handout da impaginare."
+          "desc": "Tipo di handout da impaginare.",
+          "nome": true
         },
         {
           "name": "--da",
@@ -4812,9 +5500,10 @@
         "notes": ""
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive campaign/recaps/homebrew/00-CRONOLOGIA.hb.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4885,7 +5574,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_a_secco": [
+          "--check"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5251,8 +5943,9 @@
         {
           "path": "**/*.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -5478,7 +6171,8 @@
       ],
       "outputs": [],
       "exit_codes": {
-        "0": "sempre: è una misura in prova"
+        "0": "misura eseguita (o nessun peggioramento con --check)",
+        "1": "peggioramento o registro mancante, solo con --check"
       },
       "determinism": {
         "deterministic": true,
@@ -5488,7 +6182,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi",
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5728,6 +6426,15 @@
           "desc": "Esce 1 se un booklet supera un suo tetto o non è registrato."
         },
         {
+          "name": "--costi",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check."
+        },
+        {
           "name": "--aggiorna",
           "type": "bool",
           "required": false,
@@ -5780,7 +6487,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5986,7 +6696,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6083,7 +6796,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6151,7 +6867,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Recap personale per un PG (blocchi ## Split suoi)."
+          "desc": "Recap personale per un PG (blocchi ## Split suoi).",
+          "nome": true
         }
       ],
       "inputs": [
@@ -6187,9 +6904,10 @@
         "notes": "Con --seed il corpo e' riproducibile; il nome file e l'header includono la data corrente."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea un file campaign/recaps/recap-AAAA-MM-GG.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6524,7 +7242,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6597,7 +7318,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -6939,7 +7663,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--apply"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -7228,7 +7955,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--in"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -7316,7 +8046,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -7514,7 +8247,8 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Deploya nelle dir utente ~/.<agent>/skills/ salvo --no-deploy."
+        "notes": "Deploya nelle dir utente ~/.<agent>/skills/ salvo --no-deploy. Copia le skill nella HOME dell'utente: non esce come tool MCP",
+        "system": true
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -7668,7 +8402,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--output"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -7748,7 +8485,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--output"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -7856,7 +8596,17 @@
           "type": "subcommand",
           "required": true,
           "default": null,
-          "choices": null,
+          "choices": [
+            "controlla",
+            "prepara",
+            "esito",
+            "valuta",
+            "esempi",
+            "impronta",
+            "esegui",
+            "registra",
+            "cricchetto"
+          ],
           "repeatable": false,
           "desc": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto"
         },
@@ -7871,7 +8621,7 @@
         },
         {
           "name": "--uscita",
-          "type": "str",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
@@ -7885,7 +8635,8 @@
           "default": null,
           "choices": null,
           "repeatable": true,
-          "desc": "Solo questa skill (prepara), ripetibile."
+          "desc": "Solo questa skill (prepara), ripetibile.",
+          "nome": true
         },
         {
           "name": "--seme",
@@ -7898,7 +8649,7 @@
         },
         {
           "name": "--piano",
-          "type": "str",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
@@ -7912,7 +8663,8 @@
           "default": "giudizi.json",
           "choices": null,
           "repeatable": false,
-          "desc": "File dei giudizi dentro --piano (esito)."
+          "desc": "File dei giudizi dentro --piano (esito).",
+          "nome": true
         },
         {
           "name": "--agenti",
@@ -7930,7 +8682,8 @@
           "default": null,
           "choices": null,
           "repeatable": true,
-          "desc": "Agente su cui lavorare (esempi, impronta, esegui, registra, cricchetto)."
+          "desc": "Agente su cui lavorare (esempi, impronta, esegui, registra, cricchetto).",
+          "nome": true
         },
         {
           "name": "--caso",
@@ -8038,26 +8791,30 @@
         {
           "path": "<uscita>/piano.json",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<piano>/ESITO.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": ".claude/agent-evals/ESITI.jsonl",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<uscita>/<caso>/ (risposta.md, trace.jsonl, files/, cli.txt)",
           "kind": "directory",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -8078,6 +8835,11 @@
         "mcp_vietati": [
           "esegui",
           "registra"
+        ],
+        "mcp_scrittura": [
+          "prepara",
+          "esito",
+          "--uscita"
         ]
       },
       "idempotent": true,
@@ -8266,7 +9028,8 @@
       "stdlib_only": false,
       "external_bins": [],
       "external_deps": [
-        "pyyaml"
+        "pyyaml",
+        "jsonschema"
       ],
       "args": [
         {
@@ -8293,7 +9056,7 @@
           "path": "skills/**/*.md",
           "kind": "markdown",
           "required": true,
-          "schema": null
+          "schema": "scripts/schemas/skill_frontmatter.schema.json"
         }
       ],
       "outputs": [
@@ -8546,7 +9309,8 @@
         "git_commit": false,
         "network": true,
         "writes_canon": false,
-        "notes": "Rete solo la prima volta (Maven Central); poi il server ascolta solo su 127.0.0.1."
+        "notes": "Scarica i jar da Maven Central in ~/.cache la prima volta, poi resta acceso finché non lo si ferma (ascolta solo su 127.0.0.1). Per questo non esce come tool MCP: si lancia dalla shell.",
+        "system": true
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -8666,13 +9430,17 @@
       "external_deps": [],
       "args": [
         {
-          "name": "corsa",
+          "name": "comando",
           "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "corsa",
+            "coppie",
+            "esito"
+          ],
           "repeatable": false,
-          "desc": "Genera i dieci casi contro il modello locale."
+          "desc": "corsa (modello locale) · coppie (foglio cieco) · esito FOGLIO"
         },
         {
           "name": "--url",
@@ -8699,7 +9467,8 @@
           "default": "locale",
           "choices": null,
           "repeatable": false,
-          "desc": "Nome della condizione: la cartella e' L-<etichetta>-<n>."
+          "desc": "Nome della condizione: la cartella e' L-<etichetta>-<n>.",
+          "nome": true
         },
         {
           "name": "--ripetizione",
@@ -8800,22 +9569,14 @@
           "desc": "Stampa le dimensioni dei prompt: nessuna rete, nessun file."
         },
         {
-          "name": "coppie",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Foglio alla cieca fra due corse, chiave a parte."
-        },
-        {
           "name": "--a",
           "type": "str",
           "required": false,
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Corsa di riferimento, es. B-con-1."
+          "desc": "Corsa di riferimento, es. B-con-1.",
+          "nome": true
         },
         {
           "name": "--b",
@@ -8824,7 +9585,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Corsa sfidante, es. L-gemma26moe-1."
+          "desc": "Corsa sfidante, es. L-gemma26moe-1.",
+          "nome": true
         },
         {
           "name": "-o",
@@ -8836,15 +9598,6 @@
           "desc": "Dove scrivere il foglio."
         },
         {
-          "name": "esito",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Legge il foglio compilato e la chiave."
-        },
-        {
           "name": "--giudice",
           "type": "path",
           "required": false,
@@ -8852,6 +9605,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Lo stesso foglio compilato da un giudice automatico."
+        },
+        {
+          "name": "foglio",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con esito: il foglio compilato."
         }
       ],
       "inputs": [
@@ -8897,7 +9659,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "corsa",
+          "coppie",
+          "-o"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -8998,7 +9765,14 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "costruisci scarica da PyPI; installa non usa la rete"
+        "notes": "costruisci scarica da PyPI; installa non usa la rete, ma esegue pip install sul Python della macchina: dal server MCP e dall'API non parte (mcp_vietati)",
+        "mcp_vietati": [
+          "installa"
+        ],
+        "mcp_scrittura": [
+          "costruisci",
+          "--uscita"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -9166,22 +9940,21 @@
       "external_deps": [],
       "args": [
         {
-          "name": "segnala FILE",
+          "name": "comando",
           "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "segnala",
+            "revisione",
+            "applica",
+            "lotto",
+            "misura",
+            "registro",
+            "rigenera"
+          ],
           "repeatable": false,
-          "desc": "Primo giro: i passaggi da correggere, con la norma e il rimedio."
-        },
-        {
-          "name": "revisione ORIGINALE RISCRITTO",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Il documento di revisione da approvare modifica per modifica."
+          "desc": "segnala FILE · revisione ORIGINALE RISCRITTO · applica REVISIONE · lotto FILE... · misura ORIGINALE RISCRITTO · registro · rigenera REVISIONE.md"
         },
         {
           "name": "-o",
@@ -9191,15 +9964,6 @@
           "choices": null,
           "repeatable": false,
           "desc": "Dove scrivere il documento di revisione (altrimenti a schermo)."
-        },
-        {
-          "name": "applica REVISIONE",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Secondo giro: applica le modifiche spuntate e rimisura."
         },
         {
           "name": "--data",
@@ -9229,33 +9993,6 @@
           "desc": "Applica anche le modifiche segnate «auto» e lo scrive nel documento di revisione."
         },
         {
-          "name": "lotto FILE...",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "I pacchetti da riscrivere, uno per file, e la classifica dei file per punteggio MQM."
-        },
-        {
-          "name": "misura ORIGINALE RISCRITTO",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Di quanto il riscritto migliora l'originale, norma per norma e in punti MQM; esce 1 se qualcosa peggiora."
-        },
-        {
-          "name": "registro",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "I miglioramenti applicati, uno per revisione, con il totale."
-        },
-        {
           "name": "--check",
           "type": "bool",
           "required": false,
@@ -9265,27 +10002,30 @@
           "desc": "Con `registro`: il cancello, esce 1 se una revisione applicata ha peggiorato la misura."
         },
         {
-          "name": "rigenera REVISIONE.md",
-          "type": "subcommand",
+          "name": "file",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
-          "repeatable": false,
-          "desc": "Quando l'originale è cambiato dopo la revisione: le stesse modifiche riportate sul testo di oggi, e il documento riscritto con le spunte azzerate."
+          "repeatable": true,
+          "desc": "I file del sottocomando, nell'ordine in cui li vuole."
         }
       ],
       "inputs": [
         {
           "path": "*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "REVISIONE-*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -9301,7 +10041,16 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "applica",
+          "revisione",
+          "lotto",
+          "rigenera",
+          "-o",
+          "--auto"
+        ],
+        "notes": "revisione, applica, lotto e rigenera scrivono file: dal server partono solo con --allow-write"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -9329,31 +10078,17 @@
       "external_deps": [],
       "args": [
         {
-          "name": "campione",
-          "type": "str",
+          "name": "comando",
+          "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "campione",
+            "coppie",
+            "esito"
+          ],
           "repeatable": false,
-          "desc": "Sceglie e congela i box: --ref, --seme, --per-file, --uscita, FILE..."
-        },
-        {
-          "name": "coppie",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Scheda e chiave: --campione, --dopo, --seme, --scheda, --chiave."
-        },
-        {
-          "name": "esito",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Scioglie la chiave: --chiave, --voti."
+          "desc": "campione · coppie · esito"
         }
       ],
       "inputs": [
@@ -9376,7 +10111,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "campione",
+          "coppie"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -9451,7 +10190,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Scrive nella cartella che contiene il clone e nella HOME: non esce come tool MCP"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -9680,7 +10421,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive solo con `tutto`, nella cartella --out."
+        "notes": "Scrive solo con `tutto`, nella cartella --out.",
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -9800,7 +10544,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--apparato",
+          "--includi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -9827,67 +10575,21 @@
       "external_bins": [],
       "args": [
         {
-          "name": "registra",
-          "type": "str",
+          "name": "azione",
+          "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "registra",
+            "stato",
+            "verdetto",
+            "calibra",
+            "finestre",
+            "sonda",
+            "gradino"
+          ],
           "repeatable": false,
-          "desc": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
-        },
-        {
-          "name": "stato",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
-        },
-        {
-          "name": "verdetto",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
-        },
-        {
-          "name": "calibra",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
-        },
-        {
-          "name": "finestre",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
-        },
-        {
-          "name": "sonda",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
-        },
-        {
-          "name": "gradino",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+          "desc": "registra FILE · stato · verdetto N · calibra · finestre FILE · sonda · gradino"
         },
         {
           "name": "--comando",
@@ -9960,6 +10662,24 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        },
+        {
+          "name": "file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Con registra e finestre: i file da leggere."
+        },
+        {
+          "name": "n",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con verdetto: quanti thread."
         }
       ],
       "inputs": [
@@ -9995,7 +10715,18 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "sonda",
+          "--comando"
+        ],
+        "notes": "sonda lancia un comando (claude -p) e --comando lo sceglie: dal server non partono",
+        "mcp_scrittura": [
+          "registra",
+          "finestre",
+          "--scrivi",
+          "--installa"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -10088,7 +10819,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--fetch"
+        ],
+        "notes": "--fetch aggiorna i riferimenti di git del clone"
       },
       "idempotent": true
     },
@@ -10249,7 +10984,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--misura-da"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -10477,7 +11215,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit"
+        ]
       },
       "idempotent": true
     },
@@ -10624,7 +11365,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/dm.py",
-      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
+      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi/mappa-dipinta). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -10633,7 +11374,7 @@
       ],
       "args": [
         {
-          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi",
+          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi|mappa-dipinta|regola|registro|api|plugin|integrazioni",
           "type": "subcommand",
           "required": true,
           "default": null,
@@ -10658,10 +11399,16 @@
             "booklet",
             "prompts",
             "gruppo",
-            "sistemi"
+            "sistemi",
+            "mappa-dipinta",
+            "regola",
+            "registro",
+            "api",
+            "plugin",
+            "integrazioni"
           ],
           "repeatable": false,
-          "desc": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check."
+          "desc": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta."
         }
       ],
       "inputs": [
@@ -10683,7 +11430,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce) o un errore di un plugin (R-313)",
         "2": "errore uso"
       },
       "determinism": {
@@ -11082,7 +11829,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--registro"
+        ],
+        "notes": "Esegue i comandi scritti nel registro: da MCP il registro è quello del repo"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -11121,6 +11872,13 @@
           "required": false,
           "default": false,
           "desc": "esce 1 se un bersaglio e' un archivio dichiarato"
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 8,
+          "desc": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio"
         }
       ],
       "inputs": [
@@ -11272,7 +12030,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Esegue con bash tutti i passi della CI: non esce come tool MCP"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -11377,7 +12137,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--salva"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -11489,12 +12252,196 @@
       ]
     },
     {
+      "id": "homebrewery_docker",
+      "path": "scripts/homebrew-local/setup-docker.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/setup-docker.sh",
+      "summary": "Costruisce e avvia Homebrewery e MongoDB in container Docker; `dm.py hype docker`.",
+      "use_case": "«Voglio l'editor senza installare Node e MongoDB: c'è la via Docker?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "git",
+        "docker"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "system": true,
+        "notes": "Scrive il clone e config/docker.json (gitignorati), scarica le immagini e avvia i container; marcato scrittura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
+      "id": "homebrewery_docker_stop",
+      "path": "scripts/homebrew-local/stop-docker.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/stop-docker.sh",
+      "summary": "Ferma i container di Homebrewery e MongoDB; `dm.py hype docker-stop`.",
+      "use_case": "«Ho finito: come spengo i container di Homebrewery?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "docker"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": false,
+        "system": true,
+        "notes": "Non scrive file, ma ferma servizi della macchina: marcato scrittura perché non parta in sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
+      "id": "homebrewery_setup",
+      "path": "scripts/homebrew-local/setup.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/setup.sh",
+      "summary": "Installa The Homebrewery in locale (git clone, npm install) per l'editor a due pannelli; `dm.py hype setup`.",
+      "use_case": "«Voglio l'editor Homebrewery sul mio PC senza Docker: come lo installo?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "git",
+        "node",
+        "npm"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "system": true,
+        "notes": "Scrive il clone in scripts/homebrew-local/homebrewery/ (gitignorato) e scarica i pacchetti npm; marcato scrittura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
+      "id": "homebrewery_start",
+      "path": "scripts/homebrew-local/start.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/start.sh",
+      "summary": "Avvia The Homebrewery locale su http://localhost:8000 (server che resta acceso); `dm.py hype start`.",
+      "use_case": "«Ho installato Homebrewery: come apro l'editor?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "node",
+        "npm"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "system": true,
+        "notes": "Server in primo piano sulla porta 8000; scrive i file del proprio clone e i brew in MongoDB; marcato scrittura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
       "id": "indice_prompt",
       "path": "scripts/indice_prompt.py",
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
-      "summary": "ADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "summary": "ADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Stable in CI dal 2026-12-23 (ADR-0099).",
       "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
       "stability": "beta",
       "stdlib_only": false,
@@ -11571,7 +12518,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive solo INDICE.md, che è generato; --check e --cerca sono in sola lettura."
+        "notes": "Scrive solo INDICE.md, che è generato; --check e --cerca sono in sola lettura.",
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -11620,14 +12570,17 @@
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -11643,7 +12596,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -11693,7 +12649,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Scrive gli hook in .git/hooks, che git poi esegue: non esce come tool MCP"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12063,7 +13021,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out",
+          "--update-baseline"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12320,7 +13282,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "Scrive plans/LAVORO-IN-CORSO.md (non canone, rigenerabile) salvo con --stdout, --json o --check. Rete: GET della REST /pulls di GitHub (token facoltativo da GITHUB_TOKEN o GH_TOKEN) salvo con --offline o --pr-json, e git fetch con --fetch."
+        "notes": "Scrive plans/LAVORO-IN-CORSO.md (non canone, rigenerabile) salvo con --stdout, --json o --check. Rete: GET della REST /pulls di GitHub (token facoltativo da GITHUB_TOKEN o GH_TOKEN) salvo con --offline o --pr-json, e git fetch con --fetch.",
+        "mcp_scrittura": [
+          "--fetch"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12448,7 +13413,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "indice",
+          "--cache"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -12618,9 +13587,90 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Un server che resta in ascolto sullo stdin: lanciato come tool di un altro server non finisce, legge i messaggi del client di quello e con --allow-write ne scavalca la sola lettura. Per questo non esce come tool MCP."
       },
       "idempotent": true
+    },
+    {
+      "id": "mcp_server_sdk",
+      "path": "scripts/mcp_server_sdk.py",
+      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
+      "summary": "Lo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
+      "stdlib_only": false,
+      "external_deps": [
+        "mcp"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--allow-write",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abilita i tool che scrivono contenuto o fanno commit."
+        },
+        {
+          "name": "--self-check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Costruisce il server, conta i tool e esce."
+        },
+        {
+          "name": "--timeout",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Secondi massimi per chiamata."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
+        "2": "SDK `mcp` non installato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il catalogo dipende solo dal manifest"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "system": true,
+        "notes": "Un server che resta in ascolto sullo stdin: lanciato come tool di un altro server non finisce, legge i messaggi del client di quello e con --allow-write ne scavalca la sola lettura. Per questo non esce come tool MCP."
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
     },
     {
       "id": "memoria",
@@ -12969,11 +14019,14 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive fuori dal repo: le istantanee nello specchio (specchia, e verifica quando passa), la voce di coda (archivia), il registro degli hook in .claude/ (ignorato da git). redigi scrive la cartella data con --uscita, pensata per plans/memoria-progetto/ in una PR di sola storia. Dal server MCP in sola lettura escono solo cerca e verifica: specchia, archivia e redigi sono in mcp_vietati, e le cartelle (--memoria, --specchio, --coda, --radice, --uscita) non sono fra gli argomenti esposti, quindi un client non può puntarle altrove.",
+        "notes": "Scrive fuori dal repo: le istantanee nello specchio (specchia, e verifica quando passa), la voce di coda (archivia), il registro degli hook in .claude/ (ignorato da git). redigi scrive la cartella data con --uscita, pensata per plans/memoria-progetto/ in una PR di sola storia. Dal server MCP in sola lettura escono solo cerca e verifica: specchia, archivia e redigi sono in mcp_vietati, e le cartelle (--memoria, --specchio, --coda, --radice, --uscita) non sono fra gli argomenti esposti, quindi un client non può puntarle altrove. verifica, quando passa, scrive l'istantanea nello specchio: vuole il permesso di scrittura",
         "mcp_vietati": [
           "specchia",
           "archivia",
           "redigi"
+        ],
+        "mcp_scrittura": [
+          "verifica"
         ]
       },
       "idempotent": false,
@@ -13186,67 +14239,30 @@
       ],
       "args": [
         {
-          "name": "dataset",
-          "type": "str",
+          "name": "comando",
+          "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "dataset",
+            "modello",
+            "scegli",
+            "migliora",
+            "campione",
+            "esito",
+            "languagetool"
+          ],
           "repeatable": false,
-          "desc": "Ricostruisce pipeline/VOTI.json dalle coppie votate (tiene i voti della pipeline)."
+          "desc": "dataset · modello · scegli · migliora FILE · campione · esito · languagetool"
         },
         {
-          "name": "modello",
-          "type": "str",
+          "name": "file",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Leave-one-out, caso, «vince la più lunga», pesi: --scrivi aggiorna MODELLO.txt; --varianti [--tratti-esterni FILE] confronta base, +LT, +ppl, +Stanza, +tutto con McNemar."
-        },
-        {
-          "name": "scegli",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Box da migliorare con un seme: --seme, --n, --uscita."
-        },
-        {
-          "name": "migliora",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "FILE --box N --candidate C.md [--scelte S.json --id P01] [--lt URL]: filtra, ordina, dice la migliore."
-        },
-        {
-          "name": "campione",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Scheda cieca vincitrice contro originale: --scelte, --seme, --scheda, --chiave."
-        },
-        {
-          "name": "esito",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Registra i voti e rifà il modello: --scelte, --chiave, --voti [--data]."
-        },
-        {
-          "name": "languagetool",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "[--url U] [--tratti-esterni F] [--scrivi] | --campione N --seme S --uscita F: rilievi di LanguageTool, precisione, calibrazione, varianti (languagetool/MISURE.txt)."
+          "desc": "Con migliora: il file."
         }
       ],
       "inputs": [
@@ -13291,7 +14307,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "dataset",
+          "campione",
+          "esito"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -13304,6 +14325,137 @@
         "plans/esperimenti/qualita-misurabile-2026-10-22/pipeline/README.md",
         "plans/adr/ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md",
         "plans/esperimenti/qualita-misurabile-2026-10-22/languagetool/README.md"
+      ]
+    },
+    {
+      "id": "milestone_pr",
+      "path": "scripts/milestone_pr.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/milestone_pr.py --prova",
+      "summary": "Dà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Senza una versione dal nodo la PR prende la versione che la contiene, scelta dal contenuto. Legge e scrive solo con gh api (ADR-0190, canale testing).",
+      "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "gh"
+      ],
+      "args": [
+        {
+          "name": "--prova",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prova a secco: non scrive niente."
+        },
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Assegna le milestone con PATCH, a lotti."
+        },
+        {
+          "name": "--tsv",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "File dove scrivere la prova (numero, stato, milestone, regola)."
+        },
+        {
+          "name": "--da",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prima PR del lotto."
+        },
+        {
+          "name": "--a",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ultima PR del lotto."
+        },
+        {
+          "name": "--pr",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Una PR sola (il workflow al merge)."
+        },
+        {
+          "name": "--descrizioni",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Avanzamento del piano nella descrizione delle milestone."
+        },
+        {
+          "name": "--stati",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita di milestone_pronte.py --json."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/milestone.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "dipende dall'albero e dai tag del clone; --github dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true,
+        "mcp_vietati": [
+          "--scrivi",
+          "--pr",
+          "--descrizioni"
+        ],
+        "notes": "--scrivi, --pr e --descrizioni scrivono su GitHub: si lanciano dal workflow o dalla shell",
+        "mcp_scrittura": [
+          "--tsv"
+        ]
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/milestone_pronte.py --check --solo-integrita",
+      "tests": [
+        "scripts/tests/test_milestone_pronte.py"
+      ],
+      "docs": [
+        "plans/milestone.json",
+        ".github/workflows/milestone.yml"
       ]
     },
     {
@@ -13414,7 +14566,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_vietati": [
+          "--registro",
+          "--radice"
+        ],
+        "notes": "Esegue i comandi scritti nel registro: da MCP il registro e la radice sono quelli del repo"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -13572,7 +14729,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna-tetto",
+          "--forza"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -13774,7 +14935,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json",
+          "--md"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -13868,6 +15033,194 @@
       ],
       "docs": [
         "docs/INDEX.md"
+      ]
+    },
+    {
+      "id": "misura_mcp_sdk",
+      "path": "scripts/misura_mcp_sdk.py",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "summary": "Misura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "stdlib_only": true,
+      "external_deps": [],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "comando",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "parita",
+            "avvio",
+            "bundle",
+            "tutto"
+          ],
+          "repeatable": false,
+          "desc": "parita, avvio, bundle o tutto."
+        },
+        {
+          "name": "--prove",
+          "type": "int",
+          "required": false,
+          "default": 5,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prove di avvio (mediana)."
+        },
+        {
+          "name": "--piattaforma",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+        },
+        {
+          "name": "--python",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Versione di Python del bundle."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Una riga sola."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "tempi e scarico dipendono dalla macchina e dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
+    },
+    {
+      "id": "misura_piattaforma",
+      "path": "scripts/misura_piattaforma.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/misura_piattaforma.py --check",
+      "summary": "Misura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+      "use_case": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "gh",
+        "git"
+      ],
+      "args": [
+        {
+          "name": "run_id",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il run di ci.yml da misurare (posizionale)"
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quante volte gira la suite e perché; esce 1 su un doppione"
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il grezzo di un run già scaricato, al posto dell'API"
+        },
+        {
+          "name": "--confronta",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La misura precedente: divide il tempo fra prove e secondi per prova"
+        },
+        {
+          "name": "--repo",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_REPOSITORY",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repository owner/nome"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: un doppione o nessuna esecuzione della suite",
+        "2": "errore d'uso",
+        "3": "l'API non risponde"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "sullo stesso run dà lo stesso JSON finché GitHub conserva il log; --check e --da-file non usano la rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_misura_piattaforma.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
       ]
     },
     {
@@ -14046,7 +15399,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome del nuovo gruppo."
+          "desc": "Nome del nuovo gruppo.",
+          "nome": true
         },
         {
           "name": "--backup-current",
@@ -14055,7 +15409,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome del gruppo corrente da salvare."
+          "desc": "Nome del gruppo corrente da salvare.",
+          "nome": true
         }
       ],
       "inputs": [
@@ -14296,7 +15651,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/piano_ripresa.py --json",
-      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro (con --ordine, al più --limite N righe per elenco, default 10, 0 = tutte), --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -14319,6 +15674,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se il registro è rotto, 0 altrimenti."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 10,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2."
         },
         {
           "name": "--github",
@@ -14499,7 +15863,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi-baseline"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14802,7 +16169,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--copia"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14875,7 +16245,9 @@
         {
           "path": "plans/letture-a-freddo.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -14891,7 +16263,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--registra"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14904,6 +16279,143 @@
         "plans/PIANO-AGENT-SKILLS-ESTERNE.md",
         "plans/PIANO-LETTORE-E-PLAYTESTER.md"
       ]
+    },
+    {
+      "id": "regola_consulta",
+      "path": "scripts/regola_consulta.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/regola_consulta.py [CAPACITA [CHIAVE]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]",
+      "summary": "Consulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+      "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "capacita",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "condizioni",
+            "trappole",
+            "veleni-malattie",
+            "ambienti",
+            "archetipi",
+            "tratti",
+            "domini",
+            "epico",
+            "mitico",
+            "tabelle-gioco",
+            "abilita-usi",
+            "png-livelli"
+          ],
+          "repeatable": false,
+          "desc": "La capacità da consultare (senza: l'elenco delle capacità e dei sistemi che le hanno)."
+        },
+        {
+          "name": "chiave",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il nome da cercare, senza maiuscole; parziale se univoco. Senza: l'elenco delle voci."
+        },
+        {
+          "name": "--sistema",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "dnd35",
+            "dnd5e",
+            "pf1e",
+            "pf2e"
+          ],
+          "repeatable": false,
+          "desc": "Il sistema di gioco (predefinito: quello di sistemi.toml)."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita JSON."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "sistemi/*/sistema.toml",
+          "kind": "text",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "sistemi/*/dati/*.toml",
+          "kind": "text",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "la chiave non trova voci, o ne trova più d'una (e le elenca)",
+        "2": "uso: capacità o sistema sconosciuti",
+        "3": "la capacità non è supportata in quel sistema (col motivo del plugin)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Solo dati TOML e ordine dei dati."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/regola_consulta.py condizioni blinded",
+      "tests": [
+        "scripts/tests/test_regola_consulta.py",
+        "scripts/tests/test_regola_manifest.py",
+        "scripts/tests/test_regola_rimandi.py"
+      ],
+      "docs": [
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+        "plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md"
+      ],
+      "sistema": {
+        "capacita": [
+          "creature.png_livelli",
+          "regole.abilita_usi",
+          "regole.ambienti",
+          "regole.archetipi",
+          "regole.condizioni",
+          "regole.domini",
+          "regole.epico",
+          "regole.mitico",
+          "regole.tabelle_gioco",
+          "regole.trappole",
+          "regole.tratti",
+          "regole.veleni_malattie"
+        ]
+      }
     },
     {
       "id": "regole-claude",
@@ -14985,7 +16497,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna-tetto",
+          "--forza"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -15059,7 +16575,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "sync modifica le note dei rilasci GitHub con gh."
+        "notes": "sync modifica le note dei rilasci GitHub con gh. sync scrive sul repository remoto: si lancia dal workflow o dalla shell",
+        "mcp_vietati": [
+          "sync"
+        ]
       },
       "ci_smoke": "python3 scripts/release_notes.py notes 1.0.0"
     },
@@ -15310,7 +16829,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Con --scrivi riscrive solo il registro; il testo del libro resta in memoria."
+        "notes": "Con --scrivi riscrive solo il registro; il testo del libro resta in memoria.",
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -15447,7 +16969,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "scarica",
+          "--cache"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -15748,7 +17274,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -15938,7 +17467,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "sana: l'id dell'eluso da sanare"
+          "desc": "sana: l'id dell'eluso da sanare",
+          "nome": true
         },
         {
           "name": "--esegui",
@@ -16069,9 +17599,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git).",
+        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git). --esegui lancia con la shell i comandi dei criteri letti da un file: si lancia dalla shell",
         "mcp_vietati": [
-          "sana"
+          "sana",
+          "--esegui"
         ]
       },
       "idempotent": false,
@@ -16248,7 +17779,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--installa"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -16268,7 +17802,7 @@
       "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
-      "stdlib_only": true,
+      "stdlib_only": false,
       "external_bins": [],
       "args": [
         {
@@ -16361,7 +17895,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit-all",
+          "--render-md",
+          "--emit-mcp"
+        ]
       },
       "idempotent": true,
       "consumes_schema": "scripts/schemas/tool_manifest.schema.json",
@@ -16372,6 +17911,9 @@
       ],
       "docs": [
         "docs/reference/TOOL-AUTHORING-STANDARD.md"
+      ],
+      "external_deps": [
+        "jsonschema"
       ]
     },
     {
@@ -16411,7 +17953,7 @@
           "default": false,
           "choices": null,
           "repeatable": false,
-          "desc": "Rapporto machine-readable invece del testo."
+          "desc": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose."
         },
         {
           "name": "--prossimo-adr",
@@ -17068,7 +18610,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/verifica_rimandi.py [PERCORSI ...] [--json] [--check]",
-      "summary": "ADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Canale testing in CI (continue-on-error) fino al 2026-12-04.",
+      "summary": "ADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Stable in CI dal 2026-12-23 (ADR-0099).",
       "use_case": "«Questo §N esiste ancora nel file a cui rimanda?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -17153,7 +18695,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/verifica_scheda.py SCHEDA|CARTELLA ... [--json] [--check] [--tolleranza] [--fatti] [--motore srd35|dnd35|pf1e|rumblingstone]",
-      "summary": "ADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
+      "summary": "ADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Stable in CI dal 2026-12-23 (ADR-0099): su una violazione il job verificatori-regole diventa rosso. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
       "use_case": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -17302,6 +18844,7 @@
           "creature.talenti",
           "fonti.regole",
           "formule.regole",
+          "regole.ambienti",
           "statblocco.campi"
         ]
       },
@@ -17381,7 +18924,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/verifica_talenti.py [SCHEDA|CARTELLA ...] [--json] [--check]",
-      "summary": "ADR-0124. I prerequisiti dei talenti delle schede che esistono (difetto: Bestiario/), con la stessa regola del generatore (dmcore.talenti.violazioni). Per ogni violazione dice file:riga, talento, regola (car.X, bab, lic, classe.X, talento, capacita), valore atteso e valore che la scheda ha: con --json e' l'uscita che un agente legge per correggere la scheda e richiamare. Esclude i talenti bonus senza prerequisiti (monaco, ranger) e le competenze date dalla classe; senza classi dichiarate, lic/capacita/classe vanno fra i non verificabili. Canale testing (ADR-0099): misura, non cancello.",
+      "summary": "ADR-0124. I prerequisiti dei talenti delle schede che esistono (difetto: Bestiario/), con la stessa regola del generatore (dmcore.talenti.violazioni). Per ogni violazione dice file:riga, talento, regola (car.X, bab, lic, classe.X, talento, capacita), valore atteso e valore che la scheda ha: con --json e' l'uscita che un agente legge per correggere la scheda e richiamare. Esclude i talenti bonus senza prerequisiti (monaco, ranger) e le competenze date dalla classe; senza classi dichiarate, lic/capacita/classe vanno fra i non verificabili. Stable in CI dal 2026-12-23 (ADR-0099): su una violazione il job verificatori-regole diventa rosso.",
       "use_case": "«Questa scheda puo' avere Incalzare Potenziato? Quale prerequisito manca, e quanto vale quello che ha?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -17712,7 +19255,9 @@
         {
           "path": "plans/scrittura/voti.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -17728,7 +19273,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -18080,7 +19628,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -18091,6 +19642,50 @@
       ],
       "docs": [
         "docs/how-to/GUIDA-PROVE-PORTATILE-4050.md"
+      ]
+    },
+    {
+      "id": "api_rotte",
+      "path": "scripts/api_rotte.py",
+      "category": "lib",
+      "language": "library",
+      "invocation": "python3 scripts/dm.py api",
+      "summary": "Il server dell'API REST locale (R-237, ADR-0181 §3): http.server a libreria standard su 127.0.0.1, con token, in sola lettura per difetto, sopra l'esecutore di dmcore. Non è un CLI: si avvia con `dm.py api`; il contratto è docs/tools/openapi.json, generato dal registro.",
+      "use_case": "«Come chiamo gli strumenti del motore da un'interfaccia o da Foundry, senza passare dal server MCP?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [
+        {
+          "path": "scripts/tools.manifest.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {},
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il contratto dipende solo dal registro"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "apre una porta su 127.0.0.1 finché è in esecuzione; i tool che scrivono partono solo con --allow-write"
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_api.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-API-LOCALE.md"
       ]
     },
     {
@@ -18278,6 +19873,63 @@
       ],
       "docs": [
         "plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md"
+      ]
+    },
+    {
+      "id": "mappa_dipinta_passi",
+      "path": "scripts/mappa_dipinta_passi.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "python3 scripts/mappa_dipinta_passi.py",
+      "summary": "I passi sulla CPU della pipeline ibrida delle mappe dipinte come funzioni su array e parametri (ritaglio e Canny, trasferimento del colore, unione dei muri, CLAHE e nitidezza, strati, misure contro gli AP, gate sugli oggetti, muri e pavimento), pensati per provarsi su pitture sintetiche; le librerie (OpenCV, numpy, Pillow, scikit-image) si importano dentro le funzioni e `LibreriaMancante` dice cosa installare. Lo usa mappa_dipinta.py.",
+      "use_case": "«Posso avere un passo della pipeline dipinta come funzione, senza file né riga di comando?»",
+      "stability": "library",
+      "stdlib_only": false,
+      "external_bins": [],
+      "external_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "optional_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "funzioni pure su array"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_mappa_dipinta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPA-DIPINTA.md",
+        "skills/rumblingstone-mapmaking/references/hero-map-comfyui.md"
       ]
     },
     {

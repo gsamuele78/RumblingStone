@@ -44,9 +44,16 @@ jobs:
       # 2026-10-24, poi si decide cosa blocca: pip-audit non filtra per
       # gravita', e «bloccante sulle alte» va tradotto in `--ignore-vuln`
       # dichiarati uno per uno.
+      # GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, ImageMath, SIGFPE): escluso il
+      # 2026-12-22 perche' PyPI non ha una versione corretta e il repo non usa
+      # ImageMath; in piu' ogni Image.open dichiara i formati (test_formati_immagini.py)
+      # e il TIFF non si apre. L'esclusione resta: pip-audit guarda la versione del
+      # pacchetto, non come la usiamo. Si toglie appena esce un Pillow corretto, e comunque da rivedere
+      # entro il 2027-01-22.
       - name: Dipendenze — vulnerabilita' note (pip-audit, non bloccante)
+        # canale: testing dal 2026-09-24
         continue-on-error: true
-        run: pip-audit -r requirements-dev.txt
+        run: pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
       # ADR-0099: ruff e' STABLE dal 2026-11-08 (P3 di PIANO-PIATTAFORMA) e
       # blocca. 81 run di main dal 23/10: 76 puliti, 5 rossi il 7/11 per due
@@ -68,17 +75,42 @@ jobs:
       - name: Tool manifest conformance gate (ADR-0012)
         run: python scripts/tools_manifest.py --check
 
+      # R-311 e R-315 (ADR-0193): il registro dei comandi coincide col manifest e col
+      # parser di dm.py; il catalogo MCP e docs/tools/openapi.json nascono dal registro.
+      - name: Registro dei comandi e interfacce generate (dm.py registro)
+        run: |
+          python scripts/dm.py registro --check
+          python scripts/dm.py registro --check-interfacce
+
       # ADR-0124 e ADR-0099: un verificatore (un --check, o uno che dichiara il
       # canale testing o stable) deve stare in un workflow o in
       # plans/eval/componenti.json, o avere in ESENTI_CI la sua ragione. Testing:
       # non bloccante finché non si misura quanti ne restano fuori.
       - name: Verificatori fuori da CI e dal registro (tools_manifest --ci) — testing, non bloccante
+        # canale: testing dal 2026-12-05
         continue-on-error: true
         run: python scripts/tools_manifest.py --ci
 
-      - name: Shell scripts lint (shellcheck) — non-blocking
+      # R-274, canale unstable (ADR-0099): l'esempio di stato di scena contro il
+      # contratto della sua mappa. Non ferma: i test dello stesso verificatore sì.
+      - name: Stato di scena (stato_scena.py --check) — unstable, non bloccante
+        # canale: unstable dal 2026-12-22
         continue-on-error: true
-        run: shellcheck -S warning scripts/*.sh || true
+        run: python scripts/stato_scena.py --check
+
+      # P2 di PIANO-PIATTAFORMA (R-011): la suite di scripts/tests gira una volta
+      # per job; le altre esecuzioni (3.14, versioni minime) hanno un motivo che il
+      # comando stampa. canale: testing dal 2026-12-22, non bloccante.
+      - name: Piattaforma — quante volte gira la suite, e perché (testing, non bloccante)
+        # canale: testing dal 2026-12-22
+        continue-on-error: true
+        run: python scripts/misura_piattaforma.py --check
+
+      # Tutti gli .sh tracciati, tranne l'archivio. Spostato qui dal job R-161,
+      # che resta in testing, per poter fermare il merge.
+      - name: shellcheck sugli .sh (avvisi ed errori)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
+        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
       - name: Validate skill trees (frontmatter, links, data YAML)
         run: python scripts/validate_skills.py
@@ -115,16 +147,13 @@ jobs:
       - name: Skill routing (instradamento_skill.py --check)
         run: python scripts/instradamento_skill.py --check
 
-      # ADR-0155 (lotto E1), canale testing dal merge, stable non prima di 14
-      # giorni e 10 run su main: il runner unico delle misure dei componenti,
-      # sul registro plans/eval/componenti.json. Sostituisce il passo di
-      # instradamento_agenti.py --check (ADR-0154, testing, stessi tetti letti
-      # dal set d'oro) e misura anche instradamento_skill; il passo bloccante
-      # qui sopra resta finché il runner non è stable, perché un runner in
-      # testing non può bloccare un componente stable. Esce 1 anche se un
-      # tetto è peggiorato rispetto al ramo di base (cricchetto, fetch-depth 0).
-      - name: Component evals (eval_componenti.py) — testing, non bloccante (ADR-0155)
-        continue-on-error: true
+      # ADR-0155 (lotto E1): il runner unico delle misure dei componenti, sul
+      # registro plans/eval/componenti.json. Ripete la misura di
+      # instradamento_skill del passo qui sopra e aggiunge instradamento_agenti
+      # (ADR-0154), che usa scikit-learn, ancora in canale testing. Esce 1 anche
+      # se un tetto è peggiorato rispetto al ramo di base (fetch-depth 0).
+      - name: Component evals (eval_componenti.py, ADR-0155)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         env:
           BASE: ${{ github.base_ref || 'main' }}
         run: python scripts/eval_componenti.py --rispetto-a "origin/${BASE:-main}"
@@ -180,21 +209,20 @@ jobs:
       - name: Documentazione — la misura (R-081)
         run: python scripts/misura_documentazione.py --check
 
-      # ADR-0148, canale testing fino al 2026-12-04 (14 giorni e 10 run su main):
+      # ADR-0148:
       # i rimandi «FILE §N» e «vedi §N» puntano a un titolo che esiste. La regola
       # sul «§N» senza nome è tarata sul repo del 20/11; sullo storico (tre
       # istantanee) 2 rotture vere e 0 falsi allarmi; 41% dei rimandi non
       # giudicabile. Le violazioni portate al DM stanno in IN_ATTESA.
-      - name: Rimandi per sezione — non bloccante fino al 2026-12-04 (ADR-0148, testing)
-        continue-on-error: true
+      - name: Rimandi per sezione (ADR-0148)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: python scripts/verifica_rimandi.py --check
 
-      # ADR-0172, canale testing (ADR-0099): l'albero dei prompt media ha
+      # ADR-0172: l'albero dei prompt media ha
       # front matter validi, rimandi che esistono, un registro dei file esterni
-      # completo e un INDICE.md generato che non resta indietro. Non bloccante
-      # finché non passano 14 giorni e 10 run su main dal merge.
-      - name: Indice dei prompt media — non bloccante (ADR-0172, testing)
-        continue-on-error: true
+      # completo e un INDICE.md generato che non resta indietro.
+      - name: Indice dei prompt media (ADR-0172)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: python scripts/indice_prompt.py --check
 
       - name: Decisioni aperte al DM — l'aggregato combacia coi piani
@@ -248,6 +276,7 @@ jobs:
       # lotto G4; ADR-0088). Canale testing (ADR-0099): non blocca finché il DM
       # non lo promuove. Se sale per una ragione: --update-baseline nello stesso commit.
       - name: Ratchet dei [INFERRED] aperti — non bloccante (ADR-0088, testing)
+        # canale: testing dal 2026-10-24
         continue-on-error: true
         run: python scripts/inventory_inferred.py --check
 
@@ -268,6 +297,7 @@ jobs:
         run: python scripts/validate_bestiario.py
 
       - name: Bestiario rules check (GS benchmark, flag policy) — non-blocking
+        # canale: testing dal 2026-07-10
         continue-on-error: true
         run: python scripts/validate_bestiario.py --rules
 
@@ -345,6 +375,14 @@ jobs:
       - name: Sistemi di gioco — plugin e capacità
         run: python scripts/sistemi.py --check
 
+      # R-358: il banco d'invarianza di ADR-0111 era rimasto rosso settimane senza
+      # che nessuno lo lanciasse. Dodici uscite, circa 6 s. È rosso anche quando la
+      # differenza viene da una modifica legittima a schede, moduli o sessioni:
+      # il messaggio dice come provarlo e rigenerare. Solo stdlib e dati del repo,
+      # quindi il checkout basta (stesse impronte su Python 3.11-3.14).
+      - name: Impronte dei sistemi — le uscite degli strumenti non cambiano da sole (ADR-0111)
+        run: python plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta
+
       # Lotto 7c di AVVENTURE-COMMUNITY: lo stesso PNG o mostro con GS, pf, CA,
       # CD o classi diversi in due scene. Solo ARC-07 e ARC-08, dove la
       # precisione è misurata (4 su 4); le contraddizioni che aspettano il DM
@@ -418,12 +456,14 @@ jobs:
       # caratteri per riga dalle metriche vere del font, e le coppie di colori
       # che sotto una dicromia diventano lo stesso colore. ADR-0032.
       - name: Tipografia — titoli, caratteri per riga, daltonismo (non bloccante)
+        # canale: testing dal 2026-09-02
         continue-on-error: true
         run: python scripts/validate_tipografia.py
 
       # ADR-0082, PIANO-COLLAUDO-E-GENERAZIONE-MAPPE V1: il rapporto del collaudo
       # delle mappe, in sola lettura. Non blocca: il gate a tetto e' il lotto V4.
       - name: Collaudo delle mappe (rapporto, non bloccante)
+        # canale: testing dal 2026-10-08
         continue-on-error: true
         run: python scripts/collaudo_mappe.py --solo-errori
 
@@ -431,6 +471,7 @@ jobs:
       # errori sono solo fatti (intestazione che mente, direttiva fuori griglia),
       # e il passo non blocca: lo storico ha ancora mappe da rifare.
       - name: Qualita' delle mappe (rapporto, non bloccante)
+        # canale: testing dal 2026-10-22
         continue-on-error: true
         run: python scripts/qualita_mappe.py --solo-errori
 
@@ -444,6 +485,15 @@ jobs:
       - name: Sovrapposizione 372-1372 delle mappe di Hammerfist (R-266, non bloccante)
         continue-on-error: true
         run: python scripts/sovrapposizione_372_1372.py --strict
+
+      # La verifica standard delle mappe, BLOCCANTE: rilievi E del collaudo, i
+      # quattro percorso/* ed errori di qualita' non derogati, sul corpus senza
+      # plans/. M1, M2, M4 e la sovrapposizione 372-1372 avvisano soltanto. E'
+      # uno script del repo sopra gli altri tre, non un componente di terzi:
+      # i canali di ADR-0099 non si applicano. I tre passi sopra restano come
+      # rapporto per intero.
+      - name: Verifica standard delle mappe (bloccante)
+        run: python scripts/verifica_mappe.py
 
       # D23 di RESA-ASSET: la resa delle mappe si misura simbolo per simbolo e
       # terreno per terreno, e nessuna misura peggiora oltre il 5% rispetto a
@@ -469,6 +519,7 @@ jobs:
           python scripts/collaudo_mappe.py --help > /dev/null
           python scripts/qualita_mappe.py --help > /dev/null
           python scripts/sovrapposizione_372_1372.py --help > /dev/null
+          python scripts/verifica_mappe.py --help > /dev/null
           python scripts/update_xp.py --check > /dev/null
           python scripts/hype_homebrew.py --help > /dev/null
           python scripts/dm_dossier.py --help > /dev/null
@@ -607,6 +658,7 @@ jobs:
       # continue-on-error.
       - name: Agenti toccati senza esito registrato — non bloccante (ADR-0148, testing)
         if: github.event_name == 'pull_request'
+        # canale: testing dal 2026-11-20
         continue-on-error: true
         run: python scripts/prove_skill.py cricchetto --rigoroso --base "origin/${{ github.base_ref }}"
 
@@ -675,6 +727,7 @@ jobs:
   python-314:
     name: Python 3.14 in prova — non bloccante
     runs-on: ubuntu-24.04
+    # canale: testing dal 2026-11-09
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -854,6 +907,7 @@ jobs:
       # il passo sopra ha appena compilato. Oggi nessun booklet le passa tutte:
       # il passo avvisa e non blocca finché il DM non sceglie la nuova struttura.
       - name: Standard del volume — non bloccante (ADR-0122, testing)
+        # canale: testing dal 2026-11-10
         continue-on-error: true
         run: |
           set -o pipefail
@@ -865,6 +919,7 @@ jobs:
       # l'area stampabile (5 mm), non copre il testo, non ha niente sotto e il suo
       # testo ha contrasto 4,5. Il confronto con main (`--base`) si fa a mano.
       - name: Il fregio del margine, misurato (R-287, testing, non bloccante)
+        # canale: testing dal 2026-12-18
         continue-on-error: true
         run: |
           set -o pipefail
@@ -874,23 +929,23 @@ jobs:
 
       # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
       # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
-      - name: Varianti di stampa compilate e misurate (testing, non bloccante)
-        continue-on-error: true
+      - name: Varianti di stampa compilate e misurate
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: |
           python scripts/varianti_stampa.py \
             "07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-GIOCATORI.manifest.json" \
             --out "$RUNNER_TEMP/varianti" --coppie 1
 
-      # Giro di lettura del 2026-11-10, canale TESTING: le pedine delle mappe
+      # Giro di lettura del 2026-11-10: le pedine delle mappe
       # dichiarano la loro scheda; avvisa se i collegamenti calano o le taglie
-      # della pianta non sono più quelle delle schede. Non ferma.
-      - name: Pedine delle mappe contro le schede (testing, non bloccante)
-        continue-on-error: true
+      # della pianta non sono più quelle delle schede.
+      - name: Pedine delle mappe contro le schede
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: |
           set -o pipefail
-          { echo "## Pedine delle mappe contro le schede (testing)"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Pedine delle mappe contro le schede"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python scripts/misura_mappe_schede.py --check --dettaglio 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-          python scripts/misura_mappe_schede.py --booklet 2>/dev/null | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/misura_mappe_schede.py --booklet | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
   # ADR-0103, canale STABLE dal 2026-12-02: le regole dei master ARC-08 riscontrate sull'SRD
@@ -939,10 +994,9 @@ jobs:
 
       # R-032, ADR-0152: la misura dei plugin di sistema contro le stesse fonti. Esce 1
       # sotto il 100% delle righe coperte e giuste (conto esatto), e senza fonti in cache.
-      # canale: testing dal 2026-12-05, non bloccante finché non ha 30 corse verdi su main.
       - name: Misura dei plugin 3.5 e PF1e (--check)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         if: env.SRD_RETE_ASSENTE != '1'
-        continue-on-error: true
         env:
           RUMBLINGSTONE_SRD_CACHE: ${{ runner.temp }}/srd
         run: python plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
@@ -1009,10 +1063,6 @@ jobs:
       - name: sync-skills.sh in prova (--dry-run, non scrive niente)
         run: ./scripts/sync-skills.sh --dry-run --no-build
 
-      - name: shellcheck sugli .sh (avvisi e errori; non bloccante nel canale testing)
-        continue-on-error: true
-        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
-
       # R-183 (testing, ADR-0171): gli .sh con i comandi di sistema finti si provano
       # con bats-core, standard di fatto per gli script shell. Versione fissata,
       # installata con npm fuori dall'albero (nessuna dipendenza nuova a runtime).
@@ -1058,6 +1108,11 @@ jobs:
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
 
+      # R-307 (unstable): skills-ref non è installato qui, le due prove che lo
+      # chiedono saltano; le altre provano il confronto con un riferimento finto.
+      - name: Test fuori da scripts/tests (confronto con skills-ref, R-307)
+        run: python -m pytest plans/esperimenti/standard-vs-custom-2026-12-21/test_confronto_skills_ref.py -q -o addopts=""
+
       - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
         run: |
           set -o pipefail
@@ -1065,14 +1120,15 @@ jobs:
           python scripts/copertura_ci.py --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-  # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede, nel
-  # canale TESTING di ADR-0099. Misura, non cancello: il job non blocca e dice
-  # quante violazioni ci sono. Sul Bestiario: talenti 0 violazioni in 74 schede
-  # (3 s); schede 0 violazioni in 133 schede (circa 4 minuti, perciò un job a parte).
+  # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede.
+  # Stable dal 2026-12-23: il job diventa rosso su una violazione; ferma il
+  # merge solo se sta fra i controlli richiesti dal ruleset di main. Sul
+  # Bestiario: talenti 0 violazioni in 77 schede (3 s); schede 0 violazioni in
+  # 129 (circa 3 minuti, perciò un job a parte).
   verificatori-regole:
-    name: Verificatori delle regole sulle schede (ADR-0124, testing)
+    name: Verificatori delle regole sulle schede (ADR-0124)
     runs-on: ubuntu-24.04
-    continue-on-error: true
+    # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
     steps:
       - uses: actions/checkout@v7
 
@@ -1090,6 +1146,87 @@ jobs:
       - name: Registro delle forme ibride (motore_scheda, ADR-0126 D-B-ter)
         if: always()
         run: python scripts/motore_scheda.py
+
+  # R-305, ADR-0099 e ADR-0192, canale testing: il server MCP con l'SDK ufficiale
+  # accanto a quello a mano. Misura parita', avvio, ruote, peso e costo della CI
+  # (durata del job, scritta nel riepilogo); non blocca. Stable al posto del server
+  # a mano solo con le soglie e le N run del nodo R-305 del piano.
+  mcp-sdk:
+    name: Server MCP con SDK ufficiale (R-305, testing)
+    runs-on: ubuntu-24.04
+    # canale: testing dal 2026-12-21
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Installa uv e l'SDK (requirements-mcp-sdk.txt)
+        run: |
+          pip install "uv==0.11.32"
+          uv pip install --system -r requirements-dev.txt -r requirements-mcp-sdk.txt
+
+      - name: Il server con SDK costruisce il catalogo (--self-check)
+        run: python scripts/mcp_server_sdk.py --self-check
+
+      - name: Misura (parita', avvio, ruote, peso) e verdetto contro le soglie
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/misura_mcp_sdk.py tutto --prove 5 | tee mcp-sdk-misura.json
+          {
+            echo "### Server MCP con SDK (R-305)"
+            echo '```json'
+            cat mcp-sdk-misura.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test del server con SDK
+        if: always()
+        run: python -m pytest scripts/tests/test_mcp_sdk.py -q
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mcp-sdk-misura
+          path: mcp-sdk-misura.json
+
+  mcp-sdk-bundle:
+    name: Bundle di prova dell'SDK (${{ matrix.piattaforma }})
+    runs-on: ubuntu-24.04
+    # canale: testing dal 2026-12-21
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        piattaforma:
+          - manylinux2014_x86_64
+          - manylinux2014_aarch64
+          - macosx_11_0_arm64
+          - win_amd64
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Ruote per la piattaforma (peso, numero, compilate)
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/misura_mcp_sdk.py bundle --piattaforma "${{ matrix.piattaforma }}" --python 3.13 | tee bundle.json
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          from misura_mcp_sdk import SOGLIE
+          r = json.load(open("bundle.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Bundle ${{ matrix.piattaforma }}: {r}\n")
+          sys.exit(0 if "errore" not in r and r["compilate"] <= SOGLIE["ruote_compilate_max"] and r["peso_mb"] <= SOGLIE["peso_max_mb"] else 1)
+          PY
 
   build:
     name: Build skill packages
