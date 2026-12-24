@@ -315,10 +315,8 @@ Il tetto è **EL ≤ APL + 4** (`npc-villain-boosting`). L'APL dei pregen è 12
   2026-11-04, P16]` e si ferma al round 9: la sfera interrompe l'acido e lo
   stabilizza (`ARC07-DEF-5` §1, D77). Al round 9 chi sta alla barella tira
   ancora una volta, prima della luce (Scena 5, l'ordine del round 9).
-- **Chi la tenta.** Dana (Guarigione **+20** `[INFERRED — Qual è il
-  Guarigione di Dana?; base: chierica di 12° e Cantante Divina di 3°
-  con Sag 22 in `ARC08-02` §2; la scheda non stampa i gradi, e a gradi
-  pieni sarebbero +24, con cui il Re non morirebbe mai se lei prova]`), o un eroe.
+- **Chi la tenta.** Dana (Guarigione **+20** `[CANONE — DM 2026-12-24, card
+  «Con quanto tira Dana»: «+20, il Re può morire»]`), o un eroe.
   Il punto eroe vale su quel d20.
 - **Come finisce.** *Neutralizza veleno* o *guarigione* fermano il conto
   `[CANONE — DM 2026-10-19, D12]`. Harbek ha *guarigione*: se ce l'ha ancora
@@ -1149,7 +1147,7 @@ quelli che restano.
 | **Vuole** | una Hammerfist in ginocchio da portare ad Azarr Kul, e un nome che resti nell'orda dopo di lui. Il drago è un alleato, non un padrone |
 | **Suona** | basso, lento, in Comune, come chi detta |
 | **Sa** | che il Re era morente. Non sa chi sono le quattro figure sull'altare |
-| **Se perde metà dei pf** | ripiega dietro la guardia e beve; sotto 30 se ne va del tutto (A.4) |
+| **Se perde metà dei pf** | ripiega dietro la guardia e beve; sotto 30 se ne va del tutto (A.4). La caduta di Fauci qui non lo ritira |
 
 **Grimjaw (alla luce, piano):** *«Una luce. Tre giorni di ferro, e mi
 portate una luce.»*
@@ -1446,7 +1444,7 @@ qui c'è quello che si tira stasera. Se cambiano, cambiano lì.
 
 **A.3 · Bugbear assassino** (×15) · come `ARC08-DEF-2`, A.7: GS 9 · CA 20 · pf **58** · Rifl +13, Vol +2 · *morning star perfetta* +11 (1d8+3) · furtivo +4d6 · attacco mortale Tempra **CD 16** · Nascondersi +17, Muoversi Silenziosamente +21 · *foschia occultante* 2/giorno · se è scoperto prima del colpo, o se cade metà della squadra, sparisce nei tunnel; dopo l'Apparizione cerca la fuga (Bestiario, «Morale»). Nove: **EL 15,3**; quindici: 16,8.
 
-**A.4 · Grimjaw** · come `ARC08-DEF-2`, A.3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: GS 15 · CA **27** · pf **122** (**97**, cioè 122 × 0,8 troncato, se fuggito ferito, o se abbattuto inabile o morente e curato al campo) · Temp +14, Rifl +6, Vol +7 · *spada bastarda demoniaca +1* +24/+19/+14 (1d10+10, 17-20) · Furia Comandante ⚠ **Non SRD** 1/giorno, 8 round: +26/+21/+16 (1d10+12), +28 pf, +2 agli alleati entro 6 m · Presenza intimidatoria −2 entro 9 m, Volontà **CD 19** ⚠ **Non SRD** · Tattico Superiore ⚠ **Non SRD** (azione gratuita, +2 a un tipo di tiro agli alleati entro 18 m, un round) · 2 *cura ferite gravi* · sotto 61 ripiega, sotto 30 si ritira. Abbattuto da morto e rianimato: GS 14, **113** pf, Presenza CD 18, un livello di Guerriero in meno `[CANONE — DM 2026-11-27]`: al finale, non qui.
+**A.4 · Grimjaw** · come `ARC08-DEF-2`, A.3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`. Nella caverna combatte anche se Fauci è già caduto: lo ritirano solo i suoi pf `[CANONE — DM 2026-12-24, card «Grimjaw e Fauci»: «No, combatte lo stesso»]`. GS 15 · CA **27** · pf **122** (**97**, cioè 122 × 0,8 troncato, se fuggito ferito, o se abbattuto inabile o morente e curato al campo) · Temp +14, Rifl +6, Vol +7 · *spada bastarda demoniaca +1* +24/+19/+14 (1d10+10, 17-20) · Furia Comandante ⚠ **Non SRD** 1/giorno, 8 round: +26/+21/+16 (1d10+12), +28 pf, +2 agli alleati entro 6 m · Presenza intimidatoria −2 entro 9 m, Volontà **CD 19** ⚠ **Non SRD** · Tattico Superiore ⚠ **Non SRD** (azione gratuita, +2 a un tipo di tiro agli alleati entro 18 m, un round) · 2 *cura ferite gravi* · sotto 61 ripiega, sotto 30 si ritira. Abbattuto da morto e rianimato: GS 14, **113** pf, Presenza CD 18, un livello di Guerriero in meno `[CANONE — DM 2026-11-27]`: al finale, non qui.
 
 **A.5 · Orog della guardia nera** (×10) · come `ARC08-DEF-2`, A.4: GS 7 · CA **21** · pf **45** · *ascia bipenne +1* +14/+9 (1d12+12, ×3) · guardia del corpo · immune alla paura finché Grimjaw vive. Grimjaw e dieci: **EL 16,4**.
 
