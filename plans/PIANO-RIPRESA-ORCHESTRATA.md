@@ -2297,8 +2297,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] la stampa non porta note `[INFERRED…]` e il sorgente resta com'è · `python3 -m pytest -q scripts/tests/test_note_di_lavoro_fuori_stampa.py`
     - [x] i tetti del cricchetto scendono · `python3 -m pytest -q scripts/tests/test_misura_standard_tavolo.py`
     - [ ] unita su main con la CI verde · `git log origin/main --oneline --grep R-362`
-- [ ] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
-  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0
+- [x] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
+  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0 · Visto: #1098 · e48ac98f · 2026-12-24 · thread «Portare a zero le schede non verificabili»
   - Chiusura: le righe «Boost log», «Benchmark», «changelog», «era:» e i blocchi `storico` non entrano nelle letture numeriche: `dmcore.testo.senza_storia` le toglie tenendo i numeri di riga, per `estrai`, il lettore delle creature, `derive_statblocks`, `validate_bestiario`, `verifica_scheda` e i recinti dei master. Fonti citate e template dichiarati si leggono ancora dal file com'è. Nessun numero di scheda cambia.
   - Misura: `python3 -m pytest -q scripts/tests/test_numeri_dalla_storia.py`; proposte di `derive_statblocks` da 6 a 3 (Orion, Signore Ventolesto e zog-tar nascevano da righe di storia).
   - Limiti: restano letti una riga di storia senza etichetta, «era:» a capo di un paragrafo senza riga vuota e i valori di prima in una tabella sotto un titolo qualunque. `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`, e su skullcrusher legge «barbaro 14» dalla prosa senza effetto sulle uscite scritte. Il riepilogo «Scheda 2: DARA» di `ARC08-01-GUIDA-DM.md` scrive ancora CA 21 contro 20 di `ARC08-02` §3: è contenuto, non toccato.
