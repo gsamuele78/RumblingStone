@@ -591,10 +591,10 @@ l'orog `[CANONE — DM 2026-11-20, card «Serie d'élite più orog»]` scendeva 
 100 pf, e prende un livello di guerriero e Robustezza Migliorata: GS 15,
 122 pf, CA 27 (A.3). L'EL passa da 14,9 a 15,6, sotto il tetto di 16. La
 cima della rampa di Grimjaw è chiusa `[CANONE — DM 2026-11-25, card
-«rampa di Grimjaw»]`: contro Borin e Yrsa insieme Grimjaw ripiega 54 volte
-su cento, va a 0 pf o meno 19, e uno dei due va a terra 73 (Scena 4).
-<!-- storico -->Scartato dal DM: la rampa aperta, con la guardia che si aggira (70, 22 e
-28).<!-- /storico -->
+«rampa di Grimjaw»]`: contro Borin e Yrsa insieme Grimjaw ripiega 55 volte
+su cento, va a 0 pf o meno 21, e uno dei due va a terra 68 (Scena 4).
+<!-- storico -->Scartato dal DM: la rampa aperta, con la guardia che si aggira (72, 21 e
+24).<!-- /storico -->
 
 <!-- storico -->
 *Fino al quarto giro (2026-11-25) questa pagina raccontava le prove per
@@ -795,7 +795,7 @@ tutti insieme.<!-- /storico -->
 - Dalla cinta il suo fuoco apre i duelli degli altri, se lancia prima che
   Borin e Yrsa escano: Grimjaw ripiega, o va a 0 pf o meno 34 volte su
   cento, senza che un nano cada; contro Gorthak
-  uno dei due cade 3 volte su cento se esce prima Yrsa, 29 se esce prima
+  uno dei due cade 3 volte su cento se esce prima Yrsa, 19 se esce prima
   Borin (§0-bis; Scena 4). Dopo, la palla prende anche i nani, e la scelta
   è sua.
 - Il Giorno 3 ha i muri: il *muro di pietra* sopra il Re, il *muro di
@@ -1677,8 +1677,8 @@ possono unirsi come per Gorthak, lasciando il loro settore alle tacche.
 
 **Il DM lo dice prima, in chiaro.** Grimjaw con quattro orog (EL circa 16)
 è uno scontro per Borin e Yrsa insieme, e anche così Grimjaw ripiega poco
-più di una volta su due (54), va a 0 pf o meno 19 volte su cento, e uno
-dei due va a terra 73; nelle
+più di una volta su due (55), va a 0 pf o meno 21 volte su cento, e uno
+dei due va a terra 68; nelle
 prove nessun nano cade solo se Ragnhild apre col fuoco dalla cinta prima che i
 due salgano. Borin da solo cade sempre, e Grimjaw non scende mai a 61;
 lo stesso Harbek e Nala senza Ragnhild. Yrsa da sola lo fa ripiegare 16
