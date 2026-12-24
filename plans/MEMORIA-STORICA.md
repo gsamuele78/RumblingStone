@@ -7473,3 +7473,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** contro le protezioni solo il *dissolvi magie* che Fauci ha già; la scheda non prende altri incantesimi né oggetti. Il cavaliere passa da Guerriero 6 a Guerriero 7/Guardia Nera 4 (GS 10 → 11). Se la *protezione dall'energia* regge, il Re resta in piedi e gli 8 pf non si applicano. Lato ovest, bocca M/N e quote 34,5 e 31,5 m sono [INFERRED], da confermare.
 - **Misura:** rispetto alla sequenza di prima: round da 5 a 6, Volontà di Fauci da +22 a +20, cono da 18 a 15 m, cavaliere da 95 a 104 pf e da +18, 3d8+21 a +21, 3d8+66. L'EL dello scontro del soffio passa a 16,5 (tetto APL+4: 16 con APL 12, 17 con APL 13).
 - **Questioni aperte:** la pozione di *resistere all'energia* (fuoco) del cavaliere; il round d'arrivo degli orchi dalle torrette (1d8+17 con 2 balestrieri, proposta); che cosa tolga a Fauci il «−1 uso del soffio» dell'esito con Skullcrusher; l'EL 16,5 per i pregen di APL 12; Re in T18 o T19 e Yrsa in S20 o U19 (in U19 è fuori dal cono, contro la card del 25/11); il Re in piedi contro il testo delle Scene 7-9 e di ARC08-10 e ARC08-11, scritto per gli 8 pf; la spinta di Borin, che porta il Re fuori dal cono mentre il canone del 22/10 lo vuole preso in ogni ramo; la mappa 2B e la tabella B4 (PortaleForgia-P5-B4), ancora della versione di prima.
+
+### MS-0603 · 2026-12-24 · R-267: le serate 1 e 2 prima della stampa, con i conti del Re nella Scena 6
+
+- **Data:** 2026-12-24
+- **PR:** #975
+- **ADR:** ADR-0146
+- **Nodo:** R-267
+- **Temi:** arc08 scena-6 re-thorek porta-interna mandibola ragnhild yrsa handout stampa serate
+- **Origine:** Jfs, 24/12: l'arco 08 va stampato per la settimana del 6 gennaio senza perdere qualità. Lettura a freddo e prima prova di stampa delle serate 1 e 2.
+- **Testo:** il Re comanda dalla Porta Interna e raggiunge la terrazza a piedi, 102 m misurati sulla 2A (+13,5 m in M14-T19). La mandibola è seminata in DEF-1, Ragnhild e Yrsa stanno al loro posto, l'Handout 0 non dice la durata che resta, i testi dei giocatori non nominano chi arriva nel finale.
+- **Decisioni:** la partenza del Re due round di griglia prima della caduta del cancello è [INFERRED]. Le scelte del 24/12 su DEF-3 restano fuori da questa PR (ramo di DEF-3).
+- **Misura:** lettura a freddo: due difetti gravi su tempi e distanze del Re, corretti; cancelli dei contenuti verdi.
+- **Questioni aperte:** la frase del Re; la prosa nuova non votata dal DM; seconda lettura a freddo sulla Scena 6; se i 27 round della barella contino anche i 13,5 m da M14.
