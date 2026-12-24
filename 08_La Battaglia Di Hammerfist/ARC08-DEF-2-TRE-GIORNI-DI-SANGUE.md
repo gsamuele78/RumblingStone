@@ -2812,6 +2812,8 @@ spingere). Ci prova chi è lì; ogni tentativo è un round, e finché la statua
 è chiusa non passa nessuno. Le lanterne della Sessione 1 bruciano alla base,
 e Nala ha **+2**: qualcuno ha già toccato la pietra giusta, mille volte
 `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
+La statua scorre a ovest: Borin e Nala, che stanno dove va a finire, si fanno
+di lato, e Nala continua a instradare i nani.
 
 **Le tre fasi**, sei round l'una. All'inizio di ogni fase ogni pregen sceglie
 una via da tenere, o resta col Re.
@@ -2820,7 +2822,7 @@ una via da tenere, o resta col Re.
 |---|---|---|
 | **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dalla Porta Interna, sfondata al round 4, gli ~80 della coda (dal round 7: la domanda al DM è nella H3-1); ~20 per lato contro le torrette | la scala est, la scala ovest, l'arco sud della Porta Interna |
 | **2** (round 7-12) | gli stessi, di più | le stesse tre |
-| **3** (round 13-18) | tutti, contro la bocca del tunnel | il chokepoint (AI05 sulla H3-1), più un lato per ogni torretta caduta (sotto); gli altri dentro con la colonna |
+| **3** (round 13-18) | tutti, contro la bocca del tunnel | il chokepoint (AJ05 sulla H3-1), più un lato per ogni torretta caduta (sotto); gli altri dentro con la colonna |
 
 **Come si tiene una via** `[CANONE — DM 2026-10-22]`. Una prova
 per fase per ogni via tenuta da un pregen: d20 + il suo bonus Combattere

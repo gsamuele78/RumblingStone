@@ -1987,6 +1987,20 @@
         3.0
       ],
       "label": "Incendi ai lati della Porta Interna"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        6.0,
+        42.0
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        100.5,
+        42.0
+      ]
     }
   ],
   "hazards": [

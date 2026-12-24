@@ -45,7 +45,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Cortile interno | 90 × 30 m | AE-CL, righe 21-40 | — |
 | Cortile esterno | 90 × 40,5 m | AE-CL, righe 43-69 | — |
 | Statua del Re Antenato | alta 4 m, base 3 × 3 m, appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna | BH-BI, righe 22-23 | — |
-| Tunnel di fuga | dietro la statua, una fila sola; scende al Cuore della Montagna | ❔ BH21, nel muro, a nord della statua e nascosto dal suo basamento | — |
+| Tunnel di fuga | dietro la statua, una fila sola; scende al Cuore della Montagna | ❔ BH21, nel muro, dietro la statua: lo copre finché la statua non si sposta a ovest | — |
 | Atrio della cittadella | portale largo 6 m nel muro nord del nucleo, contro la roccia; cade il Giorno 3 | BJ-BM riga 21 | — |
 | Muri del 372 | alti 10,5 m, camminamento di 3 m in cima (DM 22/12, supera i 10 m del 9/12); restano il muro nord e le tracce a terra di ovest ed est; il muro sud è la Porta Interna, 9 m più a sud di quello del 372 (porta e targa rimontate sul riporto della scarpa) `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]` | tracce in AW e BT, righe 24, 30 e 37 | — |
 | Fianchi della cinta | pareti di roccia accanto al cortile interno (+100 m), ghiaione ripido accanto al cortile esterno; alle brecce nella cinta del cortile interno si sale solo dalle due cenge; la breccia del Muro Est del Giorno 2 si raggiunge dalla rampa di macerie dei giganti, per questo a est resta una striscia di pendio praticabile fra cinta e ghiaione (CQ-CV, righe 46-73) | ⛰ e 🪨 oltre la cinta | — |
@@ -133,8 +133,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 23 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🔵 🔵 🔵 🔵 🔵 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬛ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ 🗿 🗿 ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 24 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🔵 🔵 🔵 🔵 🔵 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🪨 ⬜ ⚒ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 25 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🔵 🔵 🔵 🔵 🔵 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟦 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-26 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔳 🔵 🔳 🔵 🔵 🗼 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🗼 🔵 🔵 🗼 🔵 🗼 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-27 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🗼 🎯 🗼 🗼 🪜 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🪜 🗼 🗼 🎯 🗼 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+26 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔳 🔵 🔳 🔵 🔵 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔵 🔵 🔳 🔵 🔳 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+27 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🔳 🎯 🔳 🔳 🪜 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🪜 🔳 🔳 🎯 🔳 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 28 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🚪 🏰 🏰 🏰 🏰 🏰 🏰 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 29 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 30 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -178,7 +178,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 68 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🔵 🔵 🚪 🔵 🔵 🗼 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🗼 🔵 🔵 🔵 🚪 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 69 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🔵 🔵 🔵 🔵 🔵 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🔵 🔵 🔵 🔵 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 70 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-71 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🔵 🔵 🔵 🔵 🔳 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔵 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+71 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔵 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 72 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🔳 🔳 🔳 🔳 🚪 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🗼 🎯 🔵 🗼 🎯 🗼 🔵 🔵 🔵 🔳 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🗼 🎯 🗼 🔵 🎯 🗼 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🚪 🔳 🔳 🔳 ⬜ 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 73 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🗼 🎯 🗼 🎯 🗼 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🚪 🚪 🚪 🚪 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🗼 🎯 🗼 🎯 🗼 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 74 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🌉 🔴 🔴 🌉 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
@@ -269,6 +269,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo AD70-AD70 ; ingegnere
 @ruolo AC71-AC71 ; ingegnere
 @ruolo AD71-AD71 ; ingegnere
+@ruolo AD68-AE68 ; balestriere
+@ruolo AE69-AE70 ; balestriere
+@ruolo AE71-AE71 ; balestriere
 @ruolo CM70-CM70 ; ingegnere
 @ruolo CN70-CN70 ; ingegnere
 @ruolo CM71-CM71 ; ingegnere
@@ -293,12 +296,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @vuoto AB46-AD46
 @ponticello AC46
 @zone AB43-AD45 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina AC28
-@zone AC46-AC46 ; Ponticello di legno: tolto; davanti alla porta bassa il camminamento è tagliato
+@zone AC46-AC46 ; Ponticello di legno: tolto dalla Scena 7; davanti alla porta bassa il camminamento è tagliato
 @torretta CM43-CO45 ; rinforzata S ; rinforzata N
 @vuoto CM46-CO46
 @ponticello CN46
 @zone CM43-CO45 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina CN28
-@zone CN46-CN46 ; Ponticello di legno: tolto; davanti alla porta bassa il camminamento è tagliato
+@zone CN46-CN46 ; Ponticello di legno: tolto dalla Scena 7; davanti alla porta bassa il camminamento è tagliato
 @mark 1 ; BH34 ; Re Thorek XIII (Ftr/Nobile GS 16) ; RT
 @mark 2 ; BK34 ; Guardie Reali (elite)
 @mark 3 ; BI36 ; Madre Dagmar Forgiapietra (Clr 14) ; MD
@@ -307,7 +310,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 6 ; X27 ; Ingegneri da Guerra (GS 3)
 @mark 7 ; BH53 ; Nani d'Élite (cuneo) (GS 4)
 @mark 8 ; BH54 ; Borin Giuraferro (Ftr) ; BG
-@mark 9 ; AF71 ; Dara Occhiolesto (Rgr) ; DO
+@mark 9 ; AD69 ; Dara Occhiolesto (Rgr) ; DO
 @mark 10 ; AC69 ; Balestrieri Torre Ovest (GS 3)
 @mark 11 ; CM69 ; Balestrieri Torre Est (GS 3)
 @mark 12 ; AY66 ; Nala Cantapietre (Brd) ; NC
@@ -348,6 +351,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone AA68-AF73 ; Torre Ovest (Porta Ovest): 9 × 9 m, alta 20 m, 2 baliste, 10 balestrieri
 @zone CK68-CP73 ; Torre Est: 9 × 9 m, alta 20 m, 2 baliste, 10 balestrieri
 @zone BH22-BI23 ; Statua del Re Antenato: 4 m, davanti alla porta segreta
+@spostabile BH22-BI23 ; la statua del Re Antenato si sposta a ovest e scopre la porta del tunnel
 @zone BJ21-BM21 ; Porta dell'atrio (6 m)
 @zone BO21-BP21 ; torre nord del 372, con le campane: inglobata nel muro nord, senza accesso
 @zone AW37-BT41 ; Nucleo: fucina, incudine, pozzo, gru, postierla
@@ -511,7 +515,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Dara:** ancora AD69, +20 m (copre la ritirata)
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
 - **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
-- **Nala:** BG22, accanto alla statua (apre il tunnel segreto BH21)
+- **Nala:** BG22, accanto alla statua (apre il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
 - **Re Thorek:** BH34 (morente a 8 PF, va portato)
 
 ---
@@ -574,7 +578,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Porta interna in cima alla scarpa | BG-BJ, righe 41-42; scale AM-BF e BK-CD righe 43-44 | 20 m sopra il cortile esterno, 6 m larga, 90 pf: chi sfonda il cancello deve salire le scale (gradini rotti dall'assedio: metà velocità; 3 m di larghezza) sotto il tiro del muro: ultimo chokepoint prima del cortile interno |
 | Riserva | BS-CB, righe 56-57 | 30 nani (2 unità di balestrieri, 1 di veterani): il DM la manda dove si apre la breccia |
 | Montagna a nord | righe 01-20, tutte le colonne | roccia viva; l'unico ingresso è il portale dell'atrio (BJ-BM21) |
-| Tunnel di fuga | ❔ BH21, nel muro, a nord della statua | una fila sola; scende al Cuore della Montagna (L3) |
+| Tunnel di fuga | ❔ BH21, nel muro, dietro la statua | una fila sola; scende al Cuore della Montagna (L3) |
 
 ### ⚔️ TATTICHE (companion T5b, consolidato da POSIZIONI PG + DISTANZE)
 

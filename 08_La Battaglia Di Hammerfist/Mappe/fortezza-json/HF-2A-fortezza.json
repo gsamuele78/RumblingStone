@@ -3315,6 +3315,83 @@
         42.0
       ],
       "label": "Ghiaione ripido sotto il fianco est"
+    },
+    {
+      "type": "🔳",
+      "at": [
+        42.0,
+        37.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        136.5,
+        37.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        141.0,
+        37.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        144.0,
+        37.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        36.0,
+        39.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        39.0,
+        39.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        40.5,
+        39.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        138.0,
+        39.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        139.5,
+        39.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        142.5,
+        39.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        46.5,
+        105.0
+      ]
     }
   ],
   "units": [
@@ -3462,16 +3539,6 @@
         105.0
       ],
       "name": "Ingegneri da Guerra, serventi della balista AC73",
-      "faction": "Nani",
-      "cr": "GS 3"
-    },
-    {
-      "token": "🔵",
-      "at": [
-        46.5,
-        105.0
-      ],
-      "name": "Ingegneri da Guerra, serventi della balista AE73",
       "faction": "Nani",
       "cr": "GS 3"
     },
@@ -4375,6 +4442,16 @@
         39.0
       ],
       "name": "Ingegneri da Guerra, serventi della balista CQ27",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        45.0,
+        105.0
+      ],
+      "name": "Balestrieri Torre Ovest",
       "faction": "Nani",
       "cr": "GS 3"
     }

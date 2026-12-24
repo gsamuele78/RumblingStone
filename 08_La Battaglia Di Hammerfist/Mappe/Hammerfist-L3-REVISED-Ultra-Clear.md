@@ -66,7 +66,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 26 🪨 🪨 🏰 🏰 🚪 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🚪 🏰 🏰 🪨 🪨
 27 🪨 🪨 🏰 🔵 🪜 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🪜 🔵 🏰 🪨 🪨
 28 🪨 🪨 🏰 🏰 🚪 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🚪 🏰 🏰 🪨 🪨
-29 🪨 🪨 🏰 🕳 🌉 🕳 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🕳 🌉 🕳 🏰 🟩 🟩
+29 🪨 🪨 🏰 🕳 🕳 🕳 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🕳 🕳 🕳 🏰 🟩 🟩
 30 🪨 🪨 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🟩 🟩
 31 🪨 🪨 🏰 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🏰 🟩 🟩
 32 🪨 🪨 🏰 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🏰 🟩 🟩
@@ -103,7 +103,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @veste E26-E26 ; 🚪 ; 🏰
 @veste E27-E27 ; 🪜 ; 🏰
 @veste E28-E28 ; 🚪 ; 🏰
-@veste E29-E29 ; 🌉 ; 🏰
+@veste E29-E29 ; 🕳 ; 🏰
 @veste F11-F11 ; 🏰 ; 🧱
 @veste F29-F29 ; 🕳 ; 🏰
 @veste G24-AH25 ; 🔳 ; 🏰
@@ -117,7 +117,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @veste BP26-BP26 ; 🚪 ; 🏰
 @veste BP27-BP27 ; 🪜 ; 🏰
 @veste BP28-BP28 ; 🚪 ; 🏰
-@veste BP29-BP29 ; 🌉 ; 🏰
+@veste BP29-BP29 ; 🕳 ; 🏰
 @veste BQ11-BQ11 ; 🏰 ; 🧱
 @veste BQ29-BQ29 ; 🕳 ; 🏰
 @veste BR11-BR40 ; 🏰 ; 🧱
@@ -135,14 +135,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @deroga oggetti/porta-enorme ; la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2
 @torretta D26-F28 ; rinforzata S ; rinforzata N
 @vuoto D29-F29
-@ponticello E29
 @zone D26-F28 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina E11
-@zone E29-E29 ; Ponticello di legno: tolto; davanti alla porta bassa il camminamento è tagliato
+@zone E29-E29 ; Camminamento tagliato: davanti alla porta bassa; il ponticello di legno è tolto dalla Scena 7
 @torretta BO26-BQ28 ; rinforzata S ; rinforzata N
 @vuoto BO29-BQ29
-@ponticello BP29
 @zone BO26-BQ28 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina BP11
-@zone BP29-BP29 ; Ponticello di legno: tolto; davanti alla porta bassa il camminamento è tagliato
+@zone BP29-BP29 ; Camminamento tagliato: davanti alla porta bassa; il ponticello di legno è tolto dalla Scena 7
 @mark 1 ; AM10 ; Nucleo (portatori, feriti, leader) (misti)
 @mark 2 ; AA11 ; Anello difensivo — arco OVEST (guerrieri)
 @mark 3 ; AT11 ; Anello difensivo — arco EST (guerrieri)
@@ -193,6 +191,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone E10-E10 ; Scala chiusa nella roccia al bastione B1: 20 m, 6 round (3 col doppio movimento)
 @zone BP10-BP10 ; Scala chiusa nella roccia al bastione B2: 20 m, 6 round (3 col doppio movimento)
 @zone AJ5-AK6 ; Statua del Re Antenato
+@spostabile AJ5-AK6 ; la statua del Re Antenato si sposta a ovest e scopre la porta del tunnel
 @zone AL4-AO4 ; Porta dell'atrio
 @zone AQ4-AR4 ; torre nord del 372, con le campane: inglobata nel muro nord, senza accesso
 @zone Y19-AV24 ; Lato sud del cortile del 372: postierla
@@ -243,7 +242,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - Camminamento del muro della Porta Interna (3 m, in cima alle righe 24-25): gli 8 balestrieri tirano giù sulle due rampe **fino al round 4**. Le scale interne 🪜 Z23-AH23 (ovest) e AM23-AU23 (est) corrono lungo il lato nord del muro e portano sul camminamento, non alla porta.
 
 **4 PG (pregen):**
-- **Borin 🔵** (AI05): retroguardia al chokepoint del tunnel
+- **Borin 🔵** (AI05): retroguardia accanto al chokepoint del tunnel (AJ05)
 - **Dara 🔵** (AK05): sulla base della statua (elevata), tiro di copertura sulla ritirata
 - **Harbek 🔵** (AK10): fianco del Re, lo tiene in vita (*Cura Ferite Serie*); ha la *barriera di lame* per chiudere una via (canone, Scena 7)
 - **Nala 🔵** (AH05): instrada i nani nel tunnel, luci e trappole
