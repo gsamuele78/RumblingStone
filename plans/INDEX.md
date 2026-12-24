@@ -97,6 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-24, stampa dell'ARC-08: si compilano schede dei pregen, eroi del DM e handout; le serate 1 e 2 vanno in una PR a parte dopo la prova della campale del 6 gennaio; il nodo «Stampa dell'ARC-08» è da proporre, MS-0607)_
 - ⬜ _(2026-12-24, R-359: il lettore delle schede salta le righe di storia; resta nel riepilogo di ARC08-01 la CA 21 di Dara contro 20 di ARC08-02 §3, MS-0596)_
 - ⬜ _(2026-12-24, R-056: nel Drappo DM le righe sotto 7 pt passano da 29 a 0; Jfs approva le pagine; restano due riquadri che salgono sopra il testo che li precede e le mappe di Abbazia e Palio, MS-0597)_
 - ⬜ _(2026-12-24, R-356, ADR-0200 proposta: in sola lettura il server dei tool nega tutto salvo `scripts/sola_lettura.toml`, 163 → 75 tool; manca l'ok di Jfs, e i tool negati di uso comune si riammettono con la prova, MS-0591)_
