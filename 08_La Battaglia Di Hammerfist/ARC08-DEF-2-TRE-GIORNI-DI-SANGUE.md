@@ -2610,7 +2610,7 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
 | **3** | resta nello stesso punto per un round intero, a fauci spalancate, e **prepara il cono**. È un segno di scena scelto dal DM, solo per il primo cono: *Shape Breath* non lo chiede, e colpirlo non gli fa perdere il soffio | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
 | **4** | **la picchiata e il soffio**: con Attacco in Volo scende a 45° fino a 24 m, avanza di 4,5 m in piano, soffia e risale a 31,5 m, sul bordo nord di G1. **Cono di 15 m**, 16d4 acido, Riflessi **CD 29** dimezza. Dopo un cono il soffio torna in 1d4+1 round | vedi sotto |
 | **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
-| **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 4d8+88 (106 di media) | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
+| **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 (132 di media) | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
 
 - **La lancia è del cavaliere, la carica è del drago** che lo porta. È una
   lancia da cavaliere normale, con 3 m di portata, contati dallo spazio del
@@ -2909,7 +2909,7 @@ piedi. Al tavolo si conta così.
    tolta, lo assorbe lei.
 2. **La lancia** (round 6): +21 contro CA 30 meno l'1d4 che il cono ha tolto
    alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+66 (da 69 a 90),
-   critico 4d8+88; Punire il Bene è già dentro. Ogni colpo a segno passa i
+   critico 5d8+110; Punire il Bene è già dentro. Ogni colpo a segno passa i
    50 danni: il Re tira Tempra **CD 15** o muore `[SRD: Massive Damage]`. Ha
    +17, +15 nell'Aura di Disperazione del cavaliere, e fallisce solo con 1.
 3. **L'acido nelle giunture**, dal round 6. L'acido del cono resta
@@ -3762,7 +3762,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
-**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 4d8+88) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
+**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
 
 **A.7 · Bugbear assassino** (×8)<!-- apparato --> · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`<!-- /apparato --> · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 
