@@ -1345,8 +1345,8 @@ la regola è in `ARC08-DEF-2`, §0-bis, «Il comandante a 0 pf o meno».
 
 Il +8 sposta poco contro Gorthak, 0 o 2 punti sulle due cifre del comandante e
 1 o 3 sugli eroi a terra, perché Borin e Yrsa lo colpiscono già quasi
-sempre. Contro Grimjaw, che ha CA 27, sposta di più: a rampa chiusa 7 punti
-verso la fuga e 9 in meno di eroi a terra<!-- storico -->, a rampa aperta 11 e 16<!-- /storico -->.
+sempre. Contro Grimjaw, che ha CA 27, sposta di più: a rampa chiusa 9 punti
+verso la fuga e 10 in meno di eroi a terra, a rampa aperta 9 e 14.
 L'azione standard in più pesa di più: contro Grimjaw a rampa chiusa toglie
 16 punti agli eroi a terra, contro Gorthak fino a 12; e contro Gorthak porta
 fino a 10 punti dalla fuga allo 0 pf. L'azione di movimento in più dà le

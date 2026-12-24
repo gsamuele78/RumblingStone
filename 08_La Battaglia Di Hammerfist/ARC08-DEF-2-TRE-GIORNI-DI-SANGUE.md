@@ -581,7 +581,7 @@ terra 66 volte su cento, Yrsa e poi Borin 11), e i randelli Grandi dell'SRD,
 <!-- storico -->
 **Gorthak Avanzato è scartato** `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`
 (A.1-bis): il Gorthak di oggi è la versione dura. Con
-l'archetipo Borin e poi Yrsa vanno a terra 94 volte su cento, e il Gorthak
+l'archetipo Borin e poi Yrsa vanno a terra 91 volte su cento, e il Gorthak
 di oggi sta già sotto il tetto (EL 12,6 contro 16).
 <!-- /storico -->
 
@@ -664,8 +664,8 @@ un'azione, e in un round se ne spende al più uno.
   giocatori (`ARC08-DEF-1`, Scena 8, regola 2).
 - **Quanto pesa**, se i due eroi lo spendono nello stesso scontro, che è il
   massimo: contro Gorthak, con Borin che esce per primo, un eroe va a terra
-  67 volte su cento col +8 e 58 con l'azione standard in più, invece di
-  70; con Yrsa per prima 17 e 11 invece di 19. Contro Grimjaw, a rampa
+  57 volte su cento col +8 e 46 con l'azione standard in più, invece di
+  60; con Yrsa per prima 18 e 12 invece di 19. Contro Grimjaw, a rampa
   chiusa, 64 e 57 invece di 73<!-- storico -->; a rampa aperta, scartata dal DM, erano 12 e
   13 invece di 28<!-- /storico -->
   (`plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_punto_eroe.md`).
@@ -1091,7 +1091,7 @@ avrebbe prese comunque `[CANONE — DM 2026-10-22]`.
 uno scontro per più eroi: da solo, Borin cade sempre, e Gorthak fugge sette
 volte su cento; con le frecce di Dara dalla torre Gorthak fugge 62 volte su
 cento e va a 0 pf o meno 38, ma Borin cade 73 volte su cento. Con Yrsa conta chi esce per primo: se esce
-Borin, uno dei due va a terra 70 volte su cento; se esce Yrsa, 19. E
+Borin, uno dei due va a terra 60 volte su cento; se esce Yrsa, 19. E
 Gorthak non sempre fugge: va a 0 pf o meno 43 volte su cento se esce prima
 Borin, 56 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
 comandante»). Gli eroi escono dallo sportello uno a round, e accanto a Gorthak ci
@@ -1735,7 +1735,7 @@ da solo (§0-bis, «Il comandante a 0 pf o meno»). Le cifre sono volte su cento
 le altre righe da `esito_simulazione.md`. Le righe che tornano uguali nella tabella della rampa aperta vengono da un altro lancio dello script, e uno o due punti di differenza sono rumore.<!-- /apparato --> Ragnhild non sale: la rampa chiusa
 non la riguarda<!-- storico -->, e la sua riga è quella della rampa aperta<!-- /storico -->. Le prove con
 la regola dell'orog che si stacca (la cima chiusa dai due davanti) danno
-gli stessi numeri entro due punti, e Borin e Yrsa fanno 53, 19 e 73.
+gli stessi numeri entro due punti, e Borin e Yrsa fanno 56, 20 e 68.
 
 <!-- storico -->
 **Scartato dal DM: la rampa aperta**, dove la guardia si aggirava. La
@@ -1746,7 +1746,7 @@ tabella resta solo per confronto: al tavolo si usa quella qui sopra.
 | Borin da solo | 12 | mai | 2,2 | — | 90 |
 | Yrsa da sola | 34 | 17 | 2,4 | 2,1 | 52 |
 | Borin e Yrsa | 72 | 21 | 2,1 | 2,0 | 24 |
-| Borin, Yrsa e Harbek (senza incantesimi) | 68 | 29 | 2,0 | 2,0 | 42 |
+| Borin, Yrsa e Harbek (senza incantesimi) | 69 | 29 | 2,0 | 2,0 | 39 |
 | Borin e Yrsa, con Ragnhild che apre col fuoco dalla cinta | 66 | 34 | 1,5 | 1,3 | mai |
 | Harbek e Nala | mai | mai | — | — | sempre |
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 19 |
@@ -1754,7 +1754,7 @@ tabella resta solo per confronto: al tavolo si usa quella qui sopra.
 <!-- /storico -->
 
 Con Ragnhild che apre insieme a Borin e Yrsa, il duello è chiuso già al
-primo round più di una volta su due (61, contando il ripiego e lo 0 pf): Grimjaw ha Iniziativa +4 contro il +6 di lei, e
+primo round più di una volta su due (62, contando il ripiego e lo 0 pf): Grimjaw ha Iniziativa +4 contro il +6 di lei, e
 quattro volte su dieci ha già agito quando la palla arriva. Da sola,
 Ragnhild lo fa ripiegare 92 volte su cento, in due round e mezzo, e va a
 terra 8: Grimjaw risponde con l'arco e manda i due orog dietro sul
