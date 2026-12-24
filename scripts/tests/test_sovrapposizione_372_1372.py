@@ -580,7 +580,10 @@ class TestBaselineR266(unittest.TestCase):
         self.assertEqual(mancanti, self.OGGETTI_NOTI_MANCANTI)
         self.assertEqual(scarti, self.SCARTI_NOTI)
         presenti = {o["id"] for o in self.rap["oggetti"] if o["stato"] == "presente"}
-        self.assertEqual(presenti, {o["id"] for o in self.dati["oggetti"]})
+        assenti = {o["id"] for o in self.rap["oggetti"] if o["stato"] == "dichiarato"}
+        # la torre est del cortile non esiste piu' nel 1372 (Jfs, 23/12)
+        self.assertEqual(assenti, {"torre-est"})
+        self.assertEqual(presenti, {o["id"] for o in self.dati["oggetti"]} - assenti)
         dichiarati = {s["id"] for s in self.rap["scarti"] if s["stato"] == "dichiarato"}
         self.assertEqual(dichiarati, {"atrio"})
 

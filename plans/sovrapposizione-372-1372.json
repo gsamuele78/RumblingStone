@@ -56,7 +56,8 @@
     {"id": "postierla", "nome": "Postierla", "ancora372": "postierla",
      "cerca1372": {"testo": ["postierla"]}},
     {"id": "torre-est", "nome": "Torre est del cortile", "ancora372": "torre-est",
-     "cerca1372": {"testo": ["torre est"]}},
+     "cerca1372": {"testo": ["torre est"]},
+     "assente_per_scelta": {"motivo": "Nel 1372 la torre est del cortile non esiste più (abbattuta); nel 372 resta.", "decisione": "Jfs 2026-12-23, commento sulla mappa H3-1; supera per questa torre «restano tutti» (S2, 16/12)"}},
     {"id": "statua", "nome": "Statua del re", "ancora372": "statua",
      "cerca1372": {"testo": ["statua"]}}
   ],

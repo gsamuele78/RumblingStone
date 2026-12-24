@@ -9853,8 +9853,6 @@
 <use href="#pr_stairs" x="1978" y="1367" width="28" height="28"/>
 <ellipse cx="2021" cy="1384" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_stairs" x="2006" y="1367" width="28" height="28"/>
-<ellipse cx="2049" cy="1384" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
-<use href="#pr_tower" x="2034" y="1367" width="28" height="28"/>
 <ellipse cx="2665" cy="1384" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="2650" y="1367" width="28" height="28"/>
 <ellipse cx="2693" cy="1384" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
