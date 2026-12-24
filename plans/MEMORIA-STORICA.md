@@ -7606,3 +7606,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la mappa è solo per il DM, perché svela fosse e baliste, e per ora resta fuori dall'atlante (scelta del coordinatore; il DEF-4 la vuole nella griglia di M7-B prima della stampa). La postierla, che la M7-B approvata disegna come porta segreta in B10, a ovest dietro la scala, supera D44, che la metteva a sud sotto la torre est. La card di Jfs del 24/12, «Dal ciglio del cortile», chiude la domanda (a) di MS-0569. Il controllo del canone ha trovato nel DEF-4 tre passi col tetto dei cavi a 6 m: ora seguono il canone del 9/12 (19,5 m, meno 6,5 m per argano vinto); allineati anche le corde, dal ciglio, e Brynja in K14. Rigenerati i cinque booklet dell'arco 07 che contengono quei passi. È uno schizzo provvisorio (`PROVENIENZA.txt`): lo sostituisce la mappa nello stile delle altre.
 - **Misura:** `collaudo_mappe` 7 mappe, 0 errori; `validate_maps` verde senza rigenerare SVG; 51 prove su contratti e sovrapposizione 372/1372. Una prima versione passava gli stessi controlli e contraddiceva la vista approvata: se n'è accorto solo il confronto delle immagini.
 - **Questioni aperte:** il testo della griglia mette ancora la postierla in W18, e altri passi di DEF-4, atlante e Hammerfist L2-L3 la tengono a est (PR delle mappe che segue); da che fianco si scende dopo B10 lo decide Jfs; la balista «dentro la montagna» a 12 m e B1 nella fossa vanno conciliate; il DEF-4 dice ancora che l'immagine disegna gli argani in C-E e T-V (PR delle baliste nascoste); la leggibilità al tavolo la dice Jfs dopo una serata.
+
+### MS-0613 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
+- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
+- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
+- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.

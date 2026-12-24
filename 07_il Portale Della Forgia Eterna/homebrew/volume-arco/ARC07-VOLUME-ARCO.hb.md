@@ -10000,7 +10000,7 @@ successo in più o in meno, si applica allo stesso modo.
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
 | **Dal round 2** | Una passata a round; fra un turno e l'altro resta a 19,5 m. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
 | **Chi sceglie** | La lista «Chi sceglie, se più cose lo chiamano», qui sotto; il re in campo, se lo ha sfidato, viene prima (A.5). Se nessuno lo chiama: balestre o campane, poi il re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
-| **Le corde** | Solo senza il re in campo. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
+| **Le corde** | Ripiego, se il re non scende. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
 | **Quote, cortile** | Mura **10,5 m**, camminamento **3 m**; caduta **3d6**, muro sud **10d6**. La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
@@ -10105,8 +10105,9 @@ DI LACRIME.»*
 
 #### Ordine di scena col re — round, innesco, chi agisce
 
-Vale solo se il DM porta il re in campo.
-Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
+È la scena normale: il re scende in campo. Se il DM
+lo tiene dentro, si gioca la Scena 11 senza di lui, con le corde delle gru dal
+ciglio del cortile.
 
 - **Dove sta il re.** All'inizio è nel cortile in L17, davanti alla porta
   principale che gli arieti battono, alle spalle dei PG.
@@ -10121,11 +10122,11 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
   da prima dell'alba, e avanzano con lui: il segnale è il re che avanza. Nel
   round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
   mette mai sulla linea del soffio. I balestrieri restano sul camminamento nord.
-- **Quale aggancio vale.** Con il re in campo vale il congegno degli argani di
-  A.5: agganciato, il drago resta sotto il tetto dei cavi (19,5 m, meno 6,5 m per
-  ogni argano vinto) finché i cavi tengono. Senza il
-  re valgono le corde del cortile, che lo tengono a terra un round.
-  I due congegni non si sommano.
+- **Quale aggancio vale.** La scena normale è il congegno degli argani di A.5,
+  col re in campo. Agganciato, il drago resta sotto
+  il tetto dei cavi: 13 m con un argano vinto, 6,5 m con due, a terra con tre.
+  Se il re non scende, valgono le corde delle gru dal ciglio del cortile, che lo
+  tengono a terra un round. I due congegni non si sommano.
 
 | Round | Innesco | Chi agisce |
 |---|---|---|
@@ -10329,10 +10330,11 @@ quello che cambia davvero.
   (Scena 10). Il Rubino lo ricorda come il
   giorno in cui il re è caduto.
   ⚠ Ora il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di
-  Brynja, e due morsi non lo fermano. Fino alla scelta del DM vale il canone
-  com'è scritto qui sopra; la card è in A.5, «Le card aperte di A.5», n. 14.
-- **La sfida del re**. Se il DM porta il re in
-  campo, il re esce come esca: posizioni, momento, guardie e round stanno in
+  Brynja, e due morsi non lo fermano. Vale la soglia a colpi di A.5
+  («G2-08 vale come regola di scena»).
+- **La sfida del re**. Il re esce come esca: è la
+  scena normale; se il DM lo tiene dentro, valgono
+  le corde delle gru. Con il re in campo posizioni, momento, guardie e round stanno in
   «Ordine di scena col re». Le tre baliste con gli argani aspettano nelle
   fosse coperte del cortile (M7-B, A.5). Quando il drago picchia sul re, i
   rampini lo agganciano e i cavi gli mettono un tetto: 19,5 m, meno 6,5 m per
@@ -10373,8 +10375,8 @@ quello che cambia davvero.
   preparato un'azione sul grido (guardie, baliste, argani) agisce adesso. Il re
   colpisce con l'attacco preparato «quando picchia» (**+27** contro il drago, A.5).
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
-- **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
-  questa scena, ed è provvisorio (A.5, card 13). La prima volta che il re lo
+- **Il grido è in una lingua inventata.** «Drakh gorûn» è un comando in nanico
+  inventato per questa scena. La prima volta che il re lo
   grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
   vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*.
@@ -10512,7 +10514,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 | Nel cortile c'è | Se qualcuno lo usa |
 |---|---|
-| **Le corde delle gru sul ciglio del cortile**, tese e bagnate | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve |
+| **Le corde delle gru sul ciglio del cortile** (se il re non scende), tese e bagnate | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve |
 | **La fucina originale**, accesa da stanotte | ci si può spingere dentro qualcosa. Il drago è **immune all'acido, non al calore della forgia**: 4d6 e — più utile — il fumo gli toglie l'olfatto per 1d4 round |
 | **La cisterna sotto il pozzo** | l'acido colpisce l'acqua e **ribolle**: nuvola che oscura, −4 agli attacchi di tutti. Danneggia i PG quanto lui. È una **scelta**, non un trucco |
 | **Le campane della torre nord** | il suono nell'aria fredda copre il battito d'ali: con le campane suonate il drago **perde il round di sorpresa** della picchiata: Ascoltare CD 20 per sentirlo arrivare (e chi le suona si fa **bersagliare**) |
@@ -10559,7 +10561,7 @@ Per tutti, tre cose SRD:
   colpisce per primo, poi è attacco completo. È il round di Thorik e di Tordek,
   e il colpo preparato di Tordek può essere il suo Pugno Stordente.
 - **Le corde delle gru** (la tabella qui sopra).
-  Valgono solo senza il re in campo; con il re vale il congegno degli argani
+  Sono il ripiego se il re non scende; col re vale il congegno degli argani
   («Ordine di scena col re», «Quale aggancio vale»). Si fa **tutto
   nello stesso momento**, con azioni preparate sullo stesso innesco: *«quando
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
@@ -11125,11 +11127,11 @@ la soglia, il palo centrale, sé stesso, e la Catena (Scena 7).
 
 ### A.5 · Re Thorek I, Sorella Brynja e il congegno degli argani (Scene 4 e 11)
 
-Thorgrim è un vecchio, vivo e fragile, che non combatte. Il re combatte solo
-se il DM lo porta in campo, e la scelta va segnata nel registro della serata.
-Nella serata di prova il DM l'ha portato:
-il re esce come esca nel cortile e sfida il drago, con Brynja alle spalle e un
-congegno di cavi e argani. Questa sezione dà le
+Thorgrim è un vecchio, vivo e fragile, che non combatte. Il re combatte: è la
+scena normale, e se il DM lo tiene dentro lo segna
+nel registro della serata. Esce come esca nel
+cortile e sfida il drago, con Brynja alle spalle e un congegno di cavi e argani.
+Questa sezione dà le
 statistiche e la tattica di quella scena. Come bersaglio del drago resta valida
 la soglia a colpi della Scena 11, «Il re».
 
@@ -11158,7 +11160,7 @@ ___
 
 **ATTACCO**
 ___
-Vel 6 m · **Mischia** Frostcleaver +2 +24/+19/+14/+9 (1d10+10 più 1d6 freddo, critico 17-20/×3; FOR 4, enh. +2, Arma Specializzata +2, Arma Specializzata Superiore +2); contro i draghi +26/+21/+16/+11 (1d10+12 più 2d6 dell'anatema più 1d6 freddo, in media 28 danni a colpo: l'anatema vale enh. +4 contro il drago) · **Attacco Poderoso** fino a −16 al colpire, +1 ai danni per ogni −1 (a una mano, con lo scudo)  
+Vel 6 m · **Mischia** Frostcleaver +2 +24/+19/+14/+9 (1d10+10 più 1d6 freddo, critico 19-20/×3, con Critico Migliorato: l'ascia non è affilata; FOR 4, enh. +2, Arma Specializzata +2, Arma Specializzata Superiore +2); contro i draghi +26/+21/+16/+11 (1d10+12 più 2d6 dell'anatema più 1d6 freddo, in media 28 danni a colpo: l'anatema vale enh. +4 contro il drago) · **Attacco Poderoso** fino a −16 al colpire, +1 ai danni per ogni −1 (a una mano, con lo scudo)  
 
 **STATISTICHE**
 ___
@@ -11233,7 +11235,7 @@ ___
 ___
 **CA** 13, contatto 10, impreparato 13 (+3 cuoio borchiato)  
 **pf** 49 (9d8+9)  
-**TS** Temp +7, Rifl +3, Vol +9  
+**TS** Temp +9, Rifl +3, Vol +9  
 
 **ATTACCO**
 ___
@@ -11261,6 +11263,8 @@ attacca mai.
 | Al corno | *aiuto* (2°) | il re | +1 al colpire, 1d8+9 pf temporanei (in media 14) |
 | Dal round 2 | *cura ferite critiche* (4°) | il re, sotto 60 pf | 4d8+9, in media 27 |
 | Dal round 2 | *cura ferite leggere di massa* (5°) | la guardia ferita | 1d8+9 a testa, fino a 9 creature entro 9 m |
+
+**Domini.** Brynja ha il dominio della Protezione e quello dei Nani, che Moradin concede nei Reami. Il dominio dei Nani dà il talento **Grande Tempra** gratuito (potere concesso; fonte: realmshelps.net, «Cleric Domains of Faerûn», voce Dwarf, copia web, non il libro). Ha un solo slot di dominio per livello, e lo riempie con un incantesimo di uno dei due domini, a scelta (SRD, *Cleric*: «one or the other each day in his domain spell slot»; la tabella del 9° ha un solo «+1» per livello da 1° a 5°). Il dominio dei Nani ha *arma magica* (1°), *resistenza dell'orso* (2°), *glifo di interdizione* (3°), *arma magica superiore* (4°) e *fabbricare* (5°). Il 4° e il 5° slot di dominio restano quelli sopra: *immunità agli incantesimi* e *resistenza agli incantesimi* sono di Protezione, e nessuna cifra cambia.
 
 ⚠ **Due incantesimi della bozza non vanno sul re.** *Potere divino* e *favore
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
@@ -11331,11 +11335,11 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
 - **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. Nel
   repo non c'è la scheda di una guardia reale. L'ascia da guerra nanica +1 del
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).
-- ⚠ **Il grido degli argani.** «Drakh gorûn» è un nome provvisorio, inventato
-  per la scena. Lo grida il re quando il drago picchia, ed è il segnale per gli
-  argani.
+- **Il grido degli argani**. «Drakh
+  gorûn» è un comando in nanico: lo grida il re quando il drago picchia, ed è il
+  segnale per gli argani, solo alla picchiata.
 
-**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. Equipaggiamento e talenti sono INFERRED, come sotto.
+**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto.
 
 <!-- blocco: guardia-reale-scheda -->
 {{monster,frame
@@ -11343,20 +11347,31 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
 *Umanoide (nano), legale · Guerriero 11* · GS 11
 ___
 **Taglia** Media · **Spazio** 1,5 m (1 quadretto) · **Portata** 1,5 m (1 quadretto)
-**Iniziativa** +1 · **Sensi** scurovisione 18 m
+**Iniziativa** +5 (DES +1, Iniziativa Migliorata +4) · **Sensi** scurovisione 18 m
 
 **DIFESA**
 ___
-**CA 21** (armatura completa +8, scudo pesante +2, DES +1), contatto 11, impreparato 20 · **pf 98** (11d10+33 in media) · TS Tempra +10, Riflessi +4, Volontà +4 (+2 contro veleni e incantesimi)  
+**CA 22** (armatura completa +8, scudo pesante +2, DES +1, Schivare +1), contatto 12, impreparato 20 · **pf 101** (98 con il primo dado al massimo, più 3 di Robustezza; 96,5 con la media dei dadi) · TS Tempra +12 (+14 contro veleni e incantesimi), Riflessi +4, Volontà +6  
 
 **ATTACCO**
 ___
-Vel 6 m · **Mischia** ascia da guerra nanica +15/+10/+5 (1d10+5, critico 20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, con Arma Specializzata +2 ai danni  
+Vel 6 m · **Mischia** ascia da guerra nanica +16/+11/+6 (1d10+5, critico 19-20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1, Arma Specializzata +2 ai danni. **Attacco Poderoso** è un'opzione del round, non entra nel tiro normale (vedi il conto).  
 
 **STATISTICHE**
 ___
-For 16, Des 12, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Attacco Poderoso, Robustezza, Tempra Possente, Volontà di Ferro, Schivare, Riflessi in Combattimento, Iniziativa Migliorata, Combattere alla Cieca · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri)  · **Linguaggi** Comune, Nanico  
+For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali). Da guerriero: Arma Focalizzata (L1), Attacco Poderoso (L2), Arma Specializzata (L4), Schivare (L6), Critico Migliorato (L8), Arma Focalizzata Superiore (L10). Generali: Tempra Possente (L1), Volontà di Ferro (L3), Robustezza (L6), Iniziativa Migliorata (L9).  · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri)  · **Linguaggi** Comune, Nanico  
 }}
+
+**I conti** (SRD 3.5, d20srd.org):
+- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la Des di questa guardia è 13, modificatore +1. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
+- pf 101: 11d10 con il primo dado al massimo (10), più 10 dadi medi (5,5 a dado, 55), più Cos +3 per livello (33): 98. Robustezza (SRD 3.5, Talenti): +3 pf fissi; il «+1 per dado vita oltre il 3°» è di Pathfinder e qui non vale. Media statistica senza il massimo al primo livello: 60,5 + 33 + 3 = 96,5.
+- Tempra +12: base buona 2 + ½ livello (5) = 7, Cos +3, Tempra Possente +2 (SRD: Tempra Possente, +2 sui TS di Tempra) = 12; +2 razziale nano contro veleni e incantesimi, quindi +14 (SRD, Nani).
+- Riflessi +4: base scarsa 1/3 di livello (3) più Des +1. Nessun talento lo tocca.
+- Volontà +6: base scarsa 3, Sag +1, Volontà di Ferro +2 (SRD).
+- Iniziativa +5: Des +1, Iniziativa Migliorata +4 (SRD).
+- Attacco +16/+11/+6: BAB +11/+6/+1, For +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1 (SRD: si sommano, sono talenti diversi). Danno 1d10 +3 For +2 Arma Specializzata (SRD: l'ascia è a una mano, FOR ×1). Minaccia 19-20 con Critico Migliorato (SRD, requisito BAB +8), moltiplicatore ×3.
+- Attacco Poderoso (opzione): fino a −11 al colpire per +11 ai danni con una mano, il doppio con due mani (SRD, Attacco Poderoso).
+- Velocità 6 m: il nano non perde velocità con armatura media o pesante (SRD, Nani).
 <!-- /blocco -->
 
 **Il drago contro il re.** In passata il drago fa un attacco solo. Il morso
@@ -11399,7 +11414,8 @@ salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
 volano o saltano»; la fonte è lo
 specchietto.
 La mappa degli argani su M7-B è
-, e non è ancora nell'atlante.
+: è del DM, e resta fuori
+dall'atlante perché mostra le fosse.
 
 **Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
 attuale». Ogni card ha la sua marca nel punto indicato.
@@ -11727,8 +11743,7 @@ D-F 9-11 (B1 in D10, ancorato alla gru D12), S-U 9-11 (B2 in U10, ancorato
 alla gru U12), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
 resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
 ancora: la pianta con gli argani è
-, e va
-portata nella griglia di M7-B prima della stampa.
+: è del DM.
 
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud si guarda
 giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre il ciglio la
@@ -13556,11 +13571,10 @@ Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scri
 - Il terremoto tocca un drago in volo? (vedi «PG che volano o saltano — quota, raggio, cosa non possono fare»)
 - I numeri del re vanno bene così? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 - Brynja ha questi numeri? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
-- Gli argani, le baliste e il re stanno dove li mette la mappa? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani», «MAPPA M7-B — L'ARENA DEL DUELLO»)
 - La balista a sinistra della lavagna è la B1? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 - I numeri del congegno vanno bene così? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
-- Si tiene «Drakh gorûn»? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- La build dei talenti è la scelta del regolista: Critico Migliorato e Arma Focalizzata Superiore al posto di Riflessi in Combattimento e Combattere alla Cieca (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 - Equipaggiamento: nessuna fonte (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
-- Quali talenti ha scelto la guardia reale di 11° livello? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- La distribuzione delle caratteristiche (Des 13) non ha fonte nel repo; Des 13 serve a Schivare e non cambia il modificatore, +1 come con 12 (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 - Il regolista conferma questi danni medi? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 
