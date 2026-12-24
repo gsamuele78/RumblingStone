@@ -38,6 +38,7 @@ import sys
 import json
 import argparse
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,7 +92,8 @@ def banda(cr: float):
 #: Schede il cui grado di sfida è cambiato per decisione del DM col nome del file rimasto com'era
 #: (card del 2026-11-13: goblin combattente di 1° a GS 1/3, «il nome del file resta»). La stessa
 #: eccezione sta in `extract_statblocks.GS_COL_NOME_VECCHIO`.
-GS_COL_NOME_VECCHIO = {"goblin-warrior1-cr05.md": 1 / 3}
+GS_COL_NOME_VECCHIO = {"goblin-warrior1-cr05.md": 1 / 3,
+                       "myconid-sovereign-cr7.md": 9, "myconid-elite-guard-cr5.md": 7}
 
 
 def filename_cr(name: str):
@@ -400,19 +402,18 @@ def main(argv=None):
     build = ROOT / "scripts" / "build_monster_catalog.py"
     cat = ROOT / "scripts" / "monster_catalog.yaml"
     if build.exists() and cat.exists():
-        before = cat.read_bytes()
-        r = subprocess.run([sys.executable, str(build)], capture_output=True)
-        if r.returncode != 0:
-            err("build_monster_catalog.py fallisce: " + r.stderr.decode()[-200:])
-        else:
-            after = cat.read_bytes()
-            if before != after:
+        # si rigenera in una cartella temporanea: un validatore non tocca il repo nemmeno per un attimo
+        with tempfile.TemporaryDirectory() as d:
+            nuovo = Path(d) / cat.name
+            r = subprocess.run([sys.executable, str(build), "-o", str(nuovo)], capture_output=True)
+            if r.returncode != 0:
+                err("build_monster_catalog.py fallisce: " + r.stderr.decode()[-200:])
+            elif (before := cat.read_bytes()) != (after := nuovo.read_bytes()):
                 import difflib
                 diff = list(difflib.unified_diff(
                     before.decode("utf-8", "replace").splitlines(),
                     after.decode("utf-8", "replace").splitlines(),
                     "committato", "rigenerato", lineterm="", n=1))[:24]
-                cat.write_bytes(before)  # ripristina per non sporcare il worktree
                 err("scripts/monster_catalog.yaml NON in sync: rigenerare con "
                     "`python3 scripts/build_monster_catalog.py` e committare. "
                     "Prime differenze:\n      " + "\n      ".join(diff))

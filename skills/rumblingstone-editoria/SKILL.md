@@ -89,7 +89,11 @@ HTML si apre ovunque e un PDF no.
 ### §2-bis · Come si fa un booklet: la tecnica, in ordine
 
 Canone (ADR-0069, ADR-0070): il prossimo volume nasce già così invece di essere
-corretto dopo.
+corretto dopo. Le scelte di stampa già prese, con il controllo di ciascuna e i
+buchi, stanno in una pagina sola:
+[Lo standard di stampa](../../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md).
+Si legge prima di toccare tema o esportatore; una scelta nuova ci prende una
+riga, con il suo test o tetto.
 
 | # | Passo | Dove sta la regola | Chi lo controlla |
 |---|---|---|---|
@@ -101,7 +105,7 @@ corretto dopo.
 | 6 | **Ogni capitolo apre una pagina** | il tema, `capitolo-aperto` | automatico |
 | 7 | **Un'immagine** fuori da una pagina dedicata resta sotto i 16 cm, su una pagina A4 sotto i 21, **misurando** l'immagine | §4.5 | `TestFiguraSuPaginaCompilata` |
 | 8 | **Niente esce dalla colonna**: codice in linea, righe da compilare e tabelle lunghe si sistemano da soli | §4.5 | `TestCioCheEsceDallaColonna` |
-| 8-bis | **Una tabella che in colonna va a capo in ogni cella scavalca le due colonne**, da sola; l'autore la forza con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` | §2, §4.7 | `TestTabelleLargheCompilate` |
+| 8-bis | **Una tabella alta in colonna (oltre 12 cm) scavalca le due colonne**, da sola, se a tutta pagina ci sta; l'autore la forza con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` | §2, §4.7 | `TestTabelleLargheCompilate` |
 | 9 | **Prima di consegnare**: `validate_booklets --stampa`, poi il controllo a vista prima e dopo | §4, «Il controllo a vista» | chi consegna |
 | 10 | **Il booklet non esce da solo**: è un pezzo del corredo della serata, con il volume dei fogli ✉, gli echi, le carte e i prompt. «Genera il booklet» vuol dire `dm.py corredo <SERATA>.corredo.json --stampa` | `rumblingstone-automation`, «Il corredo della serata» | `validate_corredo.py`, che misura anche il PDF (sovrapposizioni, margini, box ≤ 12 righe) |
 
@@ -118,12 +122,15 @@ Non si ridiscutono a ogni volume. Se una serve diversa, si cambia **il tema**.
 
 | Elemento | Regola | Perché |
 |---|---|---|
-| **Tabella** | scavalca le due colonne, in cima o in fondo alla pagina dove è citata, se ha ≥ 4 colonne **o** se in colonna diventa più alta di 1,8 volte quanto sarebbe a tutta pagina (lo misura il tema). Porta con sé il titolo della sezione. L'autore decide con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` sopra la tabella | in una colonna da 8 cm una tabella a due o tre colonne con frasi va a capo in ogni cella: nei volumi della #169 erano 100 su 125 |
+| **Indice e rimandi** | titoli brevi su due livelli (capitoli soli con `indice_profondita: 1`), niente EL né GS: il livello sta accanto al titolo nella pagina. In stampa niente «§»: il rimando diventa un numero di pagina; i sorgenti lo tengono, guidati da `<!-- breve / livello / rimandi / detto -->` (ADR-0198, scelte di Jfs del 22/12) | un titolo di tre righe nell'indice non si scorre, e «§7» sulla carta non dice dove andare |
+| **Tabella** | da quattro colonne in su scavalca le due colonne, in cima o in fondo alla pagina dove è citata; da una a tre colonne sta in colonna, come negli AP, e scavalca solo se in colonna è alta più di 12 cm e a tutta pagina ci sta come float (non oltre 20 cm). Oltre i 20 cm scorre in colonna. (ADR-0188, card di Jfs 18/12; ADR-0185 superata in parte). Porta con sé il titolo della sezione. L'autore decide con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` sopra la tabella | negli AP letti (Burnt Offerings, Red Hand of Doom) le tabelle di dati stanno in colonna, ma hanno celle corte; le nostre sono prosa, e per questo la guardia dei 12 cm |
 | **Immagine** | orizzontale (larghezza ≥ 1.25 × altezza) → piena larghezza; verticale → dentro la colonna | un'illustrazione ridotta a francobollo non è un'illustrazione |
 | **Mappa** | entra in colonna (≤ 48 celle) o va su una **pagina A4 a una colonna**, col suo titolo. Mai a capo, mai rimpicciolita dentro la colonna. Vale per la griglia e per la mappa disegnata verticale | una mappa che va a capo è una fila di simboli; in una colonna da 8 cm una pianta non si legge |
 | **Schema o comando largo** | non è una mappa: scende di corpo in colonna fino a 5,5 pt, oltre le 78 celle scavalca le due colonne | una pagina A4 per una riga di `bash` lascia mezza colonna vuota |
-| **Riquadro** | `#leggi` = si legge ad alta voce · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
-| **Titolo** | `sticky`: non resta in fondo alla colonna senza il suo testo | è il difetto che si nota per primo sfogliando |
+| **Corpo del testo** | 10,8 pt, interlinea 1,27 (ADR-0187; prima 10,2 pt) | voto cieco di Jfs 18/12: la variante più leggibile vince 16 a 4; costa il 5,5% di pagine (1.355 → 1.430 sui 23 manifest) |
+| **Simboli e stacchi** | nessun simbolo nei titoli; nel testo solo quelli di `scripts/typst/simboli.json` e delle mappe; il rombo solo negli stacchi senza titolo dopo. Il master si scrive come sempre: li applica l'esportatore (ADR-0199) | il titolo e le parole dicono già il tipo di contenuto |
+| **Riquadro** | `#leggi` = si legge ad alta voce, testo in tondo a 10 pt (prima corsivo a 9,4; ADR-0187) · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
+| **Titolo** | blocco `sticky`: resta col testo che lo segue, salvo quando la tabella o la mappa della sezione sale in cima alla pagina (nodo R-350). Niente rientro di prima riga, né sul titolo né sul primo paragrafo sotto. Un numero di oltre due caratteri nel medaglione («0-bis») diventa una pastiglia. `titolo-visibile` (carte, schede) resta fuori da quel blocco | un titolo staccato dal suo testo si nota per primo sfogliando |
 | **Apertura di capitolo** | fregio + titolo a piena larghezza, e un **versale** sul primo paragrafo | dice dove sei prima che tu legga il titolo |
 | **Statistiche** | `#statblocco()`, mai prosa (ADR-0021) | a metà combattimento la CA non si cerca dentro un paragrafo |
 | **Margini** | speculari (`inside` 2.0 cm / `outside` 1.5 cm) | rilegato, il margine interno finisce nella piega |
@@ -235,8 +242,11 @@ I primi da cercare quando «il PDF viene male».
 7. **La tabella che in colonna va a capo in ogni cella.** Una tabella da due o
    tre colonne con frasi nelle celle, in 8 cm, diventava alta il doppio: nei
    tre volumi della #169 **100 su 125** (la peggiore: 22,8 cm in colonna, 6,3
-   a tutta pagina). → il tema la misura in colonna e a tutta pagina, e se il
-   rapporto supera 1,8 la fa scavalcare. Nel punto esatto non si può: Typst
+   a tutta pagina). → il tema la misura in colonna e a tutta pagina; fino
+   al 18/12 la faceva scavalcare se il rapporto superava 1,8 o da tre
+   colonne in su (ADR-0185), poi da una a tre colonne resta in colonna e
+   scavalca solo oltre i 12 cm di altezza in colonna (ADR-0188, gli AP letti
+   le tengono in colonna). Nel punto esatto non si può: Typst
    0.15 non bilancia le colonne, e un blocco a due colonne interrotto a metà
    pagina riempie solo quella di sinistra. Va quindi in cima o in fondo alla
    pagina (`auto`), come in un manuale stampato, con una riga col titolo della
@@ -254,7 +264,7 @@ I primi da cercare quando «il PDF viene male».
    | **A** metadati del repo | mai | l'intestazione del master in un blocco `<!-- apparato -->`, uno per file; un percorso isolato con gli stessi marcatori in linea. La riga del Bestiario, la parentesi di soli percorsi e `*(Fonte: …)*` se ne vanno da sole |
    | **B** storia | mai | `<!-- storico -->`, e sotto il fatto senza storia |
    | **C** stato al tavolo | sì | lo riscrive come fatto: «Quando si gioca», «Com'è il mondo a quel punto» |
-   | **D** rimandi | tradotti | scrive `DEF-N §x`, meglio fra parentesi dopo il nome della cosa. L'esportatore lo fa diventare «cap. IV §x» se il master è nel volume, il titolo del master se non c'è |
+   | **D** rimandi | tradotti | scrive `DEF-N §x`, meglio fra parentesi dopo il nome della cosa. In stampa diventa il titolo con la pagina se il master è nel volume, «sezione x» senza pagina se non c'è (ADR-0198) |
 
    E **una pagina si stampa una volta**: i fogli ✉ stanno solo nel volume dei
    giocatori, e lo stesso capitolo non sta in due volumi dello stesso corredo
@@ -262,7 +272,32 @@ I primi da cercare quando «il PDF viene male».
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
 
+### Il fregio del margine e il carattere (ADR-0184, ADR-0189, ADR-0197)
+
+Il default è il piè di pagina (`fregio=piede`, scelta di Jfs del 22/12): la
+linguetta lunga sta solo sulle destre, con una tinta per capitolo; il numero di
+pagina è nella targa antica, nella colonna della linguetta, a destra e a
+sinistra; la bandella in basso ha il filo d'oro, col nome del booklet sulle
+pagine sinistre e del capitolo sulle destre. Si cambiano con `--sigillo` e
+`--bandella`. Restano le forme `fregio=lunga|destra|entrambe|nessuno`
+(`lunga` ha i quadratini delle parti del capitolo); l'A5 non ha il fregio.
+`misura_stampa` boccia un booklet senza piè (`pagine_senza_pie`). La
+linguetta si misura con
+`python3 scripts/misura_fregio.py PDF --base MAIN.pdf --check` (5 mm dal
+bordo, contrasto 4,5, niente sotto, corpo uguale a main) e il carattere con
+`python3 scripts/misura_carattere.py PDF --pagine A-B` contro gli AP. Il
+fregio è un artefatto del PDF (`pdf.artifact`) e `misura_stampa` e
+`validate_corredo` ne escludono il testo.
+
 ### Il controllo a vista, prima di consegnare
+
+**Chi giudica fra due composizioni** (ADR-0187): tre strati, in ordine. La
+guardia di `scripts/misura_stampa.py` scarta i difetti grossi (fuori margine,
+schede spezzate, pagine corte, sovrapposizioni). Poi i vincoli di leggibilità
+con fonte, che valgono insieme: occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3
+volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1. Fra ciò che resta
+decide il voto cieco di Jfs. Le misure fisse da sole concordano con lui in 13
+coppie su 23: non scelgono la bellezza. Un modello visivo non decide.
 
 Un PDF che compila non è un PDF giusto: il difetto 4 compilava. Prima di
 mandare un volume si guardano **le pagine con le mappe**. Le trova Typst: una
