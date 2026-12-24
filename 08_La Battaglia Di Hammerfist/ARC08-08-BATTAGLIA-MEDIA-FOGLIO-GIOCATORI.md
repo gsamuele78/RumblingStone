@@ -348,7 +348,7 @@ Allontanarsi dal capitano non costa niente.
 
 **Il luogo.** Sulla mappa ci sono quattro cose:
 
-Le prime tre valgono per tutti, anche per il capitano.
+Canale e carico valgono anche per il capitano. La pedana serve solo a voi: per lui è un quadretto come gli altri.
 
 - **Il canale gelato** (sulla mappa «ghiaccio») taglia il campo da parte a parte: entrare in un suo
   quadretto conta doppio, e non si può caricare attraversandolo.
