@@ -401,7 +401,7 @@ Le cifre sono volte su cento; i round sono la media di quell'esito.
 | Borin da solo | 11 | mai | 3,3 | — | sempre |
 | Yrsa da sola | 59 | 22 | 2,9 | 3,0 | una volta su due (52) |
 | Borin, poi Yrsa | 51 | 48 | 3,0 | 3,2 | 60 |
-| Yrsa, poi Borin | 43 | 56 | 2,5 | 3,0 | una volta su cinque (19) |
+| Yrsa, poi Borin | 44 | 55 | 2,5 | 3,0 | una volta su cinque (19) |
 | Borin, con Dara dalla torre ² | 61 | 39 | 2,4 | 2,7 | 65 |
 | Borin, poi Yrsa, con Dara ² | 23 | 77 | 1,9 | 2,3 | 24 |
 | Yrsa, poi Borin, con Dara ² | 21 | 79 | 1,7 | 2,2 | 6 |
