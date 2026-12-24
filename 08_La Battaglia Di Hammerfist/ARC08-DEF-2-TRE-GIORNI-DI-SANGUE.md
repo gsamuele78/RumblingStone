@@ -1893,8 +1893,8 @@ cortile per il settore dopo (il libretto dice «entra come terzo
 reparto», al singolare). Quando entra, il morale sale di **2** `[CANONE — DM 2026-11-08, MASTER-DEF D6, la riserva a +2]`.
 
 > **Read-aloud (Casa di Davide lead) — il cortile esterno, la riserva.** *Il
-> capitano della riserva si alza dalla cassa prima che il corno abbia finito.
-> Non dice niente. Batte due volte lo scudo col manico dell'ascia, e trenta
+> capitano della riserva si alza dalla cassa di quadrelli prima che il corno
+> abbia finito. Non dice niente. Batte due volte lo scudo col manico dell'ascia, e trenta
 > nani che hanno aspettato due giorni seduti nella polvere si alzano tutti
 > insieme. Il rumore dei loro stivali sul selciato copre per un momento
 > quello della battaglia. Che fate?*
@@ -1933,7 +1933,7 @@ in più se qualcuno scende nelle gallerie (sotto, «La mina sotto le torri»).
 > tanto passa il pollice sull'angolo lucido della targa, sempre lo stesso,
 > come si fa con una cosa che si conosce a memoria. Sotto, nel cortile
 > esterno, i feriti dormono contro la scarpa, e l'orda accende i suoi fuochi
-> sulla piana più vicino di ieri.*
+> sulla piana, più vicini di ieri.*
 
 La targa è quella di bronzo sopra l'arco, nera di fumo, che il re incise
 mille anni fa (`ARC08-DEF-1`, Zona 2): il box non la spiega.

@@ -530,8 +530,8 @@ Osservare quanto vuole e vede il buio. Si passa all'alba.
 > rossa dietro le creste. Dalle torri di Hammerfist le
 > sentinelle guardano la valle da un'ora, e da un'ora nessuna parla.
 > All'orizzonte, dove la valle si apre, c'è una polvere che non si posa,
-> larga quanto la valle. Sotto la polvere, a molte miglia, ci sono punti di
-> fuoco che il giorno non spegne. Ogni tanto il vento porta un tamburo, uno
+> larga quanto la valle. Sotto la polvere, a molte miglia, ci sono
+> fuochi che il giorno non spegne. Ogni tanto il vento porta un tamburo, uno
 > solo, poi niente, poi di nuovo quel tamburo.*
 
 <!-- storico -->
