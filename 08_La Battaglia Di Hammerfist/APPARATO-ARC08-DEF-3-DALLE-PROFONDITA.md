@@ -41,8 +41,10 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | al tavolo («ascolto l'acqua») tira Ascoltare | 15 |
 | SCENA 4 | al tavolo («ascolto l'acqua») tira Ascoltare, alternativa | 15 |
 | SCENA 4 | Tempra | 16 |
+| SCENA 4 | contro l'attacco mortale | 16 |
 | SCENA 4 | qualcuno non la stabilizza con Guarigione | 15 |
 | SCENA 4 | la prova | 25 |
+| SCENA 4 | per riquadro, Forza | 23 |
 | SCENA 5 | Volontà | 25 |
 | SCENA 5 | Volontà | 18 |
 | SCENA 6 | All'arrivo ogni PG tira Volontà | 15 |

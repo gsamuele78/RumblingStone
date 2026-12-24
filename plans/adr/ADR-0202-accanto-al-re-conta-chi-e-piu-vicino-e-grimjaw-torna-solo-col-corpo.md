@@ -1,4 +1,4 @@
-# ADR-0201 · Accanto al Re conta chi è più vicino, e Grimjaw torna solo se ne portano fuori il corpo
+# ADR-0202 · Accanto al Re conta chi è più vicino, e Grimjaw torna solo se ne portano fuori il corpo
 
 **Stato**: accettata (Jfs, card del 2026-12-24)
 **Data**: 2026-12-24
@@ -43,6 +43,10 @@ Quello che si paga:
 - la card parla di cinque o sei frecce, un conto che comprende i 2d8 pf dell'Apparizione. Nella
   caverna la sfera non è ancora arrivata, e a 20 pf ne bastano in media quattro: il master scrive
   tutti e due i numeri;
-- quanti hobgoblin tirano al Re non è deciso, e il master lo segna fra le cose aperte.
+- quanti hobgoblin tirano al Re nessuna card lo dice: il master fa tirare solo gli sfondatori, come
+  nell'ARC-07 (D77, D92), e lo marca `[INFERRED]`;
+- Dana può cadere ma non morire (DM 2026-10-18 e 2026-10-21, D5): il danno su di lei si ferma a −9,
+  regola della casa ancora `[INFERRED]`.
 
-Restano aperte le domande 3, 7 e 15.
+Resta aperta la frase della domanda 15. La 3 e la 7 sono dedotte da scelte precedenti, e il master lo
+dice.

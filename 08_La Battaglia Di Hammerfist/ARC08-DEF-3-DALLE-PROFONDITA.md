@@ -33,15 +33,15 @@
 > Sistema: D&D 3.5 SRD (max PF1e), MAI 5e. Italiano, CD non DC. Scala delle
 > mappe tattiche 1,5 m/quadretto.
 >
-> **La prosa del salto** (la sfera vista da dentro, il ritorno nei corpi dei
-> Rumbling Stones) non è in questo master: aspetta il voto cieco del DM sulle
-> versioni di `sei-schegge-v2/`. Dove va, il testo dice
-> «[prosa del salto: dopo il voto cieco di Jfs]».
+> **La prosa del salto** non si scrive qui. La partenza (la voce di Moradin, la
+> caduta, il corpo nuovo) sta in `ARC07-DEF-4`, Scene 13 e 13-bis, coi testi
+> scelti da Jfs il 2026-12-12; il ritorno sta in `ARC07-DEF-5`, Scene 1 e 2.
+> Questo master dice solo quando si leggono (Scene 5 e 6).
 >
 > **Le domande per il DM** sono in fondo, nella sezione «Decisioni per il DM»,
-> con i loro numeri: prima le tre ancora aperte (3, 7, 15), poi le
-> chiuse e la regia. Le tre aperte stanno anche in §0, e nel testo portano la
-> marca `[INFERRED]` con la consigliata.
+> con i loro numeri: prima l'unica aperta, la frase del Re (15), poi le
+> chiuse, quelle dedotte da scelte precedenti e la regia. L'aperta sta anche in
+> §0, e nel testo porta la marca `[INFERRED]` con la consigliata.
 <!-- /apparato -->
 
 > 🧭 **La serata in tre frasi.** Dietro la porta di mithral i novanta nani che
@@ -90,7 +90,7 @@
 | §11 | Handout & Asset | cosa dare, cosa mostrare, cosa suonare |
 | App. A | Statistiche | le tre ondate, Grimjaw e la guardia, il capitano, gli alleati, i pregen |
 | App. B | Mappe | la MAPPA 5, stato per stato |
-| Decisioni | Decisioni per il DM | le tre domande aperte, poi le chiuse e la regia; i numeri sono quelli del testo |
+| Decisioni | Decisioni per il DM | la domanda aperta, poi le chiuse, le dedotte e la regia; i numeri sono quelli del testo |
 
 Il §6 non c'è: la numerazione segue quella di `ARC08-DEF-2`, dove il §6 sono
 i tunnel.
@@ -137,17 +137,14 @@ Forgiapietra*, solo nelle scene solenni: `Bestiario/png/Dana_Forgiapietra.md`),
 il pregen Harbek è «Runaforte» (Handout 0). Da stasera al tavolo c'è anche
 Thorik: il Re è «il Re», sempre.
 
-### Le tre domande ancora aperte
+### La domanda ancora aperta
 
-Il testo si gioca con la consigliata, ma decide il DM; le opzioni per intero
-sono in fondo, «Decisioni per il DM». Le prime due vanno decise prima di
-sedersi, perché cambiano che cosa si tira.
+Il testo si gioca con la consigliata, ma decide il DM; le opzioni sono in
+fondo, «Decisioni per il DM».
 
 | N. | La domanda | Consigliata | Dove si vede |
 |---|---|---|---|
-| **7** | quanti nemici sfondano? | 30 orchi, 20 hobgoblin e il sergente, 15 bugbear | Scene 2-4 |
-| **3** | gli hobgoblin hanno paura come gli altri? | sì, come gli altri | Scene 3, 5 e 6 |
-| **15** | che cosa dice il Re a Thorik, e poi? | la frase di `ARC08-11`, e resta sveglio | Scene 6 e 8 |
+| **15** | con che parole il Re riconosce Thorik? | la frase di `ARC08-11` §3.2 | Scena 6 |
 
 ### Prima di stasera: che cosa leggere
 
@@ -186,7 +183,7 @@ In quest'ordine, e niente di più:
 | ✉ | Cosa | Quando | Da dove |
 |---|---|---|---|
 | ✉ 1 | nessun handout nuovo per i pregen: le schede e le carte sono già in mano | — | `ARC08-15` |
-| ✉ 2 | la scheda del proprio PG, ripresa | alla fine del round 10, dopo la prosa del salto | i giocatori la portano |
+| ✉ 2 | la scheda del proprio PG, ripresa | alla fine del round 10, dopo il box del veterano | i giocatori la portano |
 | ✉ 3 | la riga del pegno di Artemis e i pf d'arrivo di ognuno, scritti su un foglietto | all'inizio della serata della Sessione 4 | `ARC08-11` §3.2-bis |
 | ✉ 4 | la riga dei PX e il foglio dei bonus per il finale | dopo il portale di Dana | §7 e §10 |
 
@@ -210,8 +207,8 @@ cronometrato li ha ancora misurati.
 
 ### Il punto di taglio
 
-La serata coi pregen finisce **alla fine del round 10**, sulla prosa del
-salto, con le schede dei pregen posate e quelle dei PG ancora chiuse. È il
+La serata coi pregen finisce **alla fine del round 10**, sulla battuta del
+veterano, con le schede dei pregen posate e quelle dei PG ancora chiuse. È il
 punto naturale: chiude la storia dei sei e lascia la serata dopo coi
 giocatori nei loro personaggi. Se il tavolo arriva alla sfera con più di
 un'ora di margine, il DM può giocare anche la Scena 6 (il round di sorpresa)
@@ -249,13 +246,16 @@ via migliore per salvare il Re, e il master la premia.
 
 | Chi | Quanti | Quando | Cosa vuole | Quando smette |
 |---|---|---|---|---|
-| **orchi berserk** | 30 (domanda 7) | entrano al round 3 | il primo nano che hanno davanti | a 0 pf; dopo l'Apparizione, se falliscono la Volontà |
-| **hobgoblin** e **sergente** | 20 + 1 (domanda 7) | round 5 | aprire un varco ordinato verso l'altare | col sergente a terra si ritirano verso la porta (Scena 3); dopo l'Apparizione, −2 a tutti i tiri per 5 round, senza prova (Scena 5; domanda 3) |
-| **bugbear assassini** | 15 (domanda 7): 10 dalla porta sui fianchi, 5 dal condotto | round 7 | il Re, e chi gli sta vicino | se sono scoperti prima del colpo, o se cade metà della squadra; l'Apparizione non chiede loro nessuna prova e non dà malus, ma dopo la luce cercano la fuga (Bestiario, «Morale») |
+| **orchi berserk** | 30 | entrano al round 3 | il primo nano che hanno davanti | a 0 pf; dopo l'Apparizione, se falliscono la Volontà |
+| **hobgoblin** e **sergente** | 20 + 1 | round 5 | aprire un varco ordinato verso l'altare | col sergente a terra si ritirano verso la porta (Scena 3); dopo l'Apparizione, −2 a tutti i tiri per 5 round, senza prova (Scena 5) |
+| **bugbear assassini** | 15: 10 dalla porta sui fianchi, 5 dal condotto | round 7 | il Re, e chi gli sta vicino | se sono scoperti prima del colpo, o se cade metà della squadra; l'Apparizione non chiede loro nessuna prova e non dà malus, ma dopo la luce cercano la fuga (Bestiario, «Morale») |
 | **Grimjaw** | 1 + 10 guardie nere | corno a fine 11, dentro al 12 | spezzare la linea e un re in ginocchio | sotto 61 pf ripiega, sotto 30 si ritira (A.4) |
 | **il capitano**, se Grimjaw è stato abbattuto | 1 + 10 guardie | round 12 | coprire la ritirata | esce al suo turno del round 13 `[CANONE — DM 2026-11-26, card «Chi entra al posto di Grimjaw abbattuto»]` |
 
-`[INFERRED — Domanda 7, aperta: sfondano 30 orchi, 20 hobgoblin col sergente e 15 bugbear, o 50, 30 e 20?; base: MAPPA 5 e «Condizioni iniziali» della Guida per i primi numeri, «Nemici che sfondano» della stessa Guida per i secondi; consigliata: i primi]`
+**Quanti sono, e chi l'ha detto.** I trenta orchi e i venti hobgoblin sono
+quelli dell'ARC-07 `[CANONE — DM 2026-10-03, D38; DM 2026-10-12, D77]`; il
+sergente viene dalla Guida e dalla MAPPA 5. I quindici bugbear:
+`[INFERRED — Domanda 7, dedotta: i bugbear sono 15, e non 20?; base: la card P16 del 2026-11-04 sul condotto ne fa salire «5 dei 15»; MAPPA 5; nessuna card chiede il numero da sola]`
 
 ### La linea dei novanta `[INFERRED — Domanda 5, consigliata applicata: va bene risolvere i nani a lato, per sfondatori?; base: le ondate della Guida e la MAPPA 5, che non dicono quanti nemici arrivano agli eroi; il metodo è quello dell'anello di `ARC08-DEF-2`, Scena 8]`
 
@@ -360,8 +360,8 @@ resta al pregen?; base: «un punto per tutto l'assedio», `ARC08-DEF-1` Scena
 
 | Prima stesura | Qui | Cosa è cambiato |
 |---|---|---|
-| **3A** · Il cerchio della disperazione | Scene 1-4 | le ondate coi numeri della MAPPA 5 (domanda 7, aperta); la linea dei novanta; Ragnhild e Yrsa coi loro posti (domanda 6) |
-| **3C** · Il miracolo della sfera | Scena 5 | il box della Guida («quattro figure emergono dal metallo fuso») non si legge: lo sostituisce la prosa del salto, dopo il voto cieco. Gli effetti seguono la scelta del DM: D38 sugli orchi, −2 agli hobgoblin (Scena 5) |
+| **3A** · Il cerchio della disperazione | Scene 1-4 | le ondate coi numeri della MAPPA 5 (domanda 7); la linea dei novanta; Ragnhild e Yrsa coi loro posti (domanda 6) |
+| **3C** · Il miracolo della sfera | Scena 5 | il box della Guida («quattro figure emergono dal metallo fuso») non si legge: i quattro arrivano al round 11, coi box di `ARC07-DEF-5` (Scena 6). Gli effetti seguono la scelta del DM: D38 sugli orchi, −2 agli hobgoblin (Scena 5) |
 | **3D** · La vendetta dei nani | Scena 5, coda | resta il box del veterano («Il vecchio si guarda l'ascia…»), già canone (Guida, A5), ora copiato nella scena. Le «Azioni eroiche» della Guida (Lancio Leggendario, Presenza del Re +4 For, Terremoto del Pugno, Esplosione Caotica a 8 bersagli) non si usano: non sono poteri delle schede, e la coerenza le vieta (`campaign-coherence.md` §2.1) |
 | **3B** · L'assalto finale | Scene 6-8 | regia lunga: la sfera ai round 9-10, i PG dal round 11; Grimjaw o il capitano; la chiusura col passaggio di consegne di `ARC07-DEF-5` Scena 3 |
 
@@ -388,7 +388,7 @@ round su tre.
 
 | PG | Pilastro | Il momento |
 |---|---|---|
-| 🛡️ **Thorik** | Casa di Davide (lead) | il Re apre gli occhi e lo riconosce: stesso sangue, la Corona che risponde (Scena 6); Grimjaw cerca lui sull'altare (Scena 7) |
+| 🛡️ **Thorik** | Casa di Davide (lead) | il Re lo riconosce: stesso sangue, la Corona che risponde (Scena 6); l'ascia sveglia può rialzare i nani intorno all'altare; Grimjaw cerca lui sull'altare (Scena 7) |
 | ⚒️ **Tordek** | Mercer (lead) | atterra fra i nemici e la porta e apre il varco a mani nude (Scena 6); è lui a chiudere la soglia alla guardia nera (Scena 7) |
 | 🌙 **Hella** | BG3 (lead) | la pietra risponde: i Treant, e Durik al suo fianco (Scena 6), e il ferito che nessun chierico è riuscito a tenere (Scena 8) |
 | 🔮 **Artemis** | Andor (lead) | l'unico che non è nano, in volo sopra l'imbuto della porta col pegno addosso (Scena 6); vede per primo chi arriva dal tunnel (Scena 7) |
@@ -406,7 +406,7 @@ gli occhi di rubino spenti. I **novanta** sono schierati a 30 m dall'altare,
 rivolti alla porta, non ad anello `[CANONE — DM 2026-10-30]`; i loro
 marcatori sulla MAPPA 5 stanno ancora più vicini all'altare, e si spostano
 col lotto delle gallerie (R-268). La **porta di
-mithral**, 6 × 6 m, è a nord, a 36 m dall'altare (AG1-AJ1). Le **piattaforme**
+mithral**, 6 × 6 m, è a nord, a 36 m dall'altare (AF05-AI05). Le **piattaforme**
 dei terrazzi est e ovest sono a +1,5 m. Quattro **pilastri** della volta (4,5
 m di lato) danno copertura. A sud, dietro l'altare, il **condotto della
 sorgente**: largo 1,5 m, in fila indiana, l'acqua alla caviglia, esce nei
@@ -485,8 +485,8 @@ minuti.
 | **Aspetto** | il saio bruciato, le mani nere di acido fino ai polsi |
 | **Vuole** | tenere vivo il Re fino a un'alba che non è sicura di vedere |
 | **Suona** | secca, come chi ha già detto addio a molti |
-| **Sa** | che ha un solo *muro di pietra*, e che le serve per la porta |
-| **Se le chiedono di lasciare il Re** | non lo lascia. Se un eroe prende il suo posto alla barella, lei va alla porta |
+| **Sa** | che ha un solo *muro di pietra*, che le serve per la porta, e che da qui ci arriva (Scena 4) |
+| **Se le chiedono di lasciare il Re** | non lo lascia. Se un eroe prende il suo posto alla barella, lei va dove la mandano, alla porta o fra i feriti |
 
 **La Madre Superiora (alle mani di chi le sta accanto):** *«Premi qui. La
 magia tienila per dopo: l'acido la beve.»*
@@ -661,11 +661,24 @@ G2-31]`, ⚠ Non SRD.
   viene da `ARC07-DEF-5`, dove Dana ha già i 2d8 pf dell'Apparizione. Qui la
   sfera non è ancora arrivata: ha **20 pf**, una freccia ne toglie 1d8+1, e in
   media ne bastano **quattro a segno**. Decidono i dadi.
+- **Chi tira.** Solo gli sfondatori della manovra, quelli che non hanno un
+  nemico in mischia: al massimo sei coi «compatti», tre per ala scoperta coi
+  «divisi». Gli altri li tiene la linea `[INFERRED — Al Re tirano solo gli
+  hobgoblin che hanno passato la linea?; base: ARC07-DEF-5, Scena 3, dove
+  tirano solo quelli passati (D77, D92); il numero è quello degli sfondatori]`.
+  Chi passa al round 5 cambia arma al 6 e tira dal 7. Sei arcieri insieme, a +4
+  contro CA 14, abbattono Dana in un round o due.
 - **Come si ferma il tiro.** Chi ha lo scudo pesante al braccio non usa l'arco:
   passa un round a lasciare la spada, sfilarsi lo scudo ed estrarre l'arco, e
   tira dal round dopo (`ARC07-DEF-5`, Scena 3). Il DM lo racconta mentre
   succede: è il round che gli eroi hanno per arrivare agli arcieri, o per
   mettere qualcosa fra loro e l'altare.
+- **Se gli hobgoblin vedono il Re sveglio**, perché Harbek l'ha curato, hanno
+  −2 a tutti i tiri per 5 round, come sotto la luce della sfera. I due −2 non
+  si sommano `[INFERRED — Domanda 3, estensione: il −2 vale
+  anche alla vista del Re che apre gli occhi e comanda?; base: la card del
+  2026-12-20 dà il −2 per l'Apparizione; nessuna scheda del Bestiario li dà
+  immuni alla paura]`.
 - **Se Dana cade**: Scena 4, «Se cade la Madre Superiora».
 
 Al round 6, se il sergente è vivo, i venti spingono; se è a terra si
@@ -675,9 +688,8 @@ ritirano verso la porta, combattendo, e la Scena 4 li trova sulla soglia.
 messi in fuga: Intimidire in **prova contrapposta** contro **1d20 + 3 DV + 0** del più forte dei venti `[SRD:
 Intimidate]` `[INFERRED — Intimidire vale contro un gruppo intero?; base:
 SRD, Intimidate si usa su un bersaglio; il master lo estende ai venti
-quando il loro capo è caduto]`. Vale solo se gli hobgoblin hanno paura come
-gli altri (domanda 3): chi è immune alla paura non si può intimidire `[SRD:
-Intimidate]`. Un hobgoblin che si arrende chiede di
+quando il loro capo è caduto]`. Gli hobgoblin hanno paura come gli
+altri (domanda 3). Un hobgoblin che si arrende chiede di
 essere portato fuori vivo, e lo dice in Comune.
 
 **Scalare lo scontro.**
@@ -764,26 +776,53 @@ giocatori hanno messo la Madre Superiora:
 | Dove sta Dana | Il primo colpo che ucciderebbe il Re | Le frecce tirate al Re |
 |---|---|---|
 | **accanto alla barella** | lo prende **Dana** | le prende **Dana**, tutte, finché resta lì |
-| **alla porta**, col *muro*, o perché un eroe ha preso il suo posto | lo prende **Hrolf Spaccascudi** `[CANONE — DM 2026-11-15]`, se è in piedi | nessuno gli fa da scudo: arrivano al Re |
+| **alla porta**, o fra i feriti, perché un eroe ha preso il suo posto | lo prende **Hrolf Spaccascudi** `[CANONE — DM 2026-11-15]`, se è in piedi | nessuno gli fa da scudo: arrivano al Re |
 | **a terra** | lo prende **Hrolf**, se è in piedi, come in `ARC07-DEF-5`, Scena 2 | nessuno gli fa da scudo |
 
 Il colpo mortale: `[CANONE — DM 2026-12-24, card «chi si prende il colpo destinato al Re»: «Chi è più vicino»]`.
 Le frecce: `[CANONE — DM 2026-12-24, card «Dana fa scudo al Re anche contro le frecce»: «Sì, finché è col Re»]`.
-Chi si mette in mezzo prende il danno al posto del Re. Hrolf non ha
-statistiche (A.7): ferma un colpo solo, e se sopravvive non è deciso (Scena 8,
-«se vive»). Dopo di lui il posto davanti al Re lo prende Yrsa (`ARC08-01`, la sua
-scheda, «Emergenza»), se è in piedi e chi la gioca lo vuole.
+Chi si mette in mezzo prende il danno al posto del Re.
 
-**Se cade la Madre Superiora.** Può succedere prima della sfera. Da −1 a −9
-perde 1 pf a round finché qualcuno non la stabilizza con Guarigione CD 15
-`[SRD: Heal]`, e il primo che ci prova è uno dei capi: cade, non muore
-(`ARC07-DEF-5` §6) `[CANONE — DM 2026-10-18]`. Da quel momento:
+**Hrolf, se tocca a lui**: ferma un colpo solo, e decidono i dadi se
+sopravvive. Il DM usa i numeri di un guerriero veterano, **48 pf** e Tempra
+**+8**: contro l'attacco mortale (CD 16) muore se il d20 fa 7 o meno; se passa,
+prende i danni del furtivo, 21 o 22 in media, e di solito resta in piedi
+`[INFERRED — Hrolf si salva o muore secondo i dadi, coi numeri di un veterano?; base: la scheda «Guerrieri nanici veterani» di `ARC08-01` (guerriero 5, Cos 18; Tempra base +4 dell'SRD), perché Hrolf non ha statistiche sue (A.7)]`.
+Dopo di lui il posto davanti al Re lo prende Yrsa (`ARC08-01`, la sua scheda,
+«Emergenza»), se è in piedi e chi la gioca lo vuole.
+
+**Se cade la Madre Superiora.** Può cadere anche prima della sfera, ma non
+muore `[CANONE — DM 2026-10-18]`, e a fine arco è viva `[CANONE — DM
+2026-10-21, D5]`. Da −1 a −9 perde 1 pf a round finché qualcuno non la
+stabilizza con Guarigione CD 15 `[SRD: Heal]`; il primo che ci prova è uno dei
+capi (`ARC07-DEF-5` §6). I nemici non la finiscono: vogliono il Re.
+
+**Il colpo troppo forte.** Un danno che la porterebbe a −10 o sotto la lascia
+a −9, stabile, e l'attacco mortale la paralizza come un pregen. ⚠ **Non SRD**
+`[INFERRED — Il danno su Dana si ferma a −9?; base: le due scelte qui sopra la
+vogliono viva, e un critico d'arco (3d8+3) su pochi pf può ucciderla]`.
+
+Che cosa si perde, dal momento in cui è a terra:
 
 - la prova CD 25 sul Re tocca a un eroe, o il round conta come fallito;
-- se il *muro di pietra* non è ancora alzato, stasera non c'è più;
-- alla luce prende anche lei i 2d8 pf dei nani; se resta a terra, il portale
-  della Scena 8 lo apre una Cantitrice (`ARC07-DEF-5` §6)
-  `[CANONE — DM 2026-10-15, D91]`.
+- le frecce tirate al Re arrivano al Re;
+- se il *muro di pietra* non è ancora alzato, è perso finché non riapre gli
+  occhi.
+
+Come arriva viva alla Cerimonia:
+
+| Quando | Che cosa la rialza |
+|---|---|
+| subito | una cura qualunque, di Harbek o delle Cantitrici: da 1 pf in su riapre gli occhi e torna alla barella |
+| round 9, la luce | i 2d8 pf dei nani toccano anche a lei: bastano, se non era vicina a −9 |
+| round 11, i PG | il *Condotto Divino* di Aegis Fang, o una cura di Hella (Scene 6 e 8) |
+| Scena 8 | se è ancora a terra, il portale lo apre una Cantitrice `[CANONE — DM 2026-10-15, D91]`. Dana resta nel Cuore con loro, e ai bastioni non sale |
+| Giorno 21, la Cerimonia | è in piedi: fra la battaglia e la festa passano due giorni, e le Cantitrici hanno di nuovo i loro incantesimi |
+
+Se la Sessione 2 non ha lasciato nemmeno una Cantitrice, la preghiera la dice
+Harbek `[INFERRED — Senza Dana e senza Cantitrici, il portale lo apre Harbek?;
+base: il potere è dell'altare e la preghiera lo chiede, `ARC07-DEF-5` Scena 3
+(G2-34); Harbek è l'altro chierico di Moradin in sala]`.
 
 **Un eroe paralizzato.** Resta a terra 1d6+2 round, cosciente: vede e
 sente, e il suo giocatore intanto guida i nani del suo lato (un ordine al
@@ -792,9 +831,27 @@ rialzano subito `[SRD: Paralyzed]`; se nessuno li ha, si rialza alla
 sfera, che arriva comunque al round 9.
 
 **Il *muro* di Dana.** La Madre Superiora lo alza sulla porta quando cede
-l'ultimo lato del centro (Guida, «Madre Superiora Dana»): gli hobgoblin
-sulla soglia restano fuori fino al round 9, e chi è dentro è dentro. Se lo
-alza, lascia la barella: qualcuno deve prendere il suo posto alla prova.
+l'ultimo lato del centro (Guida, «Madre Superiora Dana»), o quando un eroe
+glielo chiede. **Lo alza dall'altare, senza lasciare il Re**: la gittata è 75 m
+(30 m più 3 per livello, livello d'incantatore 15), la porta è a 36, e
+dall'altare la si vede sopra le file `[SRD: Wall of Stone]`.
+
+- **Che cosa costa.** L'azione standard del round: la prova CD 25 la fa un
+  altro, o quel round conta come fallito. Dana continua a fare da scudo.
+- **Quando si può.** La pietra non nasce dove c'è una creatura: il varco
+  dev'essere sgombro. Lo è fra un'ondata e l'altra.
+- **Quanto regge.** Il varco è di sedici riquadri da 1,5 m e lei ne copre
+  quindici, quindi stende il muro a metà spessore: circa 4 cm, durezza 8, **22
+  pf** per riquadro, Forza CD 23 per sfondarlo in un colpo. Gli hobgoblin non
+  lo passano: chi è ancora oltre la porta ci resta fino al round 9, compresi i
+  dieci bugbear che entrerebbero di lì. Gli orchi in ira ne aprono un riquadro
+  in tre colpi d'ascia, e la guardia nera in due o tre: al round 12 Grimjaw
+  entra lo stesso (Scena 7).
+- **Che cosa non ferma.** I cinque del condotto. Dana può chiudere quello,
+  a 30 m dalla barella, invece della porta: il *muro* è uno.
+- **O una cura.** Dana può convertirlo in una cura spontanea di 5° livello o
+  meno (`ARC07-DEF-5`, Scena 3, «Le cure di Dana»). Alza i pf del Re, non ferma
+  il conto della Guarigione, e la porta resta aperta.
 
 **Vie non combattive.** I bugbear sono assassini pagati, non fanatici:
 chi è scoperto prima del colpo, o vede cadere metà della sua squadra,
@@ -843,20 +900,19 @@ chi è accanto al Re, poi la luce, poi nessuno si avvicina?; base: la Guida
 3. **Nessuno si muove più verso l'altare** in questo round: il calore li
    respinge (Guida, 3C). Chi non era già adiacente non colpisce il Re.
 
-**[prosa del salto: dopo il voto cieco di Jfs]** Qui va il testo della sfera
-e del ritorno, quando il DM avrà scelto fra le versioni di `sei-schegge-v2/`.
-Fino ad allora il DM racconta a parole sue, senza leggere il box della
-Guida (§0-ter).
+**Che cosa si legge.** La sfera, vista dai nani, non ha un box: il DM la
+racconta con la riga delle Comparse qui sotto, senza leggere il box della Guida
+(§0-ter). Il ritorno visto dai Rumbling Stones apre la serata dopo (Scena 6).
 
 **Il round 10: le schede.** I giocatori posano le schede dei pregen. È il
 momento in cui sanno: le quattro figure sull'altare sono i loro personaggi.
-Il DM non spiega niente in più di quello che dice la prosa del salto.
+Il DM non spiega altro.
 
 **Comparse**
 
 | Chi | Com'è | Come parla |
 |---|---|---|
-| la sfera | metallo fuso, sospesa a tre metri sull'altare, coi tre colori delle gemme che girano dentro (`ARC07-DEF-5`, Scena 2). La si racconta solo con la prosa del salto | non parla: pulsa tre volte, distanziate (`ARC08-16` §4) |
+| la sfera | metallo fuso, sospesa a tre metri sull'altare, coi tre colori delle gemme che girano dentro (`ARC07-DEF-5`, Scena 2) | non parla: pulsa tre volte, distanziate (`ARC08-16` §4) |
 | il veterano | un nano vecchio, cicatrici profonde, settanta battaglie alle spalle, l'ascia senza più filo. Non ha un nome, e non gli si dà (Guida, nota A5) | una frase sola, la sua (sotto) |
 | gli eroi | i sei di Hammerfist coi pf, le ferite e gli incantesimi che la serata ha lasciato: chi è a terra resta a terra | fino al round 10 li fanno parlare i giocatori; dal round 11 il DM, con poche parole |
 
@@ -867,10 +923,10 @@ solo questi: il resto della Guida (3C: *benedizione*, armi naniche +1) no.
 | A chi | Cosa |
 |---|---|
 | i nani | 2d8 pf, +6 al morale (da −4 a +2), immuni alla paura per un'ora |
-| il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato (`ARC07-DEF-5` §1, D77). Se Harbek l'ha curato ha 128 pf (98 con LI 9) e non è più esausto `[SRD: Heal]`; se no resta a 8 pf ed esausto. La Corona risuona; se è vivo apre gli occhi, e al round 11 riconosce Thorik: stesso sangue, la Corona che risponde |
+| il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato (`ARC07-DEF-5` §1, D77). Se Harbek l'ha curato ha 128 pf (98 con LI 9) e non è più esausto `[SRD: Heal]`; se no resta a 8 pf ed esausto. Se è vivo apre gli occhi, e al round 11 riconosce Thorik |
 | le statue | gli occhi di rubino si accendono |
 | gli orchi nella caverna | Volontà **CD 25** `[CANONE — DM 2026-10-03, D38]`: chi fallisce è in panico e fugge verso la porta; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale |
-| gli hobgoblin e il sergente | nessuna prova: −2 a tutti i tiri per 5 round, dal 9 al 13 (Guida, 3C). `[INFERRED — Domanda 3, aperta: gli hobgoblin hanno paura come gli altri, o sono immuni?; base: nessuna scheda del Bestiario li dà immuni, lo scrivono solo la MAPPA 5 e la CM-1; consigliata: come gli altri]` Se il DM li vuole immuni, il −2 non si applica |
+| gli hobgoblin e il sergente | nessuna prova: −2 a tutti i tiri per 5 round, dal 9 al 13 (Guida, 3C). Hanno paura come gli altri: nessuna scheda del Bestiario li dà immuni (domanda 3) |
 | i bugbear | nessuna prova e nessun malus; dopo la luce cercano la fuga (Bestiario, «Morale») |
 | Grimjaw, quando entra al round 12 | Volontà CD 18 o perde 1 round per lo shock `[CANONE — DM 2026-10-19, D11]` |
 | i PG | un round di sorpresa, il round 11 (Scena 6) |
@@ -936,10 +992,11 @@ che è 18.
 
 **Quando**: round 11. **Durata**: 20 minuti.
 
-Si legge il box d'arrivo di `ARC07-DEF-5`, Scena 2 («…Novanta nani
-rialzano la testa tutti insieme, e gli orchi no. Che fate?»), se la prosa
-del salto non lo ha già sostituito `[prosa del salto: dopo il voto cieco di
-Jfs]`. I PG sono sull'altare, a +3 m.
+**Che cosa si legge**, in quest'ordine: il box «lo strappo, il filo»
+(`ARC07-DEF-5`, Scena 1), poi «la caverna, sono tornati» e «la caverna, voi»
+(Scena 2). I due box di mezzo, sulla caverna e sull'ultima resistenza, i
+giocatori li hanno vissuti: si saltano. Se Dana è a terra, il «Sono tornati»
+lo dice una Cantitrice. I PG sono sull'altare, a +3 m.
 
 <!-- apparato -->
 **⚠ BOX DA SCRIVERE — «la porta, dopo la luce»** (segnaposto: lo scrive
@@ -954,7 +1011,7 @@ dei gesti: dice al tavolo che cosa c'è davanti.
   c'è la pietra, e i fuggiaschi ci battono contro.
 - **Chiude** su «Che fate?», che allora si toglie dal box d'arrivo.
 - **Non deve contenere**: la sfera, il salto, i corpi o le sensazioni dei PG
-  (li ha la prosa del salto); i bugbear; Grimjaw e il corno (Scena 7).
+  (li hanno i box di `ARC07-DEF-5`); i bugbear; Grimjaw e il corno (Scena 7).
 <!-- /apparato -->
 
 **Comparse**
@@ -987,7 +1044,7 @@ tunnel, ma non allo stesso modo:
   uno o due;
 - **gli hobgoblin** non fuggono: si ritirano combattendo, a −2 a tutti i tiri
   fino al round 13, dietro il sergente se è vivo (Guida, 3B, «Nemici
-  rimanenti»: in ritirata; domanda 3);
+  rimanenti»: in ritirata);
 - **i bugbear** cercano i tunnel (Bestiario, «Morale»).
 
 Nessuno di loro torna in questa scena. Se Dana ha alzato il *muro* sulla
@@ -999,19 +1056,24 @@ libera, chi lo tiene li ha in trappola.
 
 | PG | Il gesto | Cosa cambia stasera |
 |---|---|---|
-| **Thorik** | Aegis Fang (+2 ritornante, Dragondoom: il profilo di prima del risveglio pieno, che arriva ad assedio vinto `[CANONE — DM 2026-09-25, D14 e D15]`, `campaign/state.md` §6): un lancio sul nemico scosso più vicino al Re, o un ordine ai nani | il Re apre gli occhi e lo riconosce (sotto). L'Aura della Forgia è ancora addosso: *Possenza Divina* e *Protezione dal Male* fino all'alba del 1372 (`ARC07-DEF-5` §1, D17 e D91) |
+| **Thorik** | Aegis Fang è sveglia, allo **Stadio 1**: +4 sacra ritornante, +2d6 contro i malvagi, e *Dragondoom* come prima `[CANONE — DM 2026-10-21, D5: «Stadio 1 all'arrivo»]`. Un lancio sul nemico scosso più vicino al Re, un ordine ai nani, o il **Condotto Divino**: 1/giorno, azione standard, *guarigione* a livello d'incantatore 15 (**150 pf**) su tutti i nani alleati entro 9 m | col Condotto si rialzano insieme il Re (158 pf se era a 8, non più esausto), Dana e gli eroi intorno all'altare. L'Aura della Forgia è ancora addosso: *Possenza Divina* e *Protezione dal Male* fino all'alba del 1372 (`ARC07-DEF-5` §1, D17 e D91) |
 | **Tordek** | atterra fra i nemici e la porta e apre il varco: raffica, pugno stordente | i fuggiaschi contro il *muro* non passano senza di lui |
 | **Hella** | i Treant dalla pietra (`ARC07-DEF-5`, A.3); *pelle coriacea*; niente *intralciare* (Guida, round 11) | Durik arriva con lei, legato alla Collana, e va dove lei lo manda (`ARC07-DEF-5`, Scena 2) |
 | **Artemis** | si leva in volo e trasforma l'imbuto della porta in un killbox di deflagrazioni; la luce piena annulla la sua *oscurità* (Guida, round 11) | col pegno fallito ha un livello negativo e un −1 in più a tutto; è affaticato comunque `[CANONE — DM 2026-11-25, card «pegno di Artemis»]` |
 
+**Aegis Fang, perché è già sveglia.** L'assedio che la sveglia è quello del
+−1000, vinto prima del salto (`ARC07-DEF-4`, Scena 12): il Rituale 4 è giocato
+`[CANONE — DM 2026-12-03, R-054]`. Il Condotto torna col salto, che vale una
+notte (`ARC08-11` §3.2-bis). Se il tavolo non ha giocato il −1000, l'ascia è
+allo Stadio 0: +2 ritornante, *Dragondoom*, e niente Condotto.
+
 **Re Thorek (aprendo gli occhi, a fatica):** *«Moradin ha… ascoltato… la
-Forgia… eterna…»* (`ARC08-11` §3.2). Poi, nella consigliata, resta sveglio e comanda; è
-esausto solo se Harbek non l'ha curato. `[INFERRED — Domanda 15, aperta: che
-cosa dice il Re a Thorik, e dopo resta sveglio o perde i sensi?; base:
-`ARC08-11` §3.2 lo fa svenire dopo questa frase; `ARC07-DEF-5`, Scena 2 (D77),
-gli dà «Tu… portatore… degno.» e lo tiene sveglio; consigliata: questa frase,
-e sveglio]` Il Re riconosce Thorik come dice `ARC08-11` §3.2: stesso sangue,
-la Corona che risponde.
+Forgia… eterna…»* `[INFERRED — Domanda 15, aperta: il Re dice a Thorik questa
+frase, o «Tu… portatore… degno.»?; base: la prima è in `ARC08-11` §3.2, la
+seconda in `ARC07-DEF-5`, Scena 2; consigliata: la prima]`. Poi **resta sveglio
+e comanda** `[CANONE — DM 2026-10-12, D77]`; è esausto solo se nessuno l'ha
+curato con *guarigione*. Riconosce Thorik dal sangue e dalla Corona che
+risponde.
 
 **Vie non combattive.** Gli orchi scossi rimasti dentro si arrendono se
 qualcuno glielo chiede in una lingua che capiscono: Intimidire in prova
@@ -1116,6 +1178,11 @@ piena non rivela gli invisibili, e la scurovisione nemmeno; Grimjaw ha
 Ascoltare −1. Il silenzio non serve: la guardia entra comunque, e il corno
 si è già sentito. Chi resta a terra tiene la soglia: Tordek, i Treant e la
 linea dei nani, contro le due guardie davanti a Grimjaw.
+
+**Se la porta è murata.** Il *muro* di Dana non ferma la guardia nera: ogni
+riquadro ha 22 pf e durezza 8 (Scena 4), e le asce lo aprono nel round del
+corno. Grimjaw entra comunque al round 12, da un varco largo un riquadro: i
+suoi passano uno alla volta, e i nani hanno un round in più per chiudersi.
 
 **Contro un incantesimo ad area.** La guardia nera ha visto le mura: entra
 in cuneo largo, a 3 m l'uno dall'altro `[INFERRED — Gli orog entrano
@@ -1230,7 +1297,7 @@ della Scena 8. Ogni riga ha l'esito etichettato che legge `ARC08-10` §5.3.
 | Riga di `ARC08-10` §5.3 | Esito **pieno** | Esito **parziale** | Esito **fallito** |
 |---|---|---|---|
 | **Posizioni tenute** | nessun lato aperto più di una volta; più di 70 nani vivi al round 10 | due o tre lati aperti; 50-70 nani | quattro o più; meno di 50: i nani al finale sono scossi `[INFERRED — Le soglie dei nani vivi vanno bene?; base: «210 morti, 90 sopravvivono» di `campaign-coherence.md` §1, che vuole i novanta come obiettivo e non come certezza]` |
-| **Re Thorek stabilizzato** | vivo e curato (128 pf, o 98 con LI 9): il discorso della carica, +4 | incosciente ma vivo: nessun discorso | morto: vittoria costosa |
+| **Re Thorek stabilizzato** | vivo e curato, da Harbek (128 pf, o 98 con LI 9) o dal Condotto di Aegis Fang (158): il discorso della carica, +4 | vivo ma a 8 pf ed esausto: nessun discorso | morto: vittoria costosa |
 | **Evacuazione dei feriti** | nessun bugbear del condotto arriva all'altare | ci arrivano, ma il Re vive | ci arrivano e il Re muore, o muoiono le Cantitrici `[INFERRED — L'evacuazione si misura sul condotto?; base: `ARC08-10` §5.3 la chiama «Passaggi Antichi», e il condotto è l'unica via dietro l'altare sulla MAPPA 5]` |
 
 **Come si legge «Posizioni tenute».** Che cosa passa al finale lo dice la riga
@@ -1251,7 +1318,7 @@ lasciato nella caverna).
 
 | Cosa | Passa al finale come | Fonte |
 |---|---|---|
-| Re vivo, curato da Harbek (128 pf, o 98 con LI 9) | il discorso della carica, +4 di morale | `ARC08-10` §5.3 |
+| Re vivo e curato, da Harbek (128 pf, o 98 con LI 9) o da Aegis Fang (158) | il discorso della carica, +4 di morale | `ARC08-10` §5.3 |
 | i nani in formazione | cuneo di carica, +2 di morale iniziale | `ARC08-10` §5.3 |
 | Grimjaw ritirato sotto 30 pf | arriva al finale coi pf che aveva, più le due pozioni se non le ha bevute | A.4 |
 | Grimjaw abbattuto, inabile o morente, portato via | GS 15, **97** pf | card 27/11; `ARC08-DEF-2` §0-bis, «I bonus» |
@@ -1274,7 +1341,7 @@ lasciato nella caverna).
 | …usano la *palla di fuoco ritardata* sulla linea | i nani nell'area tirano Riflessi +2: il centro perde i nani colpiti, e il morale −1 |
 | …prendono vivo il sergente | parla in cambio della vita: quanti sono nel tunnel, e che Grimjaw è vivo (o chi comanda al suo posto) |
 | …dopo la sfera inseguono i fuggiaschi nel tunnel | trovano la guardia nera al round 12 nel tunnel stretto, a 1,5 m di fronte: Grimjaw ha il vantaggio del posto, e i nani non possono aiutare |
-| …Thorik vuole parlare col Re | il Re dice una frase sola (Scena 6), poi, nella consigliata della domanda 15, comanda i suoi. Quando la caverna è libera dice lui «SOPRA» (Scena 8); se il DM lo fa svenire, al «SOPRA» serve un'altra voce |
+| …Thorik vuole parlare col Re | il Re dice una frase sola (Scena 6), poi comanda i suoi. Quando la caverna è libera dice lui «SOPRA» (Scena 8) |
 | …un bugbear è accanto al Re quando compare la sfera | colpisce prima della luce, solo se era già adiacente alla fine del round 8; dopo la luce nessuno si avvicina più (Scena 5, l'ordine del round 9) |
 | …i giocatori non vogliono posare i pregen | la sfera compare lo stesso; il passaggio è il punto di taglio. Si può giocare il round 10 coi pregen, poi i PG dal round 11 |
 
@@ -1286,7 +1353,7 @@ avanti comunque fino alla sfera.
 | Fallimento | Cosa costa | Cosa non ferma |
 |---|---|---|
 | il Re muore | vittoria costosa (`ARC08-10` §2); niente discorso | la sfera, il ritorno, il finale |
-| la Madre Superiora cade | nessuno fa più da scudo dalle frecce, la CD 25 tocca a un eroe, e il *muro* non ancora alzato è perso (Scena 4) | la sfera, il portale: lo apre una Cantitrice |
+| la Madre Superiora cade | nessuno fa più da scudo dalle frecce, la CD 25 tocca a un eroe, e il *muro* non ancora alzato è perso finché è a terra (Scena 4) | la sfera; il portale, che lo apre una Cantitrice; la Cerimonia, dove Dana è viva |
 | un eroe cade | se paralizzato, si rialza in 1d6+2 round; se a −10, muore, e il giocatore gioca il capitano del suo lato fino al round 10 (Handout 0, modo C) | il passaggio: al round 10 tutti riprendono il loro PG |
 | il centro si apre tre volte | i nani al finale scossi, −2 | il 3B: l'Apparizione li rialza |
 | Grimjaw sopravvive intatto | al finale ha tutti i pf | la caverna liberata |
@@ -1301,6 +1368,7 @@ avanti comunque fino alla sfera.
 | il Re vivo o morto | Sessione 4, la carica | il discorso, o il silenzio al suo posto |
 | il nome del balestriere giovane | Cerimonia delle 100 Asce | chi gli aveva chiesto il nome lo sente chiamare fra i sopravvissuti, o fra i morti |
 | Hrolf Spaccascudi | Cerimonia | se ha preso il colpo per il Re, la sua ascia è la prima delle cento |
+| la Madre Superiora, se è caduta | Cerimonia | è in piedi, e ricorda chi l'ha rialzata |
 | il sergente prigioniero | 4A | sa dove sta il campo; un nano vuole ucciderlo, e un PG deve decidere |
 | l'eroe chiamato da ciascun giocatore | Cerimonia | l'eroe ricorda il giocatore che lo ha chiamato: un saluto, una frase |
 | lo stendardo di Yrsa | Cerimonia `[CANONE — DM 2026-11-15]` | sale con le cento asce, se Yrsa è viva |
@@ -1341,7 +1409,7 @@ al 14°.
 - Le schede e le carte dei pregen (`ARC08-15`, Handout 1-4b bis): già in
   mano.
 - Le schede dei PG, dal round 11.
-- Nessun handout nuovo: la sfera è prosa, e la prosa aspetta il voto cieco.
+- Nessun handout nuovo: la sfera si racconta a voce.
 
 ### Immagini (atlante `ARC08-14-ATLANTE-IMMAGINI.md`)
 
@@ -1380,7 +1448,7 @@ qui c'è quello che si tira stasera. Se cambiano, cambiano lì.
 
 **A.6 · Il capitano hobgoblin**, se Grimjaw è abbattuto · `Bestiario/mostri/hobgoblin-captain-cr8.md` · GS 8 · CA 20 · pf **52** · Temp +7, Rifl +2, Vol +3 · velocità 9 m · spada lunga +10 (1d8+2, 19-20) · aura: +3 di morale agli hobgoblin entro 9 m. Coi dieci orog: **EL 14,0**. La scheda del Bestiario segna i suoi DV come INFERRED: qui non si cambiano.
 
-**A.7 · Gli alleati** · come `ARC08-DEF-2`, A.10. **Re Thorek**: stasera **8 pf** prima della guarigione (poi 128, o 98 con LI 9), sulla barella CA 13 (senza l'armatura corrosa dall'acido; con l'armatura CA 30), −4 da prono contro la mischia. **La Madre Superiora**: **20 pf**, un *muro di pietra*, nessuna cura grande. **Le Cantitrici**: CA 20, 98 pf, Ispirare Coraggio +2. **Hrolf Spaccascudi** e i capi: comparse, senza statistiche `[CANONE — DM 2026-11-15]`.
+**A.7 · Gli alleati** · come `ARC08-DEF-2`, A.10. **Re Thorek**: stasera **8 pf** prima della guarigione (poi 128, o 98 con LI 9), sulla barella CA 13 (senza l'armatura corrosa dall'acido; con l'armatura CA 30), −4 da prono contro la mischia. **La Madre Superiora**: **20 pf**, contatto 14, Tempra +14, un *muro di pietra* (gittata 75 m, livello d'incantatore 15), nessuna cura grande; cade ma non muore (Scena 4). **Le Cantitrici**: CA 20, 98 pf, Ispirare Coraggio +2. **Hrolf Spaccascudi** e i capi: comparse, senza statistiche `[CANONE — DM 2026-11-15]`; se un colpo tocca Hrolf, i numeri di un veterano (Scena 4).
 
 **A.8 · I pregen** · `ARC08-DEF-2`, A.11, e le carte di `ARC08-15`, coi pf e gli incantesimi che la Sessione 2 ha lasciato.
 
@@ -1415,39 +1483,16 @@ dall'altare, come vuole il canone `[CANONE — DM 2026-10-30]`: oggi sta a
 ## DECISIONI PER IL DM
 
 I numeri sono quelli del testo, e non cambiano quando una domanda si chiude.
-Restano da decidere tre domande; le altre venti sono chiuse, o sono
-regia che si può ancora cambiare senza toccare il canone.
+Ne resta aperta una. Le altre sono chiuse da una scelta, dedotte da scelte
+precedenti, o sono regia che si può cambiare senza toccare il canone.
 
-### Aperte: le decide il DM
+### Aperta: la decide il DM
 
-Nel testo portano `[INFERRED — Domanda N, aperta: …]`. Il master si gioca con
-la consigliata finché il DM non sceglie.
-
-**Quanto è duro l'assalto**
-
-- **7 · Quanti nemici sfondano.**
-  - A) 30 orchi, 20 hobgoblin e il sergente, 15 bugbear: 66 nemici (MAPPA 5 e
-    «Condizioni iniziali» della Guida).
-  - B) 50 orchi, 30 hobgoblin, 20 bugbear: 100 nemici («Nemici che sfondano»,
-    nella stessa Guida). La serata si allunga e muoiono più nani.
-  - **Consigliata: A.** Dove si vede: §0-bis, Scene 2-4.
-- **3 · Gli hobgoblin hanno paura come gli altri?**
-  - A) Sì: la luce li penalizza (−2) e Intimidire funziona. Nessuna scheda del
-    Bestiario li dà immuni.
-  - B) No, sono immuni: lo scrivono solo la MAPPA 5 e la CM-1. Il −2 non si
-    applica, Intimidire non li tocca, e l'ondata centrale resta a piena forza.
-  - **Consigliata: A.** Dove si vede: Scene 3, 5 e 6.
-
-**Che cosa dice il Re**
-
-- **15 · La frase del Re, e poi.**
-  - A) «Moradin ha… ascoltato…» (`ARC08-11` §3.2), poi resta sveglio e
-    comanda; è esausto solo se Harbek non l'ha curato.
-  - B) «Tu… portatore… degno.», come in `ARC07-DEF-5`, Scena 2, e resta
-    sveglio.
-  - C) La frase A e poi perde i sensi, come in `ARC08-11`: al «SOPRA» della
-    Scena 8 serve un'altra voce.
-  - **Consigliata: A.** Dove si vede: Scene 6 e 8, §8.
+- **15 · La frase del Re a Thorik.** Che dopo resti sveglio e comandi è già
+  deciso `[CANONE — DM 2026-10-12, D77]`: resta da scegliere la frase.
+  - A) «Moradin ha… ascoltato… la Forgia… eterna…» (`ARC08-11` §3.2).
+  - B) «Tu… portatore… degno.» (`ARC07-DEF-5`, Scena 2).
+  - **Consigliata: A.** Dove si vede: Scena 6.
 
 ### Chiuse da una scelta del DM o dal canone
 
@@ -1460,8 +1505,21 @@ la consigliata finché il DM non sceglie.
 | **11** · Durik e l'Aura della Forgia al round 11 | ci sono: l'Aura dura fino all'alba del 1372, Durik arriva con la Collana. L'«alba vera» di `ARC08-11` §3.2-bis riguarda solo quello che si ricarica col salto | `ARC07-DEF-5` §1 e Scena 2, D17 e D91 |
 | **12** · il libretto, §12 | il Giorno 3 chiude alla porta di mithral; la resistenza al Cuore è questa serata. Il libretto (`ARC08-18`) si allinea a questo | `[CANONE — DM 2026-10-22]`, `ARC08-DEF-2` |
 | **16** · il colpo destinato al Re | lo prende Dana se è accanto alla barella, Hrolf se Dana è alla porta; caduta Dana, Hrolf. Scena 4 | `[CANONE — DM 2026-12-24, card «chi si prende il colpo destinato al Re»: «Chi è più vicino»]` |
-| **18** · Aegis Fang al round 11 | +2 ritornante, Dragondoom: lo Stage 1 arriva ad assedio vinto | `[CANONE — DM 2026-09-25, D14 e D15]`, `campaign/state.md` §6 |
+| **18** · Aegis Fang al round 11 | Stadio 1: +4 sacra ritornante, *Dragondoom*, Condotto Divino 1/giorno. Il «finché il Rituale 4 non è giocato» del 2026-12-05 e lo «Stadio 1 all'arrivo» vanno d'accordo: il Rituale 4 si gioca nel −1000, prima di questa scena. Scena 6 | `[CANONE — DM 2026-10-21, D5]`; `[CANONE — DM 2026-12-03, R-054]` |
 | **19** · le frecce sul Re | le prende Dana, finché è accanto al Re; può cadere prima del finale. Scene 3 e 4 | `[CANONE — DM 2026-12-24, card «Dana fa scudo al Re anche contro le frecce»: «Sì, finché è col Re»]` |
+
+### Dedotte da scelte precedenti
+
+Nessuna card le ha chieste così come sono: il master le ricava da scelte
+vicine, e il DM può ancora cambiarle. Nel testo portano `[INFERRED — …]`, o la
+marca della scelta quando la copre per intero.
+
+| N. | Che cosa fa il master | Da dove viene |
+|---|---|---|
+| **7** · quanti nemici sfondano | 30 orchi, 20 hobgoblin e il sergente, 15 bugbear | orchi e hobgoblin: D38 e D77. Bugbear: la card P16 del 2026-11-04 parla di «5 dei 15» |
+| **3** · la paura degli hobgoblin | come gli altri: −2 sotto la luce, e lo stesso −2 (non si somma) se vedono il Re sveglio; Intimidire funziona | la card del 2026-12-20 copre l'Apparizione; il Re e Intimidire sono un'estensione |
+| — · se Dana cade | non scende sotto −9, e arriva viva alla Cerimonia. Scena 4 | DM 2026-10-18 («cade, non muore») e 2026-10-21, D5 («Dana viva») |
+| — · quanti tirano al Re | solo gli sfondatori, sei al massimo. Scena 3 | D77 e D92, come nell'ARC-07 |
 
 **La regola della 4, per esteso.** *Guarigione* cura 10 pf per livello
 d'incantatore, fino a 150 per lancio, e toglie l'esausto `[SRD: Heal]`. Il
@@ -1483,6 +1541,7 @@ N, consigliata applicata: …]`.
 | **5** · la linea dei novanta | i nani si risolvono a lato, con gli «sfondatori» | §0-bis |
 | **6** · i posti di Ragnhild e Yrsa | Ragnhild sull'altare (AJ27), Yrsa coi sei capi del centro; la mappa si corregge col lotto delle mappe | §2, Appendice B |
 | **8** · il punto eroe non speso | resta al pregen e si perde col passaggio | §0-bis |
+| — · Hrolf sopravvive? | decidono i dadi, coi numeri di un veterano. Nessuna fonte lo decide | Scena 4 |
 | **13** · i PX senza Grimjaw | invariati, 1.980 al gruppo | §10 |
 | **14** · «Posizioni tenute» | la riga di `ARC08-10` §5.3 dice che cosa passa al finale; la misura di questo master la legge per la 3A | §7 |
 | **17** · la guardia nera nella caverna | valgono le stesse card della rampa di `ARC08-DEF-2`: è il cuneo della Scena 7 | Scena 7 |
@@ -1499,22 +1558,18 @@ la Scena 6 faceva svenire il Re: erano la 16 e la 15 scritte come già decise.
 La Scena 6 faceva anche tirare la Volontà CD 25 a tutti i nemici, contro la
 scelta sulla domanda 2. Lo stesso giorno Jfs ha chiuso la 9, la 16 e la 19,
 tutte con l'opzione consigliata; per la 16 le scartate erano «sempre Dana per
-prima» e «sempre Hrolf».*
+prima» e «sempre Hrolf». Un secondo controllo ha trovato risposte già date:
+la 7 era un'alternativa con 50 orchi, 30 hobgoblin e 20 bugbear; la 3 li dava
+immuni sulla sola parola della MAPPA 5 e della CM-1; la 15 poteva far svenire
+il Re; la 18 dava ad Aegis Fang il profilo +2, leggendo come «assedio» quello
+del 1372. Il *muro* di Dana le faceva lasciare la barella.*
 <!-- /storico -->
 
 ### Restano aperte, fuori dalle domande
 
-- **Quanti hobgoblin tirano al Re** (Scena 3): le fonti non danno il numero.
-  Se tirassero tutti e venti insieme, Dana cadrebbe in un round: +4 contro CA
-  14 fa undici frecce a segno su venti. La proposta: tirano solo quelli che nel
-  round prima si sono sfilati lo scudo senza un nemico in mischia, e il DM dice
-  quanti sono.
 - **Il livello d'incantatore di Harbek** (domanda 4): 12 secondo la sua carta,
   9 col solo chierico. La marca è in §0-bis; si chiude leggendo la classe sul
   manuale (FRCS p. 51, ⚠ Non SRD).
-- **La prosa del salto** (la sfera vista da dentro, il ritorno nei corpi): non
-  si scrive prima del voto cieco del DM sulle versioni di `sei-schegge-v2/`
-  (ADR-0093). Il box della Guida non si legge (§0-ter).
 - **I posti della MAPPA 5**: lo schieramento sta a 4,5-15 m dall'altare (@mark
   1-6, righe 18-25) invece che a 30 m `[CANONE — DM 2026-10-30]`. La prima
   fila va verso la riga 6, i capi verso la riga 11, e Yrsa con loro. Si

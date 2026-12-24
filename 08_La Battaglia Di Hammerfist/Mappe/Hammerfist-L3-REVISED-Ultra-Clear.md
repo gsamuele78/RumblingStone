@@ -513,14 +513,14 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Ondata | Round | Forze | Tattica |
 |---|---|---|---|
 | 1 | 3-4 | 30 Orchi Berserker (furia +4 For, −2 CA) | carica cieca sul centro dello schieramento — imbuto alla porta |
-| 2 | 5-6 | 20 Hobgoblin + Sergente (immuni paura) | muro di scudi, fiancheggiamento coordinato (+2), sergente +1 att entro 6 m |
+| 2 | 5-6 | 20 Hobgoblin + Sergente (hanno paura come gli altri: `ARC08-DEF-3`, domanda 3) | muro di scudi, fiancheggiamento coordinato (+2), sergente +1 att entro 6 m |
 | 3 | 7-8 | 15 Bugbear Assassini (`Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`: furtivo +4d6, Nascondersi +17) | aggiramento sui fianchi (rotte viola) e, con 5 di loro, dal condotto della sorgente alle spalle dell'altare; bersaglio Re Thorek — INTERROTTI dall'Apparizione (round 9-10) |
 | Finale | corno all'11, ingresso al 12 | Grimjaw + 10 Guardie Nere orog (`Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`) se vivo; altrimenti capitano hobgoblin → auto-ritirata | entra dalla porta sulla rotta nera, punta l'altare; sfida personale o ritirata strategica `[CANONE — DM 2026-10-19, D11]` |
 
 ### ✨ ROUND 9-10 — L'APPARIZIONE (climax):
 - La Sfera dorata tricolore si manifesta 3 m sopra l'altare (✨ AH27), pulsa 3 volte, ESPLODE: **Thorik, Tordek, Artemis, Hella** emergono — transizione PNG pregen → veri PG (giocatori al controllo dal round 11)
 - **Alleati:** +6 morale (da −4 a +2), cura 2d8 a tutti (`[CANONE — DM 2026-10-18]`, scheda di Dana nella guida), immunità alla paura 1h, *Rimuovi Paura* automatico
-- **Nemici:** TS Volontà CD 20 o **spaventati** 10 round (guida; l'atlante usa CD 25/scossi — usare la guida); hobgoblin −2 per 5 round; Grimjaw, quando entra al round 12, TS CD 18 o perde 1 round
+- **Nemici:** orchi TS Volontà **CD 25** o in panico, chi lo supera è scosso; hobgoblin −2 per 5 round, senza tiro; bugbear niente `[CANONE — DM 2026-10-03, D38; DM 2026-12-20, card «D38 orchi, −2 hobgoblin»]`; Grimjaw, quando entra al round 12, TS CD 18 o perde 1 round
 - **Area:** *Consacrazione* permanente + luce dorata (*Luce del Giorno*); le armi naniche contano come magiche +1; occhi di rubino delle 10 statue accesi
 
 ### 🌍 AMBIENTE
