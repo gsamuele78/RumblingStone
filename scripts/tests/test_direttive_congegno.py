@@ -75,6 +75,10 @@ class CongegnoTest(unittest.TestCase):
         self.assertIn('class="targa-nome"', svg)
         self.assertIn(">BORIN</text>", svg)
 
+    def test_nomi_alternativi_su_due_righe(self):
+        svg = R.render_svg(_griglia(["@nomi-interi", "@mark 1 ; B2 ; Borin o Yrsa: la guardia"], [(1, 1, "🔵")]), "p.md")
+        self.assertIn(">o YRSA</text>", svg)
+
     def test_la_legenda_non_nomina_il_teschio_coperto_dalla_fossa(self):
         svg = R.render_svg(_griglia(["@fossa B2-C2 ; Fossa 1", "@nome 💀 ; Teschio di prova"],
                                     [(1, 1, "💀"), (2, 1, "💀")]), "p.md")

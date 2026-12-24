@@ -3185,7 +3185,14 @@ def _disegno_pedina(emoji: str, cx: float, cy: float, nominato: bool, sigla: str
         g.append(f'<circle class="pedina-nominata" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(rr + 3.2)}" fill="none" '
                  f'stroke="#f2d16b" stroke-width="2.4"/>')
         g.append(_forma_unita(emoji, cx, cy, rr, fill="#f2d16b"))
-        if len(sigla) > 3:       # il nome intero: in una targhetta d'oro, più larga della casella
+        if " o " in sigla:       # «BORIN o YRSA»: due righe, per restare stretta
+            primo, secondo = sigla.split(" o ", 1)
+            largo = max(_largo(primo, 10), _largo("o " + secondo, 10)) + 8
+            g.append(f'<rect class="targa-nome" x="{_n(cx - largo / 2)}" y="{_n(cy - 12)}" width="{_n(largo)}" height="25" '
+                     f'rx="4" fill="#f2d16b" stroke="#1a140a" stroke-width="1.4"/>'
+                     + "".join(f'<text x="{_n(cx)}" y="{_n(cy + dy)}" font-size="10" font-weight="bold" '
+                               f'text-anchor="middle" fill="#1a140a">{_esc(t)}</text>' for t, dy in ((primo, -2), ("o " + secondo, 9))))
+        elif len(sigla) > 3:       # il nome intero: in una targhetta d'oro, più larga della casella
             largo = _largo(sigla, 11) + 8
             g.append(f'<rect class="targa-nome" x="{_n(cx - largo / 2)}" y="{_n(cy - 8)}" width="{_n(largo)}" height="16" '
                      f'rx="4" fill="#f2d16b" stroke="#1a140a" stroke-width="1.4"/><text x="{_n(cx)}" y="{_n(cy + 4)}" '
@@ -6425,6 +6432,8 @@ def _nomi_interi(ann: dict) -> None:
         for m in ann["marks"]:
             if trovato := _EROE_RE.match(m["text"]):
                 m["sigla"], m["intero"] = (trovato.group(1) or trovato.group(2)).upper(), True
+                if altro := re.match(r"\s+o\s+([A-Z]\w+)", m["text"][trovato.end():]):     # «Borin o Yrsa»
+                    m["sigla"] += " o " + altro[1].upper()
 
 
 def _sigla_eroe(testo: str) -> str:
