@@ -177,7 +177,7 @@ qualitativa (nessun valore duplicato, per non divergere).
 | Esito del duello P5 (Skullcrusher) | Effetto su Fauci a Hammerfist (sintesi — valori nella tabella B4) |
 |---|---|
 | **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto |
-| **Skullcrusher ferito grave** (fugge) | **−1 uso del soffio** (il primo Soffio a Cono indisponibile; prima linea a CD ridotta) |
+| **Skullcrusher ferito grave** (fugge) | **−1 uso del soffio** (il primo soffio a cono indisponibile; prima linea a CD ridotta) `[INFERRED — Che cosa toglie il «−1 uso» ora che con Shape Breath il cono non è più 1/giorno?; base: la tabella B4 è scritta per il cono 1/giorno di prima; il cono di 15 m torna ogni 1d4+1 round]` |
 | **Skullcrusher fuggito** (quasi illeso) | Fauci **vi riconosce** (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
 | **Ferite ancestrali segnate (N≤3)** | I portatori d'artefatto scelgono **+N al colpire** *oppure* **+Nd6 danni** contro Fauci; cicatrice fisica su un'ala = **−Volare** + bonus a colpirlo in volo |
 | **Gancio inverso — Aegis Fang** | Quando Fauci entra in scena, Aegis Fang "canta" → **Thorik +2 di circostanza** contro Fauci e preavviso del primo soffio |
@@ -195,7 +195,7 @@ i due esiti possibili di quel duello.
 
 ### 4.2 Che cosa sa il cavaliere, e se lo divinano `[CANONE — DM 2026-10-19, D15]`
 
-Il cavaliere di Fauci (Guerriero 6 / Guardia Nera 4, scheda in `ARC08-02`
+Il cavaliere di Fauci (Guerriero 7 / Guardia Nera 4, scheda in `ARC08-02`
 §1 e `ARC08-01`) resta in sella finché Fauci vola, e sotto i 30 pf,
 disarcionato e col drago lontano, combatte fino alla morte. Lo si
 interroga solo se lo prendono vivo: incosciente, legato, o con un
@@ -224,7 +224,7 @@ prosegue il modulo)* <!-- norma: skills/rumblingstone-module-standard/references
 
 | Segreto | Chi lo rompe | Cosa ottiene | Come prosegue |
 |---|---|---|---|
-| **Fauci in fuga, dov'è** | Lo *scrutare* di Hella (SRD): Fauci tira Volontà +22 contro la CD della sua scheda. L'hanno visto da vicino (nessun modificatore di conoscenza); con una **scaglia** strappata in battaglia il TS ha −10 (parte del corpo, SRD) | Lo vede ferito e a terra, nelle montagne meridionali; il posto i file non lo descrivono `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | La carta S2 (§6.3) si può anticipare: i PG lo cacciano prima di Rethmar, e se lo uccidono vale il ramo «ucciso» di §4 (−1 drago a Rethmar) `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` |
+| **Fauci in fuga, dov'è** | Lo *scrutare* di Hella (SRD): Fauci tira Volontà +20 contro la CD della sua scheda. L'hanno visto da vicino (nessun modificatore di conoscenza); con una **scaglia** strappata in battaglia il TS ha −10 (parte del corpo, SRD) | Lo vede ferito e a terra, nelle montagne meridionali; il posto i file non lo descrivono `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | La carta S2 (§6.3) si può anticipare: i PG lo cacciano prima di Rethmar, e se lo uccidono vale il ramo «ucciso» di §4 (−1 drago a Rethmar) `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` |
 | **Tornerà?** | La **Corona** di Thorik: *comunione* una volta al mese da un Nodo (`campaign/state.md` del ramo di gruppo, Corona di Adamantio) | Moradin risponde sì o no, una domanda per livello dell'incantatore (SRD); il livello della comunione della Corona i file non lo danno `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | Se chiedono del ritorno, la risposta segue la carta S2 (§6.3): se il DM la tiene nel mazzo, è «sì», se l'ha tolta è «no». Il modulo non cambia; il tavolo sa che il conto è aperto |
 | **Che cosa sa il cavaliere** | *Zona di verità*, *charme*, *dominare*, *parlare con i morti* se è caduto | Le tre cose qui sopra; con *parlare con i morti* risponde col TS Volontà +6 (SRD) | Nessuna scena nuova: le tre risposte agganciano §4 e §6.3 |
 

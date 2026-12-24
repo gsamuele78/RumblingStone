@@ -326,19 +326,19 @@ symbols:
     render: {mode: unit, fill: "#1d6fd8"}
   "🔴":
     label: "Nemico standard"
-    render: {mode: unit, fill: "#d62828"}
+    render: {mode: unit, fill: "#d62828", fazione: nemica}
   "⚫":
     label: "Boss / comandante"
-    render: {mode: unit, fill: "#212529"}
+    render: {mode: unit, fill: "#212529", fazione: nemica}
   "🟡":
     label: "Incantatore nemico"
-    render: {mode: unit, fill: "#f4b400"}
+    render: {mode: unit, fill: "#f4b400", fazione: nemica}
   "🟢":
     label: "Creatura evocata / bestia"
     render: {mode: unit, fill: "#2b9348"}
   "🟣":
     label: "Creatura speciale"
-    render: {mode: unit, fill: "#9d4edd"}
+    render: {mode: unit, fill: "#9d4edd", fazione: nemica}
   "🌳":
     label: "Treant / creatura vegetale"
     render: {mode: icon, prop: pr_tree, fill: "#b7e4c7", altezza_m: 6.0, texture: fogliame, tessera_cc0: false}
@@ -383,7 +383,7 @@ symbols:
       posa: nel_muro
   "🗼":
     label: "Torre / struttura alta"
-    render: {mode: icon, prop: pr_tower, fill: "#dee2e6", altezza_m: 9.0, tessera_cc0: false}
+    render: {mode: icon, prop: pr_tower, fill: "#dee2e6", altezza_m: 9.0, tessera_cc0: false, breve: "torre"}
     function:
       blocks_movement: true
       blocks_sight: true
@@ -583,7 +583,7 @@ symbols:
       nameable: true
   "🎯":
     label: "Obiettivo tattico"
-    render: {mode: icon, prop: pr_target, fill: "#fff3b0", piatto: true, tessera_cc0: false}
+    render: {mode: icon, prop: pr_target, fill: "#fff3b0", piatto: true, tessera_cc0: false, breve: "obiettivo"}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -645,8 +645,8 @@ symbols:
       nameable: true
       posa: sul_pavimento
   "🪜":
-    label: "Scale / rampa"
-    render: {mode: icon, prop: pr_stairs, fill: "#dee2e6", tessera_cc0: false}
+    label: "Scale / rampa (la freccia indica la salita)"
+    render: {mode: icon, prop: pr_stairs, fill: "#dee2e6", tessera_cc0: false, breve: "scala"}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -1005,7 +1005,7 @@ symbols:
       posa: sul_pavimento
   "🏗":
     label: "Gru o argano"
-    render: {mode: icon, prop: pr_crane, fill: "#e6ccb2", altezza_m: 3.0, tessera_cc0: false}
+    render: {mode: icon, prop: pr_crane, fill: "#e6ccb2", altezza_m: 3.0, tessera_cc0: false, breve: "gru"}
     function:
       blocks_movement: true
       blocks_sight: false
@@ -1043,3 +1043,17 @@ symbols:
       obscurement: none
       nameable: true
       posa: sul_pavimento
+
+  # In coda: un simbolo nuovo in mezzo sposta le celle del banco di misura_resa.
+  "🧫":
+    label: "Pozza d'acido"
+    render: {mode: icon, prop: pr_acido, fill: "#a7c957", tessera_cc0: false, breve: "acido"}
+    altezza_m: 0.0
+    function:
+      blocks_movement: false
+      blocks_sight: false
+      cover: none
+      obscurement: none
+      move_cost: 1
+      nameable: false
+      hazard: {kind: acid, severity: major}

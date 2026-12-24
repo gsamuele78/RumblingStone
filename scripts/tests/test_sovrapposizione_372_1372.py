@@ -548,8 +548,9 @@ class TestBaselineR266(unittest.TestCase):
     rapporto sia ben formato e che i rilievi siano quelli noti.
     """
 
-    OGGETTI_NOTI_MANCANTI = {"fucina", "incudine", "pozzo", "campane", "gru", "postierla", "torre-est"}
-    SCARTI_NOTI = {"asse", "torre-nord", "atrio"}
+    # R-267 (2026-12-20): il nucleo del 372 sta nella 2A e nella H3-1; resta dichiarata solo la larghezza dell'atrio
+    OGGETTI_NOTI_MANCANTI = set()
+    SCARTI_NOTI = set()
 
     @classmethod
     def setUpClass(cls):
@@ -579,11 +580,17 @@ class TestBaselineR266(unittest.TestCase):
         self.assertEqual(mancanti, self.OGGETTI_NOTI_MANCANTI)
         self.assertEqual(scarti, self.SCARTI_NOTI)
         presenti = {o["id"] for o in self.rap["oggetti"] if o["stato"] == "presente"}
-        self.assertEqual(presenti, {"statua"})
+        assenti = {o["id"] for o in self.rap["oggetti"] if o["stato"] == "dichiarato"}
+        # la torre est del cortile non esiste piu' nel 1372 (Jfs, 23/12)
+        self.assertEqual(assenti, {"torre-est"})
+        self.assertEqual(presenti, {o["id"] for o in self.dati["oggetti"]} - assenti)
+        dichiarati = {s["id"] for s in self.rap["scarti"] if s["stato"] == "dichiarato"}
+        self.assertEqual(dichiarati, {"atrio"})
 
     def test_gli_scarti_noti_sulle_due_mappe(self):
         fallite = {s["id"]: {mid: v["fallite"] for mid, v in s["mappe"].items()} for s in self.rap["scarti"]}
-        attese = {"asse": ["dx"], "torre-nord": ["dx"], "atrio": ["dx", "larghezza"]}
+        # R-267: asse, torre nord e scarto dell'atrio rientrano; resta la sola larghezza del portone
+        attese = {"asse": [], "torre-nord": [], "atrio": ["larghezza"]}
         self.assertEqual(fallite, {k: {"2A": v, "H3-1": v} for k, v in attese.items()})
 
     def test_la_misura_non_scrive_niente(self):

@@ -37,6 +37,35 @@ categorie, barra di scala. Per un output da manuale cura nel master:
 - **Unità** solo dove servono al primo round: la mappa è uno stato iniziale,
   l'evoluzione sta nel blocco companion.
 
+## 3-bis. Lo stile dei simboli (opt-in, ADR-0201)
+
+La riga `@stile simboli` nel blocco della griglia accende i segni nuovi su quella
+mappa. Senza, la mappa resta com'era. Prima di aggiungerla a un master, il DM
+vede il prima e il dopo.
+
+- **Casella 1,5 m.** Media 1 casella, Grande 4 (2×2), Enorme 9 (3×3), anche a
+  3 m per quadretto. La taglia si legge dalla scheda e si scrive con
+  `@taglia <casella> ; Grande|Enorme|Mastodontica|Colossale` (angolo nord-ovest).
+- **Chi si vede come.** Pregenerati, Re Thorek e Madre Dagmar: cerchio dorato con
+  due lettere, dal nome nel `@mark`. Cantatrici: nota. Orda: rombo rosso col
+  segno del tipo (fiamma per gli arcani, simbolo sacro per i sacerdoti), dal
+  richiamo o da `@ruolo`. Capi nominati: rombo nero col nome. In volo: `@volo`.
+- **Quanti.** `@forze <area> ; N ruolo ; … ; nome`: «×N» conta creature.
+- **Forme.** `@sale <c1[-c2]> ; N|S|E|O [; da ; a]`, `@porta <casella> ; lato`,
+  `@torretta`, `@ponticello`, `@vuoto`, `@fascia <righe> ; quota ; nome`,
+  `@livello`, `@soffio`, `@acido`, `@tratto`, `@veste <area> ; dati ; disegno`.
+- **Quote** senza «s.l.m.» nel disegno: al margine la quota del terreno, dentro
+  le altezze dal terreno.
+- **Controllo.** Con la direttiva `collaudo_mappe.py` avvisa anche
+  `disegno/mancante` e `posa/coperta`.
+
+- **Nord.** Rosa dei venti e «NORD»/«SUD» stanno nel margine, da soli, secondo
+  `@north` (`E`: il nord è a destra). Niente da scrivere nel master.
+- **Tavole.** `@tavola Nord ; 1-102 ; testo`, poi
+  `python3 scripts/render_map_svg.py <file.md> --tavole -o <cartella>`: una SVG
+  per tavola e la legenda a parte. Ogni tavola porta coordinate e scala
+  «caselle da 1,5 m».
+
 ## 4. Export PNG ad alta risoluzione (stampa / VTT / hero map)
 
 ```bash

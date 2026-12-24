@@ -402,21 +402,24 @@
       "label": "Nemico standard",
       "render": {
         "mode": "unit",
-        "fill": "#d62828"
+        "fill": "#d62828",
+        "fazione": "nemica"
       }
     },
     "⚫": {
       "label": "Boss / comandante",
       "render": {
         "mode": "unit",
-        "fill": "#212529"
+        "fill": "#212529",
+        "fazione": "nemica"
       }
     },
     "🟡": {
       "label": "Incantatore nemico",
       "render": {
         "mode": "unit",
-        "fill": "#f4b400"
+        "fill": "#f4b400",
+        "fazione": "nemica"
       }
     },
     "🟢": {
@@ -430,7 +433,8 @@
       "label": "Creatura speciale",
       "render": {
         "mode": "unit",
-        "fill": "#9d4edd"
+        "fill": "#9d4edd",
+        "fazione": "nemica"
       }
     },
     "🌳": {
@@ -497,7 +501,8 @@
         "prop": "pr_tower",
         "fill": "#dee2e6",
         "altezza_m": 9.0,
-        "tessera_cc0": false
+        "tessera_cc0": false,
+        "breve": "torre"
       },
       "function": {
         "blocks_movement": true,
@@ -855,7 +860,8 @@
         "prop": "pr_target",
         "fill": "#fff3b0",
         "piatto": true,
-        "tessera_cc0": false
+        "tessera_cc0": false,
+        "breve": "obiettivo"
       },
       "function": {
         "blocks_movement": false,
@@ -960,12 +966,13 @@
       }
     },
     "🪜": {
-      "label": "Scale / rampa",
+      "label": "Scale / rampa (la freccia indica la salita)",
       "render": {
         "mode": "icon",
         "prop": "pr_stairs",
         "fill": "#dee2e6",
-        "tessera_cc0": false
+        "tessera_cc0": false,
+        "breve": "scala"
       },
       "function": {
         "blocks_movement": false,
@@ -1490,7 +1497,8 @@
         "prop": "pr_crane",
         "fill": "#e6ccb2",
         "altezza_m": 3.0,
-        "tessera_cc0": false
+        "tessera_cc0": false,
+        "breve": "gru"
       },
       "function": {
         "blocks_movement": true,
@@ -1535,6 +1543,28 @@
         "obscurement": "none",
         "nameable": true,
         "posa": "sul_pavimento"
+      }
+    },
+    "🧫": {
+      "label": "Pozza d'acido",
+      "render": {
+        "mode": "icon",
+        "prop": "pr_acido",
+        "fill": "#a7c957",
+        "tessera_cc0": false,
+        "breve": "acido"
+      },
+      "function": {
+        "blocks_movement": false,
+        "blocks_sight": false,
+        "cover": "none",
+        "obscurement": "none",
+        "move_cost": 1,
+        "nameable": false,
+        "hazard": {
+          "kind": "acid",
+          "severity": "major"
+        }
       }
     }
   }
