@@ -37,7 +37,7 @@ from pathlib import Path, PurePosixPath
 import re
 import unicodedata
 
-__all__ = ["slug", "piega_ascii"]
+__all__ = ["slug", "piega_ascii", "senza_storia", "RIGA_DI_STORIA"]
 
 _NON_ALNUM = re.compile(r"[^a-z0-9]+")
 
@@ -186,11 +186,19 @@ _DIRETTIVE_INDICE = re.compile(r"^[ \t]*<!--\s*(?:breve|livello|rimandi|detto):.
 # La regola a righe non scavalca mai una chiusura dello stesso nome (R-352):
 # prima, se la chiusura aveva del testo accanto, il taglio arrivava alla chiusura
 # isolata successiva. Le forme ambigue le ferma `difetti_blocchi`.
-_STORICO_RIGHE = re.compile(
-    r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n"
-    r"(?:(?!<!--\s*/\1\s*-->).)*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
-    re.S | re.M)
-_STORICO_IN_LINEA = re.compile(r"<!--\s*(storico|consegna|apparato)\s*-->.*?<!--\s*/\1\s*-->", re.S)
+def _a_righe(nomi: str) -> "re.Pattern":
+    return re.compile(
+        r"^[ \t>]*<!--\s*(" + nomi + r")\s*-->[ \t]*\n"
+        r"(?:(?!<!--\s*/\1\s*-->).)*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
+        re.S | re.M)
+
+
+def _in_linea(nomi: str) -> "re.Pattern":
+    return re.compile(r"<!--\s*(" + nomi + r")\s*-->.*?<!--\s*/\1\s*-->", re.S)
+
+
+_STORICO_RIGHE = _a_righe("storico|consegna|apparato")
+_STORICO_IN_LINEA = _in_linea("storico|consegna|apparato")
 # Una riga di tabella non si può chiudere fra due marcatori senza spezzare la
 # tabella su GitHub: si segna con `<!-- storico: riga -->` dentro una cella, e
 # in stampa se ne va la riga intera.
@@ -284,6 +292,92 @@ def togli_blocchi_storici(md: str) -> str:
     md = _STORICO_RIGA.sub("", md)
     md = _STORICO_RIGHE.sub("", md)
     return _mostra_citate(_STORICO_IN_LINEA.sub("", md))
+
+
+# ── La storia di una scheda: chi legge i numeri la salta (R-359) ──────────────
+#: Una riga che racconta numeri di prima o di confronto. Vale in testa alla riga,
+#: anche in citazione, elenco (puntato o numerato), tabella, grassetto o dopo
+#: un'emoji; la prosa che ne parla («vedi il `Boost log:`») resta.
+RIGA_DI_STORIA = re.compile(
+    r"^[ \t>]*(?:\|[ \t]*|(?:[-*+]|\d{1,2}\.)[ \t]+)?(?:[^\w\s|`#«\"(*-]{1,3}[ \t]*)?"
+    r"\**(?:boost log|benchmark|changelog)\b", re.I)
+#: «era …:» come voce d'elenco…
+_ERA_IN_ELENCO = re.compile(r"^[ \t>]*(?:[-*+]|\d{1,2}\.)[ \t]+\**era\b[^:\n]{0,40}:")
+#: …o in testa a un blocco, e allora solo «era:» ed «era (…):»: «era +7) … d10:»
+#: a capo di un paragrafo è prosa in uso.
+_ERA_IN_TESTA = re.compile(
+    r"^[ \t>]*\**(?:era(?:[ \t]*\([^)\n]{0,60}\))?:|Era[ \t]*(?:\([^)\n]{0,60}\))?:)")
+#: un titolo che apre una sezione di sola storia
+_SEZIONE_DI_STORIA = re.compile(r"^(#{1,6})[ \t]+(?:[^\w\n]{1,4}[ \t]*)?\**(?:boost log|benchmark)\b", re.I)
+_CITAZIONE = re.compile(r"^(?:[ \t]*>[ \t]?)*")
+_VOCE = re.compile(r"(?:[-*+]|\d{1,2}\.)[ \t]")
+_NUOVO_BLOCCO = re.compile(r"#|\||```|<!--")
+
+
+def _righe_vive(righe: "list[str]") -> "list[str]":
+    """Le righe, con quelle di storia vuote."""
+    fuori: "list[str]" = []
+    sezione = 0            # livello del titolo di una sezione di storia
+    storia = None          # (citata, rientro, è un «Boost log») del paragrafo di storia aperto
+    prima = ""             # la riga precedente senza il segno di citazione
+    for riga in righe:
+        segno = _CITAZIONE.match(riga).group()
+        corpo, citata = riga[len(segno):], ">" in segno
+        rientro = len(corpo) - len(corpo.lstrip(" \t"))
+        nudo = corpo.strip()
+        if sezione:
+            titolo = re.match(r"(#{1,6})[ \t]", riga)
+            if titolo and len(titolo.group(1)) <= sezione:
+                sezione = 0
+        if m := _SEZIONE_DI_STORIA.match(riga):
+            sezione = sezione or len(m.group(1))
+        inizio_blocco = not prima or prima.startswith(("#", "<!--")) or storia is not None
+        era = bool(_ERA_IN_ELENCO.match(riga) or (inizio_blocco and _ERA_IN_TESTA.match(riga)))
+        if sezione:
+            storia, togli = None, True
+        elif era or RIGA_DI_STORIA.match(riga):
+            storia, togli = (citata, rientro, not era and "boost log" in riga.lower()), True
+            if nudo.startswith("|"):
+                storia = None        # una riga di tabella finisce dov'è
+        elif storia is not None and nudo and citata == storia[0] and not _NUOVO_BLOCCO.match(nudo) \
+                and not (_VOCE.match(nudo) and rientro <= storia[1]):
+            aperta = not prima.rstrip("*`»)_ ").endswith((".", "!", "?"))
+            togli = (rientro > storia[1]
+                     or (aperta and bool(re.match(r"(?![\w -]{1,30}:)[a-zà-ù(]", nudo)))
+                     # una citazione «Boost log» è un paragrafo intero
+                     or (citata and storia[2] and not nudo.startswith("**")))
+            if not togli:
+                storia = None
+        else:
+            storia, togli = None, False
+        fuori.append("" if togli else riga)
+        prima = nudo
+    return fuori
+
+
+_SOLO_STORICO = (_a_righe("storico"), _in_linea("storico"),
+                 re.compile(r"<!--\s*(storico):(?!\s*riga\b).*?-->", re.S))
+
+
+def senza_storia(md: str) -> str:
+    """Il testo senza la storia, **con le stesse righe**: i numeri di riga restano.
+
+    Serve a chi legge numeri (R-359). Toglie i blocchi e le righe `storico`, i
+    paragrafi «Boost log», «Benchmark», «changelog», «era:» e le sezioni con quei
+    titoli, lasciando righe vuote. Non tocca le
+    attribuzioni né il resto: quello è `togli_storico`, per la stampa.
+
+    >>> senza_storia("CA 20.\\nBoost log: CA 21 → 20.\\n<!-- storico -->\\nCA 30\\n<!-- /storico -->\\nfine")
+    'CA 20.\\n\\n\\n\\n\\nfine'
+    """
+    def vuote(m: "re.Match[str]") -> str:
+        return "\n" * m.group().count("\n")
+
+    md = _nascondi_citate(md)
+    md = _STORICO_RIGA.sub(vuote, md)
+    for schema in _SOLO_STORICO:
+        md = schema.sub(vuote, md)
+    return "\n".join(_righe_vive(_mostra_citate(md).split("\n")))
 
 
 def togli_storico(md: str) -> str:
