@@ -59,8 +59,16 @@ def simboli() -> dict[str, dict]:
             spec["prop"] = r["prop"]
         spec["fill"] = r["fill"]
         spec["it"] = voce.get("label", "")
+        if "breve" in r:           # il nome che si scrive accanto al disegno (R-346)
+            spec["breve"] = r["breve"]
         fuori[sim] = spec
     return fuori
+
+
+@lru_cache(maxsize=1)
+def nemici() -> frozenset[str]:
+    """Le pedine dell'orda (``render.fazione: nemica``)."""
+    return frozenset(s for s, v in _dati()["symbols"].items() if v["render"].get("fazione") == "nemica")
 
 
 @lru_cache(maxsize=1)

@@ -7421,7 +7421,21 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** booklet DM del Drappo 86 pagine prima e dopo; cambiano le pagine 3, 24-26 e 57-59.
 - **Questioni aperte:** la firma C2PA non vale per l'immagine ritagliata.
 
-### MS-0599 · 2026-12-20 · R-267: il cortile del 372 dentro la 2A, con uno script e senza unità da spostare
+### MS-0599 · 2026-12-23 · R-346: i simboli delle mappe entrano accesi per mappa
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** mappe simboli segnalini taglie scale torrette soffio quote opt-in Hammerfist
+- **Origine:** commenti di Jfs sulle immagini delle mappe, 22 e 23/12.
+- **Testo:** con la rosa dei venti (NORD e SUD nel margine) e le tavole `@tavola` approvate da Jfs il 23/12 insieme al nome «campo avanzato», il renderer ha i segni di R-346 dietro la riga `@stile simboli`. Senza, la mappa passa dalle copie congelate `render_map_classico*.py` e il suo SVG resta identico. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
+- **Decisioni del DM, riportate nel thread:** casella 1,5 m, Media 1, Grande 4, Enorme 9; segnalini dorati per pregenerati e Re; scale architettoniche; due porte ferrate per torre sud; porte delle torrette di legno rinforzato; due balestrieri per torretta; H3-1 a 72×40. Lo stile nel suo insieme è approvato sulla H3-1, non sulle altre mappe.
+- **Misura:** con il renderer nuovo `validate_maps` lascia allineate tutte le SVG del repo (prima dell'opt-in: 328 da rigenerare).
+- **Questioni aperte:** approvazione mappa per mappa; scheda di resa da rimisurare per le mappe accese; libreria di posa al banco; mappa 1 a 7,5 m, tavole e tende di pelle restano prove fuori dal repo; il contratto JSON non ha un campo per `@stile` né per `@tavola`, che a ogni ricompilazione si perdono.
+- **Rimandi:** `plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md`, `/mnt/project-files/simboli-mappe/`.
+
+### MS-0600 · 2026-12-20 · R-267: il cortile del 372 dentro la 2A, con uno script e senza unità da spostare
 
 - **Data:** 2026-12-20
 - **PR:** #975
@@ -7434,7 +7448,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `sovrapposizione_372_1372.py`: la 2A non ha più oggetti mancanti né asse fuori tolleranza (asse 0 colonne); unità spostate 0 su 17; `qualita_mappe.py` 0 errori, voto medio 97; `test_contratti_mappe.py` e `test_sovrapposizione_372_1372.py` 36 passati.
 - **Questioni aperte:** H3-1 (altra PR) con 7 oggetti, asse a +6 e torre nord a +38; la torre nord del 372 sta nel muro nord (BO21) e B2 resta torre di espansione; i testi che dicono «Re a 8 pf» e «statua a 31,5 m» fuori da DEF-2 (ARC08-10, ARC08-11, Guida) da allineare.
 
-### MS-0600 · 2026-12-20 · R-267: il cortile del 372 sulla H3-1, il tunnel a fianco della statua e la H3-1 derivata dalla 2A senza brecce
+### MS-0601 · 2026-12-20 · R-267: il cortile del 372 sulla H3-1, il tunnel a fianco della statua e la H3-1 derivata dalla 2A senza brecce
 
 - **Data:** 2026-12-20
 - **PR:** #975
@@ -7447,7 +7461,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** il 23/12, sulle mappe approvate: `sovrapposizione_372_1372.py --strict` 7 oggetti su 8 presenti e 1 assente dichiarato, 0 scarti e 0 rilievi da dichiarare; `test_h31_finestra_2a.py`, `test_contratti_mappe.py` e `test_sovrapposizione_372_1372.py` 54 passati; `qualita_mappe.py` sui master L2 e L3 8 mappe, 0 errori, voto medio 92, 2A voto 95, H3-1 voto 63; `collaudo_mappe.py` 2 errori (H3-1: ❔ in AJ04 murato, porta in AI24 non fra due muri) e 13 avvisi; `test_legenda_lunga_va_su_due_colonne` rosso, legenda 2A a 4,1 pt contro 7 (4,7 pt già sul commit inviato 9eff43ba; il prototipo dello standard delle mappe dà 3,8 pt).
 - **Questioni aperte:** da rifare: gli SVG dopo la PR dello standard delle mappe (R-346), il simbolo dell'acido della H3-1 (ancora quello di main), la legenda della 2A in stampa e i due errori di collaudo. Per Jfs, marcati [INFERRED] nei master: il nucleo aperto e la porta 9 m più a sud; altezza e parapetto del muro della Porta Interna nel 1372; il costo di una via vuota prima del round 4; se il «dal round 4» della Scena 7 è l'inizio del flusso della coda; il round d'arrivo degli orchi dalle torrette, il lato caduto come via in più e chi non viene richiamato. Senza una decisione registrata: la torre nord del 372 contro B2 (riga 10 di `ZONE-HAMMERFIST-372-1372.md`, D21), i pf del cancello all'alba del Giorno 3, i guastatori a ovest.
 
-### MS-0601 · 2026-12-24 · R-267: la picchiata di Fauci in sei round, con il cono di Shape Breath e il cavaliere a GS 11
+### MS-0602 · 2026-12-24 · R-267: la picchiata di Fauci in sei round, con il cono di Shape Breath e il cavaliere a GS 11
 
 - **Data:** 2026-12-24
 - **PR:** #975

@@ -819,6 +819,7 @@ flowchart LR
     J["Contratto JSON<br/>schema, legenda unica,<br/>simboli_locali"] -->|"compile_map_json"| MD["Master con griglia"]
     MD -. "test_contratti_mappe:<br/>ricompilato = identico" .-> J
     MD -->|"render_map_svg"| SVG["rendered/<br/>SVG pergamena e texture"]
+    MD -->|"--tavole (con @tavola)"| TAV["tavole/<br/>una SVG per tavola e legenda"]
     SVG -->|"export_map_png"| PNG["PNG per lo schermo"]
     MD -->|"--tema pianta"| PIA["rendered-pianta/<br/>render_map_pianta"]
     MD -->|"--tema pianta --stampa"| STP["rendered-stampa-pianta/<br/>mappa e _legenda, 7,4 pt"]
@@ -837,6 +838,15 @@ flowchart LR
 booklet che stampa la pergamena o un disegno a caratteri al posto dello
 schema; `render_schemi.py --check` e `genera_pianta_citta.py --tutte --check`
 girano in CI.
+
+I segni che dicono chi è chi, quanto è grande e da che parte si sale si
+accendono mappa per mappa con `@stile simboli`
+([ADR-0201](../../plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md),
+proposta). Senza la riga, `render_map_svg` passa la mappa alle copie congelate
+`render_map_classico.py` e `render_map_classico_pianta.py`, che ridanno l'SVG di
+prima. Con la riga entrano anche `rosa_venti.py` (rosa e NORD/SUD nel margine) e
+`posa_etichette.py` (posa delle scritte). La legenda da stampa su più fogli
+(`legenda_pagine.py`) vale in entrambi i casi.
 
 Riferimenti: [ADR-0048](../../plans/adr/ADR-0048-legenda-funzionale-fonte-unica.md) (legenda funzionale, fonte unica), [ADR-0098](../../plans/adr/ADR-0098-la-qualita-delle-mappe-si-misura-con-uno-standard.md) (standard di
 qualità delle mappe), [ADR-0102](../../plans/adr/ADR-0102-lo-stile-delle-piante-e-i-generatori-delle-citta-nel-repo.md) (tema pianta e generatori delle città),
