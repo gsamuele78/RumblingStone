@@ -409,10 +409,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | **5 Cantitrici** | BD-BH | 32 | 7,5 m in linea | Buff di massa |
 | **Porta Interna** | BG-BJ | 41-42 | luce 6 m, muro 3 m | 90 pf, in cima alla scarpa di 20 m (+100) |
 | **Scale della scarpa** | AM-BF e BK-CD | 43-44 | 30 m × 3 m ciascuna | salgono di 20 m al pianerottolo BG-BJ 43-44 |
-| **Riserva** | BS-CB | 56-57 | 30 nani | 2 unità di balestrieri e 1 di veterani: il DM la manda dove si apre la breccia |
+| **Riserva** | BS-CB | 56-58 | 30 nani | 2 unità di balestrieri e 1 di veterani: il DM la manda dove si apre la breccia |
 | **Cortile Esterno** | AE-CL | 43-69 | 90 m × 40,5 m | Prima linea |
 | **BORIN** | BH | 54 | 1×1 | Comando prima linea |
-| **50 Nani d'Élite** | AZ-BO | 52-54 | cuneo | Cortile esterno |
+| **50 Nani d'Élite** | AZ-BP | 52-54 | cuneo | Cortile esterno |
 | **Torre Ovest** | AA-AF | 68-73 | 9 m × 9 m | +20 m, 2 baliste, 10 balestrieri |
 | **Torre Est** | CK-CP | 68-73 | 9 m × 9 m | +20 m, 2 baliste, 10 balestrieri |
 | **DARA** | AD | 69 | 1×1 | in cima alla Torre Ovest, +20 m |
@@ -576,7 +576,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Bastioni sud G1/G2 | AW-BF e BK-BT, righe 66-73 | piattaforme 15 m sopra il cortile esterno ai lati del cancello; 40 nani + 2 baliste ciascuno |
 | Camminamento della cinta | dietro la merlatura 🧱, largo 4,5 m, +12 m | tre difensori affiancati; scale 🪜 ai piedi delle torri e dei bastioni, e in mezzo ai tratti: ovest AC27 e AE47, est CN27 e CL47, sud le rampe AO67-AR69 e BY67-CB69 e, sui bastioni, BF66 e BK66, più le torri AF69 e CK69. Dieci salite contate sulla griglia 2A: ogni tratto del camminamento ne ha una |
 | Porta interna in cima alla scarpa | BG-BJ, righe 41-42; scale AM-BF e BK-CD righe 43-44 | 20 m sopra il cortile esterno, 6 m larga, 90 pf: chi sfonda il cancello deve salire le scale (gradini rotti dall'assedio: metà velocità; 3 m di larghezza) sotto il tiro del muro: ultimo chokepoint prima del cortile interno |
-| Riserva | BS-CB, righe 56-57 | 30 nani (2 unità di balestrieri, 1 di veterani): il DM la manda dove si apre la breccia |
+| Riserva | BS-CB, righe 56-58 | 30 nani (2 unità di balestrieri, 1 di veterani): il DM la manda dove si apre la breccia |
 | Montagna a nord | righe 01-20, tutte le colonne | roccia viva; l'unico ingresso è il portale dell'atrio (BJ-BM21) |
 | Tunnel di fuga | ❔ BH21, nel muro, dietro la statua | una fila sola; scende al Cuore della Montagna (L3) |
 
@@ -827,8 +827,8 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 | Torre Est (+20 m) | CK-CP, righe 68-73 | 1 unità balestrieri (10) + 2 baliste | — |
 | Bastione Sud G1 (15 m sul cortile esterno) | AW-BF, righe 66-73 | 3 un. veterani + 1 un. balestrieri (40) + 2 baliste | **Nala** (AY66) |
 | Bastione Sud G2 (15 m sul cortile esterno) | BK-BT, righe 66-73 | 3 un. veterani + 1 un. balestrieri (40) + 2 baliste | — |
-| Cortile Esterno | AZ-BO, righe 52-54 | 5 unità Nani d'Élite (50), cuneo | **Borin** (BH54, comando) |
-| **Riserva**, cortile esterno | BS-CB, righe 56-57 | 2 un. balestrieri + 1 un. veterani (30) | il DM la manda dove si apre la breccia |
+| Cortile Esterno | AZ-BP, righe 52-54 | 5 unità Nani d'Élite (50), cuneo | **Borin** (BH54, comando) |
+| **Riserva**, cortile esterno | BS-CB, righe 56-58 | 2 un. balestrieri + 1 un. veterani (30) | il DM la manda dove si apre la breccia |
 | Cortile Interno — comando | AW-BT, righe 32-39 | 2 un. Guardie Reali (20), veterani scelti | **Re Thorek** (BH34) · **Madre Dana** (BI36) · **Harbek** (BG36) · **5 Cantitrici** (BD-BH32) |
 | Bastione Nord B1 (+120 m) | W-AD, righe 21-28 | 2 un. veterani + 1 un. balestrieri (30) + 1 balista | — |
 | Bastione Nord B2 (+120 m, la torre di espansione del 1372) | CM-CT, righe 21-28 | 2 un. veterani + 1 un. balestrieri (30) + 1 balista | — |

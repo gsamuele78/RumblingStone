@@ -811,7 +811,7 @@ arrivano a tirare.
 | **rimedi** | la sala dei feriti dietro la cappella, e la stazione di Dana | i pregen guariscono di notte come sempre; i reparti recuperano 1 PFU (libretto §8). Alchimisti e pozioni: **nessuno**. Le pozioni della città sono già nelle bisacce dei capitani, e non se ne vendono |
 | **bottega** | l'armeria del cortile interno: niente prezzi, la città è in guerra | ripara armi e armature in una notte; dà frecce e quadrelli normali quanti se ne vogliono, nessuna munizione magica. Chi identifica: nessuno, in questi giorni. Il Giorno 3 dà a Dara le due frecce `[CANONE — DM 2026-11-04, P16: già in gioco con la CD del 2026-10-23]` |
 | **messaggi** | i corridori della Porta Interna; i corni dei bastioni | il segnale della ritirata, il Giorno 3 |
-| **guardia** | la riserva nel cortile esterno (BS-CB 56-57): due reparti di balestrieri e uno di veterani | entra nel settore che cede (libretto §1) |
+| **guardia** | la riserva nel cortile esterno (BS-CB 56-58): due reparti di balestrieri e uno di veterani | entra nel settore che cede (libretto §1) |
 
 ### ZONA 1 — Il cancello, l'androne e il ponte
 
@@ -867,7 +867,7 @@ che tira d20 + 10, e i balestrieri hanno +1 al rosso e al bianco.
 ### ZONA 4 — Il cortile esterno, la scarpa e la Porta Interna
 
 I box sono nelle **Scene 4 e 6**. Il cortile esterno è 90 × 40,5 m a +80;
-la riserva aspetta in BS-CB 56-57. A nord la scarpa di 20 m, con le due
+la riserva aspetta in BS-CB 56-58. A nord la scarpa di 20 m, con le due
 scale di 30 m larghe 3 m, sale alla Porta Interna (90 pf) e al cortile
 interno a +100. L'assedio ha rotto i gradini (terreno difficile: metà
 velocità, niente corsa): chi sfonda il cancello li sale sotto il tiro del muro.
