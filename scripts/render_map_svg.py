@@ -68,9 +68,11 @@ import html
 import functools
 import base64
 import json
+import heapq
 import math
+import operator
 import os
-from itertools import groupby
+from itertools import accumulate, groupby
 import re
 import sys
 from pathlib import Path
@@ -5912,13 +5914,8 @@ class _Occupato:
             for j in range(j0, j1):
                 celle[j][i0:i1] = [1] * max(0, i1 - i0)
         self.somme = [[0] * (self.nx + 1)]
-        for riga in celle:
-            corsa, sopra = 0, self.somme[-1]
-            nuova = [0]
-            for i, v in enumerate(riga):
-                corsa += v
-                nuova.append(sopra[i + 1] + corsa)
-            self.somme.append(nuova)
+        for riga in celle:          # somme cumulate, in C: è il passo più ripetuto dei cartigli
+            self.somme.append([0, *map(operator.add, self.somme[-1][1:], accumulate(riga))])
 
     def _indici(self, b) -> tuple[int, int, int, int]:
         p = _PASSO_CARTIGLIO
@@ -5963,6 +5960,37 @@ def _attraversa(p: tuple, q: tuple, mappa: "_Occupato") -> int:
         x, y = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
         esito += bool(mappa.preso(Box(x - 1, y - 1, x + 1, y + 1)))
     return esito
+
+
+def _posti_in_gara(mappa: "_Occupato", pedine: list, dato: tuple, misure: tuple,
+                   griglia: tuple) -> list[tuple[int, float, "Box"]]:
+    """(occupato, punteggio, riquadro) dei posti a quarti di casella fra cui
+    scegliere: i 400 liberi col filo più corto, oppure il solo meno occupato se
+    libero non ce n'è. Gli scarti dal disco si fanno una volta per colonna e per
+    riga, e il filo si misura solo sui posti che possono vincere."""
+    (w, h), (largo_g, alto_g), ox, oy = misure, griglia, mappa.ox, mappa.oy
+    xs, ys = [], []
+    while ox + len(xs) * _PASSO_CARTIGLIO + w <= ox + largo_g:
+        xs.append(ox + len(xs) * _PASSO_CARTIGLIO)
+    while oy + len(ys) * _PASSO_CARTIGLIO + h <= oy + alto_g:
+        ys.append(oy + len(ys) * _PASSO_CARTIGLIO)
+    if not xs or not ys:
+        return []
+    colonne = [mappa._indici(Box(x, oy, x + w, oy + h))[:2] for x in xs]
+    righe = [mappa._indici(Box(ox, y, ox + w, y + h))[2:] for y in ys]
+    s, presi = mappa.somme, []
+    for j0, j1 in righe:            # come _Occupato.preso, a indici già fatti
+        su, giu = s[j0], s[j1]
+        presi.append([giu[i1] - su[i1] - giu[i0] + su[i0] if i1 > i0 and j1 > j0 else 0
+                      for i0, i1 in colonne])
+    meno = min(min(riga) for riga in presi)
+    dx = [[cx - min(max(cx, x), x + w) for cx, _ in pedine] for x in xs]
+    dy = [[cy - min(max(cy, y), y + h) for _, cy in pedine] for y in ys]
+    hypot = math.hypot
+    punti = [(min(map(hypot, dx[i], dy[j])) + 0.02 * hypot(xs[i] - dato[0], ys[j] - dato[1]), j, i)
+             for j, riga in enumerate(presi) for i, v in enumerate(riga) if v == meno]
+    punti = heapq.nsmallest(400 if meno == 0 else 1, punti)      # a pari punti vince chi sta più in alto
+    return [(meno, punto, Box(xs[i], ys[j], xs[i] + w, ys[j] + h)) for punto, j, i in punti]
 
 
 def _cartigli(rows: dict, ann: dict, ox: float, oy: float, corpo: float = _CORPO_CARTIGLIO,
@@ -6028,22 +6056,23 @@ def _cartigli(rows: dict, ann: dict, ox: float, oy: float, corpo: float = _CORPO
             if (box.x1 <= ox + largo_g and box.y1 <= oy + alto_g and not mappa.preso(box)
                     and not _attraversa(*_filo_cartiglio(box, pedine)[1:], mappa)):
                 return box
-            candidati = []
-            j = 0
-            while oy + j * _PASSO_CARTIGLIO + h <= oy + alto_g:
-                i = 0
-                while ox + i * _PASSO_CARTIGLIO + w <= ox + largo_g:
-                    b = qui(ox + i * _PASSO_CARTIGLIO, oy + j * _PASSO_CARTIGLIO)
-                    candidati.append((mappa.preso(b), _filo_cartiglio(b, pedine)[0]
-                                      + 0.02 * math.hypot(b.x0 - dato[0], b.y0 - dato[1]), b))
-                    i += 1
-                j += 1
-            candidati.sort(key=lambda k: k[:2])
-            liberi = [k for k in candidati[:400] if k[0] == 0]
-            if not liberi:
-                return candidati[0][2] if candidati else box
-            return min(liberi, key=lambda k: k[1] + _PASSO_CARTIGLIO * _attraversa(
-                *_filo_cartiglio(k[2], pedine)[1:], mappa) + 6 * CELL * taglia_un_cartiglio(k[2]))[2]
+            candidati = _posti_in_gara(mappa, pedine, dato, (w, h), (largo_g, alto_g))
+            if not candidati:
+                return box
+            if candidati[0][0]:           # nessun posto libero: il meno occupato
+                return candidati[0][2]
+            # vince il punteggio più le penali del filo; i posti sono già in ordine di
+            # punteggio e le penali non scendono sotto zero: oltre il migliore è inutile guardare
+            vince, meglio = None, math.inf
+            for _, punto, b in candidati:
+                if punto >= meglio:
+                    break
+                voto = punto + _PASSO_CARTIGLIO * _attraversa(*_filo_cartiglio(b, pedine)[1:], mappa)
+                if voto < meglio:
+                    voto += 6 * CELL * taglia_un_cartiglio(b)
+                    if voto < meglio:
+                        vince, meglio = b, voto
+            return vince
 
         (w, h), corto = intero, False
         box = posto(w, h)
@@ -7387,9 +7416,17 @@ def _con_cartigli_stretti(grid: dict, source_name: str, tema: str) -> dict:
     if "cartigli_stretti" in grid or not any(
             d["voci"] for d in parse_annotations(grid.get("annotations", []) or []).get("composizioni", [])):
         return grid
-    mappa = render_svg(grid, source_name, tema, "mappa", True)
-    stretti = re.findall(r'<g class="composizione" data-titolo="([^"]*)"[^>]*data-forma="stretta"', mappa)
-    return dict(grid, cartigli_stretti=[html.unescape(t) for t in stretti])
+    # la mappa si disegna una volta sola anche se la legenda ha più fogli; la
+    # chiave è tutto il contenuto della griglia, più lo stile acceso dall'ambiente
+    chiave = (repr(grid), source_name, tema, STILE)
+    if chiave not in _STRETTI:
+        mappa = render_svg(grid, source_name, tema, "mappa", True)
+        stretti = re.findall(r'<g class="composizione" data-titolo="([^"]*)"[^>]*data-forma="stretta"', mappa)
+        _STRETTI[chiave] = [html.unescape(t) for t in stretti]
+    return dict(grid, cartigli_stretti=_STRETTI[chiave])
+
+
+_STRETTI: dict = {}
 
 
 def pagine_legenda(grid: dict, source_name: str, tema: str = "pianta") -> list[str]:

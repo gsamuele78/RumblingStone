@@ -3,6 +3,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -120,6 +121,24 @@ class LegendaDeiNumeriTest(unittest.TestCase):
                 mappa, legenda = self._fogli(self._griglia(set(range(8, 15))), tema)
                 self.assertNotIn('data-forma="stretta"', mappa)
                 self.assertNotIn("BASTIONE: 16 balestrieri", legenda)
+
+
+class CostoDelCartiglioTest(unittest.TestCase):
+    """Cercare il posto non costa un filo per ogni casella del foglio (validate_maps
+    passava da 11 s a 7 minuti). Si contano le chiamate, non i secondi."""
+
+    def test_il_filo_si_calcola_solo_sui_posti_in_gara(self):
+        righe = [["⬜"] * 60 for _ in range(60)]
+        for r in (2, 3):
+            for c in range(1, 6):
+                righe[r][c] = "🔵"
+        griglia = {"rows": {i + 1: r for i, r in enumerate(righe)}, "filled": set(), "title": "prova",
+                   "local_legend": {},
+                   "annotations": ["@stile simboli", "@composizione B3-F4 ; B3 ; BASTIONE ; 10 veterani"]}
+        with mock.patch.object(R, "_filo_cartiglio", wraps=R._filo_cartiglio) as filo:
+            svg = R.render_svg(griglia, "prova.md")
+        self.assertIn('class="composizione"', svg)
+        self.assertLess(filo.call_count, 2000)
 
 
 class SoffioInPiantaTest(unittest.TestCase):
