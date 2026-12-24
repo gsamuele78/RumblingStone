@@ -45,6 +45,22 @@ class CongegnoTest(unittest.TestCase):
         self.assertNotIn(">-</text>", senza)
         self.assertNotIn("PG / alleati", senza)
 
+    def test_fossa_coi_pali_e_tronco_intero_prendono_il_posto_dei_segni(self):
+        celle = [(1, 3, "💀"), (2, 3, "💀"), (3, 1, "🪵"), (4, 1, "🪵")]
+        svg = R.render_svg(_griglia(["@fossa B4-C4 ; Fossa 1", "@tronco D2-E2 ; Pino"], celle), "p.md")
+        self.assertIn('class="fossa"', svg)
+        self.assertIn(">Fossa 1</text>", svg)
+        self.assertIn('class="tronco"', svg)
+
+    def test_massi_legati_hanno_le_corde(self):
+        svg = R.render_svg(_griglia(["@legati E5-G6"]), "p.md")
+        self.assertIn('class="legati"', svg)
+
+    def test_fuori_scala_toglie_la_barra(self):
+        svg = R.render_svg(_griglia(["@fuori-scala"]), "p.md")
+        self.assertIn("FUORI SCALA", svg)
+        self.assertNotIn("(5 quadretti)", svg)
+
 
 if __name__ == "__main__":
     unittest.main()

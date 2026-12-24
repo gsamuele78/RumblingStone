@@ -1057,6 +1057,7 @@ LATO_TAGLIA = {"grande": 2, "enorme": 3, "mastodontica": 4, "colossale": 6}
 def parse_annotations(raw_lines: list[str]) -> dict:
     ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [], "senza_conto": [], "composizioni": [],
            "livelli": [], "sezione": [], "punta": [], "impronte": [], "partenze": [],
+           "fosse": [], "tronchi": [], "legati": [], "fuori_scala": False,
            "salti": [], "archi": [], "continua": [],
            "torrette": [], "vuoti": [], "ponticelli": [], "porte": [], "nomi": {}, "soffio": None, "tavole": [], "tende": [], "dirupi": [], "crepe": [], "pedine": 0,
            # la scelta «@stile simboli» viaggia con la mappa: chi disegna la legge qui, non dalla variabile
@@ -1129,6 +1130,14 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             ends = [coord_to_cell(t) for t in parts[0].split("-")]
             if all(ends):
                 ann["impronte"].append({"a": ends[0], "b": ends[-1], "testo": parts[1]})
+        elif kind in ("fossa", "tronco", "legati"):
+            # «@fossa B4-C4 ; Fossa 1», «@tronco D3-H3 ; Pino», «@legati E5-G6» (massi tenuti dalle corde)
+            ends = [coord_to_cell(t) for t in parts[0].split("-")]
+            if all(ends):
+                ann[{"fossa": "fosse", "tronco": "tronchi", "legati": "legati"}[kind]].append(
+                    {"a": ends[0], "b": ends[-1], "testo": parts[1] if len(parts) > 1 else ""})
+        elif kind == "fuori-scala":
+            ann["fuori_scala"] = True
         elif kind == "partenza" and coord_to_cell(parts[0]):
             # «@partenza L17»: da lì parte chi poi si sposta; il posto resta vuoto, tratteggiato
             ann["partenze"].append(coord_to_cell(parts[0]))
@@ -3871,6 +3880,50 @@ def _trappola(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
     """I pezzi di un congegno sul terreno: impronte d'arrivo, partenze vuote e baliste puntate."""
     esito = []
     centro = lambda c: (ox + (c[0] + 0.5) * CELL, oy + (c[1] - row_nums[0] + 0.5) * CELL)
+    def riquadro(z):
+        (x0, y0), (x1, y1) = centro(z["a"]), centro(z["b"])
+        return x0 - CELL / 2, y0 - CELL / 2, x1 - x0 + CELL, y1 - y0 + CELL
+
+    def nome(t, x, y):
+        return (f'<text x="{_n(x)}" y="{_n(y)}" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a140a" '
+                f'stroke="{PAPER}" stroke-width="3.5" paint-order="stroke">{_esc(t)}</text>') if t else ""
+
+    for z in ann["fosse"]:
+        x, y, w, h = riquadro(z)
+        passo = (w - 8) / max(1, round((w - 8) / 11))
+        pali = "".join(f'M{_n(x + 4 + i * passo + 1)} {_n(y + h - 7)}l{_n(passo / 2 - 1)} {_n(-h + 15)}l{_n(passo / 2 - 1)} {_n(h - 15)}z'
+                       for i in range(round((w - 8) / passo)))
+        esito.append(f'<g class="fossa"><rect x="{_n(x + 2)}" y="{_n(y + 3)}" width="{_n(w - 4)}" height="{_n(h - 6)}" rx="3" '
+                     f'fill="#5a3e28" stroke="#1a140a" stroke-width="2"/><path d="{pali}" fill="#e1cda0" stroke="#1a140a" '
+                     f'stroke-width="0.8"/>{nome(z["testo"], x + w / 2, y + 2)}</g>')
+    for z in ann["tronchi"]:
+        x, y, w, h = riquadro(z)
+        anelli = "".join(f'<ellipse cx="{_n(x + w - 9)}" cy="{_n(y + h / 2)}" rx="{a}" ry="{b}" fill="none" stroke="#3b2614" '
+                         f'stroke-width="1.2"/>' for a, b in ((6, 9), (3, 5)))
+        vene = "".join(f'M{_n(x + 12 + i * CELL)} {_n(y + h / 2 + (-4 if i % 2 else 4))}h{_n(CELL * 0.55)}'
+                       for i in range(int((w - 30) // CELL)))
+        esito.append(f'<g class="tronco"><rect x="{_n(x + 2)}" y="{_n(y + 5)}" width="{_n(w - 4)}" height="{_n(h - 10)}" rx="9" '
+                     f'fill="#8a5a32" stroke="#1a140a" stroke-width="2"/><path d="{vene}" stroke="#3b2614" stroke-width="1.4"/>'
+                     f'{anelli}{nome(z["testo"], x + w / 2, y + h / 2 + 4)}</g>')
+    for z in ann["legati"]:
+        x, y, w, h = riquadro(z)
+        corde = "".join(f"M{_n(x + 3)} {_n(y + h * q)}Q{_n(x + w / 2)} {_n(y + h * q + 9)} {_n(x + w - 3)} {_n(y + h * q)}"
+                        for q in (0.25, 0.68))
+        paletti = "".join(f'<circle cx="{_n(a)}" cy="{_n(y + h * q)}" r="3.5" fill="#5a3e28" stroke="#1a140a"/>'
+                          for a in (x + 3, x + w - 3) for q in (0.25, 0.68))
+        massi = []
+        for i in range(round(w / CELL)):
+            for j in range(round(h / CELL)):
+                cx, cy = x + (i + 0.5) * CELL, y + (j + 0.5) * CELL
+                raggi = (13, 11, 14, 12, 13, 10, 13)
+                punti = " ".join(f"{_n(cx + raggi[(k + i + j) % 7] * math.cos(k * 0.9 + i))},"
+                                 f"{_n(cy + raggi[(k + i + j) % 7] * math.sin(k * 0.9 + i))}" for k in range(7))
+                massi.append(f'<polygon points="{punti}" fill="#8c867a" stroke="#1a140a" stroke-width="1.8"/>'
+                             f'<path d="M{_n(cx - 6)} {_n(cy - 5)}l7 -2" stroke="#d8d2c4" stroke-width="2"/>')
+        esito.append(f'<g class="legati"><rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" rx="6" fill="#cfc3a2"/>'
+                     f'{"".join(massi)}<path d="{corde}" fill="none" stroke="{PAPER}" stroke-width="5"/>'
+                     f'<path d="{corde}" fill="none" stroke="#6b3f14" stroke-width="2.6" stroke-dasharray="7 2"/>'
+                     f'{paletti}{nome(z["testo"], x + w / 2, y + 12)}</g>')
     for z in ann["impronte"]:
         (x0, y0), (x1, y1) = centro(z["a"]), centro(z["b"])
         x, y, w, h = x0 - CELL / 2, y0 - CELL / 2, x1 - x0 + CELL, y1 - y0 + CELL
@@ -6648,11 +6701,13 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             f'font-weight="bold" fill="{INK}" letter-spacing="0.5"{stretto}>{title}</text>'
         )
         scale_m = grid.get("scale_m") or 1.5
+        ann_fs = any(str(a).startswith("@fuori-scala") for a in grid.get("annotations", []) or [])
         scale_txt = f"{scale_m:g}".replace(".", ",")
         out.append(
             f'<text x="{MARGIN}" y="{_n(21 * u) if stampa else 51}" '
             f'font-size="{_n(CORPO_STAMPA_PT * u) if stampa else 13}" font-weight="bold" fill="{INK}">'
-            + (f'1 quadretto = 3 m = 4 caselle da 1,5 m · {n_cols}×{n_rows} quadretti'
+            + ("SCHEMA FUORI SCALA: le distanze non si contano in quadretti" if ann_fs else
+               f'1 quadretto = 3 m = 4 caselle da 1,5 m · {n_cols}×{n_rows} quadretti'
                if _passo_fine(scale_m) > 1 else
                f'{n_cols}×{n_rows} quadretti · scala {scale_txt} m/quadretto') + '</text>'
         )
@@ -6759,6 +6814,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         tonde_svg, tonde_prese = _torri_tonde_svg(rows, row_nums, ann, torri, ox, oy)
         out.extend(tonde_svg)
         assorbite |= tonde_prese
+        for z in ann["fosse"] + ann["tronchi"]:      # le disegna _trappola, intere
+            assorbite |= set(_area_zona(z, row_nums[0]))
         ponti = _ponti(rows, row_nums, ann)
         posto_contorni = len(out)       # i contorni delle schiere stanno sotto le pedine
         cantatrici = _cantatrici(rows, ann)
@@ -7221,7 +7278,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                                 ostacoli=list(ostacoli))
 
         # --- scale bar (5 squares = 7,5 m, alternating cartographic segments) -------
-        for i in range(5):
+        for i in range(0 if ann_fs else 5):
             fill = INK if i % 2 == 0 else PAPER
             out.append(
                 f'<rect x="{ox + i * CELL}" y="{sb_y - 5}" width="{CELL}" height="7" '
@@ -7231,7 +7288,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         out.append(
             f'<text x="{ox + 5 * CELL + 10}" y="{_n(sb_y + 0.3 * CORPO_STAMPA_PT * u) if stampa else sb_y + 3}" '
             f'font-size="{_n(CORPO_STAMPA_PT * u) if stampa else 11}" '
-            f'fill="{INK}">{bar_m} m (5 quadretti)</text>'
+            f'fill="{INK}">{"fuori scala" if ann_fs else bar_m + " m (5 quadretti)"}</text>'
         )
 
     # --- indications legend (movements / callouts / zones) ----------------------
