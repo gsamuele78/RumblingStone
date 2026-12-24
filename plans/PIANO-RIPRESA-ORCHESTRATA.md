@@ -1994,9 +1994,22 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `python3 scripts/sovrapposizione_372_1372.py` sul corpus di main: oggetti presenti 1 su 8 (7 mancanti), scarti 3 su 3 (asse 6 colonne, torre nord 31 colonne, atrio 3 colonne), 0 ancore rotte. Il lotto L2 lo porta a 0 rilievi non dichiarati.
   - Criteri:
     - [ ] i test del verificatore passano · `python3 -m pytest -q scripts/tests/test_sovrapposizione_372_1372.py`
-    - [ ] il comando riporta la baseline · `python3 scripts/sovrapposizione_372_1372.py | grep -q "oggetti 1/8 presenti"`
+    - [ ] il comando riporta la baseline · `python3 scripts/sovrapposizione_372_1372.py | grep -q "oggetti [0-9]/8 presenti"`
     - [ ] il manifest degli strumenti è allineato · `python3 scripts/tools_manifest.py --check`
     - [ ] le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono confermate da Jfs · `non verificabile: la risposta sta nella chat`
+- [ ] **R-267** Il cortile del 1372 sulla 2A riprende il cortile del 372: il nucleo sull'asse della Porta Interna, tutti gli oggetti e i quattro edifici
+  - Padre: E · Ordine: 94 · Milestone: continuo
+  - Resp: `cartografo` con `sviluppatore`, `custode-canone` e `autore-documenti` · Dip: R-266 · Dal: 2026-12-20 · Fonte: Jfs 16/12 (le mappe del 1372 riprendono la mappa e gli oggetti del 372; card S1 «Sull'asse della Porta Interna», S2 «Restano tutti», «Sì, nel cortile allargato») e 20/12 (card «Spostali sul libero vicino») · Budget: 30 · Thread: Rendere giocabile l'ARC-08 a livello AP
+  - Chiusura: `plans/esperimenti/r267-cortile-372/innesta_cortile_372.py` stampa sul contratto della 2A il cortile del 372 (`ARC07-CORTILE-INTERNO.json`, 24 × 18 celle) traslato di 48 colonne e 17 righe, così che la porta del nucleo e la statua stiano sull'asse della Porta Interna e il muro nord del nucleo sul bordo della roccia. Aggiunge i quattro edifici del cortile allargato (due caserme a nord, una sala lunga a ovest, una tettoia con tende a est), sposta sul libero vicino le unità che cadono su una cella occupata (a elenco «da → a») e rifà la ritirata. La griglia si ricompila dal contratto; SVG, direttive e rimandi di DEF-2 seguono. La H3-1 ha la stessa stampa (stesso cortile, 24 colonne e 17 righe più a ovest e a nord), con i nani riposizionati attorno alla statua. Sui messaggi di Jfs del 22/12 la H3-1 è derivata dalla 2A (`rifinisci_geometria.py`, PR 975): cinta intatta, nessuna breccia laterale, fianchi uguali a quelli della 2A (cengie di roccia comprese); 200 orchi, un segnalino un individuo (40 e 40 per scala, 40 e 40 in coda nel cortile esterno, 20 e 20 contro le torrette), testa a 12 quadretti dal pianerottolo (round 2), porta che cade al round 4; la coda entra dal round 7 al 12 della scena [INFERRED]. Il 23/12 Jfs approva 2A e H3-1, che entrano nei master con i contratti JSON: H3-1 di 72 × 40, torrette con porte di legno rinforzato di ferro, tunnel in BH21 sulla 2A, porte dei bastioni in AC28 e CN28, torre est del cortile abbattuta. Il muro del 372 è alto 10,5 m con camminamento di 3 m (DM 22/12, supera i 10 m del 9/12; `ARC07` lo allinea un altro thread) e le scale interne salgono al camminamento del muro della Porta Interna in 2A e H3-1. Restano in bozza, da decidere dal DM: il nucleo aperto (muri ovest, est e sud abbattuti, il muro sud è la Porta Interna, 9 m più a sud di quello del 372), la torre nord nel muro del nucleo contro la riga 10 di `ZONE-HAMMERFIST-372-1372.md` e contro B2, altezza e parapetto del muro della Porta Interna nel 1372, i pf del cancello al Giorno 3, il costo di una via vuota prima del round 4 e i guastatori a ovest. Sulla griglia la coda non è al varco al round 4, perché c'è una sola via [INFERRED]. Restano aperti anche: SVG da rigenerare dopo la PR dello standard delle mappe (R-346), simbolo dell'acido della H3-1 ancora quello di main, legenda della 2A in stampa sotto il corpo minimo e due errori di `collaudo_mappe.py` sulla H3-1. La PR 975 porta anche, nei testi, la picchiata di Fauci in sei round (Scena 6): punti aperti in MS-0602; la mappa 2B resta quella di prima.
+  - Misura: `python3 scripts/sovrapposizione_372_1372.py --strict`: 7 oggetti su 8 presenti e 1 assente dichiarato (la torre est del cortile), 0 scarti e 0 rilievi non dichiarati, sia sulla 2A sia sulla H3-1; dichiarata anche la larghezza dell'atrio (4 celle contro 2, il portone da 6 m del 1372). Unità spostate sulla 2A: 0 su 17; sulla H3-1 i nani e i quattro PG sono ridisposti attorno alla statua. Il 23/12, sulle mappe approvate: `qualita_mappe.py` su L2 e L3 0 errori, 2A voto 95, H3-1 voto 63; `collaudo_mappe.py` 2 errori, entrambi sulla H3-1 (❔ in AJ04 murato, porta in AI24 non fra due muri); `test_legenda_lunga_va_su_due_colonne` rosso (4,1 pt contro 7; 4,7 pt sul commit 9eff43ba; il prototipo dello standard delle mappe dà 3,8 pt).
+  - Criteri:
+    - [ ] il contratto e la griglia della 2A coincidono · `python3 -m pytest -q scripts/tests/test_contratti_mappe.py`
+    - [ ] i test del verificatore passano · `python3 -m pytest -q scripts/tests/test_sovrapposizione_372_1372.py`
+    - [ ] la H3-1 coincide con la 2A salvo le differenze dichiarate · `python3 -m pytest -q scripts/tests/test_h31_finestra_2a.py`
+    - [ ] il verificatore non ha rilievi su nessuna delle due mappe · `python3 scripts/sovrapposizione_372_1372.py --strict`
+    - [ ] lo script è idempotente · `python3 plans/esperimenti/r267-cortile-372/innesta_cortile_372.py --mappa H3-1 | grep -q "già innestato"`
+    - [ ] i quattro edifici e la posizione delle unità sono confermati da Jfs · `non verificabile: la risposta sta nella chat`
+    - [ ] Jfs decide su nucleo aperto e porta spostata di 9 m, torre nord e B2, altezza e parapetto del muro della Porta Interna, pf del cancello all'alba del Giorno 3, guastatori a ovest e costo di una via vuota · `non verificabile: la risposta sta nella chat`
 
 - [ ] **R-269** ARC08-DEF-3 «Dalle profondità»: la Sessione 3 come master definitivo
   - Padre: E · Ordine: 94 · Milestone: continuo
@@ -2525,6 +2538,19 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Limiti: un elenco annidato in una citazione esce a un solo livello; un numero diverso da 1 apre un elenco solo a inizio capoverso, come in CommonMark.
   - Criteri:
     - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
+
+- [ ] **R-346** I simboli delle mappe si leggono: chi è chi, quanto è grande e da che parte si sale
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
+  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
+  - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 146 da stampa allineate con il renderer nuovo) e le prove dei criteri.
+  - Criteri:
+    - [x] a. senza la direttiva il disegno è quello di prima · `python3 -m pytest -q scripts/tests/test_stile_opt_in.py`
+    - [x] b. taglie, segni, scale, porte, soffi e scritte · `python3 -m pytest -q scripts/tests/test_simboli_mappe.py`
+    - [x] c. segnalino dorato per pregenerati, Re e Madre Dagmar, nota per le Cantatrici · `python3 -m pytest -q scripts/tests/test_segni_eroi.py`
+    - [x] f. rosa dei venti, NORD e SUD nel margine e tavole con legenda a parte · `python3 -m pytest -q scripts/tests/test_rosa_venti.py`
+    - [ ] d. Jfs approva lo stile e le mappe di ARC-08 lo accendono · `non verificabile: la risposta sta nella chat`
+    - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
+  Aperto (2026-12-23): il collaudo `freccia/bloccata` segna tre frecce con lo stile simboli, sulla 3Z (diversione hobgoblin, L09) e sulla Mappa 5 (Ondata 3 ovest, AE06, ed est, AK06) di `Hammerfist-L3-REVISED-Ultra-Clear.md`. Vanno corrette quando quelle mappe passano allo stile.
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0

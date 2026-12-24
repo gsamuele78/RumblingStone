@@ -313,7 +313,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 - Area mobilitazione truppe
 - 5 Unità Nani d'Elite (Prima linea)
 - Riserva: 3 unità (2 di balestrieri, 1 di veterani), il DM la manda dove si apre la breccia
-- Rampe accesso Bastioni Sud
+- Scale di accesso ai Bastioni Sud
 - Due scale di 30 m salgono la scarpa fino al pianerottolo della Porta Interna
 
 **SUD - DIFESE ESTERNE:**
@@ -345,7 +345,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 
 **Simbologia Mappa:**
 - **S:** Scale chiocciola interne torri
-- **R:** Rampe pietra accesso bastioni
+- **R:** Scale di accesso ai bastioni
 - **⛰:** Montagna impenetrabile
 - **▓:** Strutture fortificate (mura, torri)
 - **░:** Cortili aperti
@@ -410,7 +410,7 @@ Vista from below rende fortezza appear **INESPUGNABILE**. Attaccanti devono:
 
 **Modificatori Tattici Vista:**
 - Attaccanti base mura: -2 att vs difensori (guardano alto)
-- Difensori merlature: +7 AC vs attacchi dal basso (+4 copertura 3/4, +2 elevazione, +1 manovrabilità)
+- Difensori merlature: +7 AC vs attacchi dal basso (+4 copertura, +2 elevazione, +1 manovrabilità)
 - Baliste torrioni: +4 att vs bersagli pendio (elevazione superiore)
 
 ---
@@ -520,7 +520,7 @@ Mappa schematica mostra DOVE ogni unità nanica posizionata all'inizio Giorno 1.
 
 **INGEGNERI (40):**
 - 4 Unit Ingegneri Guerra
-- Funzione: Riparano strutture (1d4 PF/round), Baliste, Trappole improvvisate
+- Funzione: Riparano il cancello (+20 pf per notte), Baliste, Trappole improvvisate
 - Posizione: alle 10 baliste (4 serventi l'una); chi si stacca ripara
 
 **Modifiche Durante Battaglia:**
@@ -603,7 +603,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
   - Target priorità: Concentrazioni difensori, baliste crew
 
 **Risultato Fase 2:**
-- Cancello: -60 PF totali (80 rimanenti, critico!)
+- Cancello: -80 PF totali (120 rimanenti)
 - Breccia possibile: 20% chance creata mura Est
 - Difensori: 30-40 nani KO (ondate combattimento)
 - Orchi: 50+ KO (frecce/baliste massacro)
@@ -617,7 +617,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 - Nemici si ritirano agli accampamenti della piana, a 500 m-1 km (fuori tiro d'arco lungo, ~330 m); sul pendio restano pattuglie e giganti
 - Mantengono pressione: Adepti lanciano durante notte
 - Giganti working overnight: Creano rampa macerie verso breccia
-- Nani: Riparano CRITICAL (Cancello priority, Ingegneri 1d4 PF/round)
+- Nani: Riparano CRITICAL (Cancello priority, Ingegneri, +20 pf per notte)
 
 **Giorno 2 Escalation:**
 - Grimjaw personalmente guida assalto breccia
@@ -657,7 +657,7 @@ Tre schizzi side-by-side mostrano progressivo collasso difese Hammerfist durante
 
 **Stato Strutture:**
 - **Mura Est:** Crepe visibili (-30 PF), polvere cade
-- **Cancello Principale:** Porte scheggiate (-40 PF), ferro deformato
+- **Cancello Principale:** Porte scheggiate (-80 PF, a 120), ferro deformato
 - **Torre Est:** Danni minori (-20 PF), merlature crollate parziali
 - **Ponte Levatoio:** Scricchiolii (-25 PF), catene danneggiate
 
@@ -746,9 +746,9 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Elementi Visibili:**
 
-**FAUCI DI PALUDE (Drago Nero Adulto):**
+**FAUCI DI PALUDE (Drago Nero Vecchio, Enorme):**
 - Wingspan: 20m spread (blocking sky)
-- Body: 18m lunghezza (colossal)
+- Corpo: Enorme, spazio 4,5 × 4,5 m (3 × 3 quadretti)
 - Scaglie: Nero-viola ossidiana (umide, riflettenti)
 - Occhi: Giallo-acido brillanti (hatred focused)
 - Fauci: Spalancate, denti 30cm dripping acid verde
@@ -765,7 +765,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
   - Martello Ancestrale alzato (Defiant gesture futile)
   - Armatura Completa +4 reflecting light
   - Espressione: Determinazione facing death
-- 10 Guardie Reali: Circondano re (Loyal unto death)
+- 12 Guardie Reali: Circondano re (Loyal unto death)
   - Scudi alzati (Won't help vs acid)
 - **Borin Giuraferro:** Lato sinistro (Se PG present)
 - **Harbek Runaforte:** Lato destro (Ready *Cure* desperate)
@@ -811,7 +811,7 @@ Questo è **TURNING POINT** Giorno 2. Soffio drago devastates leadership nanico,
 **Immagine:** [157] `hammerfist-3x.png` — **reale (C3)**: `immagini/08.webp` (mappa evacuazione)
 
 **Tipo:** Escape tactical  
-**Scala:** 1 quadrato = 2 metri  
+**Scala:** 1 quadretto = 1,5 m  
   ⚠️ **[A4: deviazione dalla convenzione repo 1,5m/quadretto]** griglia ASCII originale disegnata a questa scala; non ridisegnata per evitare di alterare posizioni/distanze già usate nel testo (soffio, portate, velocità). DM: non mischiare quadretti di mappe a scale diverse nella stessa sessione.
 **Timing:** Immediatamente post-soffio drago
 
@@ -847,18 +847,18 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
   - Nala: Scouting tunnel (Stealth checking traps)
 
 **SUD - ORCHI INSEGUITORI:**
-- Entrance: 200+ Orchi + Hobgoblin streaming through breccia
+- Entrance: 200+ Orchi + Hobgoblin streaming through the Porta Interna
   - Distance: 50m iniziale (2 round before reach cortile)
   - Velocity: 30m/round (Aggressive pursuit)
-- **Warchief Orchesco:** Leading charge
-  - Challenge bellow: "Nani codardi fuggire!" (Intimidate CD 18)
+- La Scena 7 non nomina capi nella ritirata: l'orda entra a ondate di orchi (ARC08-DEF-2, Scena 7).
+<!-- storico -->Versione superata: **Warchief Orchesco:** Leading charge, challenge bellow "Nani codardi fuggire!" (Intimidate CD 18).<!-- /storico -->
 
 **Objective:** Evacuate ALL 90 nani attraverso ingresso segreto PRIMA orchi reach.
 
 **Challenge Setup:**
 - **Capacity:** 5 nani/round attraversano apertura
 - **Time Required:** 90 nani ÷ 5/round = 18 round minimum
-- **Enemy Arrival:** 2 round iniziale + pursuit = Contact Round 8-10
+- **Enemy Arrival:** la porta cade al round 4: contatto dal round 4
 - **Solution:** PG devono DELAY pursuers (Combattimento retroguardia, trappole improvvisate, *Wall* spells)
 
 **Tattiche PG:**
@@ -880,7 +880,7 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
 **NALA (Bardo):**
 - *Glitterdust* pursuing orchi (Blind frontline, CD 16)
 - Bardic Music: Inspire Courage (Morale boost fleeing nani)
-- Hidden *Suggestion* warchief orchesco: "Lascia fuggire, vinci già" (CD 15)
+<!-- storico -->- Hidden *Suggestion* warchief orchesco: "Lascia fuggire, vinci già" (CD 15)<!-- /storico -->
 
 **Outcome Sessione 3 Start:**
 - **Success:** All 90 evacuate, ingresso collapses (Borin trigger mechanism)

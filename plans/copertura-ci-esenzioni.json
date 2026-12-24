@@ -2,7 +2,12 @@
  "come": "File che nessun workflow esegue e che i test non coprono al 40%, con la ragione. La ragione si controlla leggendo il file (docstring o comando), non si presume. Un file nuovo non c'è: entra in un passo di CI o qui, con la sua ragione.",
  "delegati": {
   "scripts/piante/comune.py": "scripts/piante/rethmar.py",
-  "scripts/piante/*.py": "scripts/genera_pianta_citta.py"
+  "scripts/piante/*.py": "scripts/genera_pianta_citta.py",
+  "scripts/posa_etichette.py": "scripts/render_map_svg.py",
+  "scripts/rosa_venti.py": "scripts/render_map_svg.py",
+  "scripts/legenda_pagine.py": "scripts/render_map_classico_pianta.py",
+  "scripts/render_map_classico.py": "scripts/render_map_svg.py",
+  "scripts/render_map_classico_pianta.py": "scripts/render_map_classico.py"
  },
  "esenzioni": [
   {

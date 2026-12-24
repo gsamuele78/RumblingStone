@@ -134,20 +134,21 @@
 <!-- /apparato -->
 
 > 🧭 **La serata in tre frasi.** Per tre giorni l'orda della Mano Rossa sale la
-> strada e si getta sulle mura di Hammerfist, e i quattro nani della visione
+> strada e si getta sulle mura di Hammerfist, e i quattro eroi scelti
 > tengono i loro settori finché possono. Il terzo giorno il drago sceglie il
 > Re, e il Re lo aspetta sopra il cancello. Poi la fortezza si svuota dentro
 > la montagna, e la posta è portare il Re vivo al Cuore della Montagna,
 > mentre nel buio dei tunnel gli assassini dell'orda lo aspettano.
 
 > **La cornice.** I giocatori non giocano i loro personaggi: giocano quattro
-> dei sei eroi di Hammerfist di mille anni fa (Borin, Dara, Harbek, Nala,
-> Ragnhild e Yrsa; Dara c'è sempre), dentro la visione che la Corona dei Re
-> mostra ai Rumbling Stones (Handout 0). Chi tiene cosa: §0-bis.
+> dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala, Ragnhild
+> e Yrsa; Dara c'è sempre), nei cui corpi li ha portati il salto del Rubino
+> (`ARC07-DEF-4`, Scena 13-bis) `[CANONE — DM 2026-11-30]`. Chi tiene cosa:
+> §0-bis.
 >
 > **Quando si gioca**: la serata dopo `ARC08-DEF-1`, con la scheda della
 > Sessione 1 compilata. Il flashback coi pregen sta fra il salto della sera del duello
-> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scena 13-bis)
+> (`ARC07-DEF-4`, Scena 13-bis)
 > e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
 > `[CANONE — DM 2026-10-21; DM 2026-11-30]`.
 >
@@ -205,7 +206,7 @@ pendio. La scheda della serata è al DM. Stasera l'orda sale.
 | Chi | In che stato | Cosa vuole |
 |---|---|---|
 | i 4 pregen | freschi, a pieni incantesimi, con quello che la Sessione 1 ha lasciato | lo decidono i giocatori |
-| **Re Thorek Hammerfist** | 196 pf, in armi | tenere i suoi ai loro posti; il Giorno 3 sale sul cancello |
+| **Re Thorek Hammerfist** | 196 pf, in armi | tenere i suoi ai loro posti; il Giorno 3 comanda dalla Porta Interna, e poi scende al cancello a piedi |
 | **la Madre Superiora Dana** | 142 pf, a pieni incantesimi | tenere in piedi il Re e le Cantitrici. Arriva al Cuore con 20 pf e un *muro di pietra*: il resto lo spende sulle mura |
 | **le Cantitrici della Pietra** | cinque, sulle Mura dal Giorno 2 | cantare finché le Mura reggono |
 | **Gorthak il Trifronte** | all'ariete, Giorni 1-2 | il cancello |
@@ -225,21 +226,20 @@ Scena 7, Scena 8, §7. Il resto si legge quando arriva.
 
 - La **scheda della Sessione 1** (`ARC08-DEF-1` §7) e la sua tabella delle
   leve: si leggono all'alba (Scena 1), e la Scena 1 qui ripete le leve in
-  breve. Se la scheda manca, il morale della rocca parte da **+1** (libretto
-  §6) e nessuna leva vale.
+  breve. Se la scheda manca, il morale della rocca parte da **+1**
+  («Libretto» §6) e nessuna leva vale.
 - Le **quattro schede** coi punti ferita e gli incantesimi rimasti dalla
   Sessione 1: la notte fra le due serate è passata, e i pregen hanno
-  recuperato tutto (libretto §8). Le pozioni spese restano spese. Ragnhild
-  e Yrsa non hanno ancora la scheda da tavolo né le carte in `ARC08-15`: si
-  offrono ai giocatori solo se il DM ha stampato le loro schede da
-  `ARC08-02` §3.
-- Il **libretto** (`ARC08-18`): stasera si spiegano il morale (§6), la notte
-  (§8), i modi di gioco (§9) e «Chi tiene cosa» (§1), più la breccia (§7) e
-  le macchine (§7-bis). Il mazzo, le carte e la ferocia sono del DM
+  recuperato tutto («Libretto» §8). Le pozioni spese restano spese. Ragnhild
+  e Yrsa hanno in `ARC08-15` la scheda (Handout 4a e 4b) e la carta dei poteri,
+  come gli altri quattro: si offrono ai giocatori con quelle.
+- Il **libretto** (`ARC08-18`): stasera si spiegano il morale (paragrafo 6), la
+  notte (8), i modi di gioco (9) e «Chi tiene cosa» (1), più la breccia (7) e
+  le macchine (7-bis). Il mazzo, le carte e la ferocia sono del DM
   (`ARC08-19` §4), e così le tre capacità dell'orda (`ARC08-19` §1: Carica
   selvaggia, Formazione, Sbilanciare), che il DM applica e non spiega.
-- **Quattro d20 rossi e quattro bianchi**; il **foglio dei reparti** (libretto
-  §14), una riga a testa; un **segnalino per il morale** e uno per i **pf del
+- **Quattro d20 rossi e quattro bianchi**; il **foglio dei reparti**
+  («Libretto» §14), una riga a testa; un **segnalino per il morale** e uno per i **pf del
   cancello**.
 - Quattro **mazzi dell'orda** per giorno, uno per settore (Cancello, Mura,
   Torre Ovest, Torre Est), da quattordici carte: sei hobgoblin, quattro
@@ -254,13 +254,23 @@ Scena 7, Scena 8, §7. Il resto si legge quando arriva.
   **2B-CORRETTA** per il soffio, la **H3-1** e la **3Z** per i tunnel
   (Appendice B).
 - L'**Appendice A** aperta: Gorthak, Grimjaw e Fauci si giocano da lì.
+- **Le regole proposte.** Dove nessuna fonte fissa una regola, il modulo ne
+  propone una, e il DM può cambiarla prima della serata: la carta di Grimjaw
+  che torna il Giorno 3 dopo la ritirata del tutto (Scena 4); la mina intera,
+  cioè le gallerie, la runa, gli indizi, il crollo e il conto sul morale
+  (§0-bis e Scena 5); i pregen ancora giù all'alba e le Guardie Reali al
+  riparo (Scena 6); da dove vengono i nani ai posti, il lato di una torretta
+  caduta, chi non è richiamato in tempo (Scena 7); i dieci della scorta (Scena
+  8); la barella e i pozzi (§8); i guastatori ingannati e i nani avvertiti
+  (§9); le abilità dei guastatori (A.12). Dove nel testo resta una domanda fra
+  parentesi quadre, segnata INFERRED, la scelta è ancora del DM.
 
 | ✉ Cosa si consegna | Quando |
 |---|---|
 | la scheda di ogni pregen, aggiornata | in apertura (Scena 1) |
 | il libretto, i paragrafi 6, 8 e 9 | all'alba del Giorno 1 (Scena 1) |
 | il foglio dei reparti, una riga a testa, con «Chi tiene cosa» | all'alba del Giorno 1 (Scena 1) |
-| l'Handout 7, la mappa giocatore della fortezza (§11), se il tavolo la vuole per i settori | all'alba del Giorno 1 (Scena 1) |
+| l'Handout 7, la mappa giocatore della fortezza, se il tavolo la vuole per i settori: è in `ARC08-15`, nella pagina DM in fondo, e va preparata prima (§11) | all'alba del Giorno 1 (Scena 1) |
 | niente di nuovo dopo | la ritirata e i tunnel si giocano sulle mappe |
 
 ### I tempi della serata
@@ -281,7 +291,7 @@ Scena 7, Scena 8, §7. Il resto si legge quando arriva.
 Il totale sta fra **3 h 15** (nessun duello) e **4 h 20** (tutti e due i
 duelli e l'incrocio lungo), e la galleria della Scena 5 aggiunge fino a 40
 minuti. Le stime più incerte sono i duelli: nessuno li ha
-provati al tavolo, e il libretto (§12) ne prevede uno a giorno. Se il tempo
+provati al tavolo, e il «Libretto» §12 ne prevede uno a giorno. Se il tempo
 manca, vale il punto di taglio, con le sue soglie.
 
 ### Il punto di taglio `[CANONE — DM 2026-10-22: il Giorno 3 resta in questa serata; A di default, B e C di riserva]`
@@ -296,7 +306,7 @@ il tempo manca, e ognuna ha la sua soglia:
 | **C** | Scena 5, la notte del Giorno 2 | alla fine della Scena 5 sono passate più di **2 h 30** (a ritmo pieno ci si arriva fra 1 h 30 e 2 h 25, e fino a 3 h 05 se qualcuno scende nelle gallerie) | il Giorno 3 (Scene 6-9), poi la 3A |
 
 Con l'uscita C la Sessione 3 si allunga di un'ora e mezza: è il ritmo che il
-libretto (§12) aveva in mente, e qui è solo la riserva. La scheda del §7 si
+«Libretto» §12 aveva in mente, e qui è solo la riserva. La scheda del §7 si
 compila comunque alla chiusura, con le righe che si sono giocate.
 
 ### Se lo divinano
@@ -336,8 +346,8 @@ sono quelle del manuale o delle schede.
 | la palla di fuoco degli adepti (carta) | il reparto tira d20 + 5 contro **16**: se riesce, dimezza | Scene 2 e 4 |
 | la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
-| il soffio a cono sul Re | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
-| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 in Postura) contro il Re +9 | Scena 6 |
+| il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
+| spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 con Postura o con *forza del toro*, +9 con tutti e due) contro il Re +9: 30, 38 o 48 volte su 100 | Scena 6 |
 | la statua del Re Antenato | Forza **CD 20**, o Conoscenze (storia) o sapere bardico **CD 15** | Scena 7 |
 | salire sulla stalagmite (Dara) | Scalare **CD 10** | Scena 8 |
 | vedere i bugbear prima del colpo | Osservare contro il loro Nascondersi (d20 + 17), −1 ogni 3 m | Scena 8 |
@@ -362,7 +372,7 @@ sono quelle del manuale o delle schede.
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
 | orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano al campo e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
-| il cavaliere | 1 | 23 | 95 | *lancia da cavaliere* +16 (1d8+7, triplo in carica) | resta in sella finché Fauci vola |
+| il cavaliere | 1 | 23 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
 | hobgoblin della diversione | 7 | 19 | 43 | spada lunga +10/+5 (1d8+2) | mai |
 | giganti delle colline (sulla strada, non sul campo) | 8 | 20 | 102 | macigno (la carta) | non si combattono: Dara può fermare un macigno (Scena 2) |
@@ -372,15 +382,15 @@ sono quelle del manuale o delle schede.
 **EL**: Gorthak coi due troll circa **13** (12,6); Grimjaw con quattro guardie circa
 **16** (15,6); l'imboscata dei bugbear circa **15** (15,0; 15,6 con la
 diversione; gli orchi, se arrivano, sono nella Scena 8); il soffio, Fauci
-col cavaliere, **15,5**. Il gruppo è di quattro
+col cavaliere, **16,5**. Il gruppo è di quattro
 eroi su sei: APL **12** senza Borin e Ragnhild, **13** con tutti e due, e il
-tetto EL ≤ APL+4 è **16**. Sono scontri duri per quattro pregen di 12° e 13°,
+tetto EL ≤ APL+4 è **16**. Con il cavaliere (EL 16,5) il soffio sfora quel tetto per i pregen di APL 12 e sta dentro quello di APL 13 (17): i nemici non cambiano<!-- apparato -->; domanda aperta al DM<!-- /apparato -->. Sono scontri duri per quattro pregen di 12° e 13°,
 e i duelli li giocano uno o due eroi: per questo il libretto fa fuggire i
 comandanti a metà.
 
-**Chi esce contro Gorthak.** Prove simulate del 2026-11-25, sesto giro:
-4.000 duelli per riga, con l'iniziativa tirata (script ed esito in
-`plans/esperimenti/scontri-epici-pregen-2026-11-25/`). Le regole del ponte sono nelle Tattiche («Gorthak sul ponte»).
+**Chi esce contro Gorthak.** Prove simulate<!-- apparato --> del 2026-11-25, sesto giro<!-- /apparato -->:
+4.000 duelli per riga, con l'iniziativa tirata<!-- apparato --> (script ed esito in
+`plans/esperimenti/scontri-epici-pregen-2026-11-25/`)<!-- /apparato -->. Le regole del ponte sono nelle Tattiche («Gorthak sul ponte»).
 L'ordine d'uscita è la scelta dei giocatori, e il DM la dice in chiaro prima
 che escano (Scena 2).
 
@@ -407,10 +417,10 @@ Le cifre sono volte su cento; i round sono la media di quell'esito.
 ² Dara tira dalla torre, da posizione più alta di Gorthak: nelle prove ha +1 a colpire (Mountain Warrior), +2 ai danni (Colpo dall'Alto del Cragtop Archer) e −1 per incremento di gittata invece di −2 (Vista Lontana); CA 20. Il nemico prescelto di Dara (+4 contro i giganti) è contato a colpire e ai
 danni, come sulla sua scheda: è la lettura di PF1e, ⚠️ non SRD 3.5
 (ADR-0118), che il DM ha tenuto `[CANONE — DM 2026-11-25, card «schede
-canone di Yrsa e Dara»]`. Scartato: la lettura dell'SRD 3.5, che lo dà solo
+canone di Yrsa e Dara»]`. <!-- storico -->Scartato: la lettura dell'SRD 3.5, che lo dà solo
 ai danni `[SRD: Favored Enemy]`, e con cui le righe con Dara peggiorano:
 Borin, poi Yrsa, con Dara, a terra 44 volte su cento invece di 31; Dara da
-sola lo fa fuggire in 4,0 round invece di 3,0.
+sola lo fa fuggire in 4,0 round invece di 3,0.<!-- /storico -->
 
 **Le due colonne del comandante.** Sono due esiti diversi, e un duello sta
 in uno solo. «Fugge»: al suo turno Gorthak è sotto i 101 pf, fa il round in
@@ -421,13 +431,13 @@ Dove le due cifre non fanno cento, nel resto dei duelli gli eroi sono
 caduti tutti, o gli otto round di una prova sono finiti prima.
 
 **Il comandante a 0 pf o meno** `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`.
-Può morire, e la vittoria conta. La card decide quattro cose: a 0 pf il
+Può morire, e la vittoria conta. <!-- apparato -->La card decide quattro cose: a 0 pf il
 comandante è **abbattuto**; la vittoria conta; all'ondata finale della 3A
 Grimjaw è sostituito dal capitano minore; l'orda prende −3 al morale. Chiede anche la
 riga di Gorthak, e non ne detta il contenuto. Il resto di questa voce è
 lettura delle fonti citate riga per riga, e il DM l'ha confermato il
 2026-11-27 con una differenza: Grimjaw, la sua guardia lo riporta al campo,
-e torna al finale indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.
+e torna al finale indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.<!-- /apparato -->
 
 Gorthak o Grimjaw a 0 pf o meno è **abbattuto**, e nell'assedio non torna.
 Gorthak resta dov'è caduto, e i suoi non lo portano via
@@ -444,9 +454,11 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
 - **Il morale.** La rocca prende **+2**, come per la fuga, e l'orda **−3**:
   è la riga «PG uccide un comandante nemico» di `ARC08-02` («Tabella dei
   Modificatori di Morale»), che vale per Grimjaw e per Gorthak («Duello con
-  i Comandanti»). Per Grimjaw lo dicono anche le sue Tattiche e
-  `Bestiario/villain/Generale_Grimjaw.md`. Il libretto dà un morale solo
-  alla rocca (§6)
+  i Comandanti»). Per Grimjaw lo dicono anche le sue Tattiche<!-- apparato --> e
+  `Bestiario/villain/Generale_Grimjaw.md`<!-- /apparato -->. Il «Libretto» §6 dà un morale solo
+  alla rocca: il −3 sui suoi dadi non entra, si segna sulla scheda della
+  serata (§7) e vale dove l'orda ha un morale, con la regola di massa di
+  `ARC08-02`
   `[CANONE — DM 2026-11-26, card «−3 sui dadi del libretto»: no, sui dadi del libretto non entra: si segna sulla scheda della serata (§7) e vale dove l'orda ha un morale, con la regola di massa di ARC08-02]`.
   Finché Grimjaw è in campo, quel −3 vale **−1**: Gorthak abbattuto con
   Grimjaw vivo in campo porta −1; Grimjaw tornato al finale (sotto, «I
@@ -460,18 +472,20 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   round 11, l'ingresso al 12, «se ancora vivo»
   `[CANONE — DM 2026-10-19, D11]`). I Rumbling Stones sono in campo dai
   round 9-10, quando appaiono: il capitano li trova già lì, e si ritira da
-  solo (`Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA 5, le ondate:
-  «altrimenti capitano hobgoblin → auto-ritirata»). Che scheda usi e in che
-  round se ne vada, le fonti non lo dicono
+  solo<!-- apparato --> (`Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA 5, le ondate:
+  «altrimenti capitano hobgoblin → auto-ritirata»)<!-- /apparato -->. Usa la scheda del capitano
+  hobgoblin di GS 8, non sfida nessuno, e al suo turno del round 13 esce dalla
+  porta di mithral con le guardie
   `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»: la scheda di Bestiario/mostri/hobgoblin-captain-cr8.md; entra al round 12 con le dieci guardie (Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md), non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral con le guardie]`.
   Al finale (Sessione 4) Grimjaw c'è, indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: è
   il secondo in grado dopo il drago, e i sacerdoti guerrieri di Tiamat del
-  campo (chierici di 11° livello, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`)
+  campo (chierici di 11° livello<!-- apparato -->, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`<!-- /apparato -->)
   lo curano se è morente o gli preparano *rianimare morti* all'alba
   seguente, coi diamanti del campo, se è morto `[SRD: Raise Dead]`. Al finale
   ha con sé solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`. Sotto, «I bonus», con quanti pf e con che scheda.
   **Conseguenza**: il duello fra Thorik e Grimjaw, che chiudeva la Sessione
-  3 (`ARC08-01`, «L'arrivo di Grimjaw»), non si gioca
+  3 (`ARC08-01`, «L'arrivo di Grimjaw»), non si gioca, e niente lo sostituisce: il
+  capitano entra e si ritira, e la serata chiude sulla caverna liberata
   `[CANONE — DM 2026-11-26, card «Sessione 3 senza Grimjaw»: niente lo sostituisce: il capitano entra e si ritira, e la serata chiude sulla caverna liberata (ARC08-01, «Risultato della Sessione 3»)]`.
 - **Gorthak abbattuto** `[CANONE — DM 2026-11-27, card «la riga di Gorthak abbattuto» e parole del DM alle 11:26 UTC: resta dov'è caduto, i troll non lo portano via]`. La carta **Gorthak al cancello** si toglie e non
   torna. Se cade il Giorno 1, da quel round il fronte del Cancello torna a 3, e il Giorno 2 il fronte del Cancello resta 4, al
@@ -481,20 +495,24 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   del Cancello sale di uno»). In tutti e due i casi il cancello crolla il
   Giorno 3 `[CANONE — DM 2026-10-22: il cancello crolla il Giorno 3]`. Al
   finale Gorthak non c'è, e il suo scontro con la formazione nanica non si
-  gioca (`Bestiario/villain/Gorthak_il_Trifronte.md`: «ultimo boss a terra
-  al finale se vivo»; `ARC08-01`: «se sopravvissuto»). La linea del tempo
-  della Sessione 4 conta ancora su di lui ai round 6-10
+  gioca<!-- apparato --> (`Bestiario/villain/Gorthak_il_Trifronte.md`: «ultimo boss a terra
+  al finale se vivo»; `ARC08-01`: «se sopravvissuto»)<!-- /apparato -->. La linea del tempo
+  della Sessione 4 conta ancora su di lui ai round 6-10, e nessuno lo
+  sostituisce: la convergenza continua contro ciò che il Registro mette sulla
+  linea dell'urto, e la picchiata dei round 18-20 prende Thorik lì
   `[CANONE — DM 2026-11-26, card «Thorik senza Gorthak al finale»: nessun sostituto: la convergenza continua contro ciò che il Registro mette sulla linea dell'urto, e la picchiata dei round 18-20 prende Thorik lì]`.
-- **La scorta.** La guardia nera ha la sua riga, «Lealtà incrollabile»
+- **La scorta.** La guardia nera ha la sua riga, «Lealtà incrollabile»<!-- apparato -->
   (`Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`
-  `[CANONE — DM 2026-10-19, D10]`): fino al 2026-11-27 la leggeva come
-  «combatte fino alla morte sul suo corpo». Ora la stessa lealtà lo porta
+  `[CANONE — DM 2026-10-19, D10]`)<!-- /apparato -->: <!-- storico -->fino al 2026-11-27 la leggeva come
+  «combatte fino alla morte sul suo corpo». Ora <!-- /storico -->è quella lealtà che lo porta
   via: al loro primo turno dopo la caduta due guardie lo sollevano e lo
-  riportano al campo, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. Per i due troll nessuna
-  fonte lo dice
+  riportano al campo, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. I due
+  troll, al loro primo turno dopo la caduta di Gorthak, lasciano il ponte senza
+  il corpo, e quel giorno il cancello perde 40 pf invece di 80; se Gorthak è
+  caduto il Giorno 1, il Giorno 2 tornano all'ariete
   `[CANONE — DM 2026-11-26, card «i troll senza Gorthak»: sì: al loro primo turno dopo la caduta lasciano il ponte senza il corpo, e quel giorno, il Giorno 1 o il Giorno 2, il cancello perde 40 pf invece di 80; se Gorthak è caduto il Giorno 1, il Giorno 2 tornano all'ariete]`.
 - **I bonus.** Nella riga «Comandanti logorati» (§7) un comandante abbattuto
-  conta come uno fuggito ferito: le due schede di `Bestiario/villain/` lo
+  conta come uno fuggito ferito: le due schede<!-- apparato --> di `Bestiario/villain/`<!-- /apparato --> lo
   mettono sotto lo stesso bonus («logorato/ucciso», «ucciso già in Sessione
   2-3»). Per Gorthak il «−20% pf» di `ARC08-10` §5.2 non vale: al finale
   manca. Grimjaw al finale c'è `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: se era inabile o morente (da 0
@@ -502,15 +520,18 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   fuggito ferito; se era morto (−10 o meno, o finito), rianimato con un
   livello in meno `[SRD: Raise Dead]`
   `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`
-  (numeri: `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»).
-  Il suo −3 e il −2 di quella riga stanno così
+  (numeri: la scheda di Grimjaw<!-- apparato -->, `Bestiario/villain/Generale_Grimjaw.md`<!-- /apparato -->, «Variante: Grimjaw rianimato (GS 14)»).
+  Il suo −3 sostituisce il −2 di quella riga: con un abbattuto l'orda porta −3 e
+  il −2 non si aggiunge, anche se l'altro è fuggito ferito; con due abbattuti
+  porta −5, dove la scala si ferma
   `[CANONE — DM 2026-11-26, card «−3 e −2 dei logorati»: lo sostituisce: con un abbattuto l'orda porta −3 e il −2 non si aggiunge, anche se l'altro è fuggito ferito; con due abbattuti −5 e non −6, perché la scala si ferma a −5]`.
 - **Il corpo.** Quello che Grimjaw ha addosso (A.3) se ne va con lui e con
   la guardia `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Quello di Gorthak (A.1) resta sul
-  corpo
+  corpo: si prende solo a scontro chiuso, quando sul ponte o sulla rampa non
+  resta un nemico in piedi, lo tiene la rocca, e i pregen lo usano se vogliono
   `[CANONE — DM 2026-11-26, card «corredo del comandante abbattuto»: si prende solo a scontro chiuso, quando sul ponte o sulla rampa non resta un nemico in piedi; lo tiene la rocca e i pregen lo usano se vogliono; è la stessa voce di ARC08-13, che al finale non si conta una seconda volta]`.
 
-Il libretto (§5, Sfidare) dice ai giocatori che un comandante portato a
+Il «Libretto» §5 (Sfidare) dice ai giocatori che un comandante portato a
 zero prima della fuga è abbattuto
 `[CANONE — DM 2026-11-27, card «libretto: il comandante che può morire»]`;
 che fine fa il corpo il libretto non lo dice. Il DM dice ad alta voce la regola e la sorte del corpo nella Scena 1 e all'annuncio di ogni
@@ -552,15 +573,17 @@ Borin, e le leve della Sessione 1: sono assenze che pendono contro gli
 eroi, e al tavolo i nani fanno un po' meglio di queste cifre. A Gorthak
 manca il +2 della testa sinistra sull'attacco d'opportunità. Gorthak
 divide i colpi come nelle Tattiche, con due stelle del mattino Grandi a
-2d6+10 l'una `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]` (A.1). Scartato:
+2d6+10 l'una `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]` (A.1). <!-- storico -->Scartato:
 il secondo braccio a 2d6+5, come sulla scheda di prima (Borin e poi Yrsa a
 terra 66 volte su cento, Yrsa e poi Borin 11), e i randelli Grandi dell'SRD,
-1d8+10 l'uno (58 e 11).
+1d8+10 l'uno (58 e 11).<!-- /storico -->
 
+<!-- storico -->
 **Gorthak Avanzato è scartato** `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`
 (A.1-bis): il Gorthak di oggi è la versione dura. Con
 l'archetipo Borin e poi Yrsa vanno a terra 94 volte su cento, e il Gorthak
 di oggi sta già sotto il tetto (EL 12,6 contro 16).
+<!-- /storico -->
 
 Il soffio e i bugbear **non si alzano**: sono già ad APL+2 o +3. Grimjaw
 sale di un passo `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: rifatto con la serie d'élite più
@@ -570,8 +593,8 @@ l'orog `[CANONE — DM 2026-11-20, card «Serie d'élite più orog»]` scendeva 
 cima della rampa di Grimjaw è chiusa `[CANONE — DM 2026-11-25, card
 «rampa di Grimjaw»]`: contro Borin e Yrsa insieme Grimjaw ripiega 54 volte
 su cento, va a 0 pf o meno 19, e uno dei due va a terra 73 (Scena 4).
-Scartato dal DM: la rampa aperta, con la guardia che si aggira (70, 22 e
-28).
+<!-- storico -->Scartato dal DM: la rampa aperta, con la guardia che si aggira (70, 22 e
+28).<!-- /storico -->
 
 <!-- storico -->
 *Fino al quarto giro (2026-11-25) questa pagina raccontava le prove per
@@ -598,7 +621,7 @@ perché di Gorthak Avanzato scartato è in A.1-bis.*
 DM, sono in `ARC08-DEF-1`, Scena 8; nell'assedio vale per il settore come per
 la squadra. I due eroi non scelti li muove il DM. Nella battaglia campale
 del libretto stanno in linea, non tirano e non fanno gesti, come il pregen
-del capitano (libretto §9). Sulla griglia (Scene 2, 4, 6 e 8) ognuno dei
+del capitano («Libretto» §9). Sulla griglia (Scene 2, 4, 6 e 8) ognuno dei
 due «combatte e aiuta, ma non ruba la scena ai giocatori», con le righe di
 tattica di `ARC08-01`, «Se un giocatore non vuole guidare un eroe»
 `[CANONE — DM 2026-11-15]`. Dove stanno e cosa fanno, scena per scena,
@@ -611,7 +634,7 @@ DM»]`:
 | **Harbek** | sulle Mura sopra il ponte: cura chi rientra dallo sportello, e *preghiera*; niente *barriera di lame* | cura il più ferito dei giocatori, poi i nani | AC16, sul Bastione G2: *guarigione* sul Re dopo la lancia | O19, accanto al Re: cure e *preghiera* |
 | **Nala** | sulla cinta sopra il ponte: Ispirare Coraggio dal primo round | dietro la linea: Ispirare Coraggio | D16: Ispirare Coraggio contro la Presenza | O15: il canto, che vale come l'ordine del round |
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
-| **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 4 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
+| **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 5 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
 Dara gioca sempre, e non è mai del DM. Le prove simulate non contano l'eroe
 del DM.
@@ -620,8 +643,8 @@ del DM.
 card «gesto da leggenda»]`. La regola intera, con la fonte, gli usi e le
 domande al DM, è in `ARC08-DEF-1`, Scena 8; qui c'è quello che serve al
 tavolo. Ogni eroe ha **un** punto eroe per tutto l'assedio (regola opzionale
-di Pathfinder 1e, *Advanced Player's Guide*, «Hero Points»; ⚠️ non SRD 3.5,
-ADR-0118). Il punto nasce all'alba del Giorno 1 `[CANONE — DM 2026-11-25,
+di Pathfinder 1e, *Advanced Player's Guide*, «Hero Points»; ⚠️ non SRD 3.5<!-- apparato -->,
+ADR-0118<!-- /apparato -->). Il punto nasce all'alba del Giorno 1 `[CANONE — DM 2026-11-25,
 card «da quando vale il punto eroe»]`: nella Sessione 1, contro il
 sergente, non c'era. Non torna con la notte. Spenderlo non costa
 un'azione, e in un round se ne spende al più uno.
@@ -643,8 +666,8 @@ un'azione, e in un round se ne spende al più uno.
   massimo: contro Gorthak, con Borin che esce per primo, un eroe va a terra
   67 volte su cento col +8 e 58 con l'azione standard in più, invece di
   70; con Yrsa per prima 17 e 11 invece di 19. Contro Grimjaw, a rampa
-  chiusa, 64 e 57 invece di 73; a rampa aperta, scartata dal DM, erano 12 e
-  13 invece di 28
+  chiusa, 64 e 57 invece di 73<!-- storico -->; a rampa aperta, scartata dal DM, erano 12 e
+  13 invece di 28<!-- /storico -->
   (`plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_punto_eroe.md`).
   L'azione di movimento in più lascia le cifre di oggi: chi la spende per
   arrivare sul comandante attacca una volta sola in quel turno.
@@ -682,11 +705,11 @@ reparti, non ai gesti.
 | un giorno senza brecce | +1, la notte |
 | il sorvolo: un eroe fa al drago almeno 1 danno effettivo, superando la RD 10/magia o, se l'incantesimo la consente, la RI 22 (Scena 2) `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «il sorvolo: un eroe colpisce il drago», `[CANONE — DM 2026-11-04, P16, il morale]`<!-- /storico --> | +1 |
 | il Re cade sul cancello `[CANONE — DM 2026-11-04, P16, il morale]` | −2 |
-| la mina sotto una torre fermata nella notte del Giorno 2: all'alba nessuno può più bruciarne i puntelli (Scena 5, «Quando la mina è fermata») `[INFERRED — Fermare la mina vale +1 al morale per torre, come un giorno senza brecce?; base: «un giorno senza brecce: +1, la notte» (libretto §6)]` | +1 per torre, all'alba del Giorno 3 |
-| una torre minata cede: al round 1 del Giorno 3, o nella notte se i puntelli si spezzano o bruciano prima (Scena 5, «Se nessuno scende») `[INFERRED — vedi Scena 5; base: «un settore cede: −2» (libretto §6)]` | −2 per torre |
+| la mina sotto una torre fermata nella notte del Giorno 2: all'alba nessuno può più bruciarne i puntelli (Scena 5, «Quando la mina è fermata»)<!-- apparato --> `[INFERRED — Fermare la mina vale +1 al morale per torre, come un giorno senza brecce?; base: «un giorno senza brecce: +1, la notte» (libretto §6)]`<!-- /apparato --> | +1 per torre, all'alba del Giorno 3 |
+| una torre minata cede: al round 1 del Giorno 3, o nella notte se i puntelli si spezzano o bruciano prima (Scena 5, «Se nessuno scende»)<!-- apparato --> `[INFERRED — vedi Scena 5; base: «un settore cede: −2» (libretto §6)]`<!-- /apparato --> | −2 per torre |
 
 Il reparto distrutto, il settore che cede, il comandante che fugge o è
-abbattuto e il giorno senza brecce sono nel libretto (§6)
+abbattuto e il giorno senza brecce sono nel «Libretto» §6
 `[CANONE — DM 2026-11-27, card «libretto: il comandante che può morire»]`.
 Le altre righe i giocatori non le hanno: quando una scatta, il DM la dice ad alta voce con
 la sua causa («il drago sanguina, e le Mura lo hanno visto: +1»), così il
@@ -701,7 +724,7 @@ numero non cambia senza che il tavolo sappia perché.
 >   per uno spazio largo metà del suo, con −4 a colpire e alla CA (SRD).
 >   Gorthak, Grande, passa dallo sportello del cancello solo così (Scena 2).
 > - **I colpi mirati** di PF1e (*Ultimate Combat*, OGL) valgono solo nel
->   duello finale contro Fauci (`ARC08-02` §1, canone del 2026-10-20). Qui no:
+>   duello finale contro Fauci (`ARC08-02` §1<!-- apparato -->, canone del 2026-10-20<!-- /apparato -->). Qui no:
 >   contro il drago della Sessione 2 si tira alla CA.
 > - **Spingere** (*bull rush*): in PF1e è una manovra contro la DMC; in 3.5
 >   è una prova di Forza contrapposta, con +4 per taglia. Sul ponte Gorthak
@@ -727,8 +750,8 @@ e qui si dice dov'è finito ognuno.
 | la Ritirata Disperata | l'evacuazione verso il tunnel | Scena 7, sulla H3-1 |
 | **2F** | l'incrocio silenzioso | Scena 8, sulla 3Z |
 
-L'«iniziativa di massa» della prima stesura non c'è più: nel libretto tirano
-tutti insieme.
+<!-- storico -->L'«iniziativa di massa» della prima stesura non c'è più: nel libretto tirano
+tutti insieme.<!-- /storico -->
 
 ---
 
@@ -738,13 +761,13 @@ tutti insieme.
 - Tiene il Cancello, il settore col fronte più largo, e ha davanti Gorthak.
   Il duello sul ponte è suo, se lo vuole (Scena 2), e sul ponte la sua
   Presenza Comandante dà +2 ai TS a chi gli sta vicino.
-- Il Giorno 3 è l'unico che può prendere il soffio al posto del Re, o
-  spingerlo via (Scena 6). È la scelta della serata, e il giocatore la deve
+- Il Giorno 3 è l'unico che può spingere il Re fuori dal cono, e può
+  prendere la lancia al posto suo (Scena 6). È la scelta della serata, e il giocatore la deve
   sentire arrivare dal Giorno 1: il Re è il fratello di suo nonno.
 
 ### 🏹 DARA OCCHIOLESTO — Morte dai Picchi (LotR lead)
 - Dalla Torre Ovest vede tutto il fronte: il suo arco tira anche nel settore
-  vicino, e contro gli orchi vale +25. È lei che conta i giganti sulla strada,
+  vicino, e contro gli orchi vale +26. È lei che conta i giganti sulla strada,
   e col suo arco può fermare un macigno prima che parta (Scena 2, «Dara e i
   giganti»).
 - Il Giorno 3 ha il tiro impossibile: il drago in picchiata, una freccia
@@ -794,9 +817,9 @@ tutti insieme.
 
 ## §2 — HAMMERFIST SOTTO ASSEDIO (Atlante)
 
-La geometria è quella della tabella MISURE in testa a
-`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`, con le quote a gradoni decise
-dal DM il 2026-10-22: fronte sud e cortile esterno a +80 m sulla piana,
+La geometria è quella della tabella MISURE della MAPPA 2A<!-- apparato -->, in testa a
+`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->, con le quote a gradoni<!-- apparato --> decise
+dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sulla piana,
 cortile interno a +100, bastioni nord e cittadella a +120. Gli accampamenti
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
 con cinque gomiti, e dal gomito di M35 (MAPPA 1), a circa 100 m, i giganti
@@ -808,10 +831,10 @@ arrivano a tirare.
 |---|---|---|
 | **comando** | Re Thorek, nel cortile interno (BH34); il Giorno 3 sopra il cancello | gli ordini, e il Re dove i nani lo vedono |
 | **culto** | la Madre Superiora alla stazione di cura (BI36); le Cantitrici sulle Mura dal Giorno 2 | cure e canto, finché durano |
-| **rimedi** | la sala dei feriti dietro la cappella, e la stazione di Dana | i pregen guariscono di notte come sempre; i reparti recuperano 1 PFU (libretto §8). Alchimisti e pozioni: **nessuno**. Le pozioni della città sono già nelle bisacce dei capitani, e non se ne vendono |
+| **rimedi** | la sala dei feriti dietro la cappella, e la stazione di Dana | i pregen guariscono di notte come sempre; i reparti recuperano 1 PFU («Libretto» §8). Alchimisti e pozioni: **nessuno**. Le pozioni della città sono già nelle bisacce dei capitani, e non se ne vendono |
 | **bottega** | l'armeria del cortile interno: niente prezzi, la città è in guerra | ripara armi e armature in una notte; dà frecce e quadrelli normali quanti se ne vogliono, nessuna munizione magica. Chi identifica: nessuno, in questi giorni. Il Giorno 3 dà a Dara le due frecce `[CANONE — DM 2026-11-04, P16: già in gioco con la CD del 2026-10-23]` |
 | **messaggi** | i corridori della Porta Interna; i corni dei bastioni | il segnale della ritirata, il Giorno 3 |
-| **guardia** | la riserva nel cortile esterno (BS-CB 56-57): due reparti di balestrieri e uno di veterani | entra nel settore che cede (libretto §1) |
+| **guardia** | la riserva nel cortile esterno (BS-CB 56-58): due reparti di balestrieri e uno di veterani | entra nel settore che cede («Libretto» §1) |
 
 ### ZONA 1 — Il cancello, l'androne e il ponte
 
@@ -838,8 +861,8 @@ crolla il Giorno 3 `[CANONE — DM 2026-10-22: il cancello crolla il Giorno 3]`.
 Gorthak e i troll all'ariete fanno 3d10+20 a round, 36,5 di media: meno la
 durezza 20 restano 16,5, e lo sfondano in circa dodici round di mischia. Se Gorthak fugge il Giorno 1, quel
 giorno il cancello perde la metà `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]`.
-Se è abbattuto, la metà vale per default, finché il DM non decide dei
-troll (§0-bis, «La scorta»).
+Se è abbattuto vale la stessa metà, perché i troll lasciano il ponte
+(§0-bis, «La scorta»).
 
 | Occhi | Orecchie | Pelle e naso | Cosa NON dire |
 |---|---|---|---|
@@ -867,15 +890,15 @@ che tira d20 + 10, e i balestrieri hanno +1 al rosso e al bianco.
 ### ZONA 4 — Il cortile esterno, la scarpa e la Porta Interna
 
 I box sono nelle **Scene 4 e 6**. Il cortile esterno è 90 × 40,5 m a +80;
-la riserva aspetta in BS-CB 56-57. A nord la scarpa di 20 m, con le due
+la riserva aspetta in BS-CB 56-58. A nord la scarpa di 20 m, con le due
 scale di 30 m larghe 3 m, sale alla Porta Interna (90 pf) e al cortile
-interno a +100. Chi sfonda il cancello deve salire le scale sotto il tiro
-del muro.
+interno a +100. L'assedio ha rotto i gradini (terreno difficile: metà
+velocità, niente corsa): chi sfonda il cancello li sale sotto il tiro del muro.
 
 ### ZONA 5 — Il cortile interno e la statua del Re Antenato
 
-Il box è nella **Scena 7**. 90 × 30 m. La statua (BA-BB, righe 22-23) è alta
-4 m; dietro, il tunnel di fuga (BA20) che nessuno ha mai aperto. Le lanterne
+Il box è nella **Scena 7**. 90 × 30 m. La statua (BH-BI, righe 22-23) è alta
+4 m e sta appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna; dietro, il tunnel di fuga (BH21) che nessuno ha mai aperto. Le lanterne
 della Sessione 1 bruciano ancora alla base: le hanno accese i nani, da soli,
 la notte dei fuochi.
 
@@ -895,7 +918,7 @@ mezz'ora di marcia dalla statua.
 
 **Domanda:** il gruppo sceglie il modo e «Chi tiene cosa» prima che suoni il corno?
 
-**Quando**: il Day 16, all'alba. **Durata**: 15 minuti.
+**Quando**: il Day 16, all'alba. **Durata**: 25 minuti.
 
 > **Read-aloud (Tolkien lead) — le mura, all'alba del primo giorno.** *La luce
 > sale pallida e fredda dietro le creste. Sotto le mura, dove ieri c'erano i
@@ -906,9 +929,9 @@ mezz'ora di marcia dalla statua.
 > sagoma più alta degli altri discute con se stessa in tre voci. Sulle mura
 > nessuno parla. Poi, da laggiù, un corno.*
 
-Il box sostituisce l'introduzione della prima stesura, che metteva «la spada
+<!-- storico -->Il box sostituisce l'introduzione della prima stesura, che metteva «la spada
 demoniaca» di Grimjaw in fiamme e Fauci già in aria sopra le mura: il drago
-il Giorno 1 arriva più tardi (round 4), e la spada non brucia. Non si dice
+il Giorno 1 arriva più tardi (round 4), e la spada non brucia.<!-- /storico --> Non si dice
 «Grimjaw» né «Gorthak»: i pregen li conoscono dalla ricognizione, e se li
 nominano loro, il DM conferma.
 
@@ -934,10 +957,10 @@ nominano loro, il DM conferma.
    | il presagio di Dara | round 1 del Giorno 1: gli orchi arrivano senza slancio. Il DM lo applica e non spiega cosa cambia (`ARC08-19` §1) |
 
 2. **Il libretto, l'ultimo pezzo** `[CANONE — DM 2026-10-21]`: il morale
-   (§6), la notte (§8), i modi di gioco (§9) e «Chi tiene cosa» (§1), con la
-   riserva. Dieci minuti. La breccia (§7) la conoscono dal pendio: si dice
+   (paragrafo 6), la notte (8), i modi di gioco (9) e «Chi tiene cosa» (1), con la
+   riserva. Dieci minuti. La breccia (paragrafo 7) la conoscono dal pendio: si dice
    solo che alla terza tacca il settore cede, e che la riserva entra lì.
-   Il DM ricorda il §5 del libretto (regia, non read-aloud): un comandante
+   Il DM ricorda lo «Sfidare» del «Libretto» §5 (regia, non read-aloud): un comandante
    portato a 0 pf prima che fugga è abbattuto, non torna nell'assedio, e
    vale +2 al morale della rocca come la fuga `[CANONE — DM 2026-11-26, card
    «comandante a 0 pf nell'assedio»]`.
@@ -946,7 +969,7 @@ nominano loro, il DM conferma.
    capitano se un pregen è morto. Il DM dice la **ferocia**: feroce, se non
    ha deciso altro (`ARC08-19` §4).
 
-**Scheda d'entrata — Re Thorek Hammerfist, il re di Hammerfist** *(statistiche: `ARC08-02` §2; `Bestiario/png/Re_Thorek_Hammerfist.md`. CA 30, 196 pf)*
+**Scheda d'entrata — Re Thorek Hammerfist, il re di Hammerfist** *(statistiche: `ARC08-02` §2<!-- apparato -->; `Bestiario/png/Re_Thorek_Hammerfist.md`<!-- /apparato -->. CA 30, 196 pf)*
 
 | | |
 |---|---|
@@ -972,6 +995,8 @@ round 1 (Scena 2).
 ### SCENA 2 — 2A · Giorno 1, l'assalto alle mura
 
 **In scena** — Dove: le mura — Chi: Gorthak il Trifronte · Fauci di Palude · i giganti
+
+**Quote**: cinta 12 m, torri 20 m, drago al sorvolo 45 m · fossato profondo 3 m, largo 6 m · caduta dalla cinta 4d6, dalle torri 6d6 (SRD); nel fossato si nuota, CD 15.
 
 **Domanda:** qualcuno esce dallo sportello a fermare Gorthak, o il cancello si tiene dalle mura?
 
@@ -1035,7 +1060,7 @@ Il box racconta l'arrivo, sull'ultimo tornante, coi troll davanti. Quando
 il duello comincia Gorthak ha già passato l'ariete ed è contro il battente:
 vale la griglia («Chi c'è sul ponte», più sotto).
 
-**Scheda d'entrata — Gorthak il Trifronte, l'ariete dell'orda** *(statistiche: Appendice A.1; `ARC08-02` §1; `Bestiario/villain/Gorthak_il_Trifronte.md`. CA 25, 202 pf)*
+**Scheda d'entrata — Gorthak il Trifronte, l'ariete dell'orda** *(statistiche: Appendice A.1; `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Gorthak_il_Trifronte.md`<!-- /apparato -->. CA 25, 202 pf)*
 
 | | |
 |---|---|
@@ -1052,7 +1077,7 @@ vale la griglia («Chi c'è sul ponte», più sotto).
 | i troll dell'ariete | due, verdi e lunghi, con il tronco in spalla e le dita che non si chiudono mai del tutto | non parlano: annusano |
 | i giganti della strada | otto giganti delle colline sui gomiti dei tornanti, coi sacchi di pietre | ridono a ogni masso che arriva |
 
-**Chi lo sfida.** Il gesto **Sfidare** è del Cancello (libretto §5), dal
+**Chi lo sfida.** Il gesto **Sfidare** è del Cancello («Libretto» §5), dal
 round 3 fino al 5, finché la carta è in gioco. Il duello vale come un round
 di battaglia: in quel round i reparti del Cancello
 tirano senza l'eroe, e il Cancello **non prende tacche**. Un eroe di un altro
@@ -1071,7 +1096,7 @@ Gorthak non sempre fugge: va a 0 pf o meno 43 volte su cento se esce prima
 Borin, 56 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
 comandante»). Gli eroi escono dallo sportello uno a round, e accanto a Gorthak ci
 stanno in due (Tattiche, «Gorthak sul ponte»).
-Il DM ripete qui il §5 del libretto: Gorthak a 0 pf è abbattuto e vale +2
+Il DM ripete qui lo «Sfidare» del «Libretto» §5: Gorthak a 0 pf è abbattuto e vale +2
 alla rocca (regia, non read-aloud).
 Come si gioca il duello mentre gli altri settori aspettano: il round di
 battaglia si tira tutto, anche nei settori degli altri, **prima** del duello;
@@ -1216,11 +1241,11 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 > stretto al collo e lo stendardo rosso che schiocca. Non scende sui cortili.
 > Gira sopra la Torre Ovest, una volta, piano. Poi apre la bocca. Che fate?*
 
-**Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md`. CA 36, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
+**Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Fauci_di_Palude.md`<!-- /apparato -->. CA 36, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato; al collo il cavaliere hobgoblin con lo stendardo |
+| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; al collo il cavaliere hobgoblin con lo stendardo |
 | **Vuole** | oggi, che le mura lo guardino. Il Giorno 3, un re davanti all'orda |
 | **Suona** | non parla coi nani. Il cavaliere grida gli ordini in goblin, e il drago non li ascolta |
 | **Sa** | dove sta il Re, ogni giorno: lo cerca dall'alto prima di fare qualsiasi altra cosa |
@@ -1286,11 +1311,11 @@ i danni del Giorno 3, per le due soglie della Scena 6.
 baliste tirano (*Guida del DM* 3.5, fuori SRD: balista, incremento 36 m,
 quindi −2 a 45 m; la balista pesante di PF1e, 54 m senza penalità, non si usa).
 Le due baliste della torre che il drago sorvola tirano una volta a testa: +8
-(il +10 del mastro artigliere, ADR-0118, −2) contro CA **40**, 36 o 32,
+(il +10 del mastro artigliere, <!-- apparato -->ADR-0118, <!-- /apparato -->−2) contro CA **40**, 36 o 32,
 3d8+2: in tutti e tre i casi solo col 20 naturale (5%) `[CANONE — DM
 2026-12-22]`. La ricarica segue `ARC08-02` (un round
-con 4 serventi, due con 2) e qui non conta: il passaggio è uno solo. La nota delle mappe
-(«sorvoli a 45 m, fuori gittata baliste») è superata.
+con 4 serventi, due con 2) e qui non conta: il passaggio è uno solo. <!-- apparato -->La nota delle mappe
+(«sorvoli a 45 m, fuori gittata baliste») è superata.<!-- /apparato -->
 
 <!-- storico -->
 *Fino al 2026-12-22: +16, 3d8+10, col 16 o più contro CA 32, ricarica in due
@@ -1324,8 +1349,8 @@ riserva». Il giorno è finito: la notte (Scena 3).
 - **Il tavolo è in difficoltà** (due settori con due tacche al round 3):
   l'orda **normale** per il resto del giorno, e il DM la racconta come un
   fatto: gli orchi delle scale hanno finito il vino.
-- **Tre pregen**: il quarto settore lo tiene un capitano del re (libretto
-  §9): a fine giorno 1d6, con 1-2 ha ceduto. **Cinque giocatori**: il quinto
+- **Tre pregen**: il quarto settore lo tiene un capitano del re
+  («Libretto» §9): a fine giorno 1d6, con 1-2 ha ceduto. **Cinque giocatori**: il quinto
   gioca il capitano della riserva (modo C, tre reparti, nel settore che
   sceglie all'alba).
 - **Il ponte senza Borin né Yrsa**: in mischia Gorthak non si sfida. Nelle
@@ -1340,7 +1365,7 @@ riserva». Il giorno è finito: la notte (Scena 3).
 
 ### Tattiche dei comandanti, round per round
 
-Per i duelli sulla mappa. Valgono anche nel modo A (libretto §9), dove i
+Per i duelli sulla mappa. Valgono anche nel modo A («Libretto» §9), dove i
 duelli sono tutta la battaglia dei pregen.
 
 **Gorthak sul ponte** (Scena 2).
@@ -1424,8 +1449,8 @@ duelli sono tutta la battaglia dei pregen.
   i due davanti sono in piedi non si passa, nemmeno col passo di 1,5 m. Prima
   uno dei due davanti va abbattuto o spinto via.
   **Se un orog si stacca** `[CANONE — DM 2026-11-26, card «orog che si
-  stacca dalla rampa»]` (provato in
-  `plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_rampa_chiusa.md`):
+  stacca dalla rampa»]`<!-- apparato --> (provato in
+  `plans/esperimenti/scontri-epici-pregen-2026-11-25/esito_rampa_chiusa.md`)<!-- /apparato -->:
   la cima la chiudono i due orog davanti, che non lasciano il posto finché
   Grimjaw è in piedi. I due ai lati di Grimjaw stanno dietro i primi, e sono
   i soli che le tattiche staccano: su chi lancia dal camminamento, lontano
@@ -1442,8 +1467,8 @@ duelli sono tutta la battaglia dei pregen.
   suo attacco d'opportunità `[SRD: Attacks of Opportunity]` e, avendo mosso,
   in quel round fa un attacco solo `[CANONE — DM 2026-11-25, card «passare
   la guardia di Grimjaw»]`. Nala lo evita con Acrobazia CD 15 (+9). Finché nessuno gli arriva accanto Grimjaw resta
-  dietro la guardia. Scartato dal DM: la rampa aperta, dove la guardia si
-  aggirava senza abbattere nessuno.
+  dietro la guardia. <!-- storico -->Scartato dal DM: la rampa aperta, dove la guardia si
+  aggirava senza abbattere nessuno.<!-- /storico -->
   Dal round 2, se nessuno lo colpisce da lontano, non tira con l'arco su chi
   combatte gli orog, perché tirerebbe nella mischia dei suoi: entra in
   Furia, dà il Tattico Superiore alla guardia a ogni round, e aspetta il
@@ -1492,7 +1517,7 @@ A.5).
 > sono diventate di più. Qualcuno ci ha appoggiato un elmo ammaccato, e
 > nessuno lo toglie.*
 
-**Scheda d'entrata — la Madre Superiora Dagmar Forgiapietra, detta Dana, la voce del tempio** *(statistiche: Appendice A.10; `ARC08-02` §2; `Bestiario/png/Dana_Forgiapietra.md`. CA 29, 142 pf)*
+**Scheda d'entrata — la Madre Superiora Dagmar Forgiapietra, detta Dana, la voce del tempio** *(statistiche: Appendice A.10; `ARC08-02` §2<!-- apparato -->; `Bestiario/png/Dana_Forgiapietra.md`<!-- /apparato -->. CA 29, 142 pf)*
 
 | | |
 |---|---|
@@ -1507,10 +1532,10 @@ e un *muro di pietra* `[CANONE — DM 2026-10-19]`. Le cure le dà agli altri:
 i pf li perde lei, sulle Mura e davanti alla barella del Re nella ritirata.
 Ha due *guarigioni* al giorno, e la prima è per il Re: ogni alba il Re ha i
 suoi **196 pf**. Se un pregen le chiede una *guarigione* per sé, gliela dà, e
-il DM lo segna: se le ha date tutte e due ai pregen, il Re sale sul cancello
-con 196 meno i danni presi nei Giorni 1 e 2.
+il DM lo segna: se le ha date tutte e due ai pregen, il Giorno 3 il Re
+arriva al soffio con 196 meno i danni presi nei Giorni 1 e 2.
 
-**La notte, nel libretto (§8).** Ogni reparto vivo recupera 1 PFU; gli eroi
+**La notte, nel «Libretto» §8.** Ogni reparto vivo recupera 1 PFU; gli eroi
 dormono e recuperano tutto; il morale sale di 1 se il giorno è finito senza
 brecce. Le tacche si azzerano. I reparti distrutti non tornano.
 
@@ -1545,6 +1570,8 @@ testa, e la scorta lo insegue fino al fossato (scelta del modulo).
 ### SCENA 4 — Giorno 2, la breccia: Grimjaw e le Cantitrici (2C, 2D)
 
 **In scena** — Dove: le Mura — Chi: Grimjaw · le Cantitrici · Sigrun Cantoprofondo
+
+**Quote**: cinta 12 m · la rampa sale da fuori fin quasi alle merlature · caduta nel cortile: 12 m, 4d6.
 
 **Domanda:** qualcuno sfida Grimjaw sulla rampa, o il Re scende a cercarlo?
 
@@ -1609,7 +1636,7 @@ volta, e il +1 della Preparazione, se c'è, va dove il gruppo lo ha messo.
 > scesi da queste montagne con le vostre frecce nella schiena. Oggi salgo a
 > riprenderle.»*
 
-**Scheda d'entrata — Grimjaw, il generale della Mano Rossa** *(statistiche: Appendice A.3; `ARC08-02` §1; `Bestiario/villain/Generale_Grimjaw.md`. CA 27, 122 pf `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`)*
+**Scheda d'entrata — Grimjaw, il generale della Mano Rossa** *(statistiche: Appendice A.3; `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Generale_Grimjaw.md`<!-- /apparato -->. CA 27, 122 pf `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`)*
 
 | | |
 |---|---|
@@ -1656,9 +1683,8 @@ prove nessun nano cade solo se Ragnhild apre col fuoco dalla cinta prima che i
 due salgano. Borin da solo cade sempre, e Grimjaw non scende mai a 61;
 lo stesso Harbek e Nala senza Ragnhild. Yrsa da sola lo fa ripiegare 16
 volte su cento, lo porta a 0 pf o meno 5, e cade 82. Il DM ripete a voce la
-correzione al libretto (Scena 1): Grimjaw a 0 pf è abbattuto e vale +2 alla
-rocca, anche se il libretto stampato dice ancora il contrario (regia, non
-read-aloud). La via per chi non vuole il duello è scritta qui sotto: nessuno lo
+regola del «Libretto» §5: Grimjaw a 0 pf è abbattuto e vale +2 alla
+rocca (regia, non read-aloud). La via per chi non vuole il duello è scritta qui sotto: nessuno lo
 sfida, e il Re scende a cercarlo. Il duello si gioca come quello di Gorthak:
 prima il round di battaglia di tutti, poi la mappa, e chi non è nel duello
 muove i due orog dietro; i due davanti li tiene il DM, e non lasciano la
@@ -1673,10 +1699,10 @@ o si apre lì sotto i colpi dei giganti (Scena 3, il Muro Est).
 | **4 orog** della guardia nera | due davanti, due ai lati di Grimjaw, dietro i primi | guardia del corpo: la cima è chiusa, e per colpire Grimjaw in mischia prima si abbatte uno dei due davanti (Tattiche, «La guardia del corpo»). Attacco Poderoso a −3 (+6 danni) |
 
 **Grimjaw, e la rampa chiusa** `[CANONE — DM 2026-11-25, card «rampa di
-Grimjaw»]`. Prove simulate del 2026-11-25,
-sesto giro, rifatte con la scheda di A.3 <!-- rifatte il 2026-11-26 --> `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]` (4.000 duelli per riga, iniziativa tirata; script ed esiti in
+Grimjaw»]`. Prove simulate<!-- apparato --> del 2026-11-25,
+sesto giro, rifatte<!-- /apparato --> con la scheda di A.3 <!-- rifatte il 2026-11-26 --> `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]` (4.000 duelli per riga, iniziativa tirata<!-- apparato -->; script ed esiti in
 `plans/esperimenti/scontri-epici-pregen-2026-11-25/`: `esito_simulazione.md`,
-«la rampa chiusa, se ne abbatte uno», ed `esito_rampa_chiusa.md`). La
+«la rampa chiusa, se ne abbatte uno», ed `esito_rampa_chiusa.md`<!-- /apparato -->). La
 guardia è quella delle Tattiche: prima uno dei due orog davanti va
 abbattuto, poi chi arriva a Grimjaw prende l'attacco d'opportunità di un
 orog e in quel round fa un attacco solo. Contano la Presenza intimidatoria,
@@ -1704,13 +1730,14 @@ da solo (§0-bis, «Il comandante a 0 pf o meno»). Le cifre sono volte su cento
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 18 |
 | nessuno sale: Ragnhild da sola dal camminamento | 92 | mai | 2,6 | — | 8: è lei |
 
-Yrsa da sola, Harbek e Nala senza Ragnhild, e Ragnhild da sola vengono da
-`esito_rampa_chiusa.md` (opzione `--rampa-chiusa` dello script <!-- 2026-11-25, rifatto il 2026-11-26 -->);
-le altre righe da `esito_simulazione.md`. Le righe che tornano uguali nella tabella della rampa aperta vengono da un altro lancio dello script, e uno o due punti di differenza sono rumore. Ragnhild non sale: la rampa chiusa
-non la riguarda, e la sua riga è quella della rampa aperta. Lo stesso file
-prova la regola dell'orog che si stacca (la cima chiusa dai due davanti): le
-cifre restano queste entro due punti, e Borin e Yrsa fanno 53, 19 e 73.
+<!-- apparato -->Yrsa da sola, Harbek e Nala senza Ragnhild, e Ragnhild da sola vengono da
+`esito_rampa_chiusa.md` (opzione `--rampa-chiusa` dello script (2026-11-25, rifatto il 2026-11-26));
+le altre righe da `esito_simulazione.md`. Le righe che tornano uguali nella tabella della rampa aperta vengono da un altro lancio dello script, e uno o due punti di differenza sono rumore.<!-- /apparato --> Ragnhild non sale: la rampa chiusa
+non la riguarda<!-- storico -->, e la sua riga è quella della rampa aperta<!-- /storico -->. Le prove con
+la regola dell'orog che si stacca (la cima chiusa dai due davanti) danno
+gli stessi numeri entro due punti, e Borin e Yrsa fanno 53, 19 e 73.
 
+<!-- storico -->
 **Scartato dal DM: la rampa aperta**, dove la guardia si aggirava. La
 tabella resta solo per confronto: al tavolo si usa quella qui sopra.
 
@@ -1724,6 +1751,7 @@ tabella resta solo per confronto: al tavolo si usa quella qui sopra.
 | Harbek e Nala | mai | mai | — | — | sempre |
 | Harbek e Nala, con Ragnhild che apre | 100 | mai | 2,4 | — | 19 |
 | nessuno sale: Ragnhild da sola dal camminamento | 92 | mai | 2,5 | — | 8: è lei |
+<!-- /storico -->
 
 Con Ragnhild che apre insieme a Borin e Yrsa, il duello è chiuso già al
 primo round più di una volta su due (61, contando il ripiego e lo 0 pf): Grimjaw ha Iniziativa +4 contro il +6 di lei, e
@@ -1784,14 +1812,14 @@ non sono provati.
   del round 2 è per lui, e per lui la guardia usa l'Attacco Poderoso.
 
 **Quando smette** `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`. Sotto metà dei suoi pf, **61**, ripiega
-dietro la guardia, come vuole anche il libretto (§5): la guardia lo copre e
+dietro la guardia, come vuole anche il «Libretto» §5: la guardia lo copre e
 resta indietro, e lì dietro beve una *cura ferite gravi* (3d8+5). **+2** al
 morale; la carta si toglie per quel giorno, e torna il Giorno 3 se il DM la
 gioca. Sotto un quarto, **30**, o se cade Fauci, si ritira del tutto e
 torna al campo. Anche allora la carta torna il Giorno 3 come dopo un
 ripiego, se il DM la gioca: nel settore dove è fuggito, coi pf che la notte
-gli ha lasciato (Scena 6, round 1)
-`[INFERRED — Dopo la ritirata del tutto, sotto 30 o per la caduta di Fauci, la carta di Grimjaw torna il Giorno 3 come dopo un ripiego?; base: la card «Come rinforzo Grimjaw» del 2026-11-26 dice solo «si ritira del tutto», e la Scena 6, round 1, rimette la carta «dove è fuggito, coi pf che la notte gli ha lasciato»]`.
+gli ha lasciato (Scena 6, round 1)<!-- apparato -->
+`[INFERRED — Dopo la ritirata del tutto, sotto 30 o per la caduta di Fauci, la carta di Grimjaw torna il Giorno 3 come dopo un ripiego?; base: la card «Come rinforzo Grimjaw» del 2026-11-26 dice solo «si ritira del tutto», e la Scena 6, round 1, rimette la carta «dove è fuggito, coi pf che la notte gli ha lasciato»]`<!-- /apparato -->.
 <!-- storico -->
 Fino al 2026-11-26: «Sotto metà dei suoi pf, 89, fugge (libretto §5) … La sua scheda (`ARC08-02`) lo fa bere una pozione sotto i 60 e ripiegare sotto i 30: nell'assedio vale la soglia del libretto, che arriva prima.»
 <!-- /storico -->
@@ -1910,7 +1938,7 @@ in più se qualcuno scende nelle gallerie (sotto, «La mina sotto le torri»).
 La targa è quella di bronzo sopra l'arco, nera di fumo, che il re incise
 mille anni fa (`ARC08-DEF-1`, Zona 2): il box non la spiega.
 
-La notte del libretto (§8), come ieri. Il cancello ha 60 pf, o quelli che i
+La notte del «Libretto» §8, come ieri. Il cancello ha 60 pf, o quelli che i
 dadi hanno lasciato, più i 20 delle riparazioni: domani crolla comunque al primo
 assalto `[CANONE — DM 2026-10-22]`.
 
@@ -1929,7 +1957,9 @@ cambiare come ci arriva, non se ci sale. Il motivo, se il tavolo lo chiede, è
 quello che il Re ha appena detto: i nani restano al loro posto solo se lo
 vedono sul cancello. Le vie che non lo fermano ma gli cambiano il Giorno 3
 sono tutte nella Scena 6: *protezione dall'energia* sul Re, Borin accanto a
-lui, il *muro di pietra* di Ragnhild come tetto.
+lui, il *muro di pietra* di Ragnhild come tetto. All'alba il Re non è ancora
+sul cancello: comanda dal camminamento della Porta Interna, e ci va quando i
+nani stanno per cedere (Scena 6, «Il Re a piedi»).
 
 #### La mina sotto le torri `[CANONE — DM 2026-12-15, card «fronte sotterraneo»: le gallerie di Zeth del 372 DR, dal Cuore della Montagna alle torri; nessun luogo nuovo; il conto è il morale della rocca; la mina si incontra stanotte e pesa al Giorno 3]` `[CANONE — DM 2026-12-16, scelte di Jfs sul fronte sotterraneo: i guastatori entrano da una frattura sotto uno sfiato murato, il Cuore non è un ingresso; la rete è mista, gallerie di Zeth del 372 e rami nanici nuovi; il morale della rocca è il solo contatore]`
 
@@ -1937,11 +1967,11 @@ lui, il *muro di pietra* di Ragnhild come tetto.
 
 **Che cosa succede, che i pregen lo vedano o no.** Sotto Hammerfist corrono
 ancora dei tratti delle gallerie che Zeth, il mastro costruttore delle prime
-gallerie, scavò mille anni fa (`ARC07-DEF-4`, Scena 5;
-`Bestiario/villain/Ghostlord/Ghostlord.md`, «Storia»): sono un pezzo della
+gallerie, scavò mille anni fa (`ARC07-DEF-4`, Scena 5<!-- apparato -->;
+`Bestiario/villain/Ghostlord/Ghostlord.md`, «Storia»<!-- /apparato -->): sono un pezzo della
 stessa rete della M7-E, dimenticato e crollato a tratti. Dopo il 372, quando
 vennero le torri, i nani ci aprirono dei rami nuovi, giù fino alle loro
-fondamenta (D46: le torri vengono nei secoli dopo il 372). Stanotte ci lavora
+fondamenta (<!-- apparato -->D46: <!-- /apparato -->le torri vengono nei secoli dopo il 372). Stanotte ci lavora
 una squadra di guastatori della Mano Rossa, entrata da una frattura sul fianco
 nord-ovest della montagna: scava sotto la Torre Ovest e sotto la Torre Est,
 regge il vuoto con i puntelli, e all'alba li brucia. Nessun orologio: la mina
@@ -1951,7 +1981,7 @@ decidere dentro la notte non conta.
 **Dati per il DM (non da leggere).**
 
 - **Le misure, in un blocco solo.** Le mappe delle gallerie si rifanno:
-  mappa in arrivo (R-268). Nel resto della scena le gallerie si chiamano per
+  mappa in arrivo<!-- apparato --> (R-268)<!-- /apparato -->. Nel resto della scena le gallerie si chiamano per
   nome (la frattura, lo Zeth-A, il pozzo centrale, lo Zeth-B, il punto debole, la
   giunzione, la camera Ovest e la camera Est); le coordinate, le distanze e
   le quote che davano le griglie vecchie stanno solo qui
@@ -1968,8 +1998,8 @@ decidere dentro la notte non conta.
   roccia, sul fianco nord-ovest della montagna, sotto uno sfiato di drenaggio
   che i nani hanno murato da secoli; gli incursori l'hanno allargata a colpi
   di piccone. È l'ingresso dello Zeth-A, l'unico da fuori, ed è da lì che scappa
-  chi fugge
-  `[INFERRED — Su quale tratto del fianco nord-ovest sta la frattura?; base: la scelta di Jfs del 2026-12-16 fissa la frattura sotto uno sfiato murato sul fianco NO, allargata dagli incursori, e lascia aperto il punto; mappa in arrivo (R-268)]`.
+  chi fugge<!-- apparato -->
+  `[INFERRED — Su quale tratto del fianco nord-ovest sta la frattura?; base: la scelta di Jfs del 2026-12-16 fissa la frattura sotto uno sfiato murato sul fianco NO, allargata dagli incursori, e lascia aperto il punto; mappa in arrivo (R-268)]`<!-- /apparato -->.
   Il Cuore non è un ingresso: nel Cuore non c'è nessuna bocca; l'unico
   legame è la via della ritirata (la M7-E) fino alla giunzione dello Zeth-B.
 - **Dove scendono i pregen: le cantine sono delle torri.** Nella cantina di
@@ -1990,8 +2020,8 @@ decidere dentro la notte non conta.
   del punto debole (sotto). Sullo Zeth-A corrono i rami antichi di Zeth che
   passano dove poi sorsero le torri, crollati a tratti. Il pozzo centrale
   scende dallo Zeth-A allo Zeth-B. I rami che salgono dallo Zeth-A alle camere li aprirono i
-  nani, dopo il 372
-  `[INFERRED — Quali tratti sono di Zeth e quali nanici?; base: la scelta di Jfs del 2026-12-16 (rete mista: gallerie di Zeth dimenticate e in parte crollate, più rami nanici nuovi verso le fondamenta); D46, le torri vengono dopo il 372; le griglie vecchie chiamavano «antichi» i rami dello Zeth-A e la galleria dello Zeth-B]`.
+  nani, dopo il 372<!-- apparato -->
+  `[INFERRED — Quali tratti sono di Zeth e quali nanici?; base: la scelta di Jfs del 2026-12-16 (rete mista: gallerie di Zeth dimenticate e in parte crollate, più rami nanici nuovi verso le fondamenta); D46, le torri vengono dopo il 372; le griglie vecchie chiamavano «antichi» i rami dello Zeth-A e la galleria dello Zeth-B]`<!-- /apparato -->.
 - **La strada.**
 
   | Da | A | Come |
@@ -2006,8 +2036,8 @@ decidere dentro la notte non conta.
 - **La galleria.** Le gallerie, i rami e le camere sono larghi **due
   quadretti** (3 m); il pozzo centrale e la scala delle cantine **un
   quadretto** (1,5 m). Dappertutto l'altezza è di due quadretti (3 m), e non
-  c'è luce
-  `[INFERRED — Le gallerie di Zeth sono alte 3 m, e le larghezze restano queste?; base: scelta del regolista: è il minimo perché un ogre di 9-10 piedi (SRD) stia in piedi; le larghezze sono quelle delle griglie vecchie, mappa in arrivo (R-268)]`.
+  c'è luce<!-- apparato -->
+  `[INFERRED — Le gallerie di Zeth sono alte 3 m, e le larghezze restano queste?; base: scelta del regolista: è il minimo perché un ogre di 9-10 piedi (SRD) stia in piedi; le larghezze sono quelle delle griglie vecchie, mappa in arrivo (R-268)]`<!-- /apparato -->.
   Nelle gallerie due pregen stanno fianco a fianco; l'ogre, Grande, occupa
   tutta la larghezza e non si spreme, ma nessuno gli passa accanto. Nei pozzi
   si spreme: −4 a colpire e alla CA, e ogni passo gli conta come due quadretti
@@ -2028,8 +2058,8 @@ decidere dentro la notte non conta.
   - con la ***disintegrazione*** di Ragnhild, che contro un oggetto ne toglie
     un cubo di 3 m di lato senza tiro salvezza `[SRD: Disintegrate]`;
   - con lo ***scolpire pietra*** di Harbek, che apre un varco nei 30 cm di
-    parete `[SRD: Stone Shape]`.
-  `[INFERRED — Che parete è il punto debole, e il punto debole è la giunzione? La proposta: un muro in muratura dell'SRD spesso 30 cm (durezza 8, 90 pf, la prova di Forza qui sopra), che nessun pregen sfonda col d20 e tutti aprono a colpi o con un incantesimo; base: la griglia vecchia dello Zeth-B, «parete sottile con la runa incisa; spezzarla apre la parete», senza un numero, che la metteva a est del pozzo (AO10) e lasciava la giunzione aperta; SRD, Walls; il rilievo del lettore a freddo del 2026-12-16, una sola via al Cuore; la scelta di farne la giunzione è del correttore]`.
+    parete `[SRD: Stone Shape]`<!-- apparato -->
+  `[INFERRED — Che parete è il punto debole, e il punto debole è la giunzione? La proposta: un muro in muratura dell'SRD spesso 30 cm (durezza 8, 90 pf, la prova di Forza qui sopra), che nessun pregen sfonda col d20 e tutti aprono a colpi o con un incantesimo; base: la griglia vecchia dello Zeth-B, «parete sottile con la runa incisa; spezzarla apre la parete», senza un numero, che la metteva a est del pozzo (AO10) e lasciava la giunzione aperta; SRD, Walls; il rilievo del lettore a freddo del 2026-12-16, una sola via al Cuore; la scelta di farne la giunzione è del correttore]`<!-- /apparato -->.
 - **La runa.** È un glifo di interdizione di Zeth, come le altre rune del
   1372: scatta su chi non è nano, 4d8, Riflessi **CD 14** dimezza; Cercare e
   Disattivare Congegni **CD 28** `[CANONE — DM 2026-10-08, D48 (b)]`. Vale per
@@ -2041,11 +2071,11 @@ decidere dentro la notte non conta.
   restano la pietra annerita, un piccone e la scia nella polvere, e la
   pietra intorno alla runa è tiepida. Per questo il gruppo della Torre Est
   ha un hobgoblin in meno (Appendice A.12). Un glifo scatta una volta sola
-  `[SRD: Glyph of Warding]`, e gli altri sono passati
-  `[INFERRED — La runa del punto debole è già scattata su un guastatore della Torre Est, col fuoco, e lo ha tolto dal suo gruppo senza ucciderlo?; base: D48 (b), un'esplosione per runa su chi non è nano; 4d8 contro 26 pf non arriva a −10; l'energia del glifo è una scelta dell'SRD, qui il fuoco perché la pietra resta calda]`.
+  `[SRD: Glyph of Warding]`, e gli altri sono passati<!-- apparato -->
+  `[INFERRED — La runa del punto debole è già scattata su un guastatore della Torre Est, col fuoco, e lo ha tolto dal suo gruppo senza ucciderlo?; base: D48 (b), un'esplosione per runa su chi non è nano; 4d8 contro 26 pf non arriva a −10; l'energia del glifo è una scelta dell'SRD, qui il fuoco perché la pietra resta calda]`<!-- /apparato -->.
   Sui nani non scatta: i sei pregen sono nani, e non li toccherebbe nemmeno se
   fosse carica. Le altre rune, in file sulle pareti, sono scrittura e non
-  glifi `[INFERRED — Sulle gallerie della Scena 5 l'unico glifo è quello del punto debole?; base: D48 (b) dice «un'esplosione per runa», e un tratto coperto di glifi avrebbe fermato i guastatori prima delle torri; la Scena 5 vuole le rune in file come materia della trascrizione (sotto)]`.
+  glifi<!-- apparato --> `[INFERRED — Sulle gallerie della Scena 5 l'unico glifo è quello del punto debole?; base: D48 (b) dice «un'esplosione per runa», e un tratto coperto di glifi avrebbe fermato i guastatori prima delle torri; la Scena 5 vuole le rune in file come materia della trascrizione (sotto)]`<!-- /apparato -->.
 - **Le sentinelle.** Due hobgoblin guastatori stanno sullo Zeth-B, nella galleria
   principale, fra il pozzo centrale e la giunzione con la M7-E: è da lì che
   possono arrivare i nani, e da lì vedono il punto debole, al limite della
@@ -2058,7 +2088,7 @@ decidere dentro la notte non conta.
   6°), che la Sessione 1 può aver ucciso o fatto fuggire. Numeri in
   Appendice A.12.
 
-**Mappe:** mappa in arrivo (R-268). Fino ad allora le gallerie si giocano coi
+**Mappe:** mappa in arrivo<!-- apparato --> (R-268)<!-- /apparato -->. Fino ad allora le gallerie si giocano coi
 nomi e con la tabella «La strada»; le misure delle griglie vecchie sono nel
 primo punto dei Dati per il DM.
 
@@ -2105,7 +2135,7 @@ giunzione era aperta.*
   viene dal pregen del suo settore (Dara alla Ovest, chi tiene la Est):
   nella cantina della torre l'acqua del secchio trema da sola, a cerchi, e
   si ferma, e riprende. Non serve un tiro: è la via dei nani, e la dice
-  chiunque sia di guardia `[INFERRED — Il capitano della torre porta il primo segno senza prova?; base: la Three Clue Rule (sviluppo-degli-incontri §21): almeno un indizio arriva senza tiro]`.
+  chiunque sia di guardia<!-- apparato --> `[INFERRED — Il capitano della torre porta il primo segno senza prova?; base: la Three Clue Rule (sviluppo-degli-incontri §21): almeno un indizio arriva senza tiro]`<!-- /apparato -->.
 - **I picconi nella pietra** <!-- indizio C1 -->. Chi appoggia l'orecchio
   alla parete della cantina tira **Ascoltare CD 15**: un rumore forte come
   una voce, attraverso la pietra (SRD, Ascoltare: una voce si sente a 0, e
@@ -2121,8 +2151,8 @@ giunzione era aperta.*
   **20** vede la crepa nuova sul pavimento della cantina, e la scala murata
   nell'angolo con le pietre smosse dal basso. Con **Artigianato (pietra) CD 15**
   (Borin +12, Harbek +11) chi la vede sa cosa vuol dire: qualcuno scava sotto
-  le fondamenta, e le regge coi puntelli per farle cadere tutte insieme
-  `[INFERRED — Cercare CD 20 e Artigianato (pietra) CD 15 per la crepa della mina?; base: SRD, una porta segreta comune si trova con Cercare a 20; l'Artigianato è la lettura del mestiere]`.
+  le fondamenta, e le regge coi puntelli per farle cadere tutte insieme<!-- apparato -->
+  `[INFERRED — Cercare CD 20 e Artigianato (pietra) CD 15 per la crepa della mina?; base: SRD, una porta segreta comune si trova con Cercare a 20; l'Artigianato è la lettura del mestiere]`<!-- /apparato -->.
 - **Le gallerie che nessuno usa.** Chi tira **Conoscenze (storia) CD 20**
   (Ragnhild +23) o *sapere bardico* CD 20 (Nala +10, `ARC08-02` §3) sa
   che sotto le torri corrono ancora dei tratti delle gallerie di Zeth, un
@@ -2141,7 +2171,7 @@ giunzione era aperta.*
   tiepida, in una galleria dove fa freddo. **Sapienza Magica CD 15** (Ragnhild +25, Harbek +16): era un
   glifo di interdizione vecchio quanto la fortezza, che colpisce chi non è
   nano, ed è scattato stanotte. Dice due cose: chi scava non è della montagna,
-  ed è passato di qui. La CD è quella delle rune di Zeth in `Ghostlord.md`,
+  ed è passato di qui. La CD è quella delle rune di Zeth nella scheda del Ghostlord<!-- apparato --> (`Ghostlord.md`)<!-- /apparato -->,
   «Nella campagna» (dati della runa: sopra, «La runa»).
 
 Chi non trova nessun indizio non resta al buio: all'alba la mina parla da
@@ -2170,7 +2200,7 @@ altro avverte il Re, un terzo resta a dormire.
 
 1. Chi scende non dorme le otto ore: non recupera i pf della notte, e
    Ragnhild e Nala non recuperano gli incantesimi all'alba
-   `[SRD: Preparing Wizard Spells; Bard, Spells]`. Il libretto (§8) lo dà a
+   `[SRD: Preparing Wizard Spells; Bard, Spells]`. Il «Libretto» §8 lo dà a
    chi dorme.
 2. Il muro sta fra la camera e la galleria del gruppo, e taglia i guastatori
    fuori dai puntelli. Lo fa un *muro di pietra* (Ragnhild, o l'ultimo della
@@ -2178,11 +2208,11 @@ altro avverte il Re, un terzo resta a dormire.
    (Harbek), o una notte di lavoro di un reparto portato giù con
    **Artigianato (pietra) CD 20** di chi lo guida (Borin +12, Harbek +11). Il
    reparto non dorme: all'alba ha 1 PFU in meno, e non recupera quello della
-   notte
-   `[INFERRED — Una notte di lavoro costa al reparto il PFU della notte?; base: libretto §8, «ogni reparto vivo recupera 1 PFU»]`.
+   notte<!-- apparato -->
+   `[INFERRED — Una notte di lavoro costa al reparto il PFU della notte?; base: libretto §8, «ogni reparto vivo recupera 1 PFU»]`<!-- /apparato -->.
    Murare la scala della cantina non basta: la scala scende dentro la camera,
-   chi arriva è già fra i puntelli, e il gruppo è pochi passi fuori
-   `[INFERRED — Il muro deve stare fra la camera e la galleria, e non sulla scala della cantina?; base: la camera è dove sbucano i pregen e dove stanno i puntelli, e i guastatori ci arrivano dalla galleria («La camera di mina», sopra; card a Jfs sulla posizione della camera, in attesa)]`.
+   chi arriva è già fra i puntelli, e il gruppo è pochi passi fuori<!-- apparato -->
+   `[INFERRED — Il muro deve stare fra la camera e la galleria, e non sulla scala della cantina?; base: la camera è dove sbucano i pregen e dove stanno i puntelli, e i guastatori ci arrivano dalla galleria («La camera di mina», sopra; card a Jfs sulla posizione della camera, in attesa)]`<!-- /apparato -->.
 3. Nala grida in goblin un ordine del sergente: Raggirare +22 contro il
    Percepire Intenzioni del sergente, +0 (A.12). Il gruppo lascia i puntelli
    e scappa verso la frattura; i guastatori vivi tornano nella 3A (§9, «I
@@ -2191,8 +2221,8 @@ altro avverte il Re, un terzo resta a dormire.
    nella camera di mina quando cede è sotto il crollo (sotto, «Il crollo»).
 5. Il Re manda giù un reparto della riserva per torre, se gliene restano.
    Il reparto ferma la mina sotto quella torre, resta di guardia alla camera
-   e il Giorno 3 non torna nel cortile; si scrive nel Registro
-   `[INFERRED — Un reparto della riserva mandato nelle gallerie ferma la mina e resta là il Giorno 3?; base: la riserva è di tre reparti e entra nel settore che cede (Scena 4, «La riserva»)]`.
+   e il Giorno 3 non torna nel cortile; si scrive nel Registro<!-- apparato -->
+   `[INFERRED — Un reparto della riserva mandato nelle gallerie ferma la mina e resta là il Giorno 3?; base: la riserva è di tre reparti e entra nel settore che cede (Scena 4, «La riserva»)]`<!-- /apparato -->.
    **Il +2 della riserva qui non c'è**: quel +2 (§0-bis, «Il morale della
    rocca») vale quando la riserva entra nel settore caduto, e un reparto
    nelle gallerie non entra in nessun settore. La torre fermata dal reparto
@@ -2209,8 +2239,8 @@ caduto, fuggito o ingannato, oppure un muro o un reparto della riserva sta
 fra il gruppo e la camera di mina, e i puntelli sono ancora in piedi. Una
 torre la cui mina è fermata vale **+1** al morale all'alba del Giorno 3
 (§0-bis, «Il morale della rocca»). Una torre i cui puntelli si spezzano o
-bruciano prima dell'alba non è fermata: è caduta
-`[INFERRED — È questa la definizione di mina fermata?; base: la mina cede quando i guastatori «all'alba li bruciano» (sotto, «Se nessuno scende»); le quattro vie della tabella che fermano la mina]`.
+bruciano prima dell'alba non è fermata: è caduta<!-- apparato -->
+`[INFERRED — È questa la definizione di mina fermata?; base: la mina cede quando i guastatori «all'alba li bruciano» (sotto, «Se nessuno scende»); le quattro vie della tabella che fermano la mina]`<!-- /apparato -->.
 
 ##### Nella galleria
 
@@ -2245,19 +2275,19 @@ picconi in mano.
   torre sono due per camera, e chi lo spezza sta dentro la camera di mina. Se la prova
   riesce, la torre cede stanotte invece che all'alba, e vale la riga
   «spezzano o bruciano i puntelli» della tabella qui sopra. Che all'alba i
-  puntelli «bruciano» resta una scelta del DM
-  `[INFERRED — Il sergente può spezzare o bruciare i puntelli in anticipo, e basta un puntello?; base: SRD, Break, la parete di legno, e danno da fuoco sugli oggetti (metà, poi durezza); misura del puntello (6 pollici) presa dalla parete di legno dell'SRD, la sezione reale non è scritta; le griglie vecchie segnavano due puntelli per camera come quelli che fanno cedere la base, mappa in arrivo (R-268)]`.
+  puntelli «bruciano» resta una scelta del DM<!-- apparato -->
+  `[INFERRED — Il sergente può spezzare o bruciare i puntelli in anticipo, e basta un puntello?; base: SRD, Break, la parete di legno, e danno da fuoco sugli oggetti (metà, poi durezza); misura del puntello (6 pollici) presa dalla parete di legno dell'SRD, la sezione reale non è scritta; le griglie vecchie segnavano due puntelli per camera come quelli che fanno cedere la base, mappa in arrivo (R-268)]`<!-- /apparato -->.
 - **Il crollo.** La torre cede alla fine del round in cui il puntello si
   spezza o brucia. La camera di mina è la zona di seppellimento: 8d6
   danni, Riflessi **CD 15** dimezza, e chi fallisce resta sepolto. I
   quadretti della galleria accanto alla camera sono la zona
   di scivolamento: 3d6, e niente con Riflessi **CD 15**
-  `[SRD: Cave-ins and Collapses]`
-  `[INFERRED — La torre cede alla fine del round, con le zone del crollo dell'SRD?; base: SRD, Cave-ins and Collapses, con le sue due zone; il round di margine è una scelta, perché chi spezza il puntello sta nella camera]`.
+  `[SRD: Cave-ins and Collapses]`<!-- apparato -->
+  `[INFERRED — La torre cede alla fine del round, con le zone del crollo dell'SRD?; base: SRD, Cave-ins and Collapses, con le sue due zone; il round di margine è una scelta, perché chi spezza il puntello sta nella camera]`<!-- /apparato -->.
 - **Quando smettono.** Se cade metà del gruppo, gli hobgoblin lasciano
   picconi e puntelli e scappano verso la frattura. L'ogre resta
   finché ha qualcuno davanti. Il sergente fugge sotto metà dei suoi pf, come
-  i comandanti del libretto (§5).
+  i comandanti del «Libretto» §5.
 - **Chi sente.** Il gruppo dell'altra torre no: i due gruppi stanno sotto
   due torri lontane (la distanza è nel primo punto dei Dati per il DM), e
   chi scava ha il suo rumore in testa: −5, e −1 ogni 3 m di distanza
@@ -2271,8 +2301,8 @@ picconi in mano.
   il DM): una palla di fuoco centrata sul gruppo non li prende. Li prende se il centro sta
   entro 6 m da un puntello, e allora il fuoco li accende: vale la riga
   «spezzano o bruciano i puntelli», e la torre cede stanotte
-  `[SRD: Fireball]`
-  `[INFERRED — Un puntello acceso dalla palla di fuoco fa cedere la torre come quelli bruciati all'alba?; base: la palla di fuoco incendia i combustibili (SRD), e la mina cede quando «all'alba li brucia», sotto]`.
+  `[SRD: Fireball]`<!-- apparato -->
+  `[INFERRED — Un puntello acceso dalla palla di fuoco fa cedere la torre come quelli bruciati all'alba?; base: la palla di fuoco incendia i combustibili (SRD), e la mina cede quando «all'alba li brucia», sotto]`<!-- /apparato -->.
 - **Scalare lo scontro.**
 
   | Pregen | Quali gruppi | Hobgoblin per gruppo | EL (A.12) |
@@ -2284,7 +2314,7 @@ picconi in mano.
 
   Alla Est c'è sempre un hobgoblin in meno che alla Ovest a pari pregen: è
   quello che la runa ha ustionato. Le sentinelle sono due in ogni caso. Con
-  tre pregen la Torre Ovest non ha la mina, e non cede `[INFERRED — Le righe da 5 e 6 pregen aggiungono un hobgoblin guastatore per pregen in più a ogni torre, sulla stessa scheda, e alla Est uno in meno per la runa? Con cinque pregen quattro alla Ovest e tre col sergente alla Est, con sei cinque e quattro col sergente; base: la riga di prima, «con cinque il sergente ha due regolari in più», letta come un guastatore in più per torre ed estesa a sei; la runa già scattata («La runa», sopra); EL con la formula di A.4 in ARC08-DEF-1, come in A.12; la scelta della riga da cinque è del correttore del 2026-12-16]`.
+  tre pregen la Torre Ovest non ha la mina, e non cede<!-- apparato --> `[INFERRED — Le righe da 5 e 6 pregen aggiungono un hobgoblin guastatore per pregen in più a ogni torre, sulla stessa scheda, e alla Est uno in meno per la runa? Con cinque pregen quattro alla Ovest e tre col sergente alla Est, con sei cinque e quattro col sergente; base: la riga di prima, «con cinque il sergente ha due regolari in più», letta come un guastatore in più per torre ed estesa a sei; la runa già scattata («La runa», sopra); EL con la formula di A.4 in ARC08-DEF-1, come in A.12; la scelta della riga da cinque è del correttore del 2026-12-16]`<!-- /apparato -->.
   <!-- storico -->Fino al 2026-12-16 la Est aveva tre hobgoblin con quattro pregen (EL 10,4) e cinque con cinque o sei (EL 10,8), e la runa aveva ucciso un quarto hobgoblin. Poi, fino a una seconda correzione dello stesso giorno, con cinque pregen la Ovest ne aveva tre (EL 9,9) e la Est quattro col sergente (EL 10,6), contro la regola dell'hobgoblin in meno alla Est.<!-- /storico -->
 
 ##### Il ritorno, e il Cuore
@@ -2304,8 +2334,8 @@ i civili aspettano da prima dell'assedio (§8, «evacuano i feriti e i civili
 prima»). Passa anche dall'incrocio della 3Z, dove i bugbear aspettano il Re:
 non attaccano, perché aspettano lui, e chi li vede (Osservare contro il loro
 Nascondersi, Scena 8) ha l'azione preparata al round 1 della Scena 8, come
-chi lo ha divinato
-`[INFERRED — Dalla giunzione dello Zeth-B si arriva al Cuore per la via della ritirata, e la notte del Giorno 2 i bugbear sono già all'incrocio?; base: la griglia vecchia dello Zeth-B, «Giunzione con la M7-E: il passaggio è in piano», mappa in arrivo (R-268); D48 (a), la ritirata del Giorno 3 per la M7-E, la fucina grande e il Cuore; i bugbear «nei tunnel, da prima della ritirata» (§0, «Chi c'è»)]`.
+chi lo ha divinato<!-- apparato -->
+`[INFERRED — Dalla giunzione dello Zeth-B si arriva al Cuore per la via della ritirata, e la notte del Giorno 2 i bugbear sono già all'incrocio?; base: la griglia vecchia dello Zeth-B, «Giunzione con la M7-E: il passaggio è in piano», mappa in arrivo (R-268); D48 (a), la ritirata del Giorno 3 per la M7-E, la fucina grande e il Cuore; i bugbear «nei tunnel, da prima della ritirata» (§0, «Chi c'è»)]`<!-- /apparato -->.
 Dal Cuore si torna alle torri solo rifacendo la strada all'indietro. Chi lo
 dice ai nani del Cuore li ha avvertiti per la 3A (§9, «I nani del Cuore
 avvertiti»).
@@ -2319,7 +2349,7 @@ CD 20** (Ragnhild +17; senza gradi non si usa, e gli altri pregen non ne
 hanno `[SRD: Decipher Script]`): ne esce una **trascrizione**. È una copia, non
 una lettura: che cosa dicano le rune le fonti non lo scrivono, e quelle che
 raccontano il tradimento di Zeth sono nella Stanza Runica, dove a leggerle
-davvero è Hella (`Ghostlord.md`, «Le rune nella Stanza Runica»). ✉ Si
+davvero è Hella (scheda del Ghostlord<!-- apparato --> (`Ghostlord.md`)<!-- /apparato -->, «Le rune nella Stanza Runica»). ✉ Si
 consegna qui, se c'è: è un foglio del pregen, e resta a Hammerfist con
 Ragnhild, se è viva, che ricopia le rune del tempio dopo la battaglia
 `[CANONE — DM 2026-11-15]`; se non lo è, resta al tempio.
@@ -2327,10 +2357,10 @@ Ragnhild, se è viva, che ricopia le rune del tempio dopo la battaglia
 È il seguito facoltativo col Ghostlord, e vale poco di proposito: in ARC-09 i
 Rumbling Stones possono trovarla a Hammerfist, e se Hella la legge le serve a
 sapere che i leoni spettrali intorno a Zeth sono i soldati di Hammerfist
-(`Ghostlord.md`, «Al tavolo», «Note per il master»: lì si sa con Conoscenze
+(scheda del Ghostlord<!-- apparato --> (`Ghostlord.md`)<!-- /apparato -->, «Al tavolo», «Note per il master»: lì si sa con Conoscenze
 (storia) CD 18 o con la trascrizione delle rune). Non sostituisce la Stanza Runica, né la domanda che solo Hella
-può fare a Zeth
-`[INFERRED — La trascrizione delle gallerie vale solo per i leoni spettrali, e non come la trascrizione della Stanza Runica?; base: Ghostlord.md, «Al tavolo», «Note per il master» («Zeth è la scena di Hella per eccellenza», e i leoni spettrali) e «Cosa vuole» (la prova di Diplomazia, «o dopo aver visto la trascrizione delle rune», che resta quella della Stanza Runica)]`.
+può fare a Zeth<!-- apparato -->
+`[INFERRED — La trascrizione delle gallerie vale solo per i leoni spettrali, e non come la trascrizione della Stanza Runica?; base: Ghostlord.md, «Al tavolo», «Note per il master» («Zeth è la scena di Hella per eccellenza», e i leoni spettrali) e «Cosa vuole» (la prova di Diplomazia, «o dopo aver visto la trascrizione delle rune», che resta quella della Stanza Runica)]`<!-- /apparato -->.
 
 ##### Se nessuno scende
 
@@ -2344,17 +2374,17 @@ ogni torre dove la mina non è stata fermata:
   stanno insieme e non si sommano in due tacche: la rampa crollata dà il
   fronte a 1, cioè un reparto nemico addosso invece di due, e la torre
   caduta dà la tacca. Il settore comincia con il fronte a 1 e una tacca, e
-  cede alla terza come sempre (libretto §7)
-  `[INFERRED — Sulla Torre Est la rampa crollata e la torre minata valgono il fronte a 1 più una tacca, e non due tacche?; base: Scena 4, «la Torre Est comincia il giorno con il fronte a 1» (DM 2026-11-04, P16); libretto §1, il fronte è quanti reparti nemici ti stanno addosso, e §7, le tacche]`;
-- il morale della rocca scende di **2** (§0-bis, «Il morale della rocca»).
-  `[INFERRED — Una torre minata che cede al round 1 del Giorno 3 vale 1d4 PFU ai balestrieri, una tacca al settore e −2 al morale?; base: il soffio del Giorno 3 toglie 1d4 PFU senza tiro (Scena 6); un settore che cede vale −2 (libretto §6); la MAPPA 4, stati C e D, fa crollare la cima della Torre Est]`
+  cede alla terza come sempre («Libretto» §7)<!-- apparato -->
+  `[INFERRED — Sulla Torre Est la rampa crollata e la torre minata valgono il fronte a 1 più una tacca, e non due tacche?; base: Scena 4, «la Torre Est comincia il giorno con il fronte a 1» (DM 2026-11-04, P16); libretto §1, il fronte è quanti reparti nemici ti stanno addosso, e §7, le tacche]`<!-- /apparato -->;
+- il morale della rocca scende di **2** (§0-bis, «Il morale della rocca»).<!-- apparato -->
+  `[INFERRED — Una torre minata che cede al round 1 del Giorno 3 vale 1d4 PFU ai balestrieri, una tacca al settore e −2 al morale?; base: il soffio del Giorno 3 toglie 1d4 PFU senza tiro (Scena 6); un settore che cede vale −2 (libretto §6); la MAPPA 4, stati C e D, fa crollare la cima della Torre Est]`<!-- /apparato -->
 
 Una torre che cede nella notte, per i puntelli spezzati o bruciati prima,
 vale lo stesso: il −2 al morale si conta nella notte, e il resto al round 1.
 
 Se la Torre Ovest cede, Dara scende al round 1 coi suoi, e nella Scena 6
 tira dal camminamento della cinta a est della torre (AG-AJ 70-73), non dalla
-cima `[INFERRED — Senza la Torre Ovest, Dara tira dalla cinta: le distanze della Scena 6 restano quelle?; base: Scena 4, la scala di Grimjaw «sul camminamento della cinta a est della torre (AG-AJ 70-73)»]`.
+cima<!-- apparato --> `[INFERRED — Senza la Torre Ovest, Dara tira dalla cinta: le distanze della Scena 6 restano quelle?; base: Scena 4, la scala di Grimjaw «sul camminamento della cinta a est della torre (AG-AJ 70-73)»]`<!-- /apparato -->.
 
 <!-- storico -->
 *Fino al 2026-12-15 la notte del Giorno 2 era solo il Re sulla Porta
@@ -2375,9 +2405,9 @@ nicchia, e la rete è diventata mista; la runa è il glifo di D48.*
 **Il punto di taglio C.** Se la serata ha superato le due ore e mezza, si
 chiude qui (§0). Si compila la scheda con le righe dei Giorni 1 e 2, e con
 la riga della mina. Se il tavolo è in ritardo e scende comunque, la galleria
-si risolve col gesto Combattere del libretto (§5), un tiro a testa contro
+si risolve col gesto Combattere del «Libretto» §5, un tiro a testa contro
 la DU degli hobgoblin (22, §0-bis): chi riesce ferma la mina sotto la sua
-torre `[INFERRED — Col tavolo in ritardo, la galleria si risolve con un gesto Combattere contro DU 22?; base: libretto §5, il gesto Combattere contro la DU di un reparto nemico]`.
+torre<!-- apparato --> `[INFERRED — Col tavolo in ritardo, la galleria si risolve con un gesto Combattere contro DU 22?; base: libretto §5, il gesto Combattere contro la DU di un reparto nemico]`<!-- /apparato -->.
 
 **Sviluppi.** All'alba del Giorno 3 la Madre Superiora porta al Re l'acqua
 benedetta e gli allaccia l'armatura; l'armaiolo porta a Dara le frecce
@@ -2389,19 +2419,86 @@ benedetta e gli allaccia l'armatura; l'armaiolo porta a Dara le frecce
 
 ### SCENA 6 — 2E, 2B · Giorno 3, il corno e il soffio
 
-**In scena** — Dove: il cancello — Chi: Re Thorek · Fauci di Palude · il cavaliere
+**In scena** — Dove: la Porta Interna · il cancello — Chi: Re Thorek · Fauci di Palude · il cavaliere · i pregen
+
+**Quote**: piattaforma del Re 15 m sopra il cortile, Torre Ovest 20 m · drago da 60 a 34,5 m (round 1), fermo a 34,5 m (round 2 e 3), a 24 m quando soffia e poi a 31,5 m (round 4), da 31,5 a 18 m (round 5), a 18 m in piano (round 6), contati dal cortile esterno al fondo del suo spazio · caduta dalla piattaforma 5d6, dalla torre 6d6 (SRD).
+
+**Domanda:** qualcuno risparmia al Re il soffio o la lancia, o il Re li prende tutti e due?
 
 **Quando**: il Day 18, dal mattino. **Durata**: 15 minuti di libretto, 25 di
 mappa.
 
-> **Read-aloud (Salvatore lead) — il cancello, il terzo giorno.** *Al primo
-> colpo d'ariete il cancello non geme più. Si piega, e il ferro dei cardini
+#### Il Re a piedi
+
+Dall'alba il Re comanda dal camminamento della Porta Interna, con la Guardia
+intorno: da lassù vede tutto il cortile esterno. Quando i nani stanno per
+cedere scende al cancello, a piedi, contro il parere di tutti, e la Guardia lo
+segue con gli scudi alti. I pregen possono protestare, o mettersi davanti
+`[CANONE — DM 2026-12-23: il Re comanda dalla Porta Interna con la Guardia, scende a piedi quando i nani stanno per cedere, i round del tragitto si contano]`.
+
+> **Read-aloud (Casa di Davide lead) — la Porta Interna, il Re scende.** *Prima
+> trema il cortile, poi arriva il rumore. Dietro il cancello la prima fila
+> arretra di un passo, e sulla scala di un bastione due balestrieri scendono
+> invece di salire. In alto, sul muro della Porta Interna, il mantello del Re
+> non c'è più. Si sente il ferro, prima: scudi contro gli stipiti, stivali, una
+> voce che dice di no. Poi il Re esce dalla porta, con la Guardia attorno, e
+> comincia a scendere i gradini rotti. Che fate?*
+
+A chi gli dice che da lassù si comanda, il Re risponde senza voltarsi:
+*«Da lassù si guarda.»* Nessuna prova di parola lo ferma.
+
+**Quando parte.** Il cancello cade il Giorno 3 qualunque cosa facciano i pregen
+(Zona 1, «I pf del cancello»), quindi il DM sa già quando. Legge il box qui
+sopra **due round di griglia prima** di quello del cancello, e in quei due round
+i pregen possono parlare col Re, trattenerlo o muoversi: dove si mettono lo
+decidono loro. Nessun tiro dell'ariete lo fa partire.
+
+**Il conto dei round.** In armatura completa il Re fa 6 m con un movimento, 12
+con due, 18 di corsa. La Guardia tiene il suo passo. Un round di battaglia vale
+qui 10 round di griglia: il cancello cade al round di griglia 1, che apre il
+round 1 di battaglia, e il corno suona all'11, che apre il round 2. Dalla Porta
+Interna alla terrazza di G1 sono **102 m** di cammino sulla MAPPA 2A (30 di
+scala della scarpa, 45 di cortile, 27 di scala chiusa), e altri 13,5 dalla bocca
+della scala al posto del Re (sulla 2B, da M14 a T19).
+
+| Round di griglia | Dov'è il Re | Il conto |
+|---|---|---|
+| **i due prima che il cancello cada** | lascia il camminamento, scende la scala interna ed esce dalla Porta Interna | 2 round |
+| **1-5** | la scala della scarpa, 30 m di gradini rotti | i gradini rotti contano il doppio: con due movimenti fa 6 m a round invece di 12, e non può correre |
+| **6-8** | il cortile esterno, circa 45 m | di corsa, 18 m a round |
+| **9-11** | la scala chiusa di G1, 27 m di gradini per 15 di salita | due movimenti, 12 m a round: quando all'11 suona il corno (round 1 della sequenza) è all'ultima rampa |
+| **12** | la terrazza di G1 e la piattaforma, dietro gli scudi | round 2 della sequenza, prima del turno di Fauci |
+| **13** | sulla piattaforma | round 3: il solo round di margine |
+| **14** | **il soffio** | round 4 |
+
+`[INFERRED — Il Re parte due round di griglia prima che il cancello cada, all'annuncio del DM, e arriva sulla piattaforma al round 2 della sequenza?; base: DM 2026-12-23, scende a piedi quando i nani stanno per cedere e i round si contano; il cancello crolla il Giorno 3 (DM 2026-10-22); SRD, Movement; se partisse solo al corno arriverebbe dieci round dopo il soffio; un round di battaglia di 10 round di griglia è il rapporto già usato per la barella, 27 round dal 3 al 5]`
+
+#### Se i pregen lo trattengono
+
+Il Re riparte appena lo lasciano, e ogni round perso sposta in avanti tutta la
+tabella. Fauci tiene la sua sequenza e soffia al 14, dopo che il Re ha mosso.
+
+| Round persi | Dov'è il Re quando Fauci soffia | Cosa cambia |
+|---|---|---|
+| **1** | sulla piattaforma, arrivato al 13 | niente: al 12 è già allo scoperto sulla terrazza, e il *dissolvi magie* lo prende |
+| **2 o 3** | allo scoperto, fra la bocca della scala di G1 e la piattaforma | è **dentro il cono**, e tira Riflessi CD 29, come sulla piattaforma. Al 12 era ancora nella scala chiusa: Fauci non lo vede, e il *dissolvi magie* non ha bersaglio |
+| **4 o più** | ancora nella scala chiusa | il cono non ci entra |
+
+Se al 12 il Re non è in vista, dai box dei round 2 e 3 si tolgono le frasi su
+di lui. `[INFERRED — Se al round 12 il Re non è ancora allo scoperto, Fauci soffia lo stesso al 14, o fa un altro giro e la sequenza slitta?; base: Fauci cerca il Re prima di fare qualsiasi altra cosa (scheda d'entrata, Scena 2); il cono della sequenza copre la terrazza di G1 da M14 a T19]`
+
+#### Il cancello cade
+
+> **Read-aloud (Salvatore lead) — il cancello, il terzo giorno.** *Sotto
+> l'ariete, stavolta, il cancello non geme più. Si piega, e il ferro dei cardini
 > canta una nota sola, lunga, prima di saltare. I battenti cadono verso
 > l'interno, sull'androne, e dietro c'è la strada, e sulla strada l'orda che
 > grida tutta insieme. Il fumo dei fuochi della notte sale ancora dalla
 > piana, dritto, perché non c'è vento. Che fate?*
 
-**Il giorno, nel libretto.** Quattro round, e poi la ritirata.
+**Il giorno, nel libretto.** Quattro round di battaglia, e poi la ritirata.
+I sei round della picchiata, più avanti, sono un'altra cosa: stanno tutti
+dentro il round 2 di battaglia.
 
 | Round | Le carte del DM | Cosa si racconta |
 |---|---|---|
@@ -2422,8 +2519,8 @@ senza di lui e prende le tacche, come per chi scende a un duello
 | **in risalita**, sulla scala o più giù | arriva alla fine del round 1; se la sua torre cede mentre è sulla scala, è nella zona di scivolamento (3d6, Riflessi CD 15 nega) | senza di lui al round 1, con lui dal round 2 |
 
 Un pregen sepolto che nessuno scava resta fuori per tutto il Giorno 3, e
-risale con la colonna della ritirata, se i suoi lo trovano
-`[INFERRED — Il pregen ancora giù all'alba manca al round 1 come chi scende a un duello, e quello sepolto resta fuori finché un reparto non lo scava, per un round?; base: domanda 14 (DM 2026-10-22), il settore lasciato prende le tacche; SRD, Cave-ins and Collapses (chi non è sepolto scava chi lo è); punto di taglio C (Scena 5), il gesto Combattere contro la DU 22; la durata del round del libretto non è in minuti, e lo scavo in un round è una scelta]`.
+risale con la colonna della ritirata, se i suoi lo trovano<!-- apparato -->
+`[INFERRED — Il pregen ancora giù all'alba manca al round 1 come chi scende a un duello, e quello sepolto resta fuori finché un reparto non lo scava, per un round?; base: domanda 14 (DM 2026-10-22), il settore lasciato prende le tacche; SRD, Cave-ins and Collapses (chi non è sepolto scava chi lo è); punto di taglio C (Scena 5), il gesto Combattere contro la DU 22; la durata del round del libretto non è in minuti, e lo scavo in un round è una scelta]`<!-- /apparato -->.
 
 Il round 2 di battaglia lo tirano i reparti da soli: al corno gli eroi
 corrono al cancello (Dara resta sulla Torre Ovest e tira da lì), e ogni
@@ -2440,16 +2537,19 @@ piattaforma.
 
 > **Read-aloud (Tolkien lead) — il cielo, il corno.** *Il soffio passa lungo
 > le Mura da est a ovest, una riga verde e grigia, e dove passa la pietra
-> fuma. Poi, dall'alto, il corno del drago. Non è il corno dell'orda: è più
-> lungo, più basso, e lo suona il cavaliere. Il drago sale, nero contro il
-> sole, e lassù gira largo, piano, sopra il fumo. Sotto, sul cancello, il Re
-> è salito sulla piattaforma davanti alle sue guardie, perché i nani lo
-> vedano. Che fate?*
+> fuma. Poi, dall'alto, il corno del drago, più lungo e più basso di quello
+> dell'orda. Lo suona il cavaliere. Il drago scende in cerchio di là dal
+> fossato, dalla parte della Torre Ovest, nero contro il fumo della piana,
+> finché si distinguono le cinghie della sella. L'ombra passa sulle facce una
+> per una. Dentro la scala del bastione ovest si sente salire il ferro della
+> Guardia. Che fate?*
 
-`[CANONE — DM 2026-10-22]` Al corno del drago il Re sale sulla piattaforma
-sopra il cancello, fra G1 e G2, perché i nani restino ai loro posti; il
-soffio lo prende lì, e lo prende lui. Le opzioni dei pregen cambiano quanto
-lo prende, non se: in ogni ramo l'acido gli arriva sull'armatura. Se i pregen
+Se nessuno lo ha trattenuto, al corno il Re è all'ultima rampa della scala di
+G1, e al round 2 è sulla piattaforma sopra il cancello, fra G1 e G2, dietro gli
+scudi, perché i nani restino ai loro posti (sopra, «Il Re a piedi»). Il soffio lo prende lì, e lo
+prende lui `[CANONE — DM 2026-10-22]`. Le opzioni dei pregen cambiano quanto
+lo prende, non se: in ogni ramo l'acido gli arriva sull'armatura, salvo quello
+in cui una *protezione dall'energia* regge (sotto, «Il conto del Re»). Se i pregen
 gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 
 > **📎 Regia, l'eco del re** (Casa di Davide): Fauci punta il Re come il suo
@@ -2464,101 +2564,201 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 
 | Chi | Com'è | Come parla |
 |---|---|---|
-| il cavaliere | un hobgoblin in piastre nere legato alla sella sul collo del drago, la lancia in resta e lo stendardo della mano rossa | grida in goblin al drago, che non risponde |
+| il cavaliere | un hobgoblin in piastre nere legato a una sella bassa, alla spalla del drago, la lancia in resta e lo stendardo della mano rossa | grida in goblin al drago, che non risponde |
 | le Guardie Reali | dodici nani in armatura completa coi mantelli rossi del Re, intorno a lui sulla piattaforma | non dicono niente; nessuno scende se il Re non scende |
+| i pregen | quelli delle carte in mano ai giocatori; dove si mettono lo decidono loro | con la voce di chi li gioca |
 
 **Dove sta chi** (MAPPA 2B-CORRETTA, 40 × 26 a 1,5 m):
 
 | Chi | Dove | Note |
 |---|---|---|
-| **Re Thorek** | T19, sulla piattaforma sopra il cancello | 196 pf (Scena 3), meno i danni dei Giorni 1 e 2 se Dana ha dato le sue *guarigioni* ai pregen |
+| **Re Thorek** | T19, sulla piattaforma sopra il cancello, dal round 2 della sequenza; al round 1 è nella scala di G1 | 196 pf (Scena 3), meno i danni dei Giorni 1 e 2 se Dana ha dato le sue *guarigioni* ai pregen |
 | le Guardie Reali | intorno, U18 e sulla piattaforma | dodici nani |
 | **Borin** | S19, accanto al Re, se il giocatore non dice altro | nel cono |
 | **Harbek** | AC16, sul Bastione G2 | fuori dal cono |
 | **Nala** | D16, ai piedi della scala ovest | fuori dal cono |
-| **Dara** | in cima alla Torre Ovest, fuori mappa, ~45 m a ovest: dal drago sopra il fossato sono circa 80 m | fuori dal cono |
-| **Yrsa**, se c'è | U19, accanto al Re dall'altra parte di Borin, con lo stendardo `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | nel cono |
+| **Dara** | in cima alla Torre Ovest, fuori mappa, ~45 m a ovest: dal drago fermo sopra il fossato sono circa 40 m | fuori dal cono |
+| **Yrsa**, se c'è | U19, accanto al Re dall'altra parte di Borin, con lo stendardo `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | nel cono; il conto è sotto la tabella |
 | **Ragnhild**, se c'è | sul Bastione G2 accanto a Harbek, AD16 `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | fuori dal cono |
 | la Madre Superiora, le Cantitrici | U9 e AA9, nel cortile esterno | fuori dal cono, senza linea di vista sul drago dietro i bastioni |
-| **Fauci** | in quota, a sud; scende in AI26 → V24 | Enorme, 3 × 3 quadretti |
+| **Fauci** | in quota, a sud-ovest; si ferma davanti a G1, sul confine fra le colonne M e N. Il segnalino va sul bordo sud della mappa; per le distanze il drago è 3 m più a sud, fuori dalla griglia | Enorme, 3 × 3 quadretti |
 
 I pregen possono essersi messi altrove, se lo hanno detto all'alba o al
 round 1: valgono le loro scelte. Chi era in un settore lontano è a un round
 di corsa: arriva al round 2 della sequenza.
 
-**La sequenza**, cinque round sulla griglia dentro il round 2 di battaglia.
+**Chi è nel cono.** La bocca è a 24 m, sopra il bastione ovest G1, sul
+confine fra le colonne M e N e fra le righe 18 e 19; il cono, 15 m, è girato
+di 66° a est e inclinato di 78° in giù. È preso chi ha tutto il suo spazio
+nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
+
+- **Presi**: il Re (il suo punto più lontano è a 13,9 m, al limite del
+  cono contando i quadretti), Borin, sei Guardie Reali (O18-T18), il servente alla balista in M20 e circa 28 nani del presidio di G1.
+- **Fuori**: Harbek, Ragnhild, Nala, Dara, e tutto dalla colonna U a est,
+  compreso il bastione G2.
+- **Yrsa** in U19 resta fuori per un quadretto; in S20 è dentro, e il soffio
+  da solo non la abbatte (114 pf contro 64 al massimo)
+  `[INFERRED — Al soffio Yrsa sta in S20 e il Re in T18, invece che in U19 e T19?; base: la card del 2026-11-25 mette Yrsa in U19 e la vuole nel cono, ma col cono di 15 m da ovest U19 è fuori (punto più lontano a 15,1 m e 48° dall'asse) e S20 è dentro (13,1 m, 43°); i conti della picchiata tengono il Re in T18, e il cono prende sia T18 sia T19]`.
+
+**La sequenza**, sei round sulla griglia dentro il round 2 di battaglia
+`[CANONE — DM 2026-12-23: picchiata in volo, niente invisibilità, Shape Breath, round fermo a fauci spalancate, cavaliere GS 11, sella bassa con carica in piano a 18 m]`. Lato ovest, bocca M/N, quote 34,5 e 31,5: `[INFERRED — scelta del lavoro sulla tattica; base: la tabella dei round e la mappa 2B; da confermare]`.
 
 | Round | Fauci e il cavaliere | Cosa possono fare i pregen |
 |---|---|---|
-| **1** | in quota, a 60 m: il soffio è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate |
-| **2** | scende a 45 m e gira sopra il fossato, cercando il Re. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m | Dara mira; Nala lancia l'illusione; Harbek protegge |
-| **3** | prepara il **soffio a cono** con un round completo (house-rule della scheda, 1/giorno) e si mette in posizione, a 30 m sopra il fossato, sud | l'ultimo round per spostare il Re, o per colpire prima |
-| **4** | **il soffio a cono**: con Attacco in Volo scende, soffia e risale nello stesso round. 18 m centrato sul Re, 16d4 acido, Riflessi **CD 29** dimezza | vedi sotto |
-| **5** | **la picchiata**: Fauci carica la piattaforma e passa senza fermarsi; il cavaliere, in sella, colpisce il Re con la lancia (+18 in carica contro CA 30, 3d8+21 con Carica Devastante, e Punire il Bene +2/+4) `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`. Un soffio e una carica non stanno nello stesso round: per questo la lancia viene dopo | l'ultimo round per mettersi davanti al Re, o per tirare al cavaliere |
+| **1** | **la spirale**: un giro da 60 a 34,5 m, a sud del fossato, sul lato ovest, con una sola azione di movimento. Il soffio in linea è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate; chi arriva a 40 m può già tirare |
+| **2** | **si ferma** in aria a 34,5 m con Fluttuare (azione di movimento), davanti a G1, a circa 27 m dal Re, e lo cerca. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m. Poi *dissolvi magie* sul Re (sotto, «Il dissolvi del round 2») | Dara tira; Nala lancia l'illusione; Harbek protegge |
+| **3** | resta nello stesso punto per un round intero, a fauci spalancate, e **prepara il cono**. È un segno di scena scelto dal DM, solo per il primo cono: *Shape Breath* non lo chiede, e colpirlo non gli fa perdere il soffio | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
+| **4** | **la picchiata e il soffio**: con Attacco in Volo scende a 45° fino a 24 m, avanza di 4,5 m in piano, soffia e risale a 31,5 m, sul bordo nord di G1. **Cono di 15 m**, 16d4 acido, Riflessi **CD 29** dimezza. Dopo un cono il soffio torna in 1d4+1 round | vedi sotto |
+| **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
+| **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
 
-Al round 2, quando il drago scende:
+- **La lancia è del cavaliere, la carica è del drago** che lo porta. È una
+  lancia da cavaliere normale, con 3 m di portata, contati dallo spazio del
+  drago: a 18 m c'è un quadretto vuoto fra lui e il Re, e ci arriva
+  `[SRD: Lance, Mounted Combat]` `[CANONE — DM 2026-12-23, la lancia dalla sella]`.
+  L'SRD scrive la regola sul cavallo: il DM la dice prima della scena.
+- **Nel +21 e nel +66 c'è già tutto**: carica, posizione più alta, *forza
+  del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. A due mani il
+  cavaliere non usa lo scudo: nella carica la sua CA scende da 24 a 22.
+- **Quanto colpisce**: 60 volte su 100 contro la CA 30 piena, da 65 a 80 se il
+  cono ha tolto 1d4 alla sua armatura. Se Fauci porta ancora il sasso con
+  l'*oscurità*, un colpo a segno su cinque va a vuoto; se il DM non lo vuole,
+  il drago lo lascia cadere al round 5.
+- **Nessun attacco di opportunità** con le armi normali: chi sta sulla
+  piattaforma arriva fino a 18 m, non al quadretto sopra.
+- **Se il cavaliere è morto o fuori combattimento** prima del round 6, il
+  drago passa sopra la piattaforma e basta.
 
-> **Read-aloud (Salvatore lead) — il round 2, il drago che cerca.** *L'ombra
-> passa sul fossato una volta, larga come il cortile, e il vento delle ali
-> vi schiaccia contro la pietra. Il drago non guarda le Mura. Gira la testa
-> lenta da una torre all'altra, e sulla sua schiena lo stendardo rosso si
-> piega nel vento. Poi gli occhi gialli si fermano sulla
-> piattaforma sopra il cancello, e restano lì.*
+`[INFERRED — Chi era fermo in aria con Fluttuare riparte al round 4 a velocità piena?; base: l'SRD dà metà velocità a chi fluttua; la picchiata costa circa 40 m su 45, e a metà velocità non ci sta: allora Fauci deve smettere di fluttuare il round prima]`
+`[INFERRED — Nella carica del round 6 Fauci morde anche?; base: col cavaliere che passa Cavalcare CD 10 (ha +15) può farlo, morso +36, 2d8+10; la sequenza scelta dal DM nomina solo la lancia]`
+
+<!-- storico -->
+*Fino al 2026-12-24 la sequenza era di cinque round: 45 m al round 2, 30 m al
+3, cono di 18 m «1/giorno» al 4, e la lancia al 5 con +18 e 3d8+21
+(`[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`). Restano del 4/11
+il cavaliere che colpisce in sella e il soffio e la carica in round diversi.*
+<!-- /storico -->
+
+Al round 2, quando il drago si ferma:
+
+> **Read-aloud (Salvatore lead) — il round 2, il drago che cerca.** *Il drago
+> smette di girare e si ferma in aria oltre il fossato, davanti al bastione
+> ovest. Le ali battono lente, e il vento schiaccia il fumo contro la pietra.
+> Sulla spalla del drago lo stendardo rosso si piega e schiocca. La testa
+> passa da una torre all'altra. Sulla piattaforma sopra il cancello gli scudi
+> della Guardia si chiudono attorno al Re, e gli occhi gialli lo trovano e
+> restano lì. Dalla gola gli esce una parola sola, bassa, e gli scudi vibrano.
+> Che fate?*
+
+**Il dissolvi del round 2** `[CANONE — DM 2026-12-24, contro le protezioni
+solo il dissolvi magie]`. Fauci si ferma in aria a 34,5 m con Fluttuare, una
+sola azione di movimento; gli resta l'azione standard, e lancia *dissolvi
+magie* mirato sul Re, a circa 27 m (gittata 51 m al LI 7) `[SRD: Hover, Dispel Magic]`.
+Il DM tira una volta per ogni incantesimo che il Re ha addosso: d20 + 7
+contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi oggetti magici restano attivi.
+
+| Sul Re | LI | CD | Cade con | Su 100 |
+|---|---|---|---|---|
+| *protezione dall'energia* di Harbek | 12 | 23 | 16 o più | 25 |
+| *resistere all'energia* di Ragnhild | 13 | 24 | 17 o più | 20 |
+| *protezione dall'energia* di Dana, se l'ha messa sul Re prima della scena | 15 | 26 | 19 o più | 10 |
+
+- **Se cade**, cade prima del soffio, e resta il round 3 per rimetterla. È a
+  contatto: chi la lancia deve arrivare accanto al Re, e averne un'altra.
+  Harbek ne prega una sola al giorno, e Dana pure (`ARC08-01`).
+- **Prima del soffio Fauci può dissolvere solo al round 2**: il round 3 è tutto per il cono.
+  Una protezione messa sul Re dopo il suo turno del round 2 arriva intatta al
+  soffio.
+- **Come lo sa, coi Rumbling Stones.** Conosce le tecniche dei nani e
+  quello che in parte gli ha raccontato il suo avo Skullcrusher, scampato per
+  miracolo alla morte.
+- **Come lo sa, nel modulo senza il duello del ≈372.** Odia i nani e se lo
+  aspetta; oppure lo capisce la prima volta che il soffio, o la *nebbia
+  acida* nelle sessioni in cui la usa, non brucia chi ha preso.
 
 Al round 3, quando prepara il cono:
 
-> **Read-aloud (Salvatore lead) — il round 3, il respiro.** *Il drago si
-> ferma in aria sopra il fossato, a sud, e le ali battono piano per tenerlo
-> fermo. Il petto si gonfia, e dentro c'è un rumore che nessuno sulle Mura
-> ha mai sentito, come una pentola enorme che comincia a bollire. Dalle narici escono due fili
-> di fumo verde che scendono fino all'acqua del fossato e la fanno
-> sfrigolare. Il Re alza lo scudo. Non si muove di un passo.*
+> **Read-aloud (Salvatore lead) — il round 3, il respiro.** *Il drago resta
+> sospeso dov'è e spalanca le fauci, quanto può una bestia e poi ancora,
+> finché si sente scattare un osso. Il petto si gonfia, e dentro c'è un rumore
+> come di una pentola enorme che comincia a bollire. Dalle narici escono due
+> fili di fumo verde che scendono fino all'acqua del fossato e la fanno
+> sfrigolare. Il Re alza lo scudo. Non si muove di un passo. Che fate?*
 
-**Le opzioni dei pregen**, coi numeri delle loro carte (`ARC08-15`). La
-prima stesura ne aveva alcune che le carte non hanno: sono corrette qui.
-Le carte di Ragnhild e Yrsa in `ARC08-15` non esistono ancora: le loro
+**Una risposta, per chi non vola.** Il drago resta in aria per tutta la
+sequenza, e ogni pregen ha qualcosa da fare dal suo posto.
+
+- **Chi arriva fin lassù**: Dara con l'arco, sul drago o sul cavaliere;
+  Harbek, Nala e Ragnhild con gli incantesimi.
+- **Chi non ci arriva**: Borin e Yrsa non hanno armi a distanza, e lavorano
+  sul Re. Borin può spingerlo fuori dal cono; tutti e due possono mettersi
+  davanti alla lancia; Yrsa ha lo stendardo e Strategia.
+- **Le baliste** della Torre Ovest, se la torre non ha ceduto, tirano al round
+  della picchiata, coi numeri e la RD della Scena 2 («Il sorvolo»).
+- **Per farlo scendere** servono più di 50 danni in tutto: allora al round 7
+  atterra su un bastione, e lì Borin e Yrsa possono prenderlo in mischia
+  (sotto, Dara).
+
+**Le opzioni dei pregen**, coi numeri delle loro carte (`ARC08-15`).<!-- storico --> La
+prima stesura ne aveva alcune che le carte non hanno: sono corrette qui.<!-- /storico -->
+Anche Ragnhild e Yrsa hanno lì scheda e carta dei poteri; le loro
 opzioni vengono dalle schede di `ARC08-02` §3.
 
 **Borin** — il sacrificio.
 - **A · Davanti alla lancia.** Il soffio non si para col corpo: in 3.5 chi
   sta nel cono tira i Riflessi, e una creatura davanti non dà copertura
   contro un'area `[CANONE — DM 2026-11-04, P16]`. Contro il soffio Borin ha
-  solo la spinta (B). Al round 5 può mettersi davanti alla lancia, se vuole:
-  la prende lui, contro la sua CA 25. È la scelta che il nipote di un re può
-  fare una volta.
+  solo la spinta (B). Al round 5, o al 6 se agisce prima di Fauci, può
+  mettersi davanti alla lancia, se vuole: la prende lui, contro la sua CA 25
+  (+21: 85 volte su 100, 90 o 95 se il cono gli ha rovinato l'armatura), e
+  sono 80 danni di media su 142 pf, dopo i 40 circa del soffio. È la scelta
+  che il nipote di un re può fare una volta.
 - **B · Spingerlo via.** È una spinta (SRD, *bull rush*): Forza contrapposta,
-  Borin +5 (+7 in Postura Difensiva, +9 con la *forza del toro* di Harbek)
+  Borin +5 (+7 con la Postura Difensiva o con la *forza del toro* di Harbek, +9 con tutti e due)
   contro il Re +9 (For 20 e +4 di stabilità dei nani), perché il Re non vuole
-  scendere. Se Borin vince lo sposta di 1,5 m, più 1,5 m ogni 5 punti di
-  scarto: per la terrazza del bastione (riga 16), tre quadretti, deve vincere
-  di 10: col +5 circa una volta su venti, col +7 della Postura una su dieci,
-  col +9 una su sette. Il DM dice le probabilità prima che scelga. Se il
-  Re finisce sulla terrazza è fuori dal cono, e gli arrivano solo gli schizzi
-  sull'armatura (l'acido nelle giunture, sotto); Borin resta nel cono. Se
-  non ci arriva, tutti e due nel cono, e tutti e due col +2 della Presenza di
+  scendere. Se Borin vince lo sposta di 1,5 m, e bastano: riesce 30 volte su
+  100 col +5, 38 col +7, 48 col +9. Va preparata al round 3, per quando il
+  drago si tuffa. Il DM dice le probabilità, e dove finisce il Re, prima che
+  scelga:
+  - *coi posti della tabella* (Borin in S19, il Re in T19) la spinta va a est,
+    in **U19**: resta sulla piattaforma, fuori dal cono, e non cade. La casella
+    dev'essere libera: se c'è Yrsa, si sposta prima;
+  - *col Re in T18* la spinta va a nord-est, in **U17**, dove la piattaforma
+    non c'è: il Re **cade di 15 m nel cortile esterno** (5d6), fuori dal cono.
+    Da lì la carica in piano a 18 m non lo raggiunge, e la lancia non c'è.
+
+  In tutti e due i casi al Re arrivano solo gli schizzi sull'armatura
+  (l'acido nelle giunture, sotto), e Borin resta nel cono. Se la spinta
+  fallisce, tutti e due nel cono, e tutti e due col +2 della Presenza di
   Borin.
-- **C · Colpirlo nella picchiata.** Azione preparata al round 4, col martello
-  in mischia: Fauci è a 30 m sopra il fossato e la piattaforma è a 15 sopra
-  il cortile, e il drago non arriva a portata. Borin non lo raggiunge, e il
-  DM lo dice prima che scelga.
+- **C · Colpirlo nella picchiata.** Col martello in mischia non si può, né al
+  round 4 né al 6: al soffio il drago è a 24 m, nella carica a 18, e dalla
+  piattaforma (15 m) Borin arriva fino a 18, non al quadretto sopra. Ci
+  vorrebbero un'arma con 3 m di portata e un'azione preparata al passaggio.
+  Il DM lo dice prima che scelga.
 
 **Dara** — il tiro impossibile.
-- Al round 2 prende la mira, ma la mira non dà bonus: in 3.5 nessuna regola
-  lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Dal
-  round 3 tira con **+17**: il +21 contro i draghi di A.11 (Nemico
-  Prescelto compreso), −4 per la distanza (circa 80 m, terzo incremento). I
+- La mira non dà bonus: in 3.5 nessuna regola
+  lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Può
+  tirare dal round 1, con **+21**: il +22 contro i draghi di A.11 (Nemico
+  Prescelto compreso), −1 per la distanza (circa 40 m, secondo incremento,
+  Vista Lontana), come nella Scena 2; il drago resta fra 34 e 55 m da lei per
+  tutta la sequenza. I
   numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 40
-  colpisce solo col 20; contro CA 36, se Harbek o Nala hanno dissolto
-  l'*armatura magica*, con 19 o più (10%); contro CA 32, senza il corredo,
-  con 15 o più (30%). Con Tiro Rapido quattro frecce, già con la distanza:
-  +15/+15/+10/+5. Le prime due colpiscono la CA 32 con 17 o più (20%), la 40
-  e la 36 solo col 20.
-- **Oppure il cavaliere**: CA 23, 95 pf, a cavallo del collo. Con +15 (+19
-  senza Nemico Prescelto, −4 di distanza) colpisce con 8: con Tiro Rapido fa
-  circa 15 danni a round, e gliene servono sei. Da sola non lo abbatte prima
-  del round 5; con Harbek (*colpo infuocato*) o con le frecce di un'altra
-  torre, sì. Se il cavaliere è morto o fuori combattimento prima del
-  round 5, la picchiata non ha la lancia: Fauci passa sulla piattaforma e
+  colpisce con 19 o più (10%); contro CA 36, se Harbek o Nala hanno dissolto
+  l'*armatura magica*, con 15 o più (30%); contro CA 32, senza il corredo,
+  con 11 o più (50%). Con Tiro Rapido quattro frecce, già con la distanza:
+  +19/+19/+14/+9. Le prime due colpiscono la CA 32 con 13 o più (40%), la 36
+  con 17 o più (20%), la 40 solo col 20. Se la Presenza l'ha presa, −2 a tutto
+  dal round 2.
+- **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
+  (senza Grazia del Gatto e Nemico Prescelto, −1 di distanza) colpisce con 4: con Tiro Rapido
+  (+17/+17/+12/+7) fa circa 24 danni a round, 19 se è scossa, e gliene servono
+  cinque o sei. Da sola, tirando a lui dal round 1, lo mette giù prima della
+  carica del round 6 circa 53 volte su 100 se è scossa, 24 se c'è anche
+  l'*oscurità*; col *colpo infuocato* di Harbek 91, e 72 con l'*oscurità*
+  (conto sui cinque round prima della carica, con Dara scossa nei quattro casi). Se il cavaliere è morto o fuori combattimento prima del
+  round 6, la carica non ha la lancia: Fauci passa sulla piattaforma e
   basta. Legato alla sella, non cade: resta lì finché il drago vola.
 - Le **due frecce ammazzadraghi** dell'armeria `[CANONE — DM 2026-11-04, P16: già in gioco con la CD del 2026-10-23]`: SRD,
   *freccia assassina* (draghi): chi è colpito tira Tempra **CD 20** o muore
@@ -2571,57 +2771,71 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   altre, e quelli contano. La via vera contro Fauci è il punto qui sotto: il
   conto dei 50 danni.
 - Se gli eroi fanno a Fauci **più di 50 danni in tutto** nella scena (frecce,
-  *colpo infuocato*, baliste), al round 6 il drago atterra su un bastione
+  *colpo infuocato*, baliste), dopo la carica, al round 7, il drago atterra su un bastione
   invece di risalire (MAPPA 2B, «Tattiche»), e la scena va avanti sulla
   griglia coi suoi attacchi in mischia (Appendice A.5). Sotto i ~**230 pf**
   sale in quota e se ne va. Con *armatura magica* su (CA 40), le sole frecce di Dara ci arrivano col 19 o più: serve Harbek, o un *dissolvi magie*.
+  Quante volte ci si arriva, alla fine del round, con le sue difese già
+  contate (*armatura magica*, *immagine speculare*, *oscurità*):
+
+  | Fine del round | Ragnhild con le palle di fuoco: più di 50 / sotto 230 pf | Senza Ragnhild: più di 50 |
+  |---|---|---|
+  | 1 | 33 / 0 su 100 | 0 |
+  | 3 | 75 / 12 | 1-2 |
+  | 5 | 94 / 46 | 3-4 |
+
+  `[INFERRED — I 50 danni e i 230 pf si guardano solo dopo il passaggio del round 6?; base: consiglio dei conti della picchiata; se Fauci atterra o fugge prima, la lancia non c'è]`
 
 **Harbek** — il miracolo.
 - ***Protezione dall'energia*** (acido) sul Re, se l'ha preparata: assorbe 120
-  danni d'acido in tutto. Prende il soffio, e poi l'acido che resta nelle
-  giunture, finché i 120 non sono finiti: poi l'acido brucia il Re (sotto).
+  danni d'acido in tutto, e il soffio ne fa al massimo 64. Se regge al
+  *dissolvi magie* del round 2 (sopra), lo prende tutto lei, e il Re resta in
+  piedi (sotto, «Il conto del Re»).
   Se Harbek sa del drago (lo ha divinato, o se lo aspetta), è la cosa giusta
-  da fare, e compra tempo. Il Re prende lo stesso la lancia del cavaliere.
-- ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, a 66 m: d20 + 10
+  da fare, e tre volte su quattro compra tempo. Il Re prende lo stesso la lancia del cavaliere.
+- ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, da circa 40 m (gittata 66): d20 + 10
   contro CD 18, uno per incantesimo, sull'*armatura magica*: CA **36** col corredo, **32** senza: Fauci non la rilancia prima del soffio.
 - *Immunità agli incantesimi* **non serve**: il soffio è una capacità
-  soprannaturale, non un incantesimo (SRD). La prima stesura la dava.
-- ***Guarigione*** sul Re dopo la lancia, al round 6: 120 pf. Lo tengono vivo
+  soprannaturale, non un incantesimo (SRD).<!-- storico --> La prima stesura la dava.<!-- /storico -->
+- ***Guarigione*** sul Re dopo la lancia, al round 7 (o al 6, se agisce dopo Fauci): 120 pf. Lo tengono vivo
   per tutta la ritirata (sotto, «Il conto del Re»). ***Cura ferite leggere di
-  massa*** sulle guardie. La «cura ferite critiche di massa» della
-  prima stesura non è sulla carta di Harbek.
-- L'invocazione a Moradin (Carisma CD 22, +4 sacro ai TS) della prima
-  stesura **non è una regola**: Harbek ha *preghiera* (+1 ai TS entro 12 m),
+  massa*** sulle guardie.<!-- storico --> La «cura ferite critiche di massa» della
+  prima stesura non è sulla carta di Harbek.<!-- /storico -->
+- L'invocazione a Moradin<!-- storico --> (Carisma CD 22, +4 sacro ai TS) della prima
+  stesura<!-- /storico --> **non è una regola**: Harbek ha *preghiera* (+1 ai TS entro 12 m),
   e la si usa così.
 
 **Nala** — l'inganno.
 - ***Immagine silenziosa*** al round 2: un secondo drago sul fianco, o una
   fila di baliste che si alza. Chi la guarda soltanto non tira il TS: ci
-  crede (SRD). Fauci tira Volontà +22 contro **CD 15** solo se la studia o ci
-  soffia sopra, e allora la riconosce salvo un 1; per un round il drago gira
-  invece di scendere. La sequenza slitta di un round
+  crede (SRD). Fauci tira Volontà +20 contro **CD 15** solo se la studia o ci
+  soffia sopra, e allora la riconosce salvo un 1; per un round il drago gira ancora
+  invece di fermarsi. La sequenza slitta di un round
   `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`.
 - ***Frantumare*** sulla sella del cavaliere: la sella non è di cristallo, e
-  l'incantesimo spezza solo oggetti fragili (SRD). Non serve. La prima
-  stesura dava 5d6 alla cavalcatura.
+  l'incantesimo spezza solo oggetti fragili (SRD). Non serve.<!-- storico --> La prima
+  stesura dava 5d6 alla cavalcatura.<!-- /storico -->
 - **Ispirare Coraggio** al round 1: +2 ai TS contro la paura per chi la
   sente, cioè contro la Presenza terrificante.
 - ***Dissolvi magie*** su Fauci come Harbek, con d20 + 8. Mentre canta non
   lancia incantesimi: o l'uno o l'altro, nel round.
 
 **Ragnhild** — il fuoco e il muro (`ARC08-02` §3). La scena non
-si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il conto del Re è fisso
+si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 contro il tetto 16 di APL 12: sfora<!-- apparato -->, domanda aperta al DM<!-- /apparato -->), e il conto del Re è fisso
 `[CANONE — DM 2026-10-22]`. Si scrive cosa fa la maga, e cosa fa il drago.
 - **Il cavaliere.** *Palla di fuoco ritardata* (13d6, Riflessi CD 26) e
-  *palla di fuoco* rapida (10d6, Riflessi CD 22) centrate sul collo del drago: il
-  cavaliere (95 pf, Riflessi +6) ne prende in media una settantina nel
-  round, e al secondo round è giù. È una strada che il modulo ha già: senza
-  il cavaliere la picchiata non ha la lancia. Le due palle prendono anche
+  *palla di fuoco* rapida (10d6, Riflessi CD 22) al round 1, una palla nei round dopo, centrate sulla spalla del drago: il
+  cavaliere (104 pf, Riflessi +6) ne prende in media 75 nel primo
+  round; con la rapida nei round dopo è giù 57 volte su 100 alla fine del
+  round 2, quasi sempre alla fine del 3. Se Harbek ci aggiunge il *colpo infuocato* al round 1, 67 volte su
+  100 subito e 98 alla fine del round 2. È una strada che il modulo ha già:
+  senza il cavaliere la carica del round 6 non ha la lancia
+  `[INFERRED — Il cavaliere ha bevuto una pozione di resistere all'energia (fuoco) 20 prima della battaglia?; base: proposta non applicata, 700 mo, LI 7, 70 minuti; con la pozione cade molto più tardi; il conto si rifà quando la pozione è decisa]`. Le due palle prendono anche
   Fauci, che è immune all'acido e non al fuoco: per lui conta la resistenza
   agli incantesimi (RI 22: d20 + 13 della maga, passa con 9 o più), poi il
   Riflessi, che per Fauci è +19. Il fuoco che passa conta nei **50 danni** di
   sopra: se tutte e due le palle passano la RI, ci arrivano una volta su tre;
-  contando la RI, una volta su sei in tutto. Allora al round 6 il drago
+  contando la RI, una volta su sei in tutto (la tabella di sopra conta tutti i round). Allora dopo la carica, al round 7, il drago
   atterra su un bastione. Se il cavaliere muore nel fuoco, legato alla sella resta
   sul drago: l'eco del cavaliere (§9) vale solo se è vivo, e nel finale non
   lo interroga nessuno.
@@ -2644,16 +2858,17 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   dai lati `[CANONE — DM 2026-11-25, card «muro di pietra come tetto»]`.
   Davanti al tetto Fauci non soffia due volte sullo stesso punto: atterra
   sul bastione e lo sfonda con gli artigli `[CANONE — DM 2026-11-25, card
-  «Fauci davanti al tetto di pietra»]`. Scartato: girare e soffiare dal lato
-  aperto. Ci mette due round: col round completo (A.5: morso 19, due
+  «Fauci davanti al tetto di pietra»]`. <!-- storico -->Scartato: girare e soffiare dal lato
+  aperto.<!-- /storico --> Ci mette due round: col round completo (A.5: morso 19, due
   artigli 12, due ali 9,5, coda 22 di media, ognuno meno la durezza 8) fa
   circa 36 danni al quadretto sopra il Re, che ne ha 45, e lo apre al
   secondo round. In quei due round è a terra sul bastione, e chi ci sta lo
   attacca `[CANONE — DM 2026-11-26, card «in quanti round Fauci sfonda il
   tetto»]`.
 - ***Resistere all'energia*** (acido) sul Re: al LI 13 toglie 30 da ogni
-  colpo d'acido `[SRD: Resist Energy]`. Il soffio (35 di media) passa con
-  pochi punti, e l'acido nelle giunture quasi mai. Anche qui il Re resta a 8
+  colpo d'acido `[SRD: Resist Energy]`. Se regge al *dissolvi magie* del
+  round 2, il soffio (40 di media) passa con pochi punti, e l'acido nelle
+  giunture quasi mai. Anche qui il Re resta a 8
   pf al passo 6, come col tetto.
 - ***Disintegrazione*** su Fauci: prima un attacco di contatto a distanza,
   contro il suo contatto 10; poi la RI 22. Se passa, Fauci tira Tempra +24
@@ -2667,36 +2882,40 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   Presenza terrificante (Volontà CD 25) chi è sul cancello con lei tira con
   +3. La Presenza Comandante di Borin (+2) è anche lei un bonus morale, e due
   bonus dello stesso tipo non si sommano: vale il +3 `[SRD: bonus types]`.
-- **Davanti alla lancia**, come Borin (A): con CA 32 la lancia (+18) la prende
-  con 14 o più; se il cono ha preso anche lei, la sua armatura perde 1d4 come
-  quella del Re, e la lancia la prende con 10-13 o più. Yrsa compare viva
-  nella Scena 2 di `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md`:
+- **Davanti alla lancia**, come Borin (A): con CA 32 la lancia (+21) la prende
+  con 11 o più, 80 danni di media sui suoi 114 pf; se il cono ha preso anche lei, la sua armatura perde 1d4 come
+  quella del Re, la lancia la prende con 7-10 o più, e coi danni del soffio
+  un colpo a segno di solito la porta sotto zero. Yrsa compare viva
+  nella Scena 2 di `ARC07-DEF-5`:
   per tutta la serata, sul ponte, alla breccia, qui e nei tunnel, un colpo
   che la porta sotto zero la mette a terra, e Yrsa non scende sotto −9,
   nemmeno col colpo di grazia di un bugbear `[CANONE — DM 2026-11-25, card
   «Yrsa non scende sotto −9»]`.
-- **Strategia** al round 4, dopo il soffio: +2 schivare alla CA del Re per un
-  round, cioè contro la lancia del round 5, se il Re è entro 9 m da lei
+- **Strategia** al round 5, o al 6 se agisce prima di Fauci: +2 schivare alla CA del Re per un
+  round, cioè contro la lancia del round 6 (dieci volte su 100 in meno), se il Re è entro 9 m da lei
   (`ARC08-01`). Vale una volta per alleato per combattimento.
 
 **Il conto del Re** `[CANONE — DM 2026-10-22: il Re arriva al Cuore a 8 pf
 fissi, per l'acido nell'armatura corrosa]`. Il Re arriva al Cuore a **8 pf**
 in ogni ramo in cui è vivo (`ARC08-01`, 3A; `ARC08-10` §5.3). I dadi dicono
-se ci arriva vivo, non con quanti pf. Il DM lo dice ai giocatori in chiaro,
+se ci arriva vivo, non con quanti pf. Fa eccezione il Re protetto (qui sotto). Il DM lo dice ai giocatori in chiaro,
 appena il Re è in ginocchio: le cure lo tengono vivo, non lo rimettono in
 piedi. Al tavolo si conta così.
 
 1. **Il soffio** (round 4). Il Re ha Riflessi +8: contro CD 29 lo prende
-   pieno quasi sempre, 16d4 (40 di media). Niente se Borin lo ha spinto sulla
-   terrazza; con la
-   *protezione dall'energia*, lo assorbe lei.
-2. **La lancia** (round 5): +18 contro CA 30 meno l'1d4 che il cono ha tolto alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+21, più Punire il Bene se
-   il cavaliere lo spende (+2 a colpire, +4 ai danni).
+   pieno quasi sempre, 16d4 (40 di media). Niente se Borin lo ha spinto fuori
+   dal cono; con la
+   *protezione dall'energia*, se il *dissolvi magie* del round 2 non l'ha
+   tolta, lo assorbe lei.
+2. **La lancia** (round 6): +21 contro CA 30 meno l'1d4 che il cono ha tolto
+   alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+66 (da 69 a 90),
+   critico 5d8+110; Punire il Bene è già dentro. Ogni colpo a segno passa i
+   50 danni: il Re tira Tempra **CD 15** o muore `[SRD: Massive Damage]`. Ha
+   +17, +15 nell'Aura di Disperazione del cavaliere, e fallisce solo con 1.
 3. **L'acido nelle giunture**, dal round 6. L'acido del cono resta
-   nell'armatura ancestrale corrosa, in ogni ramo, anche dagli schizzi sulla
-   terrazza: **2d6 a round** al Re finché porta l'armatura. Con la
-   *protezione dall'energia* questi danni vanno prima contro i 120 che lei
-   assorbe (soffio compreso), poi contro il Re.
+   nell'armatura ancestrale corrosa, anche dagli schizzi se Borin lo ha
+   spinto via: **2d6 a round** al Re finché porta l'armatura. Una
+   *protezione dall'energia* messa dopo il soffio li assorbe fino a 120.
 4. **Le cure** lo tengono sopra lo zero. Ridanno pf come sempre, e l'acido
    continua. Se il Re va sotto zero è morente: lo si stabilizza con una cura
    qualunque o con Guarire CD 15, e l'acido continua lo stesso. A −10 muore.
@@ -2711,35 +2930,92 @@ piedi. Al tavolo si conta così.
    armatura e senza scudo, sulla barella, ha **CA 13**, e prono −4 contro
    la mischia (SRD).
 
-Il finale lo sa: §5.3 legge «pieno» se il Re è vivo.
+**Dove lo lasciano i dadi**, prima del decreto (196 pf, nessuna cura, col
+round dopo di acido). Il soffio e un colpo di lancia ne tolgono circa 120: gliene
+restano intorno a 75; se la lancia manca, circa 155.
+
+| Dopo | Senza protezione: sotto 50 pf / morto | Con la *protezione dall'energia* che regge |
+|---|---|---|
+| la lancia | 7 / 4 su 100 | 3 / 3 |
+| la lancia, e il morso se il DM lo concede | 35 / 5 | 5 / 3 |
+
+**Se la protezione regge**, il soffio non lo prende e il Re **resta in piedi**
+`[CANONE — DM 2026-12-23, card «Se un giocatore protegge il Re dall'acido»]`:
+niente ginocchio, niente barella e niente 8 pf, e il −2 al morale non c'è.
+Resta la lancia, e un colpo lo lascia a circa 116 pf. Il DM legge il box
+«il cancello, dopo il soffio, il Re in piedi», segna i pf veri sulla scheda
+della serata, e nelle Scene 7-9 la barella va adattata
+`[INFERRED — Se la protezione assorbe tutto il soffio, l'armatura del Re resta intera e nelle giunture non c'è acido?; base: la card dice solo che il Re resta in piedi; prima il master faceva correre l'acido anche contro i 120]`.
+
+Il finale lo sa: `ARC08-10` §5.3 legge «pieno» se il Re è vivo.
 
 **Gli effetti del soffio** (MAPPA 2B, «Meccanica del soffio»). Le armature nel
 cono perdono 1d4 punti di CA, per sempre `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`; i quadretti colpiti sono terreno difficile per 10
 minuti. Delle dodici Guardie Reali sulla piattaforma ne cadono **sei-otto**
-se il cono le prende scoperte. Le scelte dei pregen contano anche per loro:
+se il cono le prende scoperte
+`[INFERRED — Quante Guardie Reali cadono col cono di 15 m?; base: il sei-otto è del cono di 18 m; quello di 15 ne prende sei (O18-T18), e un soffio di 40 di media non abbatte da solo una guardia da 42 pf (MAPPA 2B) o da 48 (veterano di 5°, proposta): la loro scheda non è decisa]`. Le scelte dei pregen contano anche per loro:
 se un *muro di forza* chiude il lato da cui il drago soffia, o il *muro di
 pietra* fa da tetto sopra il Re, le guardie accanto a lui sono coperte come
-lui, e ne cadono **tre-quattro**
-`[INFERRED — Il riparo che i pregen danno al Re dimezza le Guardie Reali cadute nel cono?; base: le guardie stanno intorno al Re (U18 e la piattaforma), e il tetto di pietra copre «il Re e chi gli sta accanto» (sopra, Ragnhild); il sei-otto fisso è della prima stesura]`.
-Il DM non tira: sceglie la riga che le scelte hanno lasciato, la dice ad
+lui, e ne cadono **tre-quattro**<!-- apparato -->
+`[INFERRED — Il riparo che i pregen danno al Re dimezza le Guardie Reali cadute nel cono?; base: le guardie stanno intorno al Re (U18 e la piattaforma), e il tetto di pietra copre «il Re e chi gli sta accanto» (sopra, Ragnhild); il sei-otto fisso è della prima stesura]`<!-- /apparato -->.
+Il cono prende anche il presidio di G1, circa 28 nani, e il servente in M20:
+se i balestrieri sono scappati prima dalla scala (M14) non muore nessuno, e uno
+o due vanno a terra; se restano rannicchiati in cima, circa sette morti
+`[INFERRED — I nani di G1 da 4 DV o meno vanno nel panico al round 2, e quanti PFU perde chi ha il posto lì?; base: SRD, Frightful Presence; la Scena 2 dice che il morale non si muove perché la rocca il drago l'ha già visto; il soffio sulle Mura toglie 1d4 PFU a reparto]`.
+Per le Guardie il DM non tira: sceglie la riga che le scelte hanno lasciato, la dice ad
 alta voce e scrive le cadute nel Registro (`ARC08-03`, riquadro degli eroi e
 dei rinforzi). Le guardie vive sono la scorta della barella nella ritirata e
 all'incrocio (Scena 8, «Chi sono i dieci»).
 
-> **Read-aloud (Mercer lead) — il cancello, dopo il soffio.** *Quando l'acido
-> smette di cadere, sulla piattaforma non c'è più rumore. Il fumo sale dalle
-> pietre in fili sottili. Il Re è in ginocchio, con una mano sul parapetto,
-> e la corona sull'elmo è diventata nera. Prova ad alzarsi una volta. La
-> seconda volta non ci prova. Giù nel cortile esterno i nani hanno smesso di
-> combattere, e guardano lui. Che fate?*
+Il box dopo il soffio è uno dei due. Se l'acido ha preso il Re:
 
-**Dopo la lancia**, round 6 e 7 della sequenza: il drago risale, o atterra su
-un bastione se ha preso più di 50 danni. Il Re va portato giù: la scala di
-G1 (M14), poi 45 m di cortile esterno fino alla Porta Interna, la scala
-della scarpa (30 m) e il cortile interno fino alla statua. **Due
-portatori**, a metà velocità: sono 110-120 m, a 6 m a round col doppio
-movimento circa **20 round di griglia**, che stanno dentro i round 3 e 4 di
-battaglia. Sono anche 20 round di acido (Scena 6, «Il conto del Re»): chi
+> **Read-aloud (Mercer lead) — il cancello, dopo il soffio, il Re ferito.**
+> *Quando l'acido smette di cadere, sulla piattaforma non c'è più rumore. Il
+> fumo sale dalle pietre in fili sottili. Il Re è in ginocchio, con una mano
+> sul parapetto, e la corona sull'elmo è diventata nera. Prova ad alzarsi una
+> volta. La seconda volta non ci prova. Giù nel cortile esterno i nani hanno
+> smesso di combattere, e guardano lui. Che fate?*
+
+Se la protezione ha retto (sopra, «Se la protezione regge»):
+
+> **Read-aloud (Mercer lead) — il cancello, dopo il soffio, il Re in piedi.**
+> *L'acido smette di cadere, e per un momento si sente solo la pietra che
+> frigge. Poi il fumo si apre. Il Re è in piedi. L'acido gli scorre giù dallo
+> scudo e gocciola a terra, e lui si guarda la mano, come se fosse di un
+> altro. Giù nel cortile esterno un nano batte l'ascia sullo scudo, una volta.
+> Poi gli altri gli vanno dietro. Che fate?*
+
+I due box che seguono valgono in tutti e due i casi: non dicono come sta il
+Re. Se il cavaliere è morto o fuori combattimento, si leggono senza le frasi
+su di lui.
+
+Al round 5, quando il drago si volta:
+
+> **Read-aloud (Salvatore lead) — il round 5, la virata.** *Il drago passa
+> sopra il cortile esterno, piega un'ala e si volta, più basso di prima.
+> Sotto, i nani si buttano a terra una fila dopo l'altra. Adesso ha la bocca
+> chiusa e la testa puntata sulla piattaforma. Il cavaliere si china sulla
+> sella e prende la lancia a due mani. Che fate?*
+
+Al round 6, in apertura, prima del turno di Fauci e di qualunque tiro:
+
+> **Read-aloud (Salvatore lead) — il round 6, la lancia.** *Il drago viene
+> avanti in piano, sopra le teste, e il vento delle ali alza dal cortile
+> polvere e paglia. Il cavaliere si sporge di lato, tenuto dalle cinghie, e
+> urla qualcosa in goblin. La punta della lancia oscilla, poi si ferma sul Re.
+> Che fate?*
+
+**Dopo la lancia**, dal round 7 della sequenza: il drago risale, o atterra su
+un bastione se ha preso più di 50 danni. Il Re va portato giù: la scala
+chiusa di G1 (M14, 27 m di gradini, circa 5 round con la barella)
+`[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`, poi 45 m di
+cortile esterno fino alla Porta Interna, la scala della scarpa (30 m, a
+gradini rotti: costa come 60) e il cortile interno fino alla statua. **Due
+portatori**, a metà velocità: sono circa 130 m di cammino, che coi gradini
+rotti ne costano 160; a 6 m a round col doppio movimento sono circa **27 round
+di griglia**, dal round 3 al round 5 di battaglia
+`[CANONE — DM 2026-12-23, card «i gradini della scarpa rallentano anche la barella»]`. Sono anche 27 round di
+acido (Scena 6, «Il conto del Re»): chi
 lo cura lungo la strada lo dice al DM round per round. Si torna al libretto: round 3 e 4 del Giorno 3.
 
 <!-- storico -->
@@ -2747,21 +3023,52 @@ lo cura lungo la strada lo dice al DM round per round. Si torna al libretto: rou
 lo dava come sorpresa, e chiudeva la scena con «morale −4 per 24 ore» e «resa
 immediata» se il Re moriva. Il DM ha deciso il 2026-10-22 che il Re sale sul
 cancello al corno, e il soffio lo prende lui; il morale è quello del libretto.
-Se il Re muore qui, vale `ARC08-10` §2.*
+Se il Re muore qui, vale `ARC08-10` §2. Fino al 2026-12-24 il Re era già sulla
+piattaforma al corno, senza dire da dove ci arrivava; il DM ha deciso il
+2026-12-23 da dove comanda e che ci va a piedi. Il box del cancello diceva
+«al primo colpo d'ariete», poi «al terzo» coi due round del Re contati sui
+colpi: ma l'ariete colpisce una volta per round di battaglia, cioè ogni dieci
+round di griglia. Adesso il Re parte due round di griglia prima della caduta,
+all'annuncio del DM, e il box non conta i colpi. Con due round di ritardo il
+testo lo teneva al riparo nella scala: era già sulla terrazza, nel cono.*
 <!-- /storico -->
 
 #### I round 3 e 4
 
 Il libretto riprende senza la carta. Il morale ha il **−2** del Re a terra
-`[CANONE — DM 2026-11-04, P16, il morale]`. Alla fine del round 4 suona il corno della ritirata
+`[CANONE — DM 2026-11-04, P16, il morale]`, se è a terra. Alla fine del round 4 suona il corno della ritirata
 (la carta «La ritirata»). Si contano i **reparti vivi**: è la riga
 «Posizioni tenute» (`ARC08-19` §4: tre quarti o più pieno, da un terzo a tre
 quarti parziale, meno di un terzo fallito).
 
-**Sviluppi.** I bastioni nord coprono la ritirata dall'alto; i settori
+**Sviluppi.** I bastioni nord coprono la ritirata dall'alto. Chi è sul
+camminamento laterale può entrarci da una porta di ferro alla base (2A AC28 e
+CN28), cinque a round in fila; l'ultimo la sbarra, perché da aperta porta al
+cortile interno scavalcando la Porta Interna. Gli altri settori
 scendono per le scale della scarpa, l'ultimo a passare la Porta Interna è
 chi tiene il Cancello. La Porta Interna regge pochi minuti: l'orda la sfonda
 al round 4 della Scena 7.
+
+### Scalare lo scontro
+
+- **I nemici non cambiano** col numero dei pregen: Fauci e il cavaliere
+  restano due, e il conto del Re è fisso. Cambia chi può aiutarlo.
+- **Tre pregen, o un pregen assente**: il settore senza eroe lo tiene un
+  capitano, come nella Scena 2. Sulla griglia il posto di chi manca resta
+  vuoto, e con lui se ne va una strada:
+  - *senza Borin* nessuno spinge il Re fuori dal cono, e davanti alla lancia
+    resta Yrsa, se c'è;
+  - *senza Harbek* la *protezione dall'energia* c'è solo se Dana l'ha messa sul
+    Re prima della scena; Ragnhild ha *resistere all'energia*;
+  - *senza Dara* sul drago tirano le baliste, Harbek e Ragnhild;
+  - *senza Nala* il drago non perde il round dietro all'illusione;
+  - *senza Ragnhild* i 50 danni non arrivano quasi mai (la tabella sotto Dara).
+- **Cinque giocatori**: il quinto ha la riserva, come nella Scena 2, e tira
+  per i suoi reparti nel round 2 di battaglia, mentre gli eroi sono al
+  cancello. Se invece gioca un quinto pregen, il suo posto è nella tabella
+  «Dove sta chi».
+- **Il tavolo è in ritardo**: i round 3 e 4 si contano senza tirare, col morale
+  e la ritirata (§0, «I tempi della serata»).
 
 ### SCENA 7 — La ritirata, sulla H3-1
 
@@ -2790,23 +3097,31 @@ sono quelli della mappa, sei secondi: 18 round di fila indiana contati da
 quando la statua è aperta. La tabella delle fasi conta questi, i round della
 colonna: la fase 1 comincia quando la statua si apre. L'orda arriva coi suoi
 tempi, contati dall'inizio della scena: dal round 2 dalle due scale della scarpa, est e ovest; dal round
-4 dalla Porta Interna, che a quel punto è sfondata (90 pf).
+4 dalla Porta Interna, che a quel punto è sfondata (90 pf); più tardi dalle
+due torrette, a ovest e a est, quando cedono (sotto, «Le torrette»).
 
-**Aprire il tunnel.** La statua si sposta con Forza **CD 20** (Borin) o con
+**Aprire il tunnel.** Si può provare a spostare la statua dal colpo al Re
+(Scena 6) in poi: quando comincia questa scena, si può già
+`[CANONE — DM 2026-12-24, card «Quando si sposta?», la statua]`.
+La statua si sposta con Forza **CD 20** (Borin) o con
 Conoscenze (storia) o *sapere bardico* **CD 15** (Nala, +10: sa dove
 spingere). Ci prova chi è lì; ogni tentativo è un round, e finché la statua
 è chiusa non passa nessuno. Le lanterne della Sessione 1 bruciano alla base,
 e Nala ha **+2**: qualcuno ha già toccato la pietra giusta, mille volte
 `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
+Se la prova riesce, la statua scorre a ovest: Borin e Nala, che stanno dove
+va a finire, si fanno di lato, e Nala continua a instradare i nani. Dara tira dalla base della
+statua: quando la statua si muove scende, e resta in AK05 senza il vantaggio
+di quota `[CANONE — DM 2026-12-24, card «Dara, che ci sta sopra?»]`.
 
 **Le tre fasi**, sei round l'una. All'inizio di ogni fase ogni pregen sceglie
 una via da tenere, o resta col Re.
 
 | Fase | Cosa arriva | Le vie da tenere |
 |---|---|---|
-| **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dal round 4, ~120 dalla Porta Interna | la scala est, la scala ovest, l'arco sud della Porta Interna |
+| **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dalla Porta Interna, sfondata al round 4, gli ~80 della coda (dal round 7: la domanda al DM è nella H3-1); ~20 per lato contro le torrette | la scala est, la scala ovest, l'arco sud della Porta Interna |
 | **2** (round 7-12) | gli stessi, di più | le stesse tre |
-| **3** (round 13-18) | tutti, contro la bocca del tunnel | una sola: il chokepoint (AE05 sulla H3-1); gli altri dentro con la colonna |
+| **3** (round 13-18) | tutti, contro la bocca del tunnel | il chokepoint (AJ05 sulla H3-1), più un lato per ogni torretta caduta (sotto); gli altri dentro con la colonna |
 
 **Come si tiene una via** `[CANONE — DM 2026-10-22]`. Una prova
 per fase per ogni via tenuta da un pregen: d20 + il suo bonus Combattere
@@ -2823,13 +3138,74 @@ alla fine della scena. Dana ha il suo ultimo
 con 20 pf `[CANONE — DM 2026-10-19: arriva al Cuore con 20 pf e un muro
 di pietra]`. Se lo lancia qui, al Cuore non ce l'ha più: il DM lo dice prima.
 
+**I nani ai posti** `[CANONE — DM 2026-12-23: la mappa H3-1 e i due
+balestrieri per torretta, «due come in mappa va bene, questa mappa è perfetta
+con tutte le modifiche fatte»]`. Sono tutti dei 90 della colonna<!-- apparato -->
+`[INFERRED — La provenienza è quella dell'ultima colonna?; base: i segnalini della H3-1 fanno 90, e la Scena 8 ha 60 veterani, 20 balestrieri e dieci di scorta]`<!-- /apparato -->.
+
+| Dove (H3-1) | Quanti | Da dove vengono |
+|---|---|---|
+| torretta ovest (D27, F27) e torretta est (BO27, BQ27) | 2 balestrieri ciascuna | dai 20 balestrieri |
+| camminamenti laterali, davanti alle torrette (D24, F24; BO24, BQ24) | 2 soldati per lato | dai 60 veterani |
+| muro della Porta Interna (riga 25, intorno a R e a BA) | 4 balestrieri per lato, che tirano sulle rampe fino al round 4 e poi scendono | dai 20 balestrieri |
+| archi ovest, est e sud | 9, 9 e 20 | dai 60 veterani |
+| nucleo, attorno alla barella | 36 | gli altri 8 balestrieri, gli altri 18 veterani, i dieci della scorta (Scena 8) |
+
+**Le torrette.** Dalle rampe della cinta gli orchi salgono anche lì. La porta
+bassa e quella alta sono di legno rinforzato di ferro. La bassa è sbarrata da
+dentro; l'alta ha la sbarra solo sul lato dei nani, che chi sale alza, e non
+ferma gli orchi
+`[CANONE — DM 2026-12-23, card «porte delle torrette»]`; il camminamento
+davanti alla bassa è tagliato, e il ponticello non c'è più. Restano di ferro
+le porticine dei bastioni nord (E11 e BP11). I round qui si contano
+dall'inizio della scena, come quelli dell'orda: aperta la statua al round 1 o
+2, l'ultimo della colonna entra al 19 o al 20.
+
+| Chi c'è nella torretta | Quando gli orchi arrivano nel cortile da quel lato |
+|---|---|
+| nessuno | al round **14** |
+| 1 balestriere | **1d6+14** |
+| 2 balestrieri | **1d8+17**, di solito il 22 |
+
+Il DM tira una volta per torretta, di nascosto. Con due balestrieri per parte
+almeno una cede entro il 19 circa 4 volte su 10, entro il 20 circa 6: **i lati reggono
+di sicuro solo se qualcuno ci va**
+`[INFERRED — Il round d'arrivo si tira così, o si usa il 22 fisso?; base: SRD 3.5 per la porta (durezza 5, 20 pf), un orco in furia per volta sulla chiocciola contro nani da CA 17 e 24 pf (ARC08-01), sei round di scale e quattro di camminamento; i nani non feriscono l'orco. Senza furia la mediana è 27]`.
+
+**Un lato caduto è una via in più.** Dal round d'arrivo gli orchi corrono sul
+camminamento e scendono dalla salita interna di quel lato (Z23-AH23 a ovest,
+AM23-AU23 a est). Valgono le regole di «Come si tiene una via», con la CD
+della fase: vuota costa **1d4 nani a round**, chiusa niente. Un pregen può
+tenere il lato anche prima, nella torretta o sul camminamento: finché
+la prova gli riesce gli orchi non arrivano. Se fallisce paga il prezzo della
+via, e quel lato cade al round tirato<!-- apparato -->
+`[INFERRED — Il lato della torretta caduta conta come una via, anche nella fase 3?; base: «Come si tiene una via», DM 2026-10-22; la fase 3 aveva solo il chokepoint, e gli orchi delle torrette arrivano lì]`<!-- /apparato -->.
+
+**Richiamarli, e quando.** Dalla torretta al cortile ci vogliono **4 o 5
+round**: porticina, camminamento, salita interna. Per entrare con gli ultimi
+vanno chiamati **entro il round 14**. Chi li chiama lascia il lato vuoto: gli
+orchi arrivano quattro round dopo che la torretta si è svuotata, e mai prima del 14: chiamando al 14, arrivano al 18. Chi non li chiama tiene il lato, e perde
+i quattro che ci sono, due balestrieri e due soldati: il tunnel si chiude
+senza di loro, e nel Registro contano fra i caduti. Vale anche per un pregen,
+che però sceglie da solo<!-- apparato -->
+`[INFERRED — Chi non è richiamato in tempo resta indietro?; proposta per il DM; base: 44 quadretti di camminamento e scale a 12 per round, più l'uscita dalla torretta]`<!-- /apparato -->.
+
+Dalla feritoia un balestriere risponde a chi lo chiama: *«Ancora uno. Questo sale piano.»*
+
+**L'acido a est.** Una strisciata di 30 × 1,5 m parte dalla pozza in BA17,
+attraversa la tettoia e rompe la merlatura della cinta est (BR23). Chi la
+attraversa prende **1d6** a round; evapora in una decina di minuti. Taglia il
+camminamento fra la torretta est e la porticina BP11: di lì, verso il
+bastione, si passa solo nell'acido
+`[CANONE — DM 2026-12-23, mappa H3-1 approvata]`.
+
 **Gli esiti** (MAPPA H3-1, stato E): tutti e 90 salvi (Re salvo); 80-89 (dieci
 lasciati alla retroguardia); meno di 80, e il rischio che la colonna si
 spezzi. Si scrivono nel Registro (`ARC08-03`) e passano alla 3A
 `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
 
 **Il Re, sulla barella**, porta ancora l'armatura: l'acido gli toglie 2d6 a
-round, e chi gli sta accanto (Harbek in AG10, o Dana) lo tiene sopra lo zero
+round, e chi gli sta accanto (Harbek in AK10, o Dana) lo tiene sopra lo zero
 con le cure (Scena 6, «Il conto del Re»). È cosciente: parla poco, dà ordini
 se glieli chiedono, non si alza. Nel tunnel, appena la statua è chiusa, gli
 slacciano l'armatura (1d4+1 minuti, mentre la colonna cammina): l'acido si
@@ -2884,8 +3260,8 @@ minuti.
 > dice niente, perché nessuno vuole essere il primo a dire che c'è troppo
 > silenzio.*
 
-Il box sostituisce quello della prima stesura, che finiva con «Non siete
-soli»: lo dicono i dadi, non il DM.
+<!-- storico -->Il box sostituisce quello della prima stesura, che finiva con «Non siete
+soli»: lo dicono i dadi, non il DM.<!-- /storico -->
 
 **Comparse**
 
@@ -2901,13 +3277,13 @@ barella. I dieci sono i due portatori, le Guardie Reali vive dopo il soffio
 feriti che camminano fino a fare dieci. Stanno dentro il cerchio dei
 balestrieri, accanto al Re e a Dana, e non tengono un lato dell'anello. I due
 fabbri del livello −1 sono fuori dal conto `[CANONE — DM 2026-12-23]` (Scena 7,
-«Chi c'è nei 90») e camminano con loro
-`[INFERRED — I dieci della colonna che non stanno nell'anello sono la scorta della barella (portatori, Guardie Reali vive, Cantitrici, feriti)?; base: la MAPPA 3Z schiera 60 veterani e 20 balestrieri (Hammerfist-L3-REVISED, Scena 2F), la H3-1 fa partire 90 nani, e la Scena 7 dà due portatori della Guardia Reale]`.
+«Chi c'è nei 90») e camminano con loro<!-- apparato -->
+`[INFERRED — I dieci della colonna che non stanno nell'anello sono la scorta della barella (portatori, Guardie Reali vive, Cantitrici, feriti)?; base: la MAPPA 3Z schiera 60 veterani e 20 balestrieri (Hammerfist-L3-REVISED, Scena 2F), la H3-1 fa partire 90 nani, e la Scena 7 dà due portatori della Guardia Reale]`<!-- /apparato -->.
 Se portatori, Guardie Reali e Cantitrici sono più di dieci, i feriti non ci
 sono, e chi è di troppo entra nell'anello al posto di un veterano: le
 Guardie Reali prima, le Cantitrici restano accanto al Re. La colonna resta di
-90 al più, e il veterano che cede il posto non c'è
-`[INFERRED — Chi è di troppo nella scorta prende il posto di un veterano, e il totale resta 90?; base: i 90 come massimo della colonna (Scena 7) e l'anello di 60 della 3Z; le Cantitrici danno il Coro accanto al Re]`.
+90 al più, e il veterano che cede il posto non c'è<!-- apparato -->
+`[INFERRED — Chi è di troppo nella scorta prende il posto di un veterano, e il totale resta 90?; base: i 90 come massimo della colonna (Scena 7) e l'anello di 60 della 3Z; le Cantitrici danno il Coro accanto al Re]`<!-- /apparato -->.
 
 **Dove sta chi** (MAPPA 3Z, 33 × 33 a 1,5 m). Se dalla Scena 7 ne arrivano
 meno di 90, mancano prima i feriti della scorta, poi i balestrieri, poi i
@@ -2949,7 +3325,7 @@ Giorno 3 del DEF-2 sotto il tetto?»]`.
 
 | Round | Cosa succede | Il tiro |
 |---|---|---|
-| **1 · La diversione** | i 7 hobgoblin caricano urlando dal tunnel nord-ovest (C2-F5); l'anello si gira verso di loro | **Osservare contro il Nascondersi dei bugbear**: il DM tira una volta per i quattro dell'est e una per i quattro dell'ovest (d20 + 17), e ogni pregen tira il suo Osservare, −1 ogni 3 m dalla bocca (da Q19 alla bocca est sono circa 18 m: −6). Chi supera il tiro vede le sagome di quella bocca, e può gridarlo (azione gratuita). Chi ha visto agisce prima dei bugbear al round 2; a chi ha solo sentito il grido i tiri non cambiano, da quando la versione dura è scartata (sotto) |
+| **1 · La diversione** | i 7 hobgoblin caricano urlando dal tunnel nord-ovest (C2-F5); l'anello si gira verso di loro | **Osservare contro il Nascondersi dei bugbear**: il DM tira una volta per i quattro dell'est e una per i quattro dell'ovest (d20 + 17), e ogni pregen tira il suo Osservare, −1 ogni 3 m dalla bocca (da Q19 alla bocca est sono circa 18 m: −6). Chi supera il tiro vede le sagome di quella bocca, e può gridarlo (azione gratuita). Chi ha visto agisce prima dei bugbear al round 2; a chi ha solo sentito il grido i tiri non cambiano<!-- storico -->, da quando la versione dura è scartata (sotto)<!-- /storico --> |
 | **2 · Fuori dalle bocche** | gli 8 bugbear escono insieme: 4 da est verso il Re, 4 da ovest verso i comandanti (i pregen). Dalla bocca all'anello sono 6-9 m, e l'anello è chiuso: in questo round arrivano ai veterani e ne colpiscono uno a testa. Lo studio dei bersagli è finito quando è partita la diversione: l'attacco mortale va portato entro il round 3 | un nano dell'anello a bugbear (sotto, «I nani caduti si contano così»). Chi ha visto le sagome al round 1 agisce prima di loro |
 | **3 · Le lame nel buio** | chi ha un varco libero carica il bersaglio: dall'anello est al Re in Q19 sono 12 m. Chi passa dal quadretto di un veterano (Acrobazia +11 contro CD 25, a metà velocità) fa un doppio movimento, in questo round non colpisce, e colpisce al round 4 | **attacco mortale** sul primo colpo, solo se quel colpo è un furtivo `[SRD: Death Attack]`: Tempra **CD 16** o paralizzato 1d6+2 round. **Furtivo +4d6** su chi è fiancheggiato o colto alla sprovvista: sul Re sempre, su un pregen quando due bugbear lo chiudono ai fianchi (sotto, «L'attacco mortale, in chiaro»). Altrimenti è un colpo normale (+11, 1d8+3). Chi colpisce al round 4 è fuori dai tre round: ha il furtivo, se fiancheggia, e non l'attacco mortale |
 | **4-5 · La mischia nel cerchio** | i bugbear combattono in coppia per fiancheggiare; gli hobgoblin tengono l'anello | gli ordini dei pregen (sotto) |
@@ -2980,9 +3356,9 @@ Per chi ha fallito l'Osservare del round 1, avvisato o no dal grido, vale
 l'SRD `[CANONE — DM 2026-11-25, card «colti alla sprovvista dai bugbear»]`:
 colti alla sprovvista lo si è solo prima del proprio primo turno
 `[SRD: Flat-Footed]`, e al round 3 i pregen hanno già agito due volte.
-Scartato: la versione dura del modulo, dove il pregen non avvisato restava
+<!-- storico -->Scartato: la versione dura del modulo, dove il pregen non avvisato restava
 colto alla sprovvista fino al primo colpo dei bugbear, e la carica del
-round 3 su di lui era furtivo e attacco mortale insieme.
+round 3 su di lui era furtivo e attacco mortale insieme.<!-- /storico -->
 
 **Il Re a 8 pf** `[CANONE — DM 2026-10-22]`. Sulla barella ha CA 13 e da
 prono −4 contro la mischia (Scena 6, «Il conto del Re»): un bugbear che lo
@@ -3018,9 +3394,9 @@ per ogni bugbear vivo che combatte contro l'anello invece che contro un
 pregen o il Re; **1d6** nel round in cui entrano gli orchi dal sud. Il totale va
 nella scheda (§7) e decide l'esito sotto.
 
-**I pregen, con le loro carte** (`ARC08-15`; la prima stesura dava a Nala la
+**I pregen, con le loro carte** (`ARC08-15`<!-- storico -->; la prima stesura dava a Nala la
 *polvere luccicante* e a Harbek la *barriera di lame* per un tunnel: la
-prima non è sulla carta di Nala, la seconda c'è).
+prima non è sulla carta di Nala, la seconda c'è<!-- /storico -->).
 
 - **Borin**: Osservare +2, la più bassa fra Borin, Dara, Harbek e Nala. Il suo posto è davanti
   al Re: la sua Presenza Comandante dà +2 ai TS entro 9 m, e la Tempra contro
@@ -3100,7 +3476,7 @@ ha abbattuto passa al Re il round dopo.
 - ⚠️ **Re vivo, più di 15 caduti**: come la riga sopra, e la 3A comincia
   con quelli che restano (`ARC08-03`);
 - ❌ **Re morto**: prima di permetterlo, il DM legge `ARC08-10` §2 (la vittoria
-  costosa). Il finale perde il discorso della carica, e §5.3 legge «fallito».
+  costosa). Il finale perde il discorso della carica, e `ARC08-10` §5.3 legge «fallito».
 
 Se il Re muore qui, Dana non gli fa da scudo in caverna contro le frecce
 (Sessione 3). L'esito è aperto: i dadi non si fermano a −9, e il DM lo dice
@@ -3181,9 +3557,11 @@ LA MINA            Torre Ovest: fermata □ ceduta □   Torre Est: fermata □ 
                    come: scesi □ murata □ inganno □ reparto della riserva □
                    ceduta di notte, puntelli spezzati o bruciati □
                    rune trascritte □ (da chi: ________)
-IL SOFFIO          Borin: spinto □ davanti alla lancia □ nessuno □   protezione dall'energia □
+IL SOFFIO          Borin: spinto □ (caduto nel cortile □) davanti alla lancia □ nessuno □
+                   protezione dall'energia: messa □   dissolta □   rimessa □
                    Fauci ferito ___ danni   atterrato □   frecce di Dara: ___
-RE THOREK          vivo a 8 pf □   morto □   (dove: ________)
+                   il cavaliere: caduto al round ___ □   la lancia ha preso: ________
+RE THOREK          vivo a 8 pf □   in piedi, ___ pf □   morto □   (dove: ________)
 DANA               al Cuore con 20 pf e il muro di pietra □   senza muro □
 LA RITIRATA        nani salvi ___ su 90
 L'INCROCIO         bugbear caduti ___   nani caduti ___
@@ -3192,16 +3570,17 @@ PREGEN MORTI       ____________________
 
 ### La tabella dei bonus
 
-Come si legge `ARC08-10` §5.2 e §5.3 dalla serata, con `ARC08-19` §4.
+Come si leggono dalla serata `ARC08-10` §5.2 e `ARC08-10` §5.3, con `ARC08-19` §4. Il
+numero accanto a ogni riga dice in quale delle due sta.
 
 | Riga di `ARC08-10` | Pieno | Parziale | Fallito |
 |---|---|---|---|
-| **Breccia contenuta** (§5.2) | nessuna breccia nei Giorni 1 e 2 | una | due o più |
-| **Comandanti logorati** (§5.2) | Gorthak e Grimjaw fuggiti feriti o abbattuti (§0-bis, «Il comandante a 0 pf o meno») | uno dei due (Grimjaw ricacciato dal Re non conta) | nessuno |
-| **Cantitrici protette** (§5.2) | le Mura non cedono il Giorno 2 | cedono al round 4 o 5 | cedono entro il round 3 |
-| **Posizioni tenute** (§5.3) | alla ritirata tre quarti dei reparti vivi o più | da un terzo a tre quarti | meno di un terzo |
-| **Re Thorek stabilizzato** (§5.3) | vivo al Cuore (si legge alla fine della 3A) | | morto |
-| **Evacuazione** (§5.3) | si legge alla fine della 3A; la ritirata le passa i nani salvi | | |
+| **Breccia contenuta** (5.2) | nessuna breccia nei Giorni 1 e 2 | una | due o più |
+| **Comandanti logorati** (5.2) | Gorthak e Grimjaw fuggiti feriti o abbattuti (§0-bis, «Il comandante a 0 pf o meno») | uno dei due (Grimjaw ricacciato dal Re non conta) | nessuno |
+| **Cantitrici protette** (5.2) | le Mura non cedono il Giorno 2 | cedono al round 4 o 5 | cedono entro il round 3 |
+| **Posizioni tenute** (5.3) | alla ritirata tre quarti dei reparti vivi o più | da un terzo a tre quarti | meno di un terzo |
+| **Re Thorek stabilizzato** (5.3) | vivo al Cuore (si legge alla fine della 3A) | | morto |
+| **Evacuazione** (5.3) | si legge alla fine della 3A; la ritirata le passa i nani salvi | | |
 
 Nel modo A le righe di massa sono **parziali**, e contano solo i duelli
 (`ARC08-19` §4).
@@ -3226,17 +3605,17 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono fare una sortita** sul campo dell'orda | il campo è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno (libretto §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
-| **vogliono uccidere Gorthak o Grimjaw** | possono `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`. Sotto metà il comandante fugge (libretto §5); se i dadi lo portano a 0 pf o meno prima della fuga è abbattuto, e la vittoria conta: +2 alla rocca, −3 all'orda (si segna sulla scheda della serata, e per default nell'assedio non tocca i dadi del libretto), la sua carta si toglie subito e non torna nell'assedio; al finale Gorthak manca e Grimjaw torna indebolito (§0-bis, «Il comandante a 0 pf o meno»). Se fugge e un pregen lo insegue oltre il ponte o la rampa, quel pregen entra nell'orda da solo: il DM glielo dice, e lo lascia decidere |
-| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
-| **chiudono il Re al sicuro il Giorno 3** | il Re sale lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e arriva sul cancello al round 3 della sequenza, col soffio già in posizione |
+| **vogliono fare una sortita** sul campo dell'orda | il campo è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno («Libretto» §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
+| **vogliono uccidere Gorthak o Grimjaw** | possono `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`. Sotto metà il comandante fugge («Libretto» §5); se i dadi lo portano a 0 pf o meno prima della fuga è abbattuto, e la vittoria conta: +2 alla rocca, −3 all'orda (si segna sulla scheda della serata, e per default nell'assedio non tocca i dadi del libretto), la sua carta si toglie subito e non torna nell'assedio; al finale Gorthak manca e Grimjaw torna indebolito (§0-bis, «Il comandante a 0 pf o meno»). Se fugge e un pregen lo insegue oltre il ponte o la rampa, quel pregen entra nell'orda da solo: il DM glielo dice, e lo lascia decidere |
+| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano. Lo finisce qualunque colpo a segno se è a 0 pf esatti, un colpo di grazia se è morente; vivo, la rocca lo tiene legato, e stasera non si interroga `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+| **chiudono il Re al sicuro il Giorno 3** | il Re scende al cancello lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e quei round si aggiungono al suo tragitto (Scena 6, «Se i pregen lo trattengono») |
 | **esplorano il tunnel prima della ritirata** o mandano qualcuno a vederlo | il tunnel dietro la statua si apre solo spingendo la statua (Scena 7), e il Re non vuole che si apra prima del Giorno 3: chi lo apre di notte lo apre anche per l'orda. Se insistono e il Re cede, Dara in avanscoperta trova le tracce dei bugbear (Sopravvivenza CD 20 con Seguire Tracce): vale come la divinazione (§0), un'azione preparata a testa al round 1 della Scena 8 |
-| **evacuano i feriti e i civili prima** | i civili sono già al Cuore da prima dell'assedio (libretto §1). I feriti restano: il tunnel non si apre (sopra), e i 90 della ritirata li comprendono già |
+| **evacuano i feriti e i civili prima** | i civili sono già al Cuore da prima dell'assedio; quanti, lo ha deciso il Consiglio della Sessione 1 (`ARC08-DEF-1`, Scena 5). I feriti restano: il tunnel non si apre (sopra), e i 90 della ritirata li comprendono già |
 | **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
 | **combattono il drago sulla piattaforma** dopo il soffio | se è atterrato su un bastione, è la mappa: 337 pf (meno i danni), gli attacchi in mischia di A.5, e se ne va sotto i ~230. Morirebbe solo coi dadi di un altro mondo, e allora vale `ARC08-02`, «Esito della battaglia»: l'orda ha un drago in meno nel finale, a Rethmar |
 | **lasciano il Re e salvano i nani** | si può: il Re ordina di lasciarlo, e lo dice sul serio. Se i pregen obbediscono, il Re muore sulla piattaforma e vale `ARC08-10` §2 |
 | **portano il Re per un'altra via** | una c'è, e al Re non serve: il corridoio della fucina (M7-D), da cui passa anche la ritirata: ci scendono i nani che hanno sbarrato la porta dell'atrio, coi due fabbri anziani `[CANONE — DM 2026-12-23]`. Per portarci la barella bisogna togliere le sbarre a un portone di 6 m con l'orda in cortile, e dietro al Re entrano gli orchi; la statua invece si richiude. Il DM lo dice prima che ci provino `[INFERRED — È il portone dell'atrio a impedire al Re la via del livello −1?; base: la H3-1 lo dà sbarrato dall'interno e largo 6 m, e gli orchi lo sfondano; l'ultimo a entrare chiude la statua (Scena 7)]`. Altre non ce ne sono. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
-| **qualcuno non vuole più giocare il pregen** | passa al capitano (libretto §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
+| **qualcuno non vuole più giocare il pregen** | passa al capitano («Libretto» §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento
 
@@ -3270,9 +3649,9 @@ la storia va avanti.
 | **Le frecce di Dara** | nessuna regola | se una è rimasta, Dara la porta al Cuore |
 | **Lo stendardo di Yrsa** | la Cerimonia delle 100 Asce | lo stendardo dei novanta entra alla Cerimonia con Yrsa `[CANONE — DM 2026-11-15]`, che stasera non muore (Scena 6, «Yrsa»); se è andata a terra, in qualunque scena, lo porta fasciata |
 | **Le rune di Ragnhild** | la Cerimonia delle 100 Asce | se è viva, resta a ricopiare le rune del tempio e incide la Runa dei Custodi Eterni che il re consegna `[CANONE — DM 2026-11-15]`; un muro speso nei tunnel (Scena 8) è il punto dove i nani, dopo, la trovano a lavorare |
-| **Le rune trascritte** (Scena 5) | ARC-09, il Ghostlord | se un pregen le ha copiate, la trascrizione resta a Hammerfist con Ragnhild, se è viva, o al tempio. Se Hella la legge, sa che i leoni spettrali intorno a Zeth sono i soldati di Hammerfist (`Ghostlord.md`, «Al tavolo», «Note per il master»); la Stanza Runica resta la sua scena (Scena 5, «Le rune, e Zeth»; marca INFERRED lì) |
-| **I guastatori ingannati** (Scena 5) | la 3A | sono vivi, e sanno dove sta la giunzione dello Zeth-B con la M7-E, ma non la aprono da soli: la parete è chiusa e per passare serve il picco, o chi li ha ingannati la lascia aperta. Nella 3A entrano con la seconda ondata, al posto di altrettanti: i numeri dell'ondata non cambiano, e l'ogre cerca il pregen che li ha ingannati `[INFERRED — I guastatori ingannati tornano nella seconda ondata della 3A, senza cambiarne i numeri?; base: la seconda ondata è di hobgoblin (ARC08-01, Incontro 3A); la giunzione porta alla via della ritirata e, chiusa, si apre a colpi o con un incantesimo (Scena 5, «Il punto debole di Zeth»; card del coordinatore, 2026-12-16)]` |
-| **I nani del Cuore avvertiti** (Scena 5) | la 3A | chi è arrivato al Cuore per la M7-E e lo ha detto ai nani: tengono una sentinella sulla via della M7-E, e al primo round della terza ondata nessun nano è colto alla sprovvista `[INFERRED — Avvertire il Cuore vale questo nella 3A?; base: la terza ondata è di bugbear (ARC08-01, Incontro 3A), che colpiscono chi è colto alla sprovvista]` |
+| **Le rune trascritte** (Scena 5) | ARC-09, il Ghostlord | se un pregen le ha copiate, la trascrizione resta a Hammerfist con Ragnhild, se è viva, o al tempio. Se Hella la legge, sa che i leoni spettrali intorno a Zeth sono i soldati di Hammerfist (scheda del Ghostlord<!-- apparato --> (`Ghostlord.md`)<!-- /apparato -->, «Al tavolo», «Note per il master»); la Stanza Runica resta la sua scena (Scena 5, «Le rune, e Zeth»<!-- apparato -->; marca INFERRED lì<!-- /apparato -->) |
+| **I guastatori ingannati** (Scena 5) | la 3A | sono vivi, e sanno dove sta la giunzione dello Zeth-B con la M7-E, ma non la aprono da soli: la parete è chiusa e per passare serve il picco, o chi li ha ingannati la lascia aperta. Nella 3A entrano con la seconda ondata, al posto di altrettanti: i numeri dell'ondata non cambiano, e l'ogre cerca il pregen che li ha ingannati<!-- apparato --> `[INFERRED — I guastatori ingannati tornano nella seconda ondata della 3A, senza cambiarne i numeri?; base: la seconda ondata è di hobgoblin (ARC08-01, Incontro 3A); la giunzione porta alla via della ritirata e, chiusa, si apre a colpi o con un incantesimo (Scena 5, «Il punto debole di Zeth»; card del coordinatore, 2026-12-16)]`<!-- /apparato --> |
+| **I nani del Cuore avvertiti** (Scena 5) | la 3A | chi è arrivato al Cuore per la M7-E e lo ha detto ai nani: tengono una sentinella sulla via della M7-E, e al primo round della terza ondata nessun nano è colto alla sprovvista<!-- apparato --> `[INFERRED — Avvertire il Cuore vale questo nella 3A?; base: la terza ondata è di bugbear (ARC08-01, Incontro 3A), che colpiscono chi è colto alla sprovvista]`<!-- /apparato --> |
 | **Il cavaliere** | il finale | se è stato abbattuto dalla sella (Scena 6, le frecce di Dara) ed è vivo, i nani lo prendono, e nel finale lo si interroga (`ARC08-10` §4.2) |
 
 ---
@@ -3308,11 +3687,11 @@ Il tesoro non conta verso il WBL dei Rumbling Stones (`ARC08-13`).
 | Handout | Dove | Quando |
 |---|---|---|
 | **Handout 1-4b** e le carte dei poteri, aggiornate | `ARC08-15` | in apertura |
-| **il libretto**, §6, §8 e §9 | `ARC08-18` | all'alba del Giorno 1 |
+| **il libretto**, i paragrafi 6, 8 e 9 | `ARC08-18` | all'alba del Giorno 1 |
 | **il foglio dei reparti** | `ARC08-18` §14 | all'alba del Giorno 1 |
-| **Handout 7** — la mappa giocatore della fortezza | `ARC08-15` | all'alba del Giorno 1, se il tavolo la vuole per i settori |
+| **Handout 7** — la mappa giocatore della fortezza. Non è un foglio pronto: si prepara prima, dalla MAPPA 2A senza i segreti che la nota elenca | `ARC08-15`, pagina DM in fondo, «HANDOUT 7» | all'alba del Giorno 1, se il tavolo la vuole per i settori |
 
-### Immagini (da `immagini/`, atlante `ARC08-14-ATLANTE-IMMAGINI.md`)
+### Immagini<!-- apparato --> (da `immagini/`, atlante `ARC08-14-ATLANTE-IMMAGINI.md`)<!-- /apparato -->
 
 | Immagine | Momento |
 |---|---|
@@ -3343,49 +3722,53 @@ Fonti nell'ordine del DM: SRD 3.5, poi PF1e, poi il resto. Gli statblocchi
 completi dei PNG sono in `ARC08-02` §1-§2 e nel Bestiario; qui c'è quello che
 si tira stasera, in forma compatta. Se cambiano, cambiano lì.
 
-**A.1 · Gorthak il Trifronte** · `ARC08-02` §1; `Bestiario/villain/Gorthak_il_Trifronte.md` · ettin dell'SRD (10 DV) portato a 15 DV, GS 12: ⚠️ non SRD, perché l'SRD dà all'ettin «Advancement: By character class», ed è un potenziamento dichiarato · gigante Grande, CM · Iniz +6 · scurovisione 18 m, visione crepuscolare · Ascoltare +12, Osservare +12, non può essere fiancheggiato · CA **25**, contatto 11, colto alla sprovvista 23 · pf **202** · Temp +18, Rifl +7, Vol +9 · velocità 9 m · *stella del mattino Grande +1* +21/+16/+11 (2d6+10) e *stella del mattino Grande +1* +21/+16/+11 (2d6+10), a Forza piena e senza penalità per le due armi `[SRD: Ettin, Superior Two-Weapon Fighting]` `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]` · scartato: il «randello Enorme +1» della scheda di prima, col secondo braccio a 2d6+5 (un randello Grande fa 1d8, e un randello Enorme un gigante Grande lo impugna solo a due mani `[SRD: Inappropriately Sized Weapons]`; il 2d6 è il dado della stella del mattino Grande dell'ettin SRD) · giavellotto grande +12 nel primo incremento di 9 m, −2 a ogni incremento in più fino al quinto, a 45 m (1d8+9), un attacco solo, dopo aver lasciato una stella del mattino · Spazio 3 m, Portata 3 m · Allerta, Iniziativa Migliorata, Attacco Poderoso, Incalzare, Spezzare Migliorato, Volontà di Ferro · le tre teste: la sinistra +2 danni al primo colpo a segno del round; la centrale, una volta, rinuncia a un attacco per dare +2 morale a un'unità; la destra dà Iniziativa Migliorata. **All'ariete**, che reggono i troll: 3d10+20 al cancello (durezza 20). **Sotto 101**: un round in Furia (+4 For: +23, 2d6+12 l'una; CA 23), poi fugge `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]`.
+**A.1 · Gorthak il Trifronte** · `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Gorthak_il_Trifronte.md`<!-- /apparato --> · ettin dell'SRD (10 DV) portato a 15 DV, GS 12: ⚠️ non SRD, perché l'SRD dà all'ettin «Advancement: By character class», ed è un potenziamento dichiarato · gigante Grande, CM · Iniz +6 · scurovisione 18 m, visione crepuscolare · Ascoltare +12, Osservare +12, non può essere fiancheggiato · CA **25**, contatto 11, colto alla sprovvista 23 · pf **202** · Temp +18, Rifl +7, Vol +9 · velocità 9 m · *stella del mattino Grande +1* +21/+16/+11 (2d6+10) e *stella del mattino Grande +1* +21/+16/+11 (2d6+10), a Forza piena e senza penalità per le due armi `[SRD: Ettin, Superior Two-Weapon Fighting]` `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`<!-- storico --> · scartato: il «randello Enorme +1» della scheda di prima, col secondo braccio a 2d6+5 (un randello Grande fa 1d8, e un randello Enorme un gigante Grande lo impugna solo a due mani `[SRD: Inappropriately Sized Weapons]`; il 2d6 è il dado della stella del mattino Grande dell'ettin SRD)<!-- /storico --> · giavellotto grande +12 nel primo incremento di 9 m, −2 a ogni incremento in più fino al quinto, a 45 m (1d8+9), un attacco solo, dopo aver lasciato una stella del mattino · Spazio 3 m, Portata 3 m · Allerta, Iniziativa Migliorata, Attacco Poderoso, Incalzare, Spezzare Migliorato, Volontà di Ferro · le tre teste: la sinistra +2 danni al primo colpo a segno del round; la centrale, una volta, rinuncia a un attacco per dare +2 morale a un'unità; la destra dà Iniziativa Migliorata. **All'ariete**, che reggono i troll: 3d10+20 al cancello (durezza 20). **Sotto 101**: un round in Furia (+4 For: +23, 2d6+12 l'una; CA 23), poi fugge `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]`.
 
+<!-- storico -->
 **A.1-bis · Gorthak Avanzato, scartato** `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]` (non si adotta: §0-bis) · base: archetipo semplice Avanzato di PF1e, regole rapide: +2 a tutti i tiri e ai danni, +4 alla CA, +2 pf per DV; ⚠️ non SRD 3.5 · la scheda di A.1 con l'archetipo · GS **13** · Iniz +8 · CA **28**, contatto 12, colto alla sprovvista 25, ricostruita con la regola intera (+4 a tutte le caratteristiche, +2 armatura naturale) sulla *corazza di piastre +1* della scheda, che tiene la Des a +3; le regole rapide, «+4 alla CA», darebbero 29 / 15 / 27 · pf **232** (202 + 2 × 15 DV) · Temp +20, Rifl +9, Vol +11 · *stella del mattino Grande +1* +23/+18/+13 (2d6+12) e *stella del mattino Grande +1* +23/+18/+13 (2d6+12, a Forza piena come in A.1); giavellotto +14 (1d8+11) · all'ariete come in A.1 · **sotto 116**: un round in Furia (+25, 2d6+14 l'una; CA 26), poi fugge. Coi due troll di A.2: **EL 13,5** (era 12,6; conto derivato dalla DMG 3.5, 2 log2 della somma di 2^(GS/2)).
 Benchmark: PF T1-1 riga 13: CA 28 contro 28 (pari) / pf 232 contro 180 (sopra) / attacco +23 contro +22 (pari): GS 13 regge.
 Boost log: 2026-11-25 — archetipo semplice Avanzato di PF1e — GS 12 → 13 — scartato: con le regole del ponte (niente carica, il round in Furia, la Sfida dal round in cui Yrsa esce, l'iniziativa tirata, le due stelle del mattino a Forza piena) Borin e poi Yrsa vanno a terra 94 volte su cento contro Gorthak Avanzato, e 70 contro quello di oggi (prove del sesto giro in `plans/esperimenti/scontri-epici-pregen-2026-11-25/`). Non va nel Bestiario.
+<!-- /storico -->
 
-**A.2 · Troll dell'ariete** (×2) `[CANONE — DM 2026-11-05, P16, i troll dell'ariete]` · SRD 3.5, *troll* portato a **10 DV** (⚠️ non SRD: l'SRD dà al troll «Advancement: By character class»; potenziamento dichiarato, Boost log sotto) · GS **6** · gigante Grande, CM · Iniz +2 · scurovisione 27 m, visione crepuscolare, fiuto · Ascoltare +7, Osservare +8 · CA **16**, contatto 11, colto alla sprovvista 14 · pf **105** (10d8+60) · rigenerazione 5 (il fuoco e l'acido fanno danni normali) · Temp +13, Rifl +5, Vol +4 · velocità 9 m · BAB +7, Lotta +18 · For 24 (+1 all'8° DV) Des 14 Cos 23 Int 6 Sag 9 Car 6 · 2 artigli +13 (1d6+7) e morso +8 (1d6+3); **sbranare** 2d6+10 se colpisce con tutti e due gli artigli · Spazio 3 m, Portata 3 m · Allerta, Volontà di Ferro, Seguire Tracce, Attacco Poderoso (il talento del 9° DV). Gorthak coi due troll: **EL** circa 13 (due GS 6 valgono un GS 8).
+**A.2 · Troll dell'ariete** (×2) `[CANONE — DM 2026-11-05, P16, i troll dell'ariete]` · SRD 3.5, *troll* portato a **10 DV** (⚠️ non SRD: l'SRD dà al troll «Advancement: By character class»; potenziamento dichiarato<!-- apparato -->, Boost log sotto<!-- /apparato -->) · GS **6** · gigante Grande, CM · Iniz +2 · scurovisione 27 m, visione crepuscolare, fiuto · Ascoltare +7, Osservare +8 · CA **16**, contatto 11, colto alla sprovvista 14 · pf **105** (10d8+60) · rigenerazione 5 (il fuoco e l'acido fanno danni normali) · Temp +13, Rifl +5, Vol +4 · velocità 9 m · BAB +7, Lotta +18 · For 24 (+1 all'8° DV) Des 14 Cos 23 Int 6 Sag 9 Car 6 · 2 artigli +13 (1d6+7) e morso +8 (1d6+3); **sbranare** 2d6+10 se colpisce con tutti e due gli artigli · Spazio 3 m, Portata 3 m · Allerta, Volontà di Ferro, Seguire Tracce, Attacco Poderoso (il talento del 9° DV). Gorthak coi due troll: **EL** circa 13 (due GS 6 valgono un GS 8).
+<!-- apparato -->
 Boost log: 2026-11-05 — troll dell'SRD da 6 a 10 DV, fuori dall'avanzamento dell'SRD — GS 5 → 6 — scelta del DM (P16, i troll dell'ariete), dichiarata qui il 2026-11-25. La strada legale con lo stesso GS è il troll dell'SRD con un livello di barbaro (classe associata, +1 GS): circa 75 pf, artigli +10 (1d6+6), Ira una volta al giorno. È più debole del troll a 10 DV (105 pf, artigli +13), e le prove simulate valgono col troll a 10 DV. Il DM ha tenuto i 10 DV `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`; scartato: il troll con un livello di barbaro.
+<!-- /apparato -->
 
 <!-- storico -->
 *Prima del 2026-11-05: troll comuni dell'SRD, 6 DV, GS 5, pf 63, artigli +9 (1d6+6), morso +4, sbranare 2d6+9, Temp +11 Rifl +4 Vol +3, Ascoltare +5 Osservare +6.*
 <!-- /storico -->
 
-**A.3 · Grimjaw** · `ARC08-02` §1; `Bestiario/villain/Generale_Grimjaw.md` · orog Guerriero 11 / Signore della Guerra 3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`, ⚠️ non SRD (orog, classe di prestigio e Robustezza Migliorata [Private source]) · GS 15 · Iniz +4 · scurovisione 18 m · Ascoltare −1, Osservare −1 · CA **27** (anello di protezione +1), contatto 11, colto alla sprovvista 27 · pf **122** (14d10+45) · resistenza al fuoco 10 (l'armatura demoniaca, `ARC08-01`) · Temp +14, Rifl +6, Vol +7 · velocità 6 m · *spada bastarda demoniaca +1* +24/+19/+14 (1d10+10, 17-20, +1d6 fuoco sul critico); *arco lungo composito +1* +15/+10/+5 (1d8+7) · **Furia Comandante** 1/giorno, 8 round: +4 For e Cos (+26/+21/+16, 1d10+12; +28 pf, 150 in tutto, che non spostano la soglia), alleati entro 6 m +2 a colpire e danni · **Presenza intimidatoria**: entro 9 m −2 a colpire, Volontà **CD 19** nega · **Tattico Superiore**: azione gratuita, +2 a un tipo di tiro agli alleati entro 18 m per un round · 2 pozioni di *cura ferite gravi* · **sotto 61 ripiega** dietro la guardia e beve, **sotto 30** o se cade Fauci si ritira del tutto `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`.
+**A.3 · Grimjaw** · `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Generale_Grimjaw.md`<!-- /apparato --> · orog Guerriero 11 / Signore della Guerra 3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`, ⚠️ non SRD (orog, classe di prestigio e Robustezza Migliorata [Private source]) · GS 15 · Iniz +4 · scurovisione 18 m · Ascoltare −1, Osservare −1 · CA **27** (anello di protezione +1), contatto 11, colto alla sprovvista 27 · pf **122** (14d10+45) · resistenza al fuoco 10 (l'armatura demoniaca, `ARC08-01`) · Temp +14, Rifl +6, Vol +7 · velocità 6 m · *spada bastarda demoniaca +1* +24/+19/+14 (1d10+10, 17-20, +1d6 fuoco sul critico); *arco lungo composito +1* +15/+10/+5 (1d8+7) · **Furia Comandante** 1/giorno, 8 round: +4 For e Cos (+26/+21/+16, 1d10+12; +28 pf, 150 in tutto, che non spostano la soglia), alleati entro 6 m +2 a colpire e danni · **Presenza intimidatoria**: entro 9 m −2 a colpire, Volontà **CD 19** nega · **Tattico Superiore**: azione gratuita, +2 a un tipo di tiro agli alleati entro 18 m per un round · 2 pozioni di *cura ferite gravi* · **sotto 61 ripiega** dietro la guardia e beve, **sotto 30** o se cade Fauci si ritira del tutto `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`.
 <!-- Domande aperte al DM (2026-11-26): i TS del Signore della Guerra (qui Tempra buona, +3/+1/+1 al 3°) e i punti abilità (Ascoltare e Osservare a −1, Intimidire +16) restano da decidere: la classe non è identificata. Base: Bestiario/villain/Generale_Grimjaw.md, «I conti». -->
 <!-- storico -->
 Fino al 2026-11-26: orog Guerriero 10 / Signore della Guerra 3 · GS 14 · Iniz +5 · Ascoltare +13, Osservare +13 · CA 26, contatto 12, colto alla sprovvista 24 · pf 178 · Temp +18, Rifl +8, Vol +10 · spada +22/+17/+12 (1d10+9); in Furia +24/+19/+14 (1d10+11), +26 pf · fugge sotto 89 nell'assedio (libretto §5).
 <!-- /storico -->
 
-**A.4 · Orog della guardia nera** (×4) · `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`, ⚠️ non SRD (orog) · GS 7 · Guerriero 6, Medio, LM · Iniz +4 · scurovisione 18 m · CA **21**, contatto 10, colto alla sprovvista 21 · pf **45** · Temp +7, Rifl +2, Vol +4 · velocità 6 m · *ascia bipenne +1* +14/+9 (1d12+12, ×3); con Attacco Poderoso a −3: +11/+6, 1d12+18 · Incalzare, Incalzare Potenziato · **guardia del corpo**: chi attacca Grimjaw in mischia deve prima superarne uno; immune alla paura finché Grimjaw è vivo. Grimjaw con quattro guardie: **EL** circa 16 (15,6).
+**A.4 · Orog della guardia nera** (×4)<!-- apparato --> · `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`<!-- /apparato -->, ⚠️ non SRD (orog) · GS 7 · Guerriero 6, Medio, LM · Iniz +4 · scurovisione 18 m · CA **21**, contatto 10, colto alla sprovvista 21 · pf **45** · Temp +7, Rifl +2, Vol +4 · velocità 6 m · *ascia bipenne +1* +14/+9 (1d12+12, ×3); con Attacco Poderoso a −3: +11/+6, 1d12+18 · Incalzare, Incalzare Potenziato · **guardia del corpo**: chi attacca Grimjaw in mischia deve prima superarne uno; immune alla paura finché Grimjaw è vivo. Grimjaw con quattro guardie: **EL** circa 16 (15,6).
 
-**A.5 · Fauci di Palude** · `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md` · drago nero Vecchio a 25 DV (potenziamento dichiarato) · GS 16 · Enorme · CA **36**, contatto 10 `[CANONE — DM 2026-12-01, versione A]` (**40** con *armatura magica*, lanciata ore prima e durata 7 ore; lo *scudo* non lo lancia, `ARC08-02` §1; il 36 conta l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2*) · pf **337** · Temp +24, Rifl +19, Vol +22 (*mantello della resistenza +3*) · RD 10/magia, RI **22**, immune all'acido · volare 45 m (scarsa), Fluttuare, Attacco in Volo · **soffio** in linea di 30 m, 16d4 acido, Riflessi **CD 29**, ogni 1d4 round · a terra: **morso** +34 (2d8+10, 19-20), **2 artigli** +31 (2d6+5), **2 ali** +31 (1d8+5), **colpo di coda** +31 (2d6+15); Spazio 4,5 m, Portata 3 m · **soffio a cono** di 18 m, 1/giorno, con un round completo per prepararlo (⚠️ house-rule della scheda: l'SRD dà ai draghi neri solo la linea) · **Presenza terrificante** 90 m, Volontà **CD 25** (⚠️ potenziamento: 72 m nell'SRD per il Vecchio) · *dissolvi magie*, *nube maleodorante*, *immagine speculare* da stregone di 7° · il Giorno 3 sale in quota sotto ~**230** pf; atterra su un bastione se ha preso più di 50 danni nella scena. Porta anche 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida* e 2 pozioni di *cura ferite gravi* (il corredo della card del 21/11, marca qui sopra), ma in questa sessione non le usa: il Giorno 1 vuole che le mura lo vedano, il Giorno 3 la sequenza è il cono e la lancia sul Re, e nella nebbia il Re avrebbe occultamento contro la lancia; la pozione la beve sotto i 150 pf, e qui se ne va prima, sotto ~230 `[CANONE — DM 2026-12-09, card]`.
+**A.5 · Fauci di Palude** · `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Fauci_di_Palude.md`<!-- /apparato --> · drago nero Vecchio a 25 DV (potenziamento dichiarato) · GS 16 · Enorme · CA **36**, contatto 10 `[CANONE — DM 2026-12-01, versione A]` (**40** con *armatura magica*, lanciata ore prima e durata 7 ore; lo *scudo* non lo lancia, `ARC08-02` §1; il 36 conta l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2*) · pf **337** · Temp +24, Rifl +19, Vol +20 (*mantello della resistenza +3*) · RD 10/magia, RI **22**, immune all'acido · volare 45 m (scarsa), Fluttuare, Attacco in Volo · **soffio** in linea di 30 m, 16d4 acido, Riflessi **CD 29**, ogni 1d4 round · a terra: **morso** +34 (2d8+10, 19-20), **2 artigli** +31 (2d6+5), **2 ali** +31 (1d8+5), **colpo di coda** +31 (2d6+15); Spazio 4,5 m, Portata 3 m · **soffio a cono** di 15 m con *Shape Breath* (talento `[Private source — Draconomicon]`), attesa 1d4+1 round dopo il cono e 1d4 dopo la linea (`[CANONE — DM 2026-12-23]`; la riga di 18 m, house rule, è tolta) · **Presenza terrificante** 90 m, Volontà **CD 25** (⚠️ potenziamento: 72 m nell'SRD per il Vecchio) · *dissolvi magie*, *nube maleodorante*, *immagine speculare* da stregone di 7° · il Giorno 3 sale in quota sotto ~**230** pf; atterra su un bastione se ha preso più di 50 danni nella scena. Porta anche 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida* e 2 pozioni di *cura ferite gravi*<!-- apparato --> (il corredo della card del 21/11, marca qui sopra)<!-- /apparato -->, ma in questa sessione non le usa: il Giorno 1 vuole che le mura lo vedano, il Giorno 3 la sequenza è il cono e la lancia sul Re, e nella nebbia il Re avrebbe occultamento contro la lancia; la pozione la beve sotto i 150 pf, e qui se ne va prima, sotto ~230 `[CANONE — DM 2026-12-09, card]`.
 
-Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *armatura magica* / col corredo normale / senza il corredo (ring e amuleto tolti). «20» vuol dire solo il 20 naturale.
+Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie anche il *mantello della resistenza* (−3 a tutti i TS). La CA si legge così: con *armatura magica* / col corredo normale / senza il corredo (ring e amuleto tolti). «20» vuol dire solo il 20 naturale.
 
 | | con *armatura magica* (40) | col corredo (36) | senza il corredo (32) |
 |---|---|---|---|
 | CA | 40 | 36 | 32 |
 | contatto | 10 | 10 | 8 |
-| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara nella Scena 2 (arco +20 a 45 m), tiro minimo | 20 | 16 | 12 |
-| Dara nella Scena 6 (arco +19 a 80 m), tiro minimo | 20 | 17 | 13 |
+| Tempra · Riflessi · Volontà | +24 · +19 · +20 | +24 · +19 · +20 | +21 · +16 · +17 |
+| Dara nella Scena 2 (arco +21 a 45 m), tiro minimo | 19 | 15 | 11 |
+| Dara nella Scena 6 (arco +21 a circa 40 m), tiro minimo | 19 | 15 | 11 |
 | baliste (+8 a 45 m), tiro minimo | 20 | 20 | 20 |
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
-**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 6 / Guardia Nera 4 · GS 10 · CA **23**, pf **95** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +16/+11 (1d8+7, ×3; in carica in sella danni tripli con Carica Devastante) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola.
+**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
 
-**A.7 · Bugbear assassino** (×8) · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md` · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
+**A.7 · Bugbear assassino** (×8)<!-- apparato --> · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`<!-- /apparato --> · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 
-**A.8 · Hobgoblin della diversione** (×7: il sergente e sei) · `Bestiario/mostri/hobgoblin-sergente-cr5.md` (il sergente: CA 21, 37 pf, *spada lunga perfetta* +9, 1d8+4, +1 morale agli hobgoblin entro 3 m) e `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` (i sei: GS 5, CA 19, pf **43**, *spada lunga perfetta* +10/+5, 1d8+2) · combattono fino alla morte.
+**A.8 · Hobgoblin della diversione** (×7: il sergente e sei) · <!-- apparato -->`Bestiario/mostri/hobgoblin-sergente-cr5.md`: <!-- /apparato -->il sergente (CA 21, 37 pf, *spada lunga perfetta* +9, 1d8+4, +1 morale agli hobgoblin entro 3 m) e<!-- apparato -->, `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md`,<!-- /apparato --> i sei (GS 5, CA 19, pf **43**, *spada lunga perfetta* +10/+5, 1d8+2) · combattono fino alla morte.
 
-**A.9 · Gli orchi inseguitori** (30, se arrivano) · `Bestiario/mostri/orco-berserk-barbaro2-cr2.md` · GS 2 · CA 15 · pf **23** · grande ascia +7 (1d12+6, ×3) · Ira 1/giorno: CA 13, pf 27, +9 (1d12+9). <!-- storico -->fino al 2026-11-20 CA 13, pf 27, grande ascia +9 (1d12+9): i numeri in ira dell'export PCGen<!-- /storico -->
+**A.9 · Gli orchi inseguitori** (30, se arrivano)<!-- apparato --> · `Bestiario/mostri/orco-berserk-barbaro2-cr2.md`<!-- /apparato --> · GS 2 · CA 15 · pf **23** · grande ascia +7 (1d12+6, ×3) · Ira 1/giorno: CA 13, pf 27, +9 (1d12+9). <!-- storico -->fino al 2026-11-20 CA 13, pf 27, grande ascia +9 (1d12+9): i numeri in ira dell'export PCGen<!-- /storico -->
 
 **A.10 · Gli alleati, in una riga.** **Re Thorek**: CA 30, 196 pf, Riflessi **+8**, Tempra +17, martello +25/+20/+15/+10 (1d8+11, 19-20/×3); Presenza Regale (+3 a colpire e danni ai nani entro 18 m); Chiamata alle Armi 3/giorno (+5 a colpire e ai TS contro la paura entro 60 m, 5 round); *comando* 3/giorno dalla Corona. **La Madre Superiora**: CA 29, 142 pf; *guarigione* ×2, *muro di pietra*, *barriera di lame*, *terremoto*; Canto di Battaglia (+2 entro 18 m per 10 round). **Le Cantitrici** (×5): CA 20, 98 pf; Ispirare Coraggio +2; il Coro della Montagna con tre voci.
 
@@ -3403,9 +3786,8 @@ in `ARC08-15`.
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |
 
-Ragnhild e Yrsa: la fonte è una sola, `ARC08-02` §3. Le loro schede da
-tavolo e le carte dei poteri in `ARC08-15` non ci sono ancora, e il DM che le
-offre ai giocatori stampa gli statblocchi di `ARC08-02` §3.
+Ragnhild e Yrsa: gli statblocchi sono in `ARC08-02` §3, le carte dei poteri
+in `ARC08-15`. Il DM che le offre ai giocatori stampa entrambi.
 
 ### A.12 · I guastatori delle gallerie (Scena 5)
 
@@ -3414,10 +3796,10 @@ schede, e dove le schede non li danno restano alle schede.
 
 | Chi | Quanti | Scheda | GS | CA | pf | Cosa conta stanotte |
 |---|---|---|---|---|---|---|
-| **ogre Frantumapietra** | 1 per torre | `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md` | 9 | 18 (16 in ira) | 80 (100 in ira) | randello enorme +15/+10 (2d8+10), in ira +17/+12 (2d8+13); Colpo Terrificante; scurovisione 18 m; Ascoltare +8; Grande: riempie la galleria da due quadretti senza spremersi, si spreme nei pozzi da uno (−4 a colpire e alla CA, SRD) |
-| **hobgoblin guastatore** | 3 alla Ovest, 2 alla Est: il terzo della Est l'ha ustionato la runa, ed è fuori (Scena 5, «La runa»); con cinque o sei pregen, Scena 5, «Scalare lo scontro» | `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md` | 3 | 19 | 26 | spada lunga +7 (1d8+2), arco +5; scavano coi picconi; scurovisione 18 m (SRD, hobgoblin); Ascoltare +2, Osservare +2, Percepire Intenzioni −1 |
+| **ogre Frantumapietra** | 1 per torre | ogre barbaro di 6°<!-- apparato -->, `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`<!-- /apparato --> | 9 | 18 (16 in ira) | 80 (100 in ira) | randello enorme +15/+10 (2d8+10), in ira +17/+12 (2d8+13); Colpo Terrificante; scurovisione 18 m; Ascoltare +8; Grande: riempie la galleria da due quadretti senza spremersi, si spreme nei pozzi da uno (−4 a colpire e alla CA, SRD) |
+| **hobgoblin guastatore** | 3 alla Ovest, 2 alla Est: il terzo della Est l'ha ustionato la runa, ed è fuori (Scena 5, «La runa»); con cinque o sei pregen, Scena 5, «Scalare lo scontro» | hobgoblin combattente di 4°<!-- apparato -->, `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md`<!-- /apparato --> | 3 | 19 | 26 | spada lunga +7 (1d8+2), arco +5; scavano coi picconi; scurovisione 18 m (SRD, hobgoblin); Ascoltare +2, Osservare +2, Percepire Intenzioni −1 |
 | **guastatore di guardia allo Zeth-B** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava. Due insieme: EL 5 |
-| **hobgoblin sergente** | 1, sotto la Torre Est | `Bestiario/mostri/hobgoblin-sergente-cr5.md` | 5 | 21 | 37 | spada lunga +9 (1d8+4); Ascoltare +3, Osservare +3, Percepire Intenzioni +0; fugge sotto metà dei pf. Guerriero di 5°: non è il sergente di A.4 in `ARC08-DEF-1` (bladebearer, guerriero di 6°, GS 6) |
+| **hobgoblin sergente** | 1, sotto la Torre Est | hobgoblin guerriero di 5°<!-- apparato -->, `Bestiario/mostri/hobgoblin-sergente-cr5.md`<!-- /apparato --> | 5 | 21 | 37 | spada lunga +9 (1d8+4); Ascoltare +3, Osservare +3, Percepire Intenzioni +0; fugge sotto metà dei pf. Guerriero di 5°: non è il sergente di A.4 in `ARC08-DEF-1` (bladebearer, guerriero di 6°, GS 6) |
 
 Il guastatore è un hobgoblin combattente di 4° (26 pf): non è il regolare di
 3° degli scout di `ARC08-DEF-1` (A.3, 23 pf), e per questo ha un altro nome.
@@ -3426,18 +3808,18 @@ Il guastatore è un hobgoblin combattente di 4° (26 pf): non è il regolare di
 Silenziosamente, con −5 per chi scava: SRD *Listener distracted*; Percepire
 Intenzioni contro il Raggirare di Nala).
 
-- **L'ogre**: Ascoltare **+8**
-  `[INFERRED — Ascoltare +8 per l'ogre Frantumapietra; base: la scheda non registra le abilità; ogre SRD +2, più un grado per livello di Barbaro, che ha Ascoltare fra le abilità di classe (l'ogre barbaro 4 dell'SRD ha +6)]`.
+- **L'ogre**: Ascoltare **+8**<!-- apparato -->
+  `[INFERRED — Ascoltare +8 per l'ogre Frantumapietra; base: la scheda non registra le abilità; ogre SRD +2, più un grado per livello di Barbaro, che ha Ascoltare fra le abilità di classe (l'ogre barbaro 4 dell'SRD ha +6)]`<!-- /apparato -->.
 - **Il guastatore, anche di guardia allo Zeth-B**: Ascoltare **+2**, Osservare **+2**,
-  Percepire Intenzioni **−1**
-  `[INFERRED — Ascoltare e Osservare +2, Percepire Intenzioni −1, per l'hobgoblin guastatore di combattente 4?; base: Saggezza 9 (−1), Allerta (+2) come l'hobgoblin dell'SRD, e un grado fuori classe (+1), come l'hobgoblin dell'SRD che ha +2 con gli stessi −1 e +2: in tutto +2; senza gradi sarebbe +1, con i gradi fuori classe al massimo ((4+3)/2, cioè 3) +4; la scheda non registra né i gradi né i talenti, e il combattente non ha queste abilità di classe; Percepire Intenzioni è la sola Saggezza, senza Allerta]`.
+  Percepire Intenzioni **−1**<!-- apparato -->
+  `[INFERRED — Ascoltare e Osservare +2, Percepire Intenzioni −1, per l'hobgoblin guastatore di combattente 4?; base: Saggezza 9 (−1), Allerta (+2) come l'hobgoblin dell'SRD, e un grado fuori classe (+1), come l'hobgoblin dell'SRD che ha +2 con gli stessi −1 e +2: in tutto +2; senza gradi sarebbe +1, con i gradi fuori classe al massimo ((4+3)/2, cioè 3) +4; la scheda non registra né i gradi né i talenti, e il combattente non ha queste abilità di classe; Percepire Intenzioni è la sola Saggezza, senza Allerta]`<!-- /apparato -->.
 - **Il sergente**: Ascoltare +3 e Osservare +3 dalla scheda (gradi 3, entro
-  il massimo (5+3)/2 = 4); Percepire Intenzioni **+0**
-  `[INFERRED — Percepire Intenzioni +0 per il sergente; base: la scheda non lo elenca, Saggezza 10; l'abilità si usa senza gradi (SRD, Sense Motive)]`.
+  il massimo (5+3)/2 = 4); Percepire Intenzioni **+0**<!-- apparato -->
+  `[INFERRED — Percepire Intenzioni +0 per il sergente; base: la scheda non lo elenca, Saggezza 10; l'abilità si usa senza gradi (SRD, Sense Motive)]`<!-- /apparato -->.
 
-**Movimento nelle gallerie** (mappa in arrivo, R-268): le gallerie, i rami
+**Movimento nelle gallerie** (mappa in arrivo<!-- apparato -->, R-268<!-- /apparato -->): le gallerie, i rami
 e le camere sono larghi due quadretti (3 m), il pozzo centrale e la scala
-delle cantine uno (1,5 m); l'altezza è 3 m dappertutto (INFERRED, Scena 5). L'ogre
+delle cantine uno (1,5 m); l'altezza è 3 m dappertutto<!-- apparato --> (INFERRED, Scena 5)<!-- /apparato -->. L'ogre
 è Grande: nelle gallerie occupa tutta la larghezza e non si spreme, nei pozzi
 si spreme, ogni passo conta due quadretti, e −4 a colpire e alla CA (SRD,
 *Squeezing*). Gli hobgoblin sono Medi e non si spremono mai, e il sergente non
@@ -3448,7 +3830,7 @@ Ovest, l'ogre e tre guastatori, **9,9**; il gruppo della Torre Est, l'ogre,
 due guastatori e il sergente, **10,2**; con cinque pregen la Ovest ha quattro
 guastatori, **10,2**, e la Est tre e il sergente, **10,4**; con sei la Ovest
 ne ha cinque, **10,4**, e la Est quattro e il sergente, **10,6** (Scena 5,
-«Scalare lo scontro», INFERRED);
+«Scalare lo scontro»<!-- apparato -->, INFERRED<!-- /apparato -->);
 le due sentinelle **5**; tutta la squadra di quattro pregen insieme **12,0**,
 che non capita, perché i due gruppi stanno sotto due torri lontane.
 <!-- storico -->Fino al 2026-12-16: la Est col sergente 10,4, con cinque guastatori 10,4 e col sergente 10,8, la squadra intera 12,2; poi, fino a una seconda correzione dello stesso giorno, con cinque pregen la Est quattro guastatori e il sergente, 10,6, e la Ovest tre.<!-- /storico --> Sotto il tetto di APL+4 (16) e sotto
@@ -3462,24 +3844,24 @@ l'APL dei pregen: la minaccia non è lo scontro, è la mina.
 
 <!-- pagina: una-colonna -->
 
-Le mappe della serata sono già in griglia, rifatte il 2026-10-22, e non si
-ricopiano:
+Le mappe della serata sono già in griglia<!-- apparato -->, rifatte il 2026-10-22<!-- /apparato -->, e non si
+ricopiano: si stampano a parte.
 
 - **MAPPA 2A** — la fortezza dall'alto, 120 × 80 a 1,5 m, con le viste di
   sezione e di fronte; **MAPPA 1** di regia (60 × 108 a 3 m) con le fasi
   (MAPPA 3); **MAPPA 2** (lo schieramento dei 300) e **MAPPA 4** (gli stati
-  dei danni); **MAPPA 2B-CORRETTA** (40 × 26 a 1,5 m, il soffio): tutte in
-  `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`;
-- **MAPPA H3-1** (72 × 36 a 1,5 m, la ritirata) e **MAPPA 3Z** (33 × 33 a
-  1,5 m, l'incrocio): in `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`;
+  dei danni); **MAPPA 2B-CORRETTA** (40 × 26 a 1,5 m, il soffio)<!-- apparato -->: tutte in
+  `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->;
+- **MAPPA H3-1** (72 × 40 a 1,5 m, la ritirata) e **MAPPA 3Z** (33 × 33 a
+  1,5 m, l'incrocio)<!-- apparato -->: in `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`<!-- /apparato -->.
 
-con gli SVG in `Mappe/rendered/`.
+<!-- apparato -->Gli SVG sono in `Mappe/rendered/`.<!-- /apparato -->
 
 ### MAPPA 2A — i duelli, dove non c'è una griglia apposta
 
 | Duello | Coordinate 2A | Cosa c'è |
 |---|---|---|
-| Gorthak, sul ponte (Scena 2) | ponte BG-BJ righe 74-78; cancello BG-BJ 73; androne 70-72; fossato W-CV 74-77 | il ponte è largo 6 m: Gorthak (3 × 3 m) e due troll lo riempiono. Chi cade nel fossato, 3 m d'acqua, nuota (CD 15, con la penalità d'armatura contata due volte: Borin in armatura completa affonda) e risale in due round se riesce; chi fallisce di 5 o più va a fondo, e trattiene il fiato per un numero di round pari al doppio della Costituzione. Una corda dalle mura lo tira fuori (For CD 10 per chi tira). Lo sportello è nel battente ovest (BG73) `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]` |
+| Gorthak, sul ponte (Scena 2) | ponte BG-BJ righe 74-78; cancello BG-BJ 73; androne 70-72; fossato W-CT 74-77 | il ponte è largo 6 m: Gorthak (3 × 3 m) e due troll lo riempiono. Chi cade nel fossato, 3 m d'acqua, nuota (CD 15, con la penalità d'armatura contata due volte: Borin in armatura completa affonda) e risale in due round se riesce; chi fallisce di 5 o più va a fondo, e trattiene il fiato per un numero di round pari al doppio della Costituzione. Una corda dalle mura lo tira fuori (For CD 10 per chi tira). Lo sportello è nel battente ovest (BG73) `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]` |
 | Grimjaw, alla breccia (Scena 4) | Muro Est CM-CP righe 59-63; camminamento della cinta; cortile esterno sotto | la rampa di macerie sale dall'esterno fino alle merlature; dentro, una caduta di 12 m nel cortile (4d6). Se la carta è in un altro settore, il duello è sul camminamento di quel settore |
 
 <!-- /pagina -->

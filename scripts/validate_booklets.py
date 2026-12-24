@@ -123,15 +123,18 @@ def _mappa_di_stampa(src: str, nome: str, master: Path) -> list[str]:
     """Una mappa generata entra nel booklet solo come pianta in stampa, con la
     sua legenda nello stesso master (ADR-0106): la pergamena e gli altri temi
     nella gabbia A4 scendono sotto i 7 pt e i filtri diventano raster."""
-    if not MAPPA.search(src) or src.endswith("_legenda.svg"):
+    if not MAPPA.search(src) or re.search(r"_legenda\d*\.svg$", src):
         return []
     if Path(src).parent.name != "rendered-stampa-pianta":
         return [f"mappa «{src}» in {nome}: nel booklet va la pianta in stampa "
                 f"(rendered-stampa-pianta/, render_map_svg.py --tema pianta --stampa)"]
-    legenda = src.removesuffix(".svg") + "_legenda.svg"
-    if legenda not in master.read_text(encoding="utf-8"):
-        return [f"mappa «{src}» in {nome} senza la sua legenda ({Path(legenda).name})"]
-    return []
+    base = src.removesuffix(".svg")
+    # tutti i fogli della legenda che stanno sul disco (R-346: più d'uno se non entra in pagina)
+    fogli = [f"{base}_legenda.svg"]
+    while (master.parent / f"{base}_legenda{len(fogli) + 1}.svg").is_file():
+        fogli.append(f"{base}_legenda{len(fogli) + 1}.svg")
+    testo = master.read_text(encoding="utf-8")
+    return [f"mappa «{src}» in {nome} senza la sua legenda ({Path(f).name})" for f in fogli if f not in testo]
 
 
 APPARATO = re.compile(r"<!-- apparato -->.*?<!-- /apparato -->", re.S)

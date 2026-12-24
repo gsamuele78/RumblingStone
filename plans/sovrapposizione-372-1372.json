@@ -37,7 +37,7 @@
     "atrio": {"celle": ["O04-P04"], "simboli": ["🚪"]}
   },
   "ancore1372": {
-    "statua": {"zona": "^Statua del Re Antenato"},
+    "statua": {"zona": "^Statua del Re Antenato(?! dopo)"},
     "porta-interna": {"zona": "^PORTA INTERNA"},
     "torre-nord": {"zona": "torre nord del 372"},
     "atrio": {"zona": "^Porta dell'atrio"}
@@ -56,7 +56,8 @@
     {"id": "postierla", "nome": "Postierla", "ancora372": "postierla",
      "cerca1372": {"testo": ["postierla"]}},
     {"id": "torre-est", "nome": "Torre est del cortile", "ancora372": "torre-est",
-     "cerca1372": {"testo": ["torre est"]}},
+     "cerca1372": {"testo": ["torre est"]},
+     "assente_per_scelta": {"motivo": "Nel 1372 la torre est del cortile non esiste più (abbattuta); nel 372 resta.", "decisione": "Jfs 2026-12-23, commento sulla mappa H3-1; supera per questa torre «restano tutti» (S2, 16/12)"}},
     {"id": "statua", "nome": "Statua del re", "ancora372": "statua",
      "cerca1372": {"testo": ["statua"]}}
   ],
@@ -69,6 +70,8 @@
      "metriche": [{"tipo": "dx", "tolleranza_colonne": 4}]},
     {"id": "atrio", "nome": "Atrio e porta della montagna rispetto alla statua",
      "da372": "atrio", "su372": "statua", "da1372": "atrio", "su1372": "statua",
-     "metriche": [{"tipo": "dx", "tolleranza_colonne": 2}, {"tipo": "larghezza", "tolleranza_colonne": 1}]}
+     "metriche": [{"tipo": "dx", "tolleranza_colonne": 2}, {"tipo": "larghezza", "tolleranza_colonne": 1}],
+     "dichiarato": {"motivo": "il portone dell'atrio è la stessa porta del 372 ingrandita a 6 m nel 1372, sullo stesso asse a +3 colonne dalla statua",
+                    "decisione": "tabella MISURE in testa alla L2 e deroga oggetti/porta-enorme (2026-10-21); Jfs 16/12, card S2 «Restano tutti»"}}
   ]
 }

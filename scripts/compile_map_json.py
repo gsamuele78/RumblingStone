@@ -92,6 +92,7 @@ class SpecError(Exception):
 # Rects/areas snap BOTH edges to the grid (origin and far edge independently),
 # which preserves the true footprint better than converting width alone.
 VALID_UNITS = ("squares", "meters")
+_QUOTA_RE = re.compile(r"[+\-\u2212]\d+(,\d+)?( ?m)?")
 
 
 def _num_m(v, where: str, errors: list[str]) -> float:
@@ -218,6 +219,13 @@ def normalize_units(spec: dict) -> dict:
         w = f"taglie[{i}]"
         if "at" in tg:
             tg["at"] = _conv_point(tg["at"], s, w, errors)
+
+    for i, sc in enumerate(out.get("sale", []) or []):
+        w = f"sale[{i}]"
+        if "at" in sc:
+            sc["at"] = _conv_point(sc["at"], s, w, errors)
+        if "rect" in sc:
+            sc["rect"] = _conv_rect(sc["rect"], s, w, errors)
 
     if errors:
         raise SpecError("JSON in metri non convertibile — correggi e reinvia:\n  - "
@@ -441,6 +449,31 @@ def validate(spec: dict) -> tuple[int, int]:
             errors.append(f"{w}: serve 'at' oppure 'area.rect'.")
         if "quantity" in u and (not isinstance(u["quantity"], int) or u["quantity"] < 1):
             errors.append(f"{w}: 'quantity' intero >= 1.")
+        if "sigla" in u and not rms._SIGLA_RE.fullmatch(str(u["sigla"])):
+            errors.append(f"{w}: 'sigla' e' di due lettere (es. «BG»), non {u['sigla']!r}.")
+        if "taglia" in u:
+            lato = rms.LATO_TAGLIA.get(str(u["taglia"]).lower())
+            if not lato:
+                errors.append(f"{w}: 'taglia' e' Grande, Enorme, Mastodontica o Colossale.")
+            elif "at" not in u or not _is_coord(u["at"]):
+                errors.append(f"{w}: 'taglia' vuole 'at', l'angolo nord-ovest dell'ingombro.")
+            elif u["at"][0] + lato > cols or u["at"][1] + lato > rows:
+                errors.append(f"{w}: l'ingombro {lato}×{lato} esce dalla mappa.")
+
+    # sale: il verso (e le quote) di una scala, gemella di `@sale`
+    for i, sc in enumerate(spec.get("sale", []) or []):
+        w = f"sale[{i}]"
+        if "rect" in sc:
+            check_rect(sc["rect"], w)
+        elif _is_coord(sc.get("at")):
+            in_bounds(sc["at"][0], sc["at"][1], w)
+        else:
+            errors.append(f"{w}: serve 'at' [x,y] oppure 'rect'.")
+        if sc.get("verso") not in ("N", "S", "E", "O"):
+            errors.append(f"{w}: 'verso' e' N, S, E o O, non {sc.get('verso')!r}.")
+        for chiave in ("quota_da", "quota_a"):
+            if chiave in sc and not _QUOTA_RE.fullmatch(str(sc[chiave])):
+                errors.append(f"{w}: '{chiave}' e' una quota con il segno (es. «+10,5»), non {sc[chiave]!r}.")
 
     if errors:
         raise SpecError("JSON non valido — correggi e reinvia:\n  - " + "\n  - ".join(errors))
@@ -601,6 +634,18 @@ def _annotation_lines(spec: dict) -> list[str]:
     for tg in spec.get("taglie", []) or []:
         lines.append(f"@taglia {_coord_label(*tg['at'])} ; {tg['taglia']}")
 
+    # il verso delle scale
+    for sc in spec.get("sale", []) or []:
+        if "rect" in sc:
+            x, y, w, h = sc["rect"]
+            celle = f"{_coord_label(x, y)}-{_coord_label(x + w - 1, y + h - 1)}"
+        else:
+            celle = _coord_label(*sc["at"])
+        riga = f"@sale {celle} ; {sc['verso']}"
+        if "quota_da" in sc or "quota_a" in sc:
+            riga += f" ; {sc.get('quota_da', '')} ; {sc.get('quota_a', '')}".replace(";  ;", "; ;").rstrip(" ;")
+        lines.append(riga)
+
     # numbered roster (one @mark per unit)
     for i, u in enumerate(spec.get("units", []) or [], 1):
         cell = _unit_cell(u)
@@ -609,7 +654,13 @@ def _annotation_lines(spec: dict) -> list[str]:
         name = u.get("name", SYMBOLS.get(u["token"], {}).get("it", u["token"]))
         if u.get("cr"):
             name = f"{name} ({u['cr']})"
-        lines.append(f"@mark {i} ; {_coord_label(*cell)} ; {name}")
+        sigla = (u.get("sigla") or "").strip()  # campo opzionale (R-346)
+        coda = f" ; {sigla}" if sigla else ""
+        if u.get("capo"):
+            coda = f" ; {sigla} ; capo"
+        if u.get("taglia"):
+            lines.append(f"@taglia {_coord_label(*cell)} ; {u['taglia']}")
+        lines.append(f"@mark {i} ; {_coord_label(*cell)} ; {name}{coda}")
 
     # movement routes
     for mv in spec.get("movements", []) or []:
