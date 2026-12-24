@@ -48,6 +48,13 @@ DIFFERENZE_VOLUTE = [
      "incendi delle baracche ai lati della Porta Interna, residui del soffio del drago"),
     ("Q10", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
     ("AM14", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
+    ("E9", "🔳", "🗼", "terrazza dei bastioni nord: la H3-1 disegna il pavimento, la 2A la torre"),
+    ("BP9", "🔳", "🗼", "terrazza dei bastioni nord, come E9"),
+    ("BS9", "🔳", "🗼", "terrazza dei bastioni nord, come E9"),
+    ("A10", "🔳", "🗼", "terrazza dei bastioni nord, come E9"),
+    ("C10:D10", "🔳", "🗼", "terrazza dei bastioni nord, come E9"),
+    ("BQ10:BR10", "🔳", "🗼", "terrazza dei bastioni nord, come E9"),
+    ("BT10", "🔳", "🗼", "terrazza dei bastioni nord, come E9"),
     ("Y19", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
     ("BA17", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
 ]
@@ -95,9 +102,9 @@ class TestH31FinestraDa2A(unittest.TestCase):
         cls.due_a = _griglia(DUE_A)
 
     def test_dimensioni_della_finestra(self):
-        self.assertEqual(len(self.h31), 36)
+        self.assertEqual(len(self.h31), 40)
         self.assertEqual(len(self.h31[0]), 72)
-        self.assertGreaterEqual(len(self.due_a), OFFSET_RIGA + 36)
+        self.assertGreaterEqual(len(self.due_a), OFFSET_RIGA + 40)
         self.assertGreaterEqual(len(self.due_a[0]), OFFSET_COL + 72)
 
     def test_ogni_cella_coincide_salvo_le_differenze_volute(self):
@@ -106,7 +113,7 @@ class TestH31FinestraDa2A(unittest.TestCase):
             for c, r in _celle(voce):
                 attese[(c, r)] = (h, a)
         inattese = []
-        for r in range(1, 37):
+        for r in range(1, 41):
             for c in range(72):
                 simbolo_h31 = self.h31[r - 1][c]
                 simbolo_2a = self.due_a[r - 1 + OFFSET_RIGA][c + OFFSET_COL]

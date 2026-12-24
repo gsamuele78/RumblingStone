@@ -2769,8 +2769,8 @@ Il libretto riprende senza la carta. Il morale ha il **−2** del Re a terra
 quarti parziale, meno di un terzo fallito).
 
 **Sviluppi.** I bastioni nord coprono la ritirata dall'alto. Chi è sul
-camminamento laterale può entrarci da una porta di ferro alla base (2A AD28 e
-CM28), cinque a round in fila; l'ultimo la sbarra, perché da aperta porta al
+camminamento laterale può entrarci da una porta di ferro alla base (2A AC28 e
+CN28), cinque a round in fila; l'ultimo la sbarra, perché da aperta porta al
 cortile interno scavalcando la Porta Interna. Gli altri settori
 scendono per le scale della scarpa, l'ultimo a passare la Porta Interna è
 chi tiene il Cancello. La Porta Interna regge pochi minuti: l'orda la sfonda
@@ -2887,7 +2887,7 @@ senza di loro, e nel Registro contano fra i caduti. Vale anche per un pregen,
 che però sceglie da solo
 `[INFERRED — Chi non è richiamato in tempo resta indietro?; proposta per il DM; base: 44 quadretti di camminamento e scale a 12 per round, più l'uscita dalla torretta]`.
 
-**UN BALESTRIERE (dalla feritoia, a chi lo chiama):** *«Ancora uno. Questo sale piano.»*
+Dalla feritoia, a chi lo chiama, un balestriere risponde: *«Ancora uno. Questo sale piano.»*
 
 **L'acido a est.** Una strisciata di 30 × 1,5 m parte dalla pozza in BA17,
 attraversa la tettoia e rompe la merlatura della cinta est (BR23). Chi la

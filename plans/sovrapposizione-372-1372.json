@@ -37,7 +37,7 @@
     "atrio": {"celle": ["O04-P04"], "simboli": ["🚪"]}
   },
   "ancore1372": {
-    "statua": {"zona": "^Statua del Re Antenato"},
+    "statua": {"zona": "^Statua del Re Antenato(?! dopo)"},
     "porta-interna": {"zona": "^PORTA INTERNA"},
     "torre-nord": {"zona": "torre nord del 372"},
     "atrio": {"zona": "^Porta dell'atrio"}
