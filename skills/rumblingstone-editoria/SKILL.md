@@ -176,10 +176,15 @@ forme:
 | `inserisci:percorso` | mette in quel punto il file indicato, relativo alla cartella del master | una mappa accanto alla scena in cui si gioca |
 | `Titolo@N` (anche `testa:Titolo@N`) | prende la N-esima occorrenza di un titolo ripetuto | «Scalare lo scontro» sotto più scene |
 | `senza-immagini:Titolo` | stampa la sezione senza le figure e senza i salti pagina che le separavano | l'appendice delle mappe già messe accanto alle scene |
+| `titolo-nudo:HANDOUT 2 —` | prende la sezione il cui titolo comincia con quel testo e lo toglie dal titolo stampato | una sigla che serve a chi scrive e non a chi legge |
 
 Al posto delle mappe tolte dall'appendice, la riga `<!-- indice-mappe -->` (in un
 file messo con `inserisci:`) stampa didascalia e pagina di ogni figura del
 volume che ha una didascalia.
+
+La riga `<!-- colonne: 1.4 1.2 3.5 1.1 -->`, scritta prima di una tabella, ne
+pesa le colonne: ogni numero è la larghezza relativa di una colonna. Se i numeri
+non sono quanti le colonne, la stampa avvisa e li ignora.
 
 Un titolo del master che nessuna voce copre **non va in stampa e nessuno
 avvisa**: dopo aver scritto `sezioni`, si scorrono i titoli del master fino al
