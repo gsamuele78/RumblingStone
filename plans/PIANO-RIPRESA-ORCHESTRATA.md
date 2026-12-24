@@ -2368,6 +2368,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il passo è bloccante, entra nel pre-push e il rosso si spiega · `python3 -m pytest -q scripts/tests/test_impronte_sistemi.py`
     - [x] la fotografia committata combacia con le uscite · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
     - [x] il passo gira verde su un runner GitHub (#1097, job «Validate skills & scripts», 6 s, 24/12) · `grep -q 'impronte.py --confronta' .github/workflows/ci.yml`
+- [ ] **R-375** Le prove di validate_docs non scrivono nel repo
+  - Padre: R-161 · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, rosso casuale nella suite in parallelo · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: i documenti e gli ADR finti di `test_validate_docs.py` stanno in cartelle temporanee (le collisioni di numero in un repo git minimo con la copia del cancello), e una prova rossa se una di quelle prove scrive dentro il repo.
+  - Misura: scritture dentro il repo durante le prove di `validate_docs`: da 7 file a 0. Con un ADR finto in `plans/adr/`, `test_misura_documentazione` falliva («il «N ADR» del README non torna con i file»).
+  - Limiti: la prova nuova guarda `Path.write_text` delle prove di `validate_docs`, non le altre suite né chi scrive con `open`.
+  - Criteri:
+    - [x] le prove di `validate_docs` non scrivono nel repo · `python3 -m pytest -q scripts/tests/test_prove_non_scrivono_nel_repo.py`
+    - [x] le prove di `validate_docs` restano verdi · `python3 -m pytest -q scripts/tests/test_validate_docs.py`
+    - [ ] unita su main con la CI verde · `git cat-file -e origin/main:scripts/tests/test_prove_non_scrivono_nel_repo.py`
 - [ ] **R-362** Le note di lavoro non vanno in stampa
   - Padre: R-267 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, stampa dell'ARC-08 · Budget: 10 · Milestone: v1.6.0
   - Chiusura: `dmcore.testo.leggi_per_la_stampa` toglie le note `[INFERRED…]` e dice quante e da quale file; nei sorgenti restano. I volumi del DM le elencano in fondo, «Scelte ancora da confermare», con la scena; quelli dei giocatori no.
