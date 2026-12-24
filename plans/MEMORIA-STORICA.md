@@ -7407,3 +7407,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** scartate tre prove: salto di pagina prima di ogni griglia larga (Drappo DM da 85 a 88 pagine), pannelli affiancati impilati in colonna (buchi a p. 16 e p. 20 con pannelli uniti, pannello spezzato fra le colonne altrimenti), solo pavimento a 7 pt senza etichette (i blocchi salivano sopra il proprio titolo).
 - **Misura:** Drappo DM righe sotto 7 pt 29 → 0, pagine 85 → 86; Palio 68 → 68. Riquadri superati dal testo seguente (main, senza, con la regola): Palio 1/1/0, Drappo DM 0/1/0.
 - **Questioni aperte:** due riquadri salgono sopra il testo che li precede (Drappo DM p. 82, Palio p. 12); mappe di Abbazia e Palio sotto 7 pt. Il 24/12 Jfs approva le pagine del Drappo DM (86 pagine, bianco in fondo alla 20 e quasi tutta la 23); il tetto `testi_sotto_minimo` del Drappo DM scende da 30 a 0.
+
+### MS-0598 · 2026-12-24 · Drappo: ritagliata la tavola della vigilia
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** nessuno
+- **Temi:** drappo tarsilia tavola vigilia immagine fascia grigia ritaglio provenienza
+- **Origine:** Jfs, 2026-12-24 09:55, sì al ritaglio proposto con le pagine di R-056.
+- **Testo:** `tavola-la-ruota-vigilia.png` passa a 2048x1536 togliendo il quarto inferiore grigio; rifatta la copia web 1800x1350; aggiornata la riga di PROVENIENZA.
+- **Decisioni:** si ritaglia, non si rigenera. Il chunk C2PA resta nel file ma non copre più i pixel.
+- **Misura:** booklet DM del Drappo 86 pagine prima e dopo; cambiano le pagine 3, 24-26 e 57-59.
+- **Questioni aperte:** la firma C2PA non vale per l'immagine ritagliata.
