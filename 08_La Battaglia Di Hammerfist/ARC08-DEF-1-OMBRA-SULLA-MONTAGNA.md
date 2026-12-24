@@ -754,7 +754,7 @@ Il primo a vederli, se li vede:
 **La salita.** Scalare **CD 12**, sei round, per arrivare in cima (Dara
 +18 prende 10 e sale). In cima, la merlatura dà copertura quasi totale a chi
 guarda verso la valle. Harbek e Borin non salgono: le loro armature fanno
-rumore sulla pietra (Muoversi Silenziosamente −5, e la salita è a 20 m dal
+rumore sulla pietra (Muoversi Silenziosamente −5, e la salita è a 21 m dal
 fuoco).
 
 **Gli scout.** Nove hobgoblin e il sergente (sei e il sergente con tre
