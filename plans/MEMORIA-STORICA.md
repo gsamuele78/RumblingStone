@@ -7354,7 +7354,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0594 · 2026-12-24 · Le impronte dei sistemi rigenerate dopo due scelte sulle schede
 
 - **Data:** 2026-12-24
-- **PR:** —
+- **PR:** #1097
 - **ADR:** ADR-0111
 - **Nodo:** R-358
 - **Temi:** impronte banco d'invarianza CI ci.yml gate_locale conformita_statblocchi derive_statblocks dmcore statblock Boost log Benchmark
