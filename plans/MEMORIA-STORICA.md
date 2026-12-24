@@ -7336,3 +7336,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** contro main con #1089, tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 177 e percorsi di `openapi.json` 181 invariati; i 75 ammessi di `sola_lettura.toml` non cambiano e nessuno è di Homebrewery.
 - **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto. Prova vera del 23/12: `stop-docker.sh` eseguito con un demone Docker vero funziona; l'installazione non si completa su quella macchina (rete).
 - **Questioni aperte:** il codice di Homebrewery scaricato dagli script richiede Node >=26.4 mentre `setup.sh` controlla >=16 (difetto preesistente, non corretto; il clone non è fissato a una versione); `setup.sh`, `start.sh` e `setup-docker.sh` restano da provare fino in fondo su una macchina con rete. `avvia_languagetool` esposto e timeout che lasciava vivi i nipoti, trovati in questo lavoro, li chiude #1089 (MS-0591).
+
+### MS-0593 · 2026-12-24 · R-056: le griglie non scendono sotto 7 pt, e un riquadro largo non si fa superare
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0020, ADR-0188
+- **Nodo:** R-056
+- **Temi:** stampa typst corpo minimo 7 pt griglia float place.flush etichette Drappo Palio
+- **Origine:** residuo «righe sotto 7 pt» del piano standard stampa; numero di voce provvisorio fino al merge.
+- **Testo:** i blocchi FATTO, LETTURA, NOME e PORTE passano da griglia a `#etichette` (rientro sospeso, parole invariate); il pavimento delle griglie va da 5,5 a 7 pt e la soglia di scavalco da 78 a 61 celle; il float di griglia porta il titolo ed è seguito da `place.flush()`.
+- **Decisioni:** scartate tre prove: salto di pagina prima di ogni griglia larga (Drappo DM da 85 a 88 pagine), pannelli affiancati impilati in colonna (buchi a p. 16 e p. 20 con pannelli uniti, pannello spezzato fra le colonne altrimenti), solo pavimento a 7 pt senza etichette (i blocchi salivano sopra il proprio titolo).
+- **Misura:** Drappo DM righe sotto 7 pt 29 → 0, pagine 85 → 86; Palio 68 → 68. Riquadri superati dal testo seguente (main, senza, con la regola): Palio 1/1/0, Drappo DM 0/1/0.
+- **Questioni aperte:** due riquadri salgono sopra il testo che li precede (Drappo DM p. 82, Palio p. 12); mappe di Abbazia e Palio sotto 7 pt; tetto del Drappo DM ancora a 30; il commento di `griglia()` nel tema dice ancora 5,5 pt; le pagine non sono ancora state viste da Jfs; la PR #1001, che riscrive il piano standard stampa, conta ancora 29 righe nel Drappo DM.
+

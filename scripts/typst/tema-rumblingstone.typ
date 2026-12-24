@@ -864,7 +864,9 @@
   if larga { place(top, float: true, scope: "parent", clearance: 12pt, block(breakable: false, {
     if titolo != none { titolo }
     dentro
-  })) }
+  }))
+    place.flush()
+  }
   else { dentro }
 }
 

@@ -97,6 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-24, R-056: nel Drappo DM le righe sotto 7 pt passano da 29 a 0; restano il voto a vista di Jfs sulle pagine, due riquadri che salgono sopra il testo che li precede e le mappe di Abbazia e Palio, MS-0593)_
 - ⬜ _(2026-12-24, R-356, ADR-0200 proposta: in sola lettura il server dei tool nega tutto salvo `scripts/sola_lettura.toml`, 163 → 75 tool; manca l'ok di Jfs, e i tool negati di uso comune si riammettono con la prova, MS-0591)_
 - ✅ _(2026-12-23, R-117: criteri tutti spuntati, gli ultimi tre script scartati con la misura; il `[x]` e il `Visto` li scrive la CI al merge della PR con «Chiude: sì», MS-0588)_
 - ⬜ _(2026-12-23, R-348, ADR-0199: simboli e separatore dei booklet con cinque tetti a zero, e lo standard di stampa in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`; manca la rilettura di Jfs del booklet di Terros. Senza misura: stacco sul PDF, pagine d'indice fuori ARC-07, fronte-retro, MS-0576)_

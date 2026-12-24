@@ -701,6 +701,28 @@ class TestEtichetteAMargineSette(unittest.TestCase):
         self.assertIn("#let etichette(", tema)
 
 
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestGrigliaLargaNonSuperata(unittest.TestCase):
+    """R-056: un riquadro largo in attesa si colloca prima del testo che lo segue
+    (`place.flush()`), altrimenti nel PDF le sezioni successive lo scavalcano."""
+
+    def test_il_testo_seguente_non_scavalca_il_riquadro(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            riquadro = "\\n".join(f"riga {i:02d} del riquadro largo" for i in range(30))
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4", columns: 2)\n'
+                '#for i in range(40) [#par[prima]]\n'
+                f'#griglia("{riquadro}", larga: true)\n'
+                '#context [#metadata(here().page()) <dopo>]\nDOPO\n', encoding="utf-8")
+            opzioni = dict(root=REPO, font=REPO / "scripts" / "fonts",
+                           pacchetti=REPO / "scripts" / "typst" / "packages")
+            dopo = typst_motore.valuta(typ, "query(<dopo>).first().value", **opzioni)
+        # con 40 paragrafi davanti il riquadro va a pagina 2: il testo seguente con lui
+        self.assertEqual(int(dopo), 2)
+
+
 class TestSchemaAsciiStampato(unittest.TestCase):
     def test_schema_a_riquadri_fuori_dall_apparato_viene_fermato(self):
         import validate_booklets as V

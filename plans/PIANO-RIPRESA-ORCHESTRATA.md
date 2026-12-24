@@ -1189,6 +1189,9 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
+  - Stato 24/12, righe sotto 7 pt (parte del residuo I2): nel Drappo DM da 29 a 0 ([PIANO-STANDARD-STAMPA](PIANO-STANDARD-STAMPA.md#righe-sotto-7-pt-nodo-r-056-2026-12-24)); le pagine aspettano l'occhio di Jfs prima del push.
+  - Difetto residuo: due riquadri larghi salgono sopra il testo che li precede (Drappo DM p. 82, «Rigenerare»; Palio p. 12, «3. Struttura»). `place.flush()` mette il riquadro prima di ciò che segue e non agisce su ciò che precede.
+  - Resta: il voto a vista di Jfs (Drappo DM da 85 a 86 pagine, p. 23 quasi vuota); i due riquadri sopra; le righe sotto 7 pt nelle mappe di Abbazia e Palio (standard delle mappe); il tetto `testi_sotto_minimo` del Drappo DM in `docs/audit/stampa-booklet.json`, ancora a 30.
 
 - [x] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
   - Padre: F · Ordine: 35 · Milestone: continuo · Visto: #739 · f41665dc · 2026-12-10 · azione piano
