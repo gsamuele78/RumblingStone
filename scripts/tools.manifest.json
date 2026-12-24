@@ -4438,6 +4438,190 @@
       ]
     },
     {
+      "id": "homebrewery_setup",
+      "path": "scripts/homebrew-local/setup.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/setup.sh",
+      "summary": "Installa The Homebrewery in locale (git clone, npm install) per l'editor a due pannelli; `dm.py hype setup`.",
+      "use_case": "«Voglio l'editor Homebrewery sul mio PC senza Docker: come lo installo?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "git",
+        "node",
+        "npm"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "system": true,
+        "notes": "Scrive il clone in scripts/homebrew-local/homebrewery/ (gitignorato) e scarica i pacchetti npm; marcato scrittura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
+      "id": "homebrewery_start",
+      "path": "scripts/homebrew-local/start.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/start.sh",
+      "summary": "Avvia The Homebrewery locale su http://localhost:8000 (server che resta acceso); `dm.py hype start`.",
+      "use_case": "«Ho installato Homebrewery: come apro l'editor?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "node",
+        "npm"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "system": true,
+        "notes": "Server in primo piano sulla porta 8000; scrive i file del proprio clone e i brew in MongoDB; marcato scrittura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
+      "id": "homebrewery_docker",
+      "path": "scripts/homebrew-local/setup-docker.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/setup-docker.sh",
+      "summary": "Costruisce e avvia Homebrewery e MongoDB in container Docker; `dm.py hype docker`.",
+      "use_case": "«Voglio l'editor senza installare Node e MongoDB: c'è la via Docker?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "git",
+        "docker"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "system": true,
+        "notes": "Scrive il clone e config/docker.json (gitignorati), scarica le immagini e avvia i container; marcato scrittura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
+      "id": "homebrewery_docker_stop",
+      "path": "scripts/homebrew-local/stop-docker.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "./scripts/homebrew-local/stop-docker.sh",
+      "summary": "Ferma i container di Homebrewery e MongoDB; `dm.py hype docker-stop`.",
+      "use_case": "«Ho finito: come spengo i container di Homebrewery?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "docker"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "prerequisito o installazione mancante"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "Dipende da rete, software installato e stato dei container."
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": false,
+        "system": true,
+        "notes": "Non scrive file, ma ferma servizi della macchina: marcato scrittura perché non parta in sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_integrazioni.py"
+      ],
+      "docs": [
+        "scripts/homebrew-local/README.md"
+      ],
+      "external_deps": []
+    },
+    {
       "id": "import_html_module",
       "path": "scripts/import_html_module.py",
       "category": "I-converters",

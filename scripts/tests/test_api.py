@@ -229,6 +229,24 @@ class TestScrittura(Base):
         self.assertEqual(self.chiedi("GET", "/v1/salute")[1]["sola_lettura"], False)
 
 
+class TestSistema(Base):
+    """Un tool che cambia la macchina (`side_effects.system`) non parte dall'API, nemmeno con --allow-write."""
+
+    scrittura = True
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return api_rotte.e.carica()                 # il catalogo vero, quello di `dm.py api`
+
+    def test_sistema_homebrewery_e_404_e_non_lancia_niente(self):
+        with mock.patch.object(api_rotte.e.subprocess, "run") as run:
+            for nome in ("homebrewery_setup", "homebrewery_start", "homebrewery_docker",
+                         "homebrewery_docker_stop"):
+                stato, _, corpo = self.chiedi("POST", f"/v1/tool/{nome}", {})
+                self.assertEqual(stato, 404, (nome, corpo))
+        run.assert_not_called()
+
+
 class TestMotore(Base):
     """R-239: il motore di regole nel contratto e nell'API (ADR-0181 §7)."""
 

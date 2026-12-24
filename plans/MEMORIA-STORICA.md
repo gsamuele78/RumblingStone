@@ -7322,3 +7322,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** tutto negato salvo gli ammessi, al posto delle esclusioni caso per caso: cinque revisioni, ognuna con un varco nuovo. Sette tool non sono più esposti (cambiano la macchina, installano o non terminano).
 - **Misura:** tool che partono senza il permesso 163 su 184 → 75 su 177 (39 con tutti gli argomenti). La prova sulle voci dura 204 s su 4 core.
 - **Questioni aperte:** la prova non vede processi non Python fuori dalle cartelle fotografate, rami non percorsi e combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; in CI una libreria mancante lascia il percorso non provato; `taskkill` non provato su Windows; `ciclo_prosa` è fuori dagli ammessi (prendeva il sottocomando da un file); le schermate «materiali» e «mappa» dell'interfaccia chiedono `--allow-write`; i tool negati di uso comune (mappe, booklet, `state_sync`) si riammettono con la prova.
+
+### MS-0592 · 2026-12-23 · R-236: l'editor Homebrewery passa dal meccanismo dei plugin
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0004, ADR-0181, ADR-0193
+- **Nodo:** R-236
+- **Temi:** plugin integrazioni homebrewery dm.py hype side_effects system MCP API languagetool timeout
+- **Origine:** il secondo pilota chiesto dalla «Chiusura» di R-236 (ComfyUI era già in `plugins/immagini`); numero di voce provvisorio fino al merge.
+- **Testo:** `plugins/homebrewery` (acceso nel repo) possiede `homebrewery_setup`, `homebrewery_start`, `homebrewery_docker` e `homebrewery_docker_stop`, sugli script di `scripts/homebrew-local/`. Spento, `dm.py hype` esce 2 e dice `dm.py integrazioni abilita homebrewery`; acceso, lancia lo stesso comando di prima. `docker`, `node` e `npm` sono nel registro di `binari.py`.
+- **Decisioni:** i quattro tool sono `system: true`, perché cambiano la macchina (clone, `npm install`, container, un server che non termina) e solo marcati come scrittura partivano da MCP e API con `--allow-write`. Si lanciano da `dm.py hype` o dalla shell. `hype_homebrew.py` resta nel nucleo: non usa rete né eseguibili esterni.
+- **Misura:** contro main con #1089, tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 177 e percorsi di `openapi.json` 181 invariati; i 75 ammessi di `sola_lettura.toml` non cambiano e nessuno è di Homebrewery.
+- **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto. Prova vera del 23/12: `stop-docker.sh` eseguito con un demone Docker vero funziona; l'installazione non si completa su quella macchina (rete).
+- **Questioni aperte:** il codice di Homebrewery scaricato dagli script richiede Node >=26.4 mentre `setup.sh` controlla >=16 (difetto preesistente, non corretto; il clone non è fissato a una versione); `setup.sh`, `start.sh` e `setup-docker.sh` restano da provare fino in fondo su una macchina con rete. `avvia_languagetool` esposto e timeout che lasciava vivi i nipoti, trovati in questo lavoro, li chiude #1089 (MS-0591).
