@@ -7513,3 +7513,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** validate_modules 0 errori; apparati rigenerati.
 - **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2); se il salto sia già stato giocato; celle del cono nella griglia 2B.
 
+### MS-0606 · 2026-12-24 · ARC-08: riverifica delle schede, quattro errori della correzione precedente
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc-08 pregen schede riverifica velocita fiotto-acido strategia canone lingua
+- **Origine:** due errori trovati dopo la #1102; il coordinatore ha chiesto a un verificatore indipendente di ricontrollare tutte le voci cambiate.
+- **Testo:** 126 blocchi ricontrollati da due verificatori: 16 segnati «sbagliata» e 48 «dubbia». Errori veri quattro: Fiotto Acido tolto a Ragnhild, che può averlo (le scuole proibite sono Ammaliamento e Illusione); «te compresa» tolto alla Strategia di Yrsa (Order of the Dragon: gli alleati entro 30 ft, lei compresa); Velocità portata da +9 a +6 m (SRD 3.5, Haste: +30 ft, al massimo il doppio); marche di canone e [PF1e] tolte dai titoli del regolamento. Corretti anche 18 punti di lingua nelle carte dei pregen.
+- **Decisioni:** respinte, con la fonte: Borin alla sprovvista 26 (Schivare Prodigioso); Silenzio 8 e 12 minuti (SRD 3.5, 1 min per livello); Colpo Infuocato 12d6 (Harbek ha LI 12, ARC08-01); Nemico Prescelto +6/+4/+2 (canone, Boost log di Dara); Attacco Poderoso -4/+8 (PF1e, BAB 12).
+- **Misura:** verifica_copie_pregen: 7 personaggi coincidono; controlla_marche contro main: nessuna.
+- **Questioni aperte:** un verificatore senza sistema, LI e Boost log nel mandato produce falsi positivi: vanno messi nel mandato.
+
