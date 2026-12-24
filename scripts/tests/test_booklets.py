@@ -229,7 +229,7 @@ class TestMappeCheNonEntranoInColonna(unittest.TestCase):
         cmd = "```bash\npython3 scripts/export_booklet_typst.py STANDALONE/homebrew/X.json\n```"
         typ = md_to_typ("### Cosa stampare\n\n" + cmd)
         self.assertNotIn("#page(", typ)
-        self.assertNotIn("larga: true", typ)
+        self.assertIn("larga: true", typ)  # R-056: a 7 pt non entra in colonna
 
     def test_uno_schema_larghissimo_scavalca_le_colonne(self):
         schema = "```\n" + "─" * 90 + "\n```"
@@ -658,6 +658,47 @@ class TestColophon(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestEtichetteAMargineSette(unittest.TestCase):
+    """R-056, seconda prova: i blocchi FATTO/LETTURA/NOME/PORTE sono prosa, non
+    una griglia. Restano in colonna a 7 pt, a capo con rientro sospeso sotto
+    l'etichetta, e il titolo sta con loro (nessun blocco sale sopra il suo titolo)."""
+
+    BLOCCO = (
+        "FATTO    Regina, la mula di ventidue anni, batte lo zoccolo contro l'asse e\n"
+        "         non smette.\n"
+        "LETTURA  Non ha fame e non ha paura del buio.\n"
+        "NOME     È passato TRE volte.\n"
+        "PORTE    Addestrare Animali CD 12 · COS (dormirci accanto una notte)\n"
+    )
+
+    def test_un_blocco_di_etichette_non_e_una_griglia(self):
+        typ = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n")
+        self.assertIn("#etichette(", typ)
+        self.assertNotIn("#griglia(", typ)
+        self.assertNotIn("larga: true", typ)
+
+    def test_il_testo_resta_quello_del_master(self):
+        typ = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n")
+        for parola in ("Regina, la mula", "batte lo zoccolo", "non smette.", "TRE volte", "COS (dormirci"):
+            self.assertIn(parola, typ)
+
+    def test_il_titolo_precede_il_blocco(self):
+        righe = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n").split("\n")
+        titolo = next(i for i, r in enumerate(righe) if "A4" in r and r.startswith("="))
+        blocco = next(i for i, r in enumerate(righe) if r.startswith("#etichette("))
+        self.assertLess(titolo, blocco)
+
+    def test_una_mappa_resta_griglia(self):
+        mappa = "```\n" + "+----+----+\n|    |    |\n+----+----+\n" * 3 + "```\n"
+        typ = md_to_typ("### Sala\n\n" + mappa)
+        self.assertIn("#griglia(", typ)
+        self.assertNotIn("#etichette(", typ)
+
+    def test_il_tema_ha_la_funzione_etichette(self):
+        tema = (REPO / "scripts" / "typst" / "tema-rumblingstone.typ").read_text(encoding="utf-8")
+        self.assertIn("#let etichette(", tema)
 
 
 class TestSchemaAsciiStampato(unittest.TestCase):
