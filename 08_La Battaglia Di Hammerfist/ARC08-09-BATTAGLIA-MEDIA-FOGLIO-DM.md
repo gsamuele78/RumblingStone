@@ -27,7 +27,7 @@ da quattro. Per voi uno da venti.
 1. Fate mettere i segnalini come nel disegno di `ARC08-08`. Voi mettete i quattro
    cerchi di Fanti e scrivete **11** a matita accanto a ognuno.
 2. Leggete il riquadro e dite l'obiettivo: sei round, due settori da reggere.
-3. Se non hanno appena giocato la scaramuccia, fate leggere a uno di loro «Un round intero, coi
+3. Se non hanno appena giocato la scaramuccia, fate leggere a uno dei giocatori «Un round intero, coi
    dadi», spostando i segnalini. Se l'hanno giocata, dite che cosa cambia: un reparto e un gesto
    a testa a ogni round, le tacche, il morale.
 
@@ -129,8 +129,8 @@ round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
 ### Round 5 · Il freddo
 
-Prima degli ordini dite quante tacche ha ogni settore e, se il capitano non è stato sfidato, che
-ne restano due per farlo.
+Prima degli ordini dite quante tacche ha ogni settore e, se il capitano non è stato sfidato, che restano due
+round per farlo.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
@@ -167,7 +167,7 @@ loro, a 14 quadretti da lui.
 **Che cosa fa.** Sempre la stessa cosa: va dall'eroe **più vicino** e lo colpisce. Se
 due sono alla stessa distanza, sceglie quello con meno punti ferita.
 
-Contate i quadretti che gli servono per arrivargli accanto, più uno. Quello di ghiaccio conta due; la
+Contate i quadretti che servono al capitano per arrivare accanto all'eroe, più uno. Quello di ghiaccio conta doppio; la
 pedana, se può, la aggira.
 
 - È a 1 o 2 quadretti: fa un passo se serve, e tira tutti gli attacchi.
@@ -182,8 +182,8 @@ attacco, a +19, contro un eroe a 1 o 2 quadretti; se nessuno è così vicino, si
 Se i giocatori non parlano delle tre cose, indicatele sulla mappa e rileggete le frasi. Fermatevi lì.
 
 I suoi dadi li tirano i giocatori che non duellano: un dado per attacco, e con due attacchi
-due giocatori diversi. I suoi numeri li hanno
-solo in questa tabella: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
+due giocatori diversi. I suoi numeri li avete
+solo voi, in questa tabella: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
 il primo colpo mette a terra l'eroe, il secondo non si tira.
 
 **Quando deve resistere** tirate voi un dado da venti, senza sommare niente:
@@ -229,8 +229,8 @@ rispondete: è la scelta che stiamo provando.
 - **Vinta**: alla fine del sesto round reggono tutti e due i settori. Il tamburo
   smette. Sull'aia restano le picche rotte e qualche zaino vuoto.
 - **Mezza vittoria**: ne ha ceduto uno. Se è il granaio, i mercenari caricano quello che
-  riescono a portare a spalla e lasciano il resto. Se è il mulino, da lì passano la notte
-  al coperto, e all'alba non ci sono più.
+  riescono a portare a spalla e lasciano il resto. Se è il mulino, lì passano la
+  notte al coperto, e all'alba non ci sono più.
 - **Persa**: hanno ceduto tutti e due, e ci si ferma in quel round. La farina va via sui
   carri dei mugnai. Scorzanera ne fa lasciare sei sacchi davanti alla porta.
 
@@ -267,7 +267,7 @@ Esito  ____________________________________________________________
 
 1. Le tre cose che ricordi della battaglia.
 2. Il momento in cui ti sei annoiato. «Mai» va bene.
-3. Una regola che non hai capito e hai fatto finta di sì.
+3. Una regola che non hai capito e hai fatto finta di averla capita.
 
 Poi compilate insieme la seconda parte di `ARC08-07`.
 

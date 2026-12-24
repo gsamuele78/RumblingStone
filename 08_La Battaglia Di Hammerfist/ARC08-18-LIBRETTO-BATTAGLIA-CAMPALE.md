@@ -577,8 +577,8 @@ PFU: sarebbe la terza tacca, ma il gruppo usa una **trappola** e la annulla: le
 tacche restano due.
 
 **Round 5.** Yrsa torna e combatte contro gli orchi, A **carica** gli orchi
-insieme a lei, B colpisce i guerrieri e, per scelta fatta con gli ordini, difende anche dagli
-hobgoblin. Yrsa toglie 3 PFU e A ne toglie 2: gli
+insieme a lei, B colpisce i guerrieri e, per scelta fatta con gli ordini, si difende
+anche dagli hobgoblin. Yrsa toglie 3 PFU e A ne toglie 2: gli
 orchi ne avevano 5 e sono **distrutti** prima di poter attaccare. Il rosso di B
 non va a segno. Poi B tira due bianchi. Contro i guerrieri ci arriva e non perde
 niente; contro gli hobgoblin, che nessuno attaccava, resta sotto di 7, perde
@@ -682,7 +682,7 @@ L'esempio è al gradino 3. Quali urgenze arriveranno, e quando, lo sa solo il DM
 il giorno prima che l'orda sia sotto le mura. Servono i gradini 1 e 2 e queste
 due pagine.
 
-Sul pendio ogni eroe tira solo sul nemico della propria squadra, anche Dara. Il
+Sul pendio ogni eroe tira solo contro il nemico della propria squadra, anche Dara. Il
 Fuoco di copertura qui non si usa: ogni squadra ha un reparto solo.
 
 **La scena.** Sul pendio sotto la fortezza ogni eroe guida dei guastatori: un
@@ -715,7 +715,7 @@ il round finisce la battaglia è finita. Una squadra da sola non si ritira.
 Un numero massimo di round non c'è.
 
 **La squadra travolta.** Alla terza tacca, o a 0 PFU, la squadra fugge. L'orda
-trova e disfa le mezze trappole che aveva scavato. L'eroe torna alle mura con i
+trova e disfa le mezze trappole scavate dalla squadra. L'eroe torna alle mura con i
 punti ferita che gli restano.
 
 **La retroguardia.** Nel round della ritirata un eroe può restare indietro a

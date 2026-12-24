@@ -30,7 +30,7 @@ uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo pe
    Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
 2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 18 briganti in quattro round.
-3. Fate leggere a uno di voi, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
+3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
    mentre legge. Poi rimettete tutto com'era.
 
 **La scaletta.** I minuti sono stime a tavolino, da correggere con quelli che
@@ -63,7 +63,7 @@ anneriscono una casella per ogni caduto, in una fila sola: è il totale.
 
 Se un colpo fa cadere più briganti di quanti ne restano nel cerchio, contano solo
 quelli che c'erano: ditelo, e fate annerire le caselle giuste. Di Mazzieri basta
-un cerchio: quando cade il secondo cerchio sono almeno 21 briganti, e i giocatori
+un cerchio: quando cade il secondo cerchio i briganti caduti sono almeno 21, e i giocatori
 hanno già vinto.
 
 **Chi li guida.** Una donna col cappello di feltro, che resta sull'altra riva.
@@ -95,7 +95,7 @@ Il cerchio rimasto resta dov'è, coi briganti che ha.
 
 ### Round 1 · Provano
 
-Due Tagliaborse: difesa **20**, assalto **30**. Seguite i sette passi di
+Due Tagliaborse: difesa **20**, assalto **30**. Seguite i sette passi del
 fascicolo dei giocatori ad alta voce, uno per volta, senza fretta: chi capisce questo round ha
 capito il gioco.
 
@@ -182,7 +182,7 @@ solo.
 
 1. Le tre cose che ricordi della battaglia.
 2. Il momento in cui ti sei annoiato. «Mai» va bene.
-3. Una regola che non hai capito e hai fatto finta di sì.
+3. Una regola che non hai capito e hai fatto finta di averla capita.
 
 Poi, a voce, compilate insieme la pagina «Dopo la partita».
 

@@ -118,14 +118,14 @@ resta vuoto fino alla fine del round; all'inizio del round dopo il DM ci mette i
 Mazzieri. 
 
 Un cerchio cade quando non ha più briganti. Fino a quel momento attacca con gli
-stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come da completi.
+stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come se fossero al completo.
 
 <!-- nuova-pagina -->
 
 ## I due dadi
 
-Tirate voi, sia per colpire sia per difendervi. Il DM tira un dado solo per due
-incantesimi di Harbek. Si fa ogni volta la stessa
+Tirate voi, sia per colpire sia per difendervi. Il DM tira i dadi soltanto
+per due incantesimi di Harbek. Si fa ogni volta la stessa
 cosa: **tirate il dado, sommate un numero, guardate se arrivate a un altro
 numero**. L'1 e il 20 sul dado non hanno niente di speciale.
 
@@ -161,14 +161,14 @@ sul foglio della vostra coppia.
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Non c'è niente da tenere
    segreto, nemmeno al DM.
 3. **Dite e scrivete.** Chi guida dice l'ordine. Chi fa il gesto dice il gesto e, se
-   colpisce qualcuno, contro quale cerchio: sinistra o destra. Poi ognuno scrive il
-   suo sul foglio, e non si cambia più.
+   colpisce qualcuno, contro quale cerchio: sinistra o destra. Poi ognuno scrive la sua
+   scelta sul foglio, e non si cambia più.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
    tira il dado rosso della sua coppia.
 5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
    briganti sono 18, avete vinto e ci si ferma qui.
-6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un
-   bianco contro il suo; se il suo è caduto, non tira. Annerite i soldati persi.
+6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un bianco contro il suo
+   cerchio; se quel cerchio è caduto, non tira. Annerite i soldati persi.
 7. **Fine.** Se avete ancora soldati, scambiate i due esagoni della coppia e si
    ricomincia dal punto 1. Dopo il quarto round è finita.
 
@@ -220,10 +220,10 @@ tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
 - **Fate cadere più briganti di quanti ne ha il cerchio.** Contano solo quelli che
   c'erano.
 - **Un eroe è ferito.** Vale solo per il round dopo: se sceglie Combattere, toglie
-  2 dal totale. Poi la ferita passa, anche se ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
+  2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
   perdere.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il suo reparto toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta e tira un
+  gesto. Da adesso il reparto di quella coppia toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta e tira un
   bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
@@ -270,7 +270,7 @@ scrive 7 a sinistra e 9 a destra.
 **6 · I dadi bianchi.** I due cerchi sono ancora in piedi, e attaccano.
 
 - Harbek tira per i Veterani. Il dado fa 6, e 6 + 22 + 1 del canto = **29**.
-  L'assalto è 30: con 29 resti sotto di 1. Cade **1** soldato.
+  L'assalto è 30: con 29 si resta sotto di 1. Cade **1** soldato.
 - Dara tira per i Balestrieri. Il dado fa 12, e 12 + 19 + 1 del canto = **32**.
   Ci arriva: nessuna perdita.
 

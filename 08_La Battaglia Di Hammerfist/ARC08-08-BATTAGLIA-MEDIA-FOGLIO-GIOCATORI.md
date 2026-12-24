@@ -157,15 +157,15 @@ eroi passano nell'altro settore dal round dopo: lì possono solo Combattere o Co
 4. **I gesti.** Comincia il Mulino, poi il Granaio. Chi canta o comanda lo dice per primo.
    Chi colpisce tira il suo dado rosso.
 5. **I dadi rossi.** Uno per reparto, lo tira il suo eroe, contro il cerchio di fronte.
-6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un
-   bianco contro il suo; se il suo è caduto, non tira.
+6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un bianco contro il suo
+   cerchio; se quel cerchio è caduto, non tira.
 7. **Il conto.** Settore per settore: quanti sono caduti? Meno di 4, una tacca, salvo che
    siano caduti tutti e due i cerchi. Poi aggiornate il morale per i reparti e i settori
    persi: vale dal round dopo.
 
 ## L'ordine: che cosa fa il reparto
 
-Ognuno dà l'ordine al suo, uno solo per round. A questi numeri aggiungete il morale.
+Ognuno dà l'ordine al suo reparto, uno solo per round. A questi numeri aggiungete il morale.
 
 | Ordine | Che cosa vuol dire | Guardia | Veterani | Balestrieri |
 |---|---|---|---|---|
@@ -223,14 +223,14 @@ degli ordini, tutti insieme, decidete **chi ci va**.
 ## La sfida al capitano
 
 I mercenari hanno un capitano. Finché è in campo dà +1 alla difesa e all'assalto dei
-suoi: i numeri che vi dice il DM ne tengono già conto. Quando arriva ve lo dice lui, e da quel
-momento lo potete sfidare.
+suoi: i numeri che vi dice il DM ne tengono già conto. Il DM vi dice quando arriva, e
+da quel momento potete sfidare il capitano.
 
 - Lo sfidate **una volta sola** in tutta la battaglia, entro il sesto round, mentre ne
   parlate (passo 2),
   con **uno o due eroi**, di qualunque settore. Chi va perde il gesto di quel round.
 - Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**.
-- **Se lo vincete**, dal round dopo il capitano non c'è più e il morale è salito di 2.
+- **Se lo vincete**, dal round dopo il capitano non c'è più e il morale sale di 2.
 - **Se lo perdete**, il capitano resta in campo fino alla fine. Gli eroi tornano al
   loro posto, e quello che hanno subìto nel duello finisce lì.
 
@@ -239,7 +239,7 @@ momento lo potete sfidare.
 - **Il cerchio che dovevate colpire è già caduto in questo round.** Reparto o eroe,
   colpite l'altro cerchio del settore. Se sono caduti tutti e due, non si tira.
 - **Fate cadere più mercenari di quanti ne ha il cerchio.** Contano solo quelli che c'erano.
-- **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi la ferita passa, anche se ha fatto altro. Nel duello non conta.
+- **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. Nel duello non conta.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altro reparto del
   settore tira un bianco per ogni cerchio ancora in piedi. L'eroe rimasto senza
   reparto continua a fare il suo gesto.
@@ -313,8 +313,8 @@ diagonale vale uno lo stesso. Il DM muove il capitano. **Chi non duella tira i d
 capitano.** A ogni suo turno il DM dice contro chi va, se attacca una volta, due o
 nessuna, e che numero
 sommare a ogni attacco. Gli attacchi di un turno sono contro lo stesso eroe. Si tira un dado
-per attacco, non di più: lo tira uno di chi non duella, e con due attacchi ne tirano due,
-uno a testa. Ogni dado deve arrivare alla **difesa** dell'eroe scritta qui sotto.
+per attacco, non di più: lo tira uno di quelli che non duellano; con
+due attacchi tirano in due, un dado a testa. Ogni dado deve arrivare alla **difesa** dell'eroe scritta qui sotto.
 Ogni colpo fa **18** danni.
 
 **Avete quattro giri.** In un giro ognuno ha un turno, gli eroi e il capitano. Vincete
@@ -324,7 +324,7 @@ DM: è abbattuto quando arrivano a 0.
 
 **Si comincia.** Mettete gli esagoni sulle caselle segnate. Ognuno tira un dado da
 venti facce e somma la sua **iniziativa**: si gioca dal più alto al più basso, sempre
-nello stesso ordine. Se due pareggiano, tirano di nuovo il dado, senza sommare niente: il più alto va prima.
+nello stesso ordine. Se due pareggiano, tirano di nuovo il dado, senza sommare niente: il più alto va per primo.
 
 **Per colpire** tirate il dado da venti, sommate il numero dell'attacco e arrivate
 alla difesa del capitano, che vi dice il DM. Qui il **20 colpisce sempre** e l'**1 manca sempre**.
@@ -349,8 +349,8 @@ Allontanarsi dal capitano non costa niente.
 
 Le prime tre valgono per tutti, anche per il capitano.
 
-- **Il canale gelato** (sulla mappa «ghiaccio») taglia il campo da parte a parte: entrare in un suo quadretto conta
-  due, e non si può caricare attraversandolo.
+- **Il canale gelato** (sulla mappa «ghiaccio») taglia il campo da parte a parte: entrare in un suo
+  quadretto conta doppio, e non si può caricare attraversandolo.
 - **La pedana**, quella dove i carri si fermano a scaricare: salirci costa due quadretti del vostro movimento invece
   di uno, e se non vi bastano ci arrivate il turno dopo. Da lassù si ha **+2**
   a ogni attacco contro chi sta sotto.
