@@ -192,13 +192,15 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 12 | l'ascia prende la parola | Mercer lead | 4 |
 | SCENA 12 | l'aura | LotR lead | 6 |
 | SCENA 12 | il torque | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore | 7 |
-| SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 6 |
-| SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 9 |
-| SCENA 13 | Hammerfist, quella che avete difeso stamattina, cresce come cresce una | — | 7 |
-| SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 8 |
-| SCENA 13 | Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata | — | 7 |
-| SCENA 13 | Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secon | — | 9 |
-| SCENA 13 | il corpo nuovo, Hella come un seme | BG3 lead | 8 |
-| SCENA 13 | il corpo nuovo, Artemis buttato giù | Salvatore lead | 7 |
+| SCENA 13 | l'incudine: la forgia e il vento | LotR lead | 7 |
+| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 4 |
+| SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore lead | 7 |
+| SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 7 |
+| SCENA 13 | la voce nella valle | LotR lead | 7 |
+| SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 12 |
+| SCENA 13 | la caduta, 2 di 3: la fortezza che cresce | LotR lead | 10 |
+| SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 11 |
+| SCENA 13 | Per te lo strappo finisce di colpo, Thorik, come un martello che trova | — | 7 |
+| SCENA 13 | Tordek. Tre respiri. Il primo è ancora tuo, nel rosso. Il secondo non | — | 8 |
+| SCENA 13 | il corpo nuovo, Hella come un seme | BG3 lead | 9 |
+| SCENA 13 | il corpo nuovo, Artemis buttato giù | Salvatore lead | 9 |
