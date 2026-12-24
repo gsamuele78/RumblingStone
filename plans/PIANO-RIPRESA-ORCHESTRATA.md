@@ -962,6 +962,20 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] nessun estrattore né scaricatore di flussi di YouTube entra nel repo · `! grep -rIl "yt_dlp\|youtube_dl\|pytube" scripts/ interfacce/ --include=*.py --include=*.toml`
     - [ ] un candidato diverso dal browser è un'integrazione spenta per difetto · `grep -q "enabled = false" docs/audit/lettore-audio-video.md`
 
+- [ ] **R-356** Il server dei tool in sola lettura nega tutto, salvo una lista di ammessi provata
+  - Padre: R-234 · Canale: testing · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-24 · Fonte: revisioni a freddo del server dei tool nel ramo del nodo (ADR-0200) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: senza `--allow-write` parte solo ciò che `scripts/sola_lettura.toml` elenca, e ogni voce gira in prova su una copia del repo senza cambiare file; nomi senza cartelle, nessun percorso in `.git/` o con `~`, nessun valore testuale che cominci per «-», tool di sistema non esposti, stdin chiuso, albero dei processi fermato da timeout e segnali. La scelta è in ADR-0200.
+  - Misura: `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py scripts/tests/test_mcp_sola_lettura.py scripts/tests/test_esecutore.py`; tool che partono senza il permesso: 163 su 184 prima, 75 su 177 dopo.
+  - Limiti: la prova non vede i processi non Python fuori dalle cartelle fotografate, i rami non percorsi e le combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; `taskkill` non è provato su Windows. Restano da riammettere con la loro prova i tool negati di uso comune.
+  - Criteri:
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 1 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_1`
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 2 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_2`
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 3 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_3`
+    - [x] la lista nega ciò che non nomina · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k TestLista`
+    - [x] i rifiuti e i censimenti passano · `python3 -m pytest -q scripts/tests/test_mcp_sola_lettura.py`
+    - [x] timeout e segnali fermano l'albero dei processi · `python3 -m pytest -q scripts/tests/test_esecutore.py`
+    - [x] la decisione è scritta · `test -f plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge

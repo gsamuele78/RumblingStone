@@ -364,10 +364,6 @@
           "misura-stile": {
             "type": "boolean",
             "description": "Luminanza, contrasto, saturazione e dettaglio di ogni tessera, con le medie per fonte."
-          },
-          "blender": {
-            "type": "string",
-            "description": "Il comando di Blender, se non è nel PATH (senza: il binario, poi il modulo bpy)."
           }
         },
         "required": [],
@@ -569,14 +565,6 @@
               "inkscape",
               "browser"
             ]
-          },
-          "browser": {
-            "type": "string",
-            "description": "Binario Chromium/Chrome da usare."
-          },
-          "inkscape": {
-            "type": "string",
-            "description": "Binario Inkscape da usare."
           }
         },
         "required": [
@@ -790,10 +778,6 @@
               "v3",
               "v5"
             ]
-          },
-          "lancia": {
-            "type": "boolean",
-            "description": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai."
           },
           "registro": {
             "type": "string",
@@ -1057,10 +1041,6 @@
           "con-insidie": {
             "type": "boolean",
             "description": "Tiene le insidie nella pianta (default: fuori, sono note del DM)."
-          },
-          "blender": {
-            "type": "string",
-            "description": "Comando di Blender, se non e' nel PATH."
           },
           "piano-solo": {
             "type": "boolean",
@@ -2018,10 +1998,6 @@
           "outdir": {
             "type": "string",
             "description": "Cartella di output (default: <manifest dir>/pdf/, gitignored via *.pdf)."
-          },
-          "browser": {
-            "type": "string",
-            "description": "Binario Chromium/Chrome da usare."
           }
         },
         "required": [
@@ -3180,43 +3156,6 @@
       "deterministic": true
     },
     {
-      "name": "build_skills",
-      "description": "«Come faccio arrivare le skill aggiornate all'agente che uso, nel formato che vuole lui?»\n\nCostruisce i pacchetti skill per-agente (compact.md/structured.yaml/machine.json) e li deploya in ~/.<agent>/skills/.",
-      "use_case": "«Come faccio arrivare le skill aggiornate all'agente che uso, nel formato che vuole lui?»",
-      "invocation": "./scripts/build-skills.sh",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "no-deploy": {
-            "type": "boolean",
-            "description": "Solo build (per CI)."
-          },
-          "skill": {
-            "type": "string",
-            "description": "Costruisce una sola skill."
-          },
-          "measure": {
-            "type": "boolean",
-            "description": "Report compressione."
-          },
-          "dry-run": {
-            "type": "boolean",
-            "description": "Mostra cosa farebbe."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "build/<skill>/*"
-      ],
-      "exit_codes": {
-        "0": "ok",
-        "1": "errore build"
-      },
-      "deterministic": true
-    },
-    {
       "name": "build_legenda_skill",
       "description": "«La pagina della skill che i giocatori e gli agenti leggono dice ancora la verita' su cosa sia un muro?»\n\nGenera le tabelle di skills/rumblingstone-mapmaking/references/legenda-universale.md dalla fonte unica, fra i marcatori legenda:auto-begin/end. Era una copia a mano: le 63 voci coincidevano, ma niente lo garantiva, e un blocco di nota infilato fra le righe spezzava gia' una tabella in due.",
       "use_case": "«La pagina della skill che i giocatori e gli agenti leggono dice ancora la verita' su cosa sia un muro?»",
@@ -3356,7 +3295,18 @@
         "properties": {
           "comando": {
             "type": "string",
-            "description": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto"
+            "description": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto",
+            "enum": [
+              "controlla",
+              "prepara",
+              "esito",
+              "valuta",
+              "esempi",
+              "impronta",
+              "esegui",
+              "registra",
+              "cricchetto"
+            ]
           },
           "minimo": {
             "type": "integer",
@@ -3570,29 +3520,6 @@
       "deterministic": true
     },
     {
-      "name": "avvia_languagetool",
-      "description": "«Voglio una verifica in più sulla grammatica di un master, senza mandare il testo a un servizio esterno: come avvio il server?»\n\nAvvia un server LanguageTool 6.8 locale (solo 127.0.0.1) per il secondo lettore di `ciclo_prosa.py segnala --languagetool`; scarica i jar da Maven Central in ~/.cache la prima volta.",
-      "use_case": "«Voglio una verifica in più sulla grammatica di un master, senza mandare il testo a un servizio esterno: come avvio il server?»",
-      "invocation": "./scripts/avvia_languagetool.sh [PORTA]",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "PORTA": {
-            "type": "integer",
-            "description": "Porta locale del server (default 8081)."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [],
-      "exit_codes": {
-        "0": "ok",
-        "1": "Java o Maven mancante"
-      },
-      "deterministic": true
-    },
-    {
       "name": "azzera_partita",
       "description": "«Un gruppo nuovo riparte da zero: cosa si azzera, cosa resta, e la sua CI e' verde?»\n\nAzzera la PARTITA per un gruppo nuovo (stato, storico, sessioni, recap) e lascia il prodotto; l'elenco e' dmcore/partita.py. Valida il nuovo state.yaml prima di scrivere e rigenera state.md (ADR-0050 §7).",
       "use_case": "«Un gruppo nuovo riparte da zero: cosa si azzera, cosa resta, e la sua CI e' verde?»",
@@ -3628,9 +3555,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "corsa": {
+          "comando": {
             "type": "string",
-            "description": "Genera i dieci casi contro il modello locale."
+            "description": "corsa (modello locale) · coppie (foglio cieco) · esito FOGLIO",
+            "enum": [
+              "corsa",
+              "coppie",
+              "esito"
+            ]
           },
           "url": {
             "type": "string",
@@ -3694,10 +3626,6 @@
             "type": "boolean",
             "description": "Stampa le dimensioni dei prompt: nessuna rete, nessun file."
           },
-          "coppie": {
-            "type": "string",
-            "description": "Foglio alla cieca fra due corse, chiave a parte."
-          },
           "a": {
             "type": "string",
             "description": "Corsa di riferimento, es. B-con-1."
@@ -3710,13 +3638,13 @@
             "type": "string",
             "description": "Dove scrivere il foglio."
           },
-          "esito": {
-            "type": "string",
-            "description": "Legge il foglio compilato e la chiave."
-          },
           "giudice": {
             "type": "string",
             "description": "Lo stesso foglio compilato da un giudice automatico."
+          },
+          "foglio": {
+            "type": "string",
+            "description": "Con esito: il foglio compilato."
           }
         },
         "required": [],
@@ -3853,21 +3781,22 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "segnala_FILE": {
+          "comando": {
             "type": "string",
-            "description": "Primo giro: i passaggi da correggere, con la norma e il rimedio."
-          },
-          "revisione_ORIGINALE_RISCRITTO": {
-            "type": "string",
-            "description": "Il documento di revisione da approvare modifica per modifica."
+            "description": "segnala FILE · revisione ORIGINALE RISCRITTO · applica REVISIONE · lotto FILE... · misura ORIGINALE RISCRITTO · registro · rigenera REVISIONE.md",
+            "enum": [
+              "segnala",
+              "revisione",
+              "applica",
+              "lotto",
+              "misura",
+              "registro",
+              "rigenera"
+            ]
           },
           "o": {
             "type": "string",
             "description": "Dove scrivere il documento di revisione (altrimenti a schermo)."
-          },
-          "applica_REVISIONE": {
-            "type": "string",
-            "description": "Secondo giro: applica le modifiche spuntate e rimisura."
           },
           "data": {
             "type": "string",
@@ -3881,25 +3810,13 @@
             "type": "boolean",
             "description": "Applica anche le modifiche segnate «auto» e lo scrive nel documento di revisione."
           },
-          "lotto_FILE...": {
-            "type": "string",
-            "description": "I pacchetti da riscrivere, uno per file, e la classifica dei file per punteggio MQM."
-          },
-          "misura_ORIGINALE_RISCRITTO": {
-            "type": "string",
-            "description": "Di quanto il riscritto migliora l'originale, norma per norma e in punti MQM; esce 1 se qualcosa peggiora."
-          },
-          "registro": {
-            "type": "string",
-            "description": "I miglioramenti applicati, uno per revisione, con il totale."
-          },
           "check": {
             "type": "boolean",
             "description": "Con `registro`: il cancello, esce 1 se una revisione applicata ha peggiorato la misura."
           },
-          "rigenera_REVISIONE.md": {
+          "file": {
             "type": "string",
-            "description": "Quando l'originale è cambiato dopo la revisione: le stesse modifiche riportate sul testo di oggi, e il documento riscritto con le spunte azzerate."
+            "description": "I file del sottocomando, nell'ordine in cui li vuole."
           }
         },
         "required": [],
@@ -3923,17 +3840,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "campione": {
+          "comando": {
             "type": "string",
-            "description": "Sceglie e congela i box: --ref, --seme, --per-file, --uscita, FILE..."
-          },
-          "coppie": {
-            "type": "string",
-            "description": "Scheda e chiave: --campione, --dopo, --seme, --scheda, --chiave."
-          },
-          "esito": {
-            "type": "string",
-            "description": "Scioglie la chiave: --chiave, --voti."
+            "description": "campione · coppie · esito",
+            "enum": [
+              "campione",
+              "coppie",
+              "esito"
+            ]
           }
         },
         "required": [],
@@ -3942,33 +3856,6 @@
       "outputs": [],
       "exit_codes": {
         "0": "ok"
-      },
-      "deterministic": true
-    },
-    {
-      "name": "claude_progetto",
-      "description": "«Perché nei thread del progetto non girano l'hook, le skill del repo e rumblingstone-tools?»\n\nScrive nella cartella che contiene il clone un CLAUDE.md corto, il settings.json e il .mcp.json del repo a percorsi assoluti (ADR-0140).",
-      "use_case": "«Perché nei thread del progetto non girano l'hook, le skill del repo e rumblingstone-tools?»",
-      "invocation": "./scripts/claude-progetto.sh [cartella]",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "cartella": {
-            "type": "string",
-            "description": "Dove scrivere; di default la cartella che contiene il repo."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "<cartella>/CLAUDE.md",
-        "<cartella>/.claude/settings.json",
-        "<cartella>/.mcp.json"
-      ],
-      "exit_codes": {
-        "0": "ok",
-        "1": "errore"
       },
       "deterministic": true
     },
@@ -4117,37 +4004,18 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "registra": {
+          "azione": {
             "type": "string",
-            "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
-          },
-          "stato": {
-            "type": "string",
-            "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
-          },
-          "verdetto": {
-            "type": "string",
-            "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
-          },
-          "calibra": {
-            "type": "string",
-            "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
-          },
-          "finestre": {
-            "type": "string",
-            "description": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
-          },
-          "sonda": {
-            "type": "string",
-            "description": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
-          },
-          "gradino": {
-            "type": "string",
-            "description": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
-          },
-          "comando": {
-            "type": "string",
-            "description": "Con sonda, il comando al posto di quello in configurazione."
+            "description": "registra FILE · stato · verdetto N · calibra · finestre FILE · sonda · gradino",
+            "enum": [
+              "registra",
+              "stato",
+              "verdetto",
+              "calibra",
+              "finestre",
+              "sonda",
+              "gradino"
+            ]
           },
           "registro": {
             "type": "string",
@@ -4176,6 +4044,14 @@
           "check-copia": {
             "type": "string",
             "description": "Esce 1 se la copia non corrisponde al sorgente."
+          },
+          "file": {
+            "type": "string",
+            "description": "Con registra e finestre: i file da leggere."
+          },
+          "n": {
+            "type": "integer",
+            "description": "Con verdetto: quanti thread."
           }
         },
         "required": [],
@@ -4634,10 +4510,6 @@
           "rispetto-a": {
             "type": "string",
             "description": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta."
-          },
-          "registro": {
-            "type": "string",
-            "description": "Il registro delle voci."
           }
         },
         "required": [],
@@ -4685,48 +4557,6 @@
       "exit_codes": {
         "0": "analisi stampata",
         "1": "--check: un bersaglio e' un archivio dichiarato"
-      },
-      "deterministic": true
-    },
-    {
-      "name": "gate_locale",
-      "description": "«Prima di spingere: la CI tornerà verde?»\n\nI gate del job validate della CI eseguiti sulla macchina, letti da .github/workflows/ci.yml e non da una lista copiata: un gate nuovo in CI entra da solo. Salta, dicendolo, i passi che installano e quelli con espressioni di GitHub che qui non hanno valore; continue-on-error vale come avviso; --rapido salta i corridori dei test. --pre-push tiene solo i gate bloccanti e veloci: è il hook pre-push (ADR-0143).",
-      "use_case": "«Prima di spingere: la CI tornerà verde?»",
-      "invocation": "python3 scripts/gate_locale.py --rapido",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "rapido": {
-            "type": "boolean",
-            "description": "Salta i corridori dei test (unittest, pytest)."
-          },
-          "pre-push": {
-            "type": "boolean",
-            "description": "Come --rapido, senza i passi non bloccanti né quelli lenti di LENTI: è il hook pre-push (ADR-0143)."
-          },
-          "elenco": {
-            "type": "boolean",
-            "description": "Elenca i passi e cosa ne farebbe, senza eseguire."
-          },
-          "solo": {
-            "type": "string",
-            "description": "Esegue solo i passi il cui nome o comando contiene il testo."
-          },
-          "base": {
-            "type": "string",
-            "description": "Il ramo per i gate che confrontano."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "stdout"
-      ],
-      "exit_codes": {
-        "0": "tutti i gate bloccanti verdi",
-        "1": "almeno un gate rosso",
-        "2": "ci.yml illeggibile"
       },
       "deterministic": true
     },
@@ -4879,26 +4709,6 @@
         "0": "ok",
         "1": "un indice manca o è vecchio (--check)",
         "2": "errore d'uso"
-      },
-      "deterministic": true
-    },
-    {
-      "name": "install_git_hooks",
-      "description": "«Come faccio a non scoprire in CI quello che il repo poteva dirmi prima del push?»\n\nInstalla gli hook git locali: post-merge (resync mirror skill) e pre-push (gate ADR-0009).",
-      "use_case": "«Come faccio a non scoprire in CI quello che il repo poteva dirmi prima del push?»",
-      "invocation": "./scripts/install-git-hooks.sh",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        ".git/hooks/*"
-      ],
-      "exit_codes": {
-        "0": "ok",
-        "1": "errore"
       },
       "deterministic": true
     },
@@ -5227,76 +5037,6 @@
       "deterministic": true
     },
     {
-      "name": "mcp_server",
-      "description": "«Voglio che l'agente chiami gli strumenti del repo da solo: come glieli espongo?»\n\nEspone i tool del repo a un client MCP: JSON-RPC su stdio, stdlib, catalogo preso da questo stesso manifest (ADR-0012, ADR-0030). E' una superficie d'esecuzione e si difende come tale: solo allowlist, mai una shell, argomenti validati sullo schema prima di partire, percorsi confinati sotto la radice del repo, timeout e tetto all'output. I tool che scrivono contenuto o fanno commit sono ELENCATI ma non partono senza --allow-write, perche' il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Un'uscita diversa da zero e' un risultato tradotto con gli exit_codes del manifest, non un errore di protocollo.",
-      "use_case": "«Voglio che l'agente chiami gli strumenti del repo da solo: come glieli espongo?»",
-      "invocation": "python3 scripts/mcp_server.py",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "allow-write": {
-            "type": "boolean",
-            "description": "Abilita i tool che scrivono contenuto o fanno commit."
-          },
-          "verbose": {
-            "type": "boolean",
-            "description": "Diagnostica su stderr (mai su stdout)."
-          },
-          "timeout": {
-            "type": "integer",
-            "description": "Secondi per chiamata."
-          },
-          "self-check": {
-            "type": "boolean",
-            "description": "Verifica catalogo, schemi e righe di comando; non parla il protocollo."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "stdout"
-      ],
-      "exit_codes": {
-        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
-        "1": "--self-check: almeno un tool non costruisce una riga valida"
-      },
-      "deterministic": true
-    },
-    {
-      "name": "mcp_server_sdk",
-      "description": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»\n\nLo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
-      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
-      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "allow-write": {
-            "type": "boolean",
-            "description": "Abilita i tool che scrivono contenuto o fanno commit."
-          },
-          "self-check": {
-            "type": "boolean",
-            "description": "Costruisce il server, conta i tool e esce."
-          },
-          "timeout": {
-            "type": "integer",
-            "description": "Secondi massimi per chiamata."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "stdout"
-      ],
-      "exit_codes": {
-        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
-        "2": "SDK `mcp` non installato"
-      },
-      "deterministic": true
-    },
-    {
       "name": "memoria",
       "description": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»\n\nADR-0087: la memoria del lavoro in un posto solo. Genera MEMORIA.md nella radice leggendo le fonti che hanno già la loro casa: le decisioni aperte (decisioni_dm), la lista viva di STATO-E-ORDINE §0, le revisioni della prosa ancora da approvare, il CHANGELOG recente, il registro dei miglioramenti. Nessuna data e nessuna rete: lo stesso repo dà lo stesso file, e --check in CI lo boccia quando resta indietro.",
       "use_case": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»",
@@ -5514,33 +5254,22 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "dataset": {
+          "comando": {
             "type": "string",
-            "description": "Ricostruisce pipeline/VOTI.json dalle coppie votate (tiene i voti della pipeline)."
+            "description": "dataset · modello · scegli · migliora FILE · campione · esito · languagetool",
+            "enum": [
+              "dataset",
+              "modello",
+              "scegli",
+              "migliora",
+              "campione",
+              "esito",
+              "languagetool"
+            ]
           },
-          "modello": {
+          "file": {
             "type": "string",
-            "description": "Leave-one-out, caso, «vince la più lunga», pesi: --scrivi aggiorna MODELLO.txt; --varianti [--tratti-esterni FILE] confronta base, +LT, +ppl, +Stanza, +tutto con McNemar."
-          },
-          "scegli": {
-            "type": "string",
-            "description": "Box da migliorare con un seme: --seme, --n, --uscita."
-          },
-          "migliora": {
-            "type": "string",
-            "description": "FILE --box N --candidate C.md [--scelte S.json --id P01] [--lt URL]: filtra, ordina, dice la migliore."
-          },
-          "campione": {
-            "type": "string",
-            "description": "Scheda cieca vincitrice contro originale: --scelte, --seme, --scheda, --chiave."
-          },
-          "esito": {
-            "type": "string",
-            "description": "Registra i voti e rifà il modello: --scelte, --chiave, --voti [--data]."
-          },
-          "languagetool": {
-            "type": "string",
-            "description": "[--url U] [--tratti-esterni F] [--scrivi] | --campione N --seme S --uscita F: rilievi di LanguageTool, precisione, calibrazione, varianti (languagetool/MISURE.txt)."
+            "description": "Con migliora: il file."
           }
         },
         "required": [],
@@ -5568,10 +5297,6 @@
             "type": "boolean",
             "description": "Prova a secco: non scrive niente."
           },
-          "scrivi": {
-            "type": "boolean",
-            "description": "Assegna le milestone con PATCH, a lotti."
-          },
           "tsv": {
             "type": "string",
             "description": "File dove scrivere la prova (numero, stato, milestone, regola)."
@@ -5583,14 +5308,6 @@
           "a": {
             "type": "integer",
             "description": "Ultima PR del lotto."
-          },
-          "pr": {
-            "type": "integer",
-            "description": "Una PR sola (il workflow al merge)."
-          },
-          "descrizioni": {
-            "type": "boolean",
-            "description": "Avanzamento del piano nella descrizione delle milestone."
           },
           "stati": {
             "type": "string",
@@ -5634,14 +5351,6 @@
           "github": {
             "type": "boolean",
             "description": "Confronta numero e titolo con le milestone di GitHub via gh; senza gh, non misurato."
-          },
-          "registro": {
-            "type": "string",
-            "description": "Il registro delle milestone."
-          },
-          "radice": {
-            "type": "string",
-            "description": "La radice del repo da cui si lanciano i comandi e si leggono i file."
           },
           "timeout": {
             "type": "number",
@@ -6846,10 +6555,6 @@
           "id": {
             "type": "string",
             "description": "sana: l'id dell'eluso da sanare"
-          },
-          "esegui": {
-            "type": "boolean",
-            "description": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
           },
           "fatto": {
             "type": "string",

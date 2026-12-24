@@ -865,7 +865,7 @@ def affianca(svg: Path, rev: str, browser: str, np, ritaglio: str | None = None)
     cella sola. Torna l'immagine e la quota di pixel cambiati."""
     from PIL import Image, ImageDraw, ImageFont
     rel = svg.resolve().relative_to(REPO).as_posix()
-    r = subprocess.run(["git", "show", f"{rev}:{rel}"], cwd=REPO, capture_output=True, text=True)
+    r = subprocess.run(["git", "show", "--end-of-options", f"{rev}:{rel}"], cwd=REPO, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"{rel} non esiste in {rev}: {r.stderr.strip()[-200:]}")
     a, b = (_raster(s, browser, np) for s in (r.stdout, svg.read_text(encoding="utf-8")))

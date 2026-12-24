@@ -47,6 +47,11 @@ class Base(unittest.TestCase):
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
         cls.catalogo = cls.crea_catalogo(Path(cls._tmp.name))
+        # i tool finti sono fra gli ammessi come quelli veri: senza, la sola lettura li nega tutti
+        finti = mock.patch.object(e, "ammessi",
+                                  lambda vera=e.ammessi(): {**vera, "lento": {}, "svelto": {}})
+        finti.start()
+        cls.addClassCleanup(finti.stop)
         cls.server = api_rotte.crea_server(cls.catalogo, cls.scrittura, TOKEN, 0)
         cls.porta = cls.server.server_address[1]
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
@@ -272,6 +277,21 @@ class TestContratto(unittest.TestCase):
     def test_contratto_non_si_abilita_la_scrittura_in_sola_lettura(self):
         self.assertEqual(dm.main(["--sola-lettura", "api", "--allow-write"]), 2)
 
+
+class TestCosaNonEsceDallApi(Base):
+    """Con la scrittura abilitata e il catalogo vero: i server e gli scarichi non ci sono."""
+
+    scrittura = True
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return e.carica()
+
+    def test_server_e_scarichi_non_partono_dall_api(self):
+        for nome in ("avvia_languagetool", "mcp_server", "mcp_server_sdk"):
+            with self.subTest(nome):
+                stato, corpo = self.chiedi("POST", f"/v1/tool/{nome}", corpo={})[:2]
+                self.assertEqual(stato, 404, corpo)
 
 if __name__ == "__main__":
     unittest.main()

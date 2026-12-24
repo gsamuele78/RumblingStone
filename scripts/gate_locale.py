@@ -60,6 +60,13 @@ LENTI: dict[str, tuple[int, str]] = {
 }
 
 
+def ramo(v: str) -> str:
+    """Un nome di ramo, non un pezzo di comando."""
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._/-]*", v) or ".." in v:
+        raise argparse.ArgumentTypeError(f"«{v}» non è un nome di ramo")
+    return v
+
+
 def passi(ci: Path = CI, base: str = "main") -> list[dict]:
     """I passi `run:` del job, ognuno con il suo esito previsto: esegui o salta, e perché."""
     import yaml
@@ -69,9 +76,10 @@ def passi(ci: Path = CI, base: str = "main") -> list[dict]:
         if "run" not in p:
             continue
         nome = p.get("name") or p["run"].strip().splitlines()[0]
-        run = p["run"].replace("${{ github.base_ref }}", base)
+        # il ramo arriva al passo da variabile d'ambiente, mai incollato nel testo che bash esegue
+        run = p["run"].replace("${{ github.base_ref }}", "${GITHUB_BASE_REF}")
         voce = {"n": i, "nome": nome, "run": run, "avviso": bool(p.get("continue-on-error")),
-                "salta": None}
+                "salta": None, "env": {"GITHUB_BASE_REF": base}}
         altre = ESPRESSIONE.findall(run)
         if INSTALLA.search(run):
             voce["salta"] = "installa"
@@ -123,7 +131,7 @@ def filtra(elenco: list[dict], rapido: bool = False, solo: list[str] | None = No
 
 def esegui(voce: dict, env: dict) -> tuple[int, str, float]:
     t = time.monotonic()
-    r = subprocess.run(["bash", "-eo", "pipefail", "-c", voce["run"]], cwd=REPO, env=env,
+    r = subprocess.run(["bash", "-eo", "pipefail", "-c", voce["run"]], cwd=REPO, env={**env, **voce.get("env", {})},
                        capture_output=True, text=True)
     return r.returncode, (r.stdout + r.stderr).strip(), time.monotonic() - t
 
@@ -136,7 +144,7 @@ def main(argv=None) -> int:
     ap.add_argument("--elenco", action="store_true", help="elenca i passi e cosa ne farebbe, senza eseguire")
     ap.add_argument("--solo", action="append", default=[], metavar="TESTO",
                     help="esegue solo i passi il cui nome o comando contiene TESTO (ripetibile)")
-    ap.add_argument("--base", default="main", help="il ramo per i gate che confrontano (default: main)")
+    ap.add_argument("--base", default="main", type=ramo, help="il ramo per i gate che confrontano (default: main)")
     args = ap.parse_args(argv)
     try:
         elenco = passi(base=args.base)
