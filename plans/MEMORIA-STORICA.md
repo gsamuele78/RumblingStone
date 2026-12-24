@@ -6204,7 +6204,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
-
 ### MS-0507 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
 - **Data:** 2026-12-21
 - **PR:** —
@@ -7337,7 +7336,39 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto. Prova vera del 23/12: `stop-docker.sh` eseguito con un demone Docker vero funziona; l'installazione non si completa su quella macchina (rete).
 - **Questioni aperte:** il codice di Homebrewery scaricato dagli script richiede Node >=26.4 mentre `setup.sh` controlla >=16 (difetto preesistente, non corretto; il clone non è fissato a una versione); `setup.sh`, `start.sh` e `setup-docker.sh` restano da provare fino in fondo su una macchina con rete. `avvia_languagetool` esposto e timeout che lasciava vivi i nipoti, trovati in questo lavoro, li chiude #1089 (MS-0591).
 
-### MS-0593 · 2026-12-24 · R-020: il Visto e i criteri del lotto 3 effort, già su main
+### MS-0593 · 2026-12-21 · STANDARD-STAMPA riconciliato: non si chiude, si dichiara cosa resta (R-056)
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0187
+- **Nodo:** R-056
+- **Temi:** stampa standard-stampa r-056 volume misure riconciliazione adr-0133
+- **Origine:** richiesta della routine «Audit settimanale PR e decisioni» del 21/12; riga del 2026-12-21 «R-056» in `plans/CHANGELOG.md`
+- **Testo:** il piano diceva «~40%, fermo dal 13/11» e la prova di ADR-0133 è scaduta il 28/11 senza risposta scritta (cercato in memoria storica, coda e piano ripresa). Il lavoro è andato avanti altrove: ADR-0145, ADR-0184, ADR-0187 (chiude il cieco di I6: corpo 10,8 pt, box «leggi» in tondo) e ADR-0188. Misura su main `b78e2818`: `misura_stampa --tutti --check` verde su 22 booklet; `misura_distanza_pagine --volume --tutti --check` rosso, 46 misure sotto soglia in 12 booklet (S1 14, S2 9, S3 10, S4 12, S5 1), quindi VOL-5 (stable) è bloccata. Le 46 sono prosa di gioco e appendici, non impaginazione
+- **Decisioni:** non si scrive ✅. Tre card a Jfs con la consigliata: ADR-0133 tenere; D2/I1/I5 chiudere come non perseguiti; V3 a carico di Jfs. L'esito va aggiunto alla voce dopo le risposte
+- **Verifica:** `check_plans_discipline.py` passa; le due misure sopra sono rilanciabili con i comandi citati
+- **Questioni aperte:** le 46 misure del volume (nodo con `autore-prosa-gioco`); I4, la migrazione del Bestiario allo schema, non è misurata
+- **Trovato nel repo:** `plans/PIANO-STANDARD-STAMPA.md` · `docs/audit/volume-booklet.json` · `docs/audit/stampa-booklet.json`
+- **Solo qui:** la cifra ~47% è 9 caselle su 19, conteggio mio; Il 2026-12-22 Jfs sceglie sulla card «Tenere: ADR-0133 accettata», dopo la stampa di prova. Riletto il 2026-12-24 dopo l'unione di main `457c78bb`: `misura_stampa --tutti --check` verde su 22 booklet; volume 47 misure (S1 14, S2 9, S3 11, S4 12, S5 1) in 12 booklet, la differenza dal 46 è la S3 per codice della serata Notte e Alba; I2 torna parziale (righe sotto 7 pt ammesse dai tetti: Abbazia 102, Palio 97, Drappo DM 29), quindi 8 caselle su 15, ~53% affiancata in `/mnt/project-files/stampa-prova-adr0133/`. Lo stesso giorno il coordinatore (non Jfs) ritira le altre due card e sceglie le consigliate: D2, I1, I5 e A4 non perseguiti (si riaprono se HTML/Homebrewery divergono dal PDF al tavolo), V3 fuori piano; cifra ~60%, 9 caselle su 15
+
+### MS-0594 · 2026-12-24 · Le impronte dei sistemi rigenerate dopo due scelte sulle schede
+
+- **Data:** 2026-12-24
+- **PR:** #1097
+- **ADR:** ADR-0111
+- **Nodo:** R-358
+- **Temi:** impronte banco d'invarianza CI ci.yml gate_locale conformita_statblocchi derive_statblocks dmcore statblock Boost log Benchmark
+- **Origine:** `impronte.py --confronta` usciva 1 su main 457c78bb; la fotografia era ferma al commit 42ccaea0 (12 su 12, #870).
+- **Testo:** `conformita_statblocchi` cambia con 926bd2d5 (#1023, R-319 lotto 3, 22/12): il Myconid Sovereign passa da «come la fonte» (Temp +14 contro 15, Vol +8 contro 9) a «torna», le schede che tornano salgono da 119 a 120 e quelle uguali alla fonte scendono da 1 a 0. `derive_statblocks` cambia con 739568b8 (#911, R-264, 18/12): Dara Occhiolesto esce dalle proposte scrivibili (proposte da 7 a 6, scrivibili da 4 a 3).
+- **Decisioni:** si rigenera con `--scrivi`, perché entrambi i cambi vengono da scelte di Jfs sulle schede. Cambiano solo quelle due chiavi.
+- **Misura:** prova incrociata (metodo di MS-0185): dati di 42ccaea0 con `scripts/` e `sistemi/` di main ridanno le impronte vecchie (9a001f04, 6b7e1727); dati di main con `scripts/` e `sistemi/` di 42ccaea0 danno le nuove (ac104324, 08ee9170). La differenza viene solo dai dati, e nessuna delle due viene da R-324 (#1086) o R-325 (#1087).
+- **Perché la CI non l'aveva fermato:** `impronte.py` non era in nessun workflow. È il banco d'invarianza dei lotti di ADR-0111, lanciato a mano, e confronta con una fotografia che cambia a ogni modifica legittima di una scheda. `test_impronta_creature.py`, che è in CI, è un'altra impronta.
+- **La CI ora lo lancia (R-358):** passo bloccante del job `validate` di `ci.yml`, dopo «Sistemi di gioco»; `gate_locale.py --pre-push` lo eredita. La riga rossa dice byte, codice d'uscita, hash prima e dopo, il comando e che cosa fare prima di `--scrivi`; il formato di `IMPRONTE.json` non cambia. Il passo dura 5,8-6,0 s ed è verde su Python 3.11-3.14, in un clone in un'altra cartella e con `env -i`; non è provato su un runner GitHub.
+- **Costo:** su 240 commit first-parent 4 hanno cambiato le impronte (926bd2d5, 739568b8, 3e0003cf, 3546917e). Ogni PR che cambia l'uscita di quegli strumenti deve rigenerare `IMPRONTE.json` dopo la prova incrociata, e due PR insieme possono entrare in conflitto su quel file.
+- **Rami `campaign-group`:** `update_xp_check` legge `campaign/sessions`, quindi il hook pre-push potrebbe fermare un push dopo una sessione. È una deduzione, non provata.
+- **Questioni aperte:** `dmcore.statblock.estrai` legge numeri anche dalle righe «Boost log» e «Benchmark», che sono storia. Su Dara legge CA 21 (la scheda dice 20) e TS Temp +6, Rifl +6, Vol +2 (le basi del ranger; i totali sono +14, +11, +5), e per questo `derive_statblocks` la considera completa. Con e senza quelle righe, 12 schede su 84 che le hanno cambiano CA, pf o TS letti; in diverse la riga di storia è l'unica fonte del numero, quindi non sono tutte letture sbagliate. Il lettore serve `derive_statblocks`, `impronta_creature` ed `extract_statblocks` (righe 223 e 327). Non legge solo quelle righe: senza di esse Dara dà pf 98, presi dal blocco `<!-- storico -->`, quindi il nodo deve coprire anche quello. Difetto preesistente, non corretto qui: la correzione vuole un nodo suo.
+
+### MS-0595 · 2026-12-24 · R-020: il Visto e i criteri del lotto 3 effort, già su main
 
 - **Data:** 2026-12-24
 - **PR:** #717
@@ -7347,5 +7378,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** Jfs ha chiesto se il lavoro «Ridurre il consumo di contesto nei thread» fosse finito; il coordinatore ha chiesto il Visto con rimando per i nodi già su main e i criteri dove mancavano.
 - **Testo:** il frontmatter `effort: low` dei cinque agenti haiku misurati e la sua voce in `plans/contesto/effort.json` sono su main dalla #604, ma nel piano R-020 restava `[ ]` senza «Criteri:». Ora è `[x]` con il Visto e due criteri, verificati prima di segnarli.
 - **Decisioni:** il Visto si scrive con `piano_ripresa.py --visto` e cita la #604, che ha fatto il lavoro: l'automazione al merge citerebbe la #717 e aprirebbe una seconda PR. Il corpo dice «Chiude: sì» come nelle PR del bot. Il criterio sulla #604 passa da `grep -qx true`, perché `gh api` da solo esce 0 anche quando risponde `false`.
-- **Verifica:** `stato_compito.py calcola R-020 --esegui` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 284 punti; `pytest scripts/tests/test_agenti.py` passa.
+- **Verifica:** `stato_compito.py calcola R-020 --esegui` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 285 punti; `pytest scripts/tests/test_agenti.py` passa.
 - **Questioni aperte:** nel ramo C restano aperti R-021, R-115, R-116, R-118 e, finché non entrano #718 e #715, R-144 e R-152. Resta senza nodo il banco più grande su haiku a medium per `autore-prosa-gioco` e `autore-master`. La PR è rimasta ferma dal 9/12.

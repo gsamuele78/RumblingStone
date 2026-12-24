@@ -1189,9 +1189,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [!] **R-056** Chiusura piano STANDARD-STAMPA (proposta dell'audit W49)
   - Padre: F · Milestone: continuo
-  - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1
+  - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1 · Thread: Chiudere il piano standard stampa
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
-  - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
+  - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (al 30/11 era ~40% e fermo dal 13/11; il 24/12 è 🟡 ~53%, con il residuo dichiarato nel piano).
+  - Criteri:
+    - [x] il piano dichiara cosa resta, con le misure del 2026-12-21 · `grep -q "Cosa resta il 2026-12-21" plans/PIANO-STANDARD-STAMPA.md`
+    - [x] le tre scelte aperte sono recepite: ADR-0133 da Jfs, D2/I1/I5 e V3 dal coordinatore (2026-12-22, reversibile) · `grep -q "Non perseguiti (scelta del coordinatore" plans/PIANO-STANDARD-STAMPA.md`
+    - [ ] le 47 misure del volume sotto soglia (erano 46 il 21/12) hanno un nodo con `autore-prosa-gioco` · non verificabile: il nodo non esiste ancora
+  - Nodo proposto (numero da assegnare al coordinatore): «Portare lo standard del volume sotto soglia sui 12 booklet», Resp `autore-prosa-gioco` con la skill di stile (introduzioni S1, descrizioni vicine alle mappe S3, appendici di regione S4), poi `impaginatore` e `lettore-a-freddo`; prima i 2 booklet della serata Notte e Alba (S1 e S3), poi gli altri. Misura: `python3 scripts/misura_distanza_pagine.py --volume --tutti --check` da 47 a 0; prosa passata dal voto cieco (ADR-0093). Sblocca VOL-5.
 
 - [x] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
   - Padre: F · Ordine: 35 · Milestone: continuo · Visto: #739 · f41665dc · 2026-12-10 · azione piano
@@ -2256,6 +2261,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei talenti si leggono dal `.pcg` citato in testa alla scheda, solo se i livelli di classe coincidono · `python3 -m pytest -q scripts/tests/test_verifica_talenti_pcgen.py`
     - [x] lotto 5: la balista si legge dalla tabella Siege Engines dell'SRD quando non è nella tabella delle armi, con un dado che non scala con chi la serve; i `PREMULT` di razza e regione si leggono dal `.pcg`; ciò che i lettori non capiscono resta non verificabile · `python3 -m pytest -q scripts/tests/test_balista_assedio.py scripts/tests/test_revisione_freddo_r322.py scripts/tests/test_verifica_talenti_pcgen.py`
     - [ ] il resto della composizione dei DV, le razze senza fonte (githyanki, orog, Krusk, gnoll in sella, ogre micelio, Azarr Kul), la scelta del DM su Lorana e Varis, il `PREMULT` con `PREABILITY` di Strong Soul, il gnoll senza export PCGen, i casi Des, Shield Proficiency e Improved Unarmed Strike che cambierebbero numeri e talenti, e i lotti successivi con quanto resta di avanzamento, razze e CA/incantatori/psionici, più i gialli del lotto 2 (attributi del loxo, talenti e fonte dello skullcrusher) · `non verificabile: lavoro non ancora fatto; la misura intera dura oltre 120 s`
+- [ ] **R-358** La CI confronta le impronte dei sistemi
+  - Padre: R-319 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: seguito di R-319 (MS-0593): `impronte.py --confronta` usciva 1 su main senza che nessun controllo lo vedesse · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: un passo bloccante del job `validate` di `ci.yml` lancia `impronte.py --confronta`, `gate_locale.py --pre-push` lo eredita, e una riga rossa dice che cosa è cambiato e che cosa fare prima di `--scrivi`. La fotografia committata è rigenerata dopo la prova incrociata.
+  - Misura: `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta` esce 0 (12 uscite, 5,8-6,0 s).
+  - Limiti: non provato su un runner GitHub. Ogni PR che cambia l'uscita di quegli strumenti rigenera `IMPRONTE.json` dopo la prova incrociata, e due PR che lo fanno insieme possono entrare in conflitto su quel file. Sui rami `campaign-group` `update_xp_check` legge `campaign/sessions`, quindi il hook pre-push potrebbe fermare un push dopo una sessione (deduzione non provata).
+  - Criteri:
+    - [x] il passo è bloccante, entra nel pre-push e il rosso si spiega · `python3 -m pytest -q scripts/tests/test_impronte_sistemi.py`
+    - [x] la fotografia committata combacia con le uscite · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
+    - [ ] il passo gira verde su un runner GitHub · `non verificabile: si vede alla prima PR`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri
   - Padre: R-298 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-298, R-297 · Dal: 2026-12-21 · Fonte: richiesta di Jfs del 21/12 (prova estesa su 5.x e PF2e dopo i lotti di R-292); via del coordinatore delle 14:08; rapporto `/mnt/project-files/regole-copertura-2026-12-20/PROVA-ESTESA-5X-PF2E.md` · Budget: 80 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: ogni lotto porta una capacità del catalogo per 5.x o per PF2e, con estrattore `--scrivi` e `--check` e cache via variabile (ADR-0126), e misura prima e dopo con l'audit a quattro sistemi. Le fonti sono l'indice di Archives of Nethys (PF2e) e l'API dnd5eapi.co (5.x, SRD 5.2.1 sotto CC-BY-4.0, letta dal PDF il 21/12). Niente testo di regole: solo nomi e numeri. Dove la fonte è d'avventura (Product Identity di Paizo) i nomi non entrano nel repo, che è pubblico: resta il conto per fonte. Prima di far uscire qualcosa dal repo si passa il gate di `rumblingstone-edizione`.
