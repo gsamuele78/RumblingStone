@@ -7384,7 +7384,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0596 · 2026-12-24 · R-359: i numeri di una scheda non si leggono dalle righe di storia
 
 - **Data:** 2026-12-24
-- **PR:** —
+- **PR:** #1098
 - **ADR:** ADR-0111
 - **Nodo:** R-359
 - **Temi:** lettore schede dmcore testo senza_storia statblock Boost log Benchmark era storico derive_statblocks impronta_creature Dara
