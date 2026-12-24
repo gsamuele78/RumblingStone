@@ -1532,8 +1532,8 @@ e un *muro di pietra* `[CANONE — DM 2026-10-19]`. Le cure le dà agli altri:
 i pf li perde lei, sulle Mura e davanti alla barella del Re nella ritirata.
 Ha due *guarigioni* al giorno, e la prima è per il Re: ogni alba il Re ha i
 suoi **196 pf**. Se un pregen le chiede una *guarigione* per sé, gliela dà, e
-il DM lo segna: se le ha date tutte e due ai pregen, il Re sale sul cancello
-con 196 meno i danni presi nei Giorni 1 e 2.
+il DM lo segna: se le ha date tutte e due ai pregen, il Giorno 3 il Re
+arriva al soffio con 196 meno i danni presi nei Giorni 1 e 2.
 
 **La notte, nel «Libretto» §8.** Ogni reparto vivo recupera 1 PFU; gli eroi
 dormono e recuperano tutto; il morale sale di 1 se il giorno è finito senza
@@ -2419,7 +2419,7 @@ benedetta e gli allaccia l'armatura; l'armaiolo porta a Dara le frecce
 
 ### SCENA 6 — 2E, 2B · Giorno 3, il corno e il soffio
 
-**In scena** — Dove: la Porta Interna · il cancello — Chi: Re Thorek · Fauci di Palude · il cavaliere
+**In scena** — Dove: la Porta Interna · il cancello — Chi: Re Thorek · Fauci di Palude · il cavaliere · i pregen
 
 **Quote**: piattaforma del Re 15 m sopra il cortile, Torre Ovest 20 m · drago da 60 a 34,5 m (round 1), fermo a 34,5 m (round 2 e 3), a 24 m quando soffia e poi a 31,5 m (round 4), da 31,5 a 18 m (round 5), a 18 m in piano (round 6), contati dal cortile esterno al fondo del suo spazio · caduta dalla piattaforma 5d6, dalla torre 6d6 (SRD).
 
@@ -2447,28 +2447,50 @@ segue con gli scudi alti. I pregen possono protestare, o mettersi davanti
 A chi gli dice che da lassù si comanda, il Re risponde senza voltarsi:
 *«Da lassù si guarda.»* Nessuna prova di parola lo ferma.
 
+**Quando parte.** Il cancello cade il Giorno 3 qualunque cosa facciano i pregen
+(Zona 1, «I pf del cancello»), quindi il DM sa già quando. Legge il box qui
+sopra **due round di griglia prima** di quello del cancello, e in quei due round
+i pregen possono parlare col Re, trattenerlo o muoversi: dove si mettono lo
+decidono loro. Nessun tiro dell'ariete lo fa partire.
+
 **Il conto dei round.** In armatura completa il Re fa 6 m con un movimento, 12
 con due, 18 di corsa. La Guardia tiene il suo passo. Un round di battaglia vale
-qui 10 round di griglia, e il cancello cade al round di griglia 1.
+qui 10 round di griglia: il cancello cade al round di griglia 1, che apre il
+round 1 di battaglia, e il corno suona all'11, che apre il round 2. Dalla Porta
+Interna alla terrazza di G1 sono **102 m** di cammino sulla MAPPA 2A (30 di
+scala della scarpa, 45 di cortile, 27 di scala chiusa), e altri 13,5 dalla bocca
+della scala al posto del Re (sulla 2B, da M14 a T19).
 
 | Round di griglia | Dov'è il Re | Il conto |
 |---|---|---|
-| **i due prima che il cancello cada** | parte al primo colpo d'ariete e scende dal camminamento | 2 round |
-| **1-5** | la scala della scarpa, 30 m di gradini rotti | metà velocità, niente corsa |
-| **6-8** | il cortile esterno, circa 45 m | di corsa |
-| **9-11** | la scala chiusa di G1, 27 m di gradini per 15 di salita | 12 m a round; all'11 suona il corno: è il round 1 della sequenza |
+| **i due prima che il cancello cada** | lascia il camminamento, scende la scala interna ed esce dalla Porta Interna | 2 round |
+| **1-5** | la scala della scarpa, 30 m di gradini rotti | i gradini rotti contano il doppio: con due movimenti fa 6 m a round invece di 12, e non può correre |
+| **6-8** | il cortile esterno, circa 45 m | di corsa, 18 m a round |
+| **9-11** | la scala chiusa di G1, 27 m di gradini per 15 di salita | due movimenti, 12 m a round: quando all'11 suona il corno (round 1 della sequenza) è all'ultima rampa |
 | **12** | la terrazza di G1 e la piattaforma, dietro gli scudi | round 2 della sequenza, prima del turno di Fauci |
 | **13** | sulla piattaforma | round 3: il solo round di margine |
 | **14** | **il soffio** | round 4 |
 
-`[INFERRED — Il Re parte al primo colpo d'ariete e arriva sulla piattaforma al round 2 della sequenza?; base: DM 2026-12-23, i round si contano e né lui né la Guardia volano; SRD, Movement; se partisse solo al corno arriverebbe dieci round dopo il soffio; un round di battaglia di 10 round di griglia è il rapporto già usato per la barella, 27 round dal 3 al 5]`
+`[INFERRED — Il Re parte due round di griglia prima che il cancello cada, all'annuncio del DM, e arriva sulla piattaforma al round 2 della sequenza?; base: DM 2026-12-23, scende a piedi quando i nani stanno per cedere e i round si contano; il cancello crolla il Giorno 3 (DM 2026-10-22); SRD, Movement; se partisse solo al corno arriverebbe dieci round dopo il soffio; un round di battaglia di 10 round di griglia è il rapporto già usato per la barella, 27 round dal 3 al 5]`
 
-**Se i pregen lo trattengono** un round, arriva al 13 e il soffio lo prende lo
-stesso. Con due round o più, quando comincia il 14 è ancora nella scala chiusa, dove il cono
-non entra `[INFERRED — Se il Re non è ancora sulla piattaforma, Fauci fa un altro giro e la sequenza slitta, o soffia senza di lui?; base: Fauci cerca il Re prima di fare qualsiasi altra cosa (scheda d'entrata, Scena 2)]`.
+#### Se i pregen lo trattengono
 
-> **Read-aloud (Salvatore lead) — il cancello, il terzo giorno.** *Al terzo
-> colpo d'ariete il cancello non geme più. Si piega, e il ferro dei cardini
+Il Re riparte appena lo lasciano, e ogni round perso sposta in avanti tutta la
+tabella. Fauci tiene la sua sequenza e soffia al 14, dopo che il Re ha mosso.
+
+| Round persi | Dov'è il Re quando Fauci soffia | Cosa cambia |
+|---|---|---|
+| **1** | sulla piattaforma, arrivato al 13 | niente: al 12 è già allo scoperto sulla terrazza, e il *dissolvi magie* lo prende |
+| **2 o 3** | allo scoperto, fra la bocca della scala di G1 e la piattaforma | è **dentro il cono**, e tira Riflessi CD 29, come sulla piattaforma. Al 12 era ancora nella scala chiusa: Fauci non lo vede, e il *dissolvi magie* non ha bersaglio |
+| **4 o più** | ancora nella scala chiusa | il cono non ci entra |
+
+Se al 12 il Re non è in vista, dai box dei round 2 e 3 si tolgono le frasi su
+di lui. `[INFERRED — Se al round 12 il Re non è ancora allo scoperto, Fauci soffia lo stesso al 14, o fa un altro giro e la sequenza slitta?; base: Fauci cerca il Re prima di fare qualsiasi altra cosa (scheda d'entrata, Scena 2); il cono della sequenza copre la terrazza di G1 da M14 a T19]`
+
+#### Il cancello cade
+
+> **Read-aloud (Salvatore lead) — il cancello, il terzo giorno.** *Sotto
+> l'ariete, stavolta, il cancello non geme più. Si piega, e il ferro dei cardini
 > canta una nota sola, lunga, prima di saltare. I battenti cadono verso
 > l'interno, sull'androne, e dietro c'è la strada, e sulla strada l'orda che
 > grida tutta insieme. Il fumo dei fuochi della notte sale ancora dalla
@@ -2522,9 +2544,9 @@ piattaforma.
 > per una. Dentro la scala del bastione ovest si sente salire il ferro della
 > Guardia. Che fate?*
 
-Al corno il Re è all'ultima rampa della scala di G1, e al round 2 è sulla
-piattaforma sopra il cancello, fra G1 e G2, dietro gli scudi, perché i nani
-restino ai loro posti (sopra, «Il Re a piedi»). Il soffio lo prende lì, e lo
+Se nessuno lo ha trattenuto, al corno il Re è all'ultima rampa della scala di
+G1, e al round 2 è sulla piattaforma sopra il cancello, fra G1 e G2, dietro gli
+scudi, perché i nani restino ai loro posti (sopra, «Il Re a piedi»). Il soffio lo prende lì, e lo
 prende lui `[CANONE — DM 2026-10-22]`. Le opzioni dei pregen cambiano quanto
 lo prende, non se: in ogni ramo l'acido gli arriva sull'armatura, salvo quello
 in cui una *protezione dall'energia* regge (sotto, «Il conto del Re»). Se i pregen
@@ -2544,6 +2566,7 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 |---|---|---|
 | il cavaliere | un hobgoblin in piastre nere legato a una sella bassa, alla spalla del drago, la lancia in resta e lo stendardo della mano rossa | grida in goblin al drago, che non risponde |
 | le Guardie Reali | dodici nani in armatura completa coi mantelli rossi del Re, intorno a lui sulla piattaforma | non dicono niente; nessuno scende se il Re non scende |
+| i pregen | quelli delle carte in mano ai giocatori; dove si mettono lo decidono loro | con la voce di chi li gioca |
 
 **Dove sta chi** (MAPPA 2B-CORRETTA, 40 × 26 a 1,5 m):
 
@@ -2558,7 +2581,7 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 | **Yrsa**, se c'è | U19, accanto al Re dall'altra parte di Borin, con lo stendardo `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | nel cono; il conto è sotto la tabella |
 | **Ragnhild**, se c'è | sul Bastione G2 accanto a Harbek, AD16 `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | fuori dal cono |
 | la Madre Superiora, le Cantitrici | U9 e AA9, nel cortile esterno | fuori dal cono, senza linea di vista sul drago dietro i bastioni |
-| **Fauci** | in quota, a sud-ovest; si ferma davanti a G1, 3 m oltre il bordo sud della mappa, sul confine fra le colonne M e N | Enorme, 3 × 3 quadretti |
+| **Fauci** | in quota, a sud-ovest; si ferma davanti a G1, sul confine fra le colonne M e N. Il segnalino va sul bordo sud della mappa; per le distanze il drago è 3 m più a sud, fuori dalla griglia | Enorme, 3 × 3 quadretti |
 
 I pregen possono essersi messi altrove, se lo hanno detto all'alba o al
 round 1: valgono le loro scelte. Chi era in un settore lontano è a un round
@@ -3002,8 +3025,12 @@ immediata» se il Re moriva. Il DM ha deciso il 2026-10-22 che il Re sale sul
 cancello al corno, e il soffio lo prende lui; il morale è quello del libretto.
 Se il Re muore qui, vale `ARC08-10` §2. Fino al 2026-12-24 il Re era già sulla
 piattaforma al corno, senza dire da dove ci arrivava; il DM ha deciso il
-2026-12-23 da dove comanda e che ci va a piedi. Il cancello cadeva «al primo
-colpo»: adesso al terzo, perché il Re parte due round prima.*
+2026-12-23 da dove comanda e che ci va a piedi. Il box del cancello diceva
+«al primo colpo d'ariete», poi «al terzo» coi due round del Re contati sui
+colpi: ma l'ariete colpisce una volta per round di battaglia, cioè ogni dieci
+round di griglia. Adesso il Re parte due round di griglia prima della caduta,
+all'annuncio del DM, e il box non conta i colpi. Con due round di ritardo il
+testo lo teneva al riparo nella scala: era già sulla terrazza, nel cono.*
 <!-- /storico -->
 
 #### I round 3 e 4
@@ -3581,7 +3608,7 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 | **vogliono fare una sortita** sul campo dell'orda | il campo è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno («Libretto» §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
 | **vogliono uccidere Gorthak o Grimjaw** | possono `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`. Sotto metà il comandante fugge («Libretto» §5); se i dadi lo portano a 0 pf o meno prima della fuga è abbattuto, e la vittoria conta: +2 alla rocca, −3 all'orda (si segna sulla scheda della serata, e per default nell'assedio non tocca i dadi del libretto), la sua carta si toglie subito e non torna nell'assedio; al finale Gorthak manca e Grimjaw torna indebolito (§0-bis, «Il comandante a 0 pf o meno»). Se fugge e un pregen lo insegue oltre il ponte o la rampa, quel pregen entra nell'orda da solo: il DM glielo dice, e lo lascia decidere |
 | **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano. Lo finisce qualunque colpo a segno se è a 0 pf esatti, un colpo di grazia se è morente; vivo, la rocca lo tiene legato, e stasera non si interroga `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
-| **chiudono il Re al sicuro il Giorno 3** | il Re sale lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e quei round si aggiungono al suo tragitto (Scena 6, «Il Re a piedi», «Se i pregen lo trattengono») |
+| **chiudono il Re al sicuro il Giorno 3** | il Re scende al cancello lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e quei round si aggiungono al suo tragitto (Scena 6, «Se i pregen lo trattengono») |
 | **esplorano il tunnel prima della ritirata** o mandano qualcuno a vederlo | il tunnel dietro la statua si apre solo spingendo la statua (Scena 7), e il Re non vuole che si apra prima del Giorno 3: chi lo apre di notte lo apre anche per l'orda. Se insistono e il Re cede, Dara in avanscoperta trova le tracce dei bugbear (Sopravvivenza CD 20 con Seguire Tracce): vale come la divinazione (§0), un'azione preparata a testa al round 1 della Scena 8 |
 | **evacuano i feriti e i civili prima** | i civili sono già al Cuore da prima dell'assedio; quanti, lo ha deciso il Consiglio della Sessione 1 (`ARC08-DEF-1`, Scena 5). I feriti restano: il tunnel non si apre (sopra), e i 90 della ritirata li comprendono già |
 | **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |

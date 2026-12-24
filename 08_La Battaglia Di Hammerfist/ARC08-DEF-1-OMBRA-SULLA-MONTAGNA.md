@@ -1116,16 +1116,18 @@ coi fatti: le baliste lo colpiscono e non succede niente.
 > giorno di pace, Fauci di Palude si mostra per la prima volta. Il drago
 > nero sorvola le difese senza fretta, alto sopra le torri, e basso quanto basta
 > perché tutti lo vedano. Le baliste lo colpiscono, e lui non se ne accorge.
-> La testa è fatta male: la mandibola è più larga del cranio, e a bocca chiusa
-> i denti di sotto restano fuori. Il suo soffio cade su una torre di vedetta
-> abbandonata, e la torre si scioglie in un fumo che morde la gola. Non ha
-> bisogno di parlare. Che fate?*
+> La testa è fatta male, e si vede anche da quaggiù: la mandibola è più
+> larga del cranio, e di profilo il muso ha la forma di un'incudine. Il suo
+> soffio cade su una torre di vedetta abbandonata, e la torre si scioglie in un
+> fumo che morde la gola. Non ha bisogno di parlare. Che fate?*
 
 **La mandibola** è un segno seminato qui e raccolto il Giorno 3, quando Fauci
 resta fermo in aria un round intero a fauci spalancate (`ARC08-DEF-2`, Scena 6,
 round 3) `[CANONE — DM 2026-12-23: il drago ha la bocca più larga del normale, e si vede dalla prima apparizione]`.
 Adesso il DM non la commenta. Se un giocatore chiede, la risposta è *«Sì. È
-così.»*
+così.»* A 60 m i denti non si distinguono: si vedono solo se il drago scende a
+30 m a rispondere a un colpo (sotto, «La risposta»), e a bocca chiusa quelli di
+sotto restano fuori.
 
 **Le regole della scena.**
 

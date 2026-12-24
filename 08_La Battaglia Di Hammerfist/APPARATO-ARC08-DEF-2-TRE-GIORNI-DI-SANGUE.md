@@ -24,6 +24,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | i guastatori | SCENA 5 | — | in goblin, a mezza voce; l'ogre conta i colpi in gigante |
 | il cavaliere | SCENA 6 | — | grida in goblin al drago, che non risponde |
 | le Guardie Reali | SCENA 6 | — | non dicono niente; nessuno scende se il Re non scende |
+| i pregen | SCENA 6 | — | con la voce di chi li gioca |
 | i portatori | SCENA 7 | — | contano i passi a voce bassa |
 | i bugbear assassini | SCENA 8 | — | non parlano: si fanno segni con le dita nel buio |
 | gli hobgoblin della diversione | SCENA 8 | — | urlano tutti insieme, apposta |
@@ -66,6 +67,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | tempo del ritorno, tira Sapienza Magica | 15 |
 | SCENA 5 | +25, Harbek +16) o Decifrare Scritture | 20 |
 | SCENA 5 | lì si sa con Conoscenze (storia) | 18 |
+| SCENA 6 | dentro il cono, e tira Riflessi | 29 |
 | SCENA 6 | nella zona di scivolamento (3d6, Riflessi | 15 |
 | SCENA 6 | zona di seppellimento, 8d6, Riflessi | 15 |
 | SCENA 6 | se è sulle Mura, tira Riflessi | 29 |
