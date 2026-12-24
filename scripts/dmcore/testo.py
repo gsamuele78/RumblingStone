@@ -1079,18 +1079,33 @@ _PARENTESI_ENFASI = re.compile(r"[ \t]?(?P<e>[*_]{1,2})\((?P<d>[^()\n]*)\)(?P=e)
 # («base: [SRD: Grapple]»); la marca non attraversa una riga vuota.
 _NOTA_APERTA = re.compile(
     r"[ \t]*\(?`?\[INFERRED\b(?:[^\[\]\n]|\[[^\[\]\n]*\]|\n(?![ \t>]*\n)){0,600}\]`?\)?")
-#: la riga rimasta con il solo segno d'elenco o di citazione
-_RIGA_SVUOTATA = re.compile(r"^[ \t]*(?:[-*+]|\d+\.|>)[ \t]*[.,;:]?[ \t]*\n", re.M)
+#: segno che marca il posto di una nota tolta, per pulire solo quelle righe
+_TOLTA = "\x00"
+#: la riga rimasta con il solo segno d'elenco o di citazione. Il numero d'elenco
+#: ha al più due cifre: «1372.» a capo è un anno, non un elenco
+_RIGA_SVUOTATA = re.compile(
+    r"^[ \t]*(?:(?:[-*+]|\d{1,2}\.|>)[ \t]*)?\x00[ \t\x00]*[.,;:]?[ \t]*\n", re.M)
 _NOTE_DETTE: "set[tuple[str, int]]" = set()
 
 
 def togli_note_di_lavoro(md: str, da: str) -> str:
-    """Il testo senza le note `[INFERRED …]`; su stderr quante e da quale file."""
-    righe_prima = md
-    md, n = _NOTA_APERTA.subn("", md)
+    """Il testo senza le note `[INFERRED …]`; su stderr quante e da quale file.
+
+    La marca nuda fra apici inversi resta: è una frase che parla della marca.
+    """
+    n = 0
+
+    def togli(m: "re.Match[str]") -> str:
+        nonlocal n
+        if m.group(0).strip(" \t()") == "`[INFERRED]`":
+            return m.group(0)
+        n += 1
+        return _TOLTA
+
+    md = _NOTA_APERTA.sub(togli, md)
     if not n:
-        return righe_prima
-    md = _RIGA_SVUOTATA.sub("", md)
+        return md
+    md = _RIGA_SVUOTATA.sub("", md).replace(_TOLTA, "")
     if (da, n) not in _NOTE_DETTE:
         _NOTE_DETTE.add((da, n))
         print(f"  ⚠ {n} note di lavoro [INFERRED] escluse dalla stampa: {da}", file=sys.stderr)

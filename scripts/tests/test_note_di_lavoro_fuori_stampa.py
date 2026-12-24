@@ -61,5 +61,27 @@ class TestNoteFuoriStampa(unittest.TestCase):
         self.assertEqual(self.f.read_text(encoding="utf-8"), SORGENTE)
 
 
+class TestNonToccaAltro(unittest.TestCase):
+    def togli(self, md):
+        with contextlib.redirect_stderr(io.StringIO()):
+            return testo.togli_note_di_lavoro(md, "x.md")
+
+    def test_un_anno_a_capo_non_e_un_elenco(self):
+        md = self.togli("contro Fauci, nel\n  1372.\n`[INFERRED — boh]`\nfine\n")
+        self.assertIn("1372.", md)
+
+    def test_le_citazioni_vuote_altrove_restano(self):
+        md = self.togli("> primo\n>\n> secondo\n\nCD 21 `[INFERRED — boh]`.\n")
+        self.assertIn("> primo\n>\n> secondo", md)
+
+    def test_la_riga_fatta_solo_della_nota_sparisce(self):
+        md = self.togli("- uno\n- `[INFERRED — boh]`\n- due\n")
+        self.assertEqual(md, "- uno\n- due\n")
+
+    def test_la_marca_citata_in_una_frase_resta(self):
+        md = "oggetti marcati `[INFERRED]`.\n"
+        self.assertEqual(self.togli(md), md)
+
+
 if __name__ == "__main__":
     unittest.main()
