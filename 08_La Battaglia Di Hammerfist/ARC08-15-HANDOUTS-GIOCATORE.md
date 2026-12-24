@@ -124,7 +124,7 @@
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
-- **Battaglia campale**: Combattere **+14**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
+- **Battaglia campale**: Combattere **+14**; il suo canto vale di più, e come funziona lo dice la carta dei poteri. Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: a ogni round fai un tiro in più, oltre al gesto. Tira d20 + 10 contro la DU di un reparto nemico del tuo settore, e leggi l'esito nella colonna del rosso della tabella unica.
 
 ### HANDOUT 4a — RAGNHILD MANTOFERRO, *la Mano che Scrive il Fuoco*
 *Nana Maga Invocatrice 10° / Maestra del Sapere 3° — GS 13*
@@ -179,11 +179,14 @@
 > Le distanze sono già convertite sotto, al livello d'incantatore della scheda.
 > **Il gesto Incantesimo** del libretto vale solo per incantesimi di 3° livello
 > o più, o per un uso di musica bardica. Gli incantesimi di 1° e 2° si
-> lanciano in più, senza costare il gesto, e nella battaglia campale valgono
-> solo dove l'ultima colonna lo dice. Un effetto su di te che dura 10 round o
-> più vale per il round di battaglia in cui lo lanci, insieme al gesto
-> Combattere; uno più corto non vale. Gli aiuti che durano tutto il giorno non
-> si sommano fra loro: un reparto ne ha uno solo.
+> lanciano in più, senza costare il gesto. Nella battaglia campale valgono
+> solo dove l'ultima colonna lo dice.
+> **Le durate in round** di queste carte sono in round di combattimento, da
+> sei secondi: dieci fanno un round di battaglia. Un effetto solo su di te che
+> dura 10 round o più vale per il round di battaglia in cui lo lanci, e nello
+> stesso round puoi scegliere il gesto Combattere. Se dura meno, non vale.
+> **Gli aiuti che durano tutto il giorno** non si sommano fra loro: un reparto
+> ne ha uno solo.
 > **Danni a un reparto nemico**: il DM tira il tiro salvezza del reparto, d20+4
 > contro la CD dell'incantesimo; se riesce, i PFU si dimezzano (per difetto).
 
@@ -227,7 +230,7 @@ Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantat
 
 ### Carta di Harbek — il chierico di 12° livello
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
+> **Contro orchi e goblinoidi** aggiungi **+1** ai tiri d'arma di questa carta quando combatti sulla mappa, duelli compresi. Nella battaglia a reparti non lo aggiungi: per il gesto **Combattere** usa il numero dell'ultima colonna, così com'è.
 
 Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
 8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di

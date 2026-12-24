@@ -1,0 +1,111 @@
+# Battaglia campale ARC-08: il simulatore di riferimento e le misure di partenza
+
+Esperimento del 2026-12-24. Misura le regole di **oggi** (`ARC08-18`, `ARC08-19`,
+`ARC08-DEF-2`, `ARC08-15`), senza proposte, sui criteri fissati prima delle
+misure. Non è uno strumento del repo (ADR-0096). Sostituisce, per la battaglia a
+quattro schiere, i numeri di `../battaglia-campale-2026-10-21/assedio_v3.py`, che
+usa numeri dei pregen e regole superati.
+
+```
+python3 -m pytest -q .                      # un test per regola, con file:riga
+python3 misure.py 4000 squadre > misure.txt
+python3 misure.py 4000 sensibilita >> misure.txt
+```
+
+## Come gioca
+
+- **bene**: a ogni round, per ogni settore, prova le combinazioni di ordini e
+  gesti e tiene quella col punteggio atteso migliore di **quel round** (tacca,
+  PFU persi, reparti persi). Il PFU tolto oltre le soglie vale zero: con un peso
+  positivo giocava peggio (senza brecce 73% a 0, 67% a 0,15, 60% a 0,3). I pesi
+  sono scelti su semi diversi da quelli della misura.
+- **caso**: gesto, ordini, trappole e sfide a caso.
+- **niente**: nessun gesto, tutti Colpire, trappole usate alla prima tacca.
+- **semplice**: tenere a 4 PFU o meno, caricare se ci sono orchi, se no colpire;
+  l'eroe combatte sempre. Serve di controllo.
+- Squadre: A = Borin, Dara, Harbek, Nala; B = Yrsa, Dara, Harbek, Ragnhild; C =
+  Borin, Dara, Yrsa, Ragnhild (tabella «Manca»). Le altre due figure restano in
+  retrovia.
+
+## Misure di partenza (3 semi × 4.000, errore al 95% circa ±1 punto)
+
+| Criterio (soglia) | A | B | C |
+|---|---|---|---|
+| 1 · novità in 11 round su 14: media, e battaglie che ci arrivano (bene) | 10,1; 13% | 10,1; 10% | 10,1; 13% |
+| 2 · gesto più usato, bene (≤60%) | Borin Comandare 72, Nala Comandare 71, Dara Combattere 48, Harbek 31 | Yrsa 69, Dara 52, Harbek 31, Ragnhild 58 | Borin 69, Dara 48, Yrsa 65, Ragnhild 51 |
+| 3 · danno che pesa G1/G2/G3 (10-40%), breccia o reparto perso | 20 / 48 / 31 | 16 / 38 / 26 | 18 / 44 / 48 |
+| 3 bis · solo breccia G1/G2/G3 | 2 / 25 / 20 | 1 / 18 / 15 | 2 / 19 / 22 |
+| 4 · senza brecce G1-2: bene (60-85) / caso (≥40) | 73 / 19 | 81 / 23 | 80 / 22 |
+| 5 · bene meno caso (≥15) | 54 | 58 | 57 |
+| 6 · d20 / decisioni a battaglia (si riferisce) | 272 / 154 | 271 / 153 | 270 / 152 |
+| 9 · pregen decisivo nel giorno, minimo (≥80%) | Borin 37 (G3), Dara 82, Harbek 24, Nala 17 | Yrsa 48, Dara 81, Harbek 36, Ragnhild 100 | Borin 48, Dara 85, Yrsa 39, Ragnhild 100 |
+| 10 · bene meno niente, senza brecce (≥30); reparti vivi alla fine, bene / niente | 69; 6,9 / 0,9 | 77; 7,1 / 0,9 | 76; 6,6 / 0,9 |
+| 11 · almeno un obiettivo fallito, bene (20-50%) / caso | 0,2 / 75 | 0,0 / 56 | 0,0 / 58 |
+
+Semplice, squadra A: senza brecce 42%, breccia G3 95%.
+
+**Comandanti.** Con la squadra A Grimjaw non esce mai: le tabelle di DEF-2 non
+danno a Borin, Dara, Harbek e Nala nessuna riga con cui lo si cacci senza Yrsa
+o Ragnhild. «Comandanti logorati» resta al massimo parziale.
+
+## Sensibilità (squadra A, senza brecce G1-2 bene; base 72,7, caso 19,2)
+
+| Parametro (INFERRED salvo ferocia e trappole) | bene | caso |
+|---|---|---|
+| ferocia 1 / 3 | 85,1 / 55,9 | 37,6 / 7,1 |
+| sorvolo su un solo reparto | 87,5 | 31,2 |
+| i due del DM entrano nei duelli | 80,7 | 22,8 |
+| morale di partenza 0 / +2 | 65,0 / 78,7 | 8,4 / 29,8 |
+| trappole 0 / 6 | 67,5 / 72,7 | 9,7 / 22,3 |
+| Dara mai sui vicini / su tutti | 73,8 / 72,0 | 25,1 / 19,0 |
+| nessuna riserva | 72,7 (un obiettivo fallito 2,1) | 19,2 |
+
+Meno di 2 punti: macigni sul più debole, probabilità di ferire il drago, paura,
+fronte del Cancello solo se ha ceduto, carta di Grimjaw il Giorno 3, Re a terra,
+numero delle cure di Harbek. Per i criteri 2 e 9 conta molto **come si gioca**:
+con peso 0,15 al PFU tolto Borin passa a Combattere 45 / Comandare 40 e Nala a
+Comandare 51.
+
+## Parametri INFERRED (nome in `sim.PARAMETRI`)
+
+- `sorvolo`: ogni reparto di balestrieri perde 1d4 (domanda aperta in `ARC08-19`).
+- `breccia_cancello`: il fronte +1 dei giorni 2-3 è la carta «sempre» di DEF-2
+  r.1588. Con `solo_se_ceduto` cambia di 0,1 punti.
+- `dm_eroi`: i due del DM stanno in retrovia.
+- `dara_vicini`: Cancello e Mura.
+- `p_drago`, `paura_round`, `macigni`, `cure_singole`, `cure_massa`, `riserva`
+  (veterani per primi), palla del Giorno 2 round 3 sul settore con più reparti.
+
+Scelte nel codice senza parametro, anch'esse INFERRED: Spezzare la carica una
+volta al giorno per ogni reparto di Guardia; lo Sbilanciare vale per chi ha i
+lupi davanti; chi tiene il settore esce sempre nel duello, anche se la riga di
+DEF-2 non lo nomina; una sola sfida per comandante a round; l'eroe a terra in un
+duello è uno di quelli in mischia; il punto eroe vale +4 dopo il tiro; il
+sorvolo fa il soffio a Dara una volta.
+
+## Limiti
+
+- Chi gioca **bene** guarda un solo round: non è il gioco ottimo. Le trappole
+  le spende solo sulla terza tacca, e quelle che avanzano si perdono.
+- Duelli e soffio non si giocano sulla mappa: i duelli sono le percentuali di
+  DEF-2 con le schede corrette; i pf dei comandanti non passano da un duello
+  all'altro, e chi è «fuggito» torna intero.
+- Il cavaliere, la lancia, il cono e i valori di `capi-nemici/picchiata-2B` non
+  entrano nel conto dei settori: stanno sulla mappa della Scena 6.
+- Fuori: la mina della seconda notte (si suppone fermata), le torri minate, gli
+  incantesimi di Dana, i modi A e C, il capitano, il capitano del re.
+- Il criterio 9 conta i round in cui il gesto **ha cambiato** tacca, reparto o
+  comandante, a parità di dadi; «poteva cambiare» sarebbe più alto. Il +1 del
+  giorno e le cure sono contati per difetto. La balista non è un gesto.
+- Il criterio 1 conta carte, arrivi, brecce e cambi di terreno; con brecce meno
+  frequenti le novità calano.
+- Minuti: non misurati. Criteri 7 e 8: fuori da questa misura.
+- Simulazione, non prova al tavolo.
+
+## Schede di Ragnhild e Yrsa (24/12, ancora fuori da main)
+
+Il thread dell'ARC-08 ha corretto le due schede (in locale, entrano dopo la
+#975): Yrsa CA 32, 9 m, Attacco Poderoso −4/+8; Ragnhild LI 13, 84 pf. Il
+simulatore non usa CA né Attacco Poderoso nei settori; le tabelle dei duelli
+`GORTHAK` e `GRIMJAW` precedono però queste schede e vanno ricalcolate quando
+saranno su main. Riguarda le squadre B e C, non la squadra A.

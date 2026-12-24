@@ -1146,6 +1146,86 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] Jfs ha scelto sulle domande aperte (gru, argani, drago a 19,5 m, GS di M7-B, passaggio segreto) · `non verificabile: la risposta sta nella chat`
     - [ ] le quote si leggono a colpo d'occhio al tavolo · `non verificabile: lo dice Jfs dopo una serata col booklet`
 
+- [ ] **R-364** La battaglia campale di Hammerfist: libretto dei giocatori, booklet del DM, simulatore e prova al tavolo
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-370 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: libretto dei giocatori e scaramuccia in proposta, letti solo da lettori simulati; booklet del DM non scritto; nessuna prova al tavolo.
+  - Chiusura: i nodi figli sono chiusi: i due booklet sono scritti sull'arco esistente, le soglie sono misurate, la prova del 6/1/2027 è stata giocata e i resoconti sono entrati nei testi.
+  - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` passa; la prova al tavolo non è verificabile da un comando.
+  - Criteri:
+    - [ ] i sei figli sono chiusi · `! grep -qE '^- \[[ ~!]\] \*\*R-(36[5-9]|370)\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+- [ ] **R-365** Urgenze, esiti e posture dell'orda: regole scritte per giocatori e DM
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `regolista` e `custode-canone` · Dip: — · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: urgenze nel libretto §12 e nel gradino 3; taratura nel simulatore (il secondo e il terzo giorno restano fuori soglia).
+  - Chiusura: due urgenze al giorno (una da due eroi) con esito scritto, le posture dell'orda con i loro segnali, orsi delle carogne e fumo sono nel libretto e in ARC08-19, e il DM ha detto sì su ciò che è ancora proposta.
+  - Misura: `grep -c "rgenz" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"` trova la regola in entrambi i file.
+  - Criteri:
+    - [x] il libretto dice le urgenze · `grep -q "### Le urgenze" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] le posture dell'orda sono nella parte del DM · `grep -qi "tenaglia" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"`
+
+- [ ] **R-366** Simulatore e misure della battaglia campale
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `sviluppatore` con `regolista` · Dip: R-264 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: sim.py, urgenze.py e scaramuccia.py con le misure in plans/esperimenti; senza brecce G1-2 73% bene e 19% a caso con le regole di partenza; non tutte le soglie passano; urgenze.py risolve il comandante col solo invio, il libretto chiede il duello.
+  - Chiusura: il simulatore di riferimento gioca le regole del libretto (compreso il duello col comandante nelle urgenze) e le soglie fissate prima delle misure sono rispettate, oppure lo scarto è accettato dal DM.
+  - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` (62 test il 24/12).
+  - Criteri:
+    - [x] i test del simulatore passano · `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24`
+    - [ ] le soglie sono rispettate o lo scarto è accettato · non verificabile: il giudizio sta nella chat
+
+- [ ] **R-367** Il libretto dei giocatori della campale (ARC08-18): tutorial a gradini, fogli e regole
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-prosa-gioco` con `lettore-a-freddo` e `custode-canone` · Dip: R-264, R-365 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: tre giri di lettori simulati, punti oscuri 4/4/11, poi 3/3/3, poi 0/0/0; consegna ai giocatori prevista il 30/12 e non fatta.
+  - Chiusura: i lettori a freddo giocano senza punti oscuri, i giocatori lo hanno ricevuto e le loro critiche sull'italiano e sulle regole sono entrate.
+  - Misura: `python3 scripts/validate_prosa.py --documenti "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"` e le risposte dei giocatori, non verificabili da comando.
+  - Criteri:
+    - [x] il libretto ha i cinque gradini · `grep -q "Gradino 5" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] i giocatori lo hanno letto e risposto · non verificabile: la consegna e le risposte stanno fuori dal repo
+
+- [ ] **R-368** Il booklet del DM della campale (ARC08-19 e ciò che gli sta intorno)
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-master` con `regolista`, `custode-canone` e `lettore-a-freddo` · Dip: R-264, R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: non scritto; ARC08-19 ha solo le aggiunte di questa serie; gli appunti su chi muove chi sono fuori dal repo.
+  - Chiusura: il DM ha un documento unico per arbitrare, con chi muove chi, urgenze, posture, comandanti e pause, e le frasi dell'arco che contraddicono il libretto sono allineate (DEF-1 sulla consegna del libretto, ARC08-19 sul sorvolo, DEF-2 su Dara).
+  - Misura: `python3 scripts/validate_modules.py` e la lettura di Jfs, non verificabile da comando.
+  - Criteri:
+    - [ ] ARC08-19 non ha più la domanda aperta sul sorvolo · `! grep -q "è uno solo in tutto" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"`
+    - [ ] DEF-2 non dice più che Dara non è mai del DM · `! grep -q "non è mai del DM" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
+    - [ ] DEF-1 è allineato alla consegna anticipata del libretto · `! grep -q "che i giocatori non hanno ancora" "08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md"`
+
+- [ ] **R-369** Fogli delle perdite e pause fra le sessioni
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-master` con `regolista` e `impaginatore` · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: nel libretto ci sono il foglio delle perdite e il gradino sulla pausa; manca la parte del DM.
+  - Chiusura: ogni eroe ha il suo foglio delle perdite e il DM il suo, con gli eventi e il rapporto perdite fra una sessione e l'altra, e le pagine stanno nei booklet.
+  - Misura: non verificabile: la resa a stampa la giudica Jfs a vista.
+  - Criteri:
+    - [x] il foglio delle perdite è nel libretto · `grep -q "### Il foglio delle perdite" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] il foglio del DM e le pause sono scritti e impaginati · non verificabile: serve il booklet del DM
+
+- [ ] **R-370** Prove della campale: letture a freddo, scaramuccia al ponte e tavolo del 6/1/2027
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: fogli scritti e provati da lettori simulati (terzo giro: due senza punti oscuri, uno con uno solo, poi chiuso); vittorie simulate 74/80/86% con scelte buone al 50/60/70; regole di prova, non canone; mappa da fare.
+  - Chiusura: la scaramuccia ha la sua mappa disegnata, è giocata al tavolo il 6/1/2027 e il foglio dei resoconti (ARC08-07) è compilato e portato nei testi.
+  - Misura: non verificabile: la prova è al tavolo; `python3 scripts/validate_maps.py` dirà se la mappa entra.
+  - Criteri:
+    - [x] i tre fogli della scaramuccia sono nel repo · `test -f "08_La Battaglia Di Hammerfist/ARC08-05-SCARAMUCCIA-FOGLIO-GIOCATORI.md" && test -f "08_La Battaglia Di Hammerfist/ARC08-06-SCARAMUCCIA-FOGLIO-DM.md" && test -f "08_La Battaglia Di Hammerfist/ARC08-07-SCARAMUCCIA-FOGLIO-RESOCONTI.md"`
+    - [ ] la scaramuccia ha la mappa disegnata · non verificabile: oggi c'è solo lo schema nel foglio
+    - [ ] la prova è giocata e i resoconti sono entrati · non verificabile: avviene al tavolo
+
+- [ ] **R-371** Dopo la prova: la storia che segue la campale del 6/1/2027
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-370 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: non iniziato.
+  - Chiusura: ciò che la prova e le serate della campale cambiano (regole tenute, perdite, esiti) è scritto in ARC08-10 e nelle serate successive, e il giocato è sul ramo di gruppo.
+  - Misura: non verificabile: dipende dal tavolo.
+  - Criteri:
+    - [ ] la prova R-370 è chiusa · `grep -q "^- \[x\] \*\*R-370\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B

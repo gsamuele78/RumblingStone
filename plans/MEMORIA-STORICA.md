@@ -45,7 +45,7 @@ Tre regole (ADR-0127, ADR-0137, ADR-0138):
 
 - **A fine di ogni blocco di lavoro che non finisce in una PR** (scelta su
   card, dato verificato, file solo nella cartella condivisa, thread che si
-  risolve) il thread scrive la voce, con la testa `### MS-???? · data · titolo`,
+  risolve) il thread scrive la voce, con la testa `### MS-0607 · data · titolo`,
   nel suo file della coda `/mnt/project-files/memoria-storica-coda/`.
   `python3 scripts/memoria_coda.py DIR --thread "Titolo"` esce 1 se manca;
   `--piega` la porta qui col numero e col campo `Coda`. Una voce piegata non
@@ -7526,3 +7526,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** verifica_copie_pregen: 7 personaggi coincidono; controlla_marche contro main: nessuna.
 - **Questioni aperte:** un verificatore senza sistema, LI e Boost log nel mandato produce falsi positivi: vanno messi nel mandato.
 
+
+### MS-0607 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-364
+- **Temi:** arc-08 battaglia campale libretto urgenze sorvolo gesti simulatore scaramuccia pregen canone
+- **Origine:** incarico di Jfs del 24/12: rifinire i manuali della campale che sono nell'arco, senza manuali nuovi, con giocatori e DM distinti, esempi a gradini, pregen e unità speciali; il 6 gennaio si prova con scaramucce dalla semplice alla complessa.
+- **Testo:** `ARC08-18` riscritto; fogli `ARC08-05`, `06`, `07` per la scaramuccia al ponte; simulatore in `plans/esperimenti/battaglia-campale-2026-12-24/`. Ai lettori simulati i punti oscuri del libretto sono scesi da 4/4/11 a 0/0/0 in tre giri; nella scaramuccia, al terzo giro, due lettori su tre senza punti oscuri e il terzo uno solo, poi chiuso. Sono letture simulate, non il tavolo. I numeri dei giudici a freddo sul testo di partenza: giocatori 6/10, DM 4/10.
+- **Decisioni:** di Jfs: 2 urgenze al giorno, una da due eroi, orda che reagisce, orsi e fumo, tutorial a gradini, pausa col foglio perdite, «Comandare non due round di fila», finale fisso con perdite possibili, libretto ai giocatori prima del DM (card «Sì, si parte»); il sorvolo di Fauci colpisce un solo reparto di balestrieri; l'eroe del settore caduto continua altrove; un solo modo di gioco per tutto il gruppo, di norma B; la tabella «Chi difende cosa» segue lo schema originale, con chi muove e i sostituti. Del thread, reversibili: Yrsa al Cancello, duello col comandante al primo dei due round dell'urgenza, con la retroguardia nemmeno 0 PFU costa morale, soglia della scaramuccia a 18. Del coordinatore, regole di prova e non canone: 2 PFU senza tiro ed eroe ferito senza 3d6.
+- **Misura:** 62 test del simulatore verdi, ora lanciati anche dalla CI. INFERRED aperti da 107 a 118 (baseline aggiornata); box read-aloud da 609 a 614. Regole di partenza, senza brecce nei giorni 1-2: 73% giocando bene, 19% a caso. Scaramuccia, vittorie simulate 74/80/86% con scelte buone al 50/60/70. Durata dei round stimata 40-95 minuti se si tira tutti insieme. Il gesto di Muro di Pietra, reso come gesto vero, porta il terzo giorno solo da 43,4±1,4 a 41,7±1,1; la «terza voce» di Nala è contro il canone (il Coro vuole tre Cantitrici) ed è diventata Ispirare Competenza su Sigrun.
+- **Questioni aperte:** `ARC08-DEF-1` dice ancora che i giocatori non hanno il libretto e spiega le regole a pezzi; `ARC08-19` ha ancora la domanda sul sorvolo, già decisa; `ARC08-DEF-2` dice che Dara non è mai del DM, la tabella e DEF-1 dicono che la muove il DM se nessuno la gioca. Mancano il booklet del DM, il foglio perdite del DM, la mappa disegnata della scaramuccia e la prova al tavolo. Il secondo e il terzo giorno restano fuori soglia nella taratura; `urgenze.py` risolve il comandante col solo invio, il libretto chiede il duello.
+- **Rimandi:** nodi R-364..R-371; dipendenza da R-264 (schede dei pregen).
