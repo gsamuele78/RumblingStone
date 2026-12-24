@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-21 | STANDARD-STAMPA | R-056: il piano si riconcilia con il lavoro fatto dal 13/11 (ADR-0145, ADR-0184… | 🟡 Il piano non è ✅: restano le 46 misure (prosa di gioco e appendici, nodo a parte); ADR-0133 accettata da Jfs il 2026-12-22 dopo una stampa di prova affiancat… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-299: nodo per lo standard di pipeline di ogni mappa e di ogni immagine, che p… | 🟡 Solo il nodo: parte dopo R-235 e dopo il merge della #943 di R-288, di cui la dipendenza si aggiunge allora. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 16: i 22 domini dell'SRD 3.5 come nomi e numeri, con i nove incante… | 🟢 22 su 22 con riscontro per conto. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 15: conti per manuale di talenti e classi dal clone PCGen in sola l… | 🟡 Conto grezzo; incantesimi e mostri restano aperti. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: nodo figlio di R-292 per l'adozione delle regole, un comando di consulta… | 🟡 Solo il nodo: il comando parte dopo R-235. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 12: audit di completezza e usabilità dei plugin per giocatore e DM… | 🟡 Lotto 12 di 14: i dati sono completi ma 11 capacità non hanno un lettore; seguono il lotto 13 (adozione e lettori), il clone PCGen per il conto per nome e il… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 11: il 3.5 oltre l'SRD misurato per manuale (62 manuali in cinque e… | 🟡 Lotto 11 di 14: restano il conto per nome del 3.5, le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 12-14. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 10: abilità (36 per il 3.5, 26 per PF1e) con caratteristica chiave,… | 🟡 Lotto 10 di 14: restano le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 11-14. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 9: tabelle di combattimento, magia ed esplorazione (25 per il 3.5,… | 🟡 Lotto 9 di 14: restano le regole in prosa di combattimento e magia, i PNG con livelli di classe e i domini 3.5; seguono i lotti 10-14. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 8: il livello epico del 3.5 (46 incantesimi, 24 semi, 15 classi) e… | 🟡 Lotto 8 di 8: restano i PNG con livelli di classe e i domini 3.5; seguono i lotti 9-14. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 7: archetipi (323), tratti (298) e domini (112) di PF1e come nomi e… | 🟡 Lotto 7 di 8: restano i PNG con livelli di classe, mitico ed epico e i domini 3.5. |
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-128, una parte: otto controlli di CI a stable con l'ok di Jfs su card; conver… | 🟡 Il ruleset di `main` non richiede i job di pedine, varianti e verificatori: diventano rossi senza fermare il merge. Scelta aperta di Jfs su… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-239: il motore di regole si sceglie dall'interfaccia (`GET /v1/motori`, enume… | 🟡 test `-k motore` verdi; prova in Chromium a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; nodo da spuntare |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-340 (unstable, resta aperto): tattiche compilate nelle mappe M7-D, M7-E e M7-… | verifica mappe 72 mappe, 0 bloccanti, 111 avvisi come su main; mappe con una sola via da 4 a 3; baseline INFERRED da 71 a 85 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350 (correzione): `titolo-visibile` e il titolo nascosto di capitolo fuori da… | 🟡 titoli soli 95 → 8 invariati, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-140: `--thread` legge il `thread.tsv` che il nodo prescrive | La Misura di R-140 chiedeva `--thread /mnt/project-files/thread.tsv`, ma lo script accettava solo un elenco JSON: su un TSV vero usciva 2 («illeggibile»). Ora… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-117, terzo e quarto lotto: un tetto all'uscita di `fase1.py` e… | `--limite N` (`0` = tutte, negativo esce 2) taglia gli elenchi con «… e altri K»: default 8 in `fase1.py`, dove un archivio ⛔ si nomina sempre e `--check` cont… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 507 voci, l'ultima MS-0507 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 593 voci, l'ultima MS-0507 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

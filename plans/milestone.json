@@ -236,7 +236,7 @@
           "file": "plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md",
           "regex": "^\\| ~~D8~~ \\| .*Decisa il 2026-11-25",
           "deve": "comparire",
-          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125): la coerenza gira bloccante in ci.yml, ma verifica_scheda non vi girava affatto fino al 2026-12-05 (ora nel job verificatori-regole, testing, non bloccante, ADR-0124); il cancello bloccante delle schede è conformita_statblocchi --cancello-numeri; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
+          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125): la coerenza gira bloccante in ci.yml, ma verifica_scheda non vi girava affatto fino al 2026-12-05 (ora nel job verificatori-regole, stable dal 2026-12-23 e non richiesto dal ruleset, ADR-0124); il cancello bloccante delle schede è conformita_statblocchi --cancello-numeri; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
         },
         {
           "id": "fatto-changelog",
@@ -609,7 +609,7 @@
             "Agenti toccati senza esito registrato — non bloccante"
           ],
           "deve": "mancare",
-          "nota": "verifica_rimandi.py sale non prima del 2026-12-04; il cricchetto degli agenti solo dopo la misura dell'oscillazione. Python 3.14 in prova resta testing per scelta (P8) e non conta"
+          "nota": "verifica_rimandi.py è stable dal 2026-12-23; il cricchetto degli agenti sale solo dopo la misura dell'oscillazione. Python 3.14 in prova resta testing per scelta (P8) e non conta"
         },
         {
           "id": "fatto-changelog",

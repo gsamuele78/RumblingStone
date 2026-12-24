@@ -137,6 +137,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     simboli = R.SYMBOLS
     luci = legenda.luci()
     locale = grid.get("local_legend") or {}
+    nomi = ann["nomi"]
 
     def em(r, c):
         if not (0 <= r < nr) or c < 0:
@@ -224,7 +225,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         # (copertura, blocca la vista) e in stampa non si taglia
         mezza = (larga_v - 28) / 2
         car_l = int((mezza - 30) / 5.5)
-        voci_leg = [(e, _a_capo(_nome_voce(e, simboli, locale), car_l)) for e in leg]
+        voci_leg = [(e, _a_capo(_nome_voce(e, simboli, locale, nomi), car_l)) for e in leg]
         alti = [19 + 13 * (len(t) - 1) for _, t in voci_leg]
         taglio = _taglio(alti)
         h_leg = 26 + max(sum(alti[:taglio]), sum(alti[taglio:])) + 10
@@ -344,7 +345,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         for kk, (e, righe) in enumerate(voci_leg):
             cx_ = 14 + (kk >= taglio) * mezza
             yy = y_leg_v + 30 + sum(alti[taglio if kk >= taglio else 0:kk])
-            _voce_legenda(w, e, cx_, yy, simboli, noto, locale, righe=righe)
+            _voce_legenda(w, e, cx_, yy, simboli, noto, locale, righe=righe, nomi=nomi)
         w("</g>")
         w("</svg>")
         return "\n".join(o)
@@ -649,7 +650,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     for k, e in enumerate(leg):
         cx_ = MARGIN + (k // righe_leg) * largo
         yy = y_leg + 30 + (k % righe_leg) * 19
-        _voce_legenda(w, e, cx_, yy, simboli, noto, locale, int(car) - 4)
+        _voce_legenda(w, e, cx_, yy, simboli, noto, locale, int(car) - 4, nomi=nomi)
     w("</svg>")
     return "\n".join(o)
 
@@ -664,16 +665,17 @@ def _taglio(alti: list[float]) -> int:
     return len(alti)
 
 
-def _nome_voce(e, simboli, locale) -> str:
-    """Il nome di un simbolo: quello del glossario, poi la legenda del master."""
-    return (simboli.get(e) or {}).get("it") or locale.get(e) or e
+def _nome_voce(e, simboli, locale, nomi=None) -> str:
+    """Il nome di un simbolo: `@nome` della mappa, poi il glossario, poi la
+    legenda del master."""
+    return (nomi or {}).get(e) or (simboli.get(e) or {}).get("it") or locale.get(e) or e
 
 
-def _voce_legenda(w, e, cx_, yy, simboli, noto, locale, car=0, righe=None) -> None:
+def _voce_legenda(w, e, cx_, yy, simboli, noto, locale, car=0, righe=None, nomi=None) -> None:
     """Una voce della legenda: il segno a sinistra, il nome accorciato a `car`,
     oppure intero su più `righe` (modo stampa)."""
     sp = simboli.get(e)
-    nome = _nome_voce(e, simboli, locale)
+    nome = _nome_voce(e, simboli, locale, nomi)
     if sp and sp["mode"] == "fill":
         col = COLORE.get(sp.get("pat"), sp.get("fill", C["lastre"]))
         w(f'<rect x="{_n(cx_)}" y="{_n(yy - 11)}" width="16" height="13" fill="{col}" '

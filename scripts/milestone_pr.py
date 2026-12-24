@@ -49,6 +49,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh as _gh  # noqa: E402
+
 RADICE = Path(__file__).resolve().parent.parent
 PIANO = RADICE / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
 FINE_V100 = "2026-10-23"  # tag v1.0.0: prima di questo giorno, v1.0.0
@@ -82,10 +85,10 @@ RE_VERSIONE = re.compile(r"^v\d+\.\d+\.\d+$")
 
 
 def gh(*args: str, ingresso: str | None = None) -> str:
-    r = subprocess.run(["gh", *args], capture_output=True, text=True, input=ingresso)
-    if r.returncode:
-        raise SystemExit(f"gh {' '.join(args[:2])}: {r.stderr.strip()[:300]}")
-    return r.stdout
+    try:
+        return _gh.esegui(*args, ingresso=ingresso, timeout=120)
+    except _gh.GhError as e:
+        raise SystemExit(f"gh {' '.join(args[:2])}: {e}") from e
 
 
 def milestone_dei_nodi(testo: str) -> dict[str, str]:

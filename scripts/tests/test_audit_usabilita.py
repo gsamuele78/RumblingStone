@@ -17,6 +17,24 @@ def _audit():
 
 
 class Audit(unittest.TestCase):
+    def test_un_sistema_nuovo_entra_con_la_sua_colonna(self):
+        a = _audit()
+        q = a.quadro(sistemi=("dnd35", "pf1e", "dnd5e"))
+        self.assertEqual(q["sistemi"], ("dnd35", "pf1e", "dnd5e"))
+        self.assertTrue(all(set(r["modi"]) == {"dnd35", "pf1e", "dnd5e"} for r in q["righe"]))
+        self.assertIn("dnd5e", a.tabella(q).splitlines()[0])
+        with self.assertRaises(SystemExit):
+            a._sistemi_da_argv(["--sistemi=dnd35,inesistente"])
+        self.assertEqual(a._sistemi_da_argv([]), a.SISTEMI)
+
+    def test_sistemi_vuoto_e_flag_ignorati_non_passano_in_silenzio(self):
+        a = _audit()
+        with self.assertRaises(SystemExit):
+            a._sistemi_da_argv(["--sistemi="])
+        # --check/--scrivi non valgono per un quadro con altri sistemi: exit 2, non un falso verde
+        for flag in ("--check", "--scrivi"):
+            self.assertEqual(a.main(["--sistemi=pf1e", flag]), 2)
+
     def test_ogni_capacita_del_catalogo_ha_un_pubblico(self):
         a = _audit()
         self.assertEqual(a.sintesi(a.quadro())["non_classificate"], [])
@@ -27,7 +45,7 @@ class Audit(unittest.TestCase):
         t = (CARTELLA / "AUDIT-USABILITA.md").read_text(encoding="utf-8")
         s = a.sintesi(a.quadro())
         self.assertIn("## Quadro per capacità", t)
-        self.assertLessEqual(len(s["senza_lettore"]), 11, "una capacita' nuova senza lettore: va nel piano o va letta")
+        self.assertLessEqual(len(s["senza_lettore"]), 12, "una capacita' nuova senza lettore: va nel piano o va letta")
 
     def test_i_lettori_noti(self):
         a = _audit()
@@ -41,6 +59,26 @@ class Audit(unittest.TestCase):
         piano = (ROOT / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
         self.assertIn("lotto 12", piano.lower())
         self.assertGreaterEqual(a.sintesi(a.quadro())["con_lettore"], 28)
+
+    def test_senza_lettore_zero(self):
+        """R-297: nessuna capacita' con dati resta senza lettore (strumento del manifest o modulo del codice)."""
+        a = _audit()
+        s = a.sintesi(a.quadro())
+        self.assertEqual(s["senza_lettore"], [], "una capacita' con dati senza lettore: leggerla (dm.py regola) o dichiararla")
+        self.assertEqual(s["con_lettore"], s["con_dati"])
+
+    def test_il_testo_dell_audit_senza_lettori_mancanti_non_parla_di_mancanze(self):
+        a = _audit()
+        q = a.quadro()
+        t = a.testo(q)
+        self.assertNotIn("Mancano tre cose", t)
+        self.assertNotIn("Le 0 capacità", t)
+        self.assertIn("Senza nessuno: 0", t)
+
+    def test_il_file_dell_audit_su_disco_e_quello_della_misura(self):
+        a = _audit()
+        t = (CARTELLA / "AUDIT-USABILITA.md").read_text(encoding="utf-8")
+        self.assertEqual(t, a.testo(a.quadro()), "rigenera: audit_usabilita.py --scrivi")
 
     def test_sintesi_su_un_quadro_sintetico(self):
         a = _audit()

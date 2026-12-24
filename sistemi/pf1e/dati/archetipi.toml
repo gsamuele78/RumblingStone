@@ -20,7 +20,7 @@ sostituisce = ["swift poisoning"]
 [[archetipi.capacita]]
 nome = "Greater Beastform Mutagen"
 livello = 10
-sostituisce = ["poison resistance +2", "+4", "+6", "as well as poison immunity"]
+sostituisce = ["poison resistance", "poison immunity"]
 
 [[archetipi.capacita]]
 nome = "Grand Beastform Mutagen"
@@ -40,7 +40,7 @@ sostituisce = ["poison use"]
 [[archetipi.capacita]]
 nome = "Anaesthetic"
 livello = 5
-sostituisce = ["poison resistance +4"]
+sostituisce = ["poison resistance"]
 
 [[archetipi.capacita]]
 nome = "Power Over Death"
@@ -63,7 +63,7 @@ livello = 7
 [[archetipi.capacita]]
 nome = "Rebirth"
 livello = 8
-sostituisce = ["poison resistance +6", "poison immunity"]
+sostituisce = ["poison resistance", "poison immunity"]
 
 [[archetipi.capacita]]
 nome = "Simulacrum"
@@ -148,12 +148,12 @@ sostituisce = ["poison use"]
 [[archetipi.capacita]]
 nome = "Bottled Ally II"
 livello = 5
-sostituisce = ["poison resistance +4"]
+sostituisce = ["poison resistance"]
 
 [[archetipi.capacita]]
 nome = "Bottled Ally III"
 livello = 8
-sostituisce = ["poison resistance +6"]
+sostituisce = ["poison resistance"]
 
 [[archetipi.capacita]]
 nome = "Bottled Ally IV"
@@ -181,12 +181,12 @@ sostituisce = ["standard alchemist bomb class feature"]
 [[archetipi.capacita]]
 nome = "Precognition"
 livello = 5
-sostituisce = ["poison resistance +4"]
+sostituisce = ["poison resistance"]
 
 [[archetipi.capacita]]
 nome = "Psychic Senses"
 livello = 8
-sostituisce = ["poison resistance +6"]
+sostituisce = ["poison resistance"]
 
 [[archetipi.capacita]]
 nome = "Remote Consciousness"
@@ -311,7 +311,7 @@ libro = "acg"
 
 [[archetipi.capacita]]
 nome = "Bloodline"
-sostituisce = ["arcanist exploits gained at 1st", "3rd", "9th", "15th levels", "as well as magical supremacy"]
+sostituisce = ["arcanist exploits gained at 1st", "3rd", "9th", "15th levels", "magical supremacy"]
 
 [[archetipi]]
 nome = "Brown-Fur Transmuter"
@@ -1044,7 +1044,7 @@ libro = "um"
 [[archetipi.capacita]]
 nome = "Famous"
 livello = 1
-sostituisce = ["inspire courage +1"]
+sostituisce = ["inspire courage"]
 
 [[archetipi.capacita]]
 nome = "Bardic Performance"

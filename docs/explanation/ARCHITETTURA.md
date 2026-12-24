@@ -1151,11 +1151,11 @@ stateDiagram-v2
     oldstable --> [*]: dopo tre mesi
 ```
 
-| Componente | Canale al 2026-12-03 |
+| Componente | Canale al 2026-12-03, con le promozioni del 2026-12-23 |
 |---|---|
 | Python 3.13 (Debian 13), pytest, pip-audit, Dependabot, typst e pdfimpose da PyPI (ADR-0116); ruff, uv e il job dei convertitori dal 2026-11-08 (#353, misure in `plans/esperimenti/promozioni-2026-11-08/`); dal 2026-11-25 pytest-xdist nel passo pytest del job principale e i cancelli delle marche sulle righe cambiate (`controlla_marche.py`, ADR-0109), della scheda in `validate_skills` (ADR-0114), dei numeri (`--cancello-numeri`, ADR-0118), dei 14 conti PF1e ora `fatti` (ADR-0119) e della *d* eufonica (ADR-0120), scelta del DM D8 (misure in `plans/esperimenti/promozioni-2026-11-25/`); dal 2026-12-03 shapely e il passo delle piante delle città (ADR-0102, misure in `plans/esperimenti/promozioni-2026-11-27/`) | stable |
-| workflow Release, riscontro SRD (ADR-0103), il job della suite su Python 3.14 (non bloccante) | testing |
-| `misura_plugin_regole.py --check` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/`; esce 1 sotto il 100% e senza le fonti in cache, e da dicembre è un passo non bloccante di `riscontro-srd` | testing |
+| riscontro SRD (ADR-0103) dal 2026-12-02; dal 2026-12-23, con l'ok di Jfs: pedine delle mappe contro le schede, varianti di stampa, verificatori delle regole sulle schede (ADR-0124), indice dei prompt media (ADR-0172), misure dei componenti (ADR-0155), rimandi per sezione (ADR-0148), `shellcheck` sugli `.sh`, misura dei plugin 3.5 e PF1e (ADR-0121). Il ruleset di `main` richiede solo quattro job: i controlli di «Misure di stampa dei booklet» e di «Verificatori delle regole sulle schede» diventano rossi senza fermare il merge | stable |
+| workflow Release, il job della suite su Python 3.14 e i convertitori su 3.14 (non bloccanti) | testing |
 | spaCy, Stanza, LLM locale, mypy, sentence-transformers (`misura_ripetizioni_frasi`), transformers con un NLI multilingue (`misura_fedelta_nli`), tutti solo in locale | unstable |
 | NLI per le contraddizioni fra file, varianti dei nomi, numeri incrociati (provati due volte per ADR-0108) | non adottati: nessun guadagno misurato |
 
@@ -1556,7 +1556,7 @@ flowchart LR
     T --> CAPA["capacità del plugin<br/>sistemi/dnd35/sistema.toml"]
     CAPA --> VS2["verifica_scheda.py"]
     CAPA --> MIS["misura_plugin_regole.py --check"]
-    VS2 --> CI(["job verificatori-regole<br/>non bloccante"])
+    VS2 --> CI(["job verificatori-regole<br/>rosso, non richiesto"])
 ```
 
 Nei nodi R-212..R-214 questo percorso è stato percorso tre volte: il Ninja e
@@ -1572,15 +1572,16 @@ vigore (S-1 allowlist, S-2 niente shell, S-3 schema, S-4 percorsi, S-5 sola
 lettura, S-6 tempo e taglia) e restituisce una busta JSON con versione. Ogni
 interfaccia è un adattatore che chiama la porta e non ha logica propria: la riga
 di comando `dm.py`, il server MCP per gli agenti e l'API REST (contratto
-OpenAPI 3.1 generato dal manifest, server a libreria standard su `127.0.0.1` con
+OpenAPI 3.1 generato dal registro dei comandi, server a libreria standard su `127.0.0.1` con
 token e in sola lettura per difetto); sopra l'API e mai dentro il motore stanno
 l'interfaccia locale (pagine htmx, che disegna i moduli dagli schemi del
 contratto) e il modulo di Foundry VTT, l'interfaccia principale al tavolo, che
 importa le scene dall'esportazione UVTT. Le integrazioni che si accendono e si
 spengono (ComfyUI, Homebrewery, Kaggle, Canva, l'esportazione per Foundry) le
 dichiara `integrazioni.toml`, nello stesso formato TOML di `sistemi.toml`. Lo
-stato è «accettata» e il codice arriva per nodi (R-235…R-239): oggi esiste il
-server MCP, non la porta in `dmcore/` né l'API
+stato è «accettata» e il codice arriva per nodi: oggi esistono la porta in
+`dmcore/`, il server MCP, le integrazioni, l'API e l'interfaccia locale con il
+menu del motore di regole; il modulo di Foundry (R-240) non c'è ancora
 ([ADR-0181](../../plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md)).
 
 ```mermaid

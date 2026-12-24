@@ -75,7 +75,7 @@ def _blocchi(master: Path) -> list[bytes]:
         try:
             from PIL import Image, PngImagePlugin
             PngImagePlugin.MAX_TEXT_CHUNK = 64 * 1024 * 1024
-            with Image.open(master) as im:
+            with Image.open(master, formats=("PNG", "JPEG", "WEBP")) as im:
                 testi = [v for v in im.info.values() if isinstance(v, str) and len(v) > 64]
         except Exception:  # noqa: BLE001 — un master illeggibile non ha etichetta
             testi = []

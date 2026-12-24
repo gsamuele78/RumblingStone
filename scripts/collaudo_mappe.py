@@ -85,6 +85,10 @@ CLASSE.update({
     "posa/asse-ambiguo": "A",
     "posa/verso-contro-muri": "A",
     "m1/copertura": "A",
+    "percorso/solo-a-nuoto": "A",
+    "percorso/solo-nel-pericolo": "A",
+    "percorso/solo-nel-folto": "A",
+    "percorso/solo-sul-ciglio": "A",
     "m2/vuoto": "A",
     "m4/esposizione": "A",
     "tipo/mancante": "A",
@@ -94,6 +98,11 @@ TATTICI = {"nord/mancante", "posa/nel-muro", "posa/recinto", "posa/sul-pavimento
            "raggiungibile/unita", "raggiungibile/obiettivo", "zone/separate",
            "ingombro/grande", "m1/copertura", "m2/vuoto", "m4/esposizione"}
 OBIETTIVI = {"⭐", "🎯", "💎", "🏺", "🧰"}
+# Terreno che si attraversa ma che una creatura o un'armata non prende per strada
+# (lotto A di R-331): nuoto, pericolo grave, folto (move_cost >= 4 della legenda),
+# ciglio di un dirupo. Dati letti dalla legenda funzionale, nessun simbolo qui.
+COSTO_FOLTO = 4
+GRAVITA_GRAVI = ("major", "lethal")
 INGOMBRO = {"grande": 2, "enorme": 3}
 FUORI = "FUORI"
 MOTIVO_MINIMO = 15
@@ -178,6 +187,28 @@ class Griglia:
                 yield x, y, self.celle[y][x]
 
 
+def nuoto(c) -> bool:
+    return c not in (None, FUORI) and bool(F.get(c, {}).get("swim"))
+
+
+def pericolo_grave(c) -> bool:
+    if c in (None, FUORI):
+        return False
+    return ((F.get(c, {}).get("hazard") or {}).get("severity")) in GRAVITA_GRAVI
+
+
+def folto(c) -> bool:
+    return c not in (None, FUORI) and F.get(c, {}).get("move_cost", 1) >= COSTO_FOLTO
+
+
+def dirupo(c) -> bool:
+    """Un vuoto in cui si cade: blocca il passo e la legenda lo dice una caduta."""
+    if c in (None, FUORI):
+        return False
+    f = F.get(c, {})
+    return bool(f.get("blocks_movement")) and ((f.get("hazard") or {}).get("kind")) == "fall"
+
+
 def porta(c) -> bool:
     return c not in (None, FUORI) and bool(F.get(c, {}).get("door"))
 
@@ -241,8 +272,26 @@ class Collaudo:
             k += 1
         return comp
 
+    def _meno_celle(self, perc, partenze, conta) -> dict:
+        """0-1 BFS: per ogni cella raggiunta, il minimo di celle con ``conta(p)``
+        vero in cui bisogna entrare partendo da ``partenze``."""
+        dist = {p: 0 for p in partenze}
+        coda = deque(partenze)
+        while coda:
+            a = coda.popleft()
+            for b in self.vicini(*a, perc):
+                peso = int(conta(b))
+                if b not in dist or dist[a] + peso < dist[b]:
+                    dist[b] = dist[a] + peso
+                    if peso:
+                        coda.append(b)
+                    else:
+                        coda.appendleft(b)
+        return dist
+
     # --- rilievi ---------------------------------------------------------------
-    def rileva(self, codice: str, cella, messaggio: str):
+    def rileva(self, codice: str, cella, messaggio: str, **dati):
+        """``dati``: campi in piu' del rilievo nel JSON, per i codici che li hanno."""
         if codice in TATTICI and not self.tattica:
             return
         motivo = self.d["deroghe"].get(codice)
@@ -252,6 +301,7 @@ class Collaudo:
             "cella": a1(*cella, self.G.righe) if cella else None,
             "messaggio": messaggio,
             "deroga": motivo if derogato else None,
+            **dati,
         })
 
     def esegui(self) -> "Collaudo":
@@ -338,6 +388,7 @@ class Collaudo:
             else:
                 self.rileva("raggiungibile/obiettivo", (x, y),
                             f"{len(celle)} obiettivi ({simboli}) che non si raggiungono dalla zona dei PG")
+        self._percorsi_difficili(perc, comp, base, pg)
         self._taglie(perc, base, comp)
 
         # metriche dell'audit (solo mappe >= 12x12)
@@ -506,6 +557,54 @@ class Collaudo:
                 self.rileva("posa/recinto", (x, y),
                             "una zona chiusa da sbarre non ha porta ne' grata: cella murata?")
 
+    def _percorsi_difficili(self, perc, comp, base, pg):
+        """Cio' che si raggiunge solo nuotando, nel pericolo, nel folto o lungo un dirupo.
+
+        Il collaudo dice se ci si arriva; qui si dice a che prezzo. Per ogni terreno
+        si conta il minimo di celle in cui bisogna entrare per arrivare dai PG
+        (salvo le celle di partenza dei PG e dei bersagli): chi ne ha almeno una
+        resta fuori se quel terreno si toglie. Il rilievo porta lo spessore del
+        bersaglio piu' facile da raggiungere. Stesse regole di movimento di
+        ``componenti``: nessun grafo nuovo. Avvisi, mai errori: un fossato o una
+        vasca possono essere voluti, e allora si deroga.
+        """
+        if not pg:
+            return
+        G = self.G
+        bersagli = [(x, y, c) for x, y, c in G.tutte()
+                    if (x, y) in comp and comp[(x, y)] in base
+                    and ((MODO.get(c) == "unit" and c != "🔵") or c in OBIETTIVI)]
+        if not bersagli:
+            return
+        ciglio = {(x, y) for (x, y) in perc
+                  if any(dirupo(G.at(x + a, y + b)) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+        regole = (
+            ("percorso/solo-a-nuoto", lambda p: nuoto(G.at(*p)), "si raggiungono solo a nuoto"),
+            ("percorso/solo-nel-pericolo", lambda p: pericolo_grave(G.at(*p)),
+             "si raggiungono solo attraverso un pericolo grave"),
+            ("percorso/solo-nel-folto", lambda p: folto(G.at(*p)),
+             f"si raggiungono solo nel folto (costo {COSTO_FOLTO} a cella)"),
+            ("percorso/solo-sul-ciglio", lambda p: p in ciglio,
+             "si raggiungono solo camminando sul ciglio di un dirupo"),
+        )
+        liberi = {(x, y) for x, y, _ in bersagli} | set(pg)
+        partenze = [p for p in pg if p in perc]
+        for codice, tolto, dicitura in regole:
+            dist = self._meno_celle(perc, partenze, lambda p: p not in liberi and tolto(p))
+            persi = [(x, y, c) for x, y, c in bersagli if dist[(x, y)]]
+            if not persi:
+                continue
+            persi.sort(key=lambda t: (t[1], t[0]))
+            x, y, _ = persi[0]
+            simboli = "".join(sorted({c for _, _, c in persi}))
+            celle = min(dist[(px, py)] for px, py, _ in persi)
+            metri = celle * (self.G.g.get("scale_m") or legenda.METRI_PER_QUADRETTO)
+            quadretti = "quadretto" if celle == 1 else "quadretti"
+            self.rileva(codice, (x, y),
+                        f"{len(persi)} bersagli ({simboli}) {dicitura}: almeno {celle} {quadretti}, "
+                        f"{f'{metri:g}'.replace('.', ',')} m; se e' voluto, @deroga {codice} ; <motivo>",
+                        spessore={"celle": celle, "metri": metri})
+
     def _taglie(self, perc, base, comp):
         G = self.G
         for coord, taglia in self.d["taglia"]:
@@ -599,7 +698,10 @@ class Collaudo:
 def bersagli(argomenti: list[str]) -> list[Path]:
     if argomenti:
         return [Path(a).resolve() for a in argomenti]
-    return sorted(p for p in REPO.rglob("*.md") if not any(s in str(p) for s in ESCLUSI))
+    # il filtro guarda il percorso dentro il repo: un checkout sotto /docs/ o
+    # /build/ non deve svuotare il corpus
+    return sorted(p for p in REPO.rglob("*.md")
+                  if not any(s in "/" + p.relative_to(REPO).as_posix() for s in ESCLUSI))
 
 
 def main(argv=None) -> int:

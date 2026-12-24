@@ -1,6 +1,6 @@
 # PIANO — Uno standard solo per i dati delle creature e per la stampa dei booklet
 
-> **Stato**: 🟡 quasi chiuso (riconciliato il 2026-12-21, nodo R-056). Fatti: A1-A3, I2, I3, I6 (chiuso dal giudice dell'impaginazione, [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)), VOL-1 a VOL-3, la misura in CI di 22 booklet. ADR-0133 accettata il 2026-12-22 (Jfs). D2, I1, I5 e A4 non perseguiti e V3 fuori piano (scelta del coordinatore, 2026-12-22, reversibile). Residui dichiarati in «Cosa resta il 2026-12-21» · **Classe**: C per il codice, K per i master da convertire
+> **Stato**: 🟡 quasi chiuso (riconciliato il 2026-12-21 e riletto il 2026-12-24, nodo R-056). Fatti: A1-A3, I3, I6 (chiuso dal giudice dell'impaginazione, [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)), VOL-1 a VOL-3, la misura in CI di 22 booklet. ADR-0133 accettata il 2026-12-22 (Jfs). D2, I1, I5 e A4 non perseguiti e V3 fuori piano (scelta del coordinatore, 2026-12-22, reversibile). I2 torna parziale (vedi la casella). Residui dichiarati in «Cosa resta il 2026-12-21»; le scelte di stampa in vigore sono in [RIFERIMENTO-STANDARD-DI-STAMPA](../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md) · **Classe**: C per il codice, K per i master da convertire
 > **Nasce da**: la richiesta del DM del 2026-10-29, dopo la PR #295: *«uniformare tutti i master nel miglior template possibile […] e poi il miglior layout possibile per la stampa usando questo master di dati […] in una pipeline che azzera i glitch […] e sia misurabile e registri il miglioramento […] creando delle pipeline std e dei test concreti e reali e professionali che verifichino la correttezza, il miglioramento e l'aderenza agli standard professionali dell'editoria»*. Poi, sulla scheda di decisione: la #295 non si unisce, si rifà dentro questo standard (scelta B, «Fermarla»), e il layout si confronta con quello degli AP 3.5 e PF1e più apprezzati dalla community.
 > **Decisioni collegate**: [ADR-0105](adr/ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) (il riquadro unico, proposta, nella #295); [ADR-0020](adr/ADR-0020-edizione-da-stampa-su-un-secondo-binario.md) (la catena Typst); [ADR-0070](adr/ADR-0070-l-apparato-di-lavoro-non-va-in-stampa-e-ogni-pagina-si-stampa-una-volta.md) (l'apparato non va in stampa).
 > **Misura riproducibile**: `python3 scripts/misura_stampa.py --tutti`, registro in [`docs/audit/stampa-booklet.json`](../docs/audit/stampa-booklet.json).
@@ -108,7 +108,18 @@ ADR-0184 (carattere e fregio), ADR-0188 (tabelle come gli AP) e
 (giudice dell'impaginazione, corpo 10,8 pt, box «leggi» in tondo), che decide
 il voto cieco di I6.
 
-Misura di partenza di oggi, su main `b78e2818`:
+Fra il 22 e il 23/12 sono entrati anche il piè di pagina
+([ADR-0197](adr/ADR-0197-il-pie-di-pagina-ha-la-targa-il-filo-d-oro-e-una-tinta-per-capitolo.md), R-335),
+l'indice a titoli brevi con i rimandi alla pagina
+([ADR-0198](adr/ADR-0198-l-indice-porta-titoli-brevi-e-i-rimandi-stampano-la-pagina.md), R-336),
+i titoli tenuti col loro testo e stampati senza i segni del markdown (R-350,
+R-355) e i simboli dei booklet
+([ADR-0199](adr/ADR-0199-nei-booklet-da-stampa-pochi-simboli-e-il-rombo-solo-dove-serve.md), R-348).
+Che cosa difende ognuna, e che cosa nessuna macchina controlla, sta in
+[RIFERIMENTO-STANDARD-DI-STAMPA](../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md).
+Queste regole valgono solo per la catena Typst.
+
+Misura del 2026-12-21, su main `b78e2818` (quella di oggi è sotto la tabella):
 
 | Misura | Esito |
 |---|---|
@@ -117,7 +128,18 @@ Misura di partenza di oggi, su main `b78e2818`:
 | Delle 46, per misura | S1 introduzioni di capitolo 14 · S2 chiavi del testo sulla mappa 9 · S3 descrizioni vicine alla mappa 10 · S4 appendice sulla regione 12 · S5 ritratto del PNG 1 |
 | Serata Notte e Alba, la stampa del tavolo | 2 sotto soglia: S1 10 capitoli su 17 con introduzione, S3 nome 5% |
 
-Non si chiude con un ✅: 46 misure sotto soglia sono lavoro vero, e le
+Rimisura del 2026-12-24, sul ramo dopo l'unione di main `457c78bb` (il ramo
+non tocca codice, quindi vale anche per main):
+
+| Misura | Esito |
+|---|---|
+| `misura_stampa.py --tutti --check` | verde, 22 booklet sotto i tetti; ARC-07: volume d'arco 320 pagine, serata Notte e Alba 163 |
+| `misura_distanza_pagine.py --volume --tutti --check` | **rosso: 47 misure sotto le soglie, in 12 booklet** |
+| Delle 47, per misura | S1 14 · S2 9 · S3 11 · S4 12 · S5 1 |
+| Serata Notte e Alba | 3 sotto soglia: S1 8 capitoli su 17 con introduzione, S3 per codice 14%, S3 per nome 14% |
+| Righe sotto 7 pt ancora ammesse dai tetti | Abbazia 102 (le prime, a pagina 5, sono etichette di una pianta: «NAVATA», «ABSIDE», 2,5-3,2 pt) · Palio 97 · Drappo DM 29 |
+
+Non si chiude con un ✅: 47 misure sotto soglia sono lavoro vero, e le
 introduzioni e le appendici sono prosa di gioco (`autore-prosa-gioco` con la
 skill di stile), non impaginazione. Il piano dichiara quindi cosa resta e dove
 va, invece di tenere caselle vecchie.
@@ -128,10 +150,11 @@ va, invece di tenere caselle vecchie.
 | D2, I1, I5 (layout unico per tre renderer) | **non perseguiti** (coordinatore, 2026-12-22) | vedi «Non perseguiti» |
 | V3, stampa di prova su carta | **fuori piano** (coordinatore, 2026-12-22) | azione di Jfs |
 | A4, censimento dei tre renderer | **non perseguito**: serviva solo a D2, I1, I5 | vedi «Non perseguiti» |
+| I2, corpo minimo nelle mappe | ARC-07 a zero righe sotto 7 pt; restano Abbazia, Palio e Drappo DM | residuo: `misura_stampa.py MANIFEST --dettaglio` dice quali righe |
 | I4, schema delle creature | lo schema c'è (`statblock.schema.json`, ADR-0021) e l'esportatore genera la parte leggibile (`accosta_parte_leggibile`); la migrazione di tutto il Bestiario non è misurata | da misurare, non dichiarata fatta |
 | I7, schede PG nel tema comune | `scheda-pg.typ` importa il tema; margini e corpo propri | residuo minore, fuori dalla stampa a breve (Drappo non si stampa, Jfs 27/11) |
-| VOL-4, booklet centrato sulla serata | consegnato (Notte e Alba 165 pp.), 2 misure sotto soglia | prosa di gioco: nodo con `autore-prosa-gioco` |
-| VOL-5, promozione a stable | **non si può**: il passo del volume è rosso | dopo le 46 misure, 14 giorni e 10 corse |
+| VOL-4, booklet centrato sulla serata | consegnato (Notte e Alba 163 pp.), 3 misure sotto soglia | prosa di gioco: nodo con `autore-prosa-gioco` |
+| VOL-5, promozione a stable | **non si può**: il passo del volume è rosso | dopo le 47 misure, 14 giorni e 10 corse |
 
 ### Non perseguiti (scelta del coordinatore, non di Jfs, 2026-12-22)
 
@@ -140,7 +163,8 @@ va, invece di tenere caselle vecchie.
   e Homebrewery si generano dallo stesso markdown
   ([ADR-0003](adr/ADR-0003-markdown-master-layout-generati.md)). Le misure con tetto
   in CI coprono già il PDF, che è ciò che si stampa. Resta vero che HTML e
-  Homebrewery hanno uno stile proprio: **si riapre** se uno dei due viene usato
+  Homebrewery hanno uno stile proprio, e dal 23/12 non applicano le regole di
+  indice, piè, simboli e separatore: **si riapre** se uno dei due viene usato
   al tavolo e diverge dal PDF in modo che pesa, o se si aggiunge un secondo
   formato di stampa. Riaprire vuol dire rimettere le quattro caselle qui e
   aprire un nodo nel piano master.
@@ -229,7 +253,7 @@ Jfs non ha scelto su questi punti: se cambia idea si riaprono.
 
 - ⏹ **I1** _(non perseguito, vedi sopra)_ File dei token di stile, letto da Typst e dal CSS. La misura deve
   restare uguale.
-- [x] **I2** Le etichette delle mappe non scendono sotto il corpo minimo: la
+- [~] **I2** _(riaperto in parte il 2026-12-24: Abbazia, Palio e Drappo DM hanno ancora righe sotto 7 pt, vedi «Cosa resta»)_ Le etichette delle mappe non scendono sotto il corpo minimo: la
   scala della figura decide la dimensione delle etichette nel renderer.
   Fatto con la #298 e ADR-0106: ogni mappa del repo ha la pianta in stampa
   (`rendered-stampa-pianta/`, scritte a 7,4 pt, niente filtri) e i booklet
@@ -287,9 +311,9 @@ schede in appendice come *Red Hand of Doom***. [ADR-0122](adr/ADR-0122-il-volume
 - [x] **VOL-3** Card al DM: dove va ogni contenuto dei booklet di oggi nella
   struttura nuova, prima di togliere qualcosa (richiesta del 2026-11-10).
   Le quattro card hanno la risposta del DM dal 2026-11-10 (prima opzione).
-- [~] **VOL-4** _(consegnato come booklet di serata, ADR-0145 e le PR S1-S4 del 20/11; il 2026-12-21 Notte e Alba è a 2 misure sotto soglia)_ Una versione del booklet centrata sulla serata, che tiene il
+- [~] **VOL-4** _(consegnato come booklet di serata, ADR-0145 e le PR S1-S4 del 20/11; il 2026-12-24 Notte e Alba è a 3 misure sotto soglia)_ Una versione del booklet centrata sulla serata, che tiene il
   buono dell'attuale, misurata con S1-S5 e `misura_stampa` contro l'attuale.
-- [ ] **VOL-5** _(bloccato: il passo del volume è rosso, 46 misure)_ Promozione a stable dopo le scelte del DM, 14 giorni e 10 corse.
+- [ ] **VOL-5** _(bloccato: il passo del volume è rosso, 47 misure)_ Promozione a stable dopo le scelte del DM, 14 giorni e 10 corse.
 
 ## Fase 3 — Validazione
 
