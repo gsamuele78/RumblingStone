@@ -40,16 +40,13 @@ ______________________________________________________________________________
 ______________________________________________________________________________
 ```
 
-**Avevi una vera scelta da fare?** Risponde chi giocava l'eroe. Le righe
-di Borin e di Ragnhild si riempiono solo se giocano.
+**Avevi una vera scelta da fare?** Risponde chi giocava l'eroe.
 
 | Eroe | La domanda | Sì | No | La scelta che ricordi |
 |---|---|---|---|---|
-| **Borin**, guerriero | Avevi una vera scelta da fare, o a ogni round la mossa giusta era una sola? | □ | □ | |
 | **Harbek**, chierico | Avevi una vera scelta da fare, quando sceglievi quale incantesimo consumare? | □ | □ | |
 | **Dara**, ranger | Avevi una vera scelta da fare, fra tirare tu e aiutare i reparti? | □ | □ | |
 | **Nala**, barda | Avevi una vera scelta da fare, dopo che il canto era partito? | □ | □ | |
-| **Ragnhild**, maga | Avevi una vera scelta da fare, o facevi quello che serviva agli altri? | □ | □ | |
 | **Yrsa**, portastendardo | Avevi una vera scelta da fare, o finivi sempre per Combattere? | □ | □ | |
 
 **Una regola di prova.** L'eroe ferito ha **−2** a Combattere e non subisce danni. La ferita

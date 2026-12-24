@@ -4,7 +4,7 @@
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
 campagna, e alla fine gli eroi tornano interi. Per giocare bastano questo
-foglio, la mappa e la carta del vostro eroe.
+foglio e la mappa.
 
 ## La situazione
 
@@ -60,8 +60,8 @@ dopo vi scambiate.
 Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 **Nala**. Chi guida e chi fa il gesto, round per round, è già stampato sul foglio della vostra coppia.
 
-La carta dell'eroe racconta chi siete e che cosa sapete fare. I numeri di
-stasera, però, sono tutti qui: se la carta ne dice un altro, vale questo foglio.
+La scheda dell'eroe non serve: i numeri di stasera sono tutti qui. Se ne avete
+una e dice un numero diverso, vale questo foglio.
 
 <!-- pagina: una-colonna -->
 
@@ -76,7 +76,8 @@ stasera, però, sono tutti qui: se la carta ne dice un altro, vale questo foglio
    reparti di briganti. Nella casella bianca accanto a ognuno scrive a matita
    **11**: sono i briganti che ha. Mette poi il cerchio con la mazza, i
    **Mazzieri**, sul cerchio tratteggiato in strada: aspettano lì.
-5. Ogni coppia prende il suo foglio, che sta in fondo a queste pagine, una matita,
+5. Ogni coppia prende il suo foglio («Il foglio dei Veterani» o «Il foglio dei
+   Balestrieri», più avanti), una matita,
    un dado **rosso** e uno **bianco** da venti facce e un dado da quattro facce.
 
 ```

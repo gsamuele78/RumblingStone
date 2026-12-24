@@ -3,7 +3,7 @@
 > **Per chi**: il DM della battaglia di prova (6 gennaio). I giocatori hanno
 > il fascicolo dei giocatori; questo non lo leggono.
 > **Regole**: sono tutte nel fascicolo dei giocatori, e le parole sono le stesse. Leggetelo
-> prima di questo. Il libretto stasera resta chiuso.
+> prima di questo.
 > **Fuori dal canone**: ponte, carro e banda sono inventati per la prova. Il
 > luogo non dice niente della battaglia vera, e nessun esito passa alla campagna.
 > **Stato**: proposta, manca la prova al tavolo.
@@ -17,7 +17,7 @@
 - quattro copie del fascicolo dei giocatori;
 - una copia in più delle sole pagine «Il foglio dei Veterani» e «Il foglio dei
   Balestrieri», per scriverci: una per coppia;
-- la mappa del ponte e i segnalini da ritagliare: due quadrati di nani, tre
+- la mappa del ponte e i segnalini da ritagliare (l'ultima pagina del fascicolo dei giocatori): due quadrati di nani, tre
   cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni di
   eroi.
 
