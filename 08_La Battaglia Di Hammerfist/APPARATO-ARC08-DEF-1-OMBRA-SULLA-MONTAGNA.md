@@ -51,7 +51,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 8 | (senza etichetta), alternativa | 18 |
 | SCENA 8 | Acrobazia | 15 |
 | SCENA 8 | e per farlo tira Concentrazione +20 | 15 |
-| SCENA 8 | dimezzare un Riflessi contro la frana | 15 |
+| SCENA 8 | 4d6, Riflessi | 15 |
 | SCENA 9 | Conoscenze (religione) | 15 |
 | SCENA 9 | Sopravvivenza | 15 |
 | SCENA 9 | Ascoltare | 18 |
