@@ -7367,3 +7367,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Costo:** su 240 commit first-parent 4 hanno cambiato le impronte (926bd2d5, 739568b8, 3e0003cf, 3546917e). Ogni PR che cambia l'uscita di quegli strumenti deve rigenerare `IMPRONTE.json` dopo la prova incrociata, e due PR insieme possono entrare in conflitto su quel file.
 - **Rami `campaign-group`:** `update_xp_check` legge `campaign/sessions`, quindi il hook pre-push potrebbe fermare un push dopo una sessione. È una deduzione, non provata.
 - **Questioni aperte:** `dmcore.statblock.estrai` legge numeri anche dalle righe «Boost log» e «Benchmark», che sono storia. Su Dara legge CA 21 (la scheda dice 20) e TS Temp +6, Rifl +6, Vol +2 (le basi del ranger; i totali sono +14, +11, +5), e per questo `derive_statblocks` la considera completa. Con e senza quelle righe, 12 schede su 84 che le hanno cambiano CA, pf o TS letti; in diverse la riga di storia è l'unica fonte del numero, quindi non sono tutte letture sbagliate. Il lettore serve `derive_statblocks`, `impronta_creature` ed `extract_statblocks` (righe 223 e 327). Non legge solo quelle righe: senza di esse Dara dà pf 98, presi dal blocco `<!-- storico -->`, quindi il nodo deve coprire anche quello. Difetto preesistente, non corretto qui: la correzione vuole un nodo suo.
+
+### MS-0595 · 2026-12-24 · R-020: il Visto e i criteri del lotto 3 effort, già su main
+
+- **Data:** 2026-12-24
+- **PR:** #717
+- **ADR:** ADR-0161
+- **Nodo:** R-020
+- **Temi:** piano-ripresa visto criteri contesto effort agenti
+- **Origine:** Jfs ha chiesto se il lavoro «Ridurre il consumo di contesto nei thread» fosse finito; il coordinatore ha chiesto il Visto con rimando per i nodi già su main e i criteri dove mancavano.
+- **Testo:** il frontmatter `effort: low` dei cinque agenti haiku misurati e la sua voce in `plans/contesto/effort.json` sono su main dalla #604, ma nel piano R-020 restava `[ ]` senza «Criteri:». Ora è `[x]` con il Visto e due criteri, verificati prima di segnarli.
+- **Decisioni:** il Visto si scrive con `piano_ripresa.py --visto` e cita la #604, che ha fatto il lavoro: l'automazione al merge citerebbe la #717 e aprirebbe una seconda PR. Il corpo dice «Chiude: sì» come nelle PR del bot. Il criterio sulla #604 passa da `grep -qx true`, perché `gh api` da solo esce 0 anche quando risponde `false`.
+- **Verifica:** `stato_compito.py calcola R-020 --esegui` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 285 punti; `pytest scripts/tests/test_agenti.py` passa.
+- **Questioni aperte:** nel ramo C restano aperti R-021, R-115, R-116, R-118 e, finché non entrano #718 e #715, R-144 e R-152. Resta senza nodo il banco più grande su haiku a medium per `autore-prosa-gioco` e `autore-master`. La PR è rimasta ferma dal 9/12.

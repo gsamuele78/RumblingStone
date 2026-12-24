@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-358: la CI confronta le impronte dei sistemi a ogni PR; rigenerata la fotogra… | ✅ `impronte.py --confronta` usciva 1 su `conformita_statblocchi` e `derive_statblocks` (main 457c78bb); la prova incrociata dice che la differenza viene solo d… |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-128, una parte: otto controlli di CI a stable con l'ok di Jfs su card; conver… | 🟡 Il ruleset di `main` non richiede i job di pedine, varianti e verificatori: diventano rossi senza fermare il merge. Scelta aperta di Jfs su… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350 (correzione): `titolo-visibile` e il titolo nascosto di capitolo fuori da… | 🟡 titoli soli 95 → 8 invariati, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
-| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-140: `--thread` legge il `thread.tsv` che il nodo prescrive | La Misura di R-140 chiedeva `--thread /mnt/project-files/thread.tsv`, ma lo script accettava solo un elenco JSON: su un TSV vero usciva 2 («illeggibile»). Ora… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 594 voci, l'ultima MS-0594 del 2026-12-24 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 595 voci, l'ultima MS-0595 del 2026-12-24 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
