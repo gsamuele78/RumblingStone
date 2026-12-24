@@ -384,7 +384,7 @@ sono quelle del manuale o delle schede.
 diversione; gli orchi, se arrivano, sono nella Scena 8); il soffio, Fauci
 col cavaliere, **16,5**. Il gruppo è di quattro
 eroi su sei: APL **12** senza Borin e Ragnhild, **13** con tutti e due, e il
-tetto EL ≤ APL+4 è **16**. Con il cavaliere (EL 16,5) il soffio sfora quel tetto per i pregen di APL 12 e sta dentro quello di APL 13 (17): i nemici non cambiano<!-- apparato -->; domanda aperta al DM<!-- /apparato -->. Sono scontri duri per quattro pregen di 12° e 13°,
+tetto EL ≤ APL+4 è **16**. Con il cavaliere (EL 16,5) il soffio sfora quel tetto per i pregen di APL 12 e sta dentro quello di APL 13 (17): i nemici non cambiano. L'EL 16,5 si tiene `[scelta del coordinatore 2026-12-24]`: nasce dal cavaliere a GS 11 voluto dal DM il 23/12, e chi gioca con APL 12 sappia che lo scontro passa il tetto di mezzo punto. Sono scontri duri per quattro pregen di 12° e 13°,
 e i duelli li giocano uno o due eroi: per questo il libretto fa fuggire i
 comandanti a metà.
 
@@ -2821,7 +2821,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   lancia incantesimi: o l'uno o l'altro, nel round.
 
 **Ragnhild** — il fuoco e il muro (`ARC08-02` §3). La scena non
-si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 contro il tetto 16 di APL 12: sfora<!-- apparato -->, domanda aperta al DM<!-- /apparato -->), e il conto del Re è fisso
+si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 contro il tetto 16 di APL 12: e si tiene così, §0-bis), e il conto del Re è fisso
 `[CANONE — DM 2026-10-22]`. Si scrive cosa fa la maga, e cosa fa il drago.
 - **Il cavaliere.** *Palla di fuoco ritardata* (13d6, Riflessi CD 26) e
   *palla di fuoco* rapida (10d6, Riflessi CD 22) al round 1, una palla nei round dopo, centrate sulla spalla del drago: il

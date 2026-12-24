@@ -965,7 +965,7 @@ per eroe.<!-- /storico -->
 
 La prima battuta, dopo il rapporto di Dara:
 
-> **LA MADRE SUPERIORA:** *«La situazione è grave. Sono sette contro uno. Ma
+> **LA MADRE SUPERIORA:** *«La situazione è grave. Sono tre contro uno. Ma
 > noi abbiamo la montagna, e la montagna ha noi.»*
 
 Il Re risponde a lei, ma guarda Borin, o chi ha la sua squadra:
@@ -1794,7 +1794,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
 | **vogliono interrogare il sergente fuggito** | il sergente non si insegue oltre il pendio: le file degli hobgoblin si chiudono dietro di lui |
-| **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «sette contro uno». Poi ci pensa, e dice no |
+| **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «tre contro uno». Poi ci pensa, e dice no |
 | **qualcuno non vuole più giocare il pregen** | passa al capitano («Libretto» §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento

@@ -107,7 +107,7 @@
 ## **1. INTRODUZIONE E STRUTTURA DELLA CAMPAGNA**
 
 ### **RAPPORTO DI FORZE INIZIALI**
-*   **Esercito Nemico:** 900 unità (7:1 di superiorità numerica)
+*   **Esercito Nemico:** 900 unità (3:1 di superiorità numerica)
 *   **Difensori Nanici:** 300 unità (vantaggio difensivo e tattico)
 *   **Fattore Chiave:** I Personaggi Giocanti. Le loro azioni eroiche, le scelte strategiche e la leadership sono l'elemento decisivo che può ribaltare un esito apparentemente segnato.
 
