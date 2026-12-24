@@ -574,7 +574,7 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 - **Area:** Cono 60ft centrato su Re Thorek
 - **Danni:** 16d4 acido (media 40 danni)
 - **Tiro Salvezza:** Riflessi CD 29 per dimezzare
-- **Bersagli nell'Area:** Re Thorek + Borin + 15 Guardie Reali
+- **Bersagli nell'Area:** Re Thorek + Borin + 12 Guardie Reali
 
 **EFFETTI SPECIALI:**
 - **Armature:** Subiscono 1d4 danni permanenti alla CA

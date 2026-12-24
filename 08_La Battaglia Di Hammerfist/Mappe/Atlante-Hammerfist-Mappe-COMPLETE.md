@@ -765,7 +765,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
   - Martello Ancestrale alzato (Defiant gesture futile)
   - Armatura Completa +4 reflecting light
   - Espressione: Determinazione facing death
-- 10 Guardie Reali: Circondano re (Loyal unto death)
+- 12 Guardie Reali: Circondano re (Loyal unto death)
   - Scudi alzati (Won't help vs acid)
 - **Borin Giuraferro:** Lato sinistro (Se PG present)
 - **Harbek Runaforte:** Lato destro (Ready *Cure* desperate)

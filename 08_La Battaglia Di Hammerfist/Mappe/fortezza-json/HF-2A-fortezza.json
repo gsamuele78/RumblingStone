@@ -966,9 +966,9 @@
    "area": {
     "rect": [
      90.0,
-     49.5,
-     6.0,
-     1.5
+     48.0,
+     15.0,
+     3.0
     ]
    },
    "quantity": 20,
@@ -1011,17 +1011,152 @@
   },
   {
    "faction": "Nani",
-   "name": "Ingegneri da Guerra",
+   "name": "Ingegneri da Guerra, serventi della balista AX72",
    "token": "🔵",
    "area": {
     "rect": [
-     45.0,
-     57.0,
+     72.0,
+     105.0,
+     4.5,
+     3.0
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista BA72",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     76.5,
+     105.0,
+     4.5,
+     3.0
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista BP72",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     97.5,
+     105.0,
      6.0,
      3.0
     ]
    },
-   "quantity": 40,
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista BS72",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     103.5,
+     105.0,
+     4.5,
+     3.0
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista Z27",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     34.5,
+     39.0,
+     7.5,
+     1.5
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista CQ27",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     138.0,
+     39.0,
+     7.5,
+     1.5
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista AC73",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     42.0,
+     105.0,
+     3.0,
+     3.0
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista AE73",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     45.0,
+     105.0,
+     3.0,
+     3.0
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista CL73",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     132.0,
+     105.0,
+     3.0,
+     3.0
+    ]
+   },
+   "quantity": 4,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Ingegneri da Guerra, serventi della balista CN73",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     135.0,
+     105.0,
+     3.0,
+     3.0
+    ]
+   },
+   "quantity": 4,
    "cr": "GS 3"
   },
   {
@@ -1036,7 +1171,22 @@
      4.5
     ]
    },
-   "quantity": 50,
+   "quantity": 47,
+   "cr": "GS 4"
+  },
+  {
+   "faction": "Nani",
+   "name": "Nani d'Élite (coda del cuneo)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     100.5,
+     76.5,
+     1.5,
+     4.5
+    ]
+   },
+   "quantity": 3,
    "cr": "GS 4"
   },
   {
@@ -1066,12 +1216,27 @@
    "area": {
     "rect": [
      40.5,
-     103.5,
+     102.0,
      7.5,
      3.0
     ]
    },
-   "quantity": 10,
+   "quantity": 9,
+   "cr": "GS 3"
+  },
+  {
+   "faction": "Nani",
+   "name": "Balestrieri Torre Ovest (decimo)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     40.5,
+     105.0,
+     1.5,
+     1.5
+    ]
+   },
+   "quantity": 1,
    "cr": "GS 3"
   },
   {
@@ -1081,7 +1246,7 @@
    "area": {
     "rect": [
      132.0,
-     103.5,
+     102.0,
      7.5,
      3.0
     ]
@@ -1168,7 +1333,7 @@
      105.0,
      82.5,
      15.0,
-     3.0
+     4.5
     ]
    },
    "quantity": 30,
