@@ -2497,8 +2497,8 @@ di corsa: arriva al round 2 della sequenza.
 | Round | Fauci e il cavaliere | Cosa possono fare i pregen |
 |---|---|---|
 | **1** | in quota, a 60 m: il soffio è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate |
-| **2** | scende a 45 m e gira sopra il fossato, cercando il Re. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m | Dara mira; Nala lancia l'illusione; Harbek protegge |
-| **3** | prepara il **soffio a cono** con un round completo (house-rule della scheda, 1/giorno) e si mette in posizione, a 30 m sopra il fossato, sud | l'ultimo round per spostare il Re, o per colpire prima |
+| **2** | scende a 45 m sopra il fossato e si ferma con Fluttuare, tutto in una sola azione di movimento, cercando il Re. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m. Poi *dissolvi magie* sul Re (sotto, «Il dissolvi del round 2») | Dara mira; Nala lancia l'illusione; Harbek protegge |
+| **3** | prepara il **soffio a cono** con un round completo (house-rule della scheda, 1/giorno) e si mette in posizione, a 30 m sopra il fossato, sud | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
 | **4** | **il soffio a cono**: con Attacco in Volo scende, soffia e risale nello stesso round. 18 m centrato sul Re, 16d4 acido, Riflessi **CD 29** dimezza | vedi sotto |
 | **5** | **la picchiata**: Fauci carica la piattaforma e passa senza fermarsi; il cavaliere, in sella, colpisce il Re con la lancia (+18 in carica contro CA 30, 3d8+21 con Carica Devastante, e Punire il Bene +2/+4) `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`. Un soffio e una carica non stanno nello stesso round: per questo la lancia viene dopo | l'ultimo round per mettersi davanti al Re, o per tirare al cavaliere |
 
@@ -2510,6 +2510,32 @@ Al round 2, quando il drago scende:
 > lenta da una torre all'altra, e sulla sua schiena lo stendardo rosso si
 > piega nel vento. Poi gli occhi gialli si fermano sulla
 > piattaforma sopra il cancello, e restano lì.*
+
+**Il dissolvi del round 2** `[CANONE — DM 2026-12-24, contro le protezioni
+solo il dissolvi magie]`. Fauci scende e si ferma in aria con Fluttuare, una
+sola azione di movimento; gli resta l'azione standard, e lancia *dissolvi
+magie* mirato sul Re (gittata 51 m al LI 7) `[SRD: Hover, Dispel Magic]`.
+Il DM tira una volta per ogni incantesimo che il Re ha addosso: d20 + 7
+contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi oggetti magici restano attivi.
+
+| Sul Re | LI | CD | Cade con | Su 100 |
+|---|---|---|---|---|
+| *protezione dall'energia* di Harbek | 12 | 23 | 16 o più | 25 |
+| *resistere all'energia* di Ragnhild | 13 | 24 | 17 o più | 20 |
+| *protezione dall'energia* di Dana, se l'ha messa sul Re prima della scena | 15 | 26 | 19 o più | 10 |
+
+- **Se cade**, cade prima del soffio, e resta il round 3 per rimetterla. È a
+  contatto: chi la lancia deve arrivare accanto al Re, e averne un'altra.
+  Harbek ne prega una sola al giorno, e Dana pure (`ARC08-01`).
+- **Fauci può dissolvere solo al round 2**: il round 3 è tutto per il cono.
+  Una protezione messa sul Re dopo il suo turno del round 2 arriva intatta al
+  soffio.
+- **Come lo sa, coi Rumbling Stones.** Conosce le tecniche dei nani e
+  quello che in parte gli ha raccontato il suo avo Skullcrusher, scampato per
+  miracolo alla morte.
+- **Come lo sa, nel modulo senza il duello del ≈372.** Odia i nani e se lo
+  aspetta; oppure lo capisce la prima volta che il soffio, o la *nebbia
+  acida* nelle sessioni in cui la usa, non brucia chi ha preso.
 
 Al round 3, quando prepara il cono:
 
@@ -2584,10 +2610,11 @@ opzioni vengono dalle schede di `ARC08-02` §3.
 
 **Harbek** — il miracolo.
 - ***Protezione dall'energia*** (acido) sul Re, se l'ha preparata: assorbe 120
-  danni d'acido in tutto. Prende il soffio, e poi l'acido che resta nelle
-  giunture, finché i 120 non sono finiti: poi l'acido brucia il Re (sotto).
+  danni d'acido in tutto. Se regge al *dissolvi magie* del round 2 (sopra),
+  prende il soffio, e poi l'acido che resta nelle giunture, finché i 120 non
+  sono finiti: poi l'acido brucia il Re (sotto).
   Se Harbek sa del drago (lo ha divinato, o se lo aspetta), è la cosa giusta
-  da fare, e compra tempo. Il Re prende lo stesso la lancia del cavaliere.
+  da fare, e tre volte su quattro compra tempo. Il Re prende lo stesso la lancia del cavaliere.
 - ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, a 66 m: d20 + 10
   contro CD 18, uno per incantesimo, sull'*armatura magica*: CA **36** col corredo, **32** senza: Fauci non la rilancia prima del soffio.
 - *Immunità agli incantesimi* **non serve**: il soffio è una capacità
@@ -2658,8 +2685,9 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   attacca `[CANONE — DM 2026-11-26, card «in quanti round Fauci sfonda il
   tetto»]`.
 - ***Resistere all'energia*** (acido) sul Re: al LI 13 toglie 30 da ogni
-  colpo d'acido `[SRD: Resist Energy]`. Il soffio (35 di media) passa con
-  pochi punti, e l'acido nelle giunture quasi mai. Anche qui il Re resta a 8
+  colpo d'acido `[SRD: Resist Energy]`. Se regge al *dissolvi magie* del
+  round 2, il soffio (40 di media) passa con pochi punti, e l'acido nelle
+  giunture quasi mai. Anche qui il Re resta a 8
   pf al passo 6, come col tetto.
 - ***Disintegrazione*** su Fauci: prima un attacco di contatto a distanza,
   contro il suo contatto 10; poi la RI 22. Se passa, Fauci tira Tempra +24
@@ -2695,13 +2723,14 @@ piedi. Al tavolo si conta così.
 1. **Il soffio** (round 4). Il Re ha Riflessi +8: contro CD 29 lo prende
    pieno quasi sempre, 16d4 (40 di media). Niente se Borin lo ha spinto sulla
    terrazza; con la
-   *protezione dall'energia*, lo assorbe lei.
+   *protezione dall'energia*, se il *dissolvi magie* del round 2 non l'ha
+   tolta, lo assorbe lei.
 2. **La lancia** (round 5): +18 contro CA 30 meno l'1d4 che il cono ha tolto alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+21, più Punire il Bene se
    il cavaliere lo spende (+2 a colpire, +4 ai danni).
 3. **L'acido nelle giunture**, dal round 6. L'acido del cono resta
    nell'armatura ancestrale corrosa, in ogni ramo, anche dagli schizzi sulla
    terrazza: **2d6 a round** al Re finché porta l'armatura. Con la
-   *protezione dall'energia* questi danni vanno prima contro i 120 che lei
+   *protezione dall'energia* ancora attiva questi danni vanno prima contro i 120 che lei
    assorbe (soffio compreso), poi contro il Re.
 4. **Le cure** lo tengono sopra lo zero. Ridanno pf come sempre, e l'acido
    continua. Se il Re va sotto zero è morente: lo si stabilizza con una cura
@@ -3244,7 +3273,8 @@ LA MINA            Torre Ovest: fermata □ ceduta □   Torre Est: fermata □ 
                    come: scesi □ murata □ inganno □ reparto della riserva □
                    ceduta di notte, puntelli spezzati o bruciati □
                    rune trascritte □ (da chi: ________)
-IL SOFFIO          Borin: spinto □ davanti alla lancia □ nessuno □   protezione dall'energia □
+IL SOFFIO          Borin: spinto □ davanti alla lancia □ nessuno □
+                   protezione dall'energia: messa □   dissolta □   rimessa □
                    Fauci ferito ___ danni   atterrato □   frecce di Dara: ___
 RE THOREK          vivo a 8 pf □   morto □   (dove: ________)
 DANA               al Cuore con 20 pf e il muro di pietra □   senza muro □
