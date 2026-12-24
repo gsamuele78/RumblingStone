@@ -215,7 +215,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 **Attacco Base:** +11; **Lotta:** +15
 **Attacco:** *Lancia da cavaliere +1* +17 in mischia (1d8+7/x3; in carica in sella, con Carica Devastante (*Spirited Charge*, SRD), danni tripli) o *Spada bastarda +1* a due mani +16 (1d10+7/19-20)
 **Attacco Completo:** *Lancia da cavaliere +1* +17/+12/+7 in mischia (1d8+7/x3)
-**Carica in sella:** +21, 3d8+66, critico 5d8+110 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): ×5, quindi 5d8+110.
+**Carica in sella:** +21, 3d8+66, critico 5d8+110 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): la lancia ha critico ×3 (SRD), quindi carica ×3 e critico ×3 fanno ×5 (ogni moltiplicatore dopo il primo aggiunge il suo valore meno uno: 3 + 2), cioè 5 × (1d8+22) = 5d8+110.
 
 **Caratteristiche:** For 18, Des 13, Cos 18, Int 12, Sag 12, Car 14
 

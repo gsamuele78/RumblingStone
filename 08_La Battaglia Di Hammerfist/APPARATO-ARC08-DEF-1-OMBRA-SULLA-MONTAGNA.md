@@ -46,20 +46,20 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 7 | mura entro 90 m tira Volontà | 25 |
 | SCENA 7 | partito il colpo, 16d4 acido, Riflessi | 29 |
 | SCENA 7 | resta entro 3 m tira Tempra | 15 |
-| SCENA 7 | davanti al soffio (Riflessi +9 contro | 29 |
-| SCENA 8 | Con immagine silenziosa | 15 |
-| SCENA 8 | riesce metà delle volte, con affascinare | 18 |
+| SCENA 7 | Riflessi +9 contro | 29 |
+| SCENA 8 | (senza etichetta) | 15 |
+| SCENA 8 | (senza etichetta), alternativa | 18 |
 | SCENA 8 | Acrobazia | 15 |
 | SCENA 8 | e per farlo tira Concentrazione +20 | 15 |
 | SCENA 8 | dimezzare un Riflessi contro la frana | 15 |
 | SCENA 9 | Conoscenze (religione) | 15 |
 | SCENA 9 | Sopravvivenza | 15 |
 | SCENA 9 | Ascoltare | 18 |
-| SCENA 10 | · il prigioniero ha parlato (Intimidire | 23 |
+| SCENA 10 | Intimidire | 23 |
 | SCENA 10 | 1B-1 · Diplomazia | 18 |
-| SCENA 10 | 1B-1 · il Re convinto (Diplomazia | 18 |
+| SCENA 10 | Diplomazia | 18 |
 | SCENA 10 | 1B-2 · Artigianato (pietra) | 20 |
-| SCENA 10 | · trappole progettate (Sopravvivenza o Artigianato | 18 |
+| SCENA 10 | Sopravvivenza o Artigianato | 18 |
 | SCENA 10 | 1B-2 · Diplomazia | 16 |
 | SCENA 10 | 1B-2 · Intimidire | 20 |
 | SCENA 10 | 1B-2 · Sapienza Magica | 22 |

@@ -2277,7 +2277,7 @@ artisti viventi]
 - **Stato**: ⬜ prompt da scrivere
 
 > *Estratto sorgente (da cui ricavare il prompt — non è il prompt):*
-> Poi una voce, come una campana che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza come doveva accadere. Avete chiuso il cerchio.» Nessuno ha visto muoversi una bocca: la voce è nei denti, e ci resta. La luce comincia a tirare e vi porta via, verso casa, verso una fortezza che brucia mille anni più in là.
+> Sentite tutti il rumore dell'incudine echeggiare nell'aria. Poi una voce, come una campana che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a tutti. Quello che è battuto non torna minerale.» Un momento dopo, più piano, come si parla a chi ha già la mano sul mantice: «Ora lasciate fare alla pietra rossa.»
 
 **Prompt (EN)**
 ```text

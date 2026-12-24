@@ -320,7 +320,7 @@ SRD: si fa di notte o all'alba) e Nala *sapere bardico*.
 | che nei tunnel aspettano degli assassini | *comunione* | sì, a «c'è qualcuno nei tunnel?» | i bugbear sono lì lo stesso: chi lo sa ha diritto a un'**azione preparata** al round 1 della Scena 8, anche senza l'Osservare |
 | dove l'orda colpirà il Giorno 2 | *comunione* | sì e no, settore per settore | il settore di Grimjaw lo decide la regola della Scena 4 (round 1): la risposta dice quale settore è, e i pregen possono spostare un eroe in più prima dell'alba |
 | quanti sono rimasti all'orda | *comunione* | «più di cinquecento?» sì | il mazzo non cambia: sono troppi lo stesso |
-| chi è il drago, e cosa sa fare | *sapere bardico* (Nala, CD 20) | un drago nero adulto, l'acido in linea, e la paura che porta con sé; con 25, che i draghi neri della palude odiano i re dei nani da mille anni | niente cambia: il tavolo sa che il soffio è acido e può prepararsi (*protezione dall'energia*) |
+| chi è il drago, e cosa sa fare | *sapere bardico* (Nala, CD 20) | un drago nero Vecchio, l'acido in linea, e la paura che porta con sé; con 25, che i draghi neri della palude odiano i re dei nani da mille anni | niente cambia: il tavolo sa che il soffio è acido e può prepararsi (*protezione dall'energia*) |
 | cosa c'è dietro la statua del Re Antenato | *sapere bardico* (Nala, CD 15) | il tunnel di fuga verso il Cuore della Montagna, e dove si spinge la pietra | Nala apre la statua al primo tentativo nella Scena 7 |
 | che sotto le torri si scava | *comunione*; *sapere bardico* o Conoscenze (storia) CD 20 per le gallerie (Scena 5) | sì, a «scavano sotto le torri?», torre per torre | la mina c'è lo stesso: chi lo sa può scendere, murare o avvertire il Re prima dell'alba (Scena 5, «Scendere o restare») |
 | chi è Grimjaw | *sapere bardico* (Nala, CD 20) | il generale orog della Mano Rossa: non combatte da solo, e sotto metà si ritira | niente cambia: il tavolo sa che fugge |
@@ -384,7 +384,7 @@ sono quelle del manuale o delle schede.
 diversione; gli orchi, se arrivano, sono nella Scena 8); il soffio, Fauci
 col cavaliere, **16,5**. Il gruppo è di quattro
 eroi su sei: APL **12** senza Borin e Ragnhild, **13** con tutti e due, e il
-tetto EL ≤ APL+4 è **16**. Con il cavaliere (EL 16,5) il soffio sfora quel tetto per i pregen di APL 12 e sta dentro quello di APL 13 (17): i nemici non cambiano<!-- apparato -->; domanda aperta al DM<!-- /apparato -->. Sono scontri duri per quattro pregen di 12° e 13°,
+tetto EL ≤ APL+4 è **16**. Con il cavaliere (EL 16,5) il soffio sfora quel tetto per i pregen di APL 12 e sta dentro quello di APL 13 (17): i nemici non cambiano. L'EL 16,5 si tiene `[scelta del coordinatore 2026-12-24]`: nasce dal cavaliere a GS 11 voluto dal DM il 23/12, e chi gioca con APL 12 sappia che lo scontro passa il tetto di mezzo punto. Sono scontri duri per quattro pregen di 12° e 13°,
 e i duelli li giocano uno o due eroi: per questo il libretto fa fuggire i
 comandanti a metà.
 
@@ -2610,7 +2610,7 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
 | **3** | resta nello stesso punto per un round intero, a fauci spalancate, e **prepara il cono**. È un segno di scena scelto dal DM, solo per il primo cono: *Shape Breath* non lo chiede, e colpirlo non gli fa perdere il soffio | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
 | **4** | **la picchiata e il soffio**: con Attacco in Volo scende a 45° fino a 24 m, avanza di 4,5 m in piano, soffia e risale a 31,5 m, sul bordo nord di G1. **Cono di 15 m**, 16d4 acido, Riflessi **CD 29** dimezza. Dopo un cono il soffio torna in 1d4+1 round | vedi sotto |
 | **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
-| **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
+| **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 (132 di media) | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
 
 - **La lancia è del cavaliere, la carica è del drago** che lo porta. È una
   lancia da cavaliere normale, con 3 m di portata, contati dallo spazio del
@@ -2749,7 +2749,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   l'*armatura magica*, con 15 o più (30%); contro CA 32, senza il corredo,
   con 11 o più (50%). Con Tiro Rapido quattro frecce, già con la distanza:
   +19/+19/+14/+9. Le prime due colpiscono la CA 32 con 13 o più (40%), la 36
-  con 17 o più (20%), la 40 solo col 20. Se la Presenza l'ha presa, −2 a tutto
+  con 17 o più (20%), la 40 mai: con +19 serve un 21 naturale. Se la Presenza l'ha presa, −2 a tutto
   dal round 2.
 - **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
   (senza Grazia del Gatto e Nemico Prescelto, −1 di distanza) colpisce con 4: con Tiro Rapido
@@ -2821,7 +2821,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   lancia incantesimi: o l'uno o l'altro, nel round.
 
 **Ragnhild** — il fuoco e il muro (`ARC08-02` §3). La scena non
-si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 contro il tetto 16 di APL 12: sfora<!-- apparato -->, domanda aperta al DM<!-- /apparato -->), e il conto del Re è fisso
+si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 contro il tetto 16 di APL 12: e si tiene così, §0-bis), e il conto del Re è fisso
 `[CANONE — DM 2026-10-22]`. Si scrive cosa fa la maga, e cosa fa il drago.
 - **Il cavaliere.** *Palla di fuoco ritardata* (13d6, Riflessi CD 26) e
   *palla di fuoco* rapida (10d6, Riflessi CD 22) al round 1, una palla nei round dopo, centrate sulla spalla del drago: il

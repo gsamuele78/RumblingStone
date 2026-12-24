@@ -7499,3 +7499,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il riferimento è ARC08-02; DEF-1 e DEF-2 non sono nel cancello: i loro numeri e percentuali sono stati riportati a mano nella stessa PR, confrontati con le uscite del simulatore. Le cifre dichiarate storiche (DEF-2: quelle di prima del 24/12 sul 44 e 4,0, sulla rampa di Grimjaw, e il Boost log del 25/11) restano. Scelte del coordinatore, non di Jfs, e reversibili: Yrsa Attacco Poderoso −4 a colpire e +8 ai danni (PF1e; il gruppo scrive +4 secondo il 3.5); Postura di Borin 2 volte al giorno; *Suggestione* di Nala di 2° livello, CD 16; i numeri di Dana (Volontà +18, Ascoltare +21) restano e vengono dalla classe; Harbek resta di 280 anni senza modificatori d'età. Per Dana e Harbek lo dice una nota in ARC08-01.
 - **Misura:** su main 4c5f23a4 il cancello trova 2 divergenze, sul ramo del gruppo 12786b09 ne trova 5, sul ramo delle correzioni 0.
 - **Questioni aperte:** le righe di Ragnhild e Yrsa nei libretti ARC08-18 e ARC08-19; sul ramo del gruppo il «Boost log (2026-12-12)» di `Bestiario/png/Yrsa_Portastendardo.md` scrive ancora −4/+4.
+
+### MS-0605 · 2026-12-24 · R-267: il salto del Rubino su main e la lettura a freddo delle serate 1 e 2
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc07 salto rubino scene-12 scene-13 ramo-di-gruppo arc08 serate lettura-a-freddo mappa-2b cavaliere critico orda el fogli-giocatori handout
+- **Origine:** Jfs, 24/12: controllare che le migliorie degli altri lavori ci siano, col raccordo del salto del Rubino; lettura a freddo delle serate 1 e 2 chiesta dal coordinatore.
+- **Testo:** `ARC07-DEF-4` Scene 12, 13 e 13-bis (voto cieco SCHEDA-2 e scelte del 12 e 13/12) stavano solo sul ramo di gruppo (nodo R-225) e sono portate su main alla lettera. Le due immagini ripetute nella sequenza (ritratto del Re e portale) sono tolte: facevano salire oltre il tetto le immagini sotto 300 dpi di tre booklet ARC-07. La sezione 2B della mappa contraddiceva la Scena 6; il critico 5d8+110 non era scomposto (lancia ×3 e carica ×3 fanno ×5); «sette contro uno» contro 900 nemici e 300 nani. In `ARC08-15` i fogli dei giocatori sono separati dalla pagina del DM.
+- **Decisioni:** «tre contro uno» e EL 16,5 tenuto sono scelte del coordinatore, reversibili, da dire a Jfs. Nessuno stato di partita su main.
+- **Misura:** validate_modules 0 errori; apparati rigenerati.
+- **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2); se il salto sia già stato giocato; celle del cono nella griglia 2B.
+

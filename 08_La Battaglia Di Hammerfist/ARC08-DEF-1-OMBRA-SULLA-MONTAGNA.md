@@ -754,7 +754,7 @@ Il primo a vederli, se li vede:
 **La salita.** Scalare **CD 12**, sei round, per arrivare in cima (Dara
 +18 prende 10 e sale). In cima, la merlatura dà copertura quasi totale a chi
 guarda verso la valle. Harbek e Borin non salgono: le loro armature fanno
-rumore sulla pietra (Muoversi Silenziosamente −5, e la salita è a 20 m dal
+rumore sulla pietra (Muoversi Silenziosamente −5, e la salita è a 21 m dal
 fuoco).
 
 **Gli scout.** Nove hobgoblin e il sergente (sei e il sergente con tre
@@ -900,7 +900,7 @@ scaveranno.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero adulto, con le scaglie che si bevono la luce, occhi gialli, la mandibola più larga del cranio, e un acido che gli cola dalle fauci e morde la pietra. Sul dorso, in sella, un cavaliere hobgoblin in armatura nera con lo stendardo della Mano Rossa |
+| **Aspetto** | un drago nero Vecchio, con le scaglie che si bevono la luce, occhi gialli, la mandibola più larga del cranio, e un acido che gli cola dalle fauci e morde la pietra. Sul dorso, in sella, un cavaliere hobgoblin in armatura nera con lo stendardo della Mano Rossa |
 | **Vuole** | stasera, che Hammerfist abbia paura. Domani, il resto |
 | **Suona** | non parla con i nani. Non ne ha bisogno |
 | **Sa** | più di quanto dica a Grimjaw |
@@ -965,7 +965,7 @@ per eroe.<!-- /storico -->
 
 La prima battuta, dopo il rapporto di Dara:
 
-> **LA MADRE SUPERIORA:** *«La situazione è grave. Sono sette contro uno. Ma
+> **LA MADRE SUPERIORA:** *«La situazione è grave. Sono tre contro uno. Ma
 > noi abbiamo la montagna, e la montagna ha noi.»*
 
 Il Re risponde a lei, ma guarda Borin, o chi ha la sua squadra:
@@ -1794,7 +1794,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
 | **vogliono interrogare il sergente fuggito** | il sergente non si insegue oltre il pendio: le file degli hobgoblin si chiudono dietro di lui |
-| **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «sette contro uno». Poi ci pensa, e dice no |
+| **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «tre contro uno». Poi ci pensa, e dice no |
 | **qualcuno non vuole più giocare il pregen** | passa al capitano («Libretto» §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento
@@ -1990,7 +1990,7 @@ Le mappe della ricognizione sono già in griglia, e non si ricopiano:
 - **MAPPA 1A-3** — Il campo della Mano Rossa, vista strategica, 60 × 60 a 3 m;
 
 e si stampano a parte<!-- apparato -->: tutte in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`, con gli SVG in
-`Mappe/rendered/`<!-- /apparato -->. Sotto c'è la mappa del pendio<!-- apparato -->, la stessa che sta in
+`Mappe/rendered/`<!-- /apparato -->. La mappa del pendio è la 1D, che si gioca nella Scena 8<!-- apparato -->, la stessa che sta in
 quel file come MAPPA 1D, con il suo SVG<!-- /apparato -->.
 
 ### MAPPA 1D — IL PENDIO: l'avanguardia (Scena 8, tattica)

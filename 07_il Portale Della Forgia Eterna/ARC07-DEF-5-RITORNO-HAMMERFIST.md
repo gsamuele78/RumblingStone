@@ -34,8 +34,10 @@
 > cedono. Le griglie sono due: CM-1, la caverna intera **a 3 m per quadretto**,
 > e CM-2, il lato nord dalla porta all'altare a 1,5 m, dove si gioca la pulizia.
 >
-> **Quando si gioca**: subito dopo la vittoria del −1000 (`DEF-4`). Chiude
-> l'ARC-07 e apre l'ARC-08 (Battaglia di Hammerfist).
+> **Quando si gioca**: dopo il salto del Rubino (`DEF-4`, Scena 13-bis) e dopo
+> le tre serate coi pregen (da `ARC08-DEF-1` in poi), come dice la Scena 1
+> `[CANONE — DM 2026-11-30]`. Chiude l'ARC-07 e apre l'ARC-08 (Battaglia di
+> Hammerfist).
 >
 > **Canone in uscita** <!-- apparato -->(fonte stabile `state.md §1/§6`, D8)<!-- /apparato -->: Corona 3 gemme
 > accese; Cuore di Moradin SPESO; Thorik −4 DES / +2 COS / +4 CAR
@@ -68,8 +70,9 @@
 
 ## §0 — QUICKSTART DM
 
-> 🧭 **La serata in tre frasi.** Il Rubino strappa i PG dalla vittoria del
-> −1000 e li posa sull'altare del Cuore della Montagna, la caverna sacra sotto
+> 🧭 **La serata in tre frasi.** Il Rubino, acceso dopo il rito, la forgia, il
+> vento e la voce di Moradin (`DEF-4`, Scene 12-13), strappa i PG dal
+> −1000 `[CANONE — DM 2026-12-13, sequenza Rubino]` e li posa sull'altare del Cuore della Montagna, la caverna sacra sotto
 > Hammerfist, il Giorno 3 dell'assedio del 1372, nell'istante in cui le porte
 > di mithral cedono agli orchi. La loro apparizione mette in fuga gli orchi,
 > salva **Re Thorek**, che sta morendo d'acido sull'altare, e rialza novanta nani
@@ -78,9 +81,10 @@
 > indica in alto, verso il drago, e **Madre Dana** apre il portale per i
 > bastioni dell'ARC-08.
 
-**Dove siete.** I PG hanno appena vinto la battaglia antica (`DEF-4`). Sulla
-fronte di Thorik il **Rubino**, la Possanza Nanica, si è acceso, e la sua
-luce li strappa via dal −1000. Non li riporta in un interludio tranquillo: li
+**Dove siete.** I PG hanno vinto la battaglia antica (`DEF-4`). Dopo il rito,
+la forgia, il vento e la voce di Moradin, sulla fronte di Thorik il **Rubino**,
+la Possanza Nanica, si è acceso, e la sua luce li ha strappati via dal −1000;
+fra il salto e questa serata ci sono le tre coi pregen `[CANONE — DM 2026-12-13, sequenza Rubino]`. Non li riporta in un interludio tranquillo: li
 deposita **dove serve**, al **Cuore della Montagna**, il **Giorno 3
 dell'assedio del 1372**, mentre la fortezza sta per cadere.
 
@@ -372,11 +376,12 @@ potenti (*terremoto* e simili): 4d6 contundenti, raggio 3 m, Riflessi CD 18 annu
 
 ## §3 — L'ACCENSIONE DEL RUBINO & IL RITORNO (la regia del salto)
 
-> Riusa la regia di P5-DEFINITIVO §4.2-4.3. Il Rubino si accende **alla vittoria
-> antica** (`DEF-4` Scene 12-13): è il **motore del ritorno**, si usa **una volta
+> Riusa la regia di P5-DEFINITIVO §4.2-4.3. Il Rubino compare sulla Corona
+> **alla vittoria antica**, nel rito (`DEF-4` Scena 12), e si accende dopo la
+> forgia, il vento e la voce di Moradin (Scena 13) `[CANONE — DM 2026-12-13, sequenza Rubino]`: è il **motore del ritorno**, si usa **una volta
 > sola**, e dopo l'uso **la Corona si completa** (Scena 2, `[CANONE — DM, D6]`).
 
-**Meccanica.** Alla vittoria, il potere del Rubino, la *Possanza Nanica*<!-- apparato -->
+**Meccanica.** Quando il Rubino si accende (`DEF-4` Scena 13), il suo potere, la *Possanza Nanica*<!-- apparato -->
 (`PG/Artefatti/LaCorona_di_Adamantio-DM.md`)<!-- /apparato -->, e la **Forgia del 1372**, che
 fa da ancora, agganciano i loro spiriti e li tirano attraverso le ere. Il Cuore
 di Moradin è speso nella resurrezione e fa parte della Forgia: non entra in
@@ -425,7 +430,11 @@ gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
   la CD di incantesimi e capacità speciali; un incantatore perde anche un
   incantesimo o uno slot del livello più alto che può lanciare. Qui **non
   diventa permanente**: all'alba successiva se ne va da solo, senza il tiro
-  di Tempra che l'SRD chiede dopo 24 ore.
+  di Tempra che l'SRD chiede dopo 24 ore. Il salto del Rubino, che vale come
+  una notte di sonno, non lo toglie `[CANONE — DM 2026-12-13]`: per il DM, la
+  forza ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
+  Artemis è salito al 14° nel salto: livello reale 14, livello effettivo 13
+  fino all'alba.
 - *Affaticato* `[SRD: Fatigued]`: −2 a Forza e Destrezza, e non può correre
   né caricare; passa con otto ore di riposo completo. Affaticato su
   affaticato dà **esausto**: se Artemis fa o subisce qualcosa che affatica,
@@ -624,8 +633,8 @@ intorno al re o verso la porta: un'azione standard, alla gittata di
 
 #### La Corona si completa, dopo l'uso `[CANONE — DM, D6]`
 
-Il Rubino è arrivato sull'incudine del 372 (il −1000) da solo, alla vittoria, e la Corona
-l'ha preso; ma finché non era speso era soltanto il motore del viaggio, e la
+Il Rubino è comparso da solo nell'incasso della Corona, all'incudine del 372 (il −1000), alla vittoria
+`[CANONE — DM 2026-12-13, 05:36]`; ma finché non era speso era soltanto il motore del viaggio, e la
 Corona restava a +2 e muta (`DEF-4` Scena 12). Il viaggio lo spende: quel fuoco
 non torna. La pietra però resta nell'incasso, e **da quel momento la Corona è
 intera**.
@@ -950,7 +959,9 @@ Ogni fallimento di questo master è un costo, non un blocco.
 > alla volta `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`.<!-- storico --> Fino al 2026-11-27: «Per il gruppo di oggi il conto vero è nel registro dei PX `[CANONE — DM 2026-11-05, P16, PX]`: Thorik, Tordek e Artemis hanno i PX del 14° già all'arrivo e restano fermi a 104.999 (un livello alla volta). Hella li raggiunge durante la notte di DEF-4.»<!-- /storico -->
 > Il salto del Rubino vale come una notte di sonno, e il livello si prende
 > lì, all'arrivo nel Cuore della Montagna: i pf però sono solo quelli di una
-> notte (`ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Le parti giocate non si ritoccano.
+> notte (`ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Il livello negativo
+> del pegno resta: Artemis ha livello effettivo 13 fino all'alba (§8)
+> `[CANONE — DM 2026-12-13]`. Le parti giocate non si ritoccano.
 > <!-- storico -->Fino al 2026-12-01: «Il livello si prende al primo riposo, cioè dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (§6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 ### B. Tesoro pregenerato (in uscita — handoff agli audit a valle)

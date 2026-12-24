@@ -1372,7 +1372,8 @@ Smeraldo** (che i PG ora hanno), ma **non adesso**: se provano ad attraversarlo
 prima del rito, il varco non si apre: conta quattro, cioè si apre per i quattro
 Custodi insieme (cap. IV §8-ter), e Hella è ancora morta. Lo apre la Corona alla soglia
 del cap. IV; il **Rubino NON apre il portale** — si
-accende **solo alla vittoria antica** e riporta i PG al 1372 (cucitura al
+accende **solo dopo la vittoria antica**, dopo il rito, la forgia, il vento e
+la voce di Moradin (cap. V Scene 12-13), e riporta i PG al 1372 (cucitura al
 Cuore della Montagna → «Il Ritorno a Hammerfist»).
 - **Interazione (Artemis — NON la visione divina).** L'Anello vibra sul caos
   temporale; **Sapienza Magica CD 18**: Artemis capisce che la porta si sta
@@ -1384,7 +1385,8 @@ Cuore della Montagna → «Il Ritorno a Hammerfist»).
   scalda appena. Sotto la mano il portale dorato pulsa quattro volte, e il
   quarto battito è più debole degli altri:
   è la porta fisica del nodo N3 (§4-bis).
-- **Sviluppi.** Alla vittoria del cap. V, A6 va al 100% e il Rubino si accende: la
+- **Sviluppi.** Alla vittoria del cap. V, A6 va al 100%; il Rubino si accende dopo il rito,
+  alla Scena 13: la
   scena si unifica in una sola linea temporale — la profezia compiuta.
 
 ### A7 — «La Battaglia di Hammerfist» (SUD-EST · LIVE)
@@ -3588,14 +3590,18 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 >
 > **Quando si gioca**: **dopo** la resurrezione di Hella (cap. IV):
 > il party è di **4 PG** (Hella tornata), **APL 13 pieno**. Alla vittoria il
-> **Rubino** si accende e riporta i PG al 1372 → **«Il Ritorno a Hammerfist»** (raccordo al
+> **Rubino** compare sulla Corona (rito, Scena 12); si accende dopo la forgia,
+> il vento e la voce di Moradin (Scena 13) e riporta i PG al 1372 col salto
+> (Scena 13-bis). Dopo le tre serate coi pregen, **«Il Ritorno a Hammerfist»** (raccordo al
 > Cuore della Montagna).
 >
 > **Da dove riparte il gruppo di oggi**: dalla
 > notte del 372, con **3 tacche segnate** (§4, «Dove si riprende»). Consiglio e
 > giro della fortezza sono giocati; della Scena 5 restano solo le scelte della
 > notte (sosta, sonno, veglia dei semi), poi il campo (Scena 6). Un gruppo nuovo parte dalla Scena 1. **Canone**: la Corona ha Topazio + Smeraldo (aprono il
-> portale del Tempo); il **Rubino si accende SOLO alla vittoria antica**.
+> portale del Tempo); il **Rubino compare sulla Corona SOLO alla vittoria antica**
+> (rito, Scena 12) e **si accende** solo nella Scena 13, dopo la forgia e il
+> vento.
 >
 
 ---
@@ -3650,8 +3656,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > tabella «Dalla notte», le tre vie e la tabella dei successi (5 min) · Scena 11, la scheda d'entrata,
 > il giro round per round, «Chi sceglie» e le corde, con l'Appendice A.1-bis,
 > il Vecchio che si usa stasera, e le wyvern di A.6 (15 min). Il resto si apre quando serve. Gli scontri possibili per strada
-> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Ci si ferma sull'esito del duello, prima
-> della Scena 12. Al tavolo sono circa tre ore; la
+> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Dopo l'esito del duello la serata continua
+> col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis). Al tavolo sono circa tre ore; la
 > regia della serata, nel suo booklet, dice dove tagliare. Il resto del master
 > (Atto I, la fortezza, il banco) è già giocato: lo apri solo se ti chiedono
 > qualcosa.
@@ -3714,10 +3720,13 @@ Thorek, da dare al consiglio (Scena 4, handout in §9); l'**Appendice A**; le
 Eroi** i giocatori le hanno già in mano: si consegnano alla soglia, prima di
 partire (cap. IV §8-ter).
 
-**Come si chiude.** Vinta la battaglia antica, il **Rubino** si accende («la
-Possanza Nanica»): la profezia è compiuta — era sempre stata vostra. La luce vi
-strappa al passato. → **«Il Ritorno a Hammerfist»: il ritorno a Hammerfist** (riemersione al
-Cuore della Montagna, Giorno 3 dell'assedio del 1372).
+**Come si chiude.** Vinta la battaglia antica, il **Rubino** («la Possanza
+Nanica») compare sulla Corona nel rito (Scena 12) e si accende dopo la forgia,
+il vento e la voce di Moradin (Scena 13): la profezia è compiuta — era
+sempre stata vostra. La luce vi strappa al passato nel salto (Scena 13-bis),
+poi vengono le tre serate coi pregen (`ARC08-DEF-1`). → **«Il Ritorno a Hammerfist»: il ritorno
+a Hammerfist** (riemersione al Cuore della Montagna, Giorno 3 dell'assedio del
+1372).
 
 ---
 
@@ -5893,7 +5902,8 @@ paura»). I nomi non li chiede: un PG sano di mente non glieli darebbe.
 - **Farlo fuggire.** Alla prima paura (⅓ dei pf, Scena 11) non passa sopra il
   campo: va basso, verso le paludi, sotto la sua *oscurità*, per non farsi
   vedere. È l'unica volta che la usa nel duello. L'orda lo vede lo
-  stesso, ed è da lì che comincia a sfaldarsi (Scena 13).
+  stesso, ma resta al suo posto: a farla fuggire sono la voce e il vento
+  della Scena 13.
 
 #### Come si combatte, se si arriva a combatterlo
 
@@ -6696,7 +6706,7 @@ successo in più o in meno, si applica allo stesso modo.
 **In tre righe**
 - **Succede**: Skullcrusher il Nero cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena.
 - **Chi vuole cosa**: il drago vuole vincere davanti all'orda, perché per lui il potere è quello che gli altri hanno visto; Re Thorek I è nel cortile con i PG.
-- **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); con l'esito la serata si ferma, prima della Scena 12.
+- **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
@@ -7094,10 +7104,10 @@ quello che cambia davvero.
   leccarsi le ferite e a generare la stirpe che, mille anni dopo, culminerà in
   **Fauci di Palude**. Se **ucciso**, la stirpe nasce comunque (aveva già figli):
   la profezia non spezza il sangue, lo **segna** (carry-over B4). In ogni caso,
-  con il drago via, l'orda perde lo sprone e si sfalda entro poche ore (→ Scena
-  13). Se Skullcrusher ha **visto** Aegis Fang scagliata, il terrore di
-  quell'arma entra nel sangue: Fauci, mille anni dopo, la riconoscerà (gancio
-  inverso B4).
+  con il drago via, l'orda resta senza sprone; fugge alla voce e al vento della
+  Scena 13, e si sfalda entro poche ore. Se Skullcrusher ha **visto** Aegis
+  Fang scagliata, il terrore di quell'arma entra nel sangue: Fauci, mille anni
+  dopo, la riconoscerà (gancio inverso B4).
 
 #### 🧭 Dove sono i PG all'alba — dove cala il drago, e come
 
@@ -7312,14 +7322,21 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 
 ### SCENA 12 — Il Rituale della Forgia Eterna
 
-> **Cos'è.** Questo viaggio **è** il
-> **Rituale Legacy 4**, che la matrice degli artefatti chiama *«Siege of the
-> Eternal Forge»*: **qui si sblocca il Rubino**; la **Corona +3** e la **Senzienza** arrivano **dopo che il Rubino è stato speso**, cioè all'arrivo nel 1372 («Il Ritorno a Hammerfist» §3). Fino a oggi il master consegnava il duello e basta: il DM
-> tornava dal tavolo a segnare un avanzamento che nel modulo non era successo.
+> **Regia: che cos'è.** Questo viaggio è il quarto rituale della Corona, l'Assedio
+> della Forgia Eterna: **qui si sblocca il Rubino**; la **Corona +3** e la **Senzienza** arrivano **dopo che il Rubino è stato speso**, cioè all'arrivo nel 1372 («Il Ritorno a Hammerfist» §3).
 >
 > ⏱️ **Quando**: **dopo il combattimento**, sull'esito
 > dell'incontro. Non è una prova sotto pressione ed è **senza ulteriori costi** —
 > il prezzo di questo arco Thorik lo ha già versato altrove.
+>
+> 🧭 **Dal drago alla forgia**. Quando il drago cade o fugge, il duello è
+> finito ma l'orda resta al suo posto, senza sprone. Si gioca il rito: il Rubino
+> compare sulla Corona di Thorik (Momento 1), la Corona tace, Aegis Fang si
+> sveglia, l'Aura (Momento 4), il torque del re (Momento 5). Il Rubino non si
+> accende ancora. Poi la Scena 13: la forgia batte dal cuore della montagna, il
+> vento caldo soffia dalla fortezza verso fuori, le tre battute, la voce di
+> Moradin nella valle. Solo allora l'orda fugge; subito dopo, il salto (Scena
+> 13-bis).
 
 #### Il rito si fa comunque. Cambia il tono, non l'esito
 
@@ -7337,21 +7354,27 @@ che l'incontro ha appena scelto.
 
 **In scena** — Dove: l'incudine — Chi: Thorgrim · Re Thorek I
 
+**In tre righe**
+- **Succede**: il duello è finito e il Rubino compare sulla Corona di Thorik, e nessuno sa spiegarlo. La Corona lo prende da sé e Aegis Fang parla.
+- **Chi vuole cosa**: i nani antichi vogliono contare chi manca e chiudere il rito; Thorik può parlare con l'ascia, la Corona tace perché non è ancora intera.
+- **Come finisce**: nella voce che l'esito ha scelto (la tabella qui sopra); si passa alla forgia, al vento caldo e alla voce di Moradin (Scena 13).
+
 #### La scena, i primi tre momenti
 
 > ✏️ *Da dove viene il Rubino: **nessuno lo porta**. Appare
-> sull'incudine nel momento della vittoria, come se la Forgia l'avesse battuto da
+> incastonato sulla Corona di Thorik nel momento della vittoria,
+> come se la Forgia l'avesse battuto da
 > sola. Nessun nano del 372 sa spiegarlo, e nessuno ci prova: Thorgrim e Re
 > Thorek guardano come tutti gli altri. Se il tavolo chiede «chi l'ha messo lì?»,
 > la risposta vera è «nessuno», e il silenzio del cortile la conferma.*
 
 > **Read-aloud — l'incudine, e l'incasso che si chiude.** *L'altare
 > è un'incudine, e si vede: il piano è segnato da mille anni di martelli.
-> Intorno, il cortile è pieno di feriti. Nessuno l'ha toccata, eppure sul ferro,
-> dove un attimo fa non c'era niente, adesso c'è una pietra rossa grande come
+> Intorno, il cortile è pieno di feriti. Nessuno ha toccato la corona, eppure
+> nell'incasso che un attimo fa era vuoto adesso c'è una pietra rossa grande come
 > una noce, calda come se uscisse in quel momento dal fuoco. I nani più vicini
 > fanno un passo indietro, e nessuno spiega niente.
-> Tutti guardano la corona, e l'incasso vuoto si riempie. La pietra nuova non
+> Tutti guardano la corona, e l'incasso si è chiuso sulla pietra. La pietra nuova non
 > si mescola alla luce delle altre due: batte da sola, come un secondo cuore, e
 > tira verso un punto che nessuno nel cortile vede. Il metallo si scalda
 > contro la fronte, e non si raffredda.*
@@ -7359,8 +7382,9 @@ che l'incontro ha appena scelto.
 **Momento 1 — la pietra entra.** Il Rubino trova il suo incasso, quello che per
 tutto l'arco non rifletteva la luce. Il tiro non serve: **la Corona lo prende da
 sé**, come una serratura che riconosce la chiave. Ma **la Corona non cambia
-ancora**: il Rubino si usa **una volta sola**, e quella volta
-è il viaggio di casa. Finché non è speso resta un motore acceso nell'incasso, e
+ancora**: il Rubino ha un lavoro solo, il viaggio di casa
+(qui sotto, «Regia: il Rubino e i costi»). Finché non è speso resta un motore fermo nell'incasso, che
+aspetta la Scena 13, e
 la Corona resta a **+2**, muta come prima. Si completa **dopo l'uso**: il +3 e la
 Senzienza sono in «Il Ritorno a Hammerfist» §3, all'arrivo.
 
@@ -7375,7 +7399,7 @@ finito di bruciare.
 
 > **Read-aloud — l'ascia prende la parola.** *L'ascia si scalda
 > nella mano di Thorik, e non è il calore della forgia. Per la prima volta in tre
-> anni si fa sentire senza che nessuno l'abbia interrogata. Nel cortile nessuno
+> anni parla senza urlare, e senza che nessuno l'abbia interrogata. Nel cortile nessuno
 > guarda le armi.*
 
 - **AEGIS FANG (Ego 14, servo del popolo nanico prima che del portatore):**
@@ -7384,15 +7408,15 @@ finito di bruciare.
   L'ascia non lo abbandona: lo **guarda**, e il giudizio finisce la prima volta
   che lui rischia qualcosa di suo per Hella.
 
-> **`[HDYWTDT]`** Il primo uso dello Stage 1 non lo descrive il DM. Si chiede al
-> giocatore di Thorik: *«L'ascia parla, e per la prima volta non risponde a una
+> **Regia: la prima frase dell'ascia la dice il giocatore.** Il DM non la descrive. Si chiede al
+> giocatore di Thorik: *«L'ascia parla, e per la prima volta non urla e non risponde a una
 > domanda. Cosa ti dice, e tu cosa fai con quella frase davanti a ottocento nani
 > che ti stanno guardando?»*
 
 > **Chiusura.** Due pietre accese e una che aspetta, un'ascia che ha appena parlato, e un cortile
 > che non sa ancora di essere una leggenda. **«Che fate?»**
 
-#### ⚠️ Due cose per il DM
+#### Regia: il Rubino e i costi
 
 - **Il Rubino si usa una volta sola, e la Corona si completa dopo l'uso**
  («Il Ritorno a Hammerfist» §3). Come **motore del viaggio** riporta i PG al
@@ -7403,9 +7427,8 @@ finito di bruciare.
 
 #### Momento 4 — l'Aura della Forgia Eterna
 
-**Il quarto potere, quello che la Corona non aveva mai avuto.** La matrice
-degli artefatti lo chiama *Aura of the Eternal Forge* e lo dà al **Rituale 4,
-alla vittoria nella battaglia antica**. È adesso.
+**Il quarto potere, quello che la Corona non aveva mai avuto.** Arriva con la
+vittoria nella battaglia antica, cioè adesso.
 
 | Chi | Cosa riceve |
 |---|---|
@@ -7426,21 +7449,21 @@ non dal ritorno, e non aspetta che la Corona sia completa.
 > Nessuno grida. Ottocento nani guardano un nano con una corona, e per un
 > lungo momento, nel cortile, c'è solo il respiro della forgia.*
 
-⚠️ **Tre cose per il DM, e la prima è di bilancio.**
+La guarigione del box è dei nani del cortile, ed è colore: i PG non
+recuperano pf.
 
-- **L'Aura arriva DOPO il duello, non prima.** L'innesco è *«vittoria nella
-  battaglia antica»*, non l'arrivo: il duello (Scena 11) resta tarato come è scritto, e nessun
-  numero di Skullcrusher va toccato. 🔎 Una fonte d'artefatto più vecchia la
-  dava *«automatica all'arrivo»*, ed è una mappatura superata — quella
-  descriveva un Rituale 4 di una scena sola.
-- **Metà dell'Aura la giocate già**, sotto un altro nome. La **Guarigione del
-  passaggio** della Scena 1 — pf pieni, usi ricaricati, niente tiri — è la
-  metà curativa di questo stesso potere, attribuita al portale. Resta lì e non
-  si somma: qui arriva **solo la metà che potenzia**.
-- **Il Manto di Pietra e Spirito NON è di questo rituale**, e il giocatore lo
+**Regia: l'Aura e il bilancio.**
+
+- **L'Aura arriva dopo il duello, non prima.** L'innesco è la vittoria nella
+  battaglia antica, non l'arrivo: il duello (Scena 11) resta tarato come è scritto, e nessun
+  numero di Skullcrusher va toccato.
+- **L'Aura qui non cura.** La sua metà curativa i PG l'hanno avuta all'andata,
+  nella Guarigione del passaggio della Scena 1, e non si ripete: qui arriva
+  **solo la metà che potenzia**. Nemmeno il salto del Rubino ridà pf (il riposo
+  dell'arrivo, «Il Ritorno a Hammerfist»).
+- **Il Manto di Pietra e Spirito non è di questo rituale**, e il giocatore lo
   sa: è sulla sua scheda dal **Rituale 3**, riga «Rit. 3», *Mente Vuota*
-  permanente e RD 5/epico. La riga della matrice che lo dava qui era una
-  mappatura vecchia, ed è stata corretta.
+  permanente e RD 5/epico.
 
 #### Momento 5 — il torque del re
 
@@ -7466,7 +7489,7 @@ torque non si dà a chi arriva. Si dà a chi resta in piedi.»*
 dà a chi è rimasto, anche quando non bastava.» Poi subito la Scena 13: il nano
 che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
-- **Meccanica**: §8 B, invariata.
+- **Meccanica**: nel «Tesoro pregenerato», invariata.
 - **Se la Scena 12 salta** e la luce li prende prima, il re fa murare il torque
   nell'incudine con una riga incisa, *«a chi resta in piedi»*, e i nani del 1372
   lo tirano fuori quando riconoscono la Corona. Funziona, ma è un'eco più
@@ -7476,16 +7499,30 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 **In scena** — Dove: l'incudine — Chi: nessuno
 
-L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri. La
-terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11; subito dopo viene il salto (Scena 13-bis).
+**In tre righe**
+- **Succede**: dal cuore della montagna sale il colpo del martello, il vento caldo soffia dalla fortezza verso la valle, il Rubino prende fuoco e canta.
+- **Chi vuole cosa**: Moradin vuole che il cerchio si chiuda; l'orda sente il vento e non sa ancora da dove viene.
+- **Come finisce**: si passa al salto (Scena 13-bis), che si apre con la voce di Moradin e la sua chiusa; l'orda fugge a quella voce, e solo dopo il Rubino porta i quattro avanti di mille anni.
 
-> **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *L'orda,
-> senza generale e senza drago a spronarla, si sfalda come sabbia, e
-> Hammerfist regge. All'incudine il Rubino ha preso la luce; adesso, sulla
-> fronte di Thorik, la dà: calda come sangue, e non si abbassa. Un nano
-> vicino alla forgia si toglie l'elmo e non sa perché.*
+L'accensione si legge di fila, senza fermarsi per i tiri: il box della forgia
+e del vento, poi le battute 1 e 2. La terza battuta, la chiusa di Moradin,
+apre la Scena 13-bis, e dopo
+viene il box della voce nella valle.
 
-> **Read-aloud (Salvatore) — l'incudine, 2 di 3: il canto.** *Poi la pietra
+> **Read-aloud — l'incudine: la forgia e il vento.** *Il cielo
+> sopra il cortile è vuoto. Poi, dal cuore della montagna, sale il colpo di un
+> martello sull'incudine, e dietro un altro, e un altro ancora: forte, deciso,
+> a tempo, possente, come se laggiù un fabbro avesse ripreso un lavoro lasciato
+> a metà. Dalla fortezza
+> si alza un vento caldo, fortissimo, che soffia verso fuori, oltre le mura.
+> Nella luce rossa della corona soffia sempre più forte.*
+
+> **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *Il vento
+> soffia ancora verso la valle, e Hammerfist regge. Sulla fronte di Thorik il
+> Rubino ha preso la luce del rito, e adesso la dà: calda come sangue, e
+> non si abbassa. Un nano vicino alla forgia si toglie l'elmo e non sa perché.*
+
+> **Read-aloud — l'incudine, 2 di 3: il canto.** *Poi la pietra
 > prende fuoco. È un fuoco rosso e oro che non brucia: canta, una nota sola,
 > lunga, che vi risuona nel cranio. Thorik sente nelle ossa una forza che non
 > è sua, e davanti agli occhi gli passano dei lampi: il generale che cade
@@ -7493,40 +7530,68 @@ terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11; subito dopo vi
 > momento in cui ognuno di voi ha scelto. La pietra li tiene tutti, uno per
 > uno, come si tiene una cosa che servirà.*
 
-> **Read-aloud — l'incudine, 3 di 3: la voce.** *Poi una voce,
-> come una campana che batte una volta sola: «Ben fatto, figli miei. Avete
-> salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo
-> ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a
-> tutti. Quello che è battuto non torna minerale. Ora andate: la luce del Rubino non ha finito.» Nessuno ha visto muoversi una bocca. La voce è nei
-> denti, e ci resta.*
-
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
 un'altra scelta sua. Se Zog'tar è uscito vivo dalla tenda, il generale non cade:
 si inginocchia. Il resto non si tocca.*
 
+✏️ *L'orda fugge alla voce e al vento, non alla vista del drago: per questo la
+sua fuga sta qui e non nella Scena 11. Si sfalda entro poche ore (Scena 11, «Sviluppi»). Se il drago è stato
+messo in fuga e non ucciso, il box della forgia e del vento resta uguale: il
+cielo è vuoto in tutti e due i casi.*
+
+- **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
+  si accende SOLO ORA** e diventa il motore del ritorno al 1372.
+- **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
+  pregen (da `ARC08-DEF-1` in poi), poi la riemersione al **Cuore
+  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«Il Ritorno a Hammerfist»**.
+- ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
+  Corona ora a **3 gemme accese**.
+
 ### SCENA 13-bis — Il salto: la caduta e le sei gemme
 
 **In scena** — Dove: la caduta — Chi: nessuno
+
+**In tre righe**
+- **Succede**: il Rubino porta i quattro avanti di mille anni e il suo ultimo fuoco si divide in sei gemme; ognuno ne prende una e il suo spirito entra nel corpo di uno dei sei nani di Hammerfist.
+- **Chi vuole cosa**: i giocatori scelgono una gemma, cioè un pregen; Artemis, che non è un nano, tira Tempra CD 20 alla partenza e si porta addosso il pegno del salto.
+- **Come finisce**: ognuno ha in mano scheda e carta del suo nano; il DM dice solo che Artemis è stanco, e la serata si ferma qui.
 
  Il Rubino porta i quattro avanti
 di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
 a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
 Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
 ci resta per le tre serate coi pregen, da `ARC08-DEF-1` in poi. Il ritorno nei
-corpi dei PG è al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1). La regia stampabile,
-con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
+corpi dei PG è al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1). Prima della
+serata si preparano sei pietre di vetro, una per colore, e le sei schede con
+le carte dei nani.
+
+> **Read-aloud — l'incudine, 3 di 3: la voce.** *Sentite tutti il
+> rumore dell'incudine echeggiare nell'aria. Poi una voce, come una campana
+> che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza
+> come doveva accadere. Avete chiuso il cerchio. Questo ferro l'ho messo io
+> sul fuoco, e stamattina l'avete battuto voi, davanti a tutti. Quello che è
+> battuto non torna minerale.» Un momento dopo, più piano, come si parla a chi
+> ha già la mano sul mantice: «Ora lasciate fare alla pietra rossa.»*
+
+> **Read-aloud — la voce nella valle.** *La voce non resta nel
+> cortile: il vento caldo la porta oltre le mura e giù per la valle, possente
+> come la montagna, come se uscisse dalla bocca di una fornace, e anche laggiù
+> parla in nanico. Ognuno di voi vede l'orda dal punto in cui si trova: si
+> ferma tutta insieme. Le prime file gettano le insegne e corrono col vento
+> alle spalle; le altre corrono dietro di loro, e non sanno da cosa. Poi le
+> file si disfano come sabbia, e nessuno si volta.*
 
 **La regia, in dieci passi.**
 
-1. Box 1 e 2 della Scena 13.
-2. La chiusa di Moradin (box 3 della Scena 13).
+1. Il box della forgia e del vento, poi le battute 1 e 2 della Scena 13.
+2. La chiusa di Moradin (la battuta 3, qui sopra), poi il box della voce nella
+   valle.
 3. **Il pegno di carne, alla partenza**. Artemis,
-   l'unico che non è un nano, tira **Tempra CD 20**. Se la fallisce prende
-   **un livello negativo**; affaticato lo è **in ogni caso**. Tutti e due si
-   segnano **sulla scheda di Artemis**, che resta coperta, non sul nano che
-   il giocatore muove nelle serate dei pregen. Durano fino all'alba
-   successiva all'arrivo al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1).
+   l'unico che non è un nano, tira **Tempra CD 20** prima di essere portato
+   via. L'esito si segna **sulla scheda di Artemis**, che resta coperta, non
+   sul nano che il giocatore muove nelle serate dei pregen. Che cosa costa e
+   quanto dura sta in un posto solo, l'arrivo («Il Ritorno a Hammerfist», Scena 1). Ai giocatori il DM dice solo che Artemis è stanco.
 4. I tre box della caduta, di fila.
 5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
    al tavolo, una per colore.
@@ -7552,33 +7617,41 @@ dice quante serate dura, che cosa trovano i PG dopo, né chi c'è dietro una
 gemma prima del passo 8.
 
 
-> **Read-aloud — la caduta, 1 di 3: la piena.** *Prima viene il
-> caldo, sulla faccia, come quando si apre la bocca di una fornace. La luce
-> del Rubino riempie il cortile fino ai merli, rossa, e dentro quella luce i
-> piedi non toccano più. Poi la montagna trema dalle radici, e la luce parte.
-> Vi porta con sé come una piena porta i tronchi: gli alberi del bosco si
-> piegano fino a terra al vostro passaggio, le voci dei nani restano
-> indietro, e non c'è niente a cui tenersi. Sotto di voi le stagioni girano
-> come i raggi di una ruota. Un nano posa una pietra, e suo nipote ne posa
-> cento sopra la sua.*
+> **Read-aloud — la caduta, 1 di 3: la piena.** *La gemma al
+> centro della corona comincia a pulsare. Prima viene il
+> caldo ardente, sulla faccia, come quando si apre la bocca di una fornace.
+> Dopo un attimo la luce della gemma esce dalla corona di Thorik, riempie il
+> cortile fino ai merli, rossa, e dentro quella luce i vostri piedi non
+> toccano più la terra. Poi la montagna trema dalle radici, e la luce e la sua
+> forza ardente vi inglobano tutti e quattro. Vi porta con sé in alto come una
+> piena di un fiume tempestoso porta senza indugio i suoi tronchi. Vedete gli
+> alberi del bosco a est che si coricano tutti dalla stessa parte, come l'erba
+> investita da una folata di fortissimo vento. Sotto di voi ottocento nani
+> cadono in ginocchio, le loro voci restano indietro, così come le mura
+> bianche di Hammerfist.*
 
-> **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.**
-> *Hammerfist, quella che avete difeso stamattina, cresce come cresce una
-> cosa viva. Mette torri. Perde un bastione e lo rifà più largo; scava, si
-> alza, butta fuori guglie dalla roccia. I cortili si riempiono e si vuotano
-> di gente che ha appena il tempo di invecchiare. La targa di bronzo accanto
-> alla porta, lucida un momento fa, si fa bruna, poi nera, e le lettere non
-> si leggono più. Gli inverni le passano sopra a centinaia, e fanno un rumore
-> solo, lungo, di vento.*
+> **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.** *Poi
+> la luce vi spinge più in alto di ogni cima, e il tempo comincia a cambiare
+> attorno a voi. Il sole attraversa il cielo in un respiro, e torna, e torna ancora,
+> finché giorno e notte battono come un martello sull'incudine, troppo svelti
+> per contarli. Sotto, Hammerfist non sta ferma. Nascono nani, imbiancano,
+> scendono nella pietra, e i nipoti dei loro nipoti sono già vecchi. Una torre
+> sale accanto alla porta. Un'ala intera cede, e al suo posto ne tirano su una
+> più larga. Dove c'era roccia nuda spuntano guglie. Le mura bianche
+> ingrigiscono, poi anneriscono, e nel cortile, che si allarga, la statua del
+> re resta dov'è: ogni secolo la consuma di un dito.*
 
-> **Read-aloud — la caduta, 3 di 3: sei.** *Poi la luce del
-> Rubino rallenta, o siete voi. Il suo potere vi ha portati tutti e quattro
-> attraverso tutto questo, e adesso si consuma. Davanti a voi la luce si
-> assottiglia, trema, e si divide. Sei fasci, aperti a ventaglio, a distanza
-> uguale: uno bianco, uno azzurro, uno viola, uno color del rame, uno grigio
-> come il fumo, uno bruno. A guardarli bene, ogni fascio finisce in un punto
-> fermo e duro, che la luce attraversa. Sei gemme. È l'ultimo fuoco del
-> Rubino, spartito in sei, e ognuna brucia per conto suo.*
+> **Read-aloud — la caduta, 3 di 3: sei.** *E dopo in un attimo,
+> che appare interminabile, tutto si ferma. Il potere della gemma rossa che vi
+> ha trasportato attraverso le ere sembra stabilizzarsi. Il fuoco del Rubino è
+> speso, e la forza della luce rossa cala come cala un ferro tolto dalla
+> forgia; ma invece di annerire si divide come un fascio di luce che colpisce
+> un prisma. Sei fasci di luce, a raggiera, alla stessa distanza l'uno
+> dall'altro, e nessuno dei sei è più rosso, ognuno ha un colore suo: uno
+> bianco, uno azzurro, uno viola, uno color del rame, uno grigio come il fumo,
+> uno bruno. In fondo a ogni fascio la luce si stringe e si rapprende, come la
+> colata nello stampo. Sei gemme, piccole, ferme nel vuoto davanti a voi. Sono
+> quello che resta di quel fuoco. Intorno non c'è altro.*
 
 **Le sei gemme.** Si leggono a chi è di turno, toccando la pietra.
 
@@ -7594,51 +7667,46 @@ gemma prima del passo 8.
 **Il corpo nuovo.** Ogni box va al giocatore del suo PG, davanti a tutti,
 nell'ordine in cui hanno scelto.
 
+
+
 > **Read-aloud — il corpo nuovo, Thorik e l'ascia.**
-> *Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata
-> verso un altro corpo, e ci arriva come un martello che trova l'incudine:
-> un colpo solo, e sei fermo. La prima cosa che manca è un suono. L'ascia
-> non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria. Poi
-> manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che c'è,
-> invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca, il
-> sapore di una cena che non hai mangiato. Quel corpo ha un nome suo. Qualcuno, lì accanto, lo dice.*
+> *Per te lo strappo finisce di colpo, Thorik, come un martello che trova
+> l'incudine: un colpo solo, e sei fermo. La prima cosa che manca è un suono.
+> L'ascia non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria.
+> Poi manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che
+> c'è, invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca,
+> il sapore di una cena che non hai mangiato. Sei nel corpo di un altro, e
+> quell'altro ha un nome suo. Qualcuno, lì accanto, lo dice.*
 
 > **Read-aloud — il corpo nuovo, Tordek in tre respiri.**
-> *Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secondo non lo è
-> già più: il respiro entra
-> in un petto fatto in un altro modo, dove c'è già un fiato che ha il suo
-> passo. Al terzo sei in piedi su una pietra vera, ma le gambe hanno
-> un'altra misura e il pavimento non è dove l'hai sempre trovato. Barcolli,
-> e per restare in piedi ti appoggi a un muro. La mano contro il muro non è
-> la tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo
-> solo avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo
-> conosci. È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
+> *Tordek. Tre respiri. Il primo è ancora tuo, nel rosso. Il secondo non lo è
+> già più: entra in un petto fatto in un altro modo, e dentro ci trova un
+> fiato che ha il suo passo. Al terzo sei in piedi su una pietra vera, e cadi
+> lo stesso, perché le gambe hanno un'altra misura e il pavimento non è dove
+> l'hai sempre trovato. Ti tiene su un muro. La mano contro il muro non è la
+> tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo solo
+> avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo conosci.
+> È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
 
 > **Read-aloud — il corpo nuovo, Hella come un seme.** *Sei già
 > morta una volta, Hella, e ti sei già svegliata in una carne rifatta. Questo
 > è diverso. Tu scendi piano, come scende un seme, e dove ti fermi c'è già
-> qualcuno: un corpo intero, caldo, che respirava da prima di te. E ci entri, piano. Poi lo stupore, tutto
-> insieme. Lungo le braccia non risponde nessuna radice. Sul petto non pesa
-> la Collana, e accanto alla gamba non c'è Durik. C'è un altro sangue, più
-> svelto. Altre mani. Addosso, l'odore di una vita che non è la tua. Non sei
-> più tu, e sei sveglia.*
+> qualcuno: un corpo intero, caldo, che respirava da prima di te. Ci entri
+> come l'acqua entra nella terra. Poi lo stupore, tutto insieme. Lungo le
+> braccia non risponde nessuna radice. Sul petto non pesa la Collana, e
+> accanto alla gamba non c'è Durik. C'è un altro sangue, più svelto. Altre
+> mani. Addosso, l'odore di una vita che non è la tua. Non sei più tu, e sei
+> sveglia.*
 
 > **Read-aloud — il corpo nuovo, Artemis buttato giù.** *Tu
-> non sei di questa pietra, Artemis, e la luce del Rubino se n'è accorta. Gli altri li ha lasciati posare; te la luce tiene un momento di più, ti rigira, e poi ti butta giù di traverso, come si butta un osso. La
-> tua essenza è attirata verso un altro corpo, che non è fatto come il tuo.
-> Il pavimento è troppo vicino. Le spalle sono larghe, le gambe corte e
-> piantate, e ogni passo ha un peso che i tuoi non hanno mai avuto. Sul dito
-> l'Anello non c'è: c'è il dito, nudo, per la prima volta da quando si è
-> legato a te. Qui non hai ali. Hai due mani forti, che non hai mai visto.*
-
-
-- **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
-  si accende SOLO ORA** e diventa il motore del ritorno al 1372.
-- **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
-  pregen (da `ARC08-DEF-1` in poi), poi la riemersione al **Cuore
-  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«Il Ritorno a Hammerfist»**.
-- ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
-  Corona ora a **3 gemme accese**.
+> non sei di questa pietra, Artemis, e il rosso se n'è accorto. Gli altri li
+> posa. Te ti tiene un momento di più, ti rigira, prende qualcosa che lì per
+> lì non ha nome, e poi ti butta giù di traverso, come si butta un osso. Cadi
+> in un corpo che non è fatto come il tuo. Il pavimento è troppo vicino. Le
+> spalle sono larghe, le gambe corte e piantate, e ogni passo ha un peso che i
+> tuoi non hanno mai avuto. Sul dito l'Anello non c'è: c'è il dito, nudo, per
+> la prima volta da quando si è legato a te. Qui non hai ali. Hai due mani
+> forti, che non hai mai visto.*
 
 ---
 
@@ -7651,8 +7719,8 @@ nell'ordine in cui hanno scelto.
 | **Attaccano la pattuglia di Durin** (Scena 2) | Durin è un Guerriero 6 con sei veterani: contro PG di 13° livello non regge un round, e lo sa. Alla prima ferita grave getta l'ascia e grida *«Se siete dei nostri, dimostratelo!»*. I PG arrivano alla porta lo stesso, con Durin ferito, e al consiglio (Scena 4) la CD della prova sale di **+4**. Se Durin muore, un veterano senza nome prende il suo posto, e il DM annota Durin fra i caduti del 372 |
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
-| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
+| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il rito (Scena 12) e la Scena 13 si fanno comunque, e il Rubino si accende dopo la forgia, il vento e la voce di Moradin (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
+| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
 
@@ -7673,7 +7741,7 @@ nell'ordine in cui hanno scelto.
 | **Tono del Rubino** (esito duello) | «nessuna pietà» (UCCISO) / «dovere» (FERITO) / «vigile» (FUGGITO) → colore della Corona in ARC-08 (vedi sotto) | ARC-08 ingresso | registro delle conseguenze dell'arco |
 | **La Senzienza arriva calda o fredda** («Il Ritorno a Hammerfist» §3, dopo il Rubino) | il ramo lo ha deciso cap. IV §5: se Thorik ha donato il +2 di deflessione la Corona **commenta**, se ha rifiutato **informa e basta**. ⚠️ Il freddo è **reversibile** | ARC-08 e ARC-09, ogni volta che la Corona parla | stato degli artefatti · registro delle conseguenze |
 | **Aegis Fang allo Stage 1** (Scena 12) | l'ascia ha smesso di interrogare Thorik — **oppure** lo giudica, e il giudizio finisce la prima volta che lui rischia qualcosa di suo per Hella | ARC-08, alla prima scena che riguarda Hella o nani da proteggere | scheda di Aegis Fang + stato degli artefatti |
-| **La prima frase dell'ascia, detta dal giocatore** (`[HDYWTDT]`, Scena 12) | quella frase è canone: ottocento nani l'hanno sentita, e a Hammerfist qualcuno la **ripeterà storta** | ARC-08, arrivo al Cuore della Montagna | registro delle conseguenze |
+| **La prima frase dell'ascia, detta dal giocatore** (Scena 12) | quella frase è canone: ottocento nani l'hanno sentita, e a Hammerfist qualcuno la **ripeterà storta** | ARC-08, arrivo al Cuore della Montagna | registro delle conseguenze |
 | **La fucina** (Scena 5): monete, oggetti venduti, l'ascia del gelo, i due pezzi del capo fabbro | monete di re non ancora nati murate nella fortezza; le cose vendute tornano come reliquie | ARC-08, a Hammerfist | registro delle conseguenze |
 | **Il dado dei caduti** (Scena 5): i difensori del 372 morti per le cure comprate dai PG | nessuna perdita nel 1372: solo i nomi, nel pannello in più della Sala degli affreschi | ARC-08 | registro di fine serata |
 | **Cronache dei Quattro Eroi compiute** | fama crescente presso i nani → Custodi Eterni | ARC-08 E5 / Cerimonia 100 Asce | ARC-08 |
@@ -7710,7 +7778,9 @@ della Corona.
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
 > persa. Il livello si prende nel salto del Rubino, che vale
-> come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
+> come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Artemis, se ha fallito la
+> Tempra del pegno, sale al 14° con il livello negativo addosso: livello
+> effettivo 13 fino all'alba (Scena 13-bis). Le parti giocate non si ritoccano.
 >
 > 
 
@@ -7777,8 +7847,10 @@ gliela portano la riprende in cambio della sua parola, non di monete.
 
 ## §9 — PONTE verso il ritorno a Hammerfist + HANDOUT & ASSET
 
-**Ponte.** Il Rubino acceso, la profezia compiuta, la Corona a **tre gemme**: la
-luce strappa i quattro al passato. Ma non tornano nella Sala della Forgia da cui
+**Ponte.** Il Rubino acceso nella Scena 13, la profezia compiuta, la Corona a
+**tre gemme**: nel salto (Scena 13-bis) la luce strappa i quattro al passato.
+Fra il salto e l'arrivo il tavolo gioca le tre serate coi pregen
+(`ARC08-DEF-1`). Ma non tornano nella Sala della Forgia da cui
 erano partiti — il Rubino, «la Possanza Nanica», li deposita **dove serve**:
 al **Cuore della Montagna**, sotto Hammerfist, il **Giorno 3 dell'assedio del
 1372**, mentre la fortezza brucia sopra di loro. → **il Ritorno a
