@@ -7538,3 +7538,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** le serate 1 e 2 (due manifest, i fogli serata e le mappe accanto alla scena) escono da questa PR e vanno in una a parte dopo la prova della campale del 6 gennaio (indicazione del coordinatore). Il layout «schede» non è adottato: vuole dati strutturati che ARC08-15 non ha. Gli handout 0 e 6 restano fuori dal volume dei giocatori perché anticipano il finale.
 - **Misura:** schede insieme 16 pagine, eroi del DM 6, volumetti da 2 a 3, handout 1. `validate_booklets --stampa`: verde sui sette. `misura_stampa --tutti --check`: 29 booklet, nessuno sopra i tetti. Nessun testo sotto 7 pt e niente fuori margine. Fogli letti dal coordinatore: corretti il settore di Yrsa (per esteso), la marca di fonte privata, «scheda canone», le colonne dei poteri, la sigla «HANDOUT» nel titolo.
 - **Questioni aperte:** il nodo del piano è da proporre; il gate d'uscita non è passato (v0.1-prova nel colophon). Per la PR delle serate, misurato sulla prova locale: serate di 56 e 88 pagine, 3 rilievi d'apparato ciascuna da ARC08-03 (li corregge la PR di MS-0605); `### Scalare lo scontro` di DEF-2 non stava in nessuna voce e spariva dalla stampa senza avviso, e nessun controllo lo cerca; la versione da stampa della 2A approvata non è stata trovata; la legenda della H3-1 occupa tre pagine semivuote; la testatina di pagina 1 esce dal margine; la frase di DEF-1 «Sotto c'è la mappa del pendio» non vale con le mappe spostate.
+
+### MS-0608 · 2026-12-24 · R-346: le quattro mappe dell'assedio approvate entrano coi segni nuovi
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe assedio 2A H3-1 3Y 3Z renderer stile simboli legenda stampa dirupo targhetta cartigli difensori
+- **Origine:** scelte di Jfs sulle rese (riportate dal coordinatore): 2A con i difensori distinti e gli stessi segni sulle altre; H3-1 con «ferito»; 3Y nella versione senza voragini; 3Z con «ferito» e targa ×6.
+- **Testo:** i master di L2 (2A) e L3 (H3-1, 3Y, 3Z) portano `@stile simboli` e le direttive delle rese approvate; in H3-1 quattro caselle passano da fossa a pozza d'acido, in 3Y P14 e S14 tornano pavimento, in 3Z N14, T14, N20 e T20 tornano pavimento degli hobgoblin. La legenda di stampa va a capo misurata e usa una pagina, o il minor numero di fogli.
+- **Decisioni:** 2B e M7-B restano fuori perché Jfs non le ha approvate. Il renderer accende i segni nuovi dalla direttiva della mappa, senza la variabile `RS_STILE_MAPPE`.
+- **Misura:** prima della correzione la legenda resa da validate_maps differiva da quella del comando; dopo, validate_maps è verde.
+- **Questioni aperte:** il cono nella griglia 2B; M7-B (porta segreta, verso delle scale, porte delle torri e merli non ancora su main, resa in `simboli-mappe/giro65/`); il contratto JSON di M7-B da aggiornare quando entra.
