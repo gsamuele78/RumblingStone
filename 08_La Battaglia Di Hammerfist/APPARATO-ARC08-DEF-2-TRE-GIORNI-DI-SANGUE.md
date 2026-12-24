@@ -111,9 +111,10 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il cortile esterno, la riserva | Casa di Davide lead | 6 |
 | SCENA 5 | la Porta Interna, di notte | Casa di Davide lead | 7 |
 | SCENA 5 | le gallerie di Zeth | Tolkien lead, Salvatore support | 8 |
+| SCENA 6 | la Porta Interna, il Re scende | Casa di Davide lead | 7 |
 | SCENA 6 | il cancello, il terzo giorno | Salvatore lead | 6 |
 | SCENA 6 | il cielo, il corno | Tolkien lead | 8 |
-| SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 7 |
+| SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 8 |
 | SCENA 6 | il round 3, il respiro | Salvatore lead | 6 |
 | SCENA 6 | Quando l'acido smette di cadere, sulla piattaforma non c'è più rumore. | — | 5 |
 | SCENA 6 | L'acido smette di cadere, e per un momento si sente solo la pietra che | — | 5 |

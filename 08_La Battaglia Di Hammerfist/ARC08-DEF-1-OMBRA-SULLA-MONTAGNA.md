@@ -509,7 +509,9 @@ minuti.
 
 I quattro sono dentro la fortezza, ognuno al suo posto: Borin con la Guardia
 alla Porta Interna, Dara sulle torri, Harbek al tempio, Nala in una taverna
-che si svuota. Il box apre la serata sul senso sbagliato, l'olfatto e
+che si svuota. Chi gioca Ragnhild comincia nella biblioteca sotto il tempio, chi
+gioca Yrsa di guardia allo stendardo<!-- apparato -->
+`[INFERRED — La notte prima Ragnhild è nella biblioteca sotto il tempio e Yrsa di guardia allo stendardo?; base: proposta del coordinatore; ARC08-01, le presentazioni di Ragnhild (quarant'anni nella biblioteca sotto il tempio) e di Yrsa (da vent'anni porta lo stendardo di Hammerfist)]`<!-- /apparato -->. Il box apre la serata sul senso sbagliato, l'olfatto e
 l'udito, e lascia la vista all'alba.
 
 > **Read-aloud (Salvatore lead) — le mura, di notte.** *Prima arriva l'odore.
@@ -842,7 +844,7 @@ Con **Osservare 20 o più**:
 > **Read-aloud (Salvatore lead) — il campo, il conto.** *Poi l'occhio si
 > abitua, e la massa si divide in blocchi. Blocchi di cento, in quadrato,
 > che battono il passo anche da fermi. Novecento, forse qualcuno di più:
-> sette per ogni nano sulle mura. In fondo, dietro i carri, otto figure
+> tre per ogni nano di Hammerfist. In fondo, dietro i carri, otto figure
 > sedute per terra sono alte quanto le tende in piedi.*
 
 Con **Osservare 25 o più** (è l'«Intelligence completa»):
@@ -898,7 +900,7 @@ scaveranno.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero adulto, con le scaglie che si bevono la luce, occhi gialli, e un acido che gli cola dalle fauci e morde la pietra. Sul dorso, in sella, un cavaliere hobgoblin in armatura nera con lo stendardo della Mano Rossa |
+| **Aspetto** | un drago nero adulto, con le scaglie che si bevono la luce, occhi gialli, la mandibola più larga del cranio, e un acido che gli cola dalle fauci e morde la pietra. Sul dorso, in sella, un cavaliere hobgoblin in armatura nera con lo stendardo della Mano Rossa |
 | **Vuole** | stasera, che Hammerfist abbia paura. Domani, il resto |
 | **Suona** | non parla con i nani. Non ne ha bisogno |
 | **Sa** | più di quanto dica a Grimjaw |
@@ -1114,9 +1116,16 @@ coi fatti: le baliste lo colpiscono e non succede niente.
 > giorno di pace, Fauci di Palude si mostra per la prima volta. Il drago
 > nero sorvola le difese senza fretta, alto sopra le torri, e basso quanto basta
 > perché tutti lo vedano. Le baliste lo colpiscono, e lui non se ne accorge.
-> Il suo soffio cade su una torre di vedetta abbandonata, e la torre si
-> scioglie in un fumo che morde la gola. Non ha bisogno di parlare.
-> Che fate?*
+> La testa è fatta male: la mandibola è più larga del cranio, e a bocca chiusa
+> i denti di sotto restano fuori. Il suo soffio cade su una torre di vedetta
+> abbandonata, e la torre si scioglie in un fumo che morde la gola. Non ha
+> bisogno di parlare. Che fate?*
+
+**La mandibola** è un segno seminato qui e raccolto il Giorno 3, quando Fauci
+resta fermo in aria un round intero a fauci spalancate (`ARC08-DEF-2`, Scena 6,
+round 3) `[CANONE — DM 2026-12-23: il drago ha la bocca più larga del normale, e si vede dalla prima apparizione]`.
+Adesso il DM non la commenta. Se un giocatore chiede, la risposta è *«Sì. È
+così.»*
 
 **Le regole della scena.**
 
