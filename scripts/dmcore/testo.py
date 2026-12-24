@@ -34,6 +34,7 @@ import argparse
 import os
 from pathlib import Path, PurePosixPath
 
+import contextlib
 import re
 import sys
 import unicodedata
@@ -1086,6 +1087,59 @@ _TOLTA = "\x00"
 _RIGA_SVUOTATA = re.compile(
     r"^[ \t]*(?:(?:[-*+]|\d{1,2}\.|>)[ \t]*)?\x00[ \t\x00]*[.,;:]?[ \t]*\n", re.M)
 _NOTE_DETTE: "set[tuple[str, int]]" = set()
+#: titolo del capitolo che chiude il volume del DM
+TITOLO_SCELTE = "Scelte ancora da confermare"
+#: dove finiscono le note tolte mentre si compone un volume (`raccogli_scelte`)
+_RACCOLTA: "list[tuple[str, str]] | None" = None
+
+
+@contextlib.contextmanager
+def raccogli_scelte():
+    """Raccoglie (domanda, scena) delle note tolte dentro il blocco."""
+    global _RACCOLTA
+    prima, _RACCOLTA = _RACCOLTA, []
+    try:
+        yield _RACCOLTA
+    finally:
+        _RACCOLTA = prima
+
+
+def _scelta(m: "re.Match[str]") -> "tuple[str, str]":
+    """La domanda di una nota, senza la base, e il titolo sotto cui sta."""
+    corpo = m.group(0).split("INFERRED", 1)[1].rsplit("]", 1)[0]
+    corpo = re.split(r";\s*base\b", corpo)[0]
+    domanda = " ".join(corpo.replace("`", "").replace("**", "").split()).strip(" —:-")
+    domanda = re.sub(r"^card aperta:\s*", "", domanda)
+    if not domanda:  # marca senza testo: resta la frase che segnava
+        inizio = m.string.rfind("\n", 0, m.start()) + 1
+        domanda = "da confermare: " + m.string[inizio:m.start()].strip(" |>-*")[-90:]
+    titoli = re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", m.string[:m.start()], re.M)
+    scena = titoli[-1] if titoli else ""
+    scena = re.sub(r"<!--.*?-->|[*_`§]|[^\w\s«»'’.,:;()—–-]", "", scena)
+    # la parentesi in coda a un titolo è apparato di regia
+    scena = re.sub(r"\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$", "", " ".join(scena.split()))
+    return domanda[:1].upper() + domanda[1:], scena
+
+
+def appendice_scelte(man: dict, scelte: "list[tuple[str, str]]") -> str:
+    """L'elenco «Scelte ancora da confermare» del solo volume del DM.
+
+    Un volume è del DM se ha almeno un capitolo `tag: dm`; in quelli dei
+    giocatori l'elenco non esiste.
+    """
+    if not scelte or not any(c.get("tag") == "dm" for c in man.get("chapters", [])):
+        return ""
+    righe: "dict[str, list[str]]" = {}
+    for domanda, scena in scelte:
+        scene = righe.setdefault(domanda, [])
+        if scena and scena not in scene:
+            scene.append(scena)
+    voci = [f"- {d}" + (f" (vedi {', '.join(f'«{x}»' for x in s)})" if s else "")
+            for d, s in righe.items()]
+    return ("Sono scelte che il DM non ha ancora confermato: nel testo del volume "
+            "stanno scritte come le altre.\n\n" + "\n".join(voci) + "\n")
+
+
 
 
 def togli_note_di_lavoro(md: str, da: str) -> str:
@@ -1100,6 +1154,8 @@ def togli_note_di_lavoro(md: str, da: str) -> str:
         if m.group(0).strip(" \t()") == "`[INFERRED]`":
             return m.group(0)
         n += 1
+        if _RACCOLTA is not None:
+            _RACCOLTA.append(_scelta(m))
         return _TOLTA
 
     md = _NOTA_APERTA.sub(togli, md)

@@ -13536,3 +13536,29 @@ serata è in ritardo, **si taglia altro** — non questo.
   tre ore, **arriva fino alla Sentinella e fermati lì**: è una soglia naturale.
 
 
+
+\page
+
+# Scelte ancora da confermare
+
+{{note
+##### ⚠ SOLO DM
+Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
+}}
+
+Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scritte come le altre.
+
+- Quanto sono lunghe le scale d'assedio? (vedi «ZONA 3 — Le Mura all'Alba»)
+- Quanto arriva Aegis Fang scagliata? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- Il grido di ripiego è «Agli argani!»? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- Il terremoto tocca un drago in volo? (vedi «PG che volano o saltano — quota, raggio, cosa non possono fare»)
+- I numeri del re vanno bene così? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Brynja ha questi numeri? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Gli argani, le baliste e il re stanno dove li mette la mappa? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani», «MAPPA M7-B — L'ARENA DEL DUELLO»)
+- La balista a sinistra della lavagna è la B1? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- I numeri del congegno vanno bene così? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Si tiene «Drakh gorûn»? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Equipaggiamento: nessuna fonte (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Quali talenti ha scelto la guardia reale di 11° livello? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Il regolista conferma questi danni medi? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+

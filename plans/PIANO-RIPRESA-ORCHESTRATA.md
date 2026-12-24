@@ -2290,7 +2290,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il passo gira verde su un runner GitHub (#1097, job «Validate skills & scripts», 6 s, 24/12) · `grep -q 'impronte.py --confronta' .github/workflows/ci.yml`
 - [ ] **R-362** Le note di lavoro non vanno in stampa
   - Padre: R-267 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, stampa dell'ARC-08 · Budget: 10 · Milestone: v1.6.0
-  - Chiusura: `dmcore.testo.leggi_per_la_stampa` toglie le note `[INFERRED…]` e dice quante e da quale file; nei sorgenti restano.
+  - Chiusura: `dmcore.testo.leggi_per_la_stampa` toglie le note `[INFERRED…]` e dice quante e da quale file; nei sorgenti restano. I volumi del DM le elencano in fondo, «Scelte ancora da confermare», con la scena; quelli dei giocatori no.
   - Misura: testo da stampa di `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` (`leggi_per_la_stampa`): note `[INFERRED…]` da 14 a 0.
   - Limiti: il riscontro scritto a parole («va riscontrato», «da verificare») resta in stampa e il cricchetto lo conta. Il conteggio dell'avviso è per file letto, non per booklet.
   - Criteri:

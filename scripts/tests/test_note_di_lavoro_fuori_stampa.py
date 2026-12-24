@@ -83,5 +83,41 @@ class TestNonToccaAltro(unittest.TestCase):
         self.assertEqual(self.togli(md), md)
 
 
+SCELTE = """## Scena 7 — Gli argani
+Si grida. `[INFERRED — Il grido è «Agli argani!»?; base: A.5]`
+La mappa è quella. `[INFERRED — Gli argani stanno dove dice la mappa?; base: M7-B]`
+### A.3 La guardia (stile RHoD)
+Ha lo scudo `[INFERRED — equipaggiamento: nessuna fonte]`.
+Di nuovo la mappa. `[INFERRED — Gli argani stanno dove dice la mappa?; base: M7-B]`
+"""
+
+
+class TestScelteDaConfermare(unittest.TestCase):
+    def appendice(self, tags):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "m.md"
+            f.write_text(SCELTE, encoding="utf-8")
+            man = {"chapters": [{"file": "m.md", "tag": x} for x in tags]}
+            with contextlib.redirect_stderr(io.StringIO()), testo.raccogli_scelte() as scelte:
+                testo.leggi_per_la_stampa(f, {})
+            return testo.appendice_scelte(man, scelte)
+
+    def test_il_volume_del_dm_le_elenca_con_la_scena(self):
+        md = self.appendice(["dm"])
+        self.assertIn("- Il grido è «Agli argani!»? (vedi «Scena 7 — Gli argani»)", md)
+        self.assertIn("- Equipaggiamento: nessuna fonte (vedi «A.3 La guardia»)", md)
+        self.assertNotIn("base:", md)
+        self.assertNotIn("INFERRED", md)
+
+    def test_la_stessa_domanda_sta_su_una_riga_con_le_due_scene(self):
+        md = self.appendice(["dm"])
+        self.assertEqual(md.count("dove dice la mappa?"), 1)
+        self.assertIn("(vedi «Scena 7 — Gli argani», «A.3 La guardia»)", md)
+        self.assertEqual(md.count("\n- "), 3)
+
+    def test_il_volume_dei_giocatori_non_le_ha(self):
+        self.assertEqual(self.appendice(["player", "player"]), "")
+
+
 if __name__ == "__main__":
     unittest.main()
