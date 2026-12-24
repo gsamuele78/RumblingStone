@@ -5,7 +5,7 @@
 > ⭐ MASTER DEFINITIVO — la terza e ultima serata coi pregen, e la prima mezz'ora
 > coi Rumbling Stones. I giocatori giocano ancora quattro dei sei eroi di
 > Hammerfist (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) dentro il Cuore della
-> Montagna, dove la ritirata di `ARC08-DEF-2` li ha portati col Re a 8 pf (dopo la *guarigione* di Harbek 98 o 128: §0-bis, «Il Re, round per round»).
+> Montagna, dove la ritirata di `ARC08-DEF-2` li ha portati col Re a 8 pf (dopo la *guarigione* di Harbek 128: §0-bis, «Il Re, round per round»).
 > Tengono la caverna per otto round contro tre ondate (incontro 3A). Al round
 > 9 compare la sfera, al round 10 i giocatori posano le schede dei pregen,
 > e dal round 11 combattono coi loro personaggi (incontro 3B), contro quello
@@ -124,7 +124,7 @@ quali incantesimi hanno speso gli eroi, e se Grimjaw è ancora in campo.
 |---|---|---|
 | i 4 pregen giocati | coi pf e gli incantesimi rimasti dai tunnel: dopo l'incrocio non hanno dormito (`ARC08-DEF-2` §7) | lo decidono i giocatori |
 | i 2 eroi del DM | come sopra | tenere il punto che il DM assegna loro (§0-bis) |
-| **Re Thorek Hammerfist** | **8 pf** (98 o 128 dopo la *guarigione* di Harbek), ferito dall'acido, sulla barella `[CANONE — DM 2026-10-22]`; può morire prima della sfera `[CANONE — DM 2026-11-26, card «Resta com'è: può morire»]` | arrivare vivo all'alba; non riesce a stare in piedi |
+| **Re Thorek Hammerfist** | **8 pf** (128 dopo la *guarigione* di Harbek), ferito dall'acido, sulla barella `[CANONE — DM 2026-10-22]`; può morire prima della sfera `[CANONE — DM 2026-11-26, card «Resta com'è: può morire»]` | arrivare vivo all'alba; non riesce a stare in piedi |
 | **la Madre Superiora Dana** | **20 pf**, un solo *muro di pietra* `[CANONE — DM 2026-10-18; DM 2026-10-19, D12]` | tenere il Re in vita con le mani; il *muro* lo tiene per la porta |
 | **le Cantitrici della Pietra** | quante ne ha lasciate la Sessione 2 | cantare finché c'è voce |
 | **i novanta** | in linea davanti all'altare, rivolti alla porta; morale a pezzi: **−4** ai tiri (Guida, «Condizioni iniziali») | non morire in ginocchio |
@@ -298,9 +298,9 @@ Il tetto è **EL ≤ APL + 4** (`npc-villain-boosting`). L'APL dei pregen è 12
 
 | Chi combatte gli eroi | GS | EL | Tetto | Nota |
 |---|---|---|---|---|
-| ondata 1: tutti i 30 orchi | 2 ×30 | 11,8 | 16 | sugli eroi ne arrivano 4-8: EL 8-10. È l'ondata che logora la linea |
+| ondata 1: tutti i 30 orchi | 2 ×30 | 11,8 | 16 | sugli eroi ne arrivano 4-8: EL 6-8. È l'ondata che logora la linea |
 | ondata 2: 20 hobgoblin e il sergente | 2 ×20, 5 | 11,0 | 16 | sugli eroi gli sfondatori e il sergente |
-| ondata 3: 15 bugbear | 9 ×15 | **16,8** | 16 | sopra il tetto, se fossero tutti sugli eroi. Non lo sono: 10 si fermano sulle ali, e sugli eroi ne arrivano **5 dal condotto più gli sfondatori**, al massimo 8: **EL 15,0** |
+| ondata 3: 15 bugbear | 9 ×15 | **16,8** | 16 | sopra il tetto, se fossero tutti sugli eroi. Non lo sono: sugli eroi arrivano i **5 del condotto più 2 per ogni ala dove c'è un eroe**, di solito 9: **EL 15,3**. Con le ali senza eroi passano 3 per ala, 11 in tutto: EL 16, al tetto |
 | 3B: Grimjaw e 10 guardie | 15, 7 ×10 | **16,4** | 18 | dentro il tetto |
 | 3B: Grimjaw abbattuto nell'assedio e portato al campo, al finale | 15 o 14 | — | — | non è in questa scena: è al finale. Se era inabile o morente, GS 15 e **97** pf; se era morto ed è rianimato, GS 14 e **113** pf `[CANONE — DM 2026-11-27]` (`ARC08-DEF-2` §0-bis, «I bonus»). Vale anche se cade qui, nel 3B, e una guardia lo porta fuori (Scena 7) |
 | 3B: il capitano e 10 guardie | 8, 7 ×10 | 14,0 | 18 | sotto il tetto: è una ritirata coperta |
@@ -316,18 +316,21 @@ Il tetto è **EL ≤ APL + 4** (`npc-villain-boosting`). L'APL dei pregen è 12
   stabilizza (`ARC07-DEF-5` §1, D77). Al round 9 chi sta alla barella tira
   ancora una volta, prima della luce (Scena 5, l'ordine del round 9).
 - **Chi la tenta.** Dana (Guarigione **+20** `[INFERRED — Qual è il
-  Guarigione di Dana?; base: chierica di 14° con Sag alta in
-  `ARC08-02` §2, gradi pieni 17 + Sag; la scheda non lo stampa]`), o un eroe.
+  Guarigione di Dana?; base: chierica di 12° e Cantante Divina di 3°
+  con Sag 22 in `ARC08-02` §2; la scheda non stampa i gradi, e a gradi
+  pieni sarebbero +24, con cui il Re non morirebbe mai se lei prova]`), o un eroe.
   Il punto eroe vale su quel d20.
 - **Come finisce.** *Neutralizza veleno* o *guarigione* fermano il conto
   `[CANONE — DM 2026-10-19, D12]`. Harbek ha *guarigione*: se ce l'ha ancora
   (`ARC08-DEF-2` §7) e la lancia al round 1, il Re è salvo dall'acido, e la
   tensione passa alle ondate. Dopo la guarigione il Re ha
-  **128 pf** se Harbek lancia a livello d'incantatore 12, **98** se lancia a
-  9, e non è più esausto: 8 più 10 per livello `[SRD: Heal]` `[CANONE — DM
-  2026-12-20, domanda 4: si seguono le regole]`. La carta che il giocatore ha
-  in mano dice 120 pf curati (`ARC08-15`), cioè **128**.
-  `[INFERRED — Che livello d'incantatore ha Harbek per la *guarigione*, 12 o 9?; base: la carta di `ARC08-15` e la scheda di `ARC08-01` contano 12, chierico 9 più Sacerdote delle Rune 3, ⚠ Non SRD (FRCS p. 51, da leggere sulla copia); il solo chierico dà 9]`.
+  **128 pf** e non è più esausto: 8 più 10 per livello, con livello
+  d'incantatore 12 `[SRD: Heal]` `[CANONE — DM 2026-12-20, domanda 4: si
+  seguono le regole]`. La *guarigione* è un incantesimo di 6° livello e un
+  chierico la lancia solo dall'11° d'incantatore `[SRD: Cleric]`: i 12 sono
+  chierico 9 più Sacerdote delle Rune 3 (⚠ Non SRD, FRCS p. 51), come
+  contano `ARC08-15` e `ARC08-01`. La carta che il giocatore ha in mano dice
+  120 pf curati, cioè **128**.
 - **Se muore** prima della sfera, muore `[CANONE — DM 2026-11-26, card
   «Resta com'è: può morire»]`: `ARC08-10` §5.3, riga «fallito», vittoria
   costosa. La sfera compare lo stesso (Scena 5).
@@ -381,7 +384,7 @@ round su tre.
 |---|---|---|
 | ⚔️ **Borin Giuraferro** | Casa di Davide (lead) | il centro, davanti alla porta, quando cedono i cardini (Scena 2). Il nipote del vecchio re non arretra: se il centro tiene, è lui |
 | 🏹 **Dara Occhiolesto** | LotR (lead) | dal terrazzo est, il sergente hobgoblin a 40 m (Scena 3): un colpo solo cambia tutta l'ondata |
-| ⚡ **Harbek Runaforte** | Andor (lead) | la *guarigione* sul Re al round 1 (il Re torna a 128 pf con LI 12, a 98 con LI 9), o la scelta di tenerla per un ferito che non è re (Scena 1) |
+| ⚡ **Harbek Runaforte** | Andor (lead) | la *guarigione* sul Re al round 1 (il Re torna a 128 pf), o la scelta di tenerla per un ferito che non è re (Scena 1) |
 | 🎭 **Nala Cantapietre** | Game of Thrones (lead) | il canto che tiene in piedi le file quando il morale è a −4 (Scena 2), e l'orecchio che sente il condotto (Scena 4) |
 | 🔥 **Ragnhild Mantoferro** | Tolkien (lead) | la *palla di fuoco ritardata* nell'imbuto della porta (Scena 2), o il *muro* che chiude il condotto (Scena 4) |
 | 🚩 **Yrsa Portastendardo** | Casa di Davide (lead) | lo stendardo alto sul centro: +3 ai TS contro la paura entro 18 m (`ARC08-DEF-2`, A.11), proprio quando i nani sono a −4 |
@@ -683,7 +686,7 @@ Al round 6, se il sergente è vivo, i venti spingono; se è a terra si
 ritirano verso la porta, combattendo, e la Scena 4 li trova sulla soglia.
 
 **Vie non combattive.** Con il sergente a terra, i venti possono essere
-messi in fuga: Intimidire in **prova contrapposta** contro **1d20 + 3 DV + 0** del più forte dei venti `[SRD:
+messi in fuga: Intimidire in **prova contrapposta** contro **1d20 + 3 (DV) − 1 (Sag)** del più forte dei venti `[SRD:
 Intimidate]` `[INFERRED — Intimidire vale contro un gruppo intero?; base:
 SRD, Intimidate si usa su un bersaglio; il master lo estende ai venti
 quando il loro capo è caduto]`. Gli hobgoblin hanno paura come gli
@@ -860,7 +863,7 @@ Re, gli eroi. Al round 9 compare la sfera, comunque vada.
 | Tavolo | Cosa cambia |
 |---|---|
 | 3 giocatori | 12 bugbear, 4 nel condotto |
-| 4 giocatori · **stasera** | come scritto; sugli eroi al massimo 8 bugbear, **EL 15** |
+| 4 giocatori · **stasera** | come scritto; sugli eroi 9 bugbear, **EL 15,3** (11 se le ali sono senza eroi: EL 16) |
 | 5 giocatori | 15 bugbear, e quelli delle ali passano tutti; EL 15,3 con 9 sugli eroi |
 
 ---
@@ -915,7 +918,7 @@ solo questi: il resto della Guida (3C: *benedizione*, armi naniche +1) no.
 | A chi | Cosa |
 |---|---|
 | i nani | 2d8 pf, +6 al morale (da −4 a +2), immuni alla paura per un'ora |
-| il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato (`ARC07-DEF-5` §1, D77). Se Harbek l'ha curato ha 128 pf (98 con LI 9) e non è più esausto `[SRD: Heal]`; se no resta a 8 pf ed esausto. Se è vivo apre gli occhi, e al round 11 riconosce Thorik |
+| il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato (`ARC07-DEF-5` §1, D77). Se Harbek l'ha curato ha 128 pf e non è più esausto `[SRD: Heal]`; se no resta a 8 pf ed esausto. Se è vivo apre gli occhi, e al round 11 riconosce Thorik |
 | le statue | gli occhi di rubino si accendono |
 | gli orchi nella caverna | Volontà **CD 25** `[CANONE — DM 2026-10-03, D38]`: chi fallisce è in panico e fugge verso la porta; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale |
 | gli hobgoblin e il sergente | nessuna prova: −2 a tutti i tiri per 5 round, dal 9 al 13 (Guida, 3C). Hanno paura come gli altri `[CANONE — DM 2026-12-20; DM 2026-12-24]` |
@@ -1167,7 +1170,7 @@ riguarda i PG: vuole tornare al campo con qualcosa da mostrare.
 | Round | Grimjaw | La guardia nera | Il capitano, al suo posto |
 |---|---|---|---|
 | **12** | entra; Volontà CD 18 o perde il round per la luce `[CANONE — DM 2026-10-19, D11]`. Se la passa: Furia Comandante ⚠ **Non SRD** (8 round, +2 ai suoi entro 6 m) e la Presenza (−2 a colpire entro 9 m, Volontà CD 19) | entrano in cuneo, due davanti a lui: chi lo attacca in mischia deve prima superarne uno (A.5) `[INFERRED — Domanda 17, consigliata applicata: valgono nella caverna le stesse card della rampa di `ARC08-DEF-2`?; base: i due orog davanti non lasciano il posto, `ARC08-DEF-2`, «Tattiche dei comandanti, round per round»]` | entra, vede, ordina la ritirata: i fuggiaschi passano dietro le guardie |
-| **13** | punta l'altare, e chi sta sopra: Thorik, se c'è. Tattico Superiore ⚠ **Non SRD**: +2 a colpire per i suoi entro 18 m, un round (i due privilegi come in `ARC08-DEF-2`; stanno nella scheda del Bestiario) | le guardie con Attacco Poderoso sulla linea dei nani | esce dal tunnel al suo turno, con le guardie in retroguardia |
+| **13** | punta l'altare, e chi sta sopra: Thorik, se c'è. Tattico Superiore ⚠ **Non SRD**: +2 a un tipo di tiro (attacco, danno o TS) per i suoi entro 18 m, un round (i due privilegi come in `ARC08-DEF-2`; stanno nella scheda del Bestiario) | le guardie con Attacco Poderoso sulla linea dei nani | esce dal tunnel al suo turno, con le guardie in retroguardia |
 | **14** | se ha perso meno di metà dei pf, sfida a voce chi lo ha colpito di più | incalzano chi cade | — |
 | **15+** | sotto 61 ripiega dietro due guardie e beve una *cura ferite gravi*; sotto 30 si ritira per il tunnel, e le guardie coprono la ritirata finché ne restano due | immuni alla paura finché Grimjaw vive; senza di lui, si ritirano combattendo | — |
 
@@ -1210,7 +1213,7 @@ solo se una sua guardia ha portato il corpo fuori dalla caverna
 `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]`:
 chi ferma i portatori prima della porta se ne libera per sempre, chi li lascia
 passare se lo ritrova davanti nel finale. Il DM lo fa vedere quando succede:
-due guardie lasciano le altre a coprire e afferrano il corpo.
+una guardia lascia le altre a coprire e trascina via il corpo.
 Lasciato sul posto, al finale manca, e quello che ha addosso resta ai PG
 (§10). In tutti e due i casi la rocca prende **+2** al morale e l'orda
 **−3**, che al finale, se Grimjaw torna in campo, scende a −1
@@ -1223,7 +1226,7 @@ rubini delle statue brillano: il DM lo lascia dire al giocatore.]
 
 **Vie non combattive.** Grimjaw tratta solo da vincitore, ma ascolta un
 avversario che lo ha ferito. Chi gli offre la ritirata senza inseguimento
-prima che scenda sotto metà (Diplomazia CD 30, con +5 se è già sotto 61 pf
+prima che scenda sotto metà (Diplomazia CD 30, con +5 al tiro se è già sotto 61 pf
 `[INFERRED — Grimjaw accetta una ritirata trattata?; base: SRD «Influencing
 NPC Attitudes», ostile → indifferente; il +5 per la soglia di A.4, che lo
 fa già ripiegare]`) lo vede uscire coi suoi: al finale è intatto, ma la
@@ -1298,7 +1301,7 @@ della Scena 8. Ogni riga ha l'esito etichettato che legge `ARC08-10` §5.3.
 | Riga di `ARC08-10` §5.3 | Esito **pieno** | Esito **parziale** | Esito **fallito** |
 |---|---|---|---|
 | **Posizioni tenute** | nessun lato aperto più di una volta; più di 70 nani vivi al round 10 | due o tre lati aperti; 50-70 nani | quattro o più; meno di 50: i nani al finale sono scossi `[INFERRED — Le soglie dei nani vivi vanno bene?; base: «210 morti, 90 sopravvivono» di `campaign-coherence.md` §1, che vuole i novanta come obiettivo e non come certezza]` |
-| **Re Thorek stabilizzato** | vivo e curato, da Harbek (128 pf, o 98 con LI 9) o dal Condotto di Aegis Fang (158): il discorso della carica, +4 | vivo ma a 8 pf ed esausto: nessun discorso | morto: vittoria costosa |
+| **Re Thorek stabilizzato** | vivo e curato, da Harbek (128 pf) o dal Condotto di Aegis Fang (158): il discorso della carica, +4 | vivo ma a 8 pf ed esausto: nessun discorso | morto: vittoria costosa |
 | **Evacuazione dei feriti** | nessun bugbear del condotto arriva all'altare | ci arrivano, ma il Re vive | ci arrivano e il Re muore, o muoiono le Cantitrici `[INFERRED — L'evacuazione si misura sul condotto?; base: `ARC08-10` §5.3 la chiama «Passaggi Antichi», e il condotto è l'unica via dietro l'altare sulla MAPPA 5]` |
 
 **Come si legge «Posizioni tenute».** Che cosa passa al finale lo dice la riga
@@ -1319,7 +1322,7 @@ lasciato nella caverna).
 
 | Cosa | Passa al finale come | Fonte |
 |---|---|---|
-| Re vivo e curato, da Harbek (128 pf, o 98 con LI 9) o da Aegis Fang (158) | il discorso della carica, +4 di morale | `ARC08-10` §5.3 |
+| Re vivo e curato, da Harbek (128 pf) o da Aegis Fang (158) | il discorso della carica, +4 di morale | `ARC08-10` §5.3 |
 | i nani in formazione | cuneo di carica, +2 di morale iniziale | `ARC08-10` §5.3 |
 | Grimjaw ritirato sotto 30 pf | arriva al finale coi pf che aveva, più le due pozioni se non le ha bevute | A.4 |
 | Grimjaw abbattuto, inabile o morente, portato via | GS 15, **97** pf | card 27/11; `ARC08-DEF-2` §0-bis, «I bonus» |
@@ -1441,7 +1444,7 @@ qui c'è quello che si tira stasera. Se cambiano, cambiano lì.
 
 **A.2 · Hobgoblin** (×20) · `Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md` · GS 2 · CA 19, contatto 11, colto alla sprovvista 18 · pf **23** · Temp +6, Rifl +3, Vol +1 · *spada lunga perfetta* +6 (1d8+1, 19-20) · formazione: +2 CA, +2 fiancheggiando (Guida, 3A). **Il sergente** · `Bestiario/mostri/hobgoblin-sergente-cr5.md` · GS 5 · CA 21 · pf **37** · *spada lunga perfetta* +9 (1d8+4) · arco lungo +6 · comando: +1 di morale agli hobgoblin entro 3 m (la scheda del Bestiario è marcata «inferred»). Venti e il sergente: **EL 11,0**.
 
-**A.3 · Bugbear assassino** (×15) · come `ARC08-DEF-2`, A.7: GS 9 · CA 20 · pf **58** · Rifl +13, Vol +2 · *morning star perfetta* +11 (1d8+3) · furtivo +4d6 · attacco mortale Tempra **CD 16** · Nascondersi +17, Muoversi Silenziosamente +21 · *foschia occultante* 2/giorno · se è scoperto prima del colpo, o se cade metà della squadra, sparisce nei tunnel; dopo l'Apparizione cerca la fuga (Bestiario, «Morale»). Otto: **EL 15,0**; quindici: 16,8.
+**A.3 · Bugbear assassino** (×15) · come `ARC08-DEF-2`, A.7: GS 9 · CA 20 · pf **58** · Rifl +13, Vol +2 · *morning star perfetta* +11 (1d8+3) · furtivo +4d6 · attacco mortale Tempra **CD 16** · Nascondersi +17, Muoversi Silenziosamente +21 · *foschia occultante* 2/giorno · se è scoperto prima del colpo, o se cade metà della squadra, sparisce nei tunnel; dopo l'Apparizione cerca la fuga (Bestiario, «Morale»). Nove: **EL 15,3**; quindici: 16,8.
 
 **A.4 · Grimjaw** · come `ARC08-DEF-2`, A.3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: GS 15 · CA **27** · pf **122** (**97**, cioè 122 × 0,8 troncato, se fuggito ferito, o se abbattuto inabile o morente e curato al campo) · Temp +14, Rifl +6, Vol +7 · *spada bastarda demoniaca +1* +24/+19/+14 (1d10+10, 17-20) · Furia Comandante ⚠ **Non SRD** 1/giorno, 8 round: +26/+21/+16 (1d10+12), +28 pf, +2 agli alleati entro 6 m · Presenza intimidatoria −2 entro 9 m, Volontà **CD 19** ⚠ **Non SRD** · Tattico Superiore ⚠ **Non SRD** (azione gratuita, +2 a un tipo di tiro agli alleati entro 18 m, un round) · 2 *cura ferite gravi* · sotto 61 ripiega, sotto 30 si ritira. Abbattuto da morto e rianimato: GS 14, **113** pf, Presenza CD 18, un livello di Guerriero in meno `[CANONE — DM 2026-11-27]`: al finale, non qui.
 
@@ -1449,7 +1452,7 @@ qui c'è quello che si tira stasera. Se cambiano, cambiano lì.
 
 **A.6 · Il capitano hobgoblin**, se Grimjaw è abbattuto · `Bestiario/mostri/hobgoblin-captain-cr8.md` · GS 8 · CA 20 · pf **52** · Temp +7, Rifl +2, Vol +3 · velocità 9 m · spada lunga +10 (1d8+2, 19-20) · aura: +3 di morale agli hobgoblin entro 9 m. Coi dieci orog: **EL 14,0**. La scheda del Bestiario segna i suoi DV come INFERRED: qui non si cambiano.
 
-**A.7 · Gli alleati** · come `ARC08-DEF-2`, A.10. **Re Thorek**: stasera **8 pf** prima della guarigione (poi 128, o 98 con LI 9), sulla barella CA 13 (senza l'armatura corrosa dall'acido; con l'armatura CA 30), −4 da prono contro la mischia. **La Madre Superiora**: **20 pf**, contatto 14, Tempra +14, un *muro di pietra* (gittata 75 m, livello d'incantatore 15), nessuna cura grande; cade ma non muore (Scena 4). **Le Cantitrici**: CA 20, 98 pf, Ispirare Coraggio +2. **Hrolf Spaccascudi** e i capi: comparse, senza statistiche `[CANONE — DM 2026-11-15]`; se un colpo tocca Hrolf, i numeri di un veterano (Scena 4).
+**A.7 · Gli alleati** · come `ARC08-DEF-2`, A.10. **Re Thorek**: stasera **8 pf** prima della guarigione (poi 128), sulla barella CA 13 (senza l'armatura corrosa dall'acido; con l'armatura CA 30), −4 da prono contro la mischia. **La Madre Superiora**: **20 pf**, contatto 14, Tempra +14, un *muro di pietra* (gittata 75 m, livello d'incantatore 15), nessuna cura grande; cade ma non muore (Scena 4). **Le Cantitrici**: CA 20, 98 pf, Ispirare Coraggio +2. **Hrolf Spaccascudi** e i capi: comparse, senza statistiche `[CANONE — DM 2026-11-15]`; se un colpo tocca Hrolf, i numeri di un veterano (Scena 4).
 
 **A.8 · I pregen** · `ARC08-DEF-2`, A.11, e le carte di `ARC08-15`, coi pf e gli incantesimi che la Sessione 2 ha lasciato.
 
@@ -1469,7 +1472,7 @@ citati in §2 e nelle Scene 2-4.
 
 | Mappa | Dove | Stasera |
 |---|---|---|
-| **MAPPA 5** · il Cuore della Montagna | `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`, r.400-546 | 67 × 53 a 1,5 m. Gli stati A-F seguono le ondate; il 3B si gioca sullo stato F, «La Svolta» (Guida, 3B) |
+| **MAPPA 5** · il Cuore della Montagna | `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`, r.542-690 | 67 × 53 a 1,5 m. Gli stati A-F seguono le ondate; il 3B si gioca sullo stato F, «La Svolta» (Guida, 3B) |
 | **MAPPA CM-1** | `ARC07-DEF-5`, Appendice | la stessa caverna dal lato dei PG; nella regia lunga la sfera è ai round 9-10 e i PG entrano dal round 11, come qui |
 | **3Y, 3Z** · il ponte e l'incrocio | `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` | solo per i rimandi: `[percorso sotterraneo: dipende da R-268]` |
 
@@ -1503,7 +1506,7 @@ precedenti, o sono regia che si può cambiare senza toccare il canone.
 |---|---|---|
 | **2** · gli effetti dell'Apparizione | gli orchi tirano Volontà CD 25; gli hobgoblin hanno −2 per 5 round senza prova; i bugbear niente; i nani 2d8 pf e +6 di morale; Grimjaw CD 18 al round 12. Il resto della Guida (3C) non si applica | `[CANONE — DM 2026-12-20, card «D38 orchi, −2 hobgoblin»]`; D38, D11, DM 2026-10-18 |
 | **3** · la paura degli hobgoblin | come gli altri: −2 a tutti i tiri per 5 round sotto la luce, e lo stesso se vedono il Re sveglio; Intimidire funziona. Scene 3 e 5 | `[CANONE — DM 2026-12-24, «va bene sono daccordo»]` |
-| **4** · i pf del Re dopo la *guarigione* | si seguono le regole: 8 + 120 = **128** con livello d'incantatore 12, 8 + 90 = **98** con 9; non è più esausto. Resta da leggere sul manuale il livello di Harbek (sotto) | `[CANONE — DM 2026-12-20, domanda 4: si seguono le regole]`; `[SRD: Heal]` |
+| **4** · i pf del Re dopo la *guarigione* | si seguono le regole: 8 + 120 = **128**, con livello d'incantatore 12 (sotto l'11° la *guarigione* non si lancia); non è più esausto | `[CANONE — DM 2026-12-20, domanda 4: si seguono le regole]`; `[SRD: Heal]` |
 | **7** · quanti nemici sfondano | 30 orchi, 20 hobgoblin e il sergente, 15 bugbear, poi Grimjaw e 10 guardie. §0-bis | `[CANONE — DM 2026-12-24, i nemici per ondata della MAPPA 5]`; D38, D77, P16 |
 | **9** · Grimjaw morto nella caverna | torna rianimato al finale (GS 14, 113 pf) solo se una sua guardia ne porta fuori il corpo; se il corpo resta, è fuori per sempre. Scena 7, §7 | `[CANONE — DM 2026-12-24, card «Grimjaw morto nella caverna»: «Sì, se portano via il corpo»]` |
 | **10** · il livello dei PG | tutti e quattro al 14° dall'arrivo, Hella compresa (91.066 PX); APL 14, tetto EL 18 | `ARC08-11` §3.2-bis; `ARC08-10` §1 |
@@ -1527,9 +1530,9 @@ marca della scelta quando la copre per intero.
 **La regola della 4, per esteso.** *Guarigione* cura 10 pf per livello
 d'incantatore, fino a 150 per lancio, e toglie l'esausto `[SRD: Heal]`. Il
 massimo del Re è **196** (`ARC08-DEF-2`, A.10): una seconda *guarigione* a
-livello 12 lo porta lì, la prima no. L'acido non è veleno, e la *guarigione*
-non lo ferma: lo ferma togliere l'armatura, che qui è già tolta («Il Re,
-adesso», Scena 4). Le prove di Guarigione CD 25 non alzano i pf: tengono in
+livello 12 lo porta lì, la prima no. La *guarigione* ferma anche
+il conto dell'acido, come *neutralizza veleno* (D12); l'armatura qui è già
+tolta («Il Re, adesso», Scena 4). Le prove di Guarigione CD 25 non alzano i pf: tengono in
 vita il Re finché nessuno lo cura per magia (D12).
 
 ### Regia: consigliata applicata
