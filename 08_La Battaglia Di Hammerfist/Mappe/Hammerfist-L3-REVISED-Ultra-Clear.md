@@ -10,7 +10,7 @@
 > Narrativa/immagini: `Atlante-Hammerfist-Mappe-COMPLETE.md` (master visivo).
 
 ### Indice mappe di questo file
-1. **MAPPA H3-1 (3X) REVISED** — Cortile sfondato e bocca del tunnel (72×36, 1,5 m)
+1. **MAPPA H3-1 (3X) REVISED** — Cortile sfondato e bocca del tunnel (72×40, 1,5 m)
 2. **MAPPA 3Y REVISED** — Il Ponte Sospeso (33×27, 1,5 m)
 3. **MAPPA 3Z REVISED** — L'Incrocio Silenzioso (33×33, 1,5 m)
 4. **MAPPA 5 REVISED** — Il Cuore della Montagna (67×53, 1,5 m)
@@ -20,19 +20,19 @@
 ---
 
 ## MAPPA H3-1 REVISED: CORTILE SFONDATO - ULTIMA DIFESA ED EVACUAZIONE
-**Dimensioni:** 108m × 54m (72 colonne × 36 righe, 1,5 m/quadretto)
-**Incontro:** difesa ed evacuazione — 90 nani superstiti vs 200 orchi: ~40 per lato salgono le DUE scale della scarpa (la testa di ogni colonna è sulla rampa, a 12 quadretti dal pianerottolo), e ~120 in coda nel cortile esterno li seguono dalla Porta Interna, che cede al round 4; la cinta est e ovest è intatta
+**Dimensioni:** 108m × 60m (72 colonne × 40 righe, 1,5 m/quadretto)
+**Incontro:** difesa ed evacuazione — 90 nani superstiti vs 200 orchi: ~40 per lato salgono le DUE scale della scarpa (la testa di ogni colonna è sulla rampa, a 12 quadretti dal pianerottolo), ~80 in coda nel cortile esterno li seguono dalla Porta Interna, che cede al round 4, e ~20 per lato salgono le rampe della cinta contro le due torrette; la cinta est e ovest è senza brecce `[CANONE — DM 2026-12-23, mappa H3-1 approvata]`
 **Quando si usa:** subito dopo il soffio del drago (guida: `../ARC08-01-GUIDA-DM.md` § "La Ritirata Disperata"); il master narrativo dell'atlante la chiama MAPPA 3X
-**Dove sta nella 2A:** è il cortile interno della MAPPA 2A REVISED (L2) con la Porta Interna e l'inizio del cortile esterno: colonne Y-CR e righe 18-53 della 2A (colonna H3-1 = colonna 2A − 24, riga H3-1 = riga 2A − 17). Le misure sono quelle della tabella MISURE DI RIFERIMENTO in testa a L2.
+**Dove sta nella 2A:** è il cortile interno della MAPPA 2A REVISED (L2) con la Porta Interna e l'inizio del cortile esterno: colonne Y-CR e righe 18-57 della 2A (colonna H3-1 = colonna 2A − 24, riga H3-1 = riga 2A − 17). Le misure sono quelle della tabella MISURE DI RIFERIMENTO in testa a L2.
 **Nota a margine, Fauci:** nessuna pedina su questa mappa. la Scena 7 non dice dov'è Fauci.
 
 **Quote (decise dal DM il 2026-10-22):** il cortile interno sta a +100 m sulla piana (620 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), il cortile esterno a +80 m; fra i due c'è la scarpa di 20 m (🏰 riga 28) su cui poggia la Porta Interna. Dal cortile esterno si sale per le due scale della scarpa (🪜 O-AH e AM-BF, righe 26-27, 30 m di rampa ciascuna) fino al pianerottolo 🔳 AI-AL 26-27 davanti alla porta. I bastioni nord B1 e B2 stanno a +120 m, contro la roccia.
 
-### 🎯 COMPRENSIONE: il cortile esterno è perduto. L'orda sale le due scale della scarpa e si ferma sul pianerottolo davanti alla Porta Interna, chiusa fino al round 4 (90 pf); cade al round 4 e l'orda entra dal varco a sud. Fino ad allora i nani del camminamento in cima al muro della Porta Interna (3 m, alto 10,5 m) tengono le due scale tirando giù sulle rampe; dal round 4 tiene l'arco sud davanti al varco. La cinta est e ovest regge, nessuna breccia. I 90 nani sono in ANELLO DIFENSIVO attorno a Re Thorek, fra la porta e la statua del Re Antenato (nord). Bisogna evacuare nella montagna PRIMA di essere travolti. Nord = la statua e il tunnel, che scende nelle viscere della montagna fino al Cuore (MAPPA 5); Sud = Porta Interna sfondata (fronte).
+### 🎯 COMPRENSIONE: il cortile esterno è perduto. L'orda sale le due scale della scarpa e si ferma sul pianerottolo davanti alla Porta Interna, chiusa fino al round 4 (90 pf); cade al round 4 e l'orda entra dal varco a sud. Fino ad allora i nani del camminamento in cima al muro della Porta Interna (3 m, alto 10,5 m) tengono le due scale tirando giù sulle rampe; dal round 4 tiene l'arco sud davanti al varco. La cinta est e ovest non ha brecce, ma ai suoi angoli ci sono due torrette, e gli orchi le assalgono dalle rampe: difese da due balestrieri l'una cedono di solito verso il round 22, vuote al 14. Dei 90 nani, 74 sono in ANELLO DIFENSIVO attorno a Re Thorek, fra la porta e la statua del Re Antenato (nord), e 16 stanno sul muro, nelle torrette e sui camminamenti. Bisogna evacuare nella montagna PRIMA di essere travolti. Nord = la statua e il tunnel, che scende nelle viscere della montagna fino al Cuore (MAPPA 5); Sud = Porta Interna sfondata (fronte).
 
 **SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map01_mappa-h3-1-revised-cortile-sfondato-ultima-difes.svg` (rigenerare dopo ogni modifica)
 
-### VISTA 1: GRIGLIA COMPLETA CON COORDINATE (72×36)
+### VISTA 1: GRIGLIA COMPLETA CON COORDINATE (72×40)
 
 ```
 MAPPA H3-1 REVISED: Cortile sfondato, ultima difesa ed evacuazione
@@ -138,15 +138,19 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 **STATUA DEL RE ANTENATO 🗿 + TUNNEL SEGRETO ❔ (NORD):**
 - Statua: AJ-AK, righe 05-06, appoggiata al muro nord del nucleo del 372 e sull'asse della Porta Interna (alta 4 m, base 3 × 3 m; spingibile **Forza CD 20** oppure **Conoscenze/Storia CD 15**)
-- Apertura tunnel: ❔ AI04, dietro la statua, nel muro nord del nucleo → **capacità 5 nani/round** in fila indiana; scende alle gallerie e al Cuore della Montagna
+- Apertura tunnel: ❔ AJ04, dietro la statua, nel muro nord del nucleo → **capacità 5 nani/round** in fila indiana; scende alle gallerie e al Cuore della Montagna
 - Porta dell'atrio della cittadella 🔒: AL-AO04, sbarrata dall'interno; gli orchi la sfondano dopo la ritirata (Giorno 3)
 
-**90 NANI 🔵:**
-- Arco SUD (verso la Porta Interna): ~24 guerrieri, AC-AN righe 15-16. Tiene la via del varco **dal round 4**.
-- Arco EST e OVEST (verso i lati del cortile, dietro la cinta): 15 guerrieri ciascuno, AA-AB righe 08-14 (il quindicesimo in AA15) e AS-AT righe 09-15 (il quindicesimo in AS16)
-- Nucleo: portatori, feriti e leader (~36) attorno a Re Thorek, AE-AP righe 09-11, in colonna verso il tunnel
-- **Re Thorek** (AJ10, 8 PF su barella; 4 portatori → ×0,5 velocità)
-- Camminamento del muro della Porta Interna (3 m, in cima alle righe 24-25): i balestrieri e i nani di guardia tirano giù sulle due rampe **fino al round 4**. Le scale interne 🪜 Z23-AH23 (ovest) e AM23-AU23 (est) corrono lungo il lato nord del muro e portano sul camminamento, non alla porta.
+**90 NANI 🔵** (36 + 20 + 9 + 9 + 8 + 4 + 4) `[CANONE — DM 2026-12-23, mappa H3-1 approvata]`:
+- Arco SUD (verso la Porta Interna): 20 guerrieri, AD-AM righe 15-16. Tiene la via del varco **dal round 4**.
+- Arco EST e OVEST (verso i lati del cortile, dietro la cinta): 9 guerrieri ciascuno, AA-AB righe 10-14 e AS-AT righe 11-15
+- Nucleo: portatori, feriti e leader (36) attorno a Re Thorek, AE-AP righe 09-11 e AI-AJ riga 12, in colonna verso il tunnel
+- Muro della Porta Interna: 8 balestrieri, 4 per lato (P, R, T, V e AY, BA, BC, BE, riga 25), **fino al round 4**; poi scendono dalle scale interne
+- Torrette: 4 balestrieri, 2 per torretta (D27 e F27, BO27 e BQ27), dietro le porte sbarrate
+- Camminamenti della cinta: 4 soldati, 2 per lato (D24 e F24, BO24 e BQ24), davanti alle torrette
+- Chi è nelle torrette e davanti fa parte della colonna: per scendere in cortile gli servono 4-5 round, e chi non è richiamato in tempo resta indietro (proposta, `ARC08-DEF-2` Scena 7, «Richiamarli, e quando»)
+- **Re Thorek** (AJ10, 8 PF su barella; 2 portatori → ×0,5 velocità)
+- Camminamento del muro della Porta Interna (3 m, in cima alle righe 24-25): gli 8 balestrieri tirano giù sulle due rampe **fino al round 4**. Le scale interne 🪜 Z23-AH23 (ovest) e AM23-AU23 (est) corrono lungo il lato nord del muro e portano sul camminamento, non alla porta.
 
 **4 PG (pregen):**
 - **Borin 🔵** (AI05): retroguardia al chokepoint del tunnel
@@ -158,23 +162,26 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 - **Dana** (la Madre Superiora, ha il *muro di pietra*): sta accanto alla barella del Re (AJ10) e gli tiene la mano (Scena 7); lancia il muro su richiesta di un pregen, sulla via che il pregen sceglie
 
-**200 ORCHI 🔴 (cortile esterno, scale e coda):**
+**200 ORCHI 🔴 (scale, coda e rampe della cinta):**
 - **Colonna OVEST, ~40 orchi:** la testa è già sulla rampa, nella casella **W27** (colonna W, riga 27), **a 12 quadretti dal pianerottolo** (AI-AL). 18 orchi sulla rampa, da O26 a W27 (colonne O-W, righe 26-27); gli altri 22 ai piedi della scala, H-R righe 29-30. Le caselle di rampa X-AH sono vuote davanti alla testa: è il tratto che la colonna percorre nel round 1 e nel round 2.
 - **Colonna EST, ~40 orchi:** gemella. Testa nella casella **AX27**, a 12 quadretti dal pianerottolo (AL è l'ultima colonna del pianerottolo). 18 orchi sulla rampa, da AX26 a BF27; 22 ai piedi, BC-BM righe 29-30.
-- **Coda, ~120 orchi:** nel cortile esterno sotto la scarpa, ~60 per lato (O31-X36 e AX31-BG36). Salgono dietro le due colonne: la porta si apre al round 4, passano prima gli ~80 di testa e poi la coda, **dal round 7 al round 12 della scena** `[INFERRED — domanda al DM: il «dal round 4, ~120 dalla Porta Interna» della Scena 7 è l'inizio del flusso? base: c'è una sola via, le due scale, e sulla griglia la coda non è al varco al round 4]`.
+- **Coda, ~80 orchi:** nel cortile esterno sotto la scarpa, ~40 per lato (O31-X34 e AX31-BG34). Salgono dietro le due colonne: la porta si apre al round 4, passano prima gli ~80 di testa e poi la coda, **dal round 7 al round 12 della scena** `[INFERRED — domanda al DM: il «dal round 4» della Scena 7 per la coda dalla Porta Interna è l'inizio del flusso? base: c'è una sola via, le due scale, e sulla griglia la coda non è al varco al round 4]`.
 - **Velocità sulla scala:** i gradini sono rotti dall'assedio (terreno difficile): metà velocità. Un movimento = 3 quadretti, doppio movimento = 6 quadretti per round; niente corsa. Testa → pianerottolo = 12 quadretti = **due round di doppio movimento: pianerottolo al round 2**.
 - **Porta:** la Porta Interna (AI-AL 24-25, 90 pf) è chiusa fino al **round 4**. Dal pianerottolo (AI-AL 26-27, 8 caselle) gli orchi **dal round 2 battono sulla porta**, che cade al round 4.
-- Fianchi: nessun orco sale dalle rocce ai lati; la cinta regge e i fianchi restano rocce e ghiaione uguali alla 2A.
-- **Il nucleo è aperto**: del muro del 372 restano solo tracce a terra (macerie) sui lati ovest ed est; a sud il nucleo finisce contro la Porta Interna. Gli orchi arrivano all'anello solo dalla Porta Interna, dalle due scale, senza brecce nella cinta (le cenge di roccia sui fianchi, come nella 2A, non portano dentro). `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]`
+- **Assalto alle torrette, ~40 orchi:** 20 per lato. 12 sul camminamento della cinta davanti alla porta bassa (D30-G32 e BN30-BQ32), 8 in fila sulla rampa (G33-G40 e BN33-BN40).
+- Fianchi: nessun orco sale dalle rocce ai lati; la cinta non ha brecce e i fianchi restano rocce e ghiaione uguali alla 2A.
+- **Il nucleo è aperto**: del muro del 372 restano solo tracce a terra (macerie) sui lati ovest ed est; a sud il nucleo finisce contro la Porta Interna. Gli orchi arrivano all'anello dalla Porta Interna e, quando una torretta cede, dalla scala interna di quel lato; nella cinta non ci sono brecce (le cenge di roccia sui fianchi, come nella 2A, non portano dentro). `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]`
 
 **PERICOLI RESIDUI (soffio del drago):**
 - **Pozze d'acido 💀** (Q10, AM14, Y19, BA17): 1d6 acido/round ad attraversarle, evaporano in ~10 min
+- **Strisciata d'acido** (BA17-BR23): il soffio a linea di Fauci, 30 × 1,5 m, dalla pozza BA17 attraverso la tettoia est; ha rotto la merlatura della cinta est. 1d6 acido/round, evapora in ~10 min `[CANONE — DM 2026-12-23, mappa H3-1 approvata]`
 - **Incendi 🔥** ai lati delle scale interne, fuori dalla loro strada: AB-AE e AO-AR, righe 21-22: 1d6 fuoco/round, fumo (occultamento 20% entro 3 m)
 - **Macerie 🪨** sulle tracce del muro del 372: terreno difficile, copertura +4 CA
 
 ### 🎯 EVACUAZIONE TIMELINE:
 - **90 nani ÷ 5/round = 18 round** minimi alla bocca del tunnel
-- **Orchi:** testa della colonna sulla rampa al round 0, pianerottolo al **round 2** (12 quadretti a 6 per round con doppio movimento), **porta cade al round 4**, poi entrano dal varco gli ~80 di testa e, dietro, i 120 in coda
+- **Orchi:** testa della colonna sulla rampa al round 0, pianerottolo al **round 2** (12 quadretti a 6 per round con doppio movimento), **porta cade al round 4**, poi entrano dal varco gli ~80 di testa e, dietro, gli ~80 in coda
+- **Orchi dalle torrette:** ogni lato cede per conto suo. Torretta vuota, **round 14**; con 1 balestriere, 1d6+14; con 2, 1d8+17, di solito il **22** (il 27 se gli orchi non sono in furia). I round si contano dall'inizio della scena, e l'ultimo della colonna entra al 19 o al 20: con due balestrieri per parte almeno una torretta cede prima 38 volte su 100 al 19, 58 al 20. Il dado è una proposta (`ARC08-DEF-2` Scena 7, «Le torrette»)
 - **Servono ~15 round di ritardo** mentre l'evacuazione prosegue
 - **Ruoli:** Borin tiene il chokepoint del tunnel · Dara cecchina i capi dalla base della statua · Harbek *barriera di lame* per chiudere una via e tiene vivo il Re · Nala *Polvere Luccicante* e instrada la colonna · Dana *muro di pietra* su una via, a richiesta di un pregen
 
@@ -182,22 +189,25 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
 | Statua-meccanismo 🗿 | AJ-AK/05-06 | For CD 20 o Storia CD 15 per spingerla → rivela il tunnel |
-| Tunnel segreto ❔ | AI04 | 5 nani/round in fila indiana; scende al Cuore |
+| Tunnel segreto ❔ | AJ04 | 5 nani/round in fila indiana; scende al Cuore |
 | Porta Interna 🚪 | AI-AL/24-25 | chiusa fino al round 4 (90 pf); poi varco da 6 m |
 | Muro della Porta Interna e camminamento | G-BN / 24-25 | alto 10,5 m; camminamento di 3 m in cima (2 quadretti): da lì si tira sulle due rampe fino al round 4 |
 | Salita al camminamento 🪜 | Z-AH e AM-AU / 23 | rampa di 9 quadretti (13,5 m) lungo la faccia nord del muro per salire 10,5 m, circa 38°: scala graduale, velocità piena (SRD, Stairs); sale verso la porta, con il pianerottolo del camminamento sopra AH e AM |
 | Scale interne del muro 🪜 | Z-AH e AM-AU / 23 | sul lato nord del muro, ai due lati della porta: portano sul camminamento |
+| Torrette | D26-F28 e BO26-BQ28 | 4,5 × 4,5 m, chiocciola di 18,5 m larga 1,5 m, un orco per volta: 6 round a salire e 3 a scendere col doppio movimento. Porta bassa (E28, BP28) e porta alta (E26, BP26) di **legno rinforzato di ferro**, sbarrate da dentro: durezza 5, 20 pf (SRD, porta di legno forte) `[CANONE — DM 2026-12-23, card «porte delle torrette»]`. Davanti alla bassa il camminamento è tagliato (riga 29) e il ponticello è tolto: gli orchi ci posano una tavola, 1 round |
 | Fianchi ⛰ 🪨 | A-C e BS-BT / 12-36 | rocce e ghiaione come nella 2A; fuori dalla cinta non si sale |
 | Nucleo del 372 🪨 | Y-AV / 04-23 | nel nucleo restano il muro nord e le tracce degli altri (macerie, terreno difficile) |
 | Bastioni nord B1, B2 🔳 | A-F e BO-BT / 04-11 | +120 m, 20 m sopra il cortile; una balista ciascuno (🎯 B10 e BS10, come nella 2A); B2 è la torre di espansione del 1372 (la torre nord del 372 è inglobata nel muro nord del nucleo, AQ04); i balestrieri rimasti coprono la ritirata e scendono per ultimi |
-| Scale dei bastioni nord 🪜 | F09 e BO09 | l'imbocco di una scala chiusa nella roccia, circa 36 m di gradini per 20 m di quota: un nano sale o scende in **6 round**, **3** col doppio movimento (niente corsa); dentro non si è sotto tiro `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]` |
+| Scale dei bastioni nord 🪜 | E10 e BP10, porticine di ferro in E11 e BP11, sbarrate da dentro | l'imbocco di una scala chiusa nella roccia, circa 36 m di gradini per 20 m di quota: un nano sale o scende in **6 round**, **3** col doppio movimento (niente corsa); dentro non si è sotto tiro `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]` |
 | Scale della scarpa 🪜 | O-AH e AM-BF / 26-27 | 3 m di larghezza; **gradini rotti dall'assedio, terreno difficile: metà velocità** nei due sensi (3 quadretti con un movimento, 6 con doppio movimento; niente corsa); chi cade dal lato aperto fa un volo fino a 20 m (1d6 ogni 3 m di caduta, SRD: fino a 6d6 dal punto più alto) |
 | Scarpa 🏰 | P-BE / 28 | parete di 20 m: si scala solo con corde (Scalare CD 25) |
 | Pozze d'acido 💀 | Q10, AM14, Y19, BA17 | 1d6 acido/round; evaporano in ~10 min |
+| Strisciata d'acido | BA17-BR23, 30 × 1,5 m | 1d6 acido/round a chi la attraversa; evapora in ~10 min; taglia il camminamento fra la torretta est e la porticina BP11, e lì la merlatura est non dà più copertura |
 | Incendi 🔥 | AB-AE e AO-AR / 21-22 | 1d6 fuoco/round; fumo: occultamento 20% entro 3 m |
 
 ### ⚔️ TATTICHE (l'orda che ha sfondato)
-- **Due scale, un solo pianerottolo, una porta chiusa:** le due colonne salgono dai lati della scarpa e si fermano sul pianerottolo; la Porta Interna regge fino al round 4. Nessun fronte laterale: la pressione arriva solo dalla porta.
+- **Due scale, un solo pianerottolo, una porta chiusa:** le due colonne salgono dai lati della scarpa e si fermano sul pianerottolo; la Porta Interna regge fino al round 4. Fino a quando le torrette tengono, la pressione arriva solo dalla porta.
+- **I due lati:** gli orchi delle rampe abbattono la porta bassa e salgono la chiocciola uno per volta. Se passano, corrono sul camminamento e scendono dalla scala interna di quel lato (Z23-AH23 o AM23-AU23): da quel round il lato è una via in più, che un pregen può tenere o chiudere come le altre (proposta, `ARC08-DEF-2` Scena 7, «Un lato caduto è una via in più»).
 - **Le tre vie della Scena 7:** fino al round 4 la scala ovest e la scala est si tengono dal camminamento, sul tratto sopra ciascuna rampa, e l'arco sud davanti alla porta; dal round 4 le tre vie arrivano tutte al varco, e una via tenuta toglie il suo afflusso `[INFERRED — domanda al DM: quanto costa una via vuota prima del round 4, a porta chiusa?; base: ARC08-DEF-2 Scena 7, una via vuota 1d4 nani a round]`.
 - **Dal camminamento (fino al round 4):** i nani in cima al muro della Porta Interna tirano giù sulle due rampe, da 10,5 m (in cima alla scala) fino a 30 m (ai piedi). Il tiro è sulle colonne ferme sulla rampa: ogni round in cui la testa resta bloccata sulla rampa è un round guadagnato.
 - **Dal round 4 (il varco):** l'arco sud si tiene davanti al varco e l'orda entra dal varco a un solo fronte.
@@ -210,12 +220,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto |
 |---|---|---|---|
 | A — Statua chiusa | — | tunnel non ancora aperto | l'anello regge, ma nessuno evacua |
-| B — Tunnel aperto | statua spinta (For 20 / Storia 15) | apertura AI04 attiva | evacuazione a 5/round |
+| B — Tunnel aperto | statua spinta (For 20 / Storia 15) | apertura AJ04 attiva | evacuazione a 5/round |
 | C — Assedio del pianerottolo | round 1-3 | colonne sulla rampa; dal round 2 gli orchi sul pianerottolo battono sulla porta | il camminamento tira giù sulle rampe (fino al round 4) |
 | D — Varco | round 4 | la Porta Interna cade: 🚪 diventa varco (AI-AL/24-25); comincia il flusso, prima gli ~80 di testa, poi la coda | l'arco sud tiene il varco; una via chiusa con il *muro di pietra* di Dana o la *barriera di lame* di Harbek, a scelta del pregen |
-| E — Esito | round ~18 | gli orchi sfondano la porta dell'atrio (AL-AO04) e prendono la cittadella vuota | ✅ tutti 90 (Re salvo) · ⚠ 80-89 (10 sacrificati) · ❌ <80 (rischio TPK, campagna a rischio) |
+| D′ — Un lato cede | round 14 se la torretta è vuota, di solito il 22 con due balestrieri | gli orchi escono sul camminamento (riga 24) e scendono in Z19 o in AU19 | una via in più da quel lato |
+| E — Esito | round ~18 della colonna | gli orchi sfondano la porta dell'atrio (AL-AO04) e prendono la cittadella vuota | ✅ tutti 90 (Re salvo) · ⚠ 80-89 (10 sacrificati) · ❌ <80 (rischio TPK, campagna a rischio) |
 
-> Esiti aperti (D13): quanti nani si salvano dipende dai dadi e da quanto si rallentano le due scale, non da un copione.
+> Esiti aperti (D13): quanti nani si salvano dipende dai dadi e da quanto si rallentano le due scale e le due torrette, non da un copione.
 
 ## MAPPA 3Y REVISED: IL PONTE SOSPESO - ULTRA CHIARA
 **SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map02_mappa-3y-revised-il-ponte-sospeso-retroguardia.svg` (rigenerare dopo ogni modifica)

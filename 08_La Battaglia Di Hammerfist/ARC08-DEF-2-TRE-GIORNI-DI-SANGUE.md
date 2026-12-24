@@ -2818,7 +2818,7 @@ una via da tenere, o resta col Re.
 
 | Fase | Cosa arriva | Le vie da tenere |
 |---|---|---|
-| **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dal round 4, ~120 dalla Porta Interna | la scala est, la scala ovest, l'arco sud della Porta Interna |
+| **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dal round 4, anche gli ~80 della coda dalla Porta Interna; ~20 per lato contro le torrette | la scala est, la scala ovest, l'arco sud della Porta Interna |
 | **2** (round 7-12) | gli stessi, di più | le stesse tre |
 | **3** (round 13-18) | tutti, contro la bocca del tunnel | il chokepoint (AI05 sulla H3-1), più un lato per ogni torretta caduta (sotto); gli altri dentro con la colonna |
 
@@ -2894,7 +2894,7 @@ attraversa la tettoia e rompe la merlatura della cinta est (BR23). Chi la
 attraversa prende **1d6** a round; evapora in una decina di minuti. Taglia il
 camminamento fra la torretta est e la porticina BP11: di lì, verso il
 bastione, si passa solo nell'acido
-`[INFERRED — La strisciata è del soffio a linea di Fauci, e vale come le pozze della H3-1?; base: la mappa approvata il 2026-12-23, dove è segnata «proposta»]`.
+`[CANONE — DM 2026-12-23, mappa H3-1 approvata]`.
 
 **Gli esiti** (MAPPA H3-1, stato E): tutti e 90 salvi (Re salvo); 80-89 (dieci
 lasciati alla retroguardia); meno di 80, e il rischio che la colonna si
@@ -2902,7 +2902,7 @@ spezzi. Si scrivono nel Registro (`ARC08-03`) e passano alla 3A
 `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
 
 **Il Re, sulla barella**, porta ancora l'armatura: l'acido gli toglie 2d6 a
-round, e chi gli sta accanto (Harbek in AG10, o Dana) lo tiene sopra lo zero
+round, e chi gli sta accanto (Harbek in AK10, o Dana) lo tiene sopra lo zero
 con le cure (Scena 6, «Il conto del Re»). È cosciente: parla poco, dà ordini
 se glieli chiedono, non si alza. Nel tunnel, appena la statua è chiusa, gli
 slacciano l'armatura (1d4+1 minuti, mentre la colonna cammina): l'acido si
@@ -3524,7 +3524,7 @@ ricopiano:
   (MAPPA 3); **MAPPA 2** (lo schieramento dei 300) e **MAPPA 4** (gli stati
   dei danni); **MAPPA 2B-CORRETTA** (40 × 26 a 1,5 m, il soffio): tutte in
   `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`;
-- **MAPPA H3-1** (72 × 36 a 1,5 m, la ritirata) e **MAPPA 3Z** (33 × 33 a
+- **MAPPA H3-1** (72 × 40 a 1,5 m, la ritirata) e **MAPPA 3Z** (33 × 33 a
   1,5 m, l'incrocio): in `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`;
 
 con gli SVG in `Mappe/rendered/`.
