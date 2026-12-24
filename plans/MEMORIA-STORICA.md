@@ -7499,3 +7499,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** nessuno stato di partita su main: quello resta sul ramo di gruppo.
 - **Misura:** box read-aloud 609 → 611, residui 22 → 24.
 - **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2) aspetta il sì del DM; se il salto sia già stato giocato.
+
+### MS-0605 · 2026-12-24 · R-267: la lettura a freddo delle serate 1 e 2 su main
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 serate lettura-a-freddo mappa-2b cavaliere critico lancia orda el apparato
+- **Origine:** lettura a freddo delle serate 1 e 2 dopo la #975, chiesta dal coordinatore.
+- **Testo:** la sezione 2B contraddiceva la Scena 6 (cono, prova di Borin, Dara, Harbek, Nala, quote); il critico 5d8+110 non era scomposto (lancia ×3 e carica ×3 fanno ×5); «sette contro uno» contro 900 nemici e 300 nani.
+- **Decisioni:** «tre contro uno» e EL 16,5 tenuto sono scelte del coordinatore, reversibili, da dire a Jfs. Il Re a 8 pf (22/10) e il sergente Avanzato (25/11) erano già decisi.
+- **Misura:** validate_modules 0 errori; apparati rigenerati.
+- **Questioni aperte:** celle del cono nella griglia 2B; `ARC08-15` da separare dalla pagina DM.
