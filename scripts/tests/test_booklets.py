@@ -723,6 +723,39 @@ class TestGrigliaLargaNonSuperata(unittest.TestCase):
         self.assertEqual(int(dopo), 2)
 
 
+class TestSeguitoDelleEtichette(unittest.TestCase):
+    def test_un_sotto_elenco_o_una_riga_a_colonne_resta_griglia(self):
+        for coda in ("  - due\n", "         a      b      c\n"):
+            typ = md_to_typ("### X\n\n```\nFATTO    uno CD 12\n" + coda + "```\n")
+            self.assertNotIn("#etichette(", typ, coda)
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestPavimentoDellaGriglia(unittest.TestCase):
+    """R-056: 7 pt è il pavimento; si scende solo se a 7 pt andrebbe a capo."""
+
+    def _altezza(self, celle: int) -> float:
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4")\n'
+                '#let segno(n) = context [#metadata(here().position().y.pt()) #label(n)]\n'
+                f'#segno("a")\n#griglia("{"m" * celle}\\n{"m" * celle}")\n#segno("b")\n',
+                encoding="utf-8")
+            return float(typst_motore.valuta(
+                typ, "query(<b>).first().value - query(<a>).first().value",
+                root=REPO, font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages"))
+
+    def test_fra_61_celle_e_la_pagina_si_stampa_a_7_punti(self):
+        self.assertGreater(self._altezza(100), self._altezza(200))
+
+    def test_una_griglia_troppo_larga_non_va_a_capo(self):
+        # due righe restano due: l'altezza è quella delle righe piccole
+        self.assertLess(self._altezza(160), self._altezza(100))
+
+
 class TestSchemaAsciiStampato(unittest.TestCase):
     def test_schema_a_riquadri_fuori_dall_apparato_viene_fermato(self):
         import validate_booklets as V

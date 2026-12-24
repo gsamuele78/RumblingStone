@@ -496,10 +496,14 @@ _NON_TESTO = ("#page", "#griglia", "#etichette", "#figura", "#tabella", "#statbl
 _ETICHETTA = re.compile(r"^(FATTO|LETTURA|NOME|PORTE)\s{2,}(\S.*)$")
 
 
+# il seguito di una voce sta sotto il testo, non è un elenco né una riga a colonne
+_SEGUITO = re.compile(r"^ {7,}(?![-*•·] )(?:(?!\S {3,}\S).)+$")
+
+
 def e_etichette(blocco: list[str]) -> bool:
     righe = [r for r in blocco if r.strip()]
     return bool(righe) and bool(_ETICHETTA.match(righe[0])) and all(
-        _ETICHETTA.match(r) or r.startswith("  ") for r in righe)
+        _ETICHETTA.match(r) or _SEGUITO.match(r) for r in righe)
 
 
 def etichette_typ(blocco: list[str]) -> str:
@@ -524,7 +528,7 @@ def etichette_typ(blocco: list[str]) -> str:
 
 
 # Uno schema o un comando più largo della colonna non è una mappa: scende di
-# corpo fino a 5,5 pt dentro la colonna, e sotto quel corpo (78 celle) scavalca
+# corpo fino a 7 pt dentro la colonna, e sotto quel corpo (61 celle) scavalca
 # le due colonne come una tabella larga. Una pagina A4 per una riga di `bash`
 # lascerebbe mezza colonna vuota.
 # R-056: a 7 pt la colonna tiene 48 * 9 / 7 = 61 celle.
