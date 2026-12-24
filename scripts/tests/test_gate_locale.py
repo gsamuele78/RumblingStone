@@ -54,7 +54,9 @@ class TestPassi(unittest.TestCase):
     def test_la_condizione_sulla_pr_vale_anche_qui_col_ramo_base(self):
         p = self.passi["La disciplina dei piani"]
         self.assertIsNone(p["salta"])
-        self.assertIn('--base "origin/mio-ramo"', p["run"])
+        # il ramo arriva da variabile: il testo che bash esegue non lo contiene mai
+        self.assertIn('--base "origin/${GITHUB_BASE_REF}"', p["run"])
+        self.assertEqual(p["env"], {"GITHUB_BASE_REF": "mio-ramo"})
 
     def test_altre_condizioni_e_altre_espressioni_si_saltano(self):
         self.assertIn("condizione", self.passi["Solo sui push"]["salta"])

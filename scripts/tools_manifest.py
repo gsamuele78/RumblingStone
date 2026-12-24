@@ -308,6 +308,12 @@ def mcp_eseguibile(t: dict, root: Path | None = None) -> bool:
     return ((root or REPO) / t["path"]).is_file()
 
 
+def args_mcp(t: dict) -> list[dict]:
+    """Gli argomenti che il server espone: un flag in `mcp_vietati` non compare nemmeno nello schema."""
+    vietati = set(t.get("side_effects", {}).get("mcp_vietati", []))
+    return [a for a in t.get("args", []) if not (a["name"].startswith("-") and a["name"].split("/")[0] in vietati)]
+
+
 def mcp_nome(chiave: str) -> str:
     """Il nome MCP di un tool: `^[A-Za-z0-9_]{1,64}$`. Una regola, per tutti (R-315).
 
@@ -348,7 +354,7 @@ def emit_mcp(manifest: dict) -> str:
         if not mcp_eseguibile(t):
             continue
         props, required = {}, []
-        for a in t.get("args", []):
+        for a in args_mcp(t):
             key = mcp_key(a["name"])
             schema = {"type": _TMAP.get(a["type"], "string"), "description": a["desc"]}
             if a.get("choices"):
@@ -403,10 +409,12 @@ def emit_markdown(manifest: dict) -> str:
              "**Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), "
              "[ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): "
              "`python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso "
-             "da questo stesso manifest. È **read-only per difetto**: i tool "
-             "marcati «Canone» qui sotto sono elencati ma non partono senza "
-             "`--allow-write`, perché il canone si scrive su un branch di gruppo "
-             "con l'occhio del DM sopra (ADR-0007). Le voci esposte sono "
+             "da questo stesso manifest. È **read-only per difetto**: senza "
+             "`--allow-write` parte solo ciò che elenca "
+             "[`sola_lettura.toml`](../../scripts/sola_lettura.toml) "
+             "([ADR-0200](../../plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md)); "
+             "il canone si scrive su un branch di gruppo con l'occhio del DM "
+             "sopra (ADR-0007). Le voci esposte sono "
              f"{sum(1 for x in manifest['tools'] if mcp_eseguibile(x))}: le "
              "cartelle di `converters/` non sono programmi e non compaiono.", ""]
     by_cat: dict[str, list] = {}

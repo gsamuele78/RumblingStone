@@ -7309,3 +7309,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** 12 attacchi speciali, perché nel Core anche Throw Splash Weapon, Mounted Combat e Two-Weapon Fighting stanno sotto Special Attacks. `modificatori` tiene solo i numeri generali dell'attacco: quelli legati a un caso (Bull Rush oltre la prima creatura, Grapple per Tie Up e Move, il +1 di BAB di Charge) sono esclusi. «does not provoke» non conta come provoca.
 - **Misura:** `dm.py regola tabelle-gioco --sistema pf1e` da 24 a 42 voci. `--check` esce 0.
 - **Questioni aperte:** il tipo d'azione resta vuoto dove il primo capoverso non lo dice (Disarm, Sunder, Trip, Throw Splash Weapon, Mounted Combat, Two-Weapon Fighting); durate, bersagli e tempi di lancio sono sole etichette. La verifica separata aveva trovato 5 difetti, corretti prima del commit.
+
+### MS-0591 · 2026-12-24 · R-356: in sola lettura il server dei tool nega tutto, salvo gli ammessi
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0200, ADR-0030, ADR-0148
+- **Nodo:** R-356
+- **Temi:** sicurezza server MCP API sola lettura lista degli ammessi default deny processi percorsi
+- **Origine:** revisioni a freddo del server dei tool dal ramo del nodo.
+- **Testo:** `scripts/sola_lettura.toml` è la sola fonte di ciò che parte senza `--allow-write`; `scripts/tests/test_sola_lettura_ammessi.py` lancia ogni voce su una copia del repo con un gancio di audit. Timeout e segnali fermano l'albero dei processi.
+- **Decisioni:** tutto negato salvo gli ammessi, al posto delle esclusioni caso per caso: cinque revisioni, ognuna con un varco nuovo. Sette tool non sono più esposti (cambiano la macchina, installano o non terminano).
+- **Misura:** tool che partono senza il permesso 163 su 184 → 75 su 177 (39 con tutti gli argomenti). La prova sulle voci dura 204 s su 4 core.
+- **Questioni aperte:** la prova non vede processi non Python fuori dalle cartelle fotografate, rami non percorsi e combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; in CI una libreria mancante lascia il percorso non provato; `taskkill` non provato su Windows; `ciclo_prosa` è fuori dagli ammessi (prendeva il sottocomando da un file); le schermate «materiali» e «mappa» dell'interfaccia chiedono `--allow-write`; i tool negati di uso comune (mappe, booklet, `state_sync`) si riammettono con la prova.

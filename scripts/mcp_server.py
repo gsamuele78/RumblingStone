@@ -10,7 +10,7 @@ prova a usarlo.
 Il progetto per esteso — obiettivi, non obiettivi, modello di sicurezza,
 tassonomia degli errori — sta in `plans/SPEC-SERVER-MCP.md`. Qui la sostanza:
 
-    Questo processo esegue 48 programmi per conto di un agente.
+    Questo processo esegue i programmi del manifest per conto di un agente.
     E' una superficie d'esecuzione, e va trattata come tale.
 
 Le sei difese, che nel codice qui sotto si chiamano per nome:
@@ -20,15 +20,18 @@ Le sei difese, che nel codice qui sotto si chiamano per nome:
     S-2  niente shell     — argv come lista, shell=False, mai interpolazione
     S-3  schema           — tipo, enum, nessuna chiave sconosciuta; prima di partire
     S-4  percorsi         — ogni `path` risolto e confinato sotto la radice del repo
-    S-5  read-only        — chi scrive canone o committa e' ELENCATO ma non parte
-                            senza --allow-write (ADR-0007: il canone si scrive su
-                            un branch di gruppo, con l'occhio del DM sopra)
+    S-5  sola lettura     — senza --allow-write e' NEGATO tutto cio' che
+                            `scripts/sola_lettura.toml` non elenca, tool per tool e
+                            argomento per argomento (ADR-0200); il resto e' ELENCATO
+                            ma non parte, e il rifiuto dice come accendere il permesso
+                            (ADR-0007: il canone si scrive su un branch di gruppo,
+                            con l'occhio del DM sopra)
     S-6  tempo e taglia   — timeout 120 s, output al massimo 256 KiB
 
 Uso:
 
     python3 scripts/mcp_server.py                 # read-only (difetto)
-    python3 scripts/mcp_server.py --allow-write   # abilita i 5 che scrivono canone
+    python3 scripts/mcp_server.py --allow-write   # lascia partire tutto, per la sessione
     python3 scripts/mcp_server.py --verbose       # diagnostica su stderr
     python3 scripts/mcp_server.py --self-check    # non parla il protocollo: verifica e basta
 
@@ -63,7 +66,7 @@ PARSE, RICHIESTA, METODO, PARAMETRI, INTERNO = -32700, -32600, -32601, -32602, -
 # --------------------------------------------------------------------------
 from dmcore.esecutore import (  # noqa: E402,F401  (ri-esportati: chi importava da qui non cambia)
     MANIFEST, ROOT, TETTO_OUTPUT, TIMEOUT, Rifiuto, _path_sicuro, _scrive, _tronca,
-    _valida, a_mcp, carica, controlla, costruisci, descrittore, esegui,
+    _valida, a_mcp, carica, controlla, costruisci, descrittore, esegui, ferma_ai_segnali, istruzioni, visibile,
 )
 from dmcore.interfacce import catalogo_mcp, registro_di_catalogo  # noqa: E402
 
@@ -86,16 +89,11 @@ class Server:
         return {"protocolVersion": PROTOCOLLO,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {"name": NOME, "version": VERSIONE},
-                "instructions": (
-                    "I tool di RumblingStone, dal manifest di ADR-0012. "
-                    "Girano dalla radice del repo. Chi scrive contenuto o fa "
-                    "commit è marcato e " +
-                    ("è abilitato (--allow-write)." if self.scrittura else
-                     "NON parte: il server è read-only."))}
+                "instructions": istruzioni(self.scrittura)}
 
     def tools_list(self, _p: dict) -> dict:
         # il catalogo nasce dal registro (R-315): nessun descrittore scritto a mano qui
-        return {"tools": catalogo_mcp(registro_di_catalogo(self.catalogo))}
+        return {"tools": catalogo_mcp(registro_di_catalogo(visibile(self.catalogo, self.scrittura)))}
 
     def tools_call(self, p: dict) -> dict:
         nome = p.get("name")
@@ -182,7 +180,8 @@ def main(argv: list[str] | None = None) -> int:
         for n, t in catalogo.items():
             d = descrittore(n, t)
             assert d["inputSchema"]["type"] == "object", n
-            assert d["annotations"]["readOnlyHint"] is not _scrive(t), n
+            assert not (d["annotations"]["readOnlyHint"] and (
+                _scrive(t) or t["side_effects"].get("mcp_scrittura") or t["side_effects"].get("mcp_a_secco"))), n
             arg = {}
             for a in t.get("args", []):
                 if not a.get("required"):
@@ -198,6 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {len(catalogo) - guasti}/{len(catalogo)} costruiscono una riga "
               f"di comando valida e senza metacaratteri")
         return 1 if guasti else 0
+    ferma_ai_segnali()
     return Server(catalogo, a.allow_write, a.verbose, a.timeout).gira()
 
 

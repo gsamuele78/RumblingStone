@@ -55,11 +55,22 @@ def _finto(cartella: Path) -> dict:
             "side_effects": {"writes_canon": False, "git_commit": False}, "exit_codes": {"0": "ok"}}
 
 
+def _ammetti(cls, catalogo: dict) -> None:
+    """I tool finti fra gli ammessi, con tutti i loro argomenti: senza, la sola lettura li nega."""
+    voci = {n: {"argomenti": [a["name"].lstrip("-") for a in t["args"] if not a.get("choices")],
+                "scelte": {a["name"].lstrip("-"): "*" for a in t["args"] if a.get("choices")}}
+            for n, t in catalogo.items()}
+    finti = mock.patch.object(esecutore, "ammessi", lambda vera=esecutore.ammessi(): {**vera, **voci})
+    finti.start()
+    cls.addClassCleanup(finti.stop)
+
+
 class Base(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
         cat = {"tool_finto": _finto(Path(cls._tmp.name))}
+        _ammetti(cls, cat)
         cls.api = api_rotte.crea_server(cat, False, TOKEN, 0)
         threading.Thread(target=cls.api.serve_forever, daemon=True).start()
         cls.ui = Interfaccia(client.Client(f"http://127.0.0.1:{cls.api.server_address[1]}", TOKEN))
@@ -105,6 +116,7 @@ class TestMotore(unittest.TestCase):
         cls._tmp = tempfile.TemporaryDirectory()
         d = Path(cls._tmp.name)
         cat = {"regole": _finto_motore(d, "regole", cls.MOTORI), "grafica": _finto_motore(d, "grafica", None)}
+        _ammetti(cls, cat)
         cls.api = api_rotte.crea_server(cat, False, TOKEN, 0)
         threading.Thread(target=cls.api.serve_forever, daemon=True).start()
         cls.ui = Interfaccia(client.Client(f"http://127.0.0.1:{cls.api.server_address[1]}", TOKEN))

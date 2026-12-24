@@ -115,7 +115,9 @@ class Gestore(BaseHTTPRequestHandler):
         if sc.slug == "chiusura":
             if self.server.sola_lettura:
                 return self._pagina(200, sc.titolo, pagine.errore(
-                    "La chiusura scrive canone: avvia l'API con --allow-write e riavvia l'interfaccia."))
+                    "La chiusura scrive canone. Riavvia l'API con «python3 scripts/dm.py api --allow-write» "
+                    "e poi l'interfaccia con «python3 -m interfacce.locale». Il permesso vale per tutta "
+                    "la sessione dell'API e per tutti i tool."))
             return self._pagina(200, sc.titolo, schermate.chiusura(self._domande()))
         catalogo = {t["name"]: t for t in self.server.client.tool()}
         testa = ""

@@ -3,15 +3,22 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import subprocess
 import sys
+import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "tests"))
 
+import api_rotte  # noqa: E402
+import mcp_server  # noqa: E402
 from dmcore import esecutore as e  # noqa: E402
 import cattura_uscite_tool as cattura  # noqa: E402
 
@@ -147,6 +154,135 @@ class TestAnnotazioniDiScrittura(unittest.TestCase):
                 self.assertEqual(e.chiama(CATALOGO, nome, {})["errore"], "rifiuto")
                 self.assertIs(e.descrittore(nome, CATALOGO[nome])["annotations"]["readOnlyHint"], False)
 
+
+class TestCosaNonEsceDalServer(unittest.TestCase):
+    """Un processo che non finisce, o che installa, non parte da un client: nemmeno in scrittura."""
+
+    MAI = ("avvia_languagetool", "mcp_server", "mcp_server_sdk")
+
+    def test_server_e_scarichi_non_sono_nel_catalogo(self):
+        for nome in self.MAI:
+            with self.subTest(nome):
+                self.assertNotIn(nome, CATALOGO)
+
+    def test_rifiutati_da_mcp_anche_con_la_scrittura_abilitata(self):
+        server = mcp_server.Server(CATALOGO, scrittura=True)
+        for nome in self.MAI:
+            with self.subTest(nome), self.assertRaises(e.Rifiuto):
+                server.tools_call({"name": nome, "arguments": {}})
+
+    def test_installare_il_bundle_non_parte_da_un_client(self):
+        with self.assertRaises(e.Rifiuto) as ctx:
+            e.controlla(CATALOGO, "bundle_offline", {"azione": "installa"}, scrittura=True)
+        self.assertIn("dalla shell", str(ctx.exception))
+        e.controlla(CATALOGO, "bundle_offline", {"azione": "elenco"}, scrittura=True)
+
+
+def _vivo(pid: int) -> bool:
+    """Vivo davvero: uno zombie ha finito, aspetta solo chi lo raccolga."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    stato = Path(f"/proc/{pid}/stat")
+    try:
+        return stato.read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    except OSError:
+        return not Path("/proc").is_dir()
+
+
+def _aspetta(condizione, secondi: float = 10) -> bool:
+    fine = time.monotonic() + secondi
+    while not condizione():
+        if time.monotonic() > fine:
+            return False
+        time.sleep(0.02)
+    return True
+
+
+@unittest.skipIf(os.name != "posix", "i gruppi di processi sono POSIX; su Windows si usa taskkill /T")
+class TestNipoti(unittest.TestCase):
+    """S-6: «è stato fermato» vale anche per i processi che il tool ha lanciato."""
+
+    #: il figlio lancia un nipote che dorme, ne scrive il pid e poi (forse) lo aspetta
+    FIGLIO = ("import subprocess, sys, pathlib\n"
+              "n = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])\n"
+              "pathlib.Path(sys.argv[1]).write_text(str(n.pid))\n")
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.file = Path(tmp.name) / "pid"
+        self.addCleanup(self._pulisci)
+
+    def _pulisci(self):
+        if self.file.is_file() and self.file.read_text() and _vivo(int(self.file.read_text())):
+            os.kill(int(self.file.read_text()), signal.SIGKILL)
+
+    def _argv(self, coda: str) -> list[str]:
+        return [sys.executable, "-c", self.FIGLIO + coda, str(self.file)]
+
+    def _nipote_morto(self) -> None:
+        pid = int(self.file.read_text())
+        self.assertTrue(_aspetta(lambda: not _vivo(pid)), f"il nipote {pid} è ancora vivo")
+
+    def test_il_timeout_ferma_anche_il_nipote(self):
+        b = e.esegui({"id": "finto"}, self._argv("n.wait()"), timeout=2)
+        self.assertEqual((b["errore"], b["codice"], b["timeout_s"]), ("timeout", None, 2))
+        self.assertIn("è stato fermato", b["messaggio"])
+        self._nipote_morto()
+
+    def test_il_timeout_ferma_il_nipote_anche_se_il_figlio_e_gia_uscito(self):
+        # il nipote tiene aperta la pipe: l'esecutore aspetta, e scade
+        b = e.esegui({"id": "finto"}, self._argv(""), timeout=2)
+        self.assertEqual(b["errore"], "timeout")
+        self._nipote_morto()
+
+    def test_ctrl_c_ferma_figlio_e_nipote_e_risale(self):
+        chiamante = ("import sys; sys.path.insert(0, sys.argv[1])\n"
+                     "from dmcore import esecutore as e\n"
+                     "try:\n    e.esegui({'id': 'finto'}, sys.argv[2:], timeout=60)\n"
+                     "except KeyboardInterrupt:\n    sys.exit(42)\n")
+        p = subprocess.Popen([sys.executable, "-c", chiamante, str(ROOT / "scripts"),
+                              *self._argv("n.wait()")], start_new_session=True)
+        self.addCleanup(p.kill)
+        self.assertTrue(_aspetta(lambda: self.file.is_file() and self.file.read_text()))
+        os.killpg(p.pid, signal.SIGINT)          # quello che fa il terminale al Ctrl+C
+        self.assertEqual(p.wait(timeout=20), 42)
+        self._nipote_morto()
+
+    def test_chiudere_l_api_ferma_i_lavori_in_corso(self):
+        # i lavori girano in un thread: il Ctrl+C lì non arriva
+        server = api_rotte.crea_server({}, False, "token-di-prova-lungo", 0)
+        server.lavori.avvia({"id": "finto"}, self._argv("n.wait()"), 60)
+        self.assertTrue(_aspetta(lambda: self.file.is_file() and self.file.read_text()))
+        server.server_close()
+        self._nipote_morto()
+
+    def test_il_ctrl_c_ferma_i_tool_dei_thread_e_passa_al_gestore_di_prima(self):
+        visti: list[int] = []
+        prima = signal.signal(signal.SIGINT, lambda n, _f: visti.append(n))
+        self.addCleanup(signal.signal, signal.SIGINT, prima)
+        e.ferma_ai_segnali(signal.SIGINT)
+        esito: list[dict] = []
+        filo = threading.Thread(target=lambda: esito.append(
+            e.esegui({"id": "finto"}, self._argv("n.wait()"), timeout=60)))
+        filo.start()
+        self.assertTrue(_aspetta(lambda: self.file.is_file() and self.file.read_text()))
+        signal.raise_signal(signal.SIGINT)
+        filo.join(20)
+        self.assertEqual(visti, [signal.SIGINT])
+        self.assertFalse(filo.is_alive())
+        self._nipote_morto()
+
+
+class TestSenzaKillpg(unittest.TestCase):
+    def test_su_windows_l_albero_si_ferma_con_taskkill(self):
+        p = mock.Mock(pid=4321)
+        with mock.patch.object(e, "_GRUPPI", False), mock.patch.object(e.subprocess, "run") as run:
+            e._segnala_albero(p)
+        self.assertEqual(run.call_args.args[0], ["taskkill", "/T", "/F", "/PID", "4321"])
+        p.kill.assert_called_once_with()
 
 if __name__ == "__main__":
     unittest.main()
