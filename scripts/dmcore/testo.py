@@ -34,7 +34,9 @@ import argparse
 import os
 from pathlib import Path, PurePosixPath
 
+import contextlib
 import re
+import sys
 import unicodedata
 
 __all__ = ["slug", "piega_ascii", "senza_storia", "RIGA_DI_STORIA"]
@@ -805,7 +807,11 @@ def _con_la_pagina(righe: "list[str]", inizio: int, fine: int) -> str:
     return "".join(tenute).rstrip("\n") + "\n"
 
 
-def estrai_sezioni(md: str, voci: "list[str]") -> str:
+#: una figura sola sulla riga, o il salto di pagina che la separa dalla seguente
+_FIGURA_SOLA = re.compile(r"^(?:!\[[^\n]*\]\([^\n]*\)|<!--\s*nuova-pagina\s*-->)[ \t]*\n", re.M)
+
+
+def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> str:
     """Solo le sezioni del master che il volume chiede, nell'ordine chiesto.
 
     Ogni voce è l'inizio del testo di un titolo markdown (senza i `#`, senza
@@ -814,6 +820,13 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
     titoli. Una voce che non trova il suo titolo, o ne trova due, ferma la
     stampa: un capitolo con un pezzo mancante non deve uscire in silenzio.
     `testa:§2` prende solo il testo del titolo fino al primo sottotitolo.
+    `Titolo@2` prende la seconda occorrenza di un titolo che torna uguale.
+    `inserisci:percorso` mette nel punto della lista il file indicato, relativo a
+    `radice` (la cartella del master): una mappa accanto alla scena in cui si gioca
+    (ARC-08, stampa). Un file mancante ferma la stampa.
+    `senza-immagini:Titolo` stampa la sezione senza le sue figure (le mappe
+    già accanto alla scena) e senza i salti pagina che le separavano.
+    `titolo-nudo:HANDOUT 2 —` stampa la sezione senza quella sigla nel titolo.
 
     >>> md = "# M\\n## §1 — A\\nuno\\n### Dett\\nd\\n## §2 — B\\n```\\n# non è un titolo\\n```\\n## §3 — C\\ntre\\n"
     >>> print(estrai_sezioni(md, ["§3", "§1"]), end="")
@@ -855,11 +868,30 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
             titoli.append((i, len(m.group(1)), _normale(m.group(2))))
     pezzi = []
     for voce in voci:
+        if voce.startswith("inserisci:"):
+            if radice is None:
+                raise ValueError(f"inserisci senza cartella di riferimento: {voce!r}")
+            pezzi.append((radice / voce[len("inserisci:"):]).read_text(encoding="utf-8").rstrip("\n") + "\n")
+            continue
+        muta = voce.startswith("senza-immagini:")
+        if muta:
+            voce = voce[len("senza-immagini:"):]
+        nuda = voce.startswith("titolo-nudo:")
+        if nuda:
+            voce = voce[len("titolo-nudo:"):]
         solo_testa = voce.startswith("testa:")
-        v = _normale(voce[len("testa:"):] if solo_testa else voce)
+        testo_voce, occ = voce, None
+        m_occ = re.match(r"^(.*)@(\d+)$", voce)
+        if m_occ:                      # «Titolo@2»: la seconda occorrenza uguale
+            testo_voce, occ = m_occ.group(1), int(m_occ.group(2))
+        v = _normale(testo_voce[len("testa:"):] if solo_testa else testo_voce)
         trovati = [k for k, t in enumerate(titoli) if t[2].startswith(v)]
         if not trovati:
             raise ValueError(f"sezione non trovata: {voce!r}")
+        if occ is not None:
+            if not 1 <= occ <= len(trovati):
+                raise ValueError(f"occorrenza fuori range: {voce!r} ({len(trovati)} titoli)")
+            trovati = [trovati[occ - 1]]
         if len(trovati) > 1:
             raise ValueError(f"sezione ambigua: {voce!r} ({len(trovati)} titoli)")
         k = trovati[0]
@@ -870,6 +902,10 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
         aperti = _blocchi_aperti("".join(righe[:inizio]))
         if aperti:
             pezzo = "".join(f"<!-- {n} -->\n" for n in aperti) + pezzo
+        if muta:
+            pezzo = _FIGURA_SOLA.sub("", pezzo)
+        if nuda:                       # la sigla serve a chi scrive, non a chi legge
+            pezzo = re.sub(r"(?m)^(#{1,6} )" + re.escape(testo_voce.removeprefix("testa:")) + r"[ \t]*", r"\1", pezzo, count=1)
         pezzi.append(_bilancia_marche(pezzo))
     return "\n".join(pezzi)
 
@@ -1015,13 +1051,14 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
     md = f.read_text(encoding="utf-8")
     controlla_blocchi(md, str(f))
     if sezioni:
-        md = estrai_sezioni(md, sezioni)
+        md = estrai_sezioni(md, sezioni, radice=f.parent)
         md = _SENZA_SCHEDA.sub("", md)
         # non in testa al capitolo, che comincia già a pagina nuova
         md = _SCENA_CON_SCHEDA.sub(
             lambda m: m.group(1) if not md[:m.start()].strip() else "<!-- nuova-pagina -->\n\n" + m.group(1), md)
     else:
         md = togli_schede_da_tavolo(_SEGNO_SENZA_SCHEDA.sub("", md))
+    md = togli_note_di_lavoro(md, f.name)
     return togli_etichette_pilastri(traduci_rimandi(guida_capitoli(md, capitoli), f, capitoli))
 
 
@@ -1035,6 +1072,100 @@ _VOCE_PILASTRO = re.compile(rf"^(?:{_PILASTRO}\s+(?:lead|support)(?:\s+qui)?|pil
 _PARENTESI = re.compile(r"[ \t]?(?P<e>)\((?P<d>[^()\n]*)\)")
 #: la stessa parentesi in corsivo o in grassetto: si toglie con i suoi asterischi
 _PARENTESI_ENFASI = re.compile(r"[ \t]?(?P<e>[*_]{1,2})\((?P<d>[^()\n]*)\)(?P=e)")
+
+
+# Le note di lavoro `[INFERRED …]` (R-362): nel sorgente segnano ciò che non è
+# canone, al tavolo sono un buco. La stampa le toglie e dice quante e da dove,
+# così la scelta aperta non si perde. Un livello di parentesi quadre annidate
+# («base: [SRD: Grapple]»); la marca non attraversa una riga vuota.
+_NOTA_APERTA = re.compile(
+    r"[ \t]*\(?`?\[INFERRED\b(?:[^\[\]\n]|\[[^\[\]\n]*\]|\n(?![ \t>]*\n)){0,600}\]`?\)?")
+#: segno che marca il posto di una nota tolta, per pulire solo quelle righe
+_TOLTA = "\x00"
+#: la riga rimasta con il solo segno d'elenco o di citazione. Il numero d'elenco
+#: ha al più due cifre: «1372.» a capo è un anno, non un elenco
+_RIGA_SVUOTATA = re.compile(
+    r"^[ \t]*(?:(?:[-*+]|\d{1,2}\.|>)[ \t]*)?\x00[ \t\x00]*[.,;:]?[ \t]*\n", re.M)
+_NOTE_DETTE: "set[tuple[str, int]]" = set()
+#: titolo del capitolo che chiude il volume del DM
+TITOLO_SCELTE = "Scelte ancora da confermare"
+#: dove finiscono le note tolte mentre si compone un volume (`raccogli_scelte`)
+_RACCOLTA: "list[tuple[str, str]] | None" = None
+
+
+@contextlib.contextmanager
+def raccogli_scelte():
+    """Raccoglie (domanda, scena) delle note tolte dentro il blocco."""
+    global _RACCOLTA
+    prima, _RACCOLTA = _RACCOLTA, []
+    try:
+        yield _RACCOLTA
+    finally:
+        _RACCOLTA = prima
+
+
+def _scelta(m: "re.Match[str]") -> "tuple[str, str]":
+    """La domanda di una nota, senza la base, e il titolo sotto cui sta."""
+    corpo = m.group(0).split("INFERRED", 1)[1].rsplit("]", 1)[0]
+    corpo = re.split(r";\s*base\b", corpo)[0]
+    domanda = " ".join(corpo.replace("`", "").replace("**", "").split()).strip(" —:-")
+    domanda = re.sub(r"^card aperta:\s*", "", domanda)
+    if not domanda:  # marca senza testo: resta la frase che segnava
+        inizio = m.string.rfind("\n", 0, m.start()) + 1
+        domanda = "da confermare: " + m.string[inizio:m.start()].strip(" |>-*")[-90:]
+    titoli = re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", m.string[:m.start()], re.M)
+    scena = titoli[-1] if titoli else ""
+    scena = re.sub(r"<!--.*?-->|[*_`§]|[^\w\s«»'’.,:;()—–-]", "", scena)
+    # la parentesi in coda a un titolo è apparato di regia
+    scena = re.sub(r"\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$", "", " ".join(scena.split()))
+    return domanda[:1].upper() + domanda[1:], scena
+
+
+def appendice_scelte(man: dict, scelte: "list[tuple[str, str]]") -> str:
+    """L'elenco «Scelte ancora da confermare» del solo volume del DM.
+
+    Un volume è del DM se ha almeno un capitolo `tag: dm`; in quelli dei
+    giocatori l'elenco non esiste.
+    """
+    if not scelte or not any(c.get("tag") == "dm" for c in man.get("chapters", [])):
+        return ""
+    righe: "dict[str, list[str]]" = {}
+    for domanda, scena in scelte:
+        scene = righe.setdefault(domanda, [])
+        if scena and scena not in scene:
+            scene.append(scena)
+    voci = [f"- {d}" + (f" (vedi {', '.join(f'«{x}»' for x in s)})" if s else "")
+            for d, s in righe.items()]
+    return ("Sono scelte che il DM non ha ancora confermato: nel testo del volume "
+            "stanno scritte come le altre.\n\n" + "\n".join(voci) + "\n")
+
+
+
+
+def togli_note_di_lavoro(md: str, da: str) -> str:
+    """Il testo senza le note `[INFERRED …]`; su stderr quante e da quale file.
+
+    La marca nuda fra apici inversi resta: è una frase che parla della marca.
+    """
+    n = 0
+
+    def togli(m: "re.Match[str]") -> str:
+        nonlocal n
+        if m.group(0).strip(" \t()") == "`[INFERRED]`":
+            return m.group(0)
+        n += 1
+        if _RACCOLTA is not None:
+            _RACCOLTA.append(_scelta(m))
+        return _TOLTA
+
+    md = _NOTA_APERTA.sub(togli, md)
+    if not n:
+        return md
+    md = _RIGA_SVUOTATA.sub("", md).replace(_TOLTA, "")
+    if (da, n) not in _NOTE_DETTE:
+        _NOTE_DETTE.add((da, n))
+        print(f"  ⚠ {n} note di lavoro [INFERRED] escluse dalla stampa: {da}", file=sys.stderr)
+    return md
 
 
 def togli_etichette_pilastri(md: str) -> str:

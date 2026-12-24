@@ -2288,8 +2288,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il passo è bloccante, entra nel pre-push e il rosso si spiega · `python3 -m pytest -q scripts/tests/test_impronte_sistemi.py`
     - [x] la fotografia committata combacia con le uscite · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
     - [x] il passo gira verde su un runner GitHub (#1097, job «Validate skills & scripts», 6 s, 24/12) · `grep -q 'impronte.py --confronta' .github/workflows/ci.yml`
-- [ ] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
-  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0
+- [ ] **R-362** Le note di lavoro non vanno in stampa
+  - Padre: R-267 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, stampa dell'ARC-08 · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: `dmcore.testo.leggi_per_la_stampa` toglie le note `[INFERRED…]` e dice quante e da quale file; nei sorgenti restano. I volumi del DM le elencano in fondo, «Scelte ancora da confermare», con la scena; quelli dei giocatori no.
+  - Misura: testo da stampa di `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` (`leggi_per_la_stampa`): note `[INFERRED…]` da 14 a 0.
+  - Limiti: il riscontro scritto a parole («va riscontrato», «da verificare») resta in stampa e il cricchetto lo conta. Il conteggio dell'avviso è per file letto, non per booklet.
+  - Criteri:
+    - [x] la stampa non porta note `[INFERRED…]` e il sorgente resta com'è · `python3 -m pytest -q scripts/tests/test_note_di_lavoro_fuori_stampa.py`
+    - [x] i tetti del cricchetto scendono · `python3 -m pytest -q scripts/tests/test_misura_standard_tavolo.py`
+    - [ ] unita su main con la CI verde · `git cat-file -e origin/main:scripts/tests/test_note_di_lavoro_fuori_stampa.py`
+- [x] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
+  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0 · Visto: #1098 · e48ac98f · 2026-12-24 · thread «Portare a zero le schede non verificabili»
   - Chiusura: le righe «Boost log», «Benchmark», «changelog», «era:» e i blocchi `storico` non entrano nelle letture numeriche: `dmcore.testo.senza_storia` le toglie tenendo i numeri di riga, per `estrai`, il lettore delle creature, `derive_statblocks`, `validate_bestiario`, `verifica_scheda` e i recinti dei master. Fonti citate e template dichiarati si leggono ancora dal file com'è. Nessun numero di scheda cambia.
   - Misura: `python3 -m pytest -q scripts/tests/test_numeri_dalla_storia.py`; proposte di `derive_statblocks` da 6 a 3 (Orion, Signore Ventolesto e zog-tar nascevano da righe di storia).
   - Limiti: restano letti una riga di storia senza etichetta, «era:» a capo di un paragrafo senza riga vuota e i valori di prima in una tabella sotto un titolo qualunque. `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`, e su skullcrusher legge «barbaro 14» dalla prosa senza effetto sulle uscite scritte. Il riepilogo «Scheda 2: DARA» di `ARC08-01-GUIDA-DM.md` scrive ancora CA 21 contro 20 di `ARC08-02` §3: è contenuto, non toccato.

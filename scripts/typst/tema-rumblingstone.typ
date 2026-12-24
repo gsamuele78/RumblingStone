@@ -782,6 +782,18 @@
 // Una figura. In due colonne un'immagine più larga della colonna va in float a
 // piena larghezza, esattamente come le tabelle larghe: dentro la colonna
 // verrebbe scalata fino a non vedersi più.
+// Al posto delle mappe ripetute in appendice: didascalia e pagina di ogni
+// figura del volume.
+#let indice-mappe() = context {
+  // non `outline`: il tema ne ha già una sua per l'indice del volume
+  for f in query(figure.where(kind: image)) {
+    if f.caption != none {
+      block(above: 0.5em, below: 0.5em, link(f.location())[#f.caption.body
+        #box(width: 1fr, repeat[~.]) #counter(page).at(f.location()).first()])
+    }
+  }
+}
+
 #let figura(percorso, didascalia: none, larga: false, pagina: false, alt: none) = {
   // `pagina`: l'immagine sta su un foglio a una colonna (appendici, mappe) e
   // non deve superarne l'altezza, didascalia compresa.
@@ -918,7 +930,7 @@
 // `titolo`: il titolo (o i titoli) di una tabella che chiude il capitolo.
 // Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
 // con la tabella, al posto della riga di `sezione` (R-348).
-#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, ..celle) = {
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, pesi: none, ..celle) = {
   // `misurata` è la griglia tutta giustificata: decide se la tabella scavalca.
   // `griglia` è quella che si stampa, con la prima colonna (i nomi, in celle
   // strette) a bandiera, perché la giustificazione ci apriva buchi (R-348).
@@ -926,7 +938,7 @@
   // tutta pagina (da 1430 a 1445 pagine sui 22 booklet). La sillabazione resta,
   // sennò una parola lunga esce dalla cella.
   let misurata = table(
-    columns: n,
+    columns: if pesi == none { n } else { pesi },
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
     fill: (_, row) => if row == 0 { seppia.lighten(60%) }
@@ -939,6 +951,13 @@
   let griglia = {
     show table.cell.where(x: 0): set par(justify: false, linebreaks: "optimized")
     show table.cell.where(x: 0): set text(hyphenate: true)
+    // con le colonne pesate la testata stretta non si giustifica
+    show table.cell.where(y: 0): it => if pesi == none { it } else {
+      set par(justify: false)
+      it
+    }
+    // tabella dei poteri (colonne pesate): la riga non si spezza fra due pagine
+    set table.cell(breakable: false) if pesi != none
     misurata
   }
   let corpo = {

@@ -164,6 +164,37 @@ manifest.json ──┬─► build_booklet_html.py ──► .html + .hb.md
 - **i caratteri** → `scripts/fonts/` (mai un font di sistema: il PDF cambierebbe
   faccia altrove). Il nome del font si dichiara una volta sola, in cima al tema.
 
+### Le voci di `sezioni` e l'indice delle mappe
+
+`sezioni` di un capitolo prende dal master i titoli elencati, nell'ordine dato:
+ogni voce è l'inizio del testo di un titolo, e `testa:X` si ferma al primo
+sottotitolo. Un titolo che manca, o che ne trova due, ferma la stampa. Le altre
+forme:
+
+| Voce | Che cosa fa | Quando serve |
+|---|---|---|
+| `inserisci:percorso` | mette in quel punto il file indicato, relativo alla cartella del master | una mappa accanto alla scena in cui si gioca |
+| `Titolo@N` (anche `testa:Titolo@N`) | prende la N-esima occorrenza di un titolo ripetuto | «Scalare lo scontro» sotto più scene |
+| `senza-immagini:Titolo` | stampa la sezione senza le figure e senza i salti pagina che le separavano | l'appendice delle mappe già messe accanto alle scene |
+| `titolo-nudo:HANDOUT 2 —` | prende la sezione il cui titolo comincia con quel testo e lo toglie dal titolo stampato | una sigla che serve a chi scrive e non a chi legge |
+
+Al posto delle mappe tolte dall'appendice, la riga `<!-- indice-mappe -->` (in un
+file messo con `inserisci:`) stampa didascalia e pagina di ogni figura del
+volume che ha una didascalia.
+
+La riga `<!-- colonne: 1.4 1.2 3.5 1.1 -->`, scritta prima di una tabella, ne
+pesa le colonne: ogni numero è la larghezza relativa di una colonna. Se i numeri
+non sono quanti le colonne, la stampa avvisa e li ignora.
+
+Un titolo del master che nessuna voce copre **non va in stampa e nessuno
+avvisa**: dopo aver scritto `sezioni`, si scorrono i titoli del master fino al
+livello 6 e si controlla che ognuno sia preso o escluso di proposito.
+
+Il `title` di un capitolo nel manifest diventa il titolo corrente delle sue
+pagine. Se porta il nome di lavorazione di un master, il controllo d'apparato
+(§4, punto 8) lo conta su ogni pagina: si intitola con il nome che il lettore
+può leggere.
+
 ## §4 · I modi in cui questa catena si è rotta davvero
 
 I primi da cercare quando «il PDF viene male».
@@ -272,6 +303,11 @@ I primi da cercare quando «il PDF viene male».
    (`validate_corredo.py`). Il rilevatore legge il testo del PDF, perché la
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
+9. **Le note di lavoro `[INFERRED…]`** (R-362). Nel sorgente segnano ciò che
+   non è canone; al tavolo il DM le leggeva ad alta voce. →
+   `dmcore.testo.togli_note_di_lavoro` le toglie dalla stampa e dice quante e
+   da quale file. Restano nei sorgenti, e in stampa la scelta aperta si legge
+   come un fatto. Il riscontro scritto a parole («da verificare») non si toglie.
 
 ### Il fregio del margine e il carattere (ADR-0184, ADR-0189, ADR-0197)
 

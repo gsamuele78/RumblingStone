@@ -7513,8 +7513,48 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** validate_modules 0 errori; apparati rigenerati.
 - **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2); se il salto sia già stato giocato; celle del cono nella griglia 2B.
 
+### MS-0606 · 2026-12-24 · ARC-08: riverifica delle schede, quattro errori della correzione precedente
 
-### MS-0606 · 2026-12-24 · Italiano delle serate, Dara e la torre delle campane
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc-08 pregen schede riverifica velocita fiotto-acido strategia canone lingua
+- **Origine:** due errori trovati dopo la #1102; il coordinatore ha chiesto a un verificatore indipendente di ricontrollare tutte le voci cambiate.
+- **Testo:** 126 blocchi ricontrollati da due verificatori: 16 segnati «sbagliata» e 48 «dubbia». Errori veri quattro: Fiotto Acido tolto a Ragnhild, che può averlo (le scuole proibite sono Ammaliamento e Illusione); «te compresa» tolto alla Strategia di Yrsa (Order of the Dragon: gli alleati entro 30 ft, lei compresa); Velocità portata da +9 a +6 m (SRD 3.5, Haste: +30 ft, al massimo il doppio); marche di canone e [PF1e] tolte dai titoli del regolamento. Corretti anche 18 punti di lingua nelle carte dei pregen.
+- **Decisioni:** respinte, con la fonte: Borin alla sprovvista 26 (Schivare Prodigioso); Silenzio 8 e 12 minuti (SRD 3.5, 1 min per livello); Colpo Infuocato 12d6 (Harbek ha LI 12, ARC08-01); Nemico Prescelto +6/+4/+2 (canone, Boost log di Dara); Attacco Poderoso -4/+8 (PF1e, BAB 12).
+- **Misura:** verifica_copie_pregen: 7 personaggi coincidono; controlla_marche contro main: nessuna.
+- **Questioni aperte:** un verificatore senza sistema, LI e Boost log nel mandato produce falsi positivi: vanno messi nel mandato.
+
+### MS-0607 · 2026-12-24 · ARC-08: schede e handout da stampa, e le voci nuove di `sezioni`
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** —
+- **Temi:** arc08 stampa booklet manifest sezioni inserisci indice-mappe pregen schede serate mappe
+- **Origine:** Jfs, 24/12: l'arco 08 va stampato per la settimana del 6 gennaio. Il gruppo ha già giocato il salto e scelto i pregen: ai giocatori va prima della serata la scheda corretta, col libretto della campale quando è pronto. I giocatori criticano l'italiano che sa di inglese tradotto: va misurato e ridotto.
+- **Testo:** sette manifest in `08_La Battaglia Di Hammerfist/homebrew/`: quattro volumetti per giocatore, eroi del DM, sei schede insieme, handout. Leggono ARC08-15 con `sezioni`, senza copie. `sezioni` acquista `inserisci:`, `Titolo@N`, `senza-immagini:` e `titolo-nudo:`; `<!-- colonne: … -->` pesa le colonne della tabella che segue; la direttiva `<!-- indice-mappe -->` elenca le figure con la pagina; il `<div style="page-break…">` diventa un salto di pagina. Il censimento delle schede (`misura_statblocchi_booklet`) non conta più le righe delle tabelle che cominciano con «Potere» o «Incantesimo».
+- **Decisioni:** le serate 1 e 2 (due manifest, i fogli serata e le mappe accanto alla scena) escono da questa PR e vanno in una a parte dopo la prova della campale del 6 gennaio (indicazione del coordinatore). Il layout «schede» non è adottato: vuole dati strutturati che ARC08-15 non ha. Gli handout 0 e 6 restano fuori dal volume dei giocatori perché anticipano il finale.
+- **Misura:** schede insieme 16 pagine, eroi del DM 6, volumetti da 2 a 3, handout 1. `validate_booklets --stampa`: verde sui sette. `misura_stampa --tutti --check`: 29 booklet, nessuno sopra i tetti. Nessun testo sotto 7 pt e niente fuori margine. Fogli letti dal coordinatore: corretti il settore di Yrsa (per esteso), la marca di fonte privata, «scheda canone», le colonne dei poteri, la sigla «HANDOUT» nel titolo.
+- **Questioni aperte:** il nodo del piano è da proporre; il gate d'uscita non è passato (v0.1-prova nel colophon). Per la PR delle serate, misurato sulla prova locale: serate di 56 e 88 pagine, 3 rilievi d'apparato ciascuna da ARC08-03 (li corregge la PR di MS-0605); `### Scalare lo scontro` di DEF-2 non stava in nessuna voce e spariva dalla stampa senza avviso, e nessun controllo lo cerca; la versione da stampa della 2A approvata non è stata trovata; la legenda della H3-1 occupa tre pagine semivuote; la testatina di pagina 1 esce dal margine; la frase di DEF-1 «Sotto c'è la mappa del pendio» non vale con le mappe spostate.
+
+### MS-0608 · 2026-12-24 · R-362: le note di lavoro fuori dalla stampa
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-362
+- **Temi:** stampa booklet inferred note-di-lavoro arc07 arc08 lettura-a-freddo
+- **Origine:** coordinatore, 24/12, stampa dell'ARC-08.
+- **Testo:** `dmcore.testo.togli_note_di_lavoro`, chiamata da `leggi_per_la_stampa`, toglie le note `[INFERRED…]` e scrive su stderr quante e da quale file. Nei sorgenti restano; la marca nuda fra apici inversi citata in una frase resta; il riscontro scritto a parole resta e il cricchetto lo conta.
+- **Decisioni:** toglierle dalla stampa invece di tenerle come avviso al DM (com'era il commento in `misura_standard_tavolo.py`): al tavolo il DM le ha lette ad alta voce il 2026-11-03.
+- **Misura:** note `[INFERRED…]` nel testo da stampa di `ARC07-DEF-4` da 14 a 0; tolti i tetti di cinque booklet ARC-07 (18, 1, 19, 18, 3), resta 1 nel Giardino PF1e; `validate_booklets`: 29 manifest ok.
+- **Questioni aperte:** rilievo del lettore a freddo: senza la nota, scelte non confermate dal DM stampano come fatti (in `ARC07-DEF-4`, per esempio i numeri del re e del congegno, la posizione degli argani sulla mappa). La frase «Equipaggiamento e talenti sono INFERRED» delle guardie reali è testo e resta. La nota su «Drakh gorûn» (A.5) dice «card aperta», ma la tabella delle domande la dà chiusa il 05/12: da togliere o aggiornare nel sorgente.
+- **Seguito (24/12):** il coordinatore non ha accettato che una scelta mai confermata sembrasse un fatto: i volumi con almeno un capitolo `tag: dm` chiudono con «Scelte ancora da confermare», una riga per domanda con la scena (13 nel volume d'arco). Il rosso di `test_misura_documentazione` nella suite intera è una corsa fra prove che succede anche su main: `test_validate_docs` scrive ADR finti in `plans/adr/` mentre l'altra conta gli ADR del README.
+
+
+### MS-0609 · 2026-12-24 · Italiano delle serate, Dara e la torre delle campane
 
 - **Data:** 2026-12-24
 - **PR:** —
