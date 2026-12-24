@@ -1,15 +1,30 @@
-# I segreti dell'orda — solo per il DM
+# I segreti dell'orda — il booklet del DM
 
 > **Per chi**: il DM. I giocatori leggono il libretto (`ARC08-18`), non questo
 > file: quello che sta qui lo scoprono sul campo, quando succede.
-> **Cosa c'è**: le capacità dei reparti dell'orda, l'avanguardia della
-> Sessione 1 (mazzo, sergente, statblocchi della ricognizione, tracciatore),
-> le scelte fatte fra i numeri dell'arco che non si accordavano, il mazzo e le
-> carte dell'assedio (§4), le schede di battaglia dei comandanti e del drago
-> (§5).
-> **Stato**: proposta (ADR-0096). Le capacità sono nelle simulazioni di
-> `plans/esperimenti/battaglia-campale-2026-10-21/assedio_v3.py`; le carte
-> dell'avanguardia in `avanguardia.py`.
+> **Cosa c'è**: tutto quello che serve per condurre la battaglia campale, da come
+> si prepara il tavolo a che cosa fare quando qualcosa va storto. Le regole sono
+> nel libretto, e se i due non vanno d'accordo vince il libretto.
+> **Stato**: proposta (ADR-0096), mai provata al tavolo. Le capacità sono nelle
+> simulazioni di `plans/esperimenti/battaglia-campale-2026-10-21/assedio_v3.py`;
+> le carte dell'avanguardia in `avanguardia.py`; urgenze e duelli in
+> `plans/esperimenti/battaglia-campale-2026-12-24/`.
+
+## Dove trovo che cosa
+
+Leggete il libretto dal §1 al §8, poi qui i paragrafi dal §6 al §12. Al tavolo
+bastano il §7, la tabella del giorno (§8) e la pagina delle urgenze (§9).
+
+| Quando | Che cosa vi serve | Dove |
+|---|---|---|
+| nei giorni prima | che cosa stampare, i mazzi, chi muove chi | §6 |
+| il pendio, prima serata | mazzo, sergente, tracciatore | §2 |
+| a ogni round | i passi, che cosa dire, i numeri da dare | §7 |
+| all'inizio del giorno | nemici e carte, round per round | §8 |
+| quando la tabella dice «urgenza» | la frase, chi ci va, come finisce | §9 |
+| quando qualcuno sfida un comandante | il duello, dall'inizio alla fine | §10, coi numeri del §5 |
+| dopo l'ultimo round | la notte, il foglio delle perdite, la pausa | §11 |
+| quando non sapete che fare | il rimedio | §12 |
 
 ---
 
@@ -146,7 +161,7 @@ foglio e si cancella a matita.
 
 | Squadra | Nemico 1 · PFU | Nemico 2 · PFU | Tacche | Mezze trappole | Travolta |
 |---|---|---|---|---|---|
-| Borin (Guardia) | ______ □□□□□□□□□□ | ______ □□□□□□□□□□ | □□□ | □□□□□□ | □ |
+| Yrsa o Borin (Guardia) | ______ □□□□□□□□□□ | ______ □□□□□□□□□□ | □□□ | □□□□□□ | □ |
 | Dara (balestrieri) | ______ □□□□□□□□□□ | ______ □□□□□□□□□□ | □□□ | □□□□□□ | □ |
 | Harbek (veterani) | ______ □□□□□□□□□□ | ______ □□□□□□□□□□ | □□□ | □□□□□□ | □ |
 | Nala (veterani) | ______ □□□□□□□□□□ | ______ □□□□□□□□□□ | □□□ | □□□□□□ | □ |
@@ -205,10 +220,10 @@ breccia. Negli script la ferocia ha un numero: normale = 1, feroce = 2,
 terrificante = 3.
 
 **Le carte dell'orda.** Una per round al massimo, in un settore a scelta;
-solo i giganti tirano in tutti i settori. Le simulazioni hanno provato i
-giganti, la breccia del cancello e il soffio; Gorthak, Grimjaw, la palla di
-fuoco, il gesto Sfidare e il Fuoco di copertura non sono ancora provati e si
-tarano al primo tavolo. Le capacità dell'orda sono al §1.
+solo i giganti tirano in tutti i settori. Il round in cui si giocano è al §8.
+Le simulazioni del 2026-12-24 le contano tutte, coi duelli presi dalle tabelle
+di `ARC08-DEF-2`; al tavolo non le ha ancora provate nessuno. Le capacità
+dell'orda sono al §1.
 
 | Giorno | Carta | Effetto |
 |---|---|---|
@@ -258,6 +273,7 @@ fronte. Contro un comandante c'è il gesto **Sfidare**
 | **Sotto 30 pf, o se cade Fauci** | si ritira del tutto; il Giorno 3 vedi la domanda aperta in `ARC08-DEF-2`, Scena 4 |
 | **A 0 pf o meno** | abbattuto: **+2** al morale della rocca, al posto di quello della fuga. La carta esce dall'assedio. Il −3 dell'orda si segna sulla scheda della serata e non tocca i dadi del libretto |
 | **Se nessuno lo sfida** | Giorno 2: alla fine del round 2 lo ricaccia il Re, a racconto. La carta esce per quel giorno, **senza** il +2, e il Re prende 4d10+20 danni. Giorno 3: al corno del drago, round 2, la guardia lo porta via, senza il +2 |
+| **Da rivedere** | il duello del Giorno 3 resta com'è scritto qui e in `ARC08-DEF-2`, Scena 6, fino alla prova del 6 gennaio. Poi si rivede coi resoconti |
 
 ### La guardia nera
 
@@ -281,7 +297,7 @@ fronte. Contro un comandante c'è il gesto **Sfidare**
 
 | | |
 |---|---|
-| **Giorno 1, round 4 · il sorvolo** | sopra la Torre Ovest, dopo la palla di fuoco. I balestrieri della torre perdono **1d4 PFU**, senza tiro `[INFERRED — Al sorvolo il 1d4 PFU lo perde ogni reparto di balestrieri della torre, o è uno solo in tutto?; base: ARC08-DEF-2, Scena 2, «come la carta del soffio del Giorno 3», che lo toglie a ogni reparto]`. Gli eroi entro 90 m tirano Volontà CD 25: chi fallisce ha **−2** al gesto. Dara e chi è sulla torre prendono anche il soffio, 16d4 di acido, Riflessi CD 29 dimezza |
+| **Giorno 1, round 4 · il sorvolo** | sopra la Torre Ovest, dopo la palla di fuoco. **Un solo reparto** di balestrieri della torre perde **1d4 PFU**, senza tiro `[CANONE — DM 2026-12-24, card sul sorvolo: un reparto solo]`; se sono due, quale lo decide un dado, pari o dispari. Gli eroi entro 90 m tirano Volontà CD 25: chi fallisce ha **−2** al gesto. Dara e chi è sulla torre prendono anche il soffio, 16d4 di acido, Riflessi CD 29 dimezza |
 | **La risposta degli eroi** | un'azione contro il drago al posto del gesto. Se gli toglie almeno 1 pf, **+1** al morale della rocca |
 | **Giorno 3, round 2 · il soffio** | ogni reparto sulle Mura perde **1d4 PFU**. Poi suona il corno del drago e la Scena 6 si gioca sulla mappa: quel round i reparti lo tirano da soli |
 | **Se il Re cade sul cancello** | **−2** al morale della rocca, per i round 3 e 4 |
@@ -306,3 +322,467 @@ Disperazione: −2 ai tiri salvezza entro 3 m.
 ⚠️ `ARC08-DEF-2` (§0-bis, Scena 6, A.5 e A.6) porta ancora i numeri di prima:
 Volontà +22, cono di 18 m una volta al giorno, cavaliere GS 10 con 95 pf e lancia +16.
 Finché non sono allineati, valgono quelli di qui.
+
+## 6. Prima della serata
+
+### Che cosa mettere sul tavolo
+
+| Cosa | Quante | Dove si trova |
+|---|---|---|
+| scheda e carta dei poteri di ogni eroe | una a testa | `ARC08-15` |
+| foglio dei reparti, col riepilogo del round sul retro | uno a testa per ogni giorno | libretto §14 e §15 |
+| foglio delle perdite | uno a testa per ogni giorno | libretto §14 |
+| il vostro foglio dei nemici | uno per giorno | qui sotto |
+| un d20 rosso, un d20 bianco, un d4 e qualche d6 | per ogni giocatore | |
+| segnalini | 8 reparti nanici, 3 di riserva, 12 reparti dell'orda, un comandante, gli eroi | |
+| la pianta della fortezza | una, in mezzo al tavolo | Handout 7 di `ARC08-15` |
+| la mappa del duello | una | MAPPA 2A, `ARC08-DEF-2`, Appendice B |
+| `ARC08-DEF-2`, aperto sul giorno che si gioca | uno | i box da leggere stanno lì |
+
+**I mazzi.** Quattro per giorno, uno per settore, da quattordici carte: sei
+hobgoblin, quattro guerrieri, tre orchi, uno di lupi. Con due mazzi di carte da
+gioco si fanno tutti e quattro: 24 picche sono gli hobgoblin, 16 fiori i
+guerrieri, 12 cuori gli orchi, i 4 jolly i lupi. Mescolate ogni mazzo da solo e
+tenetelo coperto. Ogni giorno si rifanno da capo.
+
+**Il foglio dei nemici.** Uno per giorno. A ogni reparto che entra scrivete
+sigla (H, G, O, L) e PFU, poi cancellate e riscrivete il numero che resta.
+
+```
+GIORNO ___     ROUND  □ □ □ □ □     MORALE ____     TRAPPOLE ____
+
+               nemico 1   nemico 2   nemico 3   nemico 4   nemico 5   tacche
+CANCELLO       ___ ____   ___ ____   ___ ____   ___ ____   ___ ____   □ □ □
+MURA           ___ ____   ___ ____   ___ ____                         □ □ □
+TORRE OVEST    ___ ____   ___ ____                                    □ □ □
+TORRE EST      ___ ____   ___ ____                                    □ □ □
+
+URGENZA 1  round ___  chi è via ______________  risolta □  lasciata □
+URGENZA 2  round ___  chi è via ______________  risolta □  lasciata □
+COMANDANTE  settore __________  pf ____  fuggito □  abbattuto □
+CANCELLO, pf ____     RISERVA rimasta □ □ □     RE, pf ____
+```
+
+### Chi muove chi
+
+La tabella dei settori e delle sostituzioni è nel libretto, §1, ed è quella che
+vale. Nel vostro gruppo:
+
+| Settore | Reparti | Fronte del Giorno 1 | Eroe | Chi lo muove |
+|---|---|---|---|---|
+| Cancello | due di Guardia del Cancello | 3 | Yrsa, portastendardo | un giocatore |
+| Mura | due di veterani | 3 | Harbek, chierico | un giocatore |
+| Torre Ovest | due di balestrieri | 2 | Dara, ranger | un giocatore |
+| Torre Est | due di veterani | 2 | Nala, barda | un giocatore |
+
+**Borin e Ragnhild li muovete voi.** Nella battaglia dei reparti stanno in
+linea: niente settore, niente dadi, niente gesti, niente urgenze, niente punto
+eroe. Sulla mappa combattono e aiutano senza rubare la scena. Dove stanno,
+scena per scena, è nella tabella «L'eroe del DM» di `ARC08-DEF-2`, §0-bis; come
+combattono, in `ARC08-01`, «Se un giocatore non vuole guidare un eroe».
+
+**Se una sera manca un giocatore:**
+
+| Manca chi gioca | Il settore |
+|---|---|
+| **Yrsa**, **Harbek** o **Nala** | passa a Ragnhild, se un giocatore accetta di muovere anche lei. Se no lo tiene un capitano del re: niente tiri per tutto il giorno, e a sera un d6. Con 1-2 il settore ha ceduto (libretto §9) |
+| **Dara** | resta suo, e la muovete voi, con ordini, gesto e dadi. I suoi reparti non si scambiano, e il punto eroe non lo spende |
+
+**Se un giocatore prende Borin o Ragnhild**, il bonus per Combattere è **+21**
+per Borin, **+22** nel round in cui usa la Postura Difensiva, e Borin non ha il
+gesto Incantesimo. Ragnhild ha **+5**, e il suo gesto è l'Incantesimo.
+
+### Le decisioni da prendere prima
+
+1. **Quanto si gioca.** Di norma un giorno d'assedio a serata (libretto §12). I
+   tempi di `ARC08-DEF-2`, §0, sono ancora quelli dei tre giorni in una sera
+   sola: servono per la durata di ogni scena, non per il totale.
+2. **La ferocia.** Feroce, se non avete un motivo per cambiare (§4). Si dice
+   prima di cominciare, e si cambia solo coi rimedi del §12.
+3. **Il morale di partenza.** Quello scritto sulla scheda della Sessione 1. Se
+   la scheda manca, **+1**.
+4. **Le leve della Sessione 1.** Trappole, presagi, ricognizione: la tabella è in
+   `ARC08-DEF-2`, Scena 1. Copiate sul foglio dei nemici solo quelle che avete.
+
+**Un nome per reparto.** Prima del primo round chiedete a ognuno come si chiama
+un soldato di ogni suo reparto, e una cosa che fa sempre. Lo scrivono accanto al
+reparto. Quando quel reparto perde PFU, dite che cosa succede a lui. È un
+consiglio, non una regola.
+
+---
+
+## 7. Il round, passo per passo
+
+I quattro passi sono quelli del libretto, §2. Qui c'è la vostra parte.
+
+| Passo | Che cosa fate | Che cosa dite |
+|---|---|---|
+| **1 · L'orda avanza** | togliete i reparti distrutti; pescate dal mazzo di ogni settore finché il fronte è pieno; giocate la carta del round (§8); annunciate l'urgenza | il box, se c'è; poi, settore per settore, chi è arrivato; poi la carta e il suo effetto; per ultima l'urgenza |
+| **2 · Gli ordini** | aspettate. Date un tempo: due minuti bastano, urgenza compresa | *«Un ordine per reparto, un gesto per l'eroe, chi affronta chi. Quando avete scritto tutti, si tira.»* |
+| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round; e il morale nuovo vale già per questi tiri; poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 22. Bianchi contro 34.»* Un numero per ogni nemico, sempre ad alta voce |
+| **il duello, se c'è** | si gioca sulla mappa quando tutti hanno tirato (§10) | |
+| **4 · Il conto** | segnate i PFU dei nemici; tacche; morale | quanti PFU restano a ogni nemico, quante tacche ha ogni settore, il morale nuovo e perché è cambiato |
+
+**L'ordine del conto.** PFU, tacche, trappole, brecce, morale. Una schiera che
+ha tolto meno di **2 PFU** prende una tacca, e il gruppo può annullarla subito
+con una trappola, il primo e il secondo giorno. Alla terza il settore cede:
+morale −2, il gruppo sceglie un reparto della riserva, morale +2. Quel reparto
+comincia a combattere il giorno dopo.
+
+### I numeri da dire
+
+Con l'orda feroce. Con la normale togliete 1 a tutti, con la terrificante
+aggiungete 1.
+
+| Nemico | PFU | Rosso: arrivare a | Bianco: arrivare a | Quando cambia |
+|---|---|---|---|---|
+| **Hobgoblin** | 10 | **22** | **34** | rosso **23** se sul fronte ce ne sono due reparti o più |
+| **Guerrieri** | 11 | **20** | **30** | mai |
+| **Orchi** | 8 | **16** | **31** | nel round in cui arrivano, rosso **14** e bianco **32**. Con 4 PFU o meno, bianco **32**; se sono appena arrivati e già ridotti così, **33** |
+| **Lupi e goblin** | 10 | **19** | **31** | il reparto nanico che hanno davanti ha −2 a tutti i suoi bianchi: ditegli numeri più alti di 2 |
+
+- **Con Grimjaw nel settore**: tutti i numeri di quel settore salgono di 1.
+- **Il +1 dei balestrieri, delle mura e del morale** lo sommano i giocatori: non
+  mettetelo voi nel numero.
+- **I tiri della prima volta.** Quando una capacità scatta la prima volta,
+  raccontate quello che si vede (§1) e date il numero. Non spiegate la regola.
+
+### Quando il tavolo rallenta
+
+- Un settore cui nessun tiro può più cambiare l'esito del round si chiude con
+  una frase. Vale solo se è impossibile, non se è improbabile.
+- Nel round 1 chiamate i passi uno alla volta. Dal round 2 il tavolo va da solo.
+- Chi ha finito i suoi tiri conta le perdite del vicino.
+
+---
+
+## 8. I tre giorni, round per round
+
+**Quanti nemici mettere.** Il numero è il fronte: si riempie dal mazzo a ogni
+inizio di round. Che cosa esce lo decide il mazzo.
+
+| Settore | Giorno 1 | Giorno 2 | Giorno 3 |
+|---|---|---|---|
+| **Cancello** | 3; **4** finché c'è Gorthak | 4; **5** finché c'è Gorthak | 4 |
+| **Mura** | 3 | 3 | 3 |
+| **Torre Ovest** | 2 | 2 | 2 |
+| **Torre Est** | 2 | 2 | 2; **1** se il Coro ha fatto crollare la rampa |
+
+Quando il fronte scende non si toglie nessuno dal campo: si smette di
+rimpiazzare i caduti finché il numero è giusto. Se il mazzo di un settore
+finisce, lì non arriva più nessuno fino a sera.
+
+Le carte si giocano al passo 1, prima degli ordini. I box sono in
+`ARC08-DEF-2`, nella scena indicata. L'ultima colonna dice come va se i
+giocatori lasciano fare.
+
+### Giorno 1 (Scene 1 e 2)
+
+Prima del round 1: il box dell'alba, le leve, i gradini 3, 4 e 5 del libretto,
+chi difende cosa. Mura intatte: +1 al bianco per tutti, lo sommano i giocatori.
+
+| Round | Che cosa giocate | Che cosa leggete o dite | Se nessuno interviene |
+|---|---|---|---|
+| **1** | nessuna carta. Valgono le leve del round 1 | il box «il primo urto» | solo i dadi dei settori |
+| **2** | **I giganti**: due macigni per settore, d20 + 9 contro la DU di un reparto (+1 delle mura, più il morale), e la tabella del rosso. Saltano se la ricognizione è stata «pulita» | il box «i giganti» | le perdite dei macigni |
+| **3** | **Gorthak al cancello**, e **urgenza 1** (§9) | il box di Gorthak, poi la frase dell'urgenza | al round 4 morale −2, e un reparto del Cancello perde 2d4 PFU |
+| **4** | **La palla di fuoco** sul settore con più reparti in piedi: 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 e con 16 dimezza. Poi **il sorvolo** (§5) | il box «il cielo sopra le torri» | un reparto di balestrieri perde 1d4 PFU |
+| **5** | **urgenza 2** (§9) | la frase dell'urgenza; al conto, l'orda si ritira | un reparto della Torre Ovest perde 1d4 PFU |
+
+### Giorno 2 (Scena 4)
+
+Prima del round 1: il box dell'alba, e dite in chiaro l'obiettivo. *«Le
+Cantitrici sono sulle Mura. Se le Mura reggono fino a sera, ci saranno ancora
+quando servirà.»* Il +1 delle mura intatte non c'è più; le Mura hanno il +1 delle
+merlature finché non cedono.
+
+| Round | Che cosa giocate | Che cosa leggete o dite | Se nessuno interviene |
+|---|---|---|---|
+| **1** | **Grimjaw e la guardia nera**, nel settore che ieri ha preso più tacche; a pari, dove ci sono meno reparti; a pari ancora, alla Torre Est | il box «la rampa, Grimjaw» | il suo settore combatte contro numeri più alti di 1 |
+| **2** | **I giganti**, come ieri ma senza il +1 delle mura. **Urgenza 1** (§9) | la frase dell'urgenza | la Torre Est prende una tacca. A fine round il Re ricaccia Grimjaw, a racconto: niente +2 |
+| **3** | **Gorthak al cancello**, se ha più di 101 pf. Se no, o se è stato abbattuto, **la palla di fuoco** | *«È di nuovo lui, sul ponte. Chi tiene il Cancello può sfidarlo.»* | il Cancello ha un nemico in più |
+| **4** | **La palla di fuoco** sulle Mura, e **urgenza 2** (§9) | la frase dell'urgenza | al round 5 le Mura prendono una tacca, e morale −1 |
+| **5** | nessuna carta | se le Mura reggono, al conto il box «le Mura, al tramonto» | |
+
+### Giorno 3 (Scena 6)
+
+Quattro round. Le trappole non valgono più. Prima del round 1: il box del Re che
+scende, poi quello del cancello. Il cancello cade, ma non è una breccia: il
+settore combatte nell'androne. Se la mina sotto una torre non è stata fermata
+(`ARC08-DEF-2`, Scena 5), quella torre cede adesso, prima di tutto il resto.
+
+| Round | Che cosa giocate | Che cosa leggete o dite | Se nessuno interviene |
+|---|---|---|---|
+| **1** | **Grimjaw**, se non è stato abbattuto: nel settore dove ieri non è stato sfidato o da dove è fuggito. **Urgenza 1** (§9) | la frase dell'urgenza | al round 2 morale −2 e una tacca nel suo settore |
+| **2** | nell'ordine: **il soffio** (ogni reparto sulle Mura perde 1d4 PFU), l'effetto dell'urgenza 1 se è andata male, **il corno del drago**. Grimjaw se ne va. I reparti tirano senza eroi, poi la scena del soffio sulla mappa | il box «il cielo, il corno» | il conto del Re, Scena 6 |
+| **3** | nessuna carta. Morale −2 se il Re è a terra | *«Ognuno sceglie: resta col Re, o torna al suo settore.»* | il settore di chi resta tira senza eroe |
+| **4** | **urgenza 2** (§9) | la frase dell'urgenza; al conto, il corno della ritirata | un reparto della Torre Est perde 1d4 PFU |
+
+Poi contate i reparti vivi e passate alla ritirata (Scena 7).
+
+### L'orda cambia tattica
+
+Il libretto avverte i giocatori che a volte un movimento si vede un round
+prima. I segnali sono tre, al massimo uno al giorno. Descrivete il segnale in un
+round, e in quello dopo fate la mossa. AU, DU e PFU non cambiano mai: cambia
+dove l'orda colpisce.
+
+| Se i giocatori… | Che cosa si vede | Il round dopo |
+|---|---|---|
+| tengono fermo un settore per due round senza tacche | le insegne si spostano di lato, i lupi con loro | **Tenaglia**: in un settore senza eroe la prima carta che entra è quella dei lupi, se è ancora nel mazzo |
+| cacciano o abbattono un comandante | corni di raccolta, la linea ondeggia e si stringe | **Martello**: la prossima palla di fuoco cade sul settore con più tacche. Fa eccezione quella del Giorno 2, round 4, che resta sulle Mura |
+| fanno strage con le baliste | scudi grandi portati davanti, a due mani | niente di diverso nei numeri: lo raccontate, e basta |
+
+`[INFERRED — Vanno bene Tenaglia e Martello con queste due mosse, e gli scudi contro le baliste solo raccontati?; base: piano approvato il 2026-12-24, decisione D2 (posture e segnali, senza numeri nuovi); solo la mossa dei lupi è nel simulatore, 'worg' in sim.py]`
+
+---
+
+## 9. Le urgenze
+
+Due al giorno, una da un eroe e una da due. Le regole che i giocatori conoscono
+sono nel libretto, §12.
+
+**Come si conduce.** Al passo 1 leggete la frase: dice che cosa succede, quanti
+eroi servono, per quanto, che cosa si rischia. Poi disegnate in mezzo al tavolo
+una casella per ogni round che dura, e barratene una a ogni conto. Chi va lo
+scrive al posto del gesto. Dopo quel round non parte più nessuno.
+
+| Giorno | Round | Urgenza | Eroi | Dura | Se va male, nell'ultimo round prima dei tiri |
+|---|---|---|---|---|---|
+| **1** | 3 | **Gorthak sul ponte** | 2, e va vinto il duello | 2 round (3-4) | morale **−2**; il reparto del Cancello con più PFU ne perde **2d4** |
+| **1** | 5 | **I lupi sotto la Torre Ovest** | 1 | 1 round | il reparto della Torre Ovest con più PFU ne perde **1d4** |
+| **2** | 2 | **Le scale alla Torre Est** | 1 | 1 round | la Torre Est prende **una tacca** |
+| **2** | 4 | **Il fuoco sulle Cantitrici** | 2 | 2 round (4-5) | le Mura prendono **una tacca**; morale **−1** |
+| **3** | 1 | **Grimjaw** | 2, e va vinto il duello | 2 round (1-2) | morale **−2**; il suo settore prende **una tacca** |
+| **3** | 4 | **I lupi sotto la Torre Est** | 1 | 1 round | il reparto della Torre Est con più PFU ne perde **1d4** |
+
+`[INFERRED — Vanno bene queste sei urgenze, coi loro round e i loro effetti?; base: schema C2 di plans/esperimenti/battaglia-campale-2026-12-24/urgenze.py, due al giorno e una da due eroi come ha scelto il DM il 2026-12-24; nelle prove il round è a caso, qui è fissato; la tacca di Grimjaw nelle prove cade sempre sul Cancello, qui nel settore dove sta lui]`
+
+### Le frasi da dire
+
+**Gorthak sul ponte.** Dopo il box di `ARC08-DEF-2`, Scena 2.
+
+> «Il gigante a tre teste è sul ponte, e l'ariete batte al suo ritmo. Per
+> cacciarlo servono due eroi, per questo round e per il prossimo. Andarci non
+> basta: il duello va vinto. Se resta lì, al prossimo round il morale scende di
+> 2 e un reparto del Cancello perde 2d4 PFU.»
+
+*Vinto*: morale +2, l'ariete rallenta, il fronte del Cancello torna a tre.
+*Perso o lasciato*: Gorthak resta, con la sua carta, e il Cancello può ancora
+sfidarlo col gesto.
+
+**I lupi sotto la Torre Ovest.**
+
+> «I goblin sui lupi hanno girato il fianco. Sono sotto la Torre Ovest, dal lato
+> che i balestrieri non coprono, e tirano verso l'alto. Ci vuole un eroe, per
+> questo round. Se non va nessuno, un reparto della torre perde 1d4 PFU.»
+
+*Risolta*: i lupi tornano giù per il pendio. *Lasciata*: tirate il d4 e chiedete
+al giocatore chi è caduto.
+
+**Le scale alla Torre Est.**
+
+> «Due scale, contro il lato della Torre Est che nessuno guarda. I primi sono
+> già a metà. Ci vuole un eroe, per questo round. Se non va nessuno, la Torre Est
+> prende una tacca.»
+
+*Risolta*: le scale vanno giù con chi c'è sopra. *Lasciata*: la tacca si segna
+subito, prima dei dadi.
+
+**Il fuoco sulle Cantitrici.** Dopo la palla di fuoco sulle Mura.
+
+> «Il fuoco è arrivato davanti alle Cantitrici, e il canto trema. Per tenere gli
+> scudi alti davanti a loro servono due eroi, per questo round e per il prossimo.
+> Se non bastano, al prossimo round le Mura prendono una tacca e il morale scende
+> di 1.»
+
+*Risolta*: il canto riprende. *Lasciata*: una voce si spezza. Quante Cantitrici
+cadono lo decide solo la breccia delle Mura (§4), non questa urgenza.
+
+**Grimjaw, all'alba dell'ultimo giorno.** Resta com'è fino alla prova del 6 gennaio, poi si
+rivede (§5).
+
+> «Il generale dell'orda è salito di nuovo, e con lui la guardia nera. Per
+> cacciarlo servono due eroi, per questo round e per il prossimo. Andarci non
+> basta: il duello va vinto. Se resta lì, al prossimo round il morale scende di 2
+> e quel settore prende una tacca.»
+
+*Vinto*: morale +2. *Perso o lasciato*: gli effetti cadono al round 2, poi al
+corno la guardia lo porta via, senza il +2.
+
+**I lupi sotto la Torre Est.** La frase dei lupi, con «Torre Est» e «i veterani».
+
+### I casi dubbi
+
+| Se… | Allora |
+|---|---|
+| ne servono due e ne va uno | l'urgenza va male come se non fosse andato nessuno, e quell'eroe ha perso il gesto |
+| un eroe solo sfida il comandante e vince | il comandante se ne va e il morale sale di 2; ciò che avevate annunciato succede lo stesso, perché ne servivano due `[INFERRED — Se un eroe solo vince il duello di un'urgenza da due, l'effetto annunciato cade lo stesso?; base: libretto §12, «meno eroi del richiesto: succede quello che il DM aveva annunciato»; il §5 lascia sfidare da soli]` |
+| vanno al duello in tre | si può: anche il terzo lascia il suo settore e il gesto |
+| ci va chi difende quel settore | si può, e perde il gesto come gli altri |
+| la tacca dell'urgenza è la terza | il settore cede subito, e i suoi reparti in quel round non tirano. Una trappola l'annulla, nei Giorni 1 e 2 |
+| in quel round nello stesso settore si combatte un duello | la tacca non si prende |
+| il settore dell'urgenza ha già ceduto | l'urgenza non arriva, e per oggi ne resta una |
+| Gorthak o Grimjaw non ci sono più | lo stesso: non si inventa un sostituto |
+| l'eroe via per un'urgenza ha il settore che cede | finisce l'urgenza, poi rinforza un altro settore (libretto §7) |
+| nessuno vuole andare | è una scelta. Non insistete: dite l'effetto e andate avanti |
+
+---
+
+## 10. I comandanti e il duello
+
+Un comandante si può sfidare col gesto **Sfidare** dell'eroe del
+suo settore, finché la carta è in gioco, o rispondendo all'urgenza del §9. Il
+duello è lo stesso.
+
+| Comandante | Quando c'è | Come lo si affronta |
+|---|---|---|
+| **Gorthak**, 202 pf | Giorno 1, dal round 3 al 5; Giorno 2, dal round 3 al 5, se ha più di 101 pf | il Giorno 1 è un'urgenza; dopo, col gesto dal Cancello |
+| **Grimjaw**, 122 pf | Giorno 2, round 1 e 2; Giorno 3, round 1 | il Giorno 2 col gesto dal suo settore; il Giorno 3 è un'urgenza |
+
+### Prima che partano, ditelo in chiaro
+
+*«Se scende sotto la metà dei punti ferita scappa. Se lo portate a zero prima che
+scappi, è abbattuto e non torna più. In tutti e due i casi il morale sale di 2.
+Se cadete o vi ritirate, resta dov'è.»*
+
+Poi dite quanto è duro. Le cifre sono volte su cento, dalle prove simulate di
+`ARC08-DEF-2` (§0-bis e Scena 4). «Vinto» somma fuga e abbattimento.
+
+| Chi va | Gorthak: vinto | un eroe a terra | Grimjaw: vinto | un eroe a terra |
+|---|---|---|---|---|
+| **Yrsa** da sola | 81 | 52 | 21 | 82 |
+| **Dara** da sola, dalla torre | 100 | mai | non provato | |
+| **Harbek e Nala** | mai | sempre | mai | sempre |
+| **Harbek e Nala, con Dara** | 100 | 95 | non provato | |
+| **Yrsa, poi Borin**, se un giocatore ha Borin | 99 | 19 | 76 | 68 |
+
+Yrsa e Dara insieme contro Gorthak non sono nella tabella, ma Dara da sola lo
+caccia già sempre. Per il vostro gruppo Grimjaw è troppo forte, e dovete dirlo. Il Giorno 2 c'è
+un'altra via: se entro la fine del round 2 nessuno lo sfida, lo ricaccia il Re.
+Le prove non contano gli incantesimi di Harbek e Nala, che al tavolo aiutano.
+
+### Il duello, dall'inizio alla fine
+
+1. **Tutti tirano il round di battaglia**, anche nei settori di chi è via. In
+   quel round il settore dove sta il comandante non prende tacche. Quelli che gli
+   altri eroi hanno lasciato possono prenderne.
+2. **Mettete la mappa 2A.** Gorthak sta sul ponte, contro il battente; gli eroi
+   escono dallo sportello uno a round. Grimjaw sta in cima alla rampa, dietro
+   due guardie: prima se ne abbatte una. Le posizioni e le tattiche sono in
+   `ARC08-DEF-2`, «Tattiche dei comandanti, round per round». Dara può tirare su
+   Gorthak dalla sua torre: conta come uno dei due eroi e perde il gesto.
+3. **Chi non duella ha qualcosa da fare.** Contro Gorthak muove i due troll,
+   contro Grimjaw le due guardie dietro. Il comandante lo tenete voi.
+4. **Si gioca con le regole normali**, per tutti i round di combattimento che
+   servono. Se siete in ritardo, il duello di Gorthak si ferma al quinto: la
+   testa centrale lo richiama, e non è una vittoria.
+5. **Al conto** segnate l'esito.
+
+| Esito | Morale | La carta | Che cosa succede dopo |
+|---|---|---|---|
+| **fugge**, sotto metà dei pf | **+2** | esce per oggi | segnate i suoi pf. Gorthak ne recupera 15 per notte, e il Giorno 2 torna solo se ne ha più di 101 |
+| **abbattuto**, a 0 pf o meno | **+2**, non in più | esce per tutto l'assedio | il −3 dell'orda si scrive sulla scheda della serata e non tocca i dadi |
+| **perso**: gli eroi cadono o si ritirano | niente | resta | dal round dopo si può sfidare di nuovo. Se era un'urgenza, succede quello che avevate annunciato |
+
+Il +2 si prende una volta per duello. Chi è andato per un'urgenza di due round
+salta due gesti, anche se vince al primo. Un eroe a 0 pf è fuori dalla battaglia
+dei reparti fino a domani, anche se qualcuno lo cura.
+
+---
+
+## 11. La fine del giorno e la pausa
+
+### Dopo l'ultimo round, in quest'ordine
+
+1. **I settori senza eroe**: un d6 per ogni settore tenuto da un capitano del re.
+   Con 1-2 ha ceduto.
+2. **Copiate le tacche di oggi** prima che i giocatori le cancellino: domani
+   Grimjaw sale dove ce ne sono di più.
+3. **Se oggi nessun settore ha ceduto**, morale +1.
+4. **La notte** (libretto §8): ogni reparto vivo riprende 1 PFU, mai oltre il
+   massimo. I distrutti non tornano. Gli eroi recuperano punti ferita e
+   incantesimi. Le trappole non usate il Giorno 1 valgono ancora il Giorno 2.
+5. **Il cancello**: ha 200 pf. Ogni giorno ne perde 80, o 40 se Gorthak è stato
+   cacciato o abbattuto; ogni notte ne riprende 20. Il Giorno 3 cade comunque.
+6. **I pf di Gorthak, di Grimjaw e del Re**, se hanno combattuto.
+7. **La scena della notte**: `ARC08-DEF-2`, Scena 3 dopo il Giorno 1, Scena 5
+   dopo il Giorno 2. Nella seconda c'è la mina, e chi scende non dorme.
+
+### Il rapporto delle perdite
+
+Fatelo a voce, prima di alzarvi. Ognuno legge il suo foglio, e di ogni reparto
+distrutto dice il nome che gli aveva dato. Voi scrivete il vostro.
+
+```
+SERA DEL GIORNO ___        MORALE a sera ____   dopo la notte ____
+
+SETTORE        tacche oggi   ha ceduto   reparti vivi   distrutti (nome)
+CANCELLO          ____           □           ____       __________________
+MURA              ____           □           ____       __________________
+TORRE OVEST       ____           □           ____       __________________
+TORRE EST         ____           □           ____       __________________
+
+URGENZE    risolte ____________________   lasciate ____________________
+GORTHAK    pf ____   fuggito □   abbattuto □   mai sfidato □
+GRIMJAW    pf ____   fuggito □   abbattuto □   ricacciato dal Re □
+RE         pf ____        CANCELLO  pf ____        TRAPPOLE rimaste ____
+RISERVA    entrata in __________________   rimasti □ □ □
+```
+
+Alla fine dell'assedio questo foglio riempie la scheda della serata
+(`ARC08-DEF-2` §7) e la tabella degli obiettivi (§4).
+
+### La pausa fra due serate
+
+- **Prima di chiudere**, i giocatori scrivono le cinque righe del libretto, §8.
+- **L'ultima frase della serata** è una cosa che si vede e che riguarda domani.
+  Dopo il Giorno 1: sotto il Muro Est i giganti lavorano al buio, e la rampa
+  cresce. Dopo il Giorno 2: il Re dice che domani il drago viene per lui.
+- **La volta dopo** si comincia dalle cinque righe lette ad alta voce, poi il
+  morale, i reparti rimasti e il box dell'alba.
+
+**Se vi fermate a metà giorno**, fatelo dopo un conto. Niente notte: nessuno
+recupera, tacche e aiuti del giorno restano. Fotografate il tavolo e segnate i
+PFU di ogni nemico, il round, le carte già giocate, chi è ancora via per
+un'urgenza. Mettete un elastico attorno a ogni mazzo.
+
+---
+
+## 12. Se qualcosa va storto
+
+**La regola che vale sempre**: se non trovate una risposta in un minuto,
+decidete voi a favore dei giocatori, ditelo, segnatelo, e per quella sera resta
+così. Si controlla dopo.
+
+| Che cosa succede | Che cosa fate |
+|---|---|
+| **avete dato un numero sbagliato** | se il round non è chiuso, si corregge chi cambia esito. Se è chiuso, resta com'è, e dal round dopo dite quello giusto |
+| **avete saltato una carta o un'urgenza** | non si recupera. Il round dopo giocate quello che dice la tabella |
+| **si litiga su chi va all'urgenza** | due minuti, poi ognuno scrive il suo gesto e si guarda chi è andato |
+| **un settore ha ceduto** | i suoi reparti sono fuori fino a domani. Il giocatore va a un'urgenza o rinforza un altro settore con Combattere o Comandare. Non lasciatelo fermo nemmeno un round |
+| **hanno ceduto tutti i settori** | la battaglia di oggi è finita: passate alla sera. Domani ogni schiera torna al suo posto coi reparti vivi |
+| **la riserva è finita** | il settore che cede non riceve nessuno, e il +2 non c'è |
+| **un eroe va a 0 pf** | i suoi reparti combattono senza gesto fino a sera. Al giocatore date i nemici di un settore da muovere, o i troll nel duello |
+| **un eroe muore** | torna domani con *rianimare morti* (`ARC08-DEF-2`, Scena 3), o il giocatore prende il capitano (libretto §9) |
+| **manca un giocatore** | la tabella del §6. Se va via a metà serata, i suoi reparti li muove il vicino, senza gesto |
+| **è tutto troppo facile**: nessuna tacca nei primi due round | orda terrificante dal round 3, e raccontate che sono arrivati i reparti migliori |
+| **è tutto troppo duro**: due settori con due tacche al round 3 | orda normale fino a sera, e raccontate che le file si sono allentate |
+| **il round dura troppo** | tirate tutti insieme, non a turno. Le carte e le urgenze restano: tagliate le descrizioni |
+| **siete in ritardo prima di un duello** | dite che il comandante si tiene a distanza e lasciatelo in campo coi suoi effetti; oppure fermatevi dopo il conto e aprite la prossima serata col duello |
+| **vogliono colpire Grimjaw o Gorthak coi reparti** | non si può: non sono un reparto. Si sfidano (§5) |
+| **vogliono colpire il drago coi reparti o con la balista del libretto** | non si può. Gli eroi a tiro hanno un'azione contro di lui al posto del gesto (§5) |
+| **inseguono un comandante che fugge** | dite che oltre il ponte o la rampa c'è l'orda, e lasciateli decidere |
+| **chiedono una cosa che il libretto non dice** | chiedete che cosa vogliono ottenere, e trattatela come il gesto più vicino: Combattere, Comandare o Incantesimo |
+
+Non toccate mai, nemmeno per rimediare, i dadi già tirati e il numero dei PFU
+di un reparto nanico. I giocatori li hanno sul foglio.
+
+---
+
+## 13. Le regole di prova, che qui non valgono
+
+La battaglia media del 6 gennaio (`ARC08-08`, `ARC08-09`) usa il
+morale che comincia da **2**, il gesto *Muro di pietra* di Harbek e il gesto
+*Ispirare competenza* di Nala. Sono **regole di prova**: nell'assedio non si
+usano. Se un giocatore le chiede, dite che si decide dopo la prova.

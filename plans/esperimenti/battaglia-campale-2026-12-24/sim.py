@@ -1077,7 +1077,7 @@ class Battaglia:
         vivi = sum(u.pf > 0 for u in base)
         b12 = sum(g < 3 for g in br)
         usciti = (self.gorthak != "atteso") + (self.grimjaw != "atteso")
-        obiettivi = {                       # 0 pieno, 1 parziale, 2 fallito (ARC08-19 r.228-231)
+        obiettivi = {                       # 0 pieno, 1 parziale, 2 fallito (ARC08-19 r.243-246)
             "breccia": min(2, b12),
             "comandanti": 2 - usciti,
             "cantitrici": 0 if self.mura_g2 is None else 2 if self.mura_g2 <= 3 else 1,

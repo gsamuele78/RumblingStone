@@ -68,7 +68,7 @@ def test_reparti_nanici_e_dell_orda():
 
 
 def test_mazzo():
-    cita("19", 188, "quattordici reparti")
+    cita("19", 203, "quattordici reparti")
     m = sim.mazzo(__import__("random").Random(1), 2)
     assert sorted(t.tipo for t in m).count("hob") == 6 and len(m) == 14
 
@@ -81,7 +81,7 @@ def test_bonus_eroi_dara_contro_orchi():
 
 
 def test_fronti_e_gorthak():
-    cita("18", 58, "| 3 |"); cita("18", 60, "| 2 |"); cita("19", 216, "sale di uno")
+    cita("18", 58, "| 3 |"); cita("18", 60, "| 2 |"); cita("19", 231, "sale di uno")
     b = battaglia()
     assert [b.fronte(b.sett[n]) for n in sim.SETTORI] == [3, 3, 2, 2]
     b.gorthak_in_campo = True
@@ -89,7 +89,7 @@ def test_fronti_e_gorthak():
 
 
 def test_breccia_del_cancello_giorni_2_e_3():
-    cita("19", 218, "sale di uno"); cita("D2", 1615, "dall'alba il fronte del Cancello è 4")
+    cita("19", 233, "sale di uno"); cita("D2", 1615, "dall'alba il fronte del Cancello è 4")
     b = battaglia(); b.g = 2
     assert b.fronte(b.sett["Cancello"]) == 4
     b.g = 1
@@ -99,7 +99,7 @@ def test_breccia_del_cancello_giorni_2_e_3():
 
 
 def test_macigni_due_a_d20_piu_9():
-    cita("19", 215, "d20 + 9")
+    cita("19", 230, "d20 + 9")
     b = battaglia(); b.d = Dadi(1, 17, 1, 16)   # reparto, dado, reparto, dado
     s = b.sett["Cancello"]
     b.macigni(s)
@@ -108,7 +108,7 @@ def test_macigni_due_a_d20_piu_9():
 
 
 def test_capacita_orchi():
-    cita("19", 25, "**+1** AU e **−2** DU"); cita("19", 26, "a 4 PFU o meno")
+    cita("19", 40, "**+1** AU e **−2** DU"); cita("19", 41, "a 4 PFU o meno")
     e = sim.nemico("orchi")
     assert (sim.au_di(e, [e]), sim.du_di(e, [e])) == (10, 14)
     e.nuovo, e.pf = False, 4
@@ -116,19 +116,19 @@ def test_capacita_orchi():
 
 
 def test_formazione_tattica():
-    cita("19", 27, "**+1** DU")
+    cita("19", 42, "**+1** DU")
     a, c = sim.nemico("hob"), sim.nemico("hob")
     assert sim.du_di(a, [a]) == 22 and sim.du_di(a, [a, c]) == 23
 
 
 def test_grimjaw_piu_uno():
-    cita("19", 219, "**+1** ad AU e DU")
+    cita("19", 234, "**+1** ad AU e DU")
     e = sim.nemico("hob")
     assert sim.au_di(e, [e], grimjaw=True) == 13 and sim.du_di(e, [e], grimjaw=True) == 23
 
 
 def test_sbilanciare():
-    cita("19", 28, "**−2** al bianco")
+    cita("19", 43, "**−2** al bianco")
     b = battaglia(); s = settore(b, "Mura", ["lupi"])
     u = s.reparti[0]
     assert b.bonus_bianco(s, u, "colpire", s.campo[0]) == b.bonus_bianco(s, u, "colpire", sim.nemico("hob")) - 2
@@ -262,7 +262,7 @@ def test_eroe_ferito():
 
 
 def test_grimjaw_entra_dove_ci_sono_piu_tacche():
-    cita("19", 253, "più tacche ieri")
+    cita("19", 268, "più tacche ieri")
     b = battaglia()
     b.tacche_ieri = {"Cancello": 0, "Mura": 2, "Torre Ovest": 0, "Torre Est": 0}
     assert b.settore_di_grimjaw() == "Mura"
@@ -271,14 +271,14 @@ def test_grimjaw_entra_dove_ci_sono_piu_tacche():
 
 
 def test_soffio_giorno_3_sulle_mura():
-    cita("19", 286, "**1d4 PFU**")
+    cita("19", 302, "**1d4 PFU**")
     b = battaglia(); b.g = 3; b.d = Dadi(3, 2)
     b.soffio()
     assert [u.pf for u in b.sett["Mura"].reparti] == [8, 9]
 
 
 def test_palla_di_fuoco():
-    cita("19", 217, "d20 + 5 contro 16")
+    cita("19", 232, "d20 + 5 contro 16")
     b = battaglia(); s = b.sett["Mura"]
     b.d = Dadi(1, 4, 11)       # reparto, d4, TS 11+5 = 16: dimezza
     b.palla(s)
