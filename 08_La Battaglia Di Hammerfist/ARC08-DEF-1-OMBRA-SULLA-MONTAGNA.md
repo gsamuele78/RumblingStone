@@ -1990,7 +1990,7 @@ Le mappe della ricognizione sono già in griglia, e non si ricopiano:
 - **MAPPA 1A-3** — Il campo della Mano Rossa, vista strategica, 60 × 60 a 3 m;
 
 e si stampano a parte<!-- apparato -->: tutte in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`, con gli SVG in
-`Mappe/rendered/`<!-- /apparato -->. Sotto c'è la mappa del pendio<!-- apparato -->, la stessa che sta in
+`Mappe/rendered/`<!-- /apparato -->. La mappa del pendio è la 1D, che si gioca nella Scena 8<!-- apparato -->, la stessa che sta in
 quel file come MAPPA 1D, con il suo SVG<!-- /apparato -->.
 
 ### MAPPA 1D — IL PENDIO: l'avanguardia (Scena 8, tattica)
