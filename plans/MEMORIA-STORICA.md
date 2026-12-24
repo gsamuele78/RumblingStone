@@ -6204,7 +6204,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
-
 ### MS-0507 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
 - **Data:** 2026-12-21
 - **PR:** —
@@ -7336,3 +7335,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** contro main con #1089, tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 177 e percorsi di `openapi.json` 181 invariati; i 75 ammessi di `sola_lettura.toml` non cambiano e nessuno è di Homebrewery.
 - **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto. Prova vera del 23/12: `stop-docker.sh` eseguito con un demone Docker vero funziona; l'installazione non si completa su quella macchina (rete).
 - **Questioni aperte:** il codice di Homebrewery scaricato dagli script richiede Node >=26.4 mentre `setup.sh` controlla >=16 (difetto preesistente, non corretto; il clone non è fissato a una versione); `setup.sh`, `start.sh` e `setup-docker.sh` restano da provare fino in fondo su una macchina con rete. `avvia_languagetool` esposto e timeout che lasciava vivi i nipoti, trovati in questo lavoro, li chiude #1089 (MS-0591).
+
+### MS-0593 · 2026-12-21 · STANDARD-STAMPA riconciliato: non si chiude, si dichiara cosa resta (R-056)
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0187
+- **Nodo:** R-056
+- **Temi:** stampa standard-stampa r-056 volume misure riconciliazione adr-0133
+- **Origine:** richiesta della routine «Audit settimanale PR e decisioni» del 21/12; riga del 2026-12-21 «R-056» in `plans/CHANGELOG.md`
+- **Testo:** il piano diceva «~40%, fermo dal 13/11» e la prova di ADR-0133 è scaduta il 28/11 senza risposta scritta (cercato in memoria storica, coda e piano ripresa). Il lavoro è andato avanti altrove: ADR-0145, ADR-0184, ADR-0187 (chiude il cieco di I6: corpo 10,8 pt, box «leggi» in tondo) e ADR-0188. Misura su main `b78e2818`: `misura_stampa --tutti --check` verde su 22 booklet; `misura_distanza_pagine --volume --tutti --check` rosso, 46 misure sotto soglia in 12 booklet (S1 14, S2 9, S3 10, S4 12, S5 1), quindi VOL-5 (stable) è bloccata. Le 46 sono prosa di gioco e appendici, non impaginazione
+- **Decisioni:** non si scrive ✅. Tre card a Jfs con la consigliata: ADR-0133 tenere; D2/I1/I5 chiudere come non perseguiti; V3 a carico di Jfs. L'esito va aggiunto alla voce dopo le risposte
+- **Verifica:** `check_plans_discipline.py` passa; le due misure sopra sono rilanciabili con i comandi citati
+- **Questioni aperte:** le 46 misure del volume (nodo con `autore-prosa-gioco`); I4, la migrazione del Bestiario allo schema, non è misurata
+- **Trovato nel repo:** `plans/PIANO-STANDARD-STAMPA.md` · `docs/audit/volume-booklet.json` · `docs/audit/stampa-booklet.json`
+- **Solo qui:** la cifra ~47% è 9 caselle su 19, conteggio mio; Il 2026-12-22 Jfs sceglie sulla card «Tenere: ADR-0133 accettata», dopo la stampa di prova. Riletto il 2026-12-24 dopo l'unione di main `457c78bb`: `misura_stampa --tutti --check` verde su 22 booklet; volume 47 misure (S1 14, S2 9, S3 11, S4 12, S5 1) in 12 booklet, la differenza dal 46 è la S3 per codice della serata Notte e Alba; I2 torna parziale (righe sotto 7 pt ammesse dai tetti: Abbazia 102, Palio 97, Drappo DM 29), quindi 8 caselle su 15, ~53% affiancata in `/mnt/project-files/stampa-prova-adr0133/`. Lo stesso giorno il coordinatore (non Jfs) ritira le altre due card e sceglie le consigliate: D2, I1, I5 e A4 non perseguiti (si riaprono se HTML/Homebrewery divergono dal PDF al tavolo), V3 fuori piano; cifra ~60%, 9 caselle su 15
