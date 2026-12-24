@@ -285,7 +285,7 @@ I conti qui sotto stanno in questi slot e non oltre.
 
 Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** al giorno, scegliendo al momento fra quelli che conosce (3 di 3°, 4 di 2°, 4 di 1°). CD **14 + livello** dell'incantesimo.
 
-<!-- colonne: 1.4 1.2 3.5 1.1 -->
+<!-- colonne: 1.4 1.2 3.3 1.3 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno **+3** invece di +2, per le stesse cose | **+1** ai tuoi reparti per il giorno (un solo aiuto per il giorno: cantarlo dopo il primo round non serve); il Canto di Guerra Nanico non cambia niente, perché il +1 è lo stesso per tutti i reparti |
