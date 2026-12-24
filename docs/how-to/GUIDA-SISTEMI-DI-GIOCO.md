@@ -163,7 +163,10 @@ strumenti, 3 in parte (`suggest_encounter`, `genera_creatura`,
    ```
 
    Le uscite 3.5 devono restare identiche: i test con le impronte lo
-   controllano. Poi le due misure delle tabelle contro la fonte
+   controllano, e la CI lancia anche
+   `plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta` (12
+   uscite degli strumenti). Se è rosso per una modifica voluta ai dati, il suo
+   messaggio dice come provarlo prima di `--scrivi`. Poi le due misure delle tabelle contro la fonte
    (`misura_plugin_regole.py --check`, che esce 1 se una riga non torna,
    e `misura_regole_complete.py`): righe coperte e giuste devono salire, mai
    scendere.
