@@ -61,6 +61,26 @@ class CongegnoTest(unittest.TestCase):
         self.assertIn("FUORI SCALA", svg)
         self.assertNotIn("(5 quadretti)", svg)
 
+    def test_fazioni_il_nemico_nominato_non_e_dorato_e_la_legenda_segue(self):
+        celle = [(1, 1, "⚫"), (2, 2, "🔵")]
+        note = ["@fazioni", "@nome 🔵 ; Guardie di prova", "@mark 1 ; B2 ; Sergente ; SE", "@mark 2 ; C3 ; Borin qui"]
+        svg = R.render_svg(_griglia(note, celle), "p.md")
+        self.assertIn('stroke="#c8282e" stroke-width="3.2"', svg)
+        self.assertEqual(svg.count('class="pedina-nominata"'), 1)
+        self.assertIn("Oro: i nostri", svg)
+        self.assertNotIn("Guardie di prova", svg)
+
+    def test_nomi_interi_sul_segnalino(self):
+        svg = R.render_svg(_griglia(["@nomi-interi", "@mark 1 ; B2 ; Borin e la guardia"], [(1, 1, "🔵")]), "p.md")
+        self.assertIn('class="targa-nome"', svg)
+        self.assertIn(">BORIN</text>", svg)
+
+    def test_la_legenda_non_nomina_il_teschio_coperto_dalla_fossa(self):
+        svg = R.render_svg(_griglia(["@fossa B2-C2 ; Fossa 1", "@nome 💀 ; Teschio di prova"],
+                                    [(1, 1, "💀"), (2, 1, "💀")]), "p.md")
+        self.assertNotIn("Teschio di prova", svg)
+        self.assertIn("Fossa a metà, coi pali", svg)
+
 
 if __name__ == "__main__":
     unittest.main()
