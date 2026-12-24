@@ -1105,6 +1105,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/coda-vuota"
           python scripts/memoria_coda.py --check "$RUNNER_TEMP/coda-vuota"
 
+      # R-225: la stessa scheda è copiata in ARC08-02, -15, -01 e nel Bestiario,
+      # e le copie si sono già discostate (CA di Borin, scacciare di Harbek).
+      - name: Le copie delle schede pregen di ARC-08 coincidono (R-264)
+        run: python scripts/verifica_copie_pregen.py
+
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
 

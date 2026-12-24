@@ -7486,3 +7486,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la partenza del Re due round di griglia prima della caduta del cancello è [INFERRED]. Le scelte del 24/12 su DEF-3 restano fuori da questa PR (ramo di DEF-3).
 - **Misura:** lettura a freddo: due difetti gravi su tempi e distanze del Re, corretti; cancelli dei contenuti verdi.
 - **Questioni aperte:** la frase del Re; la prosa nuova non votata dal DM; seconda lettura a freddo sulla Scena 6; se i 27 round della barella contino anche i 13,5 m da M14.
+
+### MS-0604 · 2026-12-24 · ARC-08: schede pregen corrette e cancello sulle copie
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc-08 pregen schede copie verifica_copie_pregen simulatore Borin Yrsa Nala Dara Harbek Ragnhild Dana
+- **Origine:** le correzioni delle schede di ARC-08: la stessa scheda è copiata in più file e le copie si erano discostate.
+- **Testo:** `scripts/verifica_copie_pregen.py` confronta ARC08-15, ARC08-01 e `Bestiario/png` con ARC08-02 e gira in CI. Il simulatore dei duelli ha Borin CA 26 e Harbek Volontà +17, con gli esiti rigenerati. Corretto nelle schede: Borin CA 26 (contatto 13, alla sprovvista 26), Postura con i numeri dell'SRD, martello senza ritorno; Dara con due asce da mano (+17/+12/+7), velocità 6 m, Frecce Ricercanti contro l'occultamento e non contro la copertura; Harbek Scacciare 2d6+11 e secondo attacco +13/+8; Nala velocità 6 m, *Immagine Maggiore* al 3°, *Frantumare* tolto; Yrsa velocità 9 m con gli stivali; Ragnhild bastone ferrato e componenti materiali; Canto di Guerra Nanico +3. Tolti a Dara e Harbek gli incantesimi e l'iniziativa inventati in `hammerfist_encounters`.
+- **Decisioni:** il riferimento è ARC08-02; DEF-1 e DEF-2 non sono nel cancello: i loro numeri e percentuali sono stati riportati a mano nella stessa PR, confrontati con le uscite del simulatore. Le cifre dichiarate storiche (DEF-2: quelle di prima del 24/12 sul 44 e 4,0, sulla rampa di Grimjaw, e il Boost log del 25/11) restano. Scelte del coordinatore, non di Jfs, e reversibili: Yrsa Attacco Poderoso −4 a colpire e +8 ai danni (PF1e; il gruppo scrive +4 secondo il 3.5); Postura di Borin 2 volte al giorno; *Suggestione* di Nala di 2° livello, CD 16; i numeri di Dana (Volontà +18, Ascoltare +21) restano e vengono dalla classe; Harbek resta di 280 anni senza modificatori d'età. Per Dana e Harbek lo dice una nota in ARC08-01.
+- **Misura:** su main 4c5f23a4 il cancello trova 2 divergenze, sul ramo del gruppo 12786b09 ne trova 5, sul ramo delle correzioni 0.
+- **Questioni aperte:** le righe di Ragnhild e Yrsa nei libretti ARC08-18 e ARC08-19; sul ramo del gruppo il «Boost log (2026-12-12)» di `Bestiario/png/Yrsa_Portastendardo.md` scrive ancora −4/+4.

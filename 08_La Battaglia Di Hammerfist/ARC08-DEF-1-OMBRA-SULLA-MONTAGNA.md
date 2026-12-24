@@ -1134,7 +1134,7 @@ sotto restano fuori.
 - **La quota**: 60 m sopra le mura. Il drago non scende sotto i 30 m.
 - **La Presenza terrificante**: chi è sulle mura entro 90 m tira Volontà
   **CD 25**, o è **scosso** per 4d6 round (Borin +8, +10 in Postura
-  Difensiva; Dara +5; Nala +11; Harbek +16). La Presenza Comandante di Borin
+  Difensiva; Dara +5; Nala +9; Harbek +17). La Presenza Comandante di Borin
   dà **+2** a chi gli sta entro 9 m sulle mura. Il raggio di 90 m è un
   potenziamento della scheda di Fauci, non SRD: l'SRD dà 72 m al Vecchio,
   la categoria di Fauci (9 m per categoria d'età).
@@ -1338,17 +1338,17 @@ la regola è in `ARC08-DEF-2`, §0-bis, «Il comandante a 0 pf o meno».
 
 | Scontro | Eroi | Oggi | +8 al primo tiro per colpire sul comandante | Un'azione standard in più | Un'azione di movimento in più, un attacco solo |
 |---|---|---|---|---|---|
-| Gorthak | Borin, poi Yrsa | 56 · 43 · 70 | 55 · 44 · 67 | 49 · 51 · 58 | 56 · 43 · 70 |
-| | Yrsa, poi Borin | 43 · 56 · 19 | 44 · 55 · 17 | 33 · 66 · 11 | 43 · 56 · 19 |
-| Grimjaw, la rampa chiusa | Borin e Yrsa | 54 · 19 · 73 | 61 · 20 · 64 | 65 · 18 · 57 | 54 · 19 · 73 |
-| Grimjaw, la rampa aperta (scartata dal DM) <!-- storico: riga --> | Borin e Yrsa | 70 · 22 · 28 | 81 · 18 · 12 | 64 · 33 · 13 | 70 · 22 · 28 |
+| Gorthak | Borin, poi Yrsa | 51 · 48 · 60 | 51 · 48 · 57 | 45 · 54 · 46 | 51 · 48 · 60 |
+| | Yrsa, poi Borin | 44 · 55 · 19 | 46 · 54 · 18 | 34 · 66 · 12 | 44 · 55 · 19 |
+| Grimjaw, la rampa chiusa | Borin e Yrsa | 55 · 21 · 68 | 64 · 22 · 58 | 65 · 20 · 52 | 55 · 21 · 68 |
+| Grimjaw, la rampa aperta (scartata dal DM) <!-- storico: riga --> | Borin e Yrsa | 72 · 21 · 24 | 81 · 18 · 10 | 64 · 34 · 10 | 72 · 21 · 24 |
 
-Il +8 sposta poco contro Gorthak, 1 punto sulle due cifre del comandante e
-2 o 3 sugli eroi a terra, perché Borin e Yrsa lo colpiscono già quasi
-sempre. Contro Grimjaw, che ha CA 27, sposta di più: a rampa chiusa 7 punti
-verso la fuga e 9 in meno di eroi a terra<!-- storico -->, a rampa aperta 11 e 16<!-- /storico -->.
+Il +8 sposta poco contro Gorthak, 0 o 2 punti sulle due cifre del comandante e
+1 o 3 sugli eroi a terra, perché Borin e Yrsa lo colpiscono già quasi
+sempre. Contro Grimjaw, che ha CA 27, sposta di più: a rampa chiusa 9 punti
+verso la fuga e 10 in meno di eroi a terra, a rampa aperta 9 e 14.
 L'azione standard in più pesa di più: contro Grimjaw a rampa chiusa toglie
-16 punti agli eroi a terra, contro Gorthak fino a 12; e contro Gorthak porta
+16 punti agli eroi a terra, contro Gorthak fino a 14; e contro Gorthak porta
 fino a 10 punti dalla fuga allo 0 pf. L'azione di movimento in più dà le
 cifre di oggi: chi la spende per arrivare sul comandante attacca una volta
 sola in quel turno, come senza il punto (regola 3, in fondo alla scena), e
@@ -1465,7 +1465,7 @@ dell'arco di Dara (330 m). Guarda, e ricorda chi ha visto.
   se ne va, e non lo si interroga, perché le file degli hobgoblin si
   chiudono sul corpo. Il morale non si muove. Nelle prove non è raro: il
   sergente fugge solo al suo turno, e prima di quel turno Borin lo porta a
-  0 pf o meno 43 volte su cento, Yrsa 41; nella versione più dura 58 e 14
+  0 pf o meno 43 volte su cento, Yrsa 41; nella versione più dura 57 e 14
   («Cosa dicono le prove», sotto).
 - **La retroguardia.** Nel round della ritirata un eroe resta indietro a
   coprire gli altri: in quel round **nessuna squadra è travolta**. L'eroe
@@ -1525,10 +1525,10 @@ sono volte su cento, e i round sono la media di quell'esito. <!-- storico -->Fin
 
 | Chi lo sfida | lui fugge | lui a 0 pf o meno | round alla fuga | round a 0 pf | un eroe a terra |
 |---|---|---|---|---|---|
-| Borin | 57 | 43 | 1,7 | 1,3 | mai |
+| Borin | 57 | 43 | 1,6 | 1,3 | mai |
 | Yrsa | 59 | 41 | 1,1 | 1,1 | mai |
 | Harbek | 95 | 5 | 3,9 | 3,4 | mai |
-| Nala | 92 | meno di 1 | 4,1 | 4,2 | 7 |
+| Nala | 95 | 1 | 4,0 | 3,9 | 4 |
 
 Al primo round il duello è già chiuso una volta su due con Borin (50) e
 nove su dieci con Yrsa (90), contando i due esiti.
@@ -1537,13 +1537,13 @@ nove su dieci con Yrsa (90), contando i due esiti.
 
 | Chi lo sfida | lui fugge | lui a 0 pf o meno | round alla fuga | round a 0 pf | un eroe a terra |
 |---|---|---|---|---|---|
-| Borin | 42 | 58 | 2,3 | 2,0 | mai |
+| Borin | 43 | 57 | 2,3 | 2,0 | mai |
 | Yrsa | 86 | 14 | 1,6 | 1,8 | mai |
 | Harbek | 63 | 1 | 4,6 | 4,1 | 37 |
-| Nala | 19 | mai | 4,0 | — | 82 |
+| Nala | 25 | mai | 3,9 | — | 77 |
 | Borin e Yrsa | 31 | 69 | 1,2 | 1,2 | mai |
-| Harbek, con Dara dalla riga 03 | 85 | 15 | 2,6 | 2,4 | 1 |
-| Nala, con Dara dalla riga 03 | 88 | 12 | 2,7 | 2,4 | 7 |
+| Harbek, con Dara dalla riga 03 | 77 | 23 | 2,2 | 2,0 | 0 |
+| Nala, con Dara dalla riga 03 | 77 | 23 | 2,2 | 2,0 | 2 |
 
 Quale tabella si gioca lo decide la squadra, non chi sfida. Con Borin o Yrsa
 fra i quattro eroi il sergente è quello di A.4-bis per tutta la serata, e si
@@ -1944,9 +1944,9 @@ giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per gra
 
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
-| **Borin** | 142 | 25 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
-| **Dara** | 102 | 20 | +5 | **+20** (+26 contro gli orchi, +24 contro i giganti, +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
-| **Harbek** | 114 | 22 | +16 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
+| **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
+| **Dara** | 102 | 20 | +5 | **+20** (+26 contro gli orchi, +24 contro i giganti, +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
+| **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +10 (+2 contro incantesimi) | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Diplomazia **+17**, Intimidire **+17**, Ascoltare **+16** e Osservare **+16** (nella scheda PF1e sono un'abilità sola), Cavalcare +16, Furtività −5 | Comune, Nanico |
