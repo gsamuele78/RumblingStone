@@ -35,6 +35,7 @@ import os
 from pathlib import Path, PurePosixPath
 
 import re
+import sys
 import unicodedata
 
 __all__ = ["slug", "piega_ascii", "senza_storia", "RIGA_DI_STORIA"]
@@ -1022,6 +1023,7 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
             lambda m: m.group(1) if not md[:m.start()].strip() else "<!-- nuova-pagina -->\n\n" + m.group(1), md)
     else:
         md = togli_schede_da_tavolo(_SEGNO_SENZA_SCHEDA.sub("", md))
+    md = togli_note_di_lavoro(md, f.name)
     return togli_etichette_pilastri(traduci_rimandi(guida_capitoli(md, capitoli), f, capitoli))
 
 
@@ -1035,6 +1037,30 @@ _VOCE_PILASTRO = re.compile(rf"^(?:{_PILASTRO}\s+(?:lead|support)(?:\s+qui)?|pil
 _PARENTESI = re.compile(r"[ \t]?(?P<e>)\((?P<d>[^()\n]*)\)")
 #: la stessa parentesi in corsivo o in grassetto: si toglie con i suoi asterischi
 _PARENTESI_ENFASI = re.compile(r"[ \t]?(?P<e>[*_]{1,2})\((?P<d>[^()\n]*)\)(?P=e)")
+
+
+# Le note di lavoro `[INFERRED …]` (R-362): nel sorgente segnano ciò che non è
+# canone, al tavolo sono un buco. La stampa le toglie e dice quante e da dove,
+# così la scelta aperta non si perde. Un livello di parentesi quadre annidate
+# («base: [SRD: Grapple]»); la marca non attraversa una riga vuota.
+_NOTA_APERTA = re.compile(
+    r"[ \t]*\(?`?\[INFERRED\b(?:[^\[\]\n]|\[[^\[\]\n]*\]|\n(?![ \t>]*\n)){0,600}\]`?\)?")
+#: la riga rimasta con il solo segno d'elenco o di citazione
+_RIGA_SVUOTATA = re.compile(r"^[ \t]*(?:[-*+]|\d+\.|>)[ \t]*[.,;:]?[ \t]*\n", re.M)
+_NOTE_DETTE: "set[tuple[str, int]]" = set()
+
+
+def togli_note_di_lavoro(md: str, da: str) -> str:
+    """Il testo senza le note `[INFERRED …]`; su stderr quante e da quale file."""
+    righe_prima = md
+    md, n = _NOTA_APERTA.subn("", md)
+    if not n:
+        return righe_prima
+    md = _RIGA_SVUOTATA.sub("", md)
+    if (da, n) not in _NOTE_DETTE:
+        _NOTE_DETTE.add((da, n))
+        print(f"  ⚠ {n} note di lavoro [INFERRED] escluse dalla stampa: {da}", file=sys.stderr)
+    return md
 
 
 def togli_etichette_pilastri(md: str) -> str:
