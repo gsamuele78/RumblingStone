@@ -72,6 +72,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ### Corretto
 
 - Gli strumenti non leggono più CA, pf e tiri salvezza dalle righe di storia di una scheda (Boost log, Benchmark, changelog, «era:»): `dm.py` propone meno blocchi derivati, e i dossier che rimandano a un file d'arco non mostrano numeri vecchi (R-359).
+- Nei booklet stampati da Typst nessuno schema o comando scende più sotto 7 pt: i blocchi FATTO/LETTURA/NOME/PORTE stanno in colonna con l'etichetta, e il testo che segue un riquadro largo non lo scavalca. Nel booklet DM del Drappo le righe sotto 7 pt passano da 29 a 0 e le pagine da 85 a 86. Le scritte dentro le mappe non cambiano (R-056).
 - Sicurezza del server dei tool: un nome di file scelto dal client non porta cartelle, nessun percorso entra in `.git/` o comincia per `~`, nessun valore testuale comincia per «-», il tool non eredita lo stdin del server, e timeout e segnali di chiusura fermano l'intero albero dei processi.
 - Nell'interfaccia locale, senza JavaScript, ogni invio di un modulo riceveva 403: il difetto era nel codice unito con R-238 (#1073), dove `Referrer-Policy: no-referrer` faceva mandare `Origin: null` al browser. Ora è `same-origin`. Il cookie malformato di un'altra applicazione su 127.0.0.1 non nasconde più il motore scelto (R-239).
 - Nelle schede PG stampate la linguetta del margine esterno non copre più il testo: succedeva alle pagine 3 e 5 delle schede del Drappo. Il margine esterno passa da 1 a 1,4 cm e ogni scheda resta di una pagina (R-354).

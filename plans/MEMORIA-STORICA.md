@@ -7394,3 +7394,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `verifica_scheda --json` (Bestiario e stand-alone), `conformita_statblocchi`, `validate_bestiario` (anche `--rules`) ed `extract_statblocks --check` escono identici. `derive_statblocks` passa da 6 a 3 proposte e il cambio viene dal codice: Orion, Signore Ventolesto e zog-tar nascevano da righe di storia, e Dara passa fra i «fermi»; la fotografia è rigenerata. `impronta_creature`: 120 chiavi (58 lunghezze di `senza_note`, 62 derivazioni di schede senza blocco). Nei master d'arco `estrai` e `talenti` cambiano in DEF-3, regia di ARC-07, ARC08-02, errata di ARC08, Torneo, Sabotaggio e Upscale, tutti per righe di storia tolte. Su Varis l'attacco atteso passa da 9 a 7 (scritto 7); CA di xilthra-velssin da 24 a 30 e di dauth-commander da 26 a 28, come nel blocco.
 - **Dossier senza più numeri letti:** Dara, Borin Giuraferro, Capitano Lunapiena, Dana Forgiapietra, Harbek Runaforte, Nala Cantapietre, Orion, Re Thorek, Signore Ventolesto, Fauci di Palude, Gorthak, e il `pf-dado` di duergar-scala-di-ossa. Il dossier di Dara non scrive la CA.
 - **Questioni aperte:** il riepilogo «Scheda 2: DARA» di `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` (riga 3026) scrive CA 21 contro 20 di `ARC08-02` §3; `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`. Restano letti: una riga di storia senza una delle sue etichette, «era:» a capo di un paragrafo senza riga vuota, e una tabella di soli valori di prima sotto un titolo che non dice «Boost log» o «Benchmark».
+
+### MS-0597 · 2026-12-24 · R-056: le griglie non scendono sotto 7 pt, e un riquadro largo non si fa superare
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0020, ADR-0188
+- **Nodo:** R-056
+- **Temi:** stampa typst corpo minimo 7 pt griglia float place.flush etichette Drappo Palio
+- **Origine:** residuo «righe sotto 7 pt» del piano standard stampa; numero dato dal coordinatore.
+- **Testo:** i blocchi FATTO, LETTURA, NOME e PORTE passano da griglia a `#etichette` (rientro sospeso, parole invariate); il pavimento delle griglie va da 5,5 a 7 pt e la soglia di scavalco da 78 a 61 celle; il float di griglia porta il titolo ed è seguito da `place.flush()`.
+- **Decisioni:** scartate tre prove: salto di pagina prima di ogni griglia larga (Drappo DM da 85 a 88 pagine), pannelli affiancati impilati in colonna (buchi a p. 16 e p. 20 con pannelli uniti, pannello spezzato fra le colonne altrimenti), solo pavimento a 7 pt senza etichette (i blocchi salivano sopra il proprio titolo).
+- **Misura:** Drappo DM righe sotto 7 pt 29 → 0, pagine 85 → 86; Palio 68 → 68. Riquadri superati dal testo seguente (main, senza, con la regola): Palio 1/1/0, Drappo DM 0/1/0.
+- **Questioni aperte:** due riquadri salgono sopra il testo che li precede (Drappo DM p. 82, Palio p. 12); mappe di Abbazia e Palio sotto 7 pt. Il 24/12 Jfs approva le pagine del Drappo DM (86 pagine, bianco in fondo alla 20 e quasi tutta la 23); il tetto `testi_sotto_minimo` del Drappo DM scende da 30 a 0.

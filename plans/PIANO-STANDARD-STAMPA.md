@@ -137,7 +137,7 @@ non tocca codice, quindi vale anche per main):
 | `misura_distanza_pagine.py --volume --tutti --check` | **rosso: 47 misure sotto le soglie, in 12 booklet** |
 | Delle 47, per misura | S1 14 · S2 9 · S3 11 · S4 12 · S5 1 |
 | Serata Notte e Alba | 3 sotto soglia: S1 8 capitoli su 17 con introduzione, S3 per codice 14%, S3 per nome 14% |
-| Righe sotto 7 pt ancora ammesse dai tetti | Abbazia 102 (le prime, a pagina 5, sono etichette di una pianta: «NAVATA», «ABSIDE», 2,5-3,2 pt) · Palio 97 · Drappo DM 29 |
+| Righe sotto 7 pt ancora ammesse dai tetti | Abbazia 102 (le prime, a pagina 5, sono etichette di una pianta: «NAVATA», «ABSIDE», 2,5-3,2 pt) · Palio 97 · Drappo DM 0 (era 29, dal 24/12) |
 
 Non si chiude con un ✅: 47 misure sotto soglia sono lavoro vero, e le
 introduzioni e le appendici sono prosa di gioco (`autore-prosa-gioco` con la
@@ -329,3 +329,31 @@ schede in appendice come *Red Hand of Doom***. [ADR-0122](adr/ADR-0122-il-volume
 - Formati: si assume A4; A5 c'è già nel tema per i libretti.
 - Le pagine degli AP per A3: dal DM o dalle fonti legali che si raggiungono
   dall'ambiente.
+
+## Righe sotto 7 pt (nodo R-056, 2026-12-24)
+
+Il Drappo DM aveva 29 righe sotto 7 pt, tutte dalle griglie a spaziatura fissa
+del tema; ora sono 0. Le regole stanno in `rumblingstone-editoria` §2:
+
+- i blocchi FATTO, LETTURA, NOME e PORTE sono prosa con l'etichetta, in colonna
+  con rientro sospeso;
+- nessuna griglia scende sotto 7 pt (prima 5,5): oltre 61 celle (prima 78)
+  scavalca le due colonne e porta con sé il titolo;
+- dopo un riquadro largo il tema esegue `place.flush()`, così il testo che
+  segue non lo supera.
+
+`place.flush()` agisce solo dove c'è un riquadro largo, cioè Palio e Drappo DM:
+il Palio resta a 68 pagine, il Drappo DM passa da 85 a 86 con la p. 23 quasi
+vuota. Riquadri superati dal testo che li segue (main, senza la regola, con la
+regola): Palio 1, 1, 0; Drappo DM 0, 1, 0.
+
+Restano:
+
+- due riquadri sopra il testo che li precede (Drappo DM p. 82, «Rigenerare»;
+  Palio p. 12, «3. Struttura»);
+- le scritte sotto 7 pt nelle mappe di Abbazia e Palio, che dipendono dallo
+  standard delle mappe.
+
+Jfs ha approvato le pagine il 2026-12-24. Il tetto delle righe piccole del
+Drappo DM in `docs/audit/stampa-booklet.json` è 0.
+

@@ -833,23 +833,43 @@
   }
 }
 
+// R-056: un blocco FATTO/LETTURA/NOME/PORTE è prosa con l'etichetta in testa.
+// Sta in colonna a 7 pt con rientro sospeso: l'etichetta a sinistra, il testo
+// a capo sotto di sé, e le stesse parole.
+#let etichette(..voci) = block(width: 100%, breakable: true, {
+  for v in voci.pos() {
+    grid(columns: (2.1cm, 1fr), column-gutter: 3pt,
+      text(size: 7.4pt, weight: 700, tracking: 0.3pt)[#v.at(0)],
+      text(size: 7.6pt)[#v.at(1)])
+  }
+})
+
 // Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco
 // preformattato) non va mai a capo: una mappa che va a capo è una fila di
 // simboli. Se è più larga dello spazio, il corpo scende finché ci sta, non
-// sotto i 5,5 pt. Che la griglia stia in colonna o su una pagina A4 lo decide
+// sotto i 7 pt; solo se a 7 pt andrebbe comunque a capo scende fino a 5,5
+// (meglio piccola che spezzata). Che la griglia stia in colonna o su una pagina A4 lo decide
 // l'esportatore (`CELLE_COLONNA`); qui si garantisce solo che non si spezzi.
 // `larga`: uno schema che non è una mappa e non entra in colonna nemmeno a
-// 5,5 pt scavalca le due colonne, come una tabella larga.
-#let griglia(testo, corpo: 9pt, minimo: 5.5pt, larga: false) = {
+// 7 pt scavalca le due colonne, come una tabella larga.
+#let griglia(testo, corpo: 9pt, minimo: 7pt, larga: false, titolo: none) = {
   let dentro = layout(spazio => {
     let fatto(dim) = { show raw: set text(size: dim); raw(testo, block: true) }
     let naturale = measure(fatto(corpo)).width
     let dim = if naturale > spazio.width {
-      calc.max(minimo, corpo * (spazio.width / naturale) * 0.98)
+      let giusto = corpo * (spazio.width / naturale) * 0.98
+      let pavimento = calc.max(minimo, giusto)
+      if naturale * (pavimento / corpo) > spazio.width { calc.max(5.5pt, giusto) } else { pavimento }
     } else { corpo }
     block(breakable: not larga, width: 100%, fatto(dim))
   })
-  if larga { place(top, float: true, scope: "parent", clearance: 12pt, dentro) }
+  // R-056: il titolo della griglia viaggia con lei, nello stesso float
+  if larga { place(top, float: true, scope: "parent", clearance: 12pt, block(breakable: false, {
+    if titolo != none { titolo }
+    dentro
+  }))
+    place.flush()
+  }
   else { dentro }
 }
 

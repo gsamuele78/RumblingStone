@@ -1197,6 +1197,9 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [x] le tre scelte aperte sono recepite: ADR-0133 da Jfs, D2/I1/I5 e V3 dal coordinatore (2026-12-22, reversibile) · `grep -q "Non perseguiti (scelta del coordinatore" plans/PIANO-STANDARD-STAMPA.md`
     - [ ] le 47 misure del volume sotto soglia (erano 46 il 21/12) hanno un nodo con `autore-prosa-gioco` · non verificabile: il nodo non esiste ancora
   - Nodo proposto (numero da assegnare al coordinatore): «Portare lo standard del volume sotto soglia sui 12 booklet», Resp `autore-prosa-gioco` con la skill di stile (introduzioni S1, descrizioni vicine alle mappe S3, appendici di regione S4), poi `impaginatore` e `lettore-a-freddo`; prima i 2 booklet della serata Notte e Alba (S1 e S3), poi gli altri. Misura: `python3 scripts/misura_distanza_pagine.py --volume --tutti --check` da 47 a 0; prosa passata dal voto cieco (ADR-0093). Sblocca VOL-5.
+  - Stato 24/12, righe sotto 7 pt (parte del residuo I2): nel Drappo DM da 29 a 0 ([PIANO-STANDARD-STAMPA](PIANO-STANDARD-STAMPA.md#righe-sotto-7-pt-nodo-r-056-2026-12-24)); Jfs ha approvato le pagine il 24/12 (86 pagine).
+  - Difetto residuo: due riquadri larghi salgono sopra il testo che li precede (Drappo DM p. 82, «Rigenerare»; Palio p. 12, «3. Struttura»). `place.flush()` mette il riquadro prima di ciò che segue e non agisce su ciò che precede.
+  - Resta: i due riquadri sopra; le righe sotto 7 pt nelle mappe di Abbazia e Palio (standard delle mappe).
 
 - [x] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
   - Padre: F · Ordine: 35 · Milestone: continuo · Visto: #739 · f41665dc · 2026-12-10 · azione piano
