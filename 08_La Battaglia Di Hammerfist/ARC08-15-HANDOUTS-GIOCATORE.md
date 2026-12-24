@@ -30,7 +30,7 @@
   dopo. Quello che i quattro perdono è perso.
 - Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
   della vostra gemma.
-- Se il tuo eroe muore, per il resto delle serate giochi da capitano
+- Se il tuo eroe muore, da quel momento giochi da capitano
   («Libretto» §9, modo C). Nella Sessione 1, dopo la ricognizione, guidi
   nell'avanguardia la squadra di guastatori del caduto, senza gesto.
 - Alla fine della Sessione 1 c'è una battaglia a reparti, col libretto della
@@ -39,8 +39,8 @@
   sui paragrafi 1, 3 e 4 (con Scavare), sul gesto Combattere e Comandare del
   5, sulla tacca del 7 e sulle regole del pendio del 13, e poi un primo round
   giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco
-  (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della
-  Sessione 2.
+  (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'alba del primo
+  giorno d'assedio.
 
 ---
 
