@@ -55,6 +55,7 @@ PARAMETRI = {
     "gesti_propri": "no",       # si: Harbek «puntellare» (d20+11 CD 15, +1 PFU) e Nala «falsa ritirata» (d20+22 CD 30, −2 a un reparto nemico), una volta al giorno [proposta, da approvare]
     "controcanto": "no",        # si: Nala basta da sola per le Cantitrici: con Ispirare Competenza (ARC08-15) sostiene il canto; non sostituisce una voce caduta (DEF-2:1863) [proposta]
     "muro_di_pietra": "no",     # si: gesto di Harbek, una volta al giorno: con due tacche, il suo settore non ne prende nel round (Muro di Pietra di 5°, ARC08-15) [proposta]
+    "duello_urg": "vero",     # urgenza col comandante: vero = va vinto il duello (ARC08-18 §12) | invio = basta andarci
     "altrove": "si",            # card DM 2026-12-24: l'eroe del settore caduto rinforza un altro | no
     "sorvolo": "uno",         # uno (card DM 2026-12-24) | tutti i balestrieri della torre | uno
     "p_drago": 0.15,            # Dara toglie almeno 1 pf a Fauci al sorvolo

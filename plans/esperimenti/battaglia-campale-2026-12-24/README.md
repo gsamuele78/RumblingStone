@@ -109,3 +109,19 @@ Il thread dell'ARC-08 ha corretto le due schede (in locale, entrano dopo la
 simulatore non usa CA né Attacco Poderoso nei settori; le tabelle dei duelli
 `GORTHAK` e `GRIMJAW` precedono però queste schede e vanno ricalcolate quando
 saranno su main. Riguarda le squadre B e C, non la squadra A.
+
+## Duello col comandante nelle urgenze (24/12, sera)
+
+`duello_urg="vero"` (default): per Gorthak e Grimjaw l'invio non basta, il duello si
+vince con le probabilità delle tabelle di DEF-2 (in due vale la riga migliore fra
+quelle dei mandati: ipotesi). `"invio"` rifà le misure precedenti. 12 semi × 500,
+schema C2, politica «stato», scelte buone; danno serio nei giorni 1/2/3, per cento:
+
+| Variante | invio | vero |
+|---|---|---|
+| base | 15,6 / 40,4 / 43,4 | 12,4 / 36,5 / 47,6 |
+| morale 2 | 11,2 / 35,9 / 40,5 | 10,5 / 33,8 / 46,0 |
+| due gesti | 15,5 / 39,1 / 41,7 | 12,5 / 35,3 / 46,1 |
+| morale 2 + gesti | 11,2 / 34,3 / 37,4 | 10,4 / 33,1 / 45,4 |
+
+Il pendio e la ritirata non sono modellati.

@@ -8,6 +8,7 @@ Esperimento (ADR-0096), non uno strumento del repo.
 
     python3 -m pytest -q test_urgenze.py
 """
+import itertools
 import random
 from dataclasses import dataclass, field
 
@@ -172,6 +173,9 @@ class Battaglia(sim.Battaglia):
             return
         if len(liberi) < u.eroi:
             return
+        if u.nome in ("Gorthak", "Grimjaw") and self.P["duello_urg"] == "vero":
+            self._duello_urgenza(u, i, liberi)
+            return
         liberi.sort(key=self._nemici)          # il più scarico costa meno
         scelti = liberi[:u.eroi]
         if self.politica_urg == "stato":
@@ -193,6 +197,55 @@ class Battaglia(sim.Battaglia):
         u.coperta = True
         self.inviati += len(scelti)
         self.novita.add((self.g, self.r))
+
+    def odds_duello(self, chi, squadra):
+        """(vince, lo abbatte, un eroe cade) per cento: la riga migliore delle tabelle di DEF-2
+        fatta solo di eroi mandati. Chi arriva in più non cambia le cifre."""
+        tab = sim.GORTHAK if chi == "Gorthak" else sim.GRIMJAW
+        righe = [v for k, v in tab.items() if set(k) <= set(squadra)]
+        if not righe:
+            return (0, 0, 100)
+        fugge, muore, giu = max(righe, key=lambda v: (v[0] + v[1], -v[2]))
+        return (fugge + muore, muore, giu)
+
+    def _duello_urgenza(self, u, i, liberi):
+        """ARC08-18 §12: andarci non basta, il duello si gioca nel primo round e va vinto;
+        i gesti saltati restano quelli di tutta l'urgenza."""
+        squadre = list(itertools.combinations(liberi, u.eroi))
+        scelti = max(squadre, key=lambda k: (self.odds_duello(u.nome, k)[0], -sum(map(self._nemici, k))))
+        vince, muore, giu = self.odds_duello(u.nome, scelti)
+        if self.politica_urg == "stato":
+            costo = sum(u.durata * (1 + self._nemici(h) / 20) for h in scelti)
+            if (self.peso_stato(u) + 2 * PUNTI_MORALE) * vince / 100 <= costo:
+                return
+        elif self.politica_urg == "bene":
+            if u.peso * vince / 100 <= self.costo * u.eroi * u.durata:
+                return
+        elif self.politica_urg == "caso":
+            if self.urg_rng.random() < 0.5:
+                return
+            scelti = self.urg_rng.choice(squadre)
+            vince, muore, giu = self.odds_duello(u.nome, scelti)
+        for h in scelti:
+            self.busy[h] = i + u.durata - 1
+        self.inviati += len(scelti)
+        self.novita.add((self.g, self.r))
+        x = self.urg_rng.random() * 100
+        if x < vince:
+            u.coperta = True
+            esito = "abbattuto" if x < muore else "fuggito"
+            self.delta_morale += 2
+            self.applica_morale()
+            if u.nome == "Gorthak":
+                self.gorthak, self.gorthak_in_campo = esito, False
+            else:
+                self.grimjaw, self.grimjaw_in = esito, None
+        if self.urg_rng.random() * 100 < giu:
+            mischia = [h for h in scelti if h not in ("Dara", "Nala")] or list(scelti[:1])
+            self.eroi[mischia[self.urg_rng.randrange(len(mischia))]].a_terra = True
+        for h in scelti:
+            if h in self.decisivo:
+                self.decisivo[h][self.g - 1] = True
 
     def peso_stato(self, u):
         """Quanto vale evitare l'effetto adesso: una tacca pesa di più se il settore

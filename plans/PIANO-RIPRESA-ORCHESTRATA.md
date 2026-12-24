@@ -1148,7 +1148,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-364** La battaglia campale di Hammerfist: libretto dei giocatori, booklet del DM, simulatore e prova al tavolo
   - Padre: E · Ramo: campagna · Milestone: continuo
-  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-370 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: libretto dei giocatori e scaramuccia in proposta, letti solo da lettori simulati; booklet del DM non scritto; nessuna prova al tavolo.
   - Chiusura: i nodi figli sono chiusi: i due booklet sono scritti sull'arco esistente, le soglie sono misurate, la prova del 6/1/2027 è stata giocata e i resoconti sono entrati nei testi.
   - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` passa; la prova al tavolo non è verificabile da un comando.
@@ -1206,7 +1206,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [x] il foglio delle perdite è nel libretto · `grep -q "### Il foglio delle perdite" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
     - [ ] il foglio del DM e le pause sono scritti e impaginati · non verificabile: serve il booklet del DM
 
-- [ ] **R-370** Prove della campale: letture a freddo, scaramuccia al ponte e tavolo del 6/1/2027
+- [ ] **R-373** Prove della campale: letture a freddo, scaramuccia al ponte e tavolo del 6/1/2027
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
   - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: fogli scritti e provati da lettori simulati (terzo giro: due senza punti oscuri, uno con uno solo, poi chiuso); vittorie simulate 74/80/86% con scelte buone al 50/60/70; regole di prova, non canone; mappa da fare.
@@ -1217,14 +1217,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] la scaramuccia ha la mappa disegnata · non verificabile: oggi c'è solo lo schema nel foglio
     - [ ] la prova è giocata e i resoconti sono entrati · non verificabile: avviene al tavolo
 
-- [ ] **R-371** Dopo la prova: la storia che segue la campale del 6/1/2027
+- [ ] **R-374** Dopo la prova: la storia che segue la campale del 6/1/2027
   - Padre: E · Ramo: campagna · Milestone: continuo
-  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-370 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0607 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: non iniziato.
   - Chiusura: ciò che la prova e le serate della campale cambiano (regole tenute, perdite, esiti) è scritto in ARC08-10 e nelle serate successive, e il giocato è sul ramo di gruppo.
   - Misura: non verificabile: dipende dal tavolo.
   - Criteri:
-    - [ ] la prova R-370 è chiusa · `grep -q "^- \[x\] \*\*R-370\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] la prova R-373 è chiusa · `grep -q "^- \[x\] \*\*R-373\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
 ## 8. Ondata F · Casi in sospeso e disciplina
 

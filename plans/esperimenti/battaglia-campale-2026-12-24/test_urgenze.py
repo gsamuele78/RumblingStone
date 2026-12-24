@@ -125,3 +125,22 @@ def test_muro_di_pietra_e_un_gesto_solo_con_due_tacche_una_volta_al_giorno():
     assert "muro" in b.gesti_legali(s)
     b.eroi["Harbek"].muro_il = 1
     assert "muro" not in b.gesti_legali(s)
+
+
+def test_urgenza_comandante_col_duello_vero_si_puo_perdere():
+    # Harbek e Nala contro Gorthak: nelle tabelle di DEF-2 non lo battono mai.
+    b = U.Battaglia("bene", seed=1, party=("Yrsa", "Dara", "Harbek", "Nala"), scheda="C2",
+                    politica_urg="stato")
+    assert b.odds_duello("Gorthak", ("Harbek", "Nala"))[0] == 0
+    assert b.odds_duello("Gorthak", ("Yrsa", "Dara"))[0] == 100
+    assert b.odds_duello("Grimjaw", ("Yrsa", "Dara"))[0] == 21
+
+
+def test_duello_perso_non_copre_l_urgenza():
+    esiti = {"invio": 0, "vero": 0}
+    for modo in esiti:
+        for seme in range(200):
+            o = U.Battaglia("bene", seed=seme, party=("Yrsa", "Dara", "Harbek", "Nala"), scheda="C2",
+                            politica_urg="stato", ordine_ripetuto="no", duello_urg=modo).gioca()
+            esiti[modo] += "Grimjaw" in o["urgenze_scoperte"]
+    assert esiti["vero"] > esiti["invio"]
