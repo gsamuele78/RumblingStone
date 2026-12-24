@@ -9,13 +9,17 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import api_rotte  # noqa: E402
 import dm  # noqa: E402
+import motore_scheda  # noqa: E402
 from dmcore import esecutore as e  # noqa: E402
+from dmcore import interfacce as ifc  # noqa: E402
+from dmcore import sistemi  # noqa: E402
 
 TOKEN = "token-di-prova"
 
@@ -33,12 +37,21 @@ class Base(unittest.TestCase):
     scrittura = False
 
     @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return {"lento": _tool_finto(cartella, "lento", 0.6),
+                "svelto": _tool_finto(cartella, "svelto", 0.0),
+                "scrive_canone": {**_tool_finto(cartella, "scrive_canone", 0.0),
+                                  "side_effects": {"writes_canon": True, "git_commit": False}}}
+
+    @classmethod
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
-        cls.catalogo = {"lento": _tool_finto(Path(cls._tmp.name), "lento", 0.6),
-                        "svelto": _tool_finto(Path(cls._tmp.name), "svelto", 0.0),
-                        "scrive_canone": {**_tool_finto(Path(cls._tmp.name), "scrive_canone", 0.0),
-                                          "side_effects": {"writes_canon": True, "git_commit": False}}}
+        cls.catalogo = cls.crea_catalogo(Path(cls._tmp.name))
+        # i tool finti sono fra gli ammessi come quelli veri: senza, la sola lettura li nega tutti
+        finti = mock.patch.object(e, "ammessi",
+                                  lambda vera=e.ammessi(): {**vera, "lento": {}, "svelto": {}})
+        finti.start()
+        cls.addClassCleanup(finti.stop)
         cls.server = api_rotte.crea_server(cls.catalogo, cls.scrittura, TOKEN, 0)
         cls.porta = cls.server.server_address[1]
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
@@ -216,6 +229,55 @@ class TestScrittura(Base):
         self.assertEqual(self.chiedi("GET", "/v1/salute")[1]["sola_lettura"], False)
 
 
+class TestSistema(Base):
+    """Un tool che cambia la macchina (`side_effects.system`) non parte dall'API, nemmeno con --allow-write."""
+
+    scrittura = True
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return api_rotte.e.carica()                 # il catalogo vero, quello di `dm.py api`
+
+    def test_sistema_homebrewery_e_404_e_non_lancia_niente(self):
+        with mock.patch.object(api_rotte.e.subprocess, "run") as run:
+            for nome in ("homebrewery_setup", "homebrewery_start", "homebrewery_docker",
+                         "homebrewery_docker_stop"):
+                stato, _, corpo = self.chiedi("POST", f"/v1/tool/{nome}", {})
+                self.assertEqual(stato, 404, (nome, corpo))
+        run.assert_not_called()
+
+
+class TestMotore(Base):
+    """R-239: il motore di regole nel contratto e nell'API (ADR-0181 §7)."""
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return {"verifica_scheda": e.carica()["verifica_scheda"]}   # il tool vero, col suo manifest
+
+    def test_motore_elenco_dei_sistemi_attivi_e_dei_motori(self):
+        stato, dati, _ = self.chiedi("GET", "/v1/motori")
+        self.assertEqual(stato, 200)
+        self.assertEqual(dati["sistemi_attivi"], sistemi.attivi())
+        self.assertEqual(dati["motori"], list(motore_scheda.MOTORI))
+
+    def test_motore_i_sistemi_attivi_si_leggono_da_sistemi_toml_a_ogni_richiesta(self):
+        with mock.patch.object(sistemi, "attivi", return_value=["pf2e"]):
+            self.assertEqual(self.chiedi("GET", "/v1/motori")[1]["sistemi_attivi"], ["pf2e"])
+
+    def test_motore_e_una_enumerazione_del_contratto(self):
+        contratto = json.loads(ifc.OPENAPI_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(contratto["components"]["schemas"]["Motore"]["enum"], list(motore_scheda.MOTORI))
+        self.assertIn("/v1/motori", contratto["paths"])
+
+    def test_motore_sconosciuto_e_rifiutato_con_un_errore_del_contratto(self):
+        stato, dati, _ = self.chiedi("POST", "/v1/tool/verifica_scheda",
+                                     {"percorsi": "Bestiario", "motore": "dnd5e"})
+        self.assertEqual(stato, 422)
+        self.assertIn("srd35, dnd35, pf1e, rumblingstone", dati["errore"])
+        contratto = json.loads(ifc.OPENAPI_FILE.read_text(encoding="utf-8"))
+        self.assertIn("422", contratto["paths"]["/v1/tool/verifica_scheda"]["post"]["responses"])
+
+
 class TestCarico(unittest.TestCase):
     def test_carico_lo_script_gira_e_misura_una_corsa_breve(self):
         sys.path.insert(0, str(ROOT / "scripts" / "tests"))
@@ -233,6 +295,21 @@ class TestContratto(unittest.TestCase):
     def test_contratto_non_si_abilita_la_scrittura_in_sola_lettura(self):
         self.assertEqual(dm.main(["--sola-lettura", "api", "--allow-write"]), 2)
 
+
+class TestCosaNonEsceDallApi(Base):
+    """Con la scrittura abilitata e il catalogo vero: i server e gli scarichi non ci sono."""
+
+    scrittura = True
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return e.carica()
+
+    def test_server_e_scarichi_non_partono_dall_api(self):
+        for nome in ("avvia_languagetool", "mcp_server", "mcp_server_sdk"):
+            with self.subTest(nome):
+                stato, corpo = self.chiedi("POST", f"/v1/tool/{nome}", corpo={})[:2]
+                self.assertEqual(stato, 404, corpo)
 
 if __name__ == "__main__":
     unittest.main()

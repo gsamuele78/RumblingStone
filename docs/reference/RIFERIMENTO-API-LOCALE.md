@@ -6,7 +6,7 @@
 > `docs/tools/openapi.json`, generato da `dm.py registro --emit-openapi`.
 
 L'API è un adattatore sopra la stessa porta del server MCP: l'esecutore di `dmcore` con le sue
-sei difese (allowlist, niente shell, argomenti validati sullo schema, percorsi confinati,
+difese (allowlist, niente shell, argomenti validati sullo schema, percorsi confinati,
 sola lettura, tempo e taglia) e la stessa busta JSON versionata.
 
 ## Come si avvia
@@ -23,6 +23,12 @@ Il token viene sempre da `DM_API_TOKEN` (almeno 16 caratteri): senza, il server 
 `--sola-lettura`. Il canone si scrive su un ramo di gruppo con l'occhio del DM sopra (ADR-0007):
 il default è la sola lettura, come per il server MCP.
 
+In sola lettura parte solo ciò che `scripts/sola_lettura.toml` elenca, tool per tool e argomento
+per argomento; il resto risponde 403, con il comando che accende il permesso (per mappe e booklet:
+[guida dell'interfaccia](../how-to/GUIDA-INTERFACCIA-LOCALE.md#attivare-mappe-e-booklet-dal-server)) ([ADR-0200](../../plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md)).
+Per ammettere un tool o un argomento si aggiunge la voce e si fa passare
+`python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py`.
+
 ## Le rotte
 
 Tutte chiedono `Authorization: Bearer TOKEN`.
@@ -30,15 +36,21 @@ Tutte chiedono `Authorization: Bearer TOKEN`.
 | Rotta | Che cosa fa |
 |---|---|
 | `GET /v1/salute` | versione, `sola_lettura`, numero dei tool |
-| `GET /v1/tool` | l'elenco dei tool esposti, con lo schema d'ingresso (come `tools/list` di MCP) |
+| `GET /v1/tool` | l'elenco dei tool esposti, con lo schema d'ingresso (come `tools/list` di MCP); in sola lettura gli ammessi mostrano i soli argomenti ammessi e gli altri dichiarano che non partono |
+| `GET /v1/motori` | `versione`, `sistemi_attivi` (da `sistemi.toml`) e `motori` (i valori di `motore`) |
 | `POST /v1/tool/{nome}` | esegue il tool con gli argomenti nel corpo JSON; risponde 200 con la busta |
 | `GET /v1/lavori/{id}` | stato di un lavoro: `in_corso` o `finito`, con la busta quando ha finito |
 
 ```bash
 T="$DM_API_TOKEN"
 curl -s -H "Authorization: Bearer $T" http://127.0.0.1:8765/v1/salute
-curl -s -H "Authorization: Bearer $T" -X POST -d '{}' http://127.0.0.1:8765/v1/tool/regole_claude
+curl -s -H "Authorization: Bearer $T" -X POST -d '{"check": true}' http://127.0.0.1:8765/v1/tool/regole_claude
 ```
+
+**Motori di regole.** `motori` è l'`enum` del parametro `motore` dei tool che lo vincolano
+(`srd35`, `dnd35`, `pf1e`, `rumblingstone`), letto dal manifest; nel contratto è
+`components.schemas.Motore`. Non si restringe ai sistemi attivi, che stanno nell'altro campo. Un
+`motore` fuori elenco passato a un tool è rifiutato con 422.
 
 **Lavori lunghi.** Con l'intestazione `Prefer: respond-async` (RFC 7240, §4.1: il client dice
 di preferire una risposta asincrona e il server può rispondere 202) il server avvia il tool in un
@@ -49,8 +61,8 @@ wait=5`) è ignorato. I lavori in corso o in coda sono al massimo 32: oltre, `42
 vecchio si scarta e la sua rotta dà 404.
 
 **Esiti.** 200 busta (anche con `ok: false`: un'uscita ≠ 0 è un risultato); 202 lavoro avviato;
-400 corpo non valido; 401 token mancante o sbagliato (con `WWW-Authenticate: Bearer`); 403 il tool
-scrive e il server è in sola lettura, o l'Host non è ammesso; 404 tool, rotta o lavoro
+400 corpo non valido; 401 token mancante o sbagliato (con `WWW-Authenticate: Bearer`); 403 il tool o l'argomento
+non è ammesso (in sola lettura, o vietato al server), o l'Host non è ammesso; 404 tool, rotta o lavoro
 sconosciuto; 405 metodo non ammesso (con `Allow`); 413 corpo oltre 1 MiB; 422 argomenti che non
 rispettano lo schema; 429 troppi lavori; 501 `Transfer-Encoding` (serve `Content-Length`);
 500 guasto interno, con il dettaglio su stderr e non nella risposta.
@@ -64,7 +76,7 @@ rispettano lo schema; 429 troppi lavori; 501 `Transfer-Encoding` (serve `Content
   del controllo del token: le rotte sono pubbliche nel contratto e non escono dati.
 - **Niente CORS.** Il server non invia intestazioni CORS e non risponde a `OPTIONS`: un browser
   non può fare richieste autenticate da un'altra origine.
-- **Sola lettura.** I tool che scrivono canone sono rifiutati con 403 prima di costruire la
+- **Sola lettura.** Ciò che non è fra gli ammessi è rifiutato con 403 prima di costruire la
   riga di comando, anche con `Prefer: respond-async`: un rifiuto non diventa mai un lavoro.
 - **Risorse.** Corpo massimo 1 MiB, tempo massimo per tool (`--timeout`, 120 s), 15 s di silenzio
   del client sul socket, tetto ai lavori in coda.

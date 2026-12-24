@@ -116,6 +116,17 @@
     "description": "Il tool scrive e il server è in sola lettura (S-5), o l'Host non è ammesso."
    }
   },
+  "schemas": {
+   "Motore": {
+    "enum": [
+     "srd35",
+     "dnd35",
+     "pf1e",
+     "rumblingstone"
+    ],
+    "type": "string"
+   }
+  },
   "securitySchemes": {
    "bearer": {
     "scheme": "bearer",
@@ -192,6 +203,55 @@
      }
     },
     "summary": "Lo stato di un lavoro avviato con `Prefer: respond-async`.",
+    "tags": [
+     "api"
+    ]
+   }
+  },
+  "/v1/motori": {
+   "get": {
+    "operationId": "motori",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "motori": {
+           "items": {
+            "$ref": "#/components/schemas/Motore"
+           },
+           "type": "array"
+          },
+          "sistemi_attivi": {
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "sistemi_attivi",
+          "motori"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "`motori` è l'elenco di `motore` nei tool che lo vincolano con un `enum`, e lì ogni altro valore è rifiutato (422). Un `motore` senza `enum` (gpu_orchestra) è un altro parametro."
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     }
+    },
+    "summary": "I sistemi attivi di sistemi.toml e i motori di regole.",
     "tags": [
      "api"
     ]
@@ -544,135 +604,6 @@
     "x-scrive": false
    }
   },
-  "/v1/tool/avvia_languagetool": {
-   "post": {
-    "operationId": "avvia_languagetool",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "PORTA": {
-          "description": "Porta locale del server (default 8081).",
-          "type": "integer"
-         }
-        },
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "Avvia un server LanguageTool 6.8 locale (solo 127.0.0.1) per il secondo lettore di `ciclo_prosa.py segnala --languagetool`; scarica i jar da Maven Central in ~/.cache la prima volta.",
-    "tags": [
-     "prosa_locale"
-    ],
-    "x-scrive": false
-   }
-  },
   "/v1/tool/azzera_partita": {
    "post": {
     "operationId": "azzera_partita",
@@ -840,6 +771,15 @@
            }
           ]
          },
+         "comando": {
+          "description": "corsa (modello locale) · coppie (foglio cieco) · esito FOGLIO",
+          "enum": [
+           "corsa",
+           "coppie",
+           "esito"
+          ],
+          "type": "string"
+         },
          "contesto": {
           "description": "Quanto delle skill entra nel prompt.",
           "enum": [
@@ -849,24 +789,16 @@
           ],
           "type": "string"
          },
-         "coppie": {
-          "description": "Foglio alla cieca fra due corse, chiave a parte.",
-          "type": "string"
-         },
-         "corsa": {
-          "description": "Genera i dieci casi contro il modello locale.",
-          "type": "string"
-         },
          "dry-run": {
           "description": "Stampa le dimensioni dei prompt: nessuna rete, nessun file.",
           "type": "boolean"
          },
-         "esito": {
-          "description": "Legge il foglio compilato e la chiave.",
-          "type": "string"
-         },
          "etichetta": {
           "description": "Nome della condizione: la cartella e' L-<etichetta>-<n>.",
+          "type": "string"
+         },
+         "foglio": {
+          "description": "Con esito: il foglio compilato.",
           "type": "string"
          },
          "giudice": {
@@ -2378,10 +2310,6 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "blender": {
-          "description": "Il comando di Blender, se non è nel PATH (senza: il binario, poi il modulo bpy).",
-          "type": "string"
-         },
          "check": {
           "description": "Niente rete: le tessere combaciano con l'indice, sono CC0 e vengono da modelli verificati; esce 0 se le tessere non sono ancora fatte.",
           "type": "boolean"
@@ -2515,147 +2443,6 @@
      }
     },
     "summary": "Gli oggetti di scena del tema texture delle mappe (R4-ter, D17 di RESA-ASSET): scarica i glTF 1k dei modelli Poly Haven fissati, ne verifica l'MD5 contro l'API, estrae i modelli Quaternius dallo zip Standard con impronta e licenza CC0 verificate, li rende dall'alto con Blender con luce, scala e camera fisse e scrive in scripts/oggetti-cc0/ le tessere webp e l'indice. --check non usa la rete.",
-    "tags": [
-     "nucleo"
-    ],
-    "x-scrive": false
-   }
-  },
-  "/v1/tool/build_skills": {
-   "post": {
-    "operationId": "build_skills",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "dry-run": {
-          "description": "Mostra cosa farebbe.",
-          "type": "boolean"
-         },
-         "measure": {
-          "description": "Report compressione.",
-          "type": "boolean"
-         },
-         "no-deploy": {
-          "description": "Solo build (per CI).",
-          "type": "boolean"
-         },
-         "skill": {
-          "description": "Costruisce una sola skill.",
-          "type": "string"
-         }
-        },
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "Costruisce i pacchetti skill per-agente (compact.md/structured.yaml/machine.json) e li deploya in ~/.<agent>/skills/.",
     "tags": [
      "nucleo"
     ],
@@ -3254,6 +3041,139 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/cerca_scheda": {
+   "post": {
+    "operationId": "cerca_scheda",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "cerca": {
+          "description": "Parole che il nome della scheda deve contenere, tutte.",
+          "type": "string"
+         },
+         "file": {
+          "description": "Percorso della scheda da stampare, dentro Bestiario/.",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Cerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/check_plans_discipline": {
    "post": {
     "operationId": "check_plans_discipline",
@@ -3405,10 +3325,6 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "applica_REVISIONE": {
-          "description": "Secondo giro: applica le modifiche spuntate e rimisura.",
-          "type": "string"
-         },
          "auto": {
           "description": "Applica anche le modifiche segnate «auto» e lo scrive nel documento di revisione.",
           "type": "boolean"
@@ -3417,40 +3333,45 @@
           "description": "Con `registro`: il cancello, esce 1 se una revisione applicata ha peggiorato la misura.",
           "type": "boolean"
          },
+         "comando": {
+          "description": "segnala FILE · revisione ORIGINALE RISCRITTO · applica REVISIONE · lotto FILE... · misura ORIGINALE RISCRITTO · registro · rigenera REVISIONE.md",
+          "enum": [
+           "segnala",
+           "revisione",
+           "applica",
+           "lotto",
+           "misura",
+           "registro",
+           "rigenera"
+          ],
+          "type": "string"
+         },
          "data": {
           "description": "La data della riga di revisione: non si deduce (ADR-0023).",
           "type": "string"
+         },
+         "file": {
+          "description": "I file del sottocomando, nell'ordine in cui li vuole.",
+          "oneOf": [
+           {
+            "description": "I file del sottocomando, nell'ordine in cui li vuole.",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "I file del sottocomando, nell'ordine in cui li vuole.",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
          },
          "languagetool": {
           "description": "Il secondo lettore (ADR-0079): URL di un server LanguageTool LOCALE, avviato da scripts/avvia_languagetool.sh. Tre regole, solo localhost, facoltativo e fuori dalla CI.",
           "type": "string"
          },
-         "lotto_FILE...": {
-          "description": "I pacchetti da riscrivere, uno per file, e la classifica dei file per punteggio MQM.",
-          "type": "string"
-         },
-         "misura_ORIGINALE_RISCRITTO": {
-          "description": "Di quanto il riscritto migliora l'originale, norma per norma e in punti MQM; esce 1 se qualcosa peggiora.",
-          "type": "string"
-         },
          "o": {
           "description": "Dove scrivere il documento di revisione (altrimenti a schermo).",
-          "type": "string"
-         },
-         "registro": {
-          "description": "I miglioramenti applicati, uno per revisione, con il totale.",
-          "type": "string"
-         },
-         "revisione_ORIGINALE_RISCRITTO": {
-          "description": "Il documento di revisione da approvare modifica per modifica.",
-          "type": "string"
-         },
-         "rigenera_REVISIONE.md": {
-          "description": "Quando l'originale è cambiato dopo la revisione: le stesse modifiche riportate sul testo di oggi, e il documento riscritto con le spunte azzerate.",
-          "type": "string"
-         },
-         "segnala_FILE": {
-          "description": "Primo giro: i passaggi da correggere, con la norma e il rimedio.",
           "type": "string"
          }
         },
@@ -3578,16 +3499,13 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "campione": {
-          "description": "Sceglie e congela i box: --ref, --seme, --per-file, --uscita, FILE...",
-          "type": "string"
-         },
-         "coppie": {
-          "description": "Scheda e chiave: --campione, --dopo, --seme, --scheda, --chiave.",
-          "type": "string"
-         },
-         "esito": {
-          "description": "Scioglie la chiave: --chiave, --voti.",
+         "comando": {
+          "description": "campione · coppie · esito",
+          "enum": [
+           "campione",
+           "coppie",
+           "esito"
+          ],
           "type": "string"
          }
         },
@@ -3695,135 +3613,6 @@
      }
     },
     "summary": "Il confronto cieco fra due versioni degli stessi box read-aloud (ADR-0093): campione congela con un seme i box da confrontare prima di riscrivere; coppie appaia i box nella versione nuova (difflib, stessa intestazione), li mette in ordine casuale e scrive la scheda per il DM con la chiave a parte; esito scioglie la chiave e applica il criterio dei 14 su 20, con l'intervallo di Wilson.",
-    "tags": [
-     "nucleo"
-    ],
-    "x-scrive": false
-   }
-  },
-  "/v1/tool/claude_progetto": {
-   "post": {
-    "operationId": "claude_progetto",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "cartella": {
-          "description": "Dove scrivere; di default la cartella che contiene il repo.",
-          "type": "string"
-         }
-        },
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "Scrive nella cartella che contiene il clone un CLAUDE.md corto, il settings.json e il .mcp.json del repo a percorsi assoluti (ADR-0140).",
     "tags": [
      "nucleo"
     ],
@@ -5284,29 +5073,42 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "calibra": {
-          "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato.",
+         "azione": {
+          "description": "registra FILE · stato · verdetto N · calibra · finestre FILE · sonda · gradino",
+          "enum": [
+           "registra",
+           "stato",
+           "verdetto",
+           "calibra",
+           "finestre",
+           "sonda",
+           "gradino"
+          ],
           "type": "string"
          },
          "check-copia": {
           "description": "Esce 1 se la copia non corrisponde al sorgente.",
           "type": "string"
          },
-         "comando": {
-          "description": "Con sonda, il comando al posto di quello in configurazione.",
-          "type": "string"
-         },
          "config": {
           "description": "Configurazione; default plans/contesto/consumi.json.",
           "type": "string"
          },
-         "finestre": {
-          "description": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session.",
-          "type": "string"
-         },
-         "gradino": {
-          "description": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session).",
-          "type": "string"
+         "file": {
+          "description": "Con registra e finestre: i file da leggere.",
+          "oneOf": [
+           {
+            "description": "Con registra e finestre: i file da leggere.",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "Con registra e finestre: i file da leggere.",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
          },
          "installa": {
           "description": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo).",
@@ -5316,12 +5118,12 @@
           "description": "Uscita per le macchine.",
           "type": "boolean"
          },
+         "n": {
+          "description": "Con verdetto: quanti thread.",
+          "type": "integer"
+         },
          "ora": {
           "description": "Istante ISO invece di adesso (test).",
-          "type": "string"
-         },
-         "registra": {
-          "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin).",
           "type": "string"
          },
          "registro": {
@@ -5331,18 +5133,6 @@
          "scrivi": {
           "description": "Con calibra, scrive il budget nella configurazione.",
           "type": "boolean"
-         },
-         "sonda": {
-          "description": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde.",
-          "type": "string"
-         },
-         "stato": {
-          "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget.",
-          "type": "string"
-         },
-         "verdetto": {
-          "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI.",
-          "type": "string"
          }
         },
         "required": [],
@@ -7438,10 +7228,6 @@
           "description": "Il rapporto macchina.",
           "type": "boolean"
          },
-         "registro": {
-          "description": "Il registro delle voci.",
-          "type": "string"
-         },
          "rispetto-a": {
           "description": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta.",
           "type": "string"
@@ -7578,10 +7364,6 @@
          "all": {
           "description": "Esporta tutte le schede, copertina inclusa.",
           "type": "boolean"
-         },
-         "browser": {
-          "description": "Binario Chromium/Chrome da usare.",
-          "type": "string"
          },
          "list": {
           "description": "Elenca le schede del booklet con i loro ID.",
@@ -7893,14 +7675,6 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "browser": {
-          "description": "Binario Chromium/Chrome da usare.",
-          "type": "string"
-         },
-         "inkscape": {
-          "description": "Binario Inkscape da usare.",
-          "type": "string"
-         },
          "o": {
           "description": "PNG di destinazione.",
           "type": "string"
@@ -8498,6 +8272,10 @@
          "check": {
           "description": "esce 1 se un bersaglio e' un archivio dichiarato",
           "type": "boolean"
+         },
+         "limite": {
+          "description": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio",
+          "type": "integer"
          }
         },
         "required": [
@@ -8606,163 +8384,6 @@
      }
     },
     "summary": "L'analisi in sola lettura che precede ogni modifica: mette in fila cio' che il repo gia' sa sul bersaglio — quali norme del registro lo coprono, quali skill apre l'algoritmo a strati, quali dati di stato lo dichiarano (snapshot storico, archivio, DEPRECATO, matrice delle versioni), i 322 nomi propri del Bestiario e le misure di oggi. Una regex nuova viene dopo, mai prima.",
-    "tags": [
-     "nucleo"
-    ],
-    "x-scrive": false
-   }
-  },
-  "/v1/tool/gate_locale": {
-   "post": {
-    "operationId": "gate_locale",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "base": {
-          "description": "Il ramo per i gate che confrontano.",
-          "type": "string"
-         },
-         "elenco": {
-          "description": "Elenca i passi e cosa ne farebbe, senza eseguire.",
-          "type": "boolean"
-         },
-         "pre-push": {
-          "description": "Come --rapido, senza i passi non bloccanti né quelli lenti di LENTI: è il hook pre-push (ADR-0143).",
-          "type": "boolean"
-         },
-         "rapido": {
-          "description": "Salta i corridori dei test (unittest, pytest).",
-          "type": "boolean"
-         },
-         "solo": {
-          "description": "Esegue solo i passi il cui nome o comando contiene il testo.",
-          "oneOf": [
-           {
-            "description": "Esegue solo i passi il cui nome o comando contiene il testo.",
-            "type": "string"
-           },
-           {
-            "items": {
-             "description": "Esegue solo i passi il cui nome o comando contiene il testo.",
-             "type": "string"
-            },
-            "type": "array"
-           }
-          ]
-         }
-        },
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "I gate del job validate della CI eseguiti sulla macchina, letti da .github/workflows/ci.yml e non da una lista copiata: un gate nuovo in CI entra da solo. Salta, dicendolo, i passi che installano e quelli con espressioni di GitHub che qui non hanno valore; continue-on-error vale come avviso; --rapido salta i corridori dei test. --pre-push tiene solo i gate bloccanti e veloci: è il hook pre-push (ADR-0143).",
     "tags": [
      "nucleo"
     ],
@@ -10793,7 +10414,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "ADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+    "summary": "ADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Stable in CI dal 2026-12-23 (ADR-0099).",
     "tags": [
      "nucleo"
     ],
@@ -10927,130 +10548,6 @@
      }
     },
     "summary": "L12 (ADR-0077 §9): l'indice in testa a ogni reference delle skill oltre le 100 righe, generato dai titoli fra due marcatori, come chiede la guida di Anthropic sulle skill. Un agente che legge solo l'inizio vede cosa c'è e apre la sezione che serve. Esclusa la skill vendorizzata rumblingstone-debugging.",
-    "tags": [
-     "nucleo"
-    ],
-    "x-scrive": false
-   }
-  },
-  "/v1/tool/install_git_hooks": {
-   "post": {
-    "operationId": "install_git_hooks",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {},
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "Installa gli hook git locali: post-merge (resync mirror skill) e pre-push (gate ADR-0009).",
     "tags": [
      "nucleo"
     ],
@@ -11814,6 +11311,139 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/leggi_stato": {
+   "post": {
+    "operationId": "leggi_stato",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "elenco": {
+          "description": "Stampa i titoli delle sezioni.",
+          "type": "boolean"
+         },
+         "sezione": {
+          "description": "Numero della sezione (§N).",
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Stampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/lessico_regole": {
    "post": {
     "operationId": "lessico_regole",
@@ -12142,10 +11772,6 @@
           ],
           "type": "string"
          },
-         "lancia": {
-          "description": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai.",
-          "type": "boolean"
-         },
          "muri": {
           "description": "cpu: pittura da cui prendere le celle muro.",
           "type": "string"
@@ -12290,284 +11916,6 @@
     "summary": "La pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
     "tags": [
      "immagini"
-    ],
-    "x-scrive": false
-   }
-  },
-  "/v1/tool/mcp_server": {
-   "post": {
-    "operationId": "mcp_server",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "allow-write": {
-          "description": "Abilita i tool che scrivono contenuto o fanno commit.",
-          "type": "boolean"
-         },
-         "self-check": {
-          "description": "Verifica catalogo, schemi e righe di comando; non parla il protocollo.",
-          "type": "boolean"
-         },
-         "timeout": {
-          "description": "Secondi per chiamata.",
-          "type": "integer"
-         },
-         "verbose": {
-          "description": "Diagnostica su stderr (mai su stdout).",
-          "type": "boolean"
-         }
-        },
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "Espone i tool del repo a un client MCP: JSON-RPC su stdio, stdlib, catalogo preso da questo stesso manifest (ADR-0012, ADR-0030). E' una superficie d'esecuzione e si difende come tale: solo allowlist, mai una shell, argomenti validati sullo schema prima di partire, percorsi confinati sotto la radice del repo, timeout e tetto all'output. I tool che scrivono contenuto o fanno commit sono ELENCATI ma non partono senza --allow-write, perche' il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Un'uscita diversa da zero e' un risultato tradotto con gli exit_codes del manifest, non un errore di protocollo.",
-    "tags": [
-     "nucleo"
-    ],
-    "x-scrive": false
-   }
-  },
-  "/v1/tool/mcp_server_sdk": {
-   "post": {
-    "operationId": "mcp_server_sdk",
-    "parameters": [
-     {
-      "$ref": "#/components/parameters/Prefer"
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "allow-write": {
-          "description": "Abilita i tool che scrivono contenuto o fanno commit.",
-          "type": "boolean"
-         },
-         "self-check": {
-          "description": "Costruisce il server, conta i tool e esce.",
-          "type": "boolean"
-         },
-         "timeout": {
-          "description": "Secondi massimi per chiamata.",
-          "type": "integer"
-         }
-        },
-        "required": [],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "properties": {
-          "codice": {
-           "type": [
-            "integer",
-            "null"
-           ]
-          },
-          "durata_s": {
-           "type": "number"
-          },
-          "errore": {
-           "enum": [
-            null,
-            "timeout",
-            "eseguibile_mancante",
-            "rifiuto"
-           ],
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "messaggio": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "ok": {
-           "type": "boolean"
-          },
-          "senso_codice": {
-           "type": [
-            "string",
-            "null"
-           ]
-          },
-          "stderr": {
-           "type": "string"
-          },
-          "stdout": {
-           "type": "string"
-          },
-          "timeout_s": {
-           "type": "integer"
-          },
-          "tool": {
-           "type": "string"
-          },
-          "troncato": {
-           "type": "boolean"
-          },
-          "versione": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "versione",
-          "tool",
-          "ok",
-          "codice",
-          "stdout",
-          "stderr",
-          "durata_s",
-          "troncato",
-          "senso_codice",
-          "errore",
-          "messaggio"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
-     },
-     "202": {
-      "$ref": "#/components/responses/Accettato"
-     },
-     "401": {
-      "$ref": "#/components/responses/NonAutorizzato"
-     },
-     "403": {
-      "$ref": "#/components/responses/Vietato"
-     },
-     "404": {
-      "$ref": "#/components/responses/NonTrovato"
-     },
-     "422": {
-      "$ref": "#/components/responses/NonElaborabile"
-     }
-    },
-    "summary": "Lo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
-    "tags": [
-     "nucleo"
     ],
     "x-scrive": false
    }
@@ -13378,32 +12726,21 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "campione": {
-          "description": "Scheda cieca vincitrice contro originale: --scelte, --seme, --scheda, --chiave.",
+         "comando": {
+          "description": "dataset · modello · scegli · migliora FILE · campione · esito · languagetool",
+          "enum": [
+           "dataset",
+           "modello",
+           "scegli",
+           "migliora",
+           "campione",
+           "esito",
+           "languagetool"
+          ],
           "type": "string"
          },
-         "dataset": {
-          "description": "Ricostruisce pipeline/VOTI.json dalle coppie votate (tiene i voti della pipeline).",
-          "type": "string"
-         },
-         "esito": {
-          "description": "Registra i voti e rifà il modello: --scelte, --chiave, --voti [--data].",
-          "type": "string"
-         },
-         "languagetool": {
-          "description": "[--url U] [--tratti-esterni F] [--scrivi] | --campione N --seme S --uscita F: rilievi di LanguageTool, precisione, calibrazione, varianti (languagetool/MISURE.txt).",
-          "type": "string"
-         },
-         "migliora": {
-          "description": "FILE --box N --candidate C.md [--scelte S.json --id P01] [--lt URL]: filtra, ordina, dice la migliore.",
-          "type": "string"
-         },
-         "modello": {
-          "description": "Leave-one-out, caso, «vince la più lunga», pesi: --scrivi aggiorna MODELLO.txt; --varianti [--tratti-esterni FILE] confronta base, +LT, +ppl, +Stanza, +tutto con McNemar.",
-          "type": "string"
-         },
-         "scegli": {
-          "description": "Box da migliorare con un seme: --seme, --n, --uscita.",
+         "file": {
+          "description": "Con migliora: il file.",
           "type": "string"
          }
         },
@@ -13539,20 +12876,8 @@
           "description": "Prima PR del lotto.",
           "type": "integer"
          },
-         "descrizioni": {
-          "description": "Avanzamento del piano nella descrizione delle milestone.",
-          "type": "boolean"
-         },
-         "pr": {
-          "description": "Una PR sola (il workflow al merge).",
-          "type": "integer"
-         },
          "prova": {
           "description": "Prova a secco: non scrive niente.",
-          "type": "boolean"
-         },
-         "scrivi": {
-          "description": "Assegna le milestone con PATCH, a lotti.",
           "type": "boolean"
          },
          "stati": {
@@ -13703,14 +13028,6 @@
          "pronte": {
           "description": "Solo le versioni pronte e non rilasciate, una per riga.",
           "type": "boolean"
-         },
-         "radice": {
-          "description": "La radice del repo da cui si lanciano i comandi e si leggono i file.",
-          "type": "string"
-         },
-         "registro": {
-          "description": "Il registro delle milestone.",
-          "type": "string"
          },
          "solo-integrita": {
           "description": "Controlla il registro senza eseguire i comandi dei criteri.",
@@ -15655,6 +14972,151 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/misura_piattaforma": {
+   "post": {
+    "operationId": "misura_piattaforma",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "check": {
+          "description": "Quante volte gira la suite e perché; esce 1 su un doppione",
+          "type": "boolean"
+         },
+         "confronta": {
+          "description": "La misura precedente: divide il tempo fra prove e secondi per prova",
+          "type": "string"
+         },
+         "da-file": {
+          "description": "Il grezzo di un run già scaricato, al posto dell'API",
+          "type": "string"
+         },
+         "repo": {
+          "description": "Repository owner/nome",
+          "type": "string"
+         },
+         "run_id": {
+          "description": "Il run di ci.yml da misurare (posizionale)",
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Misura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/misura_resa": {
    "post": {
     "operationId": "misura_resa",
@@ -17441,6 +16903,10 @@
           "description": "Metriche, deriva, errori e punti in JSON.",
           "type": "boolean"
          },
+         "limite": {
+          "description": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2.",
+          "type": "integer"
+         },
          "oggi": {
           "description": "Data AAAA-MM-GG per misure ripetibili.",
           "type": "string"
@@ -17557,7 +17023,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
+    "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro (con --ordine, al più --limite N righe per elenco, default 10, 0 = tutte), --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
     "tags": [
      "nucleo"
     ],
@@ -17624,6 +17090,17 @@
          },
          "comando": {
           "description": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto",
+          "enum": [
+           "controlla",
+           "prepara",
+           "esito",
+           "valuta",
+           "esempi",
+           "impronta",
+           "esegui",
+           "registra",
+           "cricchetto"
+          ],
           "type": "string"
          },
          "data": {
@@ -19455,10 +18932,6 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "blender": {
-          "description": "Comando di Blender, se non e' nel PATH.",
-          "type": "string"
-         },
          "campioni": {
           "description": "Campioni per pixel.",
           "type": "integer"
@@ -20910,12 +20383,20 @@
           "description": "Risposte da file JSON (non-interattivo, test/CI).",
           "type": "string"
          },
+         "domande": {
+          "description": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive.",
+          "type": "boolean"
+         },
          "no-commit": {
           "description": "Non committare il file.",
           "type": "boolean"
          },
          "out": {
           "description": "Nome file esplicito sotto sessions/.",
+          "type": "string"
+         },
+         "risposte-json": {
+          "description": "Le risposte come JSON inline (oggetto), in alternativa a --answers.",
           "type": "string"
          }
         },
@@ -21965,10 +21446,6 @@
            "sana"
           ],
           "type": "string"
-         },
-         "esegui": {
-          "description": "Esegue i comandi dei criteri: conta solo quelli che escono 0",
-          "type": "boolean"
          },
          "fatto": {
           "description": "dichiara: che cosa è fatto",
@@ -23824,7 +23301,7 @@
           ]
          },
          "json": {
-          "description": "Rapporto machine-readable invece del testo.",
+          "description": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose.",
           "type": "boolean"
          },
          "prossimo-adr": {
@@ -25635,6 +25112,151 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/verifica_mappe": {
+   "post": {
+    "operationId": "verifica_mappe",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "files": {
+          "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura).",
+          "oneOf": [
+           {
+            "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura).",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura).",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
+         },
+         "json": {
+          "description": "Scrive il rapporto in JSON (schema map_check/1).",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "La verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/verifica_px": {
    "post": {
     "operationId": "verifica_px",
@@ -25914,7 +25536,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "ADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Canale testing in CI (continue-on-error) fino al 2026-12-04.",
+    "summary": "ADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Stable in CI dal 2026-12-23 (ADR-0099).",
     "tags": [
      "nucleo"
     ],
@@ -26079,7 +25701,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "ADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
+    "summary": "ADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Stable in CI dal 2026-12-23 (ADR-0099): su una violazione il job verificatori-regole diventa rosso. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
     "tags": [
      "nucleo"
     ],
@@ -26357,7 +25979,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "ADR-0124. I prerequisiti dei talenti delle schede che esistono (difetto: Bestiario/), con la stessa regola del generatore (dmcore.talenti.violazioni). Per ogni violazione dice file:riga, talento, regola (car.X, bab, lic, classe.X, talento, capacita), valore atteso e valore che la scheda ha: con --json e' l'uscita che un agente legge per correggere la scheda e richiamare. Esclude i talenti bonus senza prerequisiti (monaco, ranger) e le competenze date dalla classe; senza classi dichiarate, lic/capacita/classe vanno fra i non verificabili. Canale testing (ADR-0099): misura, non cancello.",
+    "summary": "ADR-0124. I prerequisiti dei talenti delle schede che esistono (difetto: Bestiario/), con la stessa regola del generatore (dmcore.talenti.violazioni). Per ogni violazione dice file:riga, talento, regola (car.X, bab, lic, classe.X, talento, capacita), valore atteso e valore che la scheda ha: con --json e' l'uscita che un agente legge per correggere la scheda e richiamare. Esclude i talenti bonus senza prerequisiti (monaco, ranger) e le competenze date dalla classe; senza classi dichiarate, lic/capacita/classe vanno fra i non verificabili. Stable in CI dal 2026-12-23 (ADR-0099): su una violazione il job verificatori-regole diventa rosso.",
     "tags": [
      "nucleo"
     ],

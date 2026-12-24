@@ -29,13 +29,15 @@ Solo stdlib.
 
 from __future__ import annotations
 
+import argparse
+
 import os
 from pathlib import Path, PurePosixPath
 
 import re
 import unicodedata
 
-__all__ = ["slug", "piega_ascii"]
+__all__ = ["slug", "piega_ascii", "senza_storia", "RIGA_DI_STORIA"]
 
 _NON_ALNUM = re.compile(r"[^a-z0-9]+")
 
@@ -178,10 +180,25 @@ def riscala_link(testo: str, da_cartella, a_cartella) -> str:
 # file un master è stato fuso, il suo stato di consolidamento, «MASTER
 # DEFINITIVO», i promemoria di sistema («MAI 5e», «CD non DC»), i nomi di file.
 # Servono a chi lavora sul repo; la versione a ritroso la tiene git.
-_STORICO_RIGHE = re.compile(
-    r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n.*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
-    re.S | re.M)
-_STORICO_IN_LINEA = re.compile(r"<!--\s*(storico|apparato)\s*-->.*?<!--\s*/\1\s*-->", re.S)
+# I titoli brevi dell'indice (`dmcore.indice_stampa`, R-336) non sono testo: se
+# ne va la riga intera, così l'uscita HTML e Homebrewery resta com'era.
+_DIRETTIVE_INDICE = re.compile(r"^[ \t]*<!--\s*(?:breve|livello|rimandi|detto):.*?-->[ \t]*(?:\n|\Z)", re.M)
+# La regola a righe non scavalca mai una chiusura dello stesso nome (R-352):
+# prima, se la chiusura aveva del testo accanto, il taglio arrivava alla chiusura
+# isolata successiva. Le forme ambigue le ferma `difetti_blocchi`.
+def _a_righe(nomi: str) -> "re.Pattern":
+    return re.compile(
+        r"^[ \t>]*<!--\s*(" + nomi + r")\s*-->[ \t]*\n"
+        r"(?:(?!<!--\s*/\1\s*-->).)*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
+        re.S | re.M)
+
+
+def _in_linea(nomi: str) -> "re.Pattern":
+    return re.compile(r"<!--\s*(" + nomi + r")\s*-->.*?<!--\s*/\1\s*-->", re.S)
+
+
+_STORICO_RIGHE = _a_righe("storico|consegna|apparato")
+_STORICO_IN_LINEA = _in_linea("storico|consegna|apparato")
 # Una riga di tabella non si può chiudere fra due marcatori senza spezzare la
 # tabella su GitHub: si segna con `<!-- storico: riga -->` dentro una cella, e
 # in stampa se ne va la riga intera.
@@ -246,12 +263,121 @@ _PARENTESI_FILE = re.compile(
 _CITAZIONE_FONTI = re.compile(r"[ \t]*\*\(Font[ei]:[^()]*?(?:\([^()]*\)[^()]*?)*\)\*")
 
 
+# Una marca dentro un codice in linea è citata, non è una marca (R-352): prima
+# di tagliare o contare si nasconde il suo «<» con un segnaposto lungo uguale,
+# così le posizioni e le righe restano quelle del sorgente.
+# Il codice in linea può andare a capo, ma non attraversa una riga vuota, un
+# recinto o una riga che comincia con un commento: lì il paragrafo è finito.
+_CODICE_IN_LINEA = re.compile(r"(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t>]*(?:\n|<!--|```)))*?(?<!`)\1(?!`)")
+_MARCA_CITABILE = re.compile(r"<(?=!--\s*/?(?:storico|consegna|apparato)\b)")
+
+
+def _nascondi_citate(md: str) -> str:
+    return _CODICE_IN_LINEA.sub(lambda m: _MARCA_CITABILE.sub("\0", m.group()), md)
+
+
+def _mostra_citate(md: str) -> str:
+    return md.replace("\0!--", "<!--")
+
+
 def togli_blocchi_storici(md: str) -> str:
-    """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni."""
+    """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni.
+
+    >>> togli_blocchi_storici("Si scrive `<!-- storico -->`. <!-- storico -->v1<!-- /storico -->")
+    'Si scrive `<!-- storico -->`. '
+    """
+    md = _nascondi_citate(md)
     md = _METADATI_BESTIARIO.sub("", md)
+    md = _DIRETTIVE_INDICE.sub("", md)
     md = _STORICO_RIGA.sub("", md)
     md = _STORICO_RIGHE.sub("", md)
-    return _STORICO_IN_LINEA.sub("", md)
+    return _mostra_citate(_STORICO_IN_LINEA.sub("", md))
+
+
+# ── La storia di una scheda: chi legge i numeri la salta (R-359) ──────────────
+#: Una riga che racconta numeri di prima o di confronto. Vale in testa alla riga,
+#: anche in citazione, elenco (puntato o numerato), tabella, grassetto o dopo
+#: un'emoji; la prosa che ne parla («vedi il `Boost log:`») resta.
+RIGA_DI_STORIA = re.compile(
+    r"^[ \t>]*(?:\|[ \t]*|(?:[-*+]|\d{1,2}\.)[ \t]+)?(?:[^\w\s|`#«\"(*-]{1,3}[ \t]*)?"
+    r"\**(?:boost log|benchmark|changelog)\b", re.I)
+#: «era …:» come voce d'elenco…
+_ERA_IN_ELENCO = re.compile(r"^[ \t>]*(?:[-*+]|\d{1,2}\.)[ \t]+\**era\b[^:\n]{0,40}:")
+#: …o in testa a un blocco, e allora solo «era:» ed «era (…):»: «era +7) … d10:»
+#: a capo di un paragrafo è prosa in uso.
+_ERA_IN_TESTA = re.compile(
+    r"^[ \t>]*\**(?:era(?:[ \t]*\([^)\n]{0,60}\))?:|Era[ \t]*(?:\([^)\n]{0,60}\))?:)")
+#: un titolo che apre una sezione di sola storia
+_SEZIONE_DI_STORIA = re.compile(r"^(#{1,6})[ \t]+(?:[^\w\n]{1,4}[ \t]*)?\**(?:boost log|benchmark)\b", re.I)
+_CITAZIONE = re.compile(r"^(?:[ \t]*>[ \t]?)*")
+_VOCE = re.compile(r"(?:[-*+]|\d{1,2}\.)[ \t]")
+_NUOVO_BLOCCO = re.compile(r"#|\||```|<!--")
+
+
+def _righe_vive(righe: "list[str]") -> "list[str]":
+    """Le righe, con quelle di storia vuote."""
+    fuori: "list[str]" = []
+    sezione = 0            # livello del titolo di una sezione di storia
+    storia = None          # (citata, rientro, è un «Boost log») del paragrafo di storia aperto
+    prima = ""             # la riga precedente senza il segno di citazione
+    for riga in righe:
+        segno = _CITAZIONE.match(riga).group()
+        corpo, citata = riga[len(segno):], ">" in segno
+        rientro = len(corpo) - len(corpo.lstrip(" \t"))
+        nudo = corpo.strip()
+        if sezione:
+            titolo = re.match(r"(#{1,6})[ \t]", riga)
+            if titolo and len(titolo.group(1)) <= sezione:
+                sezione = 0
+        if m := _SEZIONE_DI_STORIA.match(riga):
+            sezione = sezione or len(m.group(1))
+        inizio_blocco = not prima or prima.startswith(("#", "<!--")) or storia is not None
+        era = bool(_ERA_IN_ELENCO.match(riga) or (inizio_blocco and _ERA_IN_TESTA.match(riga)))
+        if sezione:
+            storia, togli = None, True
+        elif era or RIGA_DI_STORIA.match(riga):
+            storia, togli = (citata, rientro, not era and "boost log" in riga.lower()), True
+            if nudo.startswith("|"):
+                storia = None        # una riga di tabella finisce dov'è
+        elif storia is not None and nudo and citata == storia[0] and not _NUOVO_BLOCCO.match(nudo) \
+                and not (_VOCE.match(nudo) and rientro <= storia[1]):
+            aperta = not prima.rstrip("*`»)_ ").endswith((".", "!", "?"))
+            togli = (rientro > storia[1]
+                     or (aperta and bool(re.match(r"(?![\w -]{1,30}:)[a-zà-ù(]", nudo)))
+                     # una citazione «Boost log» è un paragrafo intero
+                     or (citata and storia[2] and not nudo.startswith("**")))
+            if not togli:
+                storia = None
+        else:
+            storia, togli = None, False
+        fuori.append("" if togli else riga)
+        prima = nudo
+    return fuori
+
+
+_SOLO_STORICO = (_a_righe("storico"), _in_linea("storico"),
+                 re.compile(r"<!--\s*(storico):(?!\s*riga\b).*?-->", re.S))
+
+
+def senza_storia(md: str) -> str:
+    """Il testo senza la storia, **con le stesse righe**: i numeri di riga restano.
+
+    Serve a chi legge numeri (R-359). Toglie i blocchi e le righe `storico`, i
+    paragrafi «Boost log», «Benchmark», «changelog», «era:» e le sezioni con quei
+    titoli, lasciando righe vuote. Non tocca le
+    attribuzioni né il resto: quello è `togli_storico`, per la stampa.
+
+    >>> senza_storia("CA 20.\\nBoost log: CA 21 → 20.\\n<!-- storico -->\\nCA 30\\n<!-- /storico -->\\nfine")
+    'CA 20.\\n\\n\\n\\n\\nfine'
+    """
+    def vuote(m: "re.Match[str]") -> str:
+        return "\n" * m.group().count("\n")
+
+    md = _nascondi_citate(md)
+    md = _STORICO_RIGA.sub(vuote, md)
+    for schema in _SOLO_STORICO:
+        md = schema.sub(vuote, md)
+    return "\n".join(_righe_vive(_mostra_citate(md).split("\n")))
 
 
 def togli_storico(md: str) -> str:
@@ -623,6 +749,7 @@ def _bilancia_marche(md: str) -> str:
     >>> _bilancia_marche("<!-- /apparato -->\\nResta.\\n<!-- apparato -->via<!-- /apparato -->")
     'Resta.\\n<!-- apparato -->via<!-- /apparato -->'
     """
+    md = _nascondi_citate(md)
     for nome in _MARCHE_DI_BLOCCO:
         tok = re.compile(r"<!--\s*(/?)" + nome + r"\s*-->\n?")
         aperte: list = []
@@ -634,7 +761,7 @@ def _bilancia_marche(md: str) -> str:
                 aperte.append(m)
         for m in sorted(via + aperte, key=lambda m: m.start(), reverse=True):
             md = md[:m.start()] + md[m.end():]
-    return md
+    return _mostra_citate(md)
 
 
 _PAGINA_APRE = re.compile(r"^\s*<!--\s*pagina:[^>]*-->\s*$")
@@ -764,6 +891,7 @@ def con_apertura(md: str, apertura: str) -> str:
     >>> con_apertura("## §5", "> **Read-aloud (Salvatore lead) — ai giocatori.** *Il fumo.*")
     '> **Read-aloud — ai giocatori.** *Il fumo.*\\n\\n## §5'
     """
+    controlla_blocchi(apertura, "apertura")
     apertura = togli_etichette_pilastri(apertura.strip())
     m = re.match(r"\s*# [^\n]*\n", md)
     if m:
@@ -779,7 +907,102 @@ def con_chiusura(md: str, chiusura: str) -> str:
     >>> con_chiusura("## §5\\ntesto\\n\\n", " ## I PX\\nTabella. ")
     '## §5\\ntesto\\n\\n## I PX\\nTabella.\\n'
     """
+    controlla_blocchi(chiusura, "chiusura")
     return md.rstrip("\n") + "\n\n" + chiusura.strip() + "\n"
+
+
+# ── Un blocco chiuso male ferma la stampa (R-352) ────────────────────────────
+
+_MARCA_DI_BLOCCO = re.compile(r"<!--\s*(/?)(storico|consegna|apparato)\s*-->")
+
+
+class BloccoNonChiuso(ValueError):
+    """Un blocco `storico`/`consegna`/`apparato` che la stampa non sa tagliare."""
+
+
+def _da_sola(md: str, m: "re.Match") -> bool:
+    inizio = md.rfind("\n", 0, m.start()) + 1
+    fine = md.find("\n", m.end())
+    return (not md[inizio:m.start()].strip(" \t>")
+            and not md[m.end():len(md) if fine < 0 else fine].strip())
+
+
+def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
+    """(riga, difetto) di ogni blocco non chiuso o ambiguo, e di ogni titolo
+    fuori dai blocchi che `togli_storico` non porta in stampa.
+
+    Le forme buone sono due: le marche ciascuna su una riga sua, oppure
+    nessuna delle due. I blocchi si annidano ma non si incrociano. Una marca
+    citata in un codice in linea non conta.
+
+    >>> difetti_blocchi("<!-- apparato -->\\nx\\n<!-- /apparato --> testo\\n")[0][0]
+    3
+    """
+    def riga(pos: int) -> int:
+        return md.count("\n", 0, pos) + 1
+
+    difetti: "list[tuple[int, str]]" = []
+    aperti: "dict[str, re.Match]" = {}
+    tolti: "list[tuple[int, int]]" = []
+    for m in _MARCA_DI_BLOCCO.finditer(_nascondi_citate(md)):
+        chiude, nome = m.group(1), m.group(2)
+        if not chiude:
+            if nome in aperti:
+                difetti.append((riga(m.start()), f"«{nome}» riaperto prima di chiudere quello "
+                                                 f"di riga {riga(aperti[nome].start())}"))
+            else:
+                aperti[nome] = m
+            continue
+        if nome not in aperti:
+            difetti.append((riga(m.start()), f"«/{nome}» senza apertura"))
+            continue
+        ultimo = next(reversed(aperti))          # il dizionario fa da pila
+        apre = aperti.pop(nome)
+        if ultimo != nome:
+            difetti.append((riga(m.start()), f"«{nome}» e «{ultimo}» si incrociano: si chiude prima "
+                                             f"il blocco aperto per ultimo"))
+        tolti.append((apre.start(), m.end()))
+        if _da_sola(md, apre) != _da_sola(md, m):
+            difetti.append((riga(m.start()),
+                            f"«{nome}» aperto a riga {riga(apre.start())} e chiuso in modo ambiguo: "
+                            f"le due marche vanno sole sulla riga, o nessuna delle due"))
+    difetti += [(riga(m.start()), f"«{nome}» aperto e mai chiuso") for nome, m in aperti.items()]
+    if difetti:
+        return sorted(difetti)
+
+    # La controprova sul risultato: ogni titolo fuori dai blocchi arriva.
+    def titolo(r: str) -> "str | None":
+        t = _TITOLO_MD.match(r.lstrip(" \t>"))
+        # senza la punteggiatura in coda: una marca sulla riga dopo lascia il suo punto al titolo
+        return _normale(re.sub(r"<!--.*?-->", "", t.group(2), flags=re.S)).rstrip(" .,;:") if t else None
+
+    arrivati: "dict[str, int]" = {}
+    for r in togli_storico(md).split("\n"):
+        if (t := titolo(r)) is not None:
+            arrivati[t] = arrivati.get(t, 0) + 1
+    pos, recinto = 0, False
+    for n, r in enumerate(md.split("\n"), 1):
+        dentro = any(a <= pos < b for a, b in tolti)
+        pos += len(r) + 1
+        if _RECINTO.match(r):
+            recinto = not recinto
+        if recinto or dentro or titolo(r) is None or "storico: riga" in r:
+            continue
+        atteso = titolo(togli_storico(r))
+        if atteso is None:
+            continue
+        if arrivati.get(atteso, 0):
+            arrivati[atteso] -= 1
+        else:
+            difetti.append((n, f"il titolo «{atteso[:60]}» non arriva in stampa"))
+    return difetti
+
+
+def controlla_blocchi(md: str, nome: str) -> None:
+    """Ferma la build con file e riga se `difetti_blocchi` trova qualcosa."""
+    difetti = difetti_blocchi(md)
+    if difetti:
+        raise BloccoNonChiuso("\n".join(f"{nome}:{n}: {d}" for n, d in difetti))
 
 
 def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
@@ -790,6 +1013,7 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
     del master, per il booklet di serata (ADR-0122).
     """
     md = f.read_text(encoding="utf-8")
+    controlla_blocchi(md, str(f))
     if sezioni:
         md = estrai_sezioni(md, sezioni)
         md = _SENZA_SCHEDA.sub("", md)
@@ -1058,3 +1282,10 @@ def sigle_d_appendice(md: str) -> str:
         return md
     md = _SIGLA_APPENDICE_A.sub("appendice delle creature, in fondo", md)
     return _SIGLA_APPENDICE_D.sub("appendice delle mappe, in fondo", md)
+
+
+def nome_semplice(v: str) -> str:
+    """`type=` di argparse per un valore che finisce in un nome di file: con «/» o «..» ne uscirebbe."""
+    if v in ("", ".", "..") or "/" in v or "\\" in v or "\0" in v:
+        raise argparse.ArgumentTypeError(f"«{v}»: serve un nome semplice, senza cartelle")
+    return v

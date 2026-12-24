@@ -1454,8 +1454,8 @@ monsters:
     role: boss
     environment: mountain
     source_file: "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2A-Torre-PARTE4-STATBLOCCHI-Zalkatar.md"
-  - id: loxo-warrior-3-f4dec5
-    name: "Loxo Warrior 3"
+  - id: loxo-warrior-4-f4dec5
+    name: "Loxo Warrior 4"
     cr: 4.0
     faction: loxo-centaur-corrupted
     role: melee-heavy

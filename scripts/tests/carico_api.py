@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         risultati = [
             scenario(porta, "GET /v1/salute", "GET", "/v1/salute", None, a.rps, a.secondi),
-            scenario(porta, f"POST /v1/tool/{TOOL_DI_PROVA}", "POST", f"/v1/tool/{TOOL_DI_PROVA}", {}, a.rps, a.secondi),
+            scenario(porta, f"POST /v1/tool/{TOOL_DI_PROVA}", "POST", f"/v1/tool/{TOOL_DI_PROVA}", {"check": True}, a.rps, a.secondi),
         ]
     finally:
         server.shutdown()

@@ -1103,6 +1103,8 @@ Il mazzo, le carte e la ferocia non si spiegano: sono del DM (`ARC08-19`
 
 **In scena** — Dove: le mura — Chi: Fauci di Palude
 
+**Quote:** cinta alta **12 m** · drago **60 m** sopra le mura, mai sotto i **30 m** · caduta dalla cinta **4d6** (SRD)
+
 **Quando**: l'alba del Giorno −1. **Durata**: 10-15 minuti.
 
 Il drago si mostra, e basta. Che non sia uno scontro lo si dice ai giocatori
@@ -1178,6 +1180,8 @@ scaramuccia (§5) e il foglio dei reparti.
 ### SCENA 8 — 1D · L'avanguardia
 
 **In scena** — Dove: il pendio — Chi: il sergente · i guastatori · Grimjaw
+
+**Quote:** cinta alta **12 m** · il piede delle mura è **75 m** sopra la piana, che comincia 300 m più a sud · caduta dalla cinta **4d6** (SRD)
 
 **Quando**: il pomeriggio del Giorno −1. **Durata**: 30-40 minuti, 15 in più
 se qualcuno sfida il sergente. La regola è il «Libretto» §13; qui c'è quello

@@ -9,6 +9,7 @@ dal registro (`dmcore/interfacce.py`): questo file lo realizza, non lo definisce
 Rotte (tutte con token):
   GET  /v1/salute          versione, sola lettura sì o no, quanti tool
   GET  /v1/tool            l'elenco dei tool esposti (come `tools/list` di MCP)
+  GET  /v1/motori          i sistemi attivi e i motori di regole (R-239)
   POST /v1/tool/{nome}     esegue il tool; `Prefer: respond-async` (RFC 7240) risponde 202
   GET  /v1/lavori/{id}     lo stato di un lavoro, con la busta quando ha finito
 
@@ -33,6 +34,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore import esecutore as e  # noqa: E402
 from dmcore import interfacce as ifc  # noqa: E402
+from dmcore import sistemi  # noqa: E402
 
 HOST = "127.0.0.1"
 TETTO_CORPO = 1024 * 1024     # un corpo oltre 1 MiB è rifiutato (413)
@@ -47,11 +49,12 @@ VERSIONE = 1
 ROTTE: tuple[tuple[str, re.Pattern], ...] = (
     ("GET", re.compile(r"^/v1/salute$")),
     ("GET", re.compile(r"^/v1/tool$")),
+    ("GET", re.compile(r"^/v1/motori$")),
     ("POST", re.compile(r"^/v1/tool/(?P<nome>[A-Za-z0-9_.-]+)$")),
     ("GET", re.compile(r"^/v1/lavori/(?P<id>[0-9a-f]{16})$")),
 )
 #: Le rotte in forma di contratto: (metodo minuscolo, percorso OpenAPI).
-ROTTE_DI_CONTRATTO = (("get", "/v1/salute"), ("get", "/v1/tool"),
+ROTTE_DI_CONTRATTO = (("get", "/v1/salute"), ("get", "/v1/tool"), ("get", "/v1/motori"),
                       ("post", "/v1/tool/{nome}"), ("get", "/v1/lavori/{id}"))
 
 
@@ -105,6 +108,7 @@ class Lavori:
 
     def chiudi(self) -> None:
         self._p.shutdown(wait=False, cancel_futures=True)
+        e.ferma_tutti()   # i lavori in corso stanno in un thread: il Ctrl+C non li raggiunge
 
 
 class Server(ThreadingHTTPServer):
@@ -215,8 +219,12 @@ class Richiesta(BaseHTTPRequestHandler):
             return self._json(200, {"versione": VERSIONE, "sola_lettura": not self.server.scrittura,
                                     "tool": len(self.server.catalogo)})
         if percorso == "/v1/tool" and metodo == "GET":
-            r = ifc.registro_di_catalogo(self.server.catalogo)
+            r = ifc.registro_di_catalogo(e.visibile(self.server.catalogo, self.server.scrittura))
             return self._json(200, {"versione": VERSIONE, "tool": ifc.catalogo_mcp(r)})
+        if percorso == "/v1/motori":
+            r = ifc.registro_di_catalogo(self.server.catalogo)
+            return self._json(200, {"versione": VERSIONE, "sistemi_attivi": sistemi.attivi(),
+                                    "motori": ifc.motori(r)})
         if metodo == "GET":
             v = self.server.lavori.leggi(g.group("id"))
             if v is None:
@@ -300,6 +308,7 @@ def serve(porta: int, scrittura: bool, token: str | None, timeout: int, verboso:
         print(f"[api] DM_API_TOKEN è troppo corto: servono almeno {TOKEN_MINIMO} caratteri", file=sys.stderr)
         return 2
     s = crea_server(None, scrittura, token, porta, timeout, verboso)
+    e.ferma_ai_segnali()
     print(f"[api] in ascolto su {s.indirizzo} ({'scrittura abilitata' if scrittura else 'sola lettura'}, "
           f"{len(s.catalogo)} tool)", file=sys.stderr)
     try:

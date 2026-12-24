@@ -175,6 +175,20 @@ OPZIONALI = (
          "presentazione e non canone. Le tessere degli oggetti si fanno una "
          "volta e si committano: senza Blender il tema texture le legge lo "
          "stesso, e dove mancano restano i glifi."),
+    _opz("docker", "l'editor Homebrewery in container (`dm.py hype docker` e `docker-stop`, "
+                   "ADR-0004), con Docker Compose",
+         "  Linux          https://docs.docker.com/engine/install/\n"
+         "  Windows/macOS  https://docs.docker.com/desktop/",
+         "resta la via nativa (`dm.py hype setup` e `start`, con Node e MongoDB); "
+         "recap, handout e booklet non lo usano."),
+    _opz("node", "l'editor Homebrewery in installazione nativa (`dm.py hype setup` e `start`), "
+                 "Node 16 o superiore",
+         "  https://nodejs.org/en/",
+         "resta la via Docker (`dm.py hype docker`); senza nessuna delle due il "
+         "`.hb.md` si incolla nel sito di Homebrewery."),
+    _opz("npm", "installare e avviare l'editor Homebrewery nativo (`dm.py hype setup` e `start`)",
+         "  arriva con Node: https://nodejs.org/en/",
+         "come per `node`: la via Docker non lo chiede."),
     _opz("distrobox", "il container di ComfyUI con la GPU dell'host "
                       "(`scripts/comfyui-local/`, `ambiente.py installa --con comfyui`)",
          "  Debian/Ubuntu  sudo apt install distrobox podman\n"
@@ -296,12 +310,13 @@ LIBRERIE = (
     # in requirements.txt e quindi nel bundle offline, con le sue quattro dipendenze.
     Libreria(
         nome="jsonschema", modulo="jsonschema",
-        a_cosa_serve="la validazione di `scripts/tools.manifest.json` contro lo schema "
-                     "(`tools_manifest.py --check`, gate bloccante della CI)",
+        a_cosa_serve="la validazione contro gli schemi di `scripts/tools.manifest.json` "
+                     "(`tools_manifest.py --check`) e del frontmatter delle skill "
+                     "(`validate_skills.py`, solo avviso finché la libreria è in testing)",
         installa="  pip install -r requirements.txt",
         obbligatoria=False,
-        ripiego="nessuno: `tools_manifest.py --check` esce con 2 senza; la CI la installa "
-                "da requirements.txt, e le altre strade del DM non la usano.",
+        ripiego="`tools_manifest.py --check` esce con 2 senza; `validate_skills.py` avvisa e "
+                "salta il confronto con lo schema. La CI la installa da requirements.txt.",
     ),
     # R-305 (ADR-0192): il server MCP con l'SDK ufficiale, accanto a quello a mano,
     # canale testing (ADR-0099), fissata in requirements-mcp-sdk.txt.
@@ -456,7 +471,7 @@ CATENE = {
     "misura della resa": ("scikit-image", "chromium"),
     "mappe dipinte (passi CPU)": ("opencv-python-headless", "scikit-image"),
     "recap in PDF": ("pandoc", "xelatex"),
-    "skill per gli agenti": ("pyyaml",),
+    "skill per gli agenti": ("pyyaml", "jsonschema"),
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
     "coerenza fra scene e archi": ("pyyaml",),
     "sintassi della prosa": ("spacy",),
@@ -564,7 +579,7 @@ CANALI = {
     "numpy": ("stable", None, "collaudo delle mappe"),
     "scipy": ("stable", None, "collaudo delle mappe"),
     "opencv-python-headless": ("testing", "2026-12-21", "passi CPU delle mappe dipinte (R-288, ADR-0186), ==5.1.0.95"),
-    "jsonschema": ("testing", "2026-12-21", "validazione del manifest dei tool contro lo schema (R-302, ADR-0192); porta rpds-py compilata"),
+    "jsonschema": ("testing", "2026-12-21", "validazione contro schema del manifest dei tool (R-302, ADR-0192) e del frontmatter delle skill (R-307); porta rpds-py compilata"),
     "mcp": ("testing", "2026-12-21", "SDK ufficiale del server MCP accanto a quello a mano (R-305, ADR-0192), non bloccante"),
     "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
     "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),

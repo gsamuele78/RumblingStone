@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-358: la CI confronta le impronte dei sistemi a ogni PR; rigenerata la fotogra… | ✅ `impronte.py --confronta` usciva 1 su `conformita_statblocchi` e `derive_statblocks` (main 457c78bb); la prova incrociata dice che la differenza viene solo d… |
+| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-359: il lettore delle schede non prende i numeri da Boost log, Benchmark, cha… | ✅ proposte di `derive_statblocks` 6 → 3; `verifica_scheda`, `conformita_statblocchi` e `validate_bestiario` identici; nessun numero di scheda cambiato. Undici… |
+| 2026-12-24 | PIANO-STANDARD-STAMPA | Drappo di Tarsilia: la tavola della vigilia è ritagliata, l'ultimo quarto era u… | Booklet DM: stesse 86 pagine. |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, terza parte: la picchiata di Fauci in Scena 6 (scelta di Jfs) | La sequenza passa da cinque a sei round: spirale, stallo con *dissolvi magie* (solo quello contro le protezioni), cono preparato a fauci spalancate, picchiata… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: la mappa 2A di Hammerfist ha il piano di calpestio delle due torri, le b… | 🟡 collaudo: avvisi 88 → 87, errori 2 → 2; contratto identico. La torre Est era sul lato sbagliato (trovato dal custode del canone) ed è stata spostata. Aperto:… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
-| 2026-12-22 | PIANO-COLLAUDO-E-GENERAZIONE-MAPPE | R-331: il collaudo delle mappe segnala con quattro avvisi (… | 🟡 corpus di 104 mappe: errori E 4 e 4, avvisi da 87 a 94, voto medio da 96,404 a 96,337, sette mappe a meno un punto; 11 test nuovi; non è verificato se le set… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-128, una parte: otto controlli di CI a stable con l'ok di Jfs su card; conver… | 🟡 Il ruleset di `main` non richiede i job di pedine, varianti e verificatori: diventano rossi senza fermare il merge. Scelta aperta di Jfs su… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-239: il motore di regole si sceglie dall'interfaccia (`GET /v1/motori`, enume… | 🟡 test `-k motore` verdi; prova in Chromium a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; nodo da spuntare |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 559 voci, l'ultima MS-0559 del 2026-12-24 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 601 voci, l'ultima MS-0601 del 2026-12-24 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

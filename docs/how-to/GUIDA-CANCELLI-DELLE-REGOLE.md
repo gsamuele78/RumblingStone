@@ -20,12 +20,12 @@
 | i dadi vita di `pf-dado` tornano | `python3 scripts/conformita_statblocchi.py --check` | 0065 | bloccante |
 | le schede dei moduli PF1e tornano col PRD | `python3 scripts/conformita_statblocchi.py --cancello-moduli` | 0119 | bloccante |
 | nessun numero di combattimento è inventato | `python3 scripts/conformita_statblocchi.py --cancello-numeri` | 0118 | bloccante |
-| una scheda rispetta tutte le regole in una chiamata | `python3 scripts/verifica_scheda.py FILE` | 0124 | job `verificatori-regole`, non bloccante (testing) |
-| i talenti di una scheda hanno i prerequisiti | `python3 scripts/verifica_talenti.py FILE` | 0124 | job `verificatori-regole`, non bloccante (testing) |
+| una scheda rispetta tutte le regole in una chiamata | `python3 scripts/verifica_scheda.py FILE` | 0124 | job `verificatori-regole`: rosso su una violazione, fuori dai controlli richiesti (stable) |
+| i talenti di una scheda hanno i prerequisiti | `python3 scripts/verifica_talenti.py FILE` | 0124 | job `verificatori-regole`: rosso su una violazione, fuori dai controlli richiesti (stable) |
 | i nomi dei talenti sono quelli ufficiali | `python3 scripts/lessico_regole.py controlla --tutto --check` | 0110 | bloccante |
 | un master dice quello che dice l'SRD | `python3 scripts/riscontro_srd.py riscontra FILE.yaml` | 0103 | rapporto |
 | la lingua non ha refusi, *ad* e *ed* compresi | `python3 scripts/validate_lingua.py` | 0079, 0120 | bloccante |
-| le tabelle di un plugin sono complete e giuste | `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` | 0121, 0152 | non bloccante (testing) |
+| le tabelle di un plugin sono complete e giuste | `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` | 0121, 0152 | bloccante, nel job `riscontro-srd` (stable); saltato se manca la rete |
 | una creatura nuova nasce in regola | `python3 scripts/genera_creatura.py --gs 5 --sistema pf1e` | 0112, 0121 | no |
 
 Quasi tutti si lanciano dalla radice del repo. Quelli che confrontano con
@@ -381,7 +381,7 @@ regolare per far tornare l'esito.
 se la tabella dietro è completa e se i numeri sono quelli della fonte.
 Estraggono le tabelle vere dall'SRD e dal PRD in cache e le confrontano riga per
 riga col plugin. Stanno in `plans/esperimenti/` in attesa della promozione di
-ADR-0099; in CI gira solo `--check` della prima, non bloccante, e lo lancia
+ADR-0099; in CI gira solo `--check` della prima, bloccante dal 2026-12-23, e lo lancia
 anche il workflow delle milestone, che scarica prima la cache. Vanno lanciate con `--md` e `--json` verso una
 cartella che non sia quella del repo, se non vuoi generare file.
 
@@ -493,12 +493,14 @@ decisione 1).
   unità non hanno un conto (ADR-0118, «quello che non è misurato»).
 - I 73 file del cancello dei numeri sono ricordati, non letti.
 - `verifica_scheda` e `verifica_talenti` girano in CI nel job
-  `verificatori-regole`, canale testing (ADR-0099): non bloccante, misura il
-  numero di violazioni. Non sono ancora promossi a stable. L'ADR-0124 è
-  accettata (2026-12-05).
+  `verificatori-regole`, canale stable dal 2026-12-23: il job diventa rosso su
+  una violazione. Non ferma il merge, perché il ruleset di `main` non lo
+  richiede finché Jfs non lo aggiunge dal web.
 - Gli incantesimi, le abilità e gli oggetti magici delle schede sono contati ma
   non bloccati (§3, 17 + 28 + 29 sconosciuti).
-- Le due misure del §7 sono in prova: se un plugin cambia, nessuna CI avvisa.
+- Delle due misure del §7, `misura_plugin_regole --check` ferma la CI dal
+  2026-12-23 (senza rete il passo si salta). `misura_regole_complete` è ancora
+  in prova: se le parti che guarda cambiano, nessuna CI avvisa.
 - Il rapporto di `--master` e il riscontro di ARC-08 non sono cancelli.
 - Il lessico copre il 3.5 e il PF1e, non altri sistemi; un sistema nuovo
   porta il suo lessico e la sua misura contro la fonte (ADR-0121).

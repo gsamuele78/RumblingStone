@@ -31,8 +31,8 @@ Il registro è un **DAG a due livelli** (ADR-0161, regola 8). Ogni punto ha
 `Dip:` sono gli archi fra punti: possono attraversare i rami, mai chiudersi in
 un ciclo. Un punto `x` vale solo con `Visto: #PR o SHA · data · chi` (la prova).
 Lo stato di una ondata si calcola dai figli; non si scrive. Un thread entra nel
-piano col campo `Thread:` di un punto: `--thread FILE.json` (elenco dei titoli
-dei thread) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
+piano col campo `Thread:` di un punto: `--thread FILE` (il `thread.tsv` di R-140,
+o un elenco JSON dei titoli) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
 sveglia o {titolo: fonte}) conta come agganciato un thread col nodo nel corpo di una PR aperta o nella coda.
 
     python3 scripts/piano_ripresa.py --mermaid      # il grafo, da incollare nella documentazione
@@ -109,8 +109,8 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
-`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile
-o che non sia una lista di stringhe esce 2.
+`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile,
+un TSV senza righe di dati o un JSON che non sia una lista di stringhe esce 2.
 
 Exit: 0 registro integro (anche con punti aperti: è una misura) · 1 registro
 rotto sotto `--check` · 2 errore d'uso (file mancante, o `--colloca-modo completo` senza librerie e modelli). Stdlib;
@@ -153,11 +153,15 @@ CANALI = ("unstable", "testing", "stable")
 ETA_URGENZA = {"low": 10, "medium": 5, "high": 2}
 ETA_STABLE = 14
 CORSE_STABLE = 10
+# Il visto di Jfs è un «Ok:» che comincia col suo nome: «Ok: no Jfs» non vale.
+RE_OK_JFS = re.compile(r"jfs(\s*\([^)]*\))?\s*$", re.I)
+RE_OK_NO = re.compile(r"no\b", re.I)
+MANCA_OK = "manca il visto di Jfs (Ok: Jfs)"
 STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine|Milestone|Collocato-da): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Scheda-ok|Promozione|Ordine|Milestone|Collocato-da): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -236,6 +240,12 @@ def controlla(punti: list[dict], ondate: set[str] | None = None,
         mis = p["campi"].get("Misura", "")
         if mis and "`" not in mis and "non verificabile" not in mis:
             errori.append(f"{i}: Misura senza comando fra apici né «non verificabile»")
+        scheda = p["campi"].get("Scheda-ok", "")
+        if scheda:
+            try:
+                dt.date.fromisoformat(scheda)
+            except ValueError:
+                errori.append(f"{i}: Scheda-ok «{scheda}» non è una data AAAA-MM-GG")
         ordn = p["campi"].get("Ordine", "")
         if ordn and not ordn.strip().isdigit():
             errori.append(f"{i}: Ordine «{ordn}» non è un numero intero (la sequenza concordata, ADR-0161)")
@@ -338,6 +348,30 @@ def thread_non_agganciati(titoli: list[str], punti: list[dict], fonti: dict[str,
     return [t for t in titoli if t.lower() not in agganciati and t.lower() not in dichiarati]
 
 
+STATI_THREAD_CHIUSI = {"done", "resolved", "risolto", "chiuso"}
+
+
+def leggi_thread(testo, nome=""):
+    """I titoli dei thread aperti: da un `.tsv` (titolo, stato, ultimo movimento), altrimenti da un elenco JSON.
+
+    Nel TSV l'intestazione è facoltativa e le righe con uno stato chiuso si
+    scartano, perché R-140 chiede un nodo per ogni thread *aperto*. Un TSV senza
+    righe di dati, o con una riga senza stato, alza ValueError: un export
+    troncato non deve sembrare «nessun thread senza nodo».
+    """
+    if not str(nome).endswith(".tsv"):
+        return json.loads(testo)
+    righe = [[c.strip() for c in r.split("\t")] for r in testo.removeprefix("\ufeff").splitlines() if r.strip()]
+    if righe and [c.lower() for c in righe[0][:2]] == ["titolo", "stato"]:
+        righe = righe[1:]
+    if not righe:
+        raise ValueError("il TSV non ha righe di dati")
+    for r in righe:
+        if len(r) < 2 or not r[0] or not r[1]:
+            raise ValueError(f"riga TSV senza titolo o stato: {' '.join(r)[:80]!r}")
+    return [r[0] for r in righe if r[1].lower() not in STATI_THREAD_CHIUSI]
+
+
 def fonti_thread(dati) -> dict[str, str] | None:
     """Da `--thread-fonti`: o {titolo: fonte} o l'uscita JSON della sveglia (`fermi` con `nodi` e `fonte_nodo`).
     Un thread senza nodi non entra. None se la forma non si riconosce."""
@@ -396,7 +430,8 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
     Un nodo `testing` o `stable` ancora aperto sale quando il nodo del canale di sotto da cui
     dipende è chiuso da abbastanza giorni (Visto), nessun 🔴, bug o misura peggiore lo blocca
     (`blocchi`, passati da chi chiama), e per stable ci sono almeno CORSE_STABLE corse su main e
-    il visto di Jfs (`Ok: Jfs`, il karma di Bodhi). Non unisce niente: dice «pronto» o il motivo."""
+    il visto di Jfs (`Ok: Jfs`, il karma di Bodhi). Non unisce niente: dice «pronto» o il motivo.
+    Se manca solo il visto, `aspetta_jfs` chiede la scheda; con `Scheda-ok: data` non la richiede."""
     per_id = {p["id"]: p for p in punti}
     blocchi = blocchi or set()
     out = []
@@ -441,15 +476,40 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
                 motivi.append("corse su main non misurate")
             elif corse < CORSE_STABLE:
                 motivi.append(f"corse su main {corse} su {CORSE_STABLE}")
-            if "jfs" not in c.get("Ok", "").lower():
-                motivi.append("manca il visto di Jfs (Ok: Jfs)")
+            if not RE_OK_JFS.match(c.get("Ok", "").strip()):
+                motivi.append(MANCA_OK)
+        aspetta_jfs = motivi == [MANCA_OK]
+        ok = c.get("Ok", "").strip()
+        if aspetta_jfs and RE_OK_NO.match(ok):
+            motivi = [f"Jfs ha detto no, resta in testing: {ok}"]
+            aspetta_jfs = False
+        elif aspetta_jfs and c.get("Scheda-ok"):
+            motivi = [f"scheda già inviata il {c['Scheda-ok']}, manca la risposta"]
+            aspetta_jfs = False
         if c.get("Promozione") and not motivi:
             motivi.append(f"promozione già proposta il {c['Promozione']}")
             gia = True
         else:
             gia = False
-        out.append({"nodo": p["id"], "da": da, "a": a, "pronto": not motivi, "gia": gia, "motivi": motivi})
+        out.append({"nodo": p["id"], "da": da, "a": a, "pronto": not motivi, "gia": gia, "motivi": motivi,
+                    "aspetta_jfs": aspetta_jfs, "titolo": p["titolo"], "giorni": giorni, "minimo": minimo})
     return out
+
+
+def schede_promozione(righe: list[dict], oggi: dt.date, corse: int | None) -> str:
+    """Il testo delle schede da mandare a Jfs per i nodi in cui manca solo il suo visto."""
+    schede = [f"""Scheda {x['nodo']}
+Domanda: Promuovo {x['nodo']} «{x['titolo']}» a stable?
+Misura: {x['giorni']} giorni in testing (minimo {x['minimo']}), {corse} corse verdi di piano.yml su main (minimo {CORSE_STABLE}; un indizio, non le corse del componente).
+Che cosa cambia: il componente passa al canale stable e il suo controllo diventa bloccante.
+Scelte:
+- «Sì, a stable» (consigliata)
+- «No, resta in testing (dimmi il motivo)»
+Consigliata: «Sì, a stable», solo per quanto lo script misura (età, corse, blocchi dichiarati).
+I falsi allarmi e il +5% di tempo lo script non li misura: vanno letti dai log prima di inviare la scheda.
+Dopo l'invio: scrivi «Scheda-ok: {oggi.isoformat()}» sulla riga «Padre:» del nodo; col sì aggiungi «Ok: Jfs», col no «Ok: no, motivo».
+""" for x in righe if x["aspetta_jfs"]]
+    return "\n".join(schede) if schede else "Nessuna scheda di promozione da inviare.\n"
 
 
 def metti_promozione(testo: str, nodo: str, oggi: dt.date) -> str | None:
@@ -484,7 +544,37 @@ def con_pr_entrata(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None)
     return out
 
 
-def sequenza(punti: list[dict], entrati: dict[str, str] | None = None) -> list[str]:
+LIMITE = 10  # righe per elenco di --ordine e --rientro; 0 = tutte (R-117, quarto lotto)
+
+
+def taglia(righe: list[str], limite: int, prefisso: str = "  ", tieni=None) -> list[str]:
+    """Le prime `limite` righe e, se ne restano, una riga che dice quante e come vederle (0 = tutte).
+
+    `tieni` riconosce la riga che chi legge cerca: la prima che lo soddisfa resta anche oltre il tetto."""
+    if not limite or len(righe) <= limite:
+        return righe
+    mostrate = righe[:limite]
+    if tieni and not any(map(tieni, mostrate)):
+        mostrate += [r for r in righe[limite:] if tieni(r)][:1]
+    resto = len(righe) - len(mostrate)
+    return mostrate + ([f"{prefisso}… e altri {resto} (`--limite 0` per tutti)"] if resto else [])
+
+
+TIPI_RIENTRO = ("ha una PR entrata senza", "non ha un nodo. Aggiungi sotto", "non ha un nodo. Aggiungi «Thread",
+                "è [x] senza prova", "attende Jfs e non ha una card", "è aperto da", "è [~] ma nessun thread")
+
+
+def taglia_rientri(righe: list[str], limite: int) -> list[str]:
+    """Il tetto vale per ogni tipo di deviazione: 91 proposte di Visto non devono nascondere un thread senza nodo."""
+    if not limite:
+        return righe
+    gruppi: dict[int, list[str]] = {}
+    for r in righe:
+        gruppi.setdefault(next((i for i, t in enumerate(TIPI_RIENTRO) if t in r), len(TIPI_RIENTRO)), []).append(r)
+    return [x for g in gruppi.values() for x in taglia(g, limite, "")]
+
+
+def sequenza(punti: list[dict], entrati: dict[str, str] | None = None, limite: int = 0) -> list[str]:
     """La sequenza concordata: ogni punto non chiuso con `Ordine:`, in ordine, e che cosa lo ferma."""
     per_id = {p["id"]: p for p in punti}
     righe = []
@@ -497,10 +587,12 @@ def sequenza(punti: list[dict], entrati: dict[str, str] | None = None) -> list[s
             if not aperte and p["id"] in (entrati or {}):
                 esito = "pronto, ma ha già una PR su main: serve il Visto (--rientro)"
         righe.append(f"  {p['campi']['Ordine'].strip():>3}. {p['id']} {p['titolo'][:60]} · {esito}")
-    return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (righe or ["  nessun punto con Ordine"])
+    # il primo pronto è il prossimo: resta visibile anche oltre il tetto. «pronto, ma ha già una PR» non lo è
+    mostrate = taglia(righe, limite, tieni=lambda r: r.endswith("· pronto"))
+    return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (mostrate or ["  nessun punto con Ordine"])
 
 
-def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None) -> list[str]:
+def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None, limite: int = 0) -> list[str]:
     """Ordine di ripresa: i punti non chiusi i cui Dip sono tutti [x], per ondata e numero; poi i fermi con la loro card."""
     righe = []
     entrati = con_pr_entrata(punti, lavoro)
@@ -515,9 +607,10 @@ def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None) 
     in_sospeso = [p["id"] for p in non_pronti if any(d in sospesi for d in dipendenze(p))]
     bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
     # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
-    return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + [f"  {r}" for r in righe] + \
-           sequenza(punti, entrati) + \
-           ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
+    return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + \
+           taglia([f"  {r}" for r in righe], limite, tieni=lambda r: not r.endswith("serve il Visto")) + \
+           sequenza(punti, entrati, limite) + \
+           ["Attendono Jfs (non bloccano gli altri rami):"] + taglia([f"  {r}" for r in attesa], limite) + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
 
 
@@ -2452,11 +2545,15 @@ def main(argv: list[str] | None = None) -> int:
                     help="con --diff-nodo: il piano di main; i nodi uguali a main sono arrivati da lì (riallineo, ADR-0169)")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge); registra anche l'esito di una collocazione dell'hook")
     ap.add_argument("--promozioni", action="store_true", help="chi può salire di canale e perché no (ADR-0099)")
+    ap.add_argument("--schede-promozione", action="store_true",
+                    help="il testo della scheda per Jfs di ogni nodo a cui manca solo il suo visto (non invia niente)")
     ap.add_argument("--proponi", default=None, metavar="NODO", help="scrive Promozione: oggi sul nodo pronto (la PR di promozione)")
     ap.add_argument("--corse", type=int, default=None, help="corse verdi su main, per la promozione a stable")
     ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
-    ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
+    ap.add_argument("--limite", type=int, default=LIMITE, metavar="N",
+                    help=f"righe per elenco di --ordine e per tipo di deviazione di --rientro (default {LIMITE}, 0 = tutte)")
+    ap.add_argument("--thread", default=None, help="thread.tsv del piano (titolo, stato, ultimo movimento; le righe chiuse si scartano) o JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
                     help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
     ap.add_argument("--colloca-card", action="store_true",
@@ -2487,6 +2584,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
     a = ap.parse_args(argv)
+    if a.limite < 0:
+        ap.error("--limite vuole un numero da 0 in su (0 = tutte)")
     if a.hook:
         return esegui_hook(sys.stdin.read(), Path.cwd())
     global RADICE
@@ -2516,12 +2615,12 @@ def main(argv: list[str] | None = None) -> int:
     titoli = None
     if a.thread:
         try:
-            titoli = json.loads(Path(a.thread).read_text(encoding="utf-8"))
+            titoli = leggi_thread(Path(a.thread).read_text(encoding="utf-8"), a.thread)
         except (OSError, ValueError) as e:
             print(f"piano_ripresa: --thread illeggibile: {e}", file=sys.stderr)
             return 2
         if not isinstance(titoli, list) or not all(isinstance(t, str) for t in titoli):
-            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe)", file=sys.stderr)
+            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe) o il thread.tsv del piano", file=sys.stderr)
             return 2
         fonti = None
         if a.thread_fonti:
@@ -2588,7 +2687,9 @@ def main(argv: list[str] | None = None) -> int:
         if scelta:
             print(f"{nodo}: esito della collocazione registrato, ondata {scelta} ({REGISTRO_COLLOCA})")
         return 0
-    if a.promozioni or a.proponi:
+    if a.schede_promozione and a.corse is None:
+        ap.error("--schede-promozione vuole --corse N (le corse verdi su main)")
+    if a.promozioni or a.proponi or a.schede_promozione:
         r = promozioni(punti, oggi, a.corse, {x.strip() for x in a.blocchi.split(",") if x.strip()})
         if a.proponi:
             q = [x for x in r if x["nodo"] == a.proponi and x["pronto"]]
@@ -2599,8 +2700,11 @@ def main(argv: list[str] | None = None) -> int:
             f.write_text(nuovo, encoding="utf-8")
             print(f"{a.proponi}: promozione {q[0]['da']} → {q[0]['a']} proposta")
             return 0
+        if a.schede_promozione:
+            print(schede_promozione(r, oggi, a.corse), end="")
+            return 0
         for x in r:
-            esito = "PRONTO" if x["pronto"] else "fermo"
+            esito = "PRONTO" if x["pronto"] else "ASPETTA JFS" if x["aspetta_jfs"] else "fermo"
             print(f"{x['nodo']} {x['da']} → {x['a']}: {esito}" + ("" if x["pronto"] else " · " + "; ".join(x["motivi"])))
         return 0
     if a.colloca_esiti:
@@ -2711,12 +2815,12 @@ def main(argv: list[str] | None = None) -> int:
         return paralleli(punti, a.paralleli, RADICE, a.json)
     if a.ordine:
         lav = lavoro_in_git()
-        print("\n".join(ordine(punti, lav if isinstance(lav, dict) else None)))
+        print("\n".join(ordine(punti, lav if isinstance(lav, dict) else None, a.limite)))
         return 1 if (a.check and errori) else 0
     if a.rientro:
         lav = lavoro_in_git()
         r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None)
-        print("\n".join(f"- {x}" for x in r) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
+        print("\n".join(taglia_rientri([f"- {x}" for x in r], a.limite)) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
         return 1 if a.check and errori else 0
     if a.milestone:
         stati = None
