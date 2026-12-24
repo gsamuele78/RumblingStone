@@ -772,6 +772,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             forza_tabella = None
             titoli = [] if aperte else _titoli_della_tabella(out, righe, i)
             testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
+            if pesi_tabella and len(pesi_tabella) != n:
+                print(f"  ⚠ colonne: {len(pesi_tabella)} pesi per una tabella di {n} colonne, ignorati",
+                      file=sys.stderr)
             if len(pesi_tabella) == n:
                 testa_typ += f" pesi: ({', '.join(pesi_tabella)}),"
             pesi_tabella = []

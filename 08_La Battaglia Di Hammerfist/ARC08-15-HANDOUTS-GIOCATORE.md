@@ -146,7 +146,7 @@
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 - **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
-  gesti a sé (carta dei poteri). Settore e reparti: quelli di chi manca fra Harbek (le Mura) e Nala (la Torre Est), due reparti di veterani ciascuno. Il Cancello di Borin lo prende Yrsa; con Yrsa assente è tuo, con due reparti di Guardia del Cancello.
+  gesti a sé (carta dei poteri). Se manca Harbek, tieni le Mura. Se manca Nala, tieni la Torre Est, salvo che la prenda Yrsa. In ognuno dei due casi hai due reparti di veterani. Se Yrsa non c’è, tieni anche il Cancello di Borin, con due reparti di Guardia del Cancello.
 
 ### HANDOUT 4b — YRSA PORTASTENDARDO, *lo Stendardo dei Novanta*
 *Nana Cavaliera 12°, Ordine del Drago — GS 12*
@@ -168,7 +168,7 @@
 - **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus; non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi (Shield Wall), Difesa Coordinata (Coordinated Defense)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
-- **Battaglia campale**: Combattere **+23**. Tieni **il Cancello** con **due reparti di Guardia del Cancello** (fronte 3), perché Borin non è fra gli eroi dei giocatori. Se Borin gioca, prendi il posto di chi manca fra Harbek (le Mura, due reparti di veterani) e Nala (la Torre Est, due reparti di veterani).
+- **Battaglia campale**: Combattere **+23**. **Il Cancello** è tuo, con **due reparti di Guardia del Cancello** (fronte 3).
 
 ---
 

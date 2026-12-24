@@ -109,6 +109,16 @@ class TestTitoloNudo(unittest.TestCase):
         self.assertIn("HANDOUT 2 — nel testo.", md)
 
 
+class TestTitoloNudoConOccorrenza(unittest.TestCase):
+    def test_vale_anche_con_at_n(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "m.md"
+            f.write_text("## HANDOUT 2 — A\nuno\n## HANDOUT 2 — A\ndue\n", encoding="utf-8")
+            md = leggi_per_la_stampa(f, {}, ["titolo-nudo:HANDOUT 2 —@2"])
+        self.assertIn("## A", md)
+        self.assertNotIn("HANDOUT", md)
+
+
 class TestPesiDelleColonne(unittest.TestCase):
     def test_la_direttiva_da_le_larghezze_alla_tabella_che_segue(self):
         import export_booklet_typst as ex

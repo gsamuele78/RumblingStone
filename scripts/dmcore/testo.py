@@ -903,7 +903,7 @@ def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> 
         if muta:
             pezzo = _FIGURA_SOLA.sub("", pezzo)
         if nuda:                       # la sigla serve a chi scrive, non a chi legge
-            pezzo = re.sub(r"(?m)^(#{1,6} )" + re.escape(voce) + r"[ \t]*", r"\1", pezzo, count=1)
+            pezzo = re.sub(r"(?m)^(#{1,6} )" + re.escape(testo_voce.removeprefix("testa:")) + r"[ \t]*", r"\1", pezzo, count=1)
         pezzi.append(_bilancia_marche(pezzo))
     return "\n".join(pezzi)
 
