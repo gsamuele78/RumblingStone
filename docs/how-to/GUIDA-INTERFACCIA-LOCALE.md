@@ -121,8 +121,25 @@ Limiti:
    compare lì: campo sbagliato, tool sconosciuto, argomento troppo lungo per lanciare il tool. Un
    modulo oltre 256 KiB mostra «Richiesta non valida.».
 
-La barra in alto dice se l'API è in sola lettura. I tool che scrivono canone partono solo se l'API è
-stata avviata con `--allow-write`, e il DM tiene l'occhio sopra (ADR-0007).
+La barra in alto dice se l'API è in sola lettura. In sola lettura parte solo ciò che
+`scripts/sola_lettura.toml` elenca: gli altri tool restano in elenco e l'esito dice che non sono
+ammessi. Nelle schermate questo vale, fra gli altri, per recap, handout, booklet, disegno ed
+esportazione delle mappe. Tutto questo parte se l'API è stata avviata con `--allow-write`, e il DM
+tiene l'occhio sopra (ADR-0007).
+
+### Attivare mappe e booklet dal server
+
+Per usare `render_map_svg`, `export_uvtt`, `export_map_png`, `build_booklet_html` ed
+`export_booklet_typst` dal server, avvialo con il permesso:
+
+```bash
+python3 scripts/dm.py api --allow-write          # API e interfaccia locale
+python3 scripts/mcp_server.py --allow-write      # client MCP (o "--allow-write" in coda agli args di .mcp.json)
+```
+
+Il permesso vale per tutta la sessione del server e per tutti i tool, anche quelli che scrivono canone.
+I file escono dentro il repo, e `--browser` e `--inkscape` dal server non si passano. Da riga di
+comando mappe e booklet funzionano senza permessi.
 
 L'interfaccia legge quella modalità solo all'avvio. Se riavvii l'API con `--allow-write`, riavvia anche
 l'interfaccia, altrimenti la barra continua a dire «sola lettura».

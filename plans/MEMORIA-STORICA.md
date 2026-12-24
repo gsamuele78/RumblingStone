@@ -7284,7 +7284,46 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** lanciati da soli e quando il controllo passa, `memoria.py` 23 byte, 42 con `--check`; `tools_manifest.py` 70 con `--check`, 69 con `--ci`, 48 con `--emit-all`, 1.909 senza argomenti (guida d'uso, uscita 2). In classifica, su 466 trascrizioni di una sola sandbox: `memoria.py` 120.221 caratteri in 139 chiamate, `tools_manifest.py` 117.224 in 80, mai lanciati da soli; `rami_git.py` 75.367 in 129, di cui 128 con l'uscita su file.
 - **Questioni aperte:** `misura_contesto.py --uscite` assegna l'uscita di tutta la chiamata a uno script solo, e `in_catena` non conta `fase1.py` né i comandi che non sono script del repo: chi legge la classifica deve misurare lo script da solo prima di mettergli un tetto.
 
-### MS-0589 · 2026-12-23 · R-236: l'editor Homebrewery passa dal meccanismo dei plugin
+### MS-0589 · 2026-12-23 · R-324: le pregenerate PF1e lette come sei schede, iniziativa di Tesio Marca a +6
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-324
+- **Temi:** verifica_scheda validate_pg pregenerate pf1e iniziativa drappo schede pg
+- **Origine:** richiesta di Jfs del 22/12, dopo l'audit che contava una scheda nel file delle sei pregenerate.
+- **Testo:** un file senza recinti statblocco con la riga «CA, contatto, colto alla sprovvista» si giudica per blocco, col titolo «##»; la scheda dei fatti di un PG (`PG/schede/*.md`) conta come una scheda. CA, contatto, sprovvista e iniziativa si giudicano contro le voci scritte nella scheda (PRD, fonte in `sistemi/pf1e/dati/conformita.toml`). Il meno tipografico si legge e una riga illeggibile va fra i non verificabili. Le copie `.hb.md` non si ricontano.
+- **Decisioni:** l'iniziativa di Tesio Marca passa da +2 a +6 (Destrezza +2, Iniziativa Migliorata +4) per la regola del DM di ADR-0118: il +2 contava la sola Destrezza. La Chiusura del nodo lasciava ogni numero a una card; la deroga è scritta nel nodo. `validate_pg` legge le pregenerate in modo informativo: l'esito resta quello dei quattro PG del 3.5.
+- **Misura:** pregenerate da 1 scheda, 0 violazioni, 3 non verificabili a 6 schede, 1 violazione, 3 non verificabili; dopo la correzione 0 violazioni. `PG/schede` da 0 a 4 schede. Bestiario 129 schede, 0 violazioni, 67 non verificabili, prima e dopo. 74 test verdi in `test_verifica_scheda.py` e `test_validate_pg.py`.
+- **Questioni aperte:** le 3 voci non verificabili delle pregenerate restano. La rilettura a freddo di c108e011 aveva trovato quattro difetti (titoli e conteggi spostati nei master, meno tipografico, riga illeggibile taciuta, voce «taglia» mancante), corretti in un commit a parte.
+
+### MS-0590 · 2026-12-23 · R-325: le regole in prosa di PF1e come nomi e numeri
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-325
+- **Temi:** pf1e regole prosa estrattore attacchi speciali portate durate manovre
+- **Origine:** richiesta di Jfs del 22/12: PF1e a pari del lotto 20 del 3.5.
+- **Testo:** `estrai_regole_prosa_pf1e.py` legge `book-cr.db` di PSRD-Data 76ea4784 (Core Rulebook) e scrive `sistemi/pf1e/dati/regole_prosa.toml` con `--scrivi`; `--check` lo confronta con la fonte. Il dato entra in `regole.tabelle_gioco`, senza capacità nuova. Nessuna frase del PRD è copiata, e i test usano esempi inventati.
+- **Decisioni:** 12 attacchi speciali, perché nel Core anche Throw Splash Weapon, Mounted Combat e Two-Weapon Fighting stanno sotto Special Attacks. `modificatori` tiene solo i numeri generali dell'attacco: quelli legati a un caso (Bull Rush oltre la prima creatura, Grapple per Tie Up e Move, il +1 di BAB di Charge) sono esclusi. «does not provoke» non conta come provoca.
+- **Misura:** `dm.py regola tabelle-gioco --sistema pf1e` da 24 a 42 voci. `--check` esce 0.
+- **Questioni aperte:** il tipo d'azione resta vuoto dove il primo capoverso non lo dice (Disarm, Sunder, Trip, Throw Splash Weapon, Mounted Combat, Two-Weapon Fighting); durate, bersagli e tempi di lancio sono sole etichette. La verifica separata aveva trovato 5 difetti, corretti prima del commit.
+
+### MS-0591 · 2026-12-24 · R-356: in sola lettura il server dei tool nega tutto, salvo gli ammessi
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0200, ADR-0030, ADR-0148
+- **Nodo:** R-356
+- **Temi:** sicurezza server MCP API sola lettura lista degli ammessi default deny processi percorsi
+- **Origine:** revisioni a freddo del server dei tool dal ramo del nodo.
+- **Testo:** `scripts/sola_lettura.toml` è la sola fonte di ciò che parte senza `--allow-write`; `scripts/tests/test_sola_lettura_ammessi.py` lancia ogni voce su una copia del repo con un gancio di audit. Timeout e segnali fermano l'albero dei processi.
+- **Decisioni:** tutto negato salvo gli ammessi, al posto delle esclusioni caso per caso: cinque revisioni, ognuna con un varco nuovo. Sette tool non sono più esposti (cambiano la macchina, installano o non terminano).
+- **Misura:** tool che partono senza il permesso 163 su 184 → 75 su 177 (39 con tutti gli argomenti). La prova sulle voci dura 204 s su 4 core.
+- **Questioni aperte:** la prova non vede processi non Python fuori dalle cartelle fotografate, rami non percorsi e combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; in CI una libreria mancante lascia il percorso non provato; `taskkill` non provato su Windows; `ciclo_prosa` è fuori dagli ammessi (prendeva il sottocomando da un file); le schermate «materiali» e «mappa» dell'interfaccia chiedono `--allow-write`; i tool negati di uso comune (mappe, booklet, `state_sync`) si riammettono con la prova.
+
+### MS-0592 · 2026-12-23 · R-236: l'editor Homebrewery passa dal meccanismo dei plugin
 
 - **Data:** 2026-12-23
 - **PR:** —
@@ -7294,6 +7333,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** il secondo pilota chiesto dalla «Chiusura» di R-236 (ComfyUI era già in `plugins/immagini`); numero di voce provvisorio fino al merge.
 - **Testo:** `plugins/homebrewery` (acceso nel repo) possiede `homebrewery_setup`, `homebrewery_start`, `homebrewery_docker` e `homebrewery_docker_stop`, sugli script di `scripts/homebrew-local/`. Spento, `dm.py hype` esce 2 e dice `dm.py integrazioni abilita homebrewery`; acceso, lancia lo stesso comando di prima. `docker`, `node` e `npm` sono nel registro di `binari.py`.
 - **Decisioni:** i quattro tool sono `system: true`, perché cambiano la macchina (clone, `npm install`, container, un server che non termina) e solo marcati come scrittura partivano da MCP e API con `--allow-write`. Si lanciano da `dm.py hype` o dalla shell. `hype_homebrew.py` resta nel nucleo: non usa rete né eseguibili esterni.
-- **Misura:** tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 184 e percorsi di `openapi.json` 188 invariati.
-- **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto: nessuno script Homebrewery è stato eseguito davvero.
-- **Questioni aperte:** `avvia_languagetool` non è `system` e non scrive canone, quindi parte da MCP e API anche in sola lettura; il timeout dell'esecutore (`subprocess.run`) uccide solo il figlio diretto; i quattro script Homebrewery restano da provare su una macchina con Docker o con Node e MongoDB.
+- **Misura:** contro main con #1089, tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 177 e percorsi di `openapi.json` 181 invariati; i 75 ammessi di `sola_lettura.toml` non cambiano e nessuno è di Homebrewery.
+- **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto. Prova vera del 23/12: `stop-docker.sh` eseguito con un demone Docker vero funziona; l'installazione non si completa su quella macchina (rete).
+- **Questioni aperte:** il codice di Homebrewery scaricato dagli script richiede Node >=26.4 mentre `setup.sh` controlla >=16 (difetto preesistente, non corretto; il clone non è fissato a una versione); `setup.sh`, `start.sh` e `setup-docker.sh` restano da provare fino in fondo su una macchina con rete. `avvia_languagetool` esposto e timeout che lasciava vivi i nipoti, trovati in questo lavoro, li chiude #1089 (MS-0591).

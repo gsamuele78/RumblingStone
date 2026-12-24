@@ -11,7 +11,7 @@ modelcontextprotocol/python-sdk).
 misura di `misura_mcp_sdk.py` e i run di CI non dicono di sì (ADR-0192, R-305).
 
     python3 scripts/mcp_server_sdk.py                 # sola lettura (difetto)
-    python3 scripts/mcp_server_sdk.py --allow-write   # abilita i tool che scrivono canone
+    python3 scripts/mcp_server_sdk.py --allow-write   # lascia partire tutto, per la sessione
     python3 scripts/mcp_server_sdk.py --self-check    # verifica l'SDK e il catalogo, non parla il protocollo
 
 stdout è il canale del protocollo: la diagnostica va su stderr.
@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import signal
 import sys
 from pathlib import Path
 
@@ -28,20 +29,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from dmcore import __version__ as VERSIONE_PROGETTO  # noqa: E402
 from dmcore.esecutore import (  # noqa: E402
-    TIMEOUT, Rifiuto, a_mcp, carica, controlla, costruisci, descrittore, esegui,
+    TIMEOUT, Rifiuto, a_mcp, carica, controlla, costruisci, descrittore, esegui, ferma_ai_segnali, istruzioni, CHIUSURA, visibile,
 )
 
 NOME = "rumblingstone-tools"
 PARAMETRI = -32602   # JSON-RPC «invalid params», lo stesso codice del server a mano
-
-
-def istruzioni(scrittura: bool) -> str:
-    """Lo stesso testo del server a mano: la parità si misura anche qui."""
-    return ("I tool di RumblingStone, dal manifest di ADR-0012. "
-            "Girano dalla radice del repo. Chi scrive contenuto o fa "
-            "commit è marcato e " +
-            ("è abilitato (--allow-write)." if scrittura else
-             "NON parte: il server è read-only."))
 
 
 def costruisci_server(catalogo: dict[str, dict], scrittura: bool = False,
@@ -53,7 +45,7 @@ def costruisci_server(catalogo: dict[str, dict], scrittura: bool = False,
 
     async def elenca(_ctx, _params) -> types.ListToolsResult:
         return types.ListToolsResult(tools=[
-            types.Tool(**descrittore(n, t)) for n, t in sorted(catalogo.items())])
+            types.Tool(**descrittore(n, t)) for n, t in sorted(visibile(catalogo, scrittura).items())])
 
     async def chiama(_ctx, params: types.CallToolRequestParams) -> types.CallToolResult:
         try:
@@ -120,6 +112,7 @@ async def con_drain(lettura, scrittura, attesa: float = ATTESA_RISPOSTE):
 
 async def gira(server) -> None:
     from mcp.server.stdio import stdio_server
+    ferma_ai_segnali(signal.SIGINT, *CHIUSURA)   # i tool girano in un thread; qui asyncio ha già il suo gestore
     async with stdio_server() as (lettura, scrittura):
         async with con_drain(lettura, scrittura) as (lettura2, scrittura2):
             await server.run(lettura2, scrittura2, server.create_initialization_options())

@@ -38,6 +38,7 @@ import sys
 import json
 import argparse
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -401,19 +402,18 @@ def main(argv=None):
     build = ROOT / "scripts" / "build_monster_catalog.py"
     cat = ROOT / "scripts" / "monster_catalog.yaml"
     if build.exists() and cat.exists():
-        before = cat.read_bytes()
-        r = subprocess.run([sys.executable, str(build)], capture_output=True)
-        if r.returncode != 0:
-            err("build_monster_catalog.py fallisce: " + r.stderr.decode()[-200:])
-        else:
-            after = cat.read_bytes()
-            if before != after:
+        # si rigenera in una cartella temporanea: un validatore non tocca il repo nemmeno per un attimo
+        with tempfile.TemporaryDirectory() as d:
+            nuovo = Path(d) / cat.name
+            r = subprocess.run([sys.executable, str(build), "-o", str(nuovo)], capture_output=True)
+            if r.returncode != 0:
+                err("build_monster_catalog.py fallisce: " + r.stderr.decode()[-200:])
+            elif (before := cat.read_bytes()) != (after := nuovo.read_bytes()):
                 import difflib
                 diff = list(difflib.unified_diff(
                     before.decode("utf-8", "replace").splitlines(),
                     after.decode("utf-8", "replace").splitlines(),
                     "committato", "rigenerato", lineterm="", n=1))[:24]
-                cat.write_bytes(before)  # ripristina per non sporcare il worktree
                 err("scripts/monster_catalog.yaml NON in sync: rigenerare con "
                     "`python3 scripts/build_monster_catalog.py` e committare. "
                     "Prime differenze:\n      " + "\n      ".join(diff))

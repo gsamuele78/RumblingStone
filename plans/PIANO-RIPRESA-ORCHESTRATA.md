@@ -364,8 +364,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: la regola «una lettura oltre una soglia si delega, e il subagente rende la sintesi» è nelle istruzioni dei thread, con soglia misurata; i subagenti di sola ricerca partono col modello più piccolo (già in `scala_modelli.py`, ADR-0158).
   - Misura: `python3 scripts/misura_contesto.py --help` esiste; i token del contesto principale su un compito di lettura, con e senza delega, non sono ancora misurati.
 
-- [ ] **R-117** Uscita compatta degli script usati dai thread
-  - Padre: C · Ordine: 39 · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40 · Milestone: continuo
+- [x] **R-117** Uscita compatta degli script usati dai thread
+  - Padre: C · Ordine: 39 · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40 · Milestone: continuo · Visto: #1084 · 0d77c419 · 2026-12-23 · azione piano
   - Chiusura: gli script che i thread lanciano più spesso hanno `--json` o un riepilogo e un tetto di righe; l'elenco viene da `misura_contesto.py`, non a occhio.
   - Misura: `python3 scripts/misura_contesto.py --uscite` dà la classifica; i byte prima e dopo di ogni script fatto sono nei lotti qui sotto.
   - Primo lotto (2026-12-03): `memoria_storica.py` ha un tetto di default (10 voci per testo e `--json`, 50 per `--elenco`; `--limite N`, `--pagina P`, `--limite 0` = tutte). Byte d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495; `--tema` non taglia. Limiti: il tetto del server MCP (256 KiB) non cambia; gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti, quindi il nodo resta aperto. Decisione nell'ADR-0127, «Aggiornamento del 2026-12-03».
@@ -693,7 +693,7 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 - [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono da `integrazioni.toml` con schema, e pluggy gestisce gli hook
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235, R-312 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0193 (entry point bocciati con la misura del 21/12; pluggy per gli hook, non per la scoperta) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
   - Chiusura: `integrazioni.toml` ha una tabella `[plugin.NOME]` per plugin con `attivo = true|false`, ogni chiave spiegata da un commento con un esempio, e uno schema JSON; una chiave sconosciuta, un tipo sbagliato o un plugin inesistente sono un errore con file e riga. Il caricamento è `importlib.util.spec_from_file_location` solo da cartelle del repo, con controllo di percorso (prova ostile: un modulo fuori dalle cartelle o non in elenco non si carica). pluggy (MIT) entra in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, con le specifiche `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche alla foto di R-235. Primo lotto: elenco, schema, caricatore con prova ostile, pluggy fissato e `dm.py integrazioni`; il lotto dei piloti segue, perché i due tool oggi girano dall'esecutore e passarli da un plugin chiede di decidere come un comando di plugin raggiunge l'esecutore.
-  - Lotto dei piloti (2026-12-23): un tool del manifest raggiunge il plugin con `strumenti` in `plugin.toml`. ComfyUI sta in `plugins/immagini` (R-317); Homebrewery in `plugins/homebrewery`, con i quattro script di `scripts/homebrew-local/` come tool `system: true`, che MCP e API non espongono. `dm.py hype` a plugin spento esce 2; acceso lancia lo stesso comando di prima (provato con `subprocess` finto, gli script non sono stati eseguiti). MS-0589.
+  - Lotto dei piloti (2026-12-23): un tool del manifest raggiunge il plugin con `strumenti` in `plugin.toml`. ComfyUI sta in `plugins/immagini` (R-317); Homebrewery in `plugins/homebrewery`, con i quattro script di `scripts/homebrew-local/` come tool `system: true`, che MCP e API non espongono. `dm.py hype` a plugin spento esce 2; acceso lancia lo stesso comando di prima (provato con `subprocess` finto; il 23/12 `stop-docker.sh` è stato eseguito con un demone Docker vero, l'installazione non si completa per la rete). MS-0592.
   - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `python3 -m pytest -q scripts/tests/test_integrazioni.py` passa, compresa la prova ostile.
   - Criteri:
     - [ ] la scelta fra entry point, importlib e pluggy ha le misure ed è scritta · `ls plans/adr/ADR-0193-*.md && ls plans/esperimenti/plugin-dm-2026-12-21/misura.py`
@@ -726,8 +726,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] i sei gruppi di funzioni essenziali hanno ciascuno una schermata provata con risposte registrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali`
     - [x] funziona senza rete · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
 
-- [ ] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1079 · 6a2a279b · 2026-12-23 · claude
   - Chiusura: l'API espone l'elenco dei sistemi attivi di `sistemi.py` e il parametro `motore` (srd35, dnd35, pf1e, rumblingstone) come enumerazione del contratto; l'interfaccia mostra un selettore e lo passa ai tool; un valore fuori elenco è rifiutato con un errore del contratto. Parte dopo R-175 e R-178, che definiscono il parametro e lo espongono nel server MCP.
   - Misura: `python3 -m pytest -q scripts/tests/test_api.py -k motore` e `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore` passano.
   - Lotti: 1 fatto (23/12/2026: `GET /v1/motori`, enumerazione `Motore` nel contratto, menu del motore nell'interfaccia, corretto il 403 sui moduli senza JavaScript di #1073). La prova in Chromium è a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; il `--sistema` di `regola_consulta` non è toccato.
@@ -962,6 +962,20 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] il rapporto confronta i tre candidati sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/lettore-audio-video.md`
     - [ ] nessun estrattore né scaricatore di flussi di YouTube entra nel repo · `! grep -rIl "yt_dlp\|youtube_dl\|pytube" scripts/ interfacce/ --include=*.py --include=*.toml`
     - [ ] un candidato diverso dal browser è un'integrazione spenta per difetto · `grep -q "enabled = false" docs/audit/lettore-audio-video.md`
+
+- [ ] **R-356** Il server dei tool in sola lettura nega tutto, salvo una lista di ammessi provata
+  - Padre: R-234 · Canale: testing · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-24 · Fonte: revisioni a freddo del server dei tool nel ramo del nodo (ADR-0200) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: senza `--allow-write` parte solo ciò che `scripts/sola_lettura.toml` elenca, e ogni voce gira in prova su una copia del repo senza cambiare file; nomi senza cartelle, nessun percorso in `.git/` o con `~`, nessun valore testuale che cominci per «-», tool di sistema non esposti, stdin chiuso, albero dei processi fermato da timeout e segnali. La scelta è in ADR-0200.
+  - Misura: `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py scripts/tests/test_mcp_sola_lettura.py scripts/tests/test_esecutore.py`; tool che partono senza il permesso: 163 su 184 prima, 75 su 177 dopo.
+  - Limiti: la prova non vede i processi non Python fuori dalle cartelle fotografate, i rami non percorsi e le combinazioni di argomenti; un tool ammesso legge qualsiasi file del repo; `taskkill` non è provato su Windows. Restano da riammettere con la loro prova i tool negati di uso comune.
+  - Criteri:
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 1 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_1`
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 2 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_2`
+    - [x] ogni voce ammessa gira e non lascia traccia, parte 3 di 3 · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k parte_3`
+    - [x] la lista nega ciò che non nomina · `python3 -m pytest -q scripts/tests/test_sola_lettura_ammessi.py -k TestLista`
+    - [x] i rifiuti e i censimenti passano · `python3 -m pytest -q scripts/tests/test_mcp_sola_lettura.py`
+    - [x] timeout e segnali fermano l'albero dei processi · `python3 -m pytest -q scripts/tests/test_esecutore.py`
+    - [x] la decisione è scritta · `test -f plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md`
 
 ## 7. Ondata E · ARC-08 e gioco
 
@@ -2316,19 +2330,21 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `integratore-dm` con `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §3 (il file `PREGEN-SEI-SCHEDE-PF1E.md` ha sei PG e `verifica_scheda` ne conta una); richiesta di Jfs (via coordinatore, 22/12) · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: le sei pregenerate di PF1e (352 righe in `10-stand-alone/Il-Drappo-di-Tarsilia/PREGEN-SEI-SCHEDE-PF1E.md`) sono lette come sei schede dai due controlli, con le stesse regole delle altre schede PF1e, e i quattro PG del 3.5 restano coerenti. Una violazione vera trovata sulle sei pregenerate si dichiara e non si corregge qui: i numeri di una scheda di gioco sono canone e passano da una card. I PG di 5e e PF2e non esistono e restano fuori.
   - Misura: `python3 scripts/verifica_scheda.py 10-stand-alone/Il-Drappo-di-Tarsilia/PREGEN-SEI-SCHEDE-PF1E.md`. Prima (22/12): «1 schede, 0 violazioni, 3 voci non verificabili». Dopo: 6 schede, con le violazioni e le voci non verificabili dichiarate una per una. `python3 scripts/validate_pg.py`: 4 schede coerenti, che deve restare.
+  - Esito (23/12): pregenerate da 1 scheda a 6 (MS-0589). La violazione trovata, iniziativa di Tesio Marca +2 contro +6, è stata corretta nello stesso ramo per la regola del DM di ADR-0118, in deroga alla Chiusura che la lasciava a una card; 0 violazioni, 3 voci non verificabili.
   - Criteri:
-    - [ ] `verifica_scheda` conta sei schede nel file delle pregenerate · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e`
-    - [ ] il caso che non deve passare: una pregenerata con un numero sbagliato è bocciata · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e_sbagliata`
-    - [ ] `validate_pg` legge le sei pregenerate senza cambiare l'esito sui quattro PG del 3.5 · `python3 scripts/validate_pg.py`
+    - [x] `verifica_scheda` conta sei schede nel file delle pregenerate · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e`
+    - [x] il caso che non deve passare: una pregenerata con un numero sbagliato è bocciata · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e_sbagliata`
+    - [x] `validate_pg` legge le sei pregenerate senza cambiare l'esito sui quattro PG del 3.5 · `python3 scripts/validate_pg.py`
 
 - [ ] **R-325** Le regole in prosa di PF1e (combattimento, magia, esplorazione) come nomi e numeri, a pari del lotto 20 del 3.5
-  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e; Portare a zero le schede non verificabili · Milestone: v1.6.0
   - Chiusura: `sistemi/pf1e/dati/` ha il suo `regole_prosa.toml`, scritto da un estrattore con `--scrivi` e `--check` dal Core Rulebook del PRD (Open Game License, la fonte che il sistema PF1e già usa per condizioni e abilità), con gli attacchi speciali del combattimento (le manovre di combattimento al posto delle prove di lotta del 3.5), le portate degli incantesimi, le etichette di durata, di bersaglio e i tempi di lancio, solo nomi e numeri e mai il testo delle regole. Le differenze dal 3.5 sono scritte nell'intestazione del file, come per le condizioni. Entra come dato di `regole.tabelle_gioco`, senza capacità nuova.
   - Misura: `python3 scripts/dm.py regola tabelle-gioco --sistema pf1e`. Prima: nessuna voce di prosa per PF1e (3.5: 13 attacchi speciali). Dopo: il conto per PF1e, dichiarato nella PR insieme a ciò che il PRD non scrive come numero.
+  - Esito (23/12): `dm.py regola tabelle-gioco --sistema pf1e` da 24 voci a 42 (12 attacchi speciali, 3 portate, 3 gruppi di magia; MS-0590). `--check` dell'estrattore esce 0 sulla cache del PRD 76ea4784.
   - Criteri:
-    - [ ] l'estrattore PF1e ha `--scrivi` e `--check` e il file corrisponde alla fonte · `python3 -m pytest -q scripts/tests/test_regole_prosa_pf1e.py`
-    - [ ] il lettore `dm.py regola` mostra le voci PF1e · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k prosa_pf1e`
-    - [ ] la fonte e la licenza sono in `LICENSES.md` e nel riferimento dei dati delle regole · `python3 scripts/validate_docs.py`
+    - [x] l'estrattore PF1e ha `--scrivi` e `--check` e il file corrisponde alla fonte · `python3 -m pytest -q scripts/tests/test_regole_prosa_pf1e.py`
+    - [x] il lettore `dm.py regola` mostra le voci PF1e · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k prosa_pf1e`
+    - [x] la fonte e la licenza sono in `LICENSES.md` e nel riferimento dei dati delle regole · `python3 scripts/validate_docs.py`
 
 - [ ] **R-326** D&D 5e 2014 (SRD 5.1) accanto alla 2024: la scelta di Jfs è aggiungerla
   - Padre: R-292 · Canale: unstable · Resp: `Jfs`, con il coordinatore che porta la card · Dip: R-320, R-317 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §4 (la 5e del repo è solo la 2024, SRD 5.2.1 sotto CC-BY-4.0); richiesta di Jfs (via coordinatore, 22/12) · Budget: 30 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: continuo

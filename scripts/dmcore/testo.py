@@ -29,6 +29,8 @@ Solo stdlib.
 
 from __future__ import annotations
 
+import argparse
+
 import os
 from pathlib import Path, PurePosixPath
 
@@ -1186,3 +1188,10 @@ def sigle_d_appendice(md: str) -> str:
         return md
     md = _SIGLA_APPENDICE_A.sub("appendice delle creature, in fondo", md)
     return _SIGLA_APPENDICE_D.sub("appendice delle mappe, in fondo", md)
+
+
+def nome_semplice(v: str) -> str:
+    """`type=` di argparse per un valore che finisce in un nome di file: con «/» o «..» ne uscirebbe."""
+    if v in ("", ".", "..") or "/" in v or "\\" in v or "\0" in v:
+        raise argparse.ArgumentTypeError(f"«{v}»: serve un nome semplice, senza cartelle")
+    return v

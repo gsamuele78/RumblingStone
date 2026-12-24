@@ -48,7 +48,8 @@ class TestGenerazione(unittest.TestCase):
     def test_il_server_mcp_elenca_i_tool_dal_registro(self):
         import mcp_server
         server = mcp_server.Server(e.carica())
-        self.assertEqual(server.tools_list({})["tools"], ifc.catalogo_mcp(R))
+        atteso = ifc.catalogo_mcp(ifc.registro_di_catalogo(e.visibile(e.carica(), False)))
+        self.assertEqual(server.tools_list({})["tools"], atteso)
 
     def test_check_interfacce_da_riga_di_comando_esce_0(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), "registro", "--check-interfacce", "--json"],

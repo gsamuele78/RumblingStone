@@ -318,7 +318,8 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Deploya nelle dir utente ~/.<agent>/skills/ salvo --no-deploy."
+        "notes": "Deploya nelle dir utente ~/.<agent>/skills/ salvo --no-deploy. Copia le skill nella HOME dell'utente: non esce come tool MCP",
+        "system": true
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -415,7 +416,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -503,7 +507,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o",
+          "--all",
+          "--serie"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -679,7 +688,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1047,7 +1059,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1171,7 +1186,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1269,7 +1287,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1417,7 +1438,13 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json",
+          "--svg",
+          "--estrai",
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1531,7 +1558,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Sola lettura; scrive solo il JSON di --json."
+        "notes": "Sola lettura; scrive solo il JSON di --json.",
+        "mcp_scrittura": [
+          "--json"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1672,7 +1702,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -1722,7 +1755,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "(ensure) nome gruppo la prima volta."
+          "desc": "(ensure) nome gruppo la prima volta.",
+          "nome": true
         }
       ],
       "inputs": [
@@ -1756,7 +1790,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "ensure puo' creare/cambiare branch git."
+        "notes": "ensure crea o cambia il ramo del gruppo, scrive campaign/group.yaml e committa: vuole il permesso di scrittura. status e guard leggono",
+        "mcp_scrittura": [
+          "ensure"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2069,7 +2106,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--out",
+          "--forza",
+          "--fissa-seed"
+        ]
       },
       "idempotent": true
     },
@@ -2143,7 +2185,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": "scripts/schemas/tactical_map.schema.json",
@@ -2232,7 +2277,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--output"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -2464,7 +2512,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit"
+        ]
       },
       "idempotent": true
     },
@@ -2998,11 +3049,14 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive fuori dal repo: le istantanee nello specchio (specchia, e verifica quando passa), la voce di coda (archivia), il registro degli hook in .claude/ (ignorato da git). redigi scrive la cartella data con --uscita, pensata per plans/memoria-progetto/ in una PR di sola storia. Dal server MCP in sola lettura escono solo cerca e verifica: specchia, archivia e redigi sono in mcp_vietati, e le cartelle (--memoria, --specchio, --coda, --radice, --uscita) non sono fra gli argomenti esposti, quindi un client non può puntarle altrove.",
+        "notes": "Scrive fuori dal repo: le istantanee nello specchio (specchia, e verifica quando passa), la voce di coda (archivia), il registro degli hook in .claude/ (ignorato da git). redigi scrive la cartella data con --uscita, pensata per plans/memoria-progetto/ in una PR di sola storia. Dal server MCP in sola lettura escono solo cerca e verifica: specchia, archivia e redigi sono in mcp_vietati, e le cartelle (--memoria, --specchio, --coda, --radice, --uscita) non sono fra gli argomenti esposti, quindi un client non può puntarle altrove. verifica, quando passa, scrive l'istantanea nello specchio: vuole il permesso di scrittura",
         "mcp_vietati": [
           "specchia",
           "archivia",
           "redigi"
+        ],
+        "mcp_scrittura": [
+          "verifica"
         ]
       },
       "idempotent": false,
@@ -3411,7 +3465,14 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--browser"
+        ],
+        "notes": "Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_scrittura": [
+          "--outdir"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3674,7 +3735,15 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--inkscape",
+          "--browser"
+        ],
+        "notes": "Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3780,7 +3849,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3869,7 +3941,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3967,7 +4042,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--apply"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -4234,7 +4312,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--in"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -4277,7 +4358,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Veste dell'ultimo recap per-PG."
+          "desc": "Veste dell'ultimo recap per-PG.",
+          "nome": true
         },
         {
           "name": "--handout",
@@ -4286,7 +4368,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Tipo di handout da impaginare."
+          "desc": "Tipo di handout da impaginare.",
+          "nome": true
         },
         {
           "name": "--da",
@@ -4722,7 +4805,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o",
+          "--json-report"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4804,7 +4891,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4885,7 +4975,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--output"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4933,7 +5026,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Scrive gli hook in .git/hooks, che git poi esegue: non esce come tool MCP"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5053,7 +5148,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Scrive nella cartella che contiene il clone e nella HOME: non esce come tool MCP"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5210,7 +5307,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna-tetto",
+          "--forza"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5234,67 +5335,21 @@
       "external_bins": [],
       "args": [
         {
-          "name": "registra",
-          "type": "str",
+          "name": "azione",
+          "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "registra",
+            "stato",
+            "verdetto",
+            "calibra",
+            "finestre",
+            "sonda",
+            "gradino"
+          ],
           "repeatable": false,
-          "desc": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
-        },
-        {
-          "name": "stato",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
-        },
-        {
-          "name": "verdetto",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
-        },
-        {
-          "name": "calibra",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
-        },
-        {
-          "name": "finestre",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
-        },
-        {
-          "name": "sonda",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
-        },
-        {
-          "name": "gradino",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+          "desc": "registra FILE · stato · verdetto N · calibra · finestre FILE · sonda · gradino"
         },
         {
           "name": "--comando",
@@ -5367,6 +5422,24 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        },
+        {
+          "name": "file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Con registra e finestre: i file da leggere."
+        },
+        {
+          "name": "n",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con verdetto: quanti thread."
         }
       ],
       "inputs": [
@@ -5402,7 +5475,18 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "sonda",
+          "--comando"
+        ],
+        "notes": "sonda lancia un comando (claude -p) e --comando lo sceglie: dal server non partono",
+        "mcp_scrittura": [
+          "registra",
+          "finestre",
+          "--scrivi",
+          "--installa"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -5460,7 +5544,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--copia"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5634,7 +5721,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--installa"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -5825,7 +5915,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna-tetto",
+          "--forza"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5936,7 +6030,8 @@
         "git_commit": false,
         "network": true,
         "writes_canon": false,
-        "notes": "Rete solo la prima volta (Maven Central); poi il server ascolta solo su 127.0.0.1."
+        "notes": "Scarica i jar da Maven Central in ~/.cache la prima volta, poi resta acceso finché non lo si ferma (ascolta solo su 127.0.0.1). Per questo non esce come tool MCP: si lancia dalla shell.",
+        "system": true
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6028,7 +6123,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Un server che resta in ascolto sullo stdin: lanciato come tool di un altro server non finisce, legge i messaggi del client di quello e con --allow-write ne scavalca la sola lettura. Per questo non esce come tool MCP."
       },
       "idempotent": true
     },
@@ -6260,7 +6357,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome del nuovo gruppo."
+          "desc": "Nome del nuovo gruppo.",
+          "nome": true
         },
         {
           "name": "--backup-current",
@@ -6269,7 +6367,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome del gruppo corrente da salvare."
+          "desc": "Nome del gruppo corrente da salvare.",
+          "nome": true
         }
       ],
       "inputs": [
@@ -6597,7 +6696,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi-baseline"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6779,7 +6881,14 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--blender"
+        ],
+        "notes": "Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true
     },
@@ -6898,7 +7007,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -7048,7 +7160,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -7197,7 +7312,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Recap personale per un PG (blocchi ## Split suoi)."
+          "desc": "Recap personale per un PG (blocchi ## Split suoi).",
+          "nome": true
         }
       ],
       "inputs": [
@@ -7297,7 +7413,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome file esplicito sotto sessions/."
+          "desc": "Nome file esplicito sotto sessions/.",
+          "nome": true
         },
         {
           "name": "--no-commit",
@@ -7547,7 +7664,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "File sessione (default: l'ultimo)."
+          "desc": "File sessione (default: l'ultimo).",
+          "nome": true
         },
         {
           "name": "--check",
@@ -7683,7 +7801,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Analizza solo questo file sotto sessions/."
+          "desc": "Analizza solo questo file sotto sessions/.",
+          "nome": true
         }
       ],
       "inputs": [
@@ -8310,7 +8429,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "scarica",
+          "--cache"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -8432,7 +8555,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit-all",
+          "--render-md",
+          "--emit-mcp"
+        ]
       },
       "idempotent": true,
       "consumes_schema": "scripts/schemas/tool_manifest.schema.json",
@@ -8897,7 +9025,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_a_secco": [
+          "--check"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -10313,7 +10444,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -10413,7 +10547,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--fetch"
+        ],
+        "notes": "--fetch aggiorna i riferimenti di git del clone"
       },
       "idempotent": true
     },
@@ -10561,7 +10699,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "Scrive plans/LAVORO-IN-CORSO.md (non canone, rigenerabile) salvo con --stdout, --json o --check. Rete: GET della REST /pulls di GitHub (token facoltativo da GITHUB_TOKEN o GH_TOKEN) salvo con --offline o --pr-json, e git fetch con --fetch."
+        "notes": "Scrive plans/LAVORO-IN-CORSO.md (non canone, rigenerabile) salvo con --stdout, --json o --check. Rete: GET della REST /pulls di GitHub (token facoltativo da GITHUB_TOKEN o GH_TOKEN) salvo con --offline o --pr-json, e git fetch con --fetch.",
+        "mcp_scrittura": [
+          "--fetch"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -10773,7 +10914,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--apparato",
+          "--includi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -10895,31 +11040,17 @@
       "external_deps": [],
       "args": [
         {
-          "name": "campione",
-          "type": "str",
+          "name": "comando",
+          "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "campione",
+            "coppie",
+            "esito"
+          ],
           "repeatable": false,
-          "desc": "Sceglie e congela i box: --ref, --seme, --per-file, --uscita, FILE..."
-        },
-        {
-          "name": "coppie",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Scheda e chiave: --campione, --dopo, --seme, --scheda, --chiave."
-        },
-        {
-          "name": "esito",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Scioglie la chiave: --chiave, --voti."
+          "desc": "campione · coppie · esito"
         }
       ],
       "inputs": [
@@ -10942,7 +11073,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "campione",
+          "coppie"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -11840,7 +11975,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_vietati": [
+          "--registro"
+        ],
+        "notes": "Esegue i comandi scritti nel registro: da MCP il registro è quello del repo"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12001,7 +12140,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--registra"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12110,7 +12252,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12137,13 +12282,17 @@
       "external_deps": [],
       "args": [
         {
-          "name": "corsa",
+          "name": "comando",
           "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "corsa",
+            "coppie",
+            "esito"
+          ],
           "repeatable": false,
-          "desc": "Genera i dieci casi contro il modello locale."
+          "desc": "corsa (modello locale) · coppie (foglio cieco) · esito FOGLIO"
         },
         {
           "name": "--url",
@@ -12170,7 +12319,8 @@
           "default": "locale",
           "choices": null,
           "repeatable": false,
-          "desc": "Nome della condizione: la cartella e' L-<etichetta>-<n>."
+          "desc": "Nome della condizione: la cartella e' L-<etichetta>-<n>.",
+          "nome": true
         },
         {
           "name": "--ripetizione",
@@ -12271,22 +12421,14 @@
           "desc": "Stampa le dimensioni dei prompt: nessuna rete, nessun file."
         },
         {
-          "name": "coppie",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Foglio alla cieca fra due corse, chiave a parte."
-        },
-        {
           "name": "--a",
           "type": "str",
           "required": false,
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Corsa di riferimento, es. B-con-1."
+          "desc": "Corsa di riferimento, es. B-con-1.",
+          "nome": true
         },
         {
           "name": "--b",
@@ -12295,7 +12437,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Corsa sfidante, es. L-gemma26moe-1."
+          "desc": "Corsa sfidante, es. L-gemma26moe-1.",
+          "nome": true
         },
         {
           "name": "-o",
@@ -12307,15 +12450,6 @@
           "desc": "Dove scrivere il foglio."
         },
         {
-          "name": "esito",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Legge il foglio compilato e la chiave."
-        },
-        {
           "name": "--giudice",
           "type": "path",
           "required": false,
@@ -12323,6 +12457,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Lo stesso foglio compilato da un giudice automatico."
+        },
+        {
+          "name": "foglio",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con esito: il foglio compilato."
         }
       ],
       "inputs": [
@@ -12368,7 +12511,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "corsa",
+          "coppie",
+          "-o"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -12395,22 +12543,21 @@
       "external_deps": [],
       "args": [
         {
-          "name": "segnala FILE",
+          "name": "comando",
           "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "segnala",
+            "revisione",
+            "applica",
+            "lotto",
+            "misura",
+            "registro",
+            "rigenera"
+          ],
           "repeatable": false,
-          "desc": "Primo giro: i passaggi da correggere, con la norma e il rimedio."
-        },
-        {
-          "name": "revisione ORIGINALE RISCRITTO",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Il documento di revisione da approvare modifica per modifica."
+          "desc": "segnala FILE · revisione ORIGINALE RISCRITTO · applica REVISIONE · lotto FILE... · misura ORIGINALE RISCRITTO · registro · rigenera REVISIONE.md"
         },
         {
           "name": "-o",
@@ -12420,15 +12567,6 @@
           "choices": null,
           "repeatable": false,
           "desc": "Dove scrivere il documento di revisione (altrimenti a schermo)."
-        },
-        {
-          "name": "applica REVISIONE",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Secondo giro: applica le modifiche spuntate e rimisura."
         },
         {
           "name": "--data",
@@ -12458,33 +12596,6 @@
           "desc": "Applica anche le modifiche segnate «auto» e lo scrive nel documento di revisione."
         },
         {
-          "name": "lotto FILE...",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "I pacchetti da riscrivere, uno per file, e la classifica dei file per punteggio MQM."
-        },
-        {
-          "name": "misura ORIGINALE RISCRITTO",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Di quanto il riscritto migliora l'originale, norma per norma e in punti MQM; esce 1 se qualcosa peggiora."
-        },
-        {
-          "name": "registro",
-          "type": "subcommand",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "I miglioramenti applicati, uno per revisione, con il totale."
-        },
-        {
           "name": "--check",
           "type": "bool",
           "required": false,
@@ -12494,13 +12605,13 @@
           "desc": "Con `registro`: il cancello, esce 1 se una revisione applicata ha peggiorato la misura."
         },
         {
-          "name": "rigenera REVISIONE.md",
-          "type": "subcommand",
+          "name": "file",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
-          "repeatable": false,
-          "desc": "Quando l'originale è cambiato dopo la revisione: le stesse modifiche riportate sul testo di oggi, e il documento riscritto con le spunte azzerate."
+          "repeatable": true,
+          "desc": "I file del sottocomando, nell'ordine in cui li vuole."
         }
       ],
       "inputs": [
@@ -12533,7 +12644,16 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "applica",
+          "revisione",
+          "lotto",
+          "rigenera",
+          "-o",
+          "--auto"
+        ],
+        "notes": "revisione, applica, lotto e rigenera scrivono file: dal server partono solo con --allow-write"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12609,7 +12729,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--emit"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -12666,7 +12789,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Nome del pacchetto (default: dal nome dello zip)."
+          "desc": "Nome del pacchetto (default: dal nome dello zip).",
+          "nome": true
         }
       ],
       "inputs": [
@@ -13011,7 +13135,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "solo senza --check, --rendi, --elenca-quaternius e --misura-stile: api.polyhaven.com, dl.polyhaven.org"
+        "notes": "solo senza --check, --rendi, --elenca-quaternius e --misura-stile: api.polyhaven.com, dl.polyhaven.org. Il flag sceglie il programma da eseguire: dal server MCP non si passa",
+        "mcp_vietati": [
+          "--blender"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -13192,7 +13319,13 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna",
+          "-o",
+          "--celle",
+          "--registra"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -13273,7 +13406,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "al primo uso piq scarica i pesi da GitHub"
+        "notes": "al primo uso piq scarica i pesi da GitHub",
+        "mcp_scrittura": [
+          "-o"
+        ]
       },
       "idempotent": true
     },
@@ -13371,7 +13507,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14004,7 +14143,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14106,7 +14248,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14213,7 +14358,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Esegue con bash tutti i passi della CI: non esce come tool MCP"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14433,7 +14580,14 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "costruisci scarica da PyPI; installa non usa la rete"
+        "notes": "costruisci scarica da PyPI; installa non usa la rete, ma esegue pip install sul Python della macchina: dal server MCP e dall'API non parte (mcp_vietati)",
+        "mcp_vietati": [
+          "installa"
+        ],
+        "mcp_scrittura": [
+          "costruisci",
+          "--uscita"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -14593,7 +14747,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": true,
-        "notes": "sync modifica le note dei rilasci GitHub con gh."
+        "notes": "sync modifica le note dei rilasci GitHub con gh. sync scrive sul repository remoto: si lancia dal workflow o dalla shell",
+        "mcp_vietati": [
+          "sync"
+        ]
       },
       "ci_smoke": "python3 scripts/release_notes.py notes 1.0.0"
     },
@@ -14838,7 +14995,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive solo con `tutto`, nella cartella --out."
+        "notes": "Scrive solo con `tutto`, nella cartella --out.",
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -15227,7 +15387,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Con --scrivi riscrive solo il registro; il testo del libro resta in memoria."
+        "notes": "Con --scrivi riscrive solo il registro; il testo del libro resta in memoria.",
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -15505,7 +15668,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive solo INDICE.md, che è generato; --check e --cerca sono in sola lettura."
+        "notes": "Scrive solo INDICE.md, che è generato; --check e --cerca sono in sola lettura.",
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -15534,67 +15700,30 @@
       ],
       "args": [
         {
-          "name": "dataset",
-          "type": "str",
+          "name": "comando",
+          "type": "subcommand",
           "required": false,
           "default": null,
-          "choices": null,
+          "choices": [
+            "dataset",
+            "modello",
+            "scegli",
+            "migliora",
+            "campione",
+            "esito",
+            "languagetool"
+          ],
           "repeatable": false,
-          "desc": "Ricostruisce pipeline/VOTI.json dalle coppie votate (tiene i voti della pipeline)."
+          "desc": "dataset · modello · scegli · migliora FILE · campione · esito · languagetool"
         },
         {
-          "name": "modello",
-          "type": "str",
+          "name": "file",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Leave-one-out, caso, «vince la più lunga», pesi: --scrivi aggiorna MODELLO.txt; --varianti [--tratti-esterni FILE] confronta base, +LT, +ppl, +Stanza, +tutto con McNemar."
-        },
-        {
-          "name": "scegli",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Box da migliorare con un seme: --seme, --n, --uscita."
-        },
-        {
-          "name": "migliora",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "FILE --box N --candidate C.md [--scelte S.json --id P01] [--lt URL]: filtra, ordina, dice la migliore."
-        },
-        {
-          "name": "campione",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Scheda cieca vincitrice contro originale: --scelte, --seme, --scheda, --chiave."
-        },
-        {
-          "name": "esito",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "Registra i voti e rifà il modello: --scelte, --chiave, --voti [--data]."
-        },
-        {
-          "name": "languagetool",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "choices": null,
-          "repeatable": false,
-          "desc": "[--url U] [--tratti-esterni F] [--scrivi] | --campione N --seme S --uscita F: rilievi di LanguageTool, precisione, calibrazione, varianti (languagetool/MISURE.txt)."
+          "desc": "Con migliora: il file."
         }
       ],
       "inputs": [
@@ -15639,7 +15768,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "dataset",
+          "campione",
+          "esito"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -15712,7 +15846,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive solo i .md accanto ai .yaml."
+        "notes": "Scrive solo i .md accanto ai .yaml.",
+        "mcp_a_secco": [
+          "--check"
+        ]
       },
       "idempotent": true,
       "consumes_schema": "scripts/schemas/pg_scheda.schema.json",
@@ -15997,7 +16134,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out",
+          "--update-baseline"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -16148,7 +16289,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--json",
+          "--md"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -16534,7 +16679,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "indice",
+          "--cache"
+        ]
       },
       "idempotent": true,
       "sistema": {
@@ -16572,7 +16721,17 @@
           "type": "subcommand",
           "required": true,
           "default": null,
-          "choices": null,
+          "choices": [
+            "controlla",
+            "prepara",
+            "esito",
+            "valuta",
+            "esempi",
+            "impronta",
+            "esegui",
+            "registra",
+            "cricchetto"
+          ],
           "repeatable": false,
           "desc": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto"
         },
@@ -16587,7 +16746,7 @@
         },
         {
           "name": "--uscita",
-          "type": "str",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
@@ -16601,7 +16760,8 @@
           "default": null,
           "choices": null,
           "repeatable": true,
-          "desc": "Solo questa skill (prepara), ripetibile."
+          "desc": "Solo questa skill (prepara), ripetibile.",
+          "nome": true
         },
         {
           "name": "--seme",
@@ -16614,7 +16774,7 @@
         },
         {
           "name": "--piano",
-          "type": "str",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
@@ -16628,7 +16788,8 @@
           "default": "giudizi.json",
           "choices": null,
           "repeatable": false,
-          "desc": "File dei giudizi dentro --piano (esito)."
+          "desc": "File dei giudizi dentro --piano (esito).",
+          "nome": true
         },
         {
           "name": "--agenti",
@@ -16646,7 +16807,8 @@
           "default": null,
           "choices": null,
           "repeatable": true,
-          "desc": "Agente su cui lavorare (esempi, impronta, esegui, registra, cricchetto)."
+          "desc": "Agente su cui lavorare (esempi, impronta, esegui, registra, cricchetto).",
+          "nome": true
         },
         {
           "name": "--caso",
@@ -16798,6 +16960,11 @@
         "mcp_vietati": [
           "esegui",
           "registra"
+        ],
+        "mcp_scrittura": [
+          "prepara",
+          "esito",
+          "--uscita"
         ]
       },
       "idempotent": true,
@@ -16918,7 +17085,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi",
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -17021,7 +17192,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--out"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -18031,7 +18205,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--aggiorna"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -18152,7 +18329,12 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_vietati": [
+          "--registro",
+          "--radice"
+        ],
+        "notes": "Esegue i comandi scritti nel registro: da MCP il registro e la radice sono quelli del repo"
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -18200,7 +18382,7 @@
         },
         {
           "name": "--tsv",
-          "type": "str",
+          "type": "path",
           "required": false,
           "default": null,
           "choices": null,
@@ -18274,7 +18456,16 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_vietati": [
+          "--scrivi",
+          "--pr",
+          "--descrizioni"
+        ],
+        "notes": "--scrivi, --pr e --descrizioni scrivono su GitHub: si lanciano dal workflow o dalla shell",
+        "mcp_scrittura": [
+          "--tsv"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -18586,7 +18777,8 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "sana: l'id dell'eluso da sanare"
+          "desc": "sana: l'id dell'eluso da sanare",
+          "nome": true
         },
         {
           "name": "--esegui",
@@ -18717,9 +18909,10 @@
         "writes_canon": false,
         "git_commit": false,
         "network": false,
-        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git).",
+        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git). --esegui lancia con la shell i comandi dei criteri letti da un file: si lancia dalla shell",
         "mcp_vietati": [
-          "sana"
+          "sana",
+          "--esegui"
         ]
       },
       "idempotent": false,
@@ -19074,7 +19267,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_scrittura": [
+          "--salva"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
@@ -19267,7 +19463,10 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "mcp_scrittura": [
+          "--misura-da"
+        ]
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -19415,7 +19614,9 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "system": true,
+        "notes": "Un server che resta in ascolto sullo stdin: lanciato come tool di un altro server non finisce, legge i messaggi del client di quello e con --allow-write ne scavalca la sola lettura. Per questo non esce come tool MCP."
       },
       "category": "G-orchestration-governance",
       "language": "python",
@@ -19774,7 +19975,15 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "mcp_vietati": [
+          "--lancia"
+        ],
+        "notes": "--lancia spinge un kernel su Kaggle: si lancia dalla shell",
+        "mcp_scrittura": [
+          "--uscita",
+          "--registro"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,
