@@ -782,6 +782,18 @@
 // Una figura. In due colonne un'immagine più larga della colonna va in float a
 // piena larghezza, esattamente come le tabelle larghe: dentro la colonna
 // verrebbe scalata fino a non vedersi più.
+// Al posto delle mappe ripetute in appendice: didascalia e pagina di ogni
+// figura del volume.
+#let indice-mappe() = context {
+  // non `outline`: il tema ne ha già una sua per l'indice del volume
+  for f in query(figure.where(kind: image)) {
+    if f.caption != none {
+      block(above: 0.5em, below: 0.5em, link(f.location())[#f.caption.body
+        #box(width: 1fr, repeat[~.]) #counter(page).at(f.location()).first()])
+    }
+  }
+}
+
 #let figura(percorso, didascalia: none, larga: false, pagina: false, alt: none) = {
   // `pagina`: l'immagine sta su un foglio a una colonna (appendici, mappe) e
   // non deve superarne l'altezza, didascalia compresa.

@@ -456,7 +456,10 @@ _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 # sta in mezzo su pagine A4 a una colonna (appendici, statistiche, mappe), e
 # `<!-- nuova-pagina -->` va a capo pagina. Ogni altro commento si butta.
 _COMMENTO = re.compile(r"<!--.*?-->", re.S)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|tabella:\s*(?:larga|colonna))\s*-->")
+#: il salto di pagina scritto in HTML: in stampa è un salto, non testo
+_SALTO_HTML = re.compile(
+    r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|tabella:\s*(?:larga|colonna))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -628,6 +631,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     # stampava letterali («<!-- … -->» in mezzo alla pagina). Restano solo le
     # direttive d'impaginazione, che diventano pagine a una colonna.
     md = _COMMENTO.sub(lambda m: m.group(0) if _DIRETTIVA.fullmatch(m.group(0)) else "", md)
+    md = _SALTO_HTML.sub("<!-- nuova-pagina -->", md)
     righe = _spoglia_homebrewery(md.split("\n"))
     primo_paragrafo = None
     paragrafi: set[int] = set()           # dove stanno in `out` i paragrafi veri
@@ -682,6 +686,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 # le due colonne, `colonna` la tiene dentro anche se la misura
                 # direbbe il contrario
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
+            elif d.group(1) == "indice-mappe":
+                out.append("#indice-mappe()")
             elif d.group(1) == "nuova-pagina":
                 out.append("#pagebreak(weak: true)")
             elif d.group(1) == "/pagina":

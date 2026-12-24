@@ -1,0 +1,81 @@
+{
+  "brand": "RUMBLING STONE · ARC-08",
+  "banner": "SERATA 1 · DM",
+  "footer": "La Battaglia di Hammerfist",
+  "title": "La Battaglia di Hammerfist · Serata 1",
+  "subtitle": "L'ombra sulla montagna: i tre giorni prima dell'assedio",
+  "meta": "Booklet del DM per la prima serata con i sei pregen",
+  "colophon": {
+    "edizione": "Booklet della serata 1",
+    "versione": "v0.1-prova",
+    "data": "2026-12-24",
+    "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del DM, uso privato del tavolo, non diffondere"
+  },
+  "chapters": [
+    {
+      "title": "Il foglio della serata",
+      "file": "ARC08-FOGLIO-SERATA-1.md",
+      "tag": "dm",
+      "quando": "davanti a te, tutta la sera",
+      "ruolo": "avvio"
+    },
+    {
+      "title": "L'ombra sulla montagna",
+      "file": "../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md",
+      "tag": "dm",
+      "quando": "la serata 1: i tre giorni prima dell'assedio",
+      "sezioni": [
+        "testa:ARC-08 · DEFINITIVO #1",
+        "La Battaglia di Hammerfist — Sessione 1 coi pregen: i tre giorni prima dell'assedio",
+        "§0 — QUICKSTART DM",
+        "§0-bis — QUICK-REFERENCE DM (una pagina)",
+        "§0-ter — LE LETTERE DEGLI INCONTRI",
+        "§1 — HIGHLIGHT ASIMMETRICI PER PREGEN",
+        "§2 — HAMMERFIST IN TRE GIORNI (Atlante)",
+        "testa:§3 — GIORNO −4 E GIORNO −3, MATTINA",
+        "testa:SCENA 1 — Apertura, fuori gioco",
+        "testa:SCENA 2 — La notte prima, e l'alba",
+        "testa:SCENA 3 — Il rapporto delle sentinelle",
+        "testa:SCENA 4 — 1A · La ricognizione",
+        "inserisci:homebrew/mappe-in-scena/1a-1.md",
+        "testa:Fase 1 — Il sentiero (MAPPA 1A-1)",
+        "inserisci:homebrew/mappe-in-scena/1a-1-legenda.md",
+        "inserisci:homebrew/mappe-in-scena/1a-2.md",
+        "testa:Fase 2 — Il torrione (MAPPA 1A-2)",
+        "inserisci:homebrew/mappe-in-scena/1a-2-legenda.md",
+        "inserisci:homebrew/mappe-in-scena/1a-3.md",
+        "testa:Fase 3 — La vista sul campo (MAPPA 1A-3)",
+        "inserisci:homebrew/mappe-in-scena/1a-3-legenda.md",
+        "§4 — GIORNO −3, SERA, E GIORNO −2",
+        "§5 — IL LIBRETTO, A PEZZI `[CANONE — DM 2026-10-21]`",
+        "testa:§6 — GIORNO −1",
+        "testa:SCENA 7 — 1C · La dimostrazione di forza",
+        "inserisci:homebrew/mappe-in-scena/1d.md",
+        "testa:SCENA 8 — 1D · L'avanguardia",
+        "inserisci:homebrew/mappe-in-scena/1d-legenda.md",
+        "testa:Tattiche dell'avanguardia, round per round",
+        "testa:Sfidare il sergente, round per round",
+        "testa:Scalare lo scontro",
+        "testa:SCENA 9 — 1E · I presagi funesti",
+        "§7 — LA NOTTE DEI FUOCHI E I RISULTATI",
+        "§8 — CONTINGENZE & FALLIMENTO",
+        "§9 — ECHO LEDGER (cosa la serata arma per la Sessione 2 e per il finale)",
+        "§10 — AVANZAMENTO: BUDGET PX E TESORO",
+        "§11 — HANDOUT & ASSET DEL BEAT",
+        "APPENDICE A — STATISTICHE",
+        "senza-immagini:APPENDICE B — MAPPE",
+        "inserisci:homebrew/mappe-in-scena/indice.md"
+      ]
+    },
+    {
+      "title": "Registro perdite (foglio del DM)",
+      "file": "../ARC08-03-REGISTRO-PERDITE.md",
+      "tag": "dm",
+      "quando": "al tavolo, durante la campale"
+    }
+  ],
+  "schede": "prima-volta",
+  "fregio": "../../docs/assets/fregi/fregio-arco-08-hammerfist.svg"
+}
