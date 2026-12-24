@@ -1,6 +1,6 @@
 # La scaramuccia al ponte: il foglio dei resoconti
 
-<!-- Nota di lavoro, non si stampa. Per chi: il DM e i giocatori della battaglia di prova, a partita finita. Si compila sugli appunti di ARC08-06 §5, che si prendono mentre si gioca. ARC08-05 mette in campo quattro eroi (Nala, Harbek, Dara, Yrsa); le righe di Borin e Ragnhild servono se il tavolo li gioca. Le regole di prova sono scelte del coordinatore, non canone: la traccia è in ARC08-06. Stato: proposta, manca la prova al tavolo. -->
+<!-- Nota di lavoro, non si stampa. Per chi: il DM e i giocatori della battaglia di prova, a partita finita. Si compila sugli appunti di ARC08-06 §5, che si prendono mentre si gioca. ARC08-05 mette in campo quattro eroi (Nala, Harbek, Dara, Yrsa); le righe di Borin e Ragnhild servono se il tavolo li gioca. La seconda parte serve la battaglia media (ARC08-08, ARC08-09). Le regole di prova sono scelte del coordinatore, non canone: la traccia è in ARC08-06 e in ARC08-09 §7. Stato: proposta, manca la prova al tavolo. -->
 
 <!-- pagina: una-colonna -->
 
@@ -59,4 +59,32 @@ si è fatta sentire?
 □ sì   □ no   □ nessuno è stato ferito   Perché ______________________________
 ```
 
+<!-- nuova-pagina -->
+
+## La battaglia media: il mulino e il granaio
+
+Si compila come la prima parte, sugli appunti di `ARC08-09` §6.
+
+```
+Data ____________   Esito   □ vinta   □ mezza vittoria   □ persa
+Tacche alla fine    Mulino □ □ □   Granaio □ □ □     Minuti in tutto ________
+Duello   □ non giocato   □ vinto   □ perso     Chi ___________________________
+         round ____   giri ____   minuti ____
+```
+
+**Una domanda per eroe.** Risponde chi lo giocava.
+
+| Eroe | La domanda | Sì | No | Perché |
+|---|---|---|---|---|
+| **Yrsa** | Quando si è parlato della sfida al capitano, avevi un motivo per non andarci? | □ | □ | |
+| **Harbek** | Hai dovuto pensarci, prima di spendere *muro di pietra*? | □ | □ | |
+| **Dara** | Hai mai scelto di tirare nell'altro settore, invece che nel tuo? | □ | □ | |
+| **Nala** | Andare da sola all'urgenza ti è sembrata una scelta, e non un obbligo? | □ | □ | |
+
+**Le due regole di prova.** Vanno tenute nella battaglia vera?
+
+```
+Morale di partenza 2                        □ sì   □ no   Perché ______________
+Muro di pietra e ispirare competenza        □ sì   □ no   Perché ______________
+```
 <!-- /pagina -->

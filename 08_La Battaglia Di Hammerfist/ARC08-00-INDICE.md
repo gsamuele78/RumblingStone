@@ -116,7 +116,9 @@ master** rilevanti alla sessione.
 | `ARC08-04-MARCIA-MANO-ROSSA.md` | Scheda logistica dell'avanguardia (A6) | Canonico |
 | `ARC08-05-SCARAMUCCIA-FOGLIO-GIOCATORI.md` | Scaramuccia al ponte, la prova delle regole a reparti: il foglio dei giocatori. Luogo e fatti inventati, fuori dal canone | Proposta (manca la prova al tavolo) |
 | `ARC08-06-SCARAMUCCIA-FOGLIO-DM.md` | Scaramuccia al ponte: il foglio del DM, con le mosse del nemico | Proposta (manca la prova al tavolo) |
-| `ARC08-07-SCARAMUCCIA-FOGLIO-RESOCONTI.md` | Scaramuccia al ponte: il foglio dei resoconti, da compilare a partita finita | Proposta |
+| `ARC08-07-SCARAMUCCIA-FOGLIO-RESOCONTI.md` | Scaramuccia al ponte: il foglio dei resoconti, da compilare a partita finita; in fondo la parte della battaglia media | Proposta |
+| `ARC08-08-BATTAGLIA-MEDIA-FOGLIO-GIOCATORI.md` | Il mulino e il granaio, la seconda prova: due settori, sei round, un'urgenza, il duello sulla mappa. Foglio dei giocatori, fuori dal canone | Proposta (manca la prova al tavolo) |
+| `ARC08-09-BATTAGLIA-MEDIA-FOGLIO-DM.md` | Il mulino e il granaio: il foglio del DM, con le mosse, il capitano e le regole di prova (§7) | Proposta (manca la prova al tavolo) |
 | `ARC08-10-ESITI-E-CONTINGENZE.md` | Rami d'esito + conversione flashback→bonus (B1) | Canonico |
 | `ARC08-11-PONTE-ARRIVO.md` | Cucitura D16, passaggio pregen→PG (B2) | Canonico |
 | `ARC08-12-CRONOLOGIA-MARCH-CLOCK.md` | Cronologia Day X→19 (B6) | Canonico |

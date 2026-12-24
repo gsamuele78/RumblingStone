@@ -125,3 +125,26 @@ schema C2, politica «stato», scelte buone; danno serio nei giorni 1/2/3, per c
 | morale 2 + gesti | 11,2 / 34,3 / 37,4 | 10,4 / 33,1 / 45,4 |
 
 Il pendio e la ritirata non sono modellati.
+
+## La battaglia media di prova e il suo duello (24/12)
+
+`battaglia_media.py` gioca `ARC08-08` e `ARC08-09`: due settori, sei round, morale di
+partenza 2, *Muro di pietra* e *Ispirare competenza* come gesti. `duello_capitano.py`
+gioca il duello coi quadretti e viene da
+`../scontri-epici-pregen-2026-11-25/simula_scontri_epici.py`. Tutte le misure sono in
+`battaglia_media.txt` (20.000 partite per riga).
+
+| Scelte buone | Vinta | Mezza | Persa |
+|---|---|---|---|
+| 100% | 88 | 12 | 0 |
+| 70% | 78 | 21 | 1 |
+| 60% | 74 | 25 | 1 |
+| 0%, a caso | 37 | 56 | 7 |
+
+Il duello, da soli: Yrsa 62, Harbek 75, Dara 75, Nala 64. In coppia da 89 a 100.
+Con la soglia del libretto per la tacca (2) la battaglia si vince il 99% delle volte:
+nella prova è 4, due per ogni eroe del settore. Con la Sfida di Yrsa, o se il
+capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
+
+Limiti: chi gioca «bene» guarda un round solo; il duello è su una linea, e gli eroi
+fanno sempre la mossa più ovvia; nella battaglia entra un eroe solo.

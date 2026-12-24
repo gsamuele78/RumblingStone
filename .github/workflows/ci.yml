@@ -1120,7 +1120,7 @@ jobs:
 
       # R-366: il simulatore della battaglia campale di ARC-08, una prova per regola.
       - name: Test fuori da scripts/tests (simulatore della campale, R-366)
-        run: python -m pytest plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py plans/esperimenti/battaglia-campale-2026-12-24/test_urgenze.py -q -o addopts=""
+        run: python -m pytest plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py plans/esperimenti/battaglia-campale-2026-12-24/test_urgenze.py plans/esperimenti/battaglia-campale-2026-12-24/test_battaglia_media.py plans/esperimenti/battaglia-campale-2026-12-24/test_duello_capitano.py -q -o addopts=""
 
       - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
         run: |
