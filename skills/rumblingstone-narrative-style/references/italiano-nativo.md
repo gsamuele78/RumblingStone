@@ -237,6 +237,27 @@ ricorda (P1, D14). Il trattino lungo dopo «lui» è caduto con loro.
 - [ ] Zero: *realizzare* · *eventualmente* · *assumere* · *supportare* ·
       *confidente* · *attualmente* · *opportunità* (→ *occasione*)
 
+### 8-bis. La passata a due lettori, prima della stampa
+
+Si fa una volta su ogni testo di gioco nuovo o riscritto (indicazione del DM del
+2026-12-24). Quattro lettori a freddo, ciascuno senza skill e con un solo
+compito, ricevono le frasi numerate, una per riga:
+
+| Lettore | Cerca |
+|---|---|
+| lessico | parole, collocazioni e modi di dire usati alla maniera inglese |
+| sintassi | ordine delle parole, passivi, gerundi, reggenze, articoli |
+| pronomi | possessivi, soggetti, dimostrativi e quantificatori che l'italiano ometterebbe |
+| voce | la frase, letta ad alta voce, che un italiano al tavolo non direbbe |
+
+Le frasi segnate da **due lettori** si correggono. Quelle di uno solo si guardano,
+e si correggono se il difetto è evidente. Restano fuori i testi congelati dal voto
+cieco (`plans/esperimenti/giro3-arc07-2026-10-19/misure/CONGELATI.json`).
+
+Non è un cancello: non blocca una PR e non promette una soglia. La misura per
+farne uno standard non è riuscita (nodo R-363 del piano di ripresa, dove stanno
+anche le istruzioni intere dei lettori).
+
 ---
 
 ## 9. I tic dell'IA — un problema diverso dal traduttese
