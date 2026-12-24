@@ -50,3 +50,10 @@ cartella = "plugins/asset_cc0"
 [plugin.prosa_locale]
 attivo = true
 cartella = "plugins/prosa_locale"
+
+# Il plugin «homebrewery»: l'editor Homebrewery self-hosted, dietro `dm.py hype` (R-236). Spento, `dm.py hype`
+# si ferma e dice come riaccenderlo; recap e handout in markdown restano.
+# Esempio: attivo = true
+[plugin.homebrewery]
+attivo = true
+cartella = "plugins/homebrewery"

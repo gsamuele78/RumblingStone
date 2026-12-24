@@ -175,6 +175,20 @@ OPZIONALI = (
          "presentazione e non canone. Le tessere degli oggetti si fanno una "
          "volta e si committano: senza Blender il tema texture le legge lo "
          "stesso, e dove mancano restano i glifi."),
+    _opz("docker", "l'editor Homebrewery in container (`dm.py hype docker` e `docker-stop`, "
+                   "ADR-0004), con Docker Compose",
+         "  Linux          https://docs.docker.com/engine/install/\n"
+         "  Windows/macOS  https://docs.docker.com/desktop/",
+         "resta la via nativa (`dm.py hype setup` e `start`, con Node e MongoDB); "
+         "recap, handout e booklet non lo usano."),
+    _opz("node", "l'editor Homebrewery in installazione nativa (`dm.py hype setup` e `start`), "
+                 "Node 16 o superiore",
+         "  https://nodejs.org/en/",
+         "resta la via Docker (`dm.py hype docker`); senza nessuna delle due il "
+         "`.hb.md` si incolla nel sito di Homebrewery."),
+    _opz("npm", "installare e avviare l'editor Homebrewery nativo (`dm.py hype setup` e `start`)",
+         "  arriva con Node: https://nodejs.org/en/",
+         "come per `node`: la via Docker non lo chiede."),
     _opz("distrobox", "il container di ComfyUI con la GPU dell'host "
                       "(`scripts/comfyui-local/`, `ambiente.py installa --con comfyui`)",
          "  Debian/Ubuntu  sudo apt install distrobox podman\n"

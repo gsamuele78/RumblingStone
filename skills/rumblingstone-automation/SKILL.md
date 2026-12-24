@@ -218,7 +218,9 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
 - `post --session <file>`: flusso manuale legacy (ledger + report-only).
 - `recap --hype` · `handout --tipo T --da <file>` · `dossier` (⚠️ solo DM) —
   vesti Homebrewery V3: i `.hb.md` sono **generati**, mai editati a mano.
-- `hype setup|start|docker`: Homebrewery self-hosted (ADR-0004).
+- `hype setup|start|docker|docker-stop`: Homebrewery self-hosted (ADR-0004), plugin
+  `homebrewery` (R-236). Spento, esce 2 e dice come riaccenderlo; MCP e API non
+  espongono i suoi tool.
 - `booklet <manifest.json> [--format html|hb|both] [--pdf|--pdf-all]`: booklet
   «pergamena» da manifest (**ADR-0013**): HTML autonomo, `.hb.md` V3 per il
   self-hosted, e **PDF A4 per scheda** (prefissi `pg-`/`dm-`). Standard
