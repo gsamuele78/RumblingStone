@@ -362,7 +362,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | ***Mani Brucianti*** (1°) | cono di 4,5 m | **5d4** di fuoco (in media 12,5; TS Riflessi CD 20, metà) | no |
 | ***Identificare*** (1°) | un'ora | dice cosa fa un oggetto magico; serve una perla da 100 mo, che hai nell'equipaggiamento | no |
 | ***Comprensione dei Linguaggi*** (1°) | su di te, dura 130 minuti | capisci ogni lingua parlata e scritta | no |
-| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3) ×2, *Prestidigitazione* | no |
+| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3), *Prestidigitazione*, *Fiotto Acido* (1d3) | no |
 | ***Bastone del Fuoco*** (50 cariche) | quando gli spazi finiscono | *mani brucianti* (1 carica, **5d4**, CD 20), *palla di fuoco* **10d6**, CD 22 (1 carica), *muro di fuoco* (2 cariche) | la *palla di fuoco* vale come gesto Incantesimo |
 | **Perla del Potere** | una volta al giorno | ti ridà un incantesimo di 3° già lanciato | no |
 | **Pergamene** (2) e **pozioni** (3) | — | 2 *palle di fuoco ritardate*: **13d6** di fuoco, TS Riflessi CD 20; 3 *cure ferite moderate*, **2d8+3** | — |
