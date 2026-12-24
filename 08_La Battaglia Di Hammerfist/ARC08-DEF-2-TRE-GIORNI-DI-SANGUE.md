@@ -636,8 +636,8 @@ DM»]`:
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
 | **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 5 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
-Dara gioca sempre, e non è mai del DM. Le prove simulate non contano l'eroe
-del DM.
+Dara meglio se la gioca qualcuno; altrimenti la muove il DM, con le sue righe
+di tattica di `ARC08-01`. Le prove simulate non contano l'eroe del DM.
 
 **Il gesto da leggenda: un punto eroe a testa** `[CANONE — DM 2026-11-25,
 card «gesto da leggenda»]`. La regola intera, con la fonte, gli usi e le
@@ -820,7 +820,8 @@ tutti insieme.<!-- /storico -->
 La geometria è quella della tabella MISURE della MAPPA 2A<!-- apparato -->, in testa a
 `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->, con le quote a gradoni<!-- apparato --> decise
 dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sulla piana,
-cortile interno a +100, bastioni nord e cittadella a +120. Gli accampamenti
+cortile interno a +100, bastioni nord e cittadella a +120. La torre delle campane che nel 372 stava a nord è oggi
+inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. Gli accampamenti
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
 con cinque gomiti, e dal gomito di M35 (MAPPA 1), a circa 100 m, i giganti
 arrivano a tirare.
@@ -3180,6 +3181,19 @@ tenere il lato anche prima, nella torretta o sul camminamento: finché
 la prova gli riesce gli orchi non arrivano. Se fallisce paga il prezzo della
 via, e quel lato cade al round tirato<!-- apparato -->
 `[INFERRED — Il lato della torretta caduta conta come una via, anche nella fase 3?; base: «Come si tiene una via», DM 2026-10-22; la fase 3 aveva solo il chokepoint, e gli orchi delle torrette arrivano lì]`<!-- /apparato -->.
+
+**I quattro coi rampini** `[CANONE — DM 2026-12-24, card «guastatori da
+ovest»: solo se l'ovest è vuoto]`. Il lato ovest è sguarnito se, all'inizio del
+round 4, nessun pregen ne tiene la scala, il camminamento o la torretta, e
+nessuna *barriera di lame* o *muro di pietra* lo chiude. I nani ai posti non
+contano: guardano le rampe. Allora quattro hobgoblin (Appendice A.12: le cifre
+del guastatore, CA 19, 26 pf) scendono coi rampini dal fianco della montagna e
+al round 4 sono sul camminamento ovest. Un pregen che li raggiunge li combatte
+sulla griglia. Se al round 6 nessuno è arrivato, i nani dell'arco ovest li
+devono buttare giù da soli: cadono **2d4 nani**, una volta, e i quattro con
+loro. Non si sommano agli orchi della torretta, che arrivano al loro round;
+prima di allora nessuno li nomina<!-- apparato -->
+`[INFERRED — La soglia e il prezzo dei quattro sono questi (lato vuoto al round 4; 2d4 nani al round 6, una volta sola)?; base: proposta del 22/12 (quattro hobgoblin, rampini, round 4); il prezzo unico evita che si sommi all'1d4 a round della via vuota]`<!-- /apparato -->.
 
 **Richiamarli, e quando.** Dalla torretta al cortile ci vogliono **4 o 5
 round**: porticina, camminamento, salita interna. Per entrare con gli ultimi

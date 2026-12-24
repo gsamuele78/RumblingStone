@@ -7513,3 +7513,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** validate_modules 0 errori; apparati rigenerati.
 - **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2); se il salto sia già stato giocato; celle del cono nella griglia 2B.
 
+
+### MS-0606 · 2026-12-24 · Italiano delle serate, Dara e la torre delle campane
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc08 italiano traduttese read-aloud dara gemma-viola torre-campane hammerfist bastione-b2 canone
+- **Origine:** Jfs, 24/12 17:39 (le frasi tradotte dall'inglese si correggono anche se votate) e card delle 18:26 sulla torre.
+- **Testo:** Sette frasi dei box di `ARC08-DEF-1` e `DEF-2` riscritte in italiano; le tre votate fra queste si cambiano per la richiesta di Jfs. Su Dara, canone è solo il messaggio del 30/11: se nessuno prende la gemma viola la muove il DM come guida della ricognizione. «Non è mai del DM» (25/11) era una nostra deduzione, senza card: ora i master e il libretto dicono «meglio se la gioca qualcuno; altrimenti la muove il DM». Canone 24/12 (card «torre delle campane»): la torre a nord del 372 nel 1372 è inglobata nel muro nord, B2 è una costruzione nuova, mappe invariate.
+- **Guastatori:** card 24/12 «Solo se l'ovest è vuoto»: in `ARC08-DEF-2` Scena 7 quattro hobgoblin coi rampini al round 4; soglia e prezzo (2d4 nani al round 6, una volta) sono una proposta INFERRED.
+- **Questioni aperte:** se il DM muove Dara, chi comanda i suoi balestrieri (la tabella «Manca» non li assegna mai); si decide dopo la prova del 6/1.
