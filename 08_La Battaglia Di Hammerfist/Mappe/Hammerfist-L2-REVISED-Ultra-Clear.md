@@ -918,26 +918,26 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; AA9 ; Cantitrici della Pietra (Clr/Brd)
 @mark 9 ; K26 ; Orchi sulla riva del fossato
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
-@path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 V24 ; #1d6fd8
+@path Picchiata di Fauci (60 → 34,5 → 31,5 → 18 m di quota, round 1-5; picchiata fino a 24 m), da sud ; AI26 V24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
 @zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m
 @zone S18-V20 ; Sopra il cancello, 15 m sul cortile esterno: il cancello è sotto, sfondato
 @zone S22-V25 ; Relitto del ponte levatoio nel fossato (crollato il Giorno 2)
-@zone N18-AA19 ; Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza
+@zone N18-AA19 ; Cono del soffio, 15 m: acido 16d4, Riflessi CD 29 dimezza
 ```
 
 ### ⚡ MECCANICA DEL SOFFIO (round 4 della sequenza della guida):
-- **Area:** cono di acido 18 m centrato su **Re Thorek (T19)**: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (N-AA, righe 17-21)
+- **Area:** cono di acido 15 m, bocca a 24 m sul bastione G1 (fra le colonne M e N, righe 18-19), girato 66° a est e inclinato 78° in giù: preso chi ha tutto il suo spazio nel cono (ARC08-DEF-2, Scena 6, «Chi è nel cono»)
 - **Danni:** 16d4 acido (media 40) · **TS:** Riflessi **CD 29** dimezza (scheda del Bestiario)
-- **Bersagli tipici:** Re Thorek + Borin + 12 Guardie Reali sulla piattaforma (6-8 guardie KO probabili)
+- **Bersagli:** Re Thorek, Borin, Yrsa se c'è, sei Guardie Reali (O18-T18), il servente alla balista in M20, circa 28 nani del presidio di G1. Fuori: Harbek, Ragnhild, Nala, Dara, e tutto dalla colonna U a est
 - **Effetti collaterali:** armature 1d4 danni permanenti CA; armi metalliche 25% corrose; quadretti colpiti = terreno difficile (acido residuo, 10 min)
 
 ### 📍 OPZIONI DIFENSIVE PNG (dalla guida, con coordinate):
-- **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re (For CD 25; entrambi +2 TS; 1d6 da caduta) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
-- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 2 mira (+1), round 3 tiro in picchiata CD 25; freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
-- **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · *Mass Cure Critical* round 4 · Invocazione a Moradin (Car CD 22: +4 sacro ai TS di tutti / fallita: −2)
-- **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 17 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
+- **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re con prova contrapposta (Borin +5, +7 con Postura o forza del toro, +9 con tutti e due, contro il Re +9: 30, 38 o 48 volte su 100) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
+- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +21 (senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
+- **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · (niente cure di massa né invocazione: il DM le dice non regole, ARC08-DEF-2 Scena 6)
+- **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 15 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
 
 ### 🌍 AMBIENTE
 | Elemento | Dove | Effetto |
