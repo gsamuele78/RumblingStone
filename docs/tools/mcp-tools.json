@@ -1730,6 +1730,34 @@
       "deterministic": true
     },
     {
+      "name": "verifica_copie_pregen",
+      "description": "«La scheda che il giocatore ha in mano dice gli stessi numeri di quella del DM?»\n\nCancello sulle copie delle sette schede pregen di ARC-08: pf, CA, contatto, sprovvista, tiri salvezza, velocità, attacco e danni principali, Attacco Poderoso, usi al giorno e danni di scacciare di ARC08-15, ARC08-01 e Bestiario/png si confrontano con ARC08-02; la storia non conta. Esce 0/1 con file:riga.",
+      "use_case": "«La scheda che il giocatore ha in mano dice gli stessi numeri di quella del DM?»",
+      "invocation": "python3 scripts/verifica_copie_pregen.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo da controllare (default: questo)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Comportamento di sempre: esce 1 se diverge."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "le copie coincidono",
+        "1": "una copia diverge o una scheda manca",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "build_booklet_html",
       "description": "«Voglio il materiale di stasera in un libretto che sembri un manuale vero: come lo impagino?»\n\nBooklet in stile 'pergamena Homebrewery' (stile canonico, ADR-0013) da manifest JSON di capitoli markdown: HTML autonomo (SVG inline, raster data-URI) e/o sorgente Homebrewery V3 .hb.md per il self-hosted/Docker; i .md restano i master (ADR-0003).",
       "use_case": "«Voglio il materiale di stasera in un libretto che sembri un manuale vero: come lo impagino?»",

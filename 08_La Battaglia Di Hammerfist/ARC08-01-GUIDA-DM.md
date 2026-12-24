@@ -558,6 +558,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 > dominio della Protezione dà 1/giorno una protezione al tocco, +12 di
 > resistenza al prossimo TS (SRD) (scelta del DM sulla card del 2026-11-19).
 
+*Numeri di Dana:* Volontà +18 e Ascoltare +21 vengono dalla classe (Cantante Divina), senza fonte SRD.
 
 <div style="page-break-before:always"></div>
 
@@ -806,7 +807,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Iniziativa:** +1; 
 **Sensi:** Scurovisione 18m; Ascoltare +2, Osservare +2
 **Caratteristiche:** For 20, Des 13, Cos 20, Int 10, Sag 10, Car 12
-**CA:** 25 (+1 Des, +10 armatura, +3 scudo, +1 schivare), contatto 12, colto alla sprovvista 23
+**CA:** 26 (+1 Des, +10 armatura, +3 scudo, +1 schivare, +1 schivare da Campione Nanico), contatto 13, colto alla sprovvista 26 (Schivare Prodigioso del Campione Nanico al 2° livello, il Difensore Nanico dell'SRD: i bonus di schivare restano)
 **PF:** 142 (10d10+3d12+68)
 **TS:** Tempra +15, Riflessi +5, Volontà +8
 **Velocità:** 6m
@@ -819,7 +820,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato (`[CANONE — DM 2026-12-16, card «Borin: Incalzare Potenziato»]`: l'undicesimo talento, quello generale del 12° livello, che non cambia nessun numero).
 **Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
 **Lingue:** Comune, Nanico.
-**Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (Ritornante), 3 *Pozioni di Cura Ferite Gravi*.
+**Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (nessuna proprietà di ritorno: vale solo per le armi da lancio, SRD), 3 *Pozioni di Cura Ferite Gravi*.
 
 **Tattiche di Combattimento:**
 - **Aprire:** Carica devastante contro l'élite nemica
@@ -829,9 +830,9 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 > **Verifica 3.5 (versione più forte)**: il Campione Nanico si legge come il
 > Difensore Nanico dell'SRD (dado vita d12, chiede Schivare, Resistenza Fisica e
-> Robustezza): 10d10+3d12+68 dà i 142 pf. Schivare entra nella CA
-> (25). Arma Focalizzata porta il martello a +21. Colpo Devastante, Presenza
-> Comandante e la Postura 3/giorno al 3° livello sono della classe della
+> Robustezza): 10d10+3d12+68 dà i 142 pf. Schivare e il Difensore Nanico entrano nella CA
+> (26). Arma Focalizzata porta il martello a +21. Colpo Devastante, Presenza
+> Comandante e la Postura 2/giorno al 3° livello sono della classe della
 > campagna, non dell'SRD [Private source — classe della campagna]. PF1e:
 > Difensore Inamovibile (*stalwart defender*), non si applica.
 
@@ -852,18 +853,20 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 20 (+5 armatura, +4 Des, +1 naturale), contatto 14, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
 **TS:** Tempra +14, Riflessi +11, Volontà +5
-**Velocità:** 9m
+**Velocità:** 6m
 **Attacco Base:** +12; 
 **Lotta:** +15
 **Attacco:** *Arco Lungo Composito Potente (+3) +3* +20 a distanza (1d8+6/x3)
-**Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3), o *Asce Gemelle +2* +16/+11 (1d6+5) con una, +14/+9 (1d6+5) e +14 (1d6+3) con due
+**Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3), o *Asce da Mano +2* +17/+12/+7 (1d6+5) con una; con due, senza il talento, +13/+8/+3 (1d6+5) e +9 (1d6+3)
 **Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Capacità del Cragtop Archer 4° (Races of Stone):** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1. `[CANONE — DM 2026-12-18, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Mountain Warrior (Races of Stone, prerequisito del Cragtop Archer: Sopravvivenza 5 gradi e BAB +3), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) (`[CANONE — DM 2026-12-16, card «Dara: Tiro Lontano»]`: occupa lo spazio generale che Resistenza Fisica lasciava libero; porta l'incremento di gittata dell'arco lungo composito a 49,5 m, come scrivono carta e ARC08-02). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Mountain Warrior, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
+
+*Nota sui talenti:* sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-17).
 **Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
@@ -898,6 +901,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Personalità e Ruolo:**
 > *"Harbek è anziano per gli standard di battaglia (280 anni) ma la sua fede in Moradin brucia come lava fusa. La sua barba bianca è decorata con rune sacre d'oro, e i suoi occhi grigio acciaio vedono il divino in ogni battaglia. È il consigliere spirituale di Re Thorek e il custode delle tradizioni più antiche."*
 
+*Nota di regola:* 280 anni supera la soglia «venerabile» dell'SRD (250) e i modificatori d'età non sono applicati; nessuna scelta di Jfs a verbale.
+
 **Iniziativa:** +1; 
 **Sensi:** Scurovisione 18m; Ascoltare +6, Osservare +6
 **CA:** 22 (+1 Des, +8 armatura, +3 scudo), contatto 11, colto alla sprovvista 21
@@ -907,8 +912,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m
 **Attacco Base:** +8; 
 **Lotta:** +11
-**Attacco:** *Martello da Guerra Sacro +2* +13 in mischia (1d8+5)
-**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
+**Attacco:** *Martello da Guerra Sacro +2* +13/+8 in mischia (1d8+5)
+**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
 **Incantesimi da Chierico (CL 12°; 6/7+1/6+1/5+1/4+1/4+1/3+1 per giorno, con Sag 22; Domini Protezione e Terra):**
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
@@ -965,14 +970,14 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 20 (+4 armatura, +4 Des, +1 naturale, +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
 **TS:** Tempra +7, Riflessi +14, Volontà +9
-**Velocità:** 9m
+**Velocità:** 6m
 **Attacco Base:** +9 `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala» (ricalcolo dalle classi): Bardo 8 SRD +6 e Spia Maestra 4 +3, Spymaster del Complete Adventurer p. 76, dnd.arkalseif.info]`; 
 **Lotta:** +11
 **Attacco:** *Stocco Affilato +1* +14/+9 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+3 invece di +2 per i nani con Ispirare Coraggio, a colpire, ai danni e ai TS contro paura e charme) `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
-*   3° (CD 17): *Velocità*, *Suggestione*, *Dissolvi Magie*
-*   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Frantumare*
+*   3° (CD 17): *Velocità*, *Immagine Maggiore* `[CANONE — DM 2026-12-20]`, *Dissolvi Magie*
+*   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione*
 *   1° (CD 15): *Charme su Persone*, *Identificare*, *Immagine Silenziosa*, *Cura Ferite Leggere*
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*
 **Caratteristiche:** For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 (Cos 18 per i pf)
@@ -1023,13 +1028,13 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m
 **Attacco Base:** +6;
 **Lotta:** +5
-**Attacco:** *Bastone del Fuoco* (bastone ferrato) +5 in mischia (1d6−1)
+**Attacco:** *bastone ferrato* non magico +5 in mischia (1d6−1)
 **Attacco Completo:** *Bastone del Fuoco* +5/+0 in mischia (1d6−1)
 **Abilità Speciali:** tratti dei nani; Sapere (+10, come la conoscenza bardica); Segreti della Maestra del Sapere: Conoscenza Applicabile (talento Incantesimi Rapidi) e Altro Arcano Ritrovato (uno slot di 2° in più).
 **Talenti:** Scrivere Pergamene (bonus da mago), Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati (bonus da mago), Incantesimi Potenziati, Creare Bacchette (bonus da mago), Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi (dal segreto).
 **Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
-**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi.
+**Equipaggiamento:** un *bastone ferrato* (non magico), *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 
 **Incantesimi da Mago (LI 13°; 5/7/8/7/6/5/4/3 al giorno, uno per livello dalla scuola di Invocazione; scuole proibite Ammaliamento e Illusione):**
 *   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente di Bigby*, *Palla di Fuoco* (rapida)
@@ -1081,11 +1086,11 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 32 (+12 armatura, +5 scudo con Scudo Focalizzato, +1 Des, +2 deviazione, +2 naturale), contatto 13, colta alla sprovvista 31 (−2 quando lancia una sfida, tranne contro il bersaglio)
 **PF:** 114 (12d10+48)
 **TS:** Tempra +14, Riflessi +8, Volontà +10 (+2 contro veleni, incantesimi e capacità magiche)
-**Velocità:** 6m (anche in armatura pesante)
+**Velocità:** 9m con gli *Stivali dell'Andatura e del Balzo* (6m senza, anche in armatura pesante)
 **Attacco Base:** +12;
 **BMC:** +19; **DMC:** 32 (36 contro spingere e sbilanciare)
 **Attacco:** *Ascia da Guerra Nanica +3* +23 in mischia (1d10+10/×3)
-**Attacco Completo:** *Ascia da Guerra Nanica +3* +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso +19/+14/+9 (1d10+18/×3)
+**Attacco Completo:** *Ascia da Guerra Nanica +3* +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso −4 a colpire e +8 ai danni: +19/+14/+9 (1d10+18/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
 - **Sfida (4/giorno, azione veloce):** +12 danni in mischia contro il bersaglio (+18 col bonus della razza preferita). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
@@ -1136,7 +1141,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 ### **MECCANICHE DI TRANSIZIONE**
 
 **SESSIONE 3: IL PASSAGGIO DEL TESTIMONE**
-Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG (i Rumbling Stones), che emergono da una sfera di metallo fuso.
+Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG (i Rumbling Stones), che emergono da una sfera di metallo fuso. *(Storico: superato dalle scelte del 15/11 e del 25-30/11; nessun bonus passa ai PG.)*
 *   **Da Borin → PG Guerriero:** +2 bonus morale permanente ai tiri per colpire con armi naniche.
 *   **Da Dara → PG Druido/Ranger:** +4 bonus di competenza a Sopravvivenza e Osservare in ambienti montani.
 *   **Da Harbek → PG Monaco/Paladino:** +2 bonus sacro alla CA quando difende un alleato.
@@ -3013,10 +3018,10 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **Scheda 1: BORIN GIURAFERRO, Colui che non arretra (Guerriero/Campione Nanico)**
 *   **Ruolo:** Leader in prima linea, tank, ispiratore.
-*   **Statistiche Chiave:** PF 142, CA 25, Attacco Martello +21/+16/+11 (1d8+9/x3)
+*   **Statistiche Chiave:** PF 142, CA 26, Attacco Martello +21/+16/+11 (1d8+9/x3)
 *   **Abilità Principali:**
     *   **Colpo Devastante (3/giorno):** Aggiungi +4d6 danni a un attacco.
-    *   **Postura Difensiva (3/giorno):** Ottieni +4 For/Cos e +2 TS Volontà per 3 round.
+    *   **Postura Difensiva (2/giorno):** Ottieni +2 For, +4 Cos, +2 TS a tutti e +4 CA di schivare per 10 round.
     *   **Presenza Comandante:** Gli alleati entro 9m hanno +2 morale.
 *   **Tattica:** Carica i nemici più grossi, usa la tua presenza per tenere salda la linea, proteggi il Re.
 
@@ -3083,7 +3088,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 ## **8. TEMPLATE STAMPABILI: SCHEDE PNG GIOCABILI**
 
-*(Da stampare e consegnare ai giocatori per le Sessioni 1 e 2)*
+*(Copia di consultazione per il DM. La scheda da dare al giocatore è `ARC08-15-HANDOUTS-GIOCATORE.md`, con la carta dei poteri.)*
 
 > Copia ridotta: lingue, equipaggiamento, abilità complete e (per Ragnhild e Yrsa) le schede intere stanno in `ARC08-02` §3 e negli handout 1-4b di `ARC08-15`, con le carte dei poteri (incantesimi al giorno, CD, punto eroe). Se i numeri differiscono, valgono quelli di ARC08-02 §3.
 
@@ -3096,7 +3101,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **142** | |
-| **CA** | **25** | (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) |
+| **CA** | **26** | (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1, Schivare +1 da Difensore Nanico) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
@@ -3105,7 +3110,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **ABILITÀ PRINCIPALI:**
 *   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (3/giorno):** Come azione standard, entri in una postura difensiva per 3 round. Ottieni **+4 a Forza e Costituzione** e **+2 ai Tiri Salvezza sulla Volontà**.
+*   **Postura Difensiva (2/giorno):** Come azione gratuita nel tuo turno, per 10 round: **+2 Forza, +4 Costituzione** (+26 pf), **+2 a tutti i TS**, **+4 CA di schivare**.
 *   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
@@ -3122,11 +3127,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | :--- | :--- | :--- |
 | **PF** | **102** | |
 | **CA** | **20** | (Cuoio Borchiato +2, Des +4, Naturale +1) |
-| **Velocità** | 9m | Ignori terreno difficile in montagna |
+| **Velocità** | 6m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
 | **Attacco Base** | +12 | |
 | **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
-| **Attacco Melee** | +16/+11, o +14/+9 e +14 con due asce | *Asce Gemelle +2* (1d6+5; la seconda 1d6+3) |
+| **Attacco Melee** | **+17/+12/+7** | *Asce da Mano +2* (1d6+5), una in mano; con due, senza il talento: +13/+8/+3 (1d6+5) e +9 (1d6+3) |
 | **For** 16, **Des** 18, **Cos** 18 | | |
 
 **ABILITÀ PRINCIPALI:**
@@ -3134,7 +3139,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
-    *   **5 Frecce Ricercanti:** Ignorano la copertura (tranne quella totale).
+    *   **5 Frecce Ricercanti:** Annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora.
 *   **Stile di Combattimento (Tiro):** Possiedi i talenti Tiro Rapido (un attacco extra a -2) e Tiro Multiplo.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
@@ -3154,7 +3159,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
+| **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
 **ABILITÀ PRINCIPALI:**
@@ -3181,7 +3186,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | :--- | :--- | :--- |
 | **PF** | **90** | |
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
-| **Velocità** | 9m | |
+| **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +9 | |
 | **Attacco Melee** | **+14/+9** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
@@ -3194,11 +3199,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Suggestione:** Puoi influenzare le azioni di una creatura.
 *   **Incantesimi** (CD 14 + livello): al giorno 3 trucchetti, 4 di 1°, 4 di 2°, 2 di 3°; ne conosci 6, 4, 4 e 3.
 *   **Incantesimi Chiave:**
-    *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fornisce un attacco extra e altri bonus a un alleato per round.
+    *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fino a 8 alleati: un attacco extra e altri bonus per 8 round.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
-*   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
+*   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **+3 invece di +2**, a colpire, ai danni e ai TS contro paura e charme; sostituisce il +2, non si somma `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»]`.
 
 ---
 **"Che il fuoco di Moradin bruci sempre nei vostri cuori, e che le vostre asce non conoscano mai la ruggine. BARUK KHAZAD!"**

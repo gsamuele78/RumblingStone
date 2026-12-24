@@ -54,7 +54,7 @@ Modello semplice, 3.5 (Yrsa PF1e):
   in Furia (1d10+11), soglia 89;
 - Yrsa: Concentrazione Furiosa (Furious Focus, PF1e) vale solo con un'arma
   a due mani, e Yrsa porta lo scudo: Attacco Poderoso +19/+14/+9, 1d10+18.
-  La scheda di ARC08-01 scrive +23/+14/+9: e' una domanda al DM. La Sfida
+  Le schede scrivono oggi +19/+14/+9, come qui. La Sfida
   (+18 ai danni, +4 a colpire agli alleati, -2 alla CA del bersaglio contro
   gli altri: Sfida Pressante) vale da quando Yrsa e' accanto al bersaglio;
 - Dara: CA 20 (senza Schivare: al suo posto Mountain Warrior); Tiro Rapido +18/+18/+13/+8 sulla scheda, +19/+19/+14/+9 dalla Torre (Mountain Warrior: +1 a colpire da posizione piu' alta), danni +2 dalla Torre (Colpo dall'Alto del Cragtop Archer) e -1 per incremento (Vista Lontana); il nemico prescelto (+4 contro i
@@ -200,11 +200,11 @@ class Nemico:
 
 # --- i pregen (ARC08-02 §3, ARC08-01) ---------------------------------
 EROI = {
-    "Borin": dict(iniz=1, vol=8, pf=142, ca=25, melee=[(21, (1, 8), 9, 20, 3), (16, (1, 8), 9, 20, 3), (11, (1, 8), 9, 20, 3)], devastante=3),
+    "Borin": dict(iniz=1, vol=8, pf=142, ca=26, melee=[(21, (1, 8), 9, 20, 3), (16, (1, 8), 9, 20, 3), (11, (1, 8), 9, 20, 3)], devastante=3),
     # Attacco Poderoso -4/+8 a una mano, senza Concentrazione Furiosa (lo scudo)
     "Yrsa": dict(iniz=5, vol=10, pf=114, ca=32, melee=[(19, (1, 10), 18, 20, 3), (14, (1, 10), 18, 20, 3), (9, (1, 10), 18, 20, 3)], sfida=18),
     "Nala": dict(iniz=4, vol=9, pf=90, ca=20, melee=[(14, (1, 6), 3, 15, 2), (9, (1, 6), 3, 15, 2)], acrobazia=9),
-    "Harbek": dict(iniz=1, vol=16, pf=114, ca=22, melee=[(13, (1, 8), 5, 20, 3), (8, (1, 8), 5, 20, 3)]),
+    "Harbek": dict(iniz=1, vol=17, pf=114, ca=22, melee=[(13, (1, 8), 5, 20, 3), (8, (1, 8), 5, 20, 3)]),
     "Dara": dict(iniz=4, vol=5, pf=102, ca=20, arco=True),
     "Ragnhild": dict(iniz=6, vol=14, pf=84, ca=18, maga=True),
 }
