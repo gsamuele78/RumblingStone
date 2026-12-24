@@ -900,7 +900,7 @@ scaveranno.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero adulto, con le scaglie che si bevono la luce, occhi gialli, la mandibola più larga del cranio, e un acido che gli cola dalle fauci e morde la pietra. Sul dorso, in sella, un cavaliere hobgoblin in armatura nera con lo stendardo della Mano Rossa |
+| **Aspetto** | un drago nero Vecchio, con le scaglie che si bevono la luce, occhi gialli, la mandibola più larga del cranio, e un acido che gli cola dalle fauci e morde la pietra. Sul dorso, in sella, un cavaliere hobgoblin in armatura nera con lo stendardo della Mano Rossa |
 | **Vuole** | stasera, che Hammerfist abbia paura. Domani, il resto |
 | **Suona** | non parla con i nani. Non ne ha bisogno |
 | **Sa** | più di quanto dica a Grimjaw |
