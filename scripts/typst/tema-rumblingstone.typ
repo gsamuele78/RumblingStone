@@ -951,6 +951,11 @@
   let griglia = {
     show table.cell.where(x: 0): set par(justify: false, linebreaks: "optimized")
     show table.cell.where(x: 0): set text(hyphenate: true)
+    // con le colonne pesate la testata stretta non si giustifica
+    show table.cell.where(y: 0): it => if pesi == none { it } else {
+      set par(justify: false)
+      it
+    }
     misurata
   }
   let corpo = {

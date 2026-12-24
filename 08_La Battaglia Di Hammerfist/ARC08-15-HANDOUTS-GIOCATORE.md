@@ -191,7 +191,7 @@
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
-<!-- colonne: 1.5 1.3 3 1.2 -->
+<!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Attacco base** | sempre | +21/+16/+11, danni 1d8+9 (×3 sul critico) | Combattere +21 |
@@ -206,7 +206,7 @@
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +20 di base.
 
-<!-- colonne: 1.5 1.3 3 1.2 -->
+<!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Incremento di gittata 49,5 m, −1 per ogni incremento in più. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni | Combattere +20 |
@@ -240,7 +240,7 @@ Incantesimi Potenziati aumenta del 50% il risultato di tutti i dadi, ma occupa u
 livelli più alto: si può usare solo con incantesimi fino al 4°.
 I conti qui sotto stanno in questi slot e non oltre.
 
-<!-- colonne: 1.5 1.3 3 1.2 -->
+<!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | ***Guarigione*** (6°) | tocco | cura **120 pf** e toglie cecità, sordità, malattia, confusione, veleno, stordimento, fatica | **+1 PFU** a un reparto |
@@ -285,7 +285,7 @@ I conti qui sotto stanno in questi slot e non oltre.
 
 Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** al giorno, scegliendo al momento fra quelli che conosce (3 di 3°, 4 di 2°, 4 di 1°). CD **14 + livello** dell'incantesimo.
 
-<!-- colonne: 1.5 1.3 3 1.2 -->
+<!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno **+3** invece di +2, per le stesse cose | **+1** ai tuoi reparti per il giorno (un solo aiuto per il giorno: cantarlo dopo il primo round non serve); il Canto di Guerra Nanico non cambia niente, perché il +1 è lo stesso per tutti i reparti |
@@ -327,7 +327,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 *lungo* 276 m. Al giorno: **3** di 7°, **4** di 6°, **5** di 5°, **6** di 4°,
 **7** di 3°, **8** di 2°, **7** di 1°, **5** trucchetti (uno è lo slot da specialista).
 
-<!-- colonne: 1.5 1.3 3 1.2 -->
+<!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | ***Palla di Fuoco Ritardata*** (7°) | fino a 276 m | **13d6** di fuoco in 6 m di raggio (in media 45; TS Riflessi CD 26, metà); puoi farla scoppiare fino a 5 round dopo | **1d4+1 PFU** a un reparto |
@@ -378,7 +378,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
-<!-- colonne: 1.5 1.3 3 1.2 -->
+<!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Attacco base** | sempre | +23/+18/+13, danni 1d10+10 (×3 sul critico) | Combattere +23 |
