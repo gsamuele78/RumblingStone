@@ -194,7 +194,8 @@ giro.
 Le strutture (mura 1.800 pf in `ARC08-02` contro 240 in `Mappe` L2) restano
 fuori dal libretto: la breccia si misura con le tacche, non con i pf delle
 mura. Il **cancello ha 200 pf** `[CANONE — DM 2026-10-21]`: valgono nei
-combattimenti sulla mappa coi PG, e nel libretto non si traducono in niente.
+combattimenti sulla mappa coi PG. I giocatori nel libretto non li vedono; voi li contate alla
+pausa (§11).
 
 ## 4. Il mazzo, la ferocia e le carte (era il §12 del libretto)
 
@@ -254,7 +255,8 @@ i combattimenti sulla mappa.
 
 Quello che serve al DM quando la carta è in gioco. I numeri vengono da
 `ARC08-DEF-2` (Scene 2, 4 e 6, Appendice A), dove stanno le regole intere;
-Gorthak è al §4 e nella Scena 2. Quelli di Fauci e del cavaliere sono i più
+La scheda di Gorthak è in `ARC08-DEF-2`, Appendice A.1 (CA 25, 202 pf, due stelle del
+mattino +21/+16/+11, 2d6+10 l'una), e la sua entrata nella Scena 2. Quelli di Fauci e del cavaliere sono i più
 recenti, scelti dal DM il 2026-12-23.
 
 Nessuno di loro è un reparto: non ha AU, DU e PFU e non occupa un posto sul
@@ -303,7 +305,7 @@ fronte. Contro un comandante c'è il gesto **Sfidare**
 | **Se il Re cade sul cancello** | **−2** al morale della rocca, per i round 3 e 4 |
 | **Con i rossi, i gesti e le baliste del libretto** | non si colpisce: non è un reparto. Le baliste contro di lui tirano sulla mappa, +8 (`ARC08-DEF-2`, Scena 2) |
 
-**Sulla mappa · Fauci**, GS 16: CA 40 con *armatura magica*, 36 senza,
+**Sulla mappa · Fauci**, GS 16: CA 40 con *armatura magica*, 36 senza (col corredo; `ARC08-DEF-2`, A.5),
 contatto 10; 337 pf; Tempra +24, Riflessi +19, Volontà **+20**; RD 10/magia, RI
 22. Soffio, 16d4 di acido, Riflessi CD 29 dimezza: a ogni soffio sceglie la
 linea di 30 m (poi aspetta 1d4 round) o, con *Shape Breath*
@@ -425,8 +427,7 @@ I quattro passi sono quelli del libretto, §2. Qui c'è la vostra parte.
 
 **L'ordine del conto.** PFU, tacche, trappole, brecce, morale. Una schiera che
 ha tolto meno di **2 PFU** prende una tacca, e il gruppo può annullarla subito
-con una trappola, il primo e il secondo giorno. Alla terza il settore cede:
-morale −2, il gruppo sceglie un reparto della riserva, morale +2. Quel reparto
+con una trappola, il primo e il secondo giorno. Un reparto vostro distrutto toglie 1 di morale. Alla terza il settore cede: morale −2, il gruppo sceglie un reparto della riserva, morale +2. Quel reparto
 comincia a combattere il giorno dopo.
 
 ### I numeri da dire
@@ -466,7 +467,7 @@ inizio di round. Che cosa esce lo decide il mazzo.
 | **Cancello** | 3; **4** finché c'è Gorthak | 4; **5** finché c'è Gorthak | 4 |
 | **Mura** | 3 | 3 | 3 |
 | **Torre Ovest** | 2 | 2 | 2 |
-| **Torre Est** | 2 | 2 | 2; **1** se il Coro ha fatto crollare la rampa |
+| **Torre Est** | 2 | 2 | 2; **1** se il Coro delle Cantitrici ha fatto crollare la rampa (`ARC08-DEF-2`, Scena 4) |
 
 Quando il fronte scende non si toglie nessuno dal campo: si smette di
 rimpiazzare i caduti finché il numero è giusto. Se il mazzo di un settore
@@ -487,7 +488,7 @@ chi difende cosa. Mura intatte: +1 al bianco per tutti, lo sommano i giocatori.
 | **2** | **I giganti**: due macigni per settore, d20 + 9 contro la DU di un reparto (+1 delle mura, più il morale), e la tabella del rosso. Saltano se la ricognizione è stata «pulita» | il box «i giganti» | le perdite dei macigni |
 | **3** | **Gorthak al cancello**, e **urgenza 1** (§9) | il box di Gorthak, poi la frase dell'urgenza | al round 4 morale −2, e un reparto del Cancello perde 2d4 PFU |
 | **4** | **La palla di fuoco** sul settore con più reparti in piedi: 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 e con 16 dimezza. Poi **il sorvolo** (§5) | il box «il cielo sopra le torri» | un reparto di balestrieri perde 1d4 PFU |
-| **5** | **urgenza 2** (§9) | la frase dell'urgenza; al conto, l'orda si ritira | un reparto della Torre Ovest perde 1d4 PFU |
+| **5** | **urgenza 2** (§9) | la frase dell'urgenza; è l'ultimo round: dopo il conto l'orda si ritira | un reparto della Torre Ovest perde 1d4 PFU |
 
 ### Giorno 2 (Scena 4)
 
@@ -675,7 +676,8 @@ Le prove non contano gli incantesimi di Harbek e Nala, che al tavolo aiutano.
 3. **Chi non duella ha qualcosa da fare.** Contro Gorthak muove i due troll,
    contro Grimjaw le due guardie dietro. Il comandante lo tenete voi.
 4. **Si gioca con le regole normali**, per tutti i round di combattimento che
-   servono. Se siete in ritardo, il duello di Gorthak si ferma al quinto: la
+   servono. Se siete in ritardo, il duello di Gorthak si ferma al quinto round
+   di combattimento: la
    testa centrale lo richiama, e non è una vittoria.
 5. **Al conto** segnate l'esito.
 

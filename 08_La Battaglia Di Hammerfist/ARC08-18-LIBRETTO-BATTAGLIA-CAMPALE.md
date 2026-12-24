@@ -62,7 +62,8 @@ prendono quelli di chi non è in gioco.
 
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa.
 Yrsa la muove un giocatore. Harbek, Dara e Nala stanno al loro posto, ognuno
-mosso dal suo giocatore. Borin e Ragnhild li muove il DM.
+mosso dal suo giocatore. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
+muoverla; altrimenti lo tiene un capitano del re.
 
 Finché non comincia il primo round potete scambiarvi i reparti; quelli di Dara
 no, se la muove il DM.
@@ -428,8 +429,8 @@ basta aprire un varco.
   reparti, **il settore cede**: è una breccia, e il morale scende di 2.
 - **Dopo la breccia** il settore è perduto fino a sera. I reparti che ti restano
   ripiegano sulla seconda linea, e per quel giorno non combattono più. Gli altri
-  settori vanno avanti come prima. Il giorno dopo la schiera torna al suo posto,
-  e con lei il reparto di riserva (§1).
+  settori vanno avanti come prima. Il giorno dopo la schiera torna al suo posto, e il reparto di riserva (§1), se è
+  entrato, resta con lei.
 - **Tu però continui a giocare.** Da lì in poi, a ogni round, il tuo eroe va a
   un'urgenza (§12) oppure rinforza un altro settore con un gesto, **Combattere**
   o **Comandare** (§5). I PFU che toglie contano per le tacche di quel settore;
@@ -516,6 +517,8 @@ re. A sera il DM tira 1d6: con **1-2** il settore ha ceduto, ed è una breccia.
 
 ## 10. Un giorno al Cancello
 
+È un esempio per imparare: al tavolo le urgenze arrivano in altri round e sono altre.
+
 È il primo giorno. Yrsa, la portastendardo, guida due reparti di Guardia del
 Cancello, che chiamiamo A e B (AU 11, DU 22, PFU 12). Il morale è +1 e le mura
 sono intatte: **+1** al rosso, **+2** al bianco. Davanti ci sono tre reparti:
@@ -568,16 +571,17 @@ restano 10. B scende a 9.
 
 **Round 4.** La seconda urgenza richiede due eroi per un round. Vanno Yrsa e Dara,
 la ranger della Torre Ovest, e la risolvono. Al Cancello A e B colpiscono da
-soli: solo B va a segno, e i guerrieri perdono 1 PFU. Un bianco di A contro gli
-orchi resta sotto di 3: A perde **1 PFU** e scende a 11. L'orda ha perso solo 1
+soli: solo B va a segno, e i guerrieri perdono 1 PFU. Gli altri due bianchi, contro i guerrieri e gli hobgoblin, riescono. Quello di A contro
+gli orchi resta sotto di 3: A perde **1 PFU** e scende a 11. L'orda ha perso solo 1
 PFU: sarebbe la terza tacca, ma il gruppo usa una **trappola** e la annulla: le
 tacche restano due.
 
 **Round 5.** Yrsa torna e combatte contro gli orchi, A **carica** gli orchi
-insieme a lei, B colpisce i guerrieri. Yrsa toglie 3 PFU e A ne toglie 2: gli
+insieme a lei, B colpisce i guerrieri e, per scelta fatta con gli ordini, difende anche dagli
+hobgoblin. Yrsa toglie 3 PFU e A ne toglie 2: gli
 orchi ne avevano 5 e sono **distrutti** prima di poter attaccare. Il rosso di B
 non va a segno. Poi B tira due bianchi. Contro i guerrieri ci arriva e non perde
-niente; contro gli hobgoblin, che nessuno affrontava, resta sotto di 7, perde
+niente; contro gli hobgoblin, che nessuno attaccava, resta sotto di 7, perde
 **2 PFU** e scende a 7. L'orda ha perso 5
 PFU: nessuna tacca.
 
