@@ -10,5 +10,9 @@ Icone da [game-icons.net](https://game-icons.net), licenza
 | raffica di vento | wind-slap | Lorc |
 | pattuglia di goblin su worg | wolf-head | Lorc |
 
-Le altre figure sono disegni del progetto. Se i fogli escono dal tavolo del
-gruppo, il credito va stampato insieme a loro.
+Le altre figure sono disegni del progetto.
+
+Il credito è stampato in fondo a ogni foglio: «Icone: game-icons.net,
+CC BY 3.0 · falling di sbed · wind-slap e wolf-head di Lorc · ricolorate». La
+riga è la stessa su tutti e otto, anche sui fogli giocatori 1-3, che non hanno
+nessuna di queste icone.
