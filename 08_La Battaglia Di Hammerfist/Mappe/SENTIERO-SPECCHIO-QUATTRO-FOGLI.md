@@ -280,7 +280,7 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
 - Foglio 4, da +45 a +60 m. Il vento da nord, con raffiche di Forza 15.
-- Una raffica ogni 1d4+1 round. Fallita di 5 o più: il vento sposta di 1,5 m verso sud.
+- Una raffica ogni 1d4+1 round. Fallita di 5 o più: il vento porta oltre il ciglio (Riflessi CD 20). Al preavviso chi si aggrappa alla parete non tira.
 - Caduta: 48 m 16d6, 54 m 18d6, 60 m 20d6. Il torrione è in cima.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
@@ -288,7 +288,7 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| raffica | 1d4+1 round dalla precedente | ciglio del foglio | Forza CD 15; fallita di 5 o più spinti, presa CD 20 |
+| raffica | 1d4+1 round dalla precedente | ciglio del foglio | Forza CD 15; fallita di 5 o più oltre il ciglio, Riflessi CD 20 |
 | pattuglia in vista | fiuto entro 4,5 m o 18 m | invariata | allarme e corno del capo al primo turno libero |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.

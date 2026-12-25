@@ -98,6 +98,8 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 ## 🔍 SESSIONE 1: L'OMBRA SULLA MONTAGNA
 
 ### MAPPA 1A-1: IL SENTIERO NASCOSTO
+> **Superata il 2026-12-25 (R-346):** la salita si gioca sui quattro fogli di `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`, immagini in `salita-stampa/`. Quanto segue descrive la vecchia mappa a canyon.
+
 **Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 REVISED (20×100, 1,5 m)
 **Immagine:** [148] `hammerfist-1a1.png` — **reale (C3)**: `immagini/13.webp` (mappa tattica), `immagini/sentieroNascosto.webp` + `immagini/00_PM.webp` (arte)
 

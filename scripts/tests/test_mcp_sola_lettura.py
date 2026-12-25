@@ -746,6 +746,7 @@ PROGRAMMA_DAI_DATI = {
     "prove_skill": ["esegui"],
     # programma fisso (git, kaggle, python, il browser del PATH), passato a una funzione
     "distribuzione_dry_run": [],
+    "genera_fogli_salita": [],
     "gpu_orchestra": [],
     "kaggle_attesa": [],
     "mappa_dipinta": ["--lancia"],
