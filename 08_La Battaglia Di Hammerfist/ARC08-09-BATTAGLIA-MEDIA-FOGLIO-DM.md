@@ -287,7 +287,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Il duello finisce in quattro giri, e il capitano va battuto fino in fondo | un comandante fugge sotto metà dei punti ferita |
 | Nel duello: danni fissi, niente colpi critici, niente attacchi gratuiti a chi si allontana, la carica non abbassa la difesa | le regole intere |
 | Canale gelato, pedana (+2) e carico appeso (24 danni, senza tiro) | dalla posizione più alta si ha +1 |
-| Harbek comincia il duello col *potere divino* già addosso (è già nei suoi numeri); Yrsa non usa la Sfida | |
+| Harbek comincia il duello col *potere divino* già addosso (è già nei suoi numeri); Yrsa stasera non usa la sua capacità di classe *Sfida* (il capitano può sfidarlo come tutti) | |
 | L'eroe ferito prende solo il −2 a Combattere, che nel duello non conta; quello che subisce nel duello finisce lì | 3d6 danni e −2 |
 
 Dara qui ha **+20** a Combattere, come nel libretto. Nella scaramuccia aveva +22, perché c'era
