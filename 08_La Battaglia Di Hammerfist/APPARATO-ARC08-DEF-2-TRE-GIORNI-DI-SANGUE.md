@@ -51,13 +51,15 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | allora tirano Volontà | 15 |
 | SCENA 4 | terremoto sulla roccia | 22 |
 | SCENA 5 | Saltare | 5 |
-| SCENA 5 | Saltare, alternativa | 10 |
-| SCENA 5 | si aggrappa al bordo con Riflessi | 15 |
-| SCENA 5 | e si tira su con Scalare | 15 |
-| SCENA 5 | risale puntandosi sulle due pareti, Scalare | 15 |
-| SCENA 5 | risale puntandosi sulle due pareti, Scalare, alternativa | 5 |
+| SCENA 5 | di 6 m in linea retta | 10 |
+| SCENA 5 | di meno di 5 tira Riflessi | 15 |
+| SCENA 5 | appeso si tira su con Scalare | 15 |
+| SCENA 5 | tesa dal bordo, porta Scalare a | 5 |
+| SCENA 5 | una corda coi nodi è | 5 |
 | SCENA 5 | corsa o in carica tira Equilibrio | 12 |
-| SCENA 5 | la scalinata come un pendio ripido | 10 |
+| SCENA 5 | corsa o in carica tira Equilibrio, alternativa | 10 |
+| SCENA 5 | La scalinata bagnata chiede Equilibrio | 12 |
+| SCENA 5 | SRD, Steep Slope | 10 |
 | SCENA 5 | la prova di Forza è | 35 |
 | SCENA 5 | chi non è nano, 4d8, Riflessi | 14 |
 | SCENA 5 | Cercare e Disattivare Congegni | 28 |
