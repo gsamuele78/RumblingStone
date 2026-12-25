@@ -233,10 +233,10 @@
 <path d="M620 1102L508 654L480 374" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="620" cy="1102" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
 <path d="M480 374L484.09 379.68L477.12 380.38Z" fill="#1d6fd8"/>
-<path d="M592 654L676 654L676 738L592 654" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M592 654L676 654L676 738L592 654" fill="none" stroke="#d62828" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592 654L676 654L676 738" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592 654L676 654L676 738" fill="none" stroke="#d62828" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="592" cy="654" r="3.4" fill="#d62828" stroke="#ffffff" stroke-width="1"/>
-<path d="M592 654L598.76 655.81L593.81 660.76Z" fill="#d62828"/>
+<path d="M676 738L672.5 731.94L679.5 731.94Z" fill="#d62828"/>
 <path d="M732 766L732 878L648 878L648 822L732 766" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M732 766L732 878L648 878L648 822L732 766" fill="none" stroke="#d62828" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="732" cy="766" r="3.4" fill="#d62828" stroke="#ffffff" stroke-width="1"/>
@@ -305,7 +305,7 @@
 <text x="70" y="1421" font-size="11" fill="#3b2e1e">Dara scala il torrione (6 round) → osservazione +18 m: U37 → Q21 → P11</text>
 <line x1="46" y1="1432" x2="62" y2="1432" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1432L59.67 1434.5L59.67 1429.5Z" fill="#d62828"/>
-<text x="70" y="1436" font-size="11" fill="#3b2e1e">Pattuglia Guardia 1 (loop 2 min, a nord e a est delle tende 1-2): T21 → W21 → W24 → (loop)</text>
+<text x="70" y="1436" font-size="11" fill="#3b2e1e">Pattuglia Guardia 1 (avanti e indietro, 2 min, a nord e a est delle tende 1-2): T21 → W21 → W24</text>
 <line x1="46" y1="1447" x2="62" y2="1447" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1447L59.67 1449.5L59.67 1444.5Z" fill="#d62828"/>
 <text x="70" y="1451" font-size="11" fill="#3b2e1e">Pattuglia Guardia 2 (loop 2 min, a sud-est della tenda 3): Y25 → Y29 → V29 → V27 → (loop)</text>

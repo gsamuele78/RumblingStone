@@ -87,7 +87,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 9 ; W37 ; Nala Cantapietre (Brd)
 @mark 10 ; T37 ; Borin Giuraferro (Ftr)
 @path Dara scala il torrione (6 round) → osservazione +18 m ; U37 Q21 P11 ; #1d6fd8
-@path Pattuglia Guardia 1 (loop 2 min, a nord e a est delle tende 1-2) ; T21 W21 W24 loop ; #d62828
+@path Pattuglia Guardia 1 (avanti e indietro, 2 min, a nord e a est delle tende 1-2) ; T21 W21 W24 ; #d62828
 @path Pattuglia Guardia 2 (loop 2 min, a sud-est della tenda 3) ; Y25 Y29 V29 V27 loop ; #d62828
 @zone N10-Q13 ; Torrione di vedetta (18 m; Scalare CD 12, ~6 round; cima = copertura quasi totale, +2 circostanza a Osservare)
 @zone K5-L7 ; Rocce di copertura (+4 CA; riparo per Nascondersi)
@@ -180,14 +180,14 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 - Action: Sorveglia campo
 
 **Guardia 1 (Pattuglia, Sveglia):**
-- Start: Colonna 22, Riga 22
-- Patrol: Col 22-24, Riga 20-28 (rettangolo campo)
-- Pattern: Clockwise 2 min/loop
+- Start: Colonna 20, Riga 21 (T21)
+- Patrol: Col 20-23, Riga 21-24 (a nord e a est delle tende 1-2)
+- Pattern: avanti e indietro, 2 min
 
 **Guardia 2 (Pattuglia, Sveglia):**
-- Start: Colonna 24, Riga 28
-- Patrol: Col 22-25, Riga 20-28 (perimetro esterno)
-- Pattern: Counter-clockwise 2 min/loop
+- Start: Colonna 25, Riga 25 (Y25)
+- Patrol: Col 22-25, Riga 25-29 (a sud-est della tenda 3)
+- Pattern: giro chiuso, 2 min
 
 **7 Dormenti (Tende):**
 - **Tenda 1:** Colonne 21-22, Righe 22-23 (3 hobgoblin dormono)
@@ -269,20 +269,20 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 
 **Guardia 1 Movement (Every 2 Minutes):**
 ```
-Round 1-20:   Col 22, Row 22
-Round 21-40:  Col 24, Row 22
-Round 41-60:  Col 24, Row 24
-Round 61-80:  Col 22, Row 24
-Round 81-100: Col 22, Row 22 (loop restart)
+Round 1-20:   Col 20, Row 21
+Round 21-40:  Col 23, Row 21
+Round 41-60:  Col 23, Row 24
+Round 61-80:  Col 23, Row 21
+Round 81-100: Col 20, Row 21 (ricomincia)
 ```
 
 **Guardia 2 Movement (Every 2 Minutes, Opposite):**
 ```
-Round 1-20:   Col 24, Row 28
-Round 21-40:  Col 22, Row 28
-Round 41-60:  Col 22, Row 26
-Round 61-80:  Col 24, Row 26
-Round 81-100: Col 24, Row 28 (loop restart)
+Round 1-20:   Col 25, Row 25
+Round 21-40:  Col 25, Row 29
+Round 41-60:  Col 22, Row 29
+Round 61-80:  Col 22, Row 27
+Round 81-100: Col 25, Row 25 (ricomincia)
 ```
 
 **Timing Dara Scalata:**

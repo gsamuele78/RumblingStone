@@ -67,7 +67,7 @@
 <line x1="14" y1="277" x2="30" y2="277" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="281" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Dara scala il torrione (6 round) → osservazione +18 m: U37 → Q21 → P11</text>
 <line x1="14" y1="292" x2="30" y2="292" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="296" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pattuglia Guardia 1 (loop 2 min, a nord e a est delle tende 1-2): T21 → W21 → W24 → (loop)</text>
+<text x="38" y="296" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pattuglia Guardia 1 (avanti e indietro, 2 min, a nord e a est delle tende 1-2): T21 → W21 → W24</text>
 <line x1="14" y1="307" x2="30" y2="307" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="311" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pattuglia Guardia 2 (loop 2 min, a sud-est della tenda 3): Y25 → Y29 → V29 → V27 → (loop)</text>
 <text x="14" y="350" font-size="13.5" text-anchor="start" fill="#2e2316" font-weight="bold" font-style="normal">Legenda</text>

@@ -123,9 +123,8 @@
       "color": "#1d6fd8"
     },
     {
-      "name": "Pattuglia Guardia 1 (loop 2 min, a nord e a est delle tende 1-2)",
+      "name": "Pattuglia Guardia 1 (avanti e indietro, 2 min, a nord e a est delle tende 1-2)",
       "path": [[19, 20], [22, 20], [22, 23]],
-      "loop": true,
       "color": "#d62828"
     },
     {
@@ -138,7 +137,7 @@
   "tattiche": [
     "Con quattro pregen (10 nemici): sergente al fuoco (W26), 2 guardie sveglie che girano attorno alle tende, 7 dormienti in tre tende (3, 2, 2).",
     "Con tre pregen (7 nemici): sergente, 2 guardie, 4 dormienti (2, 1, 1).",
-    "Il fuoco del campo (V26, W25-X25, X26) sta fra le tende e il sergente: chi ci passa si brucia. Il giro della guardia 1 è un percorso di partenza, non una rotta chiusa: il ritorno a ovest lo decide il DM."
+    "Il fuoco del campo (V26, W25-X25, X26) sta fra le tende e il sergente: chi ci passa si brucia. La guardia 1 va avanti e indietro, la guardia 2 fa un giro chiuso."
   ],
   "note_dm": [
     "**Foglio DM, tre pregen**: mancano tre dormienti, uno per tenda (proposta: il terzo della tenda 1, il secondo della tenda 2, il secondo della tenda 3). Sergente e due guardie restano. Le caselle di guardie e tende non sono nel testo dell'arco: sono la proposta di questo contratto."
