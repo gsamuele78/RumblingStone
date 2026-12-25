@@ -561,7 +561,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
 - **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
 - **Nala:** BG22, accanto alla statua (dal colpo al Re può provare a spostarla, per aprire il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
-- **Re Thorek:** BH34 (morente a 8 PF, va portato)
+- **Re Thorek:** BH34 (avvelenato, a 8 PF, va portato)
 
 ---
 

@@ -1011,7 +1011,7 @@ libretto, 25 in più se qualcuno sfida Gorthak, 5 il sorvolo.
 > dalla strada, a testa bassa, con le scale sulle spalle e il sangue di ieri
 > ancora nero sugli scudi. Dietro, il tamburo degli hobgoblin batte il passo.
 > Dalle merlature i quadrelli partono con un sibilo secco, e una fila cade;
-> quella dopo le passa sopra. Sulla strada i giganti si chinano a raccogliere
+> quella dietro ci passa sopra. Sulla strada i giganti si chinano a raccogliere
 > pietre. Che fate?*
 
 **Come si gioca il giorno.** Cinque round di libretto, settore per settore.
@@ -1547,11 +1547,14 @@ Giorno 2. Sul pendio i giganti alzano la rampa di macerie verso il
 Muro Est: Dara, dalla Torre Ovest, la vede crescere (Osservare CD 15 al
 buio, con la scurovisione a 18 m non basta: serve la luna o una luce).
 
-**Se un pregen è morto.** Harbek ha *rianimare morti* e un diamante da 5.000
-mo; Dana ne ha un altro nel tesoro del tempio. Se il morto è Harbek, lo
-rianima la Madre Superiora, col suo diamante. Il pregen torna il Giorno 2
-con un livello in meno, se il DM vuole il prezzo dell'SRD; il giocatore lo
-gioca comunque, o fa il capitano.
+**Se un pregen è morto.** Resta morto fino alla fine dell'assedio: prima di
+allora non lo riporta in vita nemmeno *rianimare morti*: è una regola di questo
+assedio, non dell'SRD. Harbek ha un diamante
+da 5.000 mo e Dana ne ha un altro nel tesoro del tempio: si usano a battaglia
+finita. Se il morto è Harbek, lo rianima la Madre Superiora, col suo diamante.
+Il giocatore continua da subito col capitano («Libretto» §9), nello stesso
+settore. Al ritorno il livello in meno si applica se il DM vuole il prezzo
+dell'SRD `[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`.
 
 **Se vanno a rompere la rampa.** È la cosa che un tavolo prova. La rampa è
 sotto il Muro Est, a 30 m dalla cinta, coi giganti al lavoro e due reparti
@@ -3310,7 +3313,8 @@ veterani; i portatori, le guardie e le Cantitrici restano accanto al Re.
 L'anello di 60 veterani sui
 quattro lati del quadrato (righe 10 e 24, colonne I e Y), i 20 balestrieri
 dentro (righe 14 e 20), il **Re** in Q19 sulla barella coi portatori in P19 e
-R19, a sud del Pilastro. **Dana** cammina accanto alla barella, in Q20. I
+R19, a sud del Pilastro. **Dana** cammina accanto alla barella, in Q20, fra
+i balestrieri del cerchio interno: il balestriere che stava in Q20 passa in Q21. I
 pregen dove li mette il giocatore. La mappa propone Borin Q15, ma Q15 è a
 nord del Pilastro, dalla parte opposta del Re: qui il posto suggerito di
 Borin è **S19**, fra il Re e la bocca est da cui arrivano i suoi quattro
@@ -3537,8 +3541,8 @@ ordini dei pregen.*
 
 > **Read-aloud (Tolkien lead) — la porta di mithral.** *Il tunnel finisce
 > contro una porta che non ha maniglie. È di un metallo pallido che alla
-> luce delle torce resta bianco, e sulla porta sono incisi re che nessuno
-> dei vivi ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
+> luce delle torce resta bianco, e sulla porta sono incisi re che nessuno,
+> fra i vivi, ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
 > primo dei portatori ci appoggia la mano, la porta si apre verso l'interno
 > senza fare rumore. Dentro, molto più in basso, si sente l'acqua.*
 
@@ -3644,8 +3648,8 @@ la storia va avanti.
 - **Due brecce il Giorno 1**: il morale scende di 4, e la riserva è già
   spesa. Il Giorno 2 comincia sotto zero, e la notte non lo rialza. L'orda
   normale per il Giorno 2 è una scelta del DM, dichiarata.
-- **Un pregen muore**: torna col *rianimare morti* di Harbek, se c'è il
-  diamante e la notte (Scena 3), o il giocatore passa al capitano.
+- **Un pregen muore**: non torna finché dura l'assedio: il giocatore passa
+  subito al capitano, e il *rianimare morti* si lancia a battaglia finita (Scena 3).
 - **Il Re muore sul cancello o all'incrocio**: `ARC08-10` §2, la vittoria
   costosa. La 3A si gioca lo stesso, senza di lui: il discorso della carica lo
   fa Borin, se è vivo.

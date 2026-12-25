@@ -1616,7 +1616,7 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 
 
 ### **OBIETTIVO:**
-I PNG sopravvissuti devono proteggere Re Thorek morente e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
+I PNG sopravvissuti devono proteggere Re Thorek avvelenato e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
 
 ### **MAPPA: IL CUORE DELLA MONTAGNA**
 > 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m)
@@ -1640,7 +1640,7 @@ IL CUORE DELLA MONTAGNA - CAVERNA SACRA (100m x 80m)
 ▓    RE 3      MORADIN      RE 4  ▓
 ▓              (CENTRO)           ▓
 ▓                👑               ▓
-▓         [RE THOREK MORENTE]     ▓
+▓         [RE THOREK FERITO]      ▓
 ▓                                 ▓
 ▓ [T] 🛡️ CERCHIO 🛡️ DIFENSIVO 🛡️ ▓
 ▓  ⛪[DANA] 🛡️ 🔵 🛡️ 🔵 🛡️     ▓
