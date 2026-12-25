@@ -810,7 +810,7 @@ round ha una probabilità su dieci di stabilizzarsi da solo. Lo fermano una cura
 o Guarire **CD 15**. A −10 pf o meno è morto `[SRD: Injury and Death]`. Yrsa fa
 eccezione: non scende sotto −9, nemmeno col colpo di grazia (`ARC08-DEF-2`,
 Scena 6). Resta a terra e il giorno dopo rientra. Non dite ai giocatori che non
-può morire.
+può morire. `[INFERRED — La regola del 25/11 «Yrsa non scende sotto −9» vale per tutto l'assedio, o nei duelli coi generali può morire anche lei?; base: ARC08-DEF-2 Scena 6 dice «per tutta la serata»; estensione provvisoria]`
 
 **Soccorrere e rianimare.** Chi è accanto al morente lo stabilizza con
 un'azione standard: una cura, o Guarire **CD 15** `[SRD: Heal]`. Non c'è una
@@ -818,8 +818,8 @@ regola a parte per portarlo via. Chi torna con *rianimare morti*, dopo
 l'assedio, perde un livello e ha tanti pf quanti sono i suoi Dadi Vita
 `[SRD: Raise Dead]`.
 
-**Una cosa ancora da decidere.** Il capitano riceve un terzo reparto? L'eroe ne
-guidava due: per ora guida quelli rimasti. `[INFERRED — Il terzo reparto del capitano entra dall'alba dopo, e fino a sera si gioca coi reparti rimasti?; base: libretto §1, il rinforzo di una schiera comincia a combattere il giorno dopo]`
+**Il terzo reparto.** Il capitano non ne riceve uno nuovo: guida quelli che
+restavano all'eroe, al massimo due. `[INFERRED — Confermate che il capitano resta senza terzo reparto?; base: scelta del coordinatore del 2026-12-25, reversibile]`
 
 | Se è morto | Che cosa cambia fino alla fine dell'assedio (`ARC08-DEF-2`) |
 |---|---|

@@ -6,6 +6,7 @@ conta fra i morti (vedi morti.py).
 import sys, itertools
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import morti as m
+m.YRSA_MUORE = "--yrsa-muore" in sys.argv
 P=["Yrsa","Harbek","Nala","Dara"]; N=20000
 pairs=[list(c) for c in itertools.combinations(P,2)]
 res=[]

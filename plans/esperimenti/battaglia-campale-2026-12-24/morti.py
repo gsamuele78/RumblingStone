@@ -82,12 +82,15 @@ SQUADRE = (["Yrsa", "Harbek"], ["Yrsa", "Nala"], ["Borin", "Yrsa"], ["Yrsa", "Da
            ["Harbek", "Nala"], ["Borin", "Harbek"])
 
 
+YRSA_MUORE = False
+
+
 def duello(fn, nomi):
     """(morti sul colpo, morenti, esito del comandante)"""
     _creati.clear()
     r = s.duello(fn, list(nomi))
     for e in _creati:
-        if e["nome"] == "Yrsa":
+        if e["nome"] == "Yrsa" and not YRSA_MUORE:
             e["pfcur"] = max(e["pfcur"], -9)
     return (sum(e["pfcur"] <= -10 for e in _creati),
             sum(-10 < e["pfcur"] < 0 for e in _creati), r["esito"])
