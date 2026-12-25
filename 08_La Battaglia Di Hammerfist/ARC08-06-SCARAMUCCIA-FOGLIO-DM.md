@@ -18,8 +18,7 @@
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
 - il foglio a parte della mappa, solo fronte, in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
-  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni di
-  eroi.
+  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro tondi con il volto, uno per eroe.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
 uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo per voi.
@@ -144,10 +143,10 @@ briganti non attaccano più. La sconfitta si controlla solo dopo i dadi bianchi.
 - **Vinta**: 18 caselle entro il quarto round. Può finire già al
   terzo. I briganti lasciano le mazze sul ponte e la donna resta un momento da
   sola, sull'altra riva, prima di voltarsi. Nessuno la insegue.
-- **Persa perché è finito il tempo**: il quarto round finisce con meno di 18 caselle annerite. I quadrelli sono
+- **Persa dopo il quarto round con meno di 18 caselle annerite**. I quadrelli sono
   finiti: i nani si ritirano dietro il posto di guardia e il carro se ne va
   con tre ruote.
-- **Persa sul campo**: tutti e due i reparti dei nani sono distrutti. Lo stesso
+- **Persa sul campo**: alla fine di un round non resta un soldato a nessuno dei due reparti dei nani. Lo stesso
   carro, ma con meno nani a guardarlo partire.
 
 **Quanto è incerta.** Un gruppo al primo tentativo vince circa **otto** volte su

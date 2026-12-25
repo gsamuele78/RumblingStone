@@ -197,6 +197,19 @@ def capitano(c, x, y):
     taglio_cerchio(c, x, y, 10)
 
 
+def tondo_eroe(c, x, y, r, fig, righe):
+    """Eroe del ponte: tondo da 20 mm col volto (niente esagoni: la mappa ha ritratti tondi)."""
+    c.saveState()
+    c.setFillColorRGB(*EROI)
+    c.setStrokeColorRGB(*INK)
+    c.setLineWidth(1.0)
+    c.circle(L(x), L(y), L(r), stroke=1, fill=1)
+    c.restoreState()
+    ref.figura_in(c, fig, x, y + 2.4, 0.85)
+    nome(c, x, y - 6.4, righe, pt=6)
+    taglio_cerchio(c, x, y, r)
+
+
 def esagono(c, x, y, r, fig=None, righe=(), lettera=None):
     """Eroi: esagono a vertice in alto, fondo giallo. r=10: 20 mm con il nome; r=7: duello 14 mm."""
     pts = [(x + r * math.cos(math.radians(30 + 60 * j)), y + r * math.sin(math.radians(30 + 60 * j))) for j in range(6)]
@@ -283,15 +296,15 @@ def ponte(c):
     global PASSO_R
     PASSO_R = 42.0
     intestazione(c, 'La scaramuccia al ponte del Salice · segnalini da ritagliare',
-                 'Stampare al 100%. Quadrati e cerchi da 30 mm, gli esagoni da 20 mm; il carro da 17 mm (mappa B). Ritagliare lungo le linee tratteggiate.',
-                 ['Nani: quadrato a bordo doppio (Veterani, Balestrieri). Briganti: cerchio tratteggiato (Tagliaborse, Mazzieri). Eroi: esagono da 20 mm.',
+                 'Stampare al 100%. Quadrati e cerchi da 30 mm, i tondi degli eroi da 20 mm; il carro da 17 mm (mappa B). Ritagliare lungo le linee tratteggiate.',
+                 ['Nani: quadrato a bordo doppio (Veterani, Balestrieri). Briganti: cerchio tratteggiato (Tagliaborse, Mazzieri). Eroi: tondo da 20 mm.',
                   'Figure: scudo = Veterani, balestra = Balestrieri, mazza = Mazzieri, coltello = Tagliaborse, standardo = Yrsa, simbolo = Harbek, arco = Dara, liuto = Nala.'])
     sotto = {
         (0, 0): 'reparto di nani · scudo', (1, 0): 'reparto di nani · balestra',
         (2, 0): 'briganti · 1 di 2', (3, 0): 'briganti · 2 di 2',
-        (0, 1): 'briganti · 1 di 1', (1, 1): 'eroe · esagono 20 mm',
-        (2, 1): 'eroe · esagono 20 mm', (3, 1): 'eroe · esagono 20 mm',
-        (0, 2): 'eroe · esagono 20 mm', (1, 2): 'mappa B · tondo 17 mm',
+        (0, 1): 'briganti · 1 di 1', (1, 1): 'eroe · tondo 20 mm',
+        (2, 1): 'eroe · tondo 20 mm', (3, 1): 'eroe · tondo 20 mm',
+        (0, 2): 'eroe · tondo 20 mm', (1, 2): 'mappa B · tondo 17 mm',
     }
     for (col, riga), t in sotto.items():
         _, cy, top = centro(col, riga)
@@ -303,10 +316,10 @@ def ponte(c):
     brigante(c, cx(2, 0), cy(2, 0), 'coltello', ['TAGLIABORSE'])
     brigante(c, cx(3, 0), cy(3, 0), 'coltello', ['TAGLIABORSE'])
     brigante(c, cx(0, 1), cy(0, 1), 'mazza', ['MAZZIERI'])
-    esagono(c, cx(1, 1), cy(1, 1), 10, 'stendardo', ['YRSA'])
-    esagono(c, cx(2, 1), cy(2, 1), 10, 'simbolo', ['HARBEK'])
-    esagono(c, cx(3, 1), cy(3, 1), 10, 'arco', ['DARA'])
-    esagono(c, cx(0, 2), cy(0, 2), 10, 'liuto', ['NALA'])
+    tondo_eroe(c, cx(1, 1), cy(1, 1), 10, 'stendardo', ['YRSA'])
+    tondo_eroe(c, cx(2, 1), cy(2, 1), 10, 'simbolo', ['HARBEK'])
+    tondo_eroe(c, cx(3, 1), cy(3, 1), 10, 'arco', ['DARA'])
+    tondo_eroe(c, cx(0, 2), cy(0, 2), 10, 'liuto', ['NALA'])
     carro(c, cx(1, 2), cy(1, 2))
 
 

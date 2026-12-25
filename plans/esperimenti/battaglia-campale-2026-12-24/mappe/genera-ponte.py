@@ -299,7 +299,7 @@ def figura_in(c, tipo, x, y, k):
 # ---------------------------------------------------------------- segnalini pieni (solo legenda)
 def segnalino(c, forma, figurino, cx, cy, s):
     """Segnalino pieno, usato SOLO in legenda. nano = quadrato 30 mm, brigante = cerchio 30 mm,
-    eroe = esagono 20 mm vertice a vertice; `s` porta la misura a 9 mm."""
+    eroe = tondo da 20 mm di diametro; `s` porta la misura a 9 mm."""
     c.saveState()
     c.translate(L(cx), L(cy))
     c.scale(s, s)
@@ -321,16 +321,10 @@ def segnalino(c, forma, figurino, cx, cy, s):
         c.setDash([])
         k = 0.50
     else:
-        pts = [(10 * math.cos(math.radians(30 + 60 * j)), 10 * math.sin(math.radians(30 + 60 * j))) for j in range(6)]
         c.setFillColorRGB(*EROI)
         c.setStrokeColorRGB(*INK)
         c.setLineWidth(1.0 / s)
-        p = c.beginPath()
-        p.moveTo(L(pts[0][0]), L(pts[0][1]))
-        for a, b in pts[1:]:
-            p.lineTo(L(a), L(b))
-        p.close()
-        c.drawPath(p, stroke=1, fill=1)
+        c.circle(0, 0, L(10), stroke=1, fill=1)
         k = 0.42
     c.restoreState()
     _S[0] = 1.0
@@ -484,7 +478,7 @@ def mappa(path):
     # --- sequenza del round, pista dei round, come si vince e si perde
     sigla(c, 12, 40.5, 'SEQUENZA DEL ROUND (ogni round, in quest\'ordine)', 10, anchor='l', fondo=PAPER)
     passi = ['1 · Il DM parla', '2 · Parlatene', '3 · Dite e scrivete', '4 · I gesti',
-             '5 · Dadi rossi', '6 · Dadi bianchi', '7 · Scambio esagoni']
+             '5 · Dadi rossi', '6 · Dadi bianchi', '7 · Scambio guida-gesto']
     for i, t in enumerate(passi):
         x = 12 + i * 39.3
         rettangolo(c, x, 31.0, 37.5, 6.6, fill=WHITE, lw=0.6)
