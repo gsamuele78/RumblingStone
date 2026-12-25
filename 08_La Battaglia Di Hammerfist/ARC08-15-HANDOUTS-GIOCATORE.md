@@ -266,7 +266,7 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
-| Combattere | **+20**, **+26** contro un reparto d'orchi |
+| Combattere | **+20**, **+24** contro un reparto d'orchi |
 | Settore | La Torre Ovest |
 | Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno; sulle torri +1 al rosso e al bianco |
 | Nemici il Giorno 1 | fino a 2 reparti |
