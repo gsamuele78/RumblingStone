@@ -7829,3 +7829,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 97 test della battaglia campale verdi; il nuovo test fallisce con la DEF-1 di prima; `validate_booklets.py` verde su 29 manifest, senza `--stampa`; nove valori confermati da custode-canone.
 - **Questioni aperte:** nessuna prova al tavolo. I file generati sotto `homebrew/` e `build/` non sono stati letti.
 - **Rimandi:** MS-0626, `plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py`, nodo R-367.
+
+### MS-0629 · 2026-12-25 · R-267: la salita sui quattro fogli e i rinforzi del torrione
+
+- **Data:** 2026-12-25
+- **PR:** #1131
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 scena-4 torrione corno pattuglia orchi salita quattro-fogli ripari fiuto raffica caduta simulatore pregen
+- **Origine:** serata coi pregenerati: la ricognizione, lo scontro al torrione e la fuga.
+- **Testo:** la Fase 1 della Scena 4 usa i quattro fogli del sentiero, con caduta fino alla piana (quota 0). Fase 2: due hobgoblin corrono ai tornanti, il corno chiama la pattuglia sui worg, che è all'imbocco al round 7; al round 10 salgono cinquanta orchi (EL 14) e si scappa. Simulatore in `plans/esperimenti/torrione-2026-12-25/`.
+- **Confermate dal DM il 25/12:** per il corno basta una delle due condizioni (metà dei pf, o le due guardie di ronda a terra); un pregen morto in ricognizione torna ad assedio finito (già nella #1115). Il fondo del vuoto è la piana. Il box d'inizio salita è la versione B (chat, 25/12, confronto alla cieca). La composizione dei 55 mancanti dell'orda è delegata al progetto: 3ª linea a 55 con giganti ed ettin, parco d'assedio e genio 45, totale 900.
+- **Scelte del coordinatore, da confermare al DM:** pattuglia all'imbocco al round 7; raffica senza tiro per chi si aggrappa al preavviso (RC-003), fermo chi fallisce di 4 o meno; una prova sola in fuga, senza raffica, e salvo chi ha un round di vantaggio; chi cade e sopravvive è fuori dall'inseguimento e arriva un'ora dopo; massi una volta sola e non sotto i worg al passo; chi vola sotto il ciglio vale come nell'appiglio; al ciglio uno tiene e uno solo aiuta; sul ponte CD 12 anche di corsa; l'Andatura Montana non toglie il costo della salita; il goblin nella fenditura agisce dal round dopo; un ululato risponde al corno o al grido; il corpo del pregen rimasto in cima si recupera ad assedio finito; chi porta l'armatura pesante (Borin, Harbek, Yrsa) può salire il torrione ma fa rumore.
+- **Scelta del thread, su richiesta del coordinatore, da confermare al DM:** nicchia (+10, niente fiuto), fenditura (d6, con 5-6 un goblin viene a guardare) e appiglio (sicuro se i worg arrivano dall'alto, scoperto da sotto) nascondono; con le distanze dei fogli il fiuto del worg trovava chi stava in N e in A.
+- **Misura:** `ARC08-DEF-1` da 2081 a 2496 righe; `[INFERRED]` del file da 3 a 36; box del repo 628, residui 24; 17 test del simulatore; con la pattuglia viva nessun allarme 59,4% (bene), 59,8% (bene e uniti), 41,5% (male), almeno un morto 0,0%, 16,4%, 6,2% (20.000 partite, seme fisso).
+- **Questioni aperte:** due ritocchi facoltativi al box («aggrapparsi», «ciglio»), non confermati dal DM; altre domande marcate `[INFERRED]` nel master (inseguimento, corno e guardie in silenzio, chiamata della pattuglia, invisibili); TS del goblin in `ARC08-19` (+6/+5/+1 contro +7/+6/+2 di DEF-1), lasciati al thread del manuale; nessuna prova al tavolo.
