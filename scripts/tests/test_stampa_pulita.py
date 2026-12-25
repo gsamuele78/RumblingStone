@@ -84,3 +84,10 @@ def test_sulla_mappa_nessun_numero_copre_un_segnalino_o_un_altro_numero(disegna)
     assert len(pose) >= len(marche) and len(ostacoli) >= 16     # c'è qualcosa da coprire
     assert not [(p, o) for p in pose for o in ostacoli if _sovrapposti(p, o)]
     assert not [(a, b) for i, a in enumerate(pose) for b in pose[i + 1:] if _sovrapposti(a, b)]
+
+
+def test_la_legenda_in_stampa_mostra_la_sigla_che_sta_sul_segnalino():
+    """Se la mappa porta la sigla al posto del numero, la legenda non può restare al numero."""
+    grid = _griglia("@stampa-pulita", "@mark 1 ; B04 ; Re di prova ; RT")
+    legenda = render_pianta(grid, "prova.md", stampa=True, parte="legenda")
+    assert ">RT</text>" in legenda

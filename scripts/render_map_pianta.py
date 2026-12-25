@@ -305,7 +305,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             voci_leg = [(e, capo(_nome_voce(e, simboli, locale, nomi), mezza - 34, 10.5)) for e in leg]
             voci_leg += [(chiave, capo(t, mezza - 37, 10.5)) for chiave, t in voci_disegni]
             spazio = larga_c - 24 - (10 if col_v > 1 else 0)
-            voci_st = [("mark", str(m["n"]), capo(
+            voci_st = [("mark", sigle_celle.get(m["coord"], str(m["n"])), capo(
                 ("" if senza_scala else f"{R.col_label(m['coord'][0])}{m['coord'][1]} — ") + m['text'], spazio)) for m in ann["marks"]]
             voci_st += [("zona", "" if R._solo_simbolo(z) else R._lettera_zona(iz, z), capo(R._testi_indicazioni(
                 {"marks": [], "paths": [], "zones": [z]})[0], spazio)) for iz, z in enumerate(ann["zones"])]
