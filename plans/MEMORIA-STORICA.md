@@ -7553,3 +7553,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** rilievo del lettore a freddo: senza la nota, scelte non confermate dal DM stampano come fatti (in `ARC07-DEF-4`, per esempio i numeri del re e del congegno, la posizione degli argani sulla mappa). La frase «Equipaggiamento e talenti sono INFERRED» delle guardie reali è testo e resta. La nota su «Drakh gorûn» (A.5) dice «card aperta», ma la tabella delle domande la dà chiusa il 05/12: da togliere o aggiornare nel sorgente.
 - **Seguito (24/12):** il coordinatore non ha accettato che una scelta mai confermata sembrasse un fatto: i volumi con almeno un capitolo `tag: dm` chiudono con «Scelte ancora da confermare», una riga per domanda con la scena (13 nel volume d'arco). Il rosso di `test_misura_documentazione` nella suite intera è una corsa fra prove che succede anche su main: `test_validate_docs` scrive ADR finti in `plans/adr/` mentre l'altra conta gli ADR del README.
 
+
+### MS-0609 · 2026-12-25 · R-377: la legenda delle mappe ha un controllo
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-377
+- **Temi:** mappe legenda qualita_mappe verifica_mappe direttive arc08
+- **Origine:** definizione del coordinatore del 25/12 (non di Jfs).
+- **Testo:** `qualita_mappe.py` aggiunge `legenda/senza-voce`, `legenda/voce-orfana`, `direttive/senza-pedina` e allarga `direttive/fuori-griglia` a tutte le direttive lette dal renderer e ai testi di `@mark` e `@zone`. Le mappe che fallivano stanno in `docs/audit/legenda-mappe-noti.json`, con un'impronta di griglia, direttive e LEGENDA: se cambiano, tornano a bloccare.
+- **Decisioni:** elenco per impronta invece di correggere le tre mappe, come chiesto dal coordinatore; il controllo sta sui dati del renderer e non sui pixel dell'SVG.
+- **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
+- **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
