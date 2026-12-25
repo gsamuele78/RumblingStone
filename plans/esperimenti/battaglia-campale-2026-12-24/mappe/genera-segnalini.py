@@ -298,7 +298,7 @@ def ponte(c):
     intestazione(c, 'La scaramuccia al ponte del Salice · segnalini da ritagliare',
                  'Stampare al 100%. Quadrati e cerchi da 30 mm, i tondi degli eroi da 20 mm; il carro da 17 mm (mappa B). Ritagliare lungo le linee tratteggiate.',
                  ['Nani: quadrato a bordo doppio (Veterani, Balestrieri). Briganti: cerchio tratteggiato (Tagliaborse, Mazzieri). Eroi: tondo da 20 mm.',
-                  'Figure: scudo = Veterani, balestra = Balestrieri, mazza = Mazzieri, coltello = Tagliaborse, standardo = Yrsa, simbolo = Harbek, arco = Dara, liuto = Nala.'])
+                  'Figure: scudo = Veterani, balestra = Balestrieri, mazza = Mazzieri, coltello = Tagliaborse, stendardo = Yrsa, simbolo = Harbek, arco = Dara, liuto = Nala.'])
     sotto = {
         (0, 0): 'reparto di nani · scudo', (1, 0): 'reparto di nani · balestra',
         (2, 0): 'briganti · 1 di 2', (3, 0): 'briganti · 2 di 2',
