@@ -6,11 +6,11 @@ Regole come da ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md, Scena 4 Fase 2 (righe ~740-1
 - dal round successivo: il sergente suona il corno (se non e' silenziato) e,
   sotto 25 pf, fugge; due guardie corrono ai tornanti (24 m a round, 6 sulla
   ghiaia) e gridano al 3° round dopo la soglia: il grido e' il corno della pattuglia;
-- dal corno (round H): pattuglia (3 goblin su worg) al round H+6, se viva;
+- dal corno (round H): pattuglia (3 goblin su worg) al round H+7, se viva;
   cinquanta orchi al crinale al round H+10 (il d10 sul tavolo, fisso);
 - orchi: 6 m a round, 24 in piano (corsa), 6 sulla ghiaia; danno 2d4+6;
 - primo colpo dei PG: i dormienti si svegliano tutti;
-- Equilibrio (scheda): Nala +6, Borin/Harbek −5 (Des +1, armatura −6, verificata
+- Equilibrio (scheda): Nala +4, Borin/Harbek −5 (Des +1, armatura −6, verificata
   su Thorin Runaforte, la scheda con Des +1 e armatura −6), Yrsa −5 (NON verificata:
   non c'e' la sua scheda in ABILITA-PREGEN.md), Dara +4 (Des +4, nessuna penalita');
 - «Quando si parte» (round dal corno, al piu' tardi): Dara 6 (cima), Borin e

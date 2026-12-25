@@ -188,7 +188,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | passare la pattuglia | Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare e Ascoltare dei goblin (+3/+1) e dei worg (+7/+7), che perdono 1 ogni 3 m; serve un riparo; in N, nicchia, chi sta immobile ha **+10** a Nascondersi (⚠️); in F, fenditura, non si tira (⚠️); in A, appiglio, non si tira, ma il worg che arriva da sotto trova chi c'è (⚠️); a pari vince il bonus più alto, a pari bonus si ritira | Scena 4, Fase 1 |
 | afferrarsi al ciglio | Riflessi **CD 15** se si scivola, **CD 20** se spinti o colpiti (⚠️ regola di casa) | Scena 4, Fase 1 |
 | risalire, da appesi | Scalare **CD 15** a round; **CD 5** con una corda, o se un compagno tiene (Forza CD 10, ⚠️) | Scena 4, Fase 1 |
-| resistere alla spinta di un worg | Forza contrapposta, worg +3; i nani +4 | Scena 4, Fase 1 |
+| resistere alla spinta di un worg | Forza contrapposta, worg +3 (+5 in carica); i nani +4 | Scena 4, Fase 1 |
 | scansare i massi | Riflessi **CD 15**, o 3d6 e oltre il ciglio | Scena 4, foglio 2 |
 | passare il ponte di corsa | Equilibrio **CD 12**; di 4 o meno si resta fermi, di 5 o più si scivola; al passo niente | Scena 4, foglio 3 |
 | reggere la raffica | Forza **CD 15**; chi fallisce di 5 o più è spinto oltre il ciglio (Riflessi **CD 20** per afferrarsi). Chi si aggrappa alla parete al preavviso non tira (⚠️); chi fallisce di 4 o meno resta fermo quel round | Scena 4, foglio 4 |
@@ -215,7 +215,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | goblin cavalcatore di worg | 3 | 19 | 42 | +3 / +1 | quando ne cadono due, l'ultimo fugge al galoppo |
 | worg | 3 | 14 | 51 | +7 / +7, **fiuto** | col cavaliere a terra, scappa |
 | hobgoblin regolare | 9 (6 con tre pregen) | 19 | 23 | +2 / +3 | quando il sergente è a metà dei pf o le due guardie di ronda sono a terra, **due corrono ai tornanti del sentiero** a chiamare la pattuglia; se cade il sergente, chi può corre al campo |
-| il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | a **metà dei pf**, 25 (31), o con le **due guardie di ronda a terra**, suona il corno se può `[CANONE — DM 2026-12-25, il corno]`<!-- apparato --> (che basti una delle due, la «o», è lettura del coordinatore: INFERRED in Scena 4, Fase 2)<!-- /apparato -->; sotto i 25 pf (31) poi fugge |
+| il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | a **metà dei pf**, 25 (31), o con le **due guardie di ronda a terra**, suona il corno se può `[CANONE — DM 2026-12-25, il corno]`<!-- apparato --> (basta una delle due: confermato dal DM il 25/12)<!-- /apparato -->; sotto i 25 pf (31) poi fugge |
 | Fauci di Palude | 1 | 36 | 337 | — | non scende: risponde una volta, poi se ne va |
 
 La CA 36 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 32 (A.5).
@@ -721,13 +721,15 @@ del sentiero e arriva alla rocca un'ora dopo gli altri; se è caduto
 salendo, può ripartire da lì, dal foglio 1; se la pattuglia è viva
 scende a cercarlo, e il suo worg lo fiuta a 9 m. Se era il solo ad aver
 contato, il numero arriva solo quando arriva lui.<!-- apparato -->
-`[INFERRED — Dove finisce chi precipita, quanto ci mette e chi trova?; base: il DM ha detto che è lì la conseguenza; la piana sotto il ciglio non è su nessuna mappa; fiuto 9 m dalle regole dei quattro fogli]`<!-- /apparato -->
+`[INFERRED — Dove finisce chi precipita, quanto ci mette e chi trova?; base: il DM ha detto che è lì la conseguenza; la piana sotto il ciglio non è su nessuna mappa; fiuto 9 m dalle regole dei quattro fogli; scelta del coordinatore, da confermare a Jfs]`<!-- /apparato -->
 
 **La pattuglia.** Tre goblin sui worg scendono dalla cima fino in fondo al foglio 1,
 girano e risalgono: circa 74 round, sette minuti e mezzo. Vanno al passo di
 pattuglia, 9 m di strada a round in discesa e 4,5 in salita, perché i worg annusano
 ogni gomito (scelta del modulo, ⚠️: potrebbero andare più forte). La strada è una,
-quindi il gruppo li incrocia due volte.
+quindi il gruppo li incrocia due volte. Al passo ci vanno finché cercano: dal primo corno o dal grido
+vanno a doppio movimento, 15 m a round in salita e 30 in discesa. Non è una corsa: i
+massi non cadono.
 
 - **Prima arrivano dall'alto**, verso la cima del foglio 1: hanno il vento alle spalle, e
   fiutano a 4,5 m.
@@ -780,7 +782,7 @@ Base dei ripari: due d20 contrapposti, a pari vince il bonus più alto (SRD). Pa
 |---|---|---|
 | **N**, la nicchia nella parete: **una persona**, chiusa dalla roccia, a circa 1 m dal passaggio | N1 L16 · N2 L19 · N3 J19 · N4 K17 | il fiuto **non la sente**. Chi ci sta immobile tira Nascondersi con **+10** contro l'Osservare del worg, **+7** (⚠️); il **+5** del fiuto qui non si somma. Vale a ogni incrocio. N4 ripara anche dalla raffica |
 | **F**, la fenditura: larga 1,5 m, profonda cinque quadretti, **fino a cinque persone**, una a quadretto; il fondo è a 4-5 m dal passaggio | F1 O10 · F2 O13 · F3 N08 · F4 O11 | **chiunque, senza tirare**: vale per tutti i quadretti, anche il primo accanto alla cengia (⚠️). Quando il fiuto scatta, il DM tira 1d6. Con **1-4** la pattuglia aspetta un round e riparte; con **5-6** un goblin smonta e viene a guardare: quando arriva tira l'iniziativa, agisce dal round dopo, e da lì vale «Se la attaccano loro» (⚠️) |
-| **S**, lo spiazzo col masso; dietro il masso, nell'ultimo quadretto, si è a 5-8 m dal passaggio | S1 L21 · S2 O07 · S3 L04 · S4 Q05 | Nascondersi contro Osservare **+5** (+7, −2 per la distanza), **+6** in S2, lo spiazzo del foglio 2 (+7, −1), finché i worg sono più in alto; altri **+2** (quindi **+7**, e **+8** in S2) se dietro il masso c'è anche un invisibile (⚠️). Passati i worg, il fiuto scatta e la pattuglia ha il suo **+5**; se arrivano da sotto, ce l'ha già |
+| **S**, lo spiazzo col masso; dietro il masso, nell'ultimo quadretto, si è a 5-8 m dal passaggio | S1 L21 · S2 O07 · S3 L04 · S4 Q05 | Nascondersi contro Osservare **+5** (il −2 della distanza è già tolto), **+6** in S2, lo spiazzo del foglio 2 (+7, −1), finché i worg sono più in alto; altri **+2** (quindi **+7**, e **+8** in S2) se dietro il masso c'è anche un invisibile (⚠️). Passati i worg, il fiuto scatta e la pattuglia ha il suo **+5**; se arrivano da sotto, ce l'ha già |
 | **A**, l'appiglio sotto il ciglio: **una persona**, appesa, a 1,5 m dal passaggio | A1 F06 · A2 F04 · A3 G23 · A4 M23 | ci si cala, e nessuno tira Nascondersi. **Se i worg arrivano dall'alto** non è né visto né fiutato, e nemmeno quando sono passati, finché non risalgono (⚠️). **Se arrivano da sotto** il worg lo **trova**: si esce prima (⚠️). Per calarsi e risalire, «Il ciglio» |
 
 <!-- apparato -->
@@ -833,7 +835,7 @@ il box, si dice dov'è il riparo, si tira quando scatta l'innesco.
 
 *Foglio 1, da +0 a +15 m: la pattuglia.* Si sale da S1, N1, F1, A1. Se il gruppo è
 scoperto, i goblin sbarrano la cengia e tirano, e il **worg adiacente spinge**: Forza
-contrapposta (worg +3, nani +4 per la stabilità), senza carica `[SRD: Bull Rush]`.
+contrapposta (worg +3, nani +4 per la stabilità), senza carica (+5 se carica, mai in salita) `[SRD: Bull Rush]`.
 Va oltre il ciglio solo chi è sul **quadretto esterno** (⚠️), e si afferra con CD 20.
 Vale dovunque lo scontro si apra, e anche contro di loro: il worg resiste con +7,
 perché ha quattro zampe, e al bordo tira Riflessi +7.
@@ -1004,8 +1006,7 @@ difficoltà: a metà dei pf, con le due guardie di ronda a terra
 
 Da lì, nel loro primo turno, succedono due cose insieme.
 <!-- apparato -->
-La soglia viene dalle parole del DM in chat, 25/12: «a metà dei pf e 2 guardie a terra». Che basti una delle due è la lettura del coordinatore, da confermare.
-`[INFERRED — Basta una delle due condizioni, o servono tutte e due?; base: il DM ha scritto «e»; la regola di prima usava «oppure»]`
+La soglia viene dalle parole del DM in chat, 25/12: «a metà dei pf e 2 guardie a terra». Che basti una delle due l'ha confermato il DM lo stesso giorno `[CANONE — DM 2026-12-25, il corno]`.
 `[INFERRED — Se le due guardie cadono in silenzio e il sergente non se ne accorge, il corno aspetta?; base: prove contrapposte contro Osservare e Ascoltare di A.4; non può reagire a quello che non sa]`
 <!-- /apparato -->
 <!-- storico -->Fino al 2026-12-25 la soglia era «il sergente sotto i 25 pf oppure quattro scout morti». Lo stesso giorno il DM ha scelto su card «appena ingaggiato», poi l'ha corretta in chat: il corno solo se è in difficoltà.<!-- /storico -->
@@ -1302,7 +1303,7 @@ qualcuno ci pensa, funzionano.
 - La cima del torrione non salva: ci si sta in due, e gli orchi ci salgono.
 
 **Dove si fermano.** Gli orchi inseguono fino in fondo ai tornanti; lì il corno
-del campo li richiama, e tornano indietro. Chi resta a terra lassù è perduto: vale «Un
+del campo li richiama, e tornano indietro. Chi resta a terra lassù è perduto per l'assedio: vale «Un
 pregen muore» (§8). Se era il solo ad aver contato, il numero si perde con
 lui, e la ricognizione è «allarme, e niente vista».
 
@@ -1310,16 +1311,16 @@ lui, e la ricognizione è «allarme, e niente vista».
 che sono sei.
 
 <!-- apparato -->
-`[INFERRED — In fuga dal torrione la raffica del foglio 4 non si tira?; base: la prova di discesa è una sola (qui sotto), e in 12 m a round il foglio 4 si passa in cinque round, una o due raffiche]`
+`[INFERRED — In fuga dal torrione la raffica del foglio 4 non si tira?; base: la prova di discesa è una sola (qui sotto), e in 12 m a round il foglio 4 si passa in cinque round, una o due raffiche; scelta del coordinatore, da confermare a Jfs]`
 Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
-Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala +4 dalla sua scheda (`ARC08-02`); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
+Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−5 Borin, Harbek e Yrsa, Scena 4 Fase 1); Nala +4 dalla sua scheda (`ARC08-02`); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
 Terreno e presa: regole dei quattro fogli, approvate dal DM il 25/12 (sentiero 54 + 60 + 51 + 55 m, 15 m di salita a foglio). Riflessi dalle schede di `ARC08-01`. Scalare: Borin e Dara da A.6; gli altri For meno la penalità d'armatura (Harbek +3 −6, Yrsa +7 −6, Nala +2, Ragnhild −1). La presa al bordo è una regola di casa, ⚠️ non SRD: per l'SRD (*Climb*) riafferrarsi cadendo è CD della parete +20.
 Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo nelle regole della casa): una caduta non è un attacco, e qui non si applica. Se il DM la estende alle cadute: con 20d6 i 50 danni si superano quasi sempre (99,6 su cento) e si muore nel 5% delle cadute per Borin, Dara, Harbek e Yrsa, nel 35% per Nala; con 15d6 nel 3% e nel 23%.
 Orco: Des 13, For 18; velocità 6 m (SRD: umanoide medio da 9 m, 6 m in armatura media).
-`[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo in discesa, 12 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio]`
-`[INFERRED — Equilibrio CD 10 per scendere di corsa, senza aggiungere la ghiaia, una prova sola, e oltre il ciglio fallendo di 5?; base: SRD, Steep Slope: correre in discesa CD 10 sul primo quadretto, inciampo se si fallisce, prono se di 5 o più; Scree su pendenza ripida aggiungerebbe 5; oltre il ciglio invece che prono è la regola del DM]`
+`[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo in discesa, 12 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio; scelta del coordinatore, da confermare a Jfs]`
+`[INFERRED — Equilibrio CD 10 per scendere di corsa, senza aggiungere la ghiaia, una prova sola, e oltre il ciglio fallendo di 5?; base: SRD, Steep Slope: correre in discesa CD 10 sul primo quadretto, inciampo se si fallisce, prono se di 5 o più; Scree su pendenza ripida aggiungerebbe 5; oltre il ciglio invece che prono è la regola del DM; scelta del coordinatore, da confermare a Jfs]`
 La caduta arriva fino alla piana, quota 0, e la quota è quella del ciglio `[CANONE — DM 2026-12-25, il fondo del vuoto]`; il torrione sta a +60 (piana 520 m sul mare, base del torrione 580).
-`[INFERRED — Chi sopravvive alla caduta è fuori dall'inseguimento?; base: è alla base, e gli orchi stanno sulla cengia]`
+`[INFERRED — Chi sopravvive alla caduta è fuori dall'inseguimento?; base: è alla base, e gli orchi stanno sulla cengia; scelta del coordinatore, da confermare a Jfs]`
 `[INFERRED — La frana del foglio 2 ferma l'inseguimento per chi è già passato?; base: regole dei quattro fogli: parte con un forte rumore, CD 15, 3d6, e il tratto dopo costa il doppio]`
 `[INFERRED — Gli orchi smettono di inseguire in fondo ai tornanti, richiamati dal campo?; base: il campo è a qualche miglio dalle mura (MAPPA L1), quindi il tiro delle mura non arriva fin lì]`
 <!-- /apparato -->
@@ -2216,7 +2217,8 @@ avanti.
   stesso, al buio: il Re decide da solo come dividere le forze, e la
   Diplomazia delle forze non si tira; all'alba del Giorno 1 vale «Chi tiene
   cosa» com'è.
-- **Un pregen muore** nella ricognizione: non torna. Il giocatore guida la sua
+- **Un pregen muore** nella ricognizione: torna ad assedio finito, non prima
+  (`[CANONE — DM 2026-12-25]`, la regola di DEF-2, Scena 3). Il giocatore guida la sua
   squadra sul pendio, senza gesto, e nella Sessione 2 gioca il capitano
   (Handout 0). Il Re lo saluta al Consiglio, in piedi.
 - **Il Consiglio va male** (due Diplomazie fallite): nessuno scambio di
@@ -2315,7 +2317,7 @@ PCGen<!-- apparato --> in `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/
 in `Bestiario/mostri/`<!-- /apparato -->. Gli statblocchi qui sono quelli di `ARC08-19` §2, in
 forma compatta: se cambiano, cambiano lì.
 
-**A.1 · Goblin cavalcatore di worg** (×3, la pattuglia)<!-- apparato --> · `Bestiario/mostri/goblin-worg-raider-ftr5-cr5.md`<!-- /apparato -->, *goblin worg raider*, ⚠️ non SRD · GS 5 · goblin guerriero 5°, Piccolo, LM · Iniz +4 · scurovisione 18 m · Ascoltare +1, Osservare +3, Nascondersi +9, Muoversi Silenziosamente +9, Cavalcare +17 · CA 19, contatto 15, colto alla sprovvista 15 · pf 42 · Temp +6, Rifl +5, Vol +1 · *arco corto composito perfetto* +12 (1d4, ×3), entro 9 m +13 (1d4+1); *scimitarra perfetta* +7 (1d4, 18-20) · Tiro in Sella, Combattere in Sella, Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata (arco corto) · Comune, Draconico, Goblin.
+**A.1 · Goblin cavalcatore di worg** (×3, la pattuglia)<!-- apparato --> · `Bestiario/mostri/goblin-worg-raider-ftr5-cr5.md`<!-- /apparato -->, *goblin worg raider*, ⚠️ non SRD · GS 5 · goblin guerriero 5°, Piccolo, LM · Iniz +4 · scurovisione 18 m · Ascoltare +1, Osservare +3, Nascondersi +9, Muoversi Silenziosamente +9, Cavalcare +17 · CA 19, contatto 15, colto alla sprovvista 15 · pf 42 · Temp +7, Rifl +6, Vol +2 · *arco corto composito perfetto* +12 (1d4, ×3), entro 9 m +13 (1d4+1); *scimitarra perfetta* +7 (1d4, 18-20) · Tiro in Sella, Combattere in Sella, Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata (arco corto) · Comune, Draconico, Goblin.
 
 **A.2 · Worg** (×3, le cavalcature)<!-- apparato --> · `Bestiario/mostri/worg-cavalcatura-cr2.md`<!-- /apparato -->, avanzato a 6 DV (⚠️ potenziamento: l'SRD dà 4 DV e 30 pf) · bestia magica Media, NM · Iniz +2 · scurovisione 18 m, visione crepuscolare, **fiuto** (9 m; 18 m se il vento gli porta l'odore, 4,5 m se lo porta via) · Ascoltare +7, Osservare +7, Nascondersi +4, Muoversi Silenziosamente +7, Sopravvivenza +2 (+6 seguendo col fiuto) · CA 14 · pf 51 · Temp +7, Rifl +7, Vol +4 · velocità 15 m · morso +9 (1d8+4) e **sbilanciare** gratuito (+3) · Allerta, Attacco Naturale Migliorato (morso), Robustezza Migliorata (⚠️ non SRD).
 
