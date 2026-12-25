@@ -275,6 +275,8 @@ alta voce: «stavolta contro 32».
 | 5, col corno e col sergente | **34** | **37** |
 | 5, col corno senza il sergente | **33** | **36** |
 
+Con l'orda feroce togliete 1 a tutti i numeri.
+
 **Il morale della rocca** parte da **+1**, va da −5 a +5 e sui dadi conta al
 massimo ±2. Si somma ai dadi dei reparti, non ai gesti. Stasera lo muovono
 il drago (Scena 7) e le squadre travolte (Scena 8); la Diplomazia di Nala
