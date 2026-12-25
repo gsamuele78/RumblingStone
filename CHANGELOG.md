@@ -18,6 +18,8 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
+- Mappe con `@stile simboli`: `@freccia` disegna la direzione di un soffio; `@stampa-pulita` ridisegna la sola stampa di una mappa affollata, coi numeri fuori dai segnalini; `@ingrandisci` allarga i segni piccoli nella stampa dei temi pergamena e texture. Senza queste righe le mappe non cambiano (GUIDA-MAPPE §2.8-2.9).
+- ARC-08: la mappa dell'attacco del drago (2B-CORRETTA) passa da 40 × 26 a 40 × 34; la mappa del duello sul pendio (1D) è ridisegnata e ha accanto la mappa d'insieme 1D-QUADRO, col suo contratto JSON. La pattuglia della mappa 1A-1 è EL 9, come nel resto del master.
 - Cortile di Hammerfist nel 372 (M7-B): la mappa vera al posto dello schizzo degli argani, in copia del DM e copia dei giocatori. La porta segreta è in B10, nel muro ovest, e si scende dal fianco ovest (anche in M7-A e M7-R).
 - Mappe con `@stile simboli`: direttive per i congegni e la scena sul terreno (`@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`, `@scritta`, `@fuori-scala`, `@fazioni`, `@nomi-interi`, `@nome <glifo> ; -`).
 - `validate_booklets.py` boccia una mappa «copia del DM» in un manifest dei giocatori o in un capitolo da consegnare.

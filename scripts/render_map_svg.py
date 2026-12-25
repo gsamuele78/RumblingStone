@@ -37,6 +37,12 @@ routes, numbered callouts and labelled zones (see parse_annotations):
     @acido <c1-c2> ; <testo>                              acid streak on the squares of a line
     @soffio <c-c> ; <c1-c2> ; …                           an inclined cone: mouth between the
                                                           two cells, then the only squares hit
+    @freccia <testo> ; <col,riga> <col,riga> ; #rrggbb    dashed arrow for a breath's direction
+                                                          (needs «@stile simboli»; text not drawn)
+    @stampa-pulita                                        print mode only: callouts kept off the
+                                                          tokens (RIFERIMENTO-MAPPE §5.11)
+    @ingrandisci <c> [<c> …] ; <fattore>                  with @stampa-pulita: bigger marks on
+                                                          those cells (pergamena/texture only)
     @sale <c1[-c2]> ; N|S|E|O [; quota_da ; quota_a]   which way a stair climbs (not written)
     @veste <c1-c2> ; <glifo dei dati> ; <glifo disegnato>   la griglia dice le
            regole (camminamento percorribile), il disegno mostra il muro

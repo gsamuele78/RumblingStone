@@ -572,6 +572,9 @@ righello (`M6`, `A9-C21`); i campi si separano con «;». `@sale` è in §5.7.
 | `@acido <cella>-<cella> ; testo` | strisciata di un soffio a terra |
 | `@tratto <etichetta> ; <punti> ; #colore ; <targa> ; testo` | tratto di rotta numerato |
 | `@tavola <nome> ; <da-a> ; <testo>` | una tavola (§5.9) |
+| `@freccia <testo> ; <col,riga> <col,riga> ; #rrggbb` | freccia tratteggiata con la punta, per la direzione di un soffio; il testo non viene disegnato |
+| `@stampa-pulita` | disegno di stampa per le mappe affollate (§5.11) |
+| `@ingrandisci <caselle> ; <fattore>` | con `@stampa-pulita`, i segni in quelle caselle (separate da spazi) escono ingranditi; solo pergamena e texture |
 | `@punta <da> ; <a> [; sigla]` | balista nella casella `<da>`, ingrandita e girata verso `<a>`, con la sigla sopra |
 | `@impronta <area> ; <testo>` | riquadro tratteggiato dove una creatura atterrerà; il testo va a capo prima di «cade» |
 | `@partenza <casella>` | cerchio tratteggiato vuoto: da lì parte chi poi si sposta |
@@ -586,7 +589,7 @@ righello (`M6`, `A9-C21`); i campi si separano con «;». `@sale` è in §5.7.
 
 Le voci `@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`,
 `@scritta`, `@fuori-scala` e `@fazioni` le disegnano i temi pergamena e texture,
-non il tema pianta. La legenda lascia fuori un glifo se tutte le sue caselle
+non il tema pianta, salvo la stampa con `@stampa-pulita` (§5.11). La legenda lascia fuori un glifo se tutte le sue caselle
 stanno sotto `@fossa`, `@tronco` o `@legati`. `@nomi-interi` riconosce solo i
 nomi elencati in `_EROE_RE` di `render_map_svg.py`.
 
@@ -617,3 +620,22 @@ non entra in una pagina passa a due colonne e a più fogli: `…_legenda.svg`,
 `…_legenda2.svg`, `…_legenda3.svg`. Nessuna scritta scende sotto i 7 pt. Se entra
 in una pagina, il file è uno. `validate_maps.py` e `validate_booklets.py`
 chiedono tutti i fogli.
+
+### 5.11 La stampa pulita: `@stampa-pulita`
+
+Vale con `@stile simboli` e solo in modo di stampa (`--stampa`). Senza la riga, o
+a schermo, il disegno non cambia.
+
+| Che cosa fa | Pianta (i booklet) | Pergamena e texture |
+|---|---|---|
+| I numeri dei richiami si spostano di fianco, senza coprire segnalini, scritte e tende | sì | sì |
+| La linea di rotta (`@tratto`) passa sotto i segnalini | sì | sì |
+| Con `@fuori-scala`, la legenda non cita le coordinate | sì | sì |
+| I segnalini portano la sigla, più grande, e la legenda mostra la sigla al posto del numero (un pallino oro se sul segnalino c'è il nome intero) | sì | no |
+| Con `@fazioni`, voci «Oro» e «Nero e rosso» in legenda e nemico nominato scuro | sì | già con `@fazioni` |
+| Disegna `@scritta`, `@impronta` e `@partenza` | sì | già senza la riga |
+| Con `@soffio`, contorno del cono e scritta «Cono: N quadretti» | sì | no |
+| Con `@fuori-scala`, niente misure, coordinate né barra di scala | sì | già con `@fuori-scala` |
+| Indicazioni della legenda su due colonne (oltre quattro voci) | no | sì |
+| Delle schiere resta il contorno, senza nome | no | sì |
+| `@ingrandisci` | no | sì |

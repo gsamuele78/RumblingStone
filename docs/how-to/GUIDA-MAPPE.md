@@ -181,6 +181,48 @@ In stampa (tema pianta) una legenda che non entra in una pagina va su più fogli
 `…_legenda.svg`, `…_legenda2.svg` e così via, e nessuna scritta scende sotto i
 7 pt. Committali tutti: `validate_maps.py` e `validate_booklets.py` li chiedono.
 
+### 2.8 Disegnare la direzione di un soffio: `@freccia`
+
+`@freccia` traccia una freccia tratteggiata, del colore che scegli, con la punta
+all'arrivo. Serve a dire da che parte va un soffio senza confonderlo con la linea
+di volo, che si scrive con `@tratto`.
+
+```text
+@freccia dal soffio ; 3.5,2.5 9.5,2.5 ; #5b1f7a
+```
+
+- I campi sono tre, separati da «;»: un testo, due punti (partenza e arrivo) e il
+  colore nella forma `#rrggbb`.
+- Un punto è `colonna,riga` in numeri: la colonna si conta da 1 (A è 1), la riga è
+  quella stampata sul righello. Un numero intero cade al centro della casella,
+  il punto decimale sposta dentro la casella.
+- Il testo serve a chi legge il master: sulla mappa e in legenda non compare.
+- Con un punto solo, con tre o con un colore scritto in altro modo la riga viene
+  ignorata senza avviso.
+- Serve `@stile simboli`. La freccia si disegna a schermo e in stampa, in tutti i
+  temi.
+
+### 2.9 Stampare una mappa affollata: `@stampa-pulita`
+
+In stampa i cerchi coi numeri possono coprire i segnalini e le indicazioni
+possono allungare la legenda. La riga `@stampa-pulita` nel blocco della griglia
+cambia il disegno di quella mappa **solo in modo di stampa** (`--stampa`): a
+schermo il file è identico.
+
+1. Aggiungi `@stampa-pulita` accanto a `@stile simboli` (senza lo stile non fa
+   niente).
+2. Rigenera la stampa dei booklet, che usa il tema pianta:
+   `python3 scripts/render_map_svg.py <master.md> --tema pianta --stampa`.
+3. Guarda mappa e legenda. Controlla a occhio le scritte messe a mano (nomi di
+   mura e porte, «in volo», cono): il controllo automatico sulle sovrapposizioni
+   copre i numeri posati dal renderer.
+4. Lancia `validate_maps.py` e committa gli SVG di `rendered-stampa-pianta/`.
+
+Che cosa cambia tema per tema è in
+[RIFERIMENTO-MAPPE §5.11](../reference/RIFERIMENTO-MAPPE.md#511-la-stampa-pulita-stampa-pulita).
+`@ingrandisci AD38 AF39 ; 2`, che raddoppia i segni in quelle caselle, agisce
+solo nella stampa dei temi pergamena e texture, quindi non nei booklet.
+
 ---
 
 ## 3. Modalità 3 — strutture ed eserciti (contratto JSON)
@@ -229,6 +271,8 @@ quadretti — evita il drift dimensionale (una tenda «6×4 m» resta 6×4 m).
 | `@path` | rotta di movimento tratteggiata |
 | `@mark` | roster numerato sui token |
 | `@zone` | zone etichettate + legenda «INDICAZIONI»; una quarta parte facoltativa, `@zone A1-B2 ; Telo est ; C1`, è la chiave d'area che il testo usa nei titoli e che la stampa scrive al posto della lettera (ADR-0122, S2) |
+| `@freccia` | direzione di un soffio, tratteggiata (§2.8; vuole `@stile simboli`) |
+| `@stampa-pulita` | disegno di stampa senza numeri sopra i pezzi (§2.9; vuole `@stile simboli`) |
 
 ### 3.1 Migrare una vecchia mappa «ultra-clear»
 

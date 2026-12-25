@@ -2634,7 +2634,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-346** I simboli delle mappe si leggono: chi è chi, quanto è grande e da che parte si sale
   - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
-  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Dei master la accendono per ora le quattro mappe dell'assedio approvate (2A, H3-1, 3Y, 3Z; PR #1109) e M7-B del cortile 372, in copia del DM e dei giocatori (MS-0616); le altre arrivano dopo il prima e dopo.
+  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Dei master la accendono per ora le quattro mappe dell'assedio approvate (2A, H3-1, 3Y, 3Z; PR #1109), M7-B del cortile 372, in copia del DM e dei giocatori (MS-0616), e 2B, 1D e 1D-QUADRO (MS-0618); le altre arrivano dopo il prima e dopo.
   - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 149 da stampa allineate con il renderer nuovo) e le prove dei criteri.
   - Criteri:
     - [x] a. senza la direttiva il disegno è quello di prima · `python3 -m pytest -q scripts/tests/test_stile_opt_in.py`
@@ -2646,6 +2646,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
   Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
   Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
+  Aperto (2026-12-25): 2B, 1D e 1D-QUADRO sono nei master e il renderer ha `@freccia` e `@stampa-pulita`, che nessun master dichiara. I lettori simulati danno voti bassi su 2B e 1D (MS-0618); K19 della 2B disegnata come ingegnere aspetta la conferma di Jfs.
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0

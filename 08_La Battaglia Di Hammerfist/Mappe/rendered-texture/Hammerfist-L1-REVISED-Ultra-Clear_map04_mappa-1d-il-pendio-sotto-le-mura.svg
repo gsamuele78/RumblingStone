@@ -104,9 +104,9 @@
 <rect x="46" y="80" width="336" height="28" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <g class="rotta"><path d="M172 234L172 262L200 290L200 318" fill="none" stroke="#efe4c9" stroke-width="7" stroke-linejoin="round"/><path d="M172 234L172 262L200 290L200 318" fill="none" stroke="#6b3f14" stroke-width="3.6" stroke-linejoin="round"/><polygon points="200,318 192.61,302.69 207.39,302.69" fill="#6b3f14" stroke="#efe4c9" stroke-width="1.5"/><path d="M172 290L172 362.8" fill="none" stroke="#efe4c9" stroke-width="7" stroke-linejoin="round"/><path d="M172 290L172 362.8" fill="none" stroke="#1f4e9c" stroke-width="3.6" stroke-linejoin="round"/><polygon points="172,362.8 164.61,347.49 179.39,347.49" fill="#1f4e9c" stroke="#efe4c9" stroke-width="1.5"/><path d="M166.4 290L132.8 323.6L132.8 357.2L172 374" fill="none" stroke="#efe4c9" stroke-width="7" stroke-linejoin="round"/><path d="M166.4 290L132.8 323.6L132.8 357.2L172 374" fill="none" stroke="#1f4e9c" stroke-width="3.6" stroke-linejoin="round"/><polygon points="172,374 155.02,374.77 160.84,361.17" fill="#1f4e9c" stroke="#efe4c9" stroke-width="1.5"/><path d="M214 427.2L200 390.8" fill="none" stroke="#efe4c9" stroke-width="7" stroke-linejoin="round"/><path d="M214 427.2L200 390.8" fill="none" stroke="#8b1a1a" stroke-width="3.6" stroke-linejoin="round"/><polygon points="200,390.8 212.4,402.43 198.59,407.74" fill="#8b1a1a" stroke="#efe4c9" stroke-width="1.5"/></g>
 <g class="tratto"><polygon points="200,318 192.61,302.69 207.39,302.69" fill="#6b3f14" stroke="#efe4c9" stroke-width="1.5"/><rect x="160.45" y="246.4" width="23.1" height="20" rx="4" fill="#efe4c9" stroke="#6b3f14" stroke-width="2.4"/><text x="172" y="261" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">▼</text></g>
-<g class="tratto"><polygon points="172,362.8 164.61,347.49 179.39,347.49" fill="#1f4e9c" stroke="#efe4c9" stroke-width="1.5"/><rect x="124.8" y="327.6" width="60.8" height="20" rx="4" fill="#efe4c9" stroke="#1f4e9c" stroke-width="2.4"/><text x="155.2" y="342.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">dritta</text></g>
-<g class="tratto"><polygon points="172,374 155.02,374.77 160.84,361.17" fill="#1f4e9c" stroke="#efe4c9" stroke-width="1.5"/><rect x="76.84" y="313.6" width="55.93" height="20" rx="4" fill="#efe4c9" stroke="#1f4e9c" stroke-width="2.4"/><text x="104.8" y="328.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">larga</text></g>
-<g class="tratto"><polygon points="200,390.8 212.4,402.43 198.59,407.74" fill="#8b1a1a" stroke="#efe4c9" stroke-width="1.5"/><rect x="255.65" y="403.2" width="23.1" height="20" rx="4" fill="#efe4c9" stroke="#8b1a1a" stroke-width="2.4"/><text x="267.2" y="417.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">▲</text></g>
+<g class="tratto"><polygon points="172,362.8 164.61,347.49 179.39,347.49" fill="#1f4e9c" stroke="#efe4c9" stroke-width="1.5"/><rect x="158.4" y="308" width="60.8" height="20" rx="4" fill="#efe4c9" stroke="#1f4e9c" stroke-width="2.4"/><text x="188.8" y="322.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">dritta</text></g>
+<g class="tratto"><polygon points="172,374 155.02,374.77 160.84,361.17" fill="#1f4e9c" stroke="#efe4c9" stroke-width="1.5"/><rect x="62.84" y="330.4" width="55.93" height="20" rx="4" fill="#efe4c9" stroke="#1f4e9c" stroke-width="2.4"/><text x="90.8" y="345" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">larga</text></g>
+<g class="tratto"><polygon points="200,390.8 212.4,402.43 198.59,407.74" fill="#8b1a1a" stroke="#efe4c9" stroke-width="1.5"/><rect x="255.65" y="378" width="23.1" height="20" rx="4" fill="#efe4c9" stroke="#8b1a1a" stroke-width="2.4"/><text x="267.2" y="392.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a140a">▲</text></g>
 <g class="fossa"><rect x="76" y="167" width="52" height="22" rx="3" fill="#5a3e28" stroke="#1a140a" stroke-width="2"/><path d="M79 185l5 -13l5 13zM91 185l5 -13l5 13zM103 185l5 -13l5 13zM115 185l5 -13l5 13z" fill="#e1cda0" stroke="#1a140a" stroke-width="0.8"/><text x="102" y="166" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a140a" stroke="#efe4c9" stroke-width="3.5" paint-order="stroke">Fossa 1</text></g>
 <g class="fossa"><rect x="300" y="167" width="52" height="22" rx="3" fill="#5a3e28" stroke="#1a140a" stroke-width="2"/><path d="M303 185l5 -13l5 13zM315 185l5 -13l5 13zM327 185l5 -13l5 13zM339 185l5 -13l5 13z" fill="#e1cda0" stroke="#1a140a" stroke-width="0.8"/><text x="326" y="166" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a140a" stroke="#efe4c9" stroke-width="3.5" paint-order="stroke">Fossa 2</text></g>
 <g class="fossa"><rect x="104" y="251" width="52" height="22" rx="3" fill="#5a3e28" stroke="#1a140a" stroke-width="2"/><path d="M107 269l5 -13l5 13zM119 269l5 -13l5 13zM131 269l5 -13l5 13zM143 269l5 -13l5 13z" fill="#e1cda0" stroke="#1a140a" stroke-width="0.8"/><text x="130" y="250" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a140a" stroke="#efe4c9" stroke-width="3.5" paint-order="stroke">Fossa 3</text></g>
@@ -149,17 +149,17 @@
 <text x="73.8" y="578" font-size="11" fill="#3b2e1e">NALA · J8 — Nala e i veterani</text>
 <rect x="44.6" y="582" width="18.8" height="14" rx="4" fill="#4a0d10" stroke="#1a140a" stroke-width="1"/>
 <text x="54" y="592.2" font-size="9" font-weight="bold" text-anchor="middle" fill="#fdf6e0">SE</text>
-<text x="68" y="593" font-size="11" fill="#3b2e1e">SE · F11 — Sergente, dal round 3. Sotto i 31 pf fugge, e cade se va a 0: il duello</text>
-<text x="68" y="606" font-size="11" fill="#3b2e1e">finisce, il nemico perde il suo +1 e l'eroe torna alla squadra</text>
-<circle cx="54" cy="617" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
-<text x="54" y="620.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
-<text x="68" y="621" font-size="11" fill="#3b2e1e">E8 — L'eroe che sfida lascia la sua squadra e parte da qui, e intanto la squadra non</text>
-<text x="68" y="634" font-size="11" fill="#3b2e1e">prende tacche</text>
-<circle cx="54" cy="645" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
-<text x="54" y="648.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
-<text x="68" y="649" font-size="11" fill="#3b2e1e">G10 — F10 e G10: veterani del sergente. Se fra gli eroi non ci sono né Borin né Yrsa,</text>
-<text x="68" y="662" font-size="11" fill="#3b2e1e">al loro posto due hobgoblin in F12 e H12, fermi finché non li attaccate, e il sergente</text>
-<text x="68" y="675" font-size="11" fill="#3b2e1e">fugge sotto 25 pf</text>
+<text x="68" y="593" font-size="11" fill="#3b2e1e">SE · F11 — Sergente, dal round 3. Fugge sotto i 31 pf (sotto i 25 se fra gli eroi non ci</text>
+<text x="68" y="606" font-size="11" fill="#3b2e1e">sono né Borin né Yrsa) e cade a 0: il duello finisce, il nemico perde il suo +1 e l'eroe</text>
+<text x="68" y="619" font-size="11" fill="#3b2e1e">torna alla squadra</text>
+<circle cx="54" cy="630" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
+<text x="54" y="633.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<text x="68" y="634" font-size="11" fill="#3b2e1e">E8 — L'eroe che sfida lascia la sua squadra e parte da qui, e intanto la squadra non</text>
+<text x="68" y="647" font-size="11" fill="#3b2e1e">prende tacche</text>
+<circle cx="54" cy="658" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
+<text x="54" y="661.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
+<text x="68" y="662" font-size="11" fill="#3b2e1e">G10 — F10 e G10: veterani del sergente. Se fra gli eroi non ci sono né Borin né Yrsa,</text>
+<text x="68" y="675" font-size="11" fill="#3b2e1e">al loro posto due hobgoblin in F12 e H12, fermi finché non li attaccate</text>
 <circle cx="54" cy="686" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="689.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">8</text>
 <text x="68" y="690" font-size="11" fill="#3b2e1e">C11 — C11 e J11: lupi col goblin in sella, fuori dalla boscaglia al round 1</text>
