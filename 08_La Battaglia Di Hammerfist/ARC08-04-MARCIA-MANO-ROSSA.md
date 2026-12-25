@@ -46,10 +46,22 @@ Riuso della struttura tattica già definita in `ARC08-01-GUIDA-DM.md`
 |---|---|---|
 | 1ª — Ondata d'urto | 450 | Fanteria Hobgoblin e Orchesca |
 | 2ª — Forza d'urto | 233 | Unità resistenti, sergenti, comandanti di campo |
-| 3ª — Supporto/artiglieria | 45 | Giganti delle Colline, caster (War Adepts, Doom Hand Warpriests, Shamani Draconici) |
-| 4ª — Comando e riserva | 66 | Comando centrale: Fauci di Palude, Generale Grimjaw, Gorthak il Trifronte |
+| 3ª — Supporto/artiglieria | 55 | 8 Giganti delle Colline, 2 Ettin, 20 War Adepts, 15 Doom Hand Warpriests, 10 Shamani Draconici `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]` |
+| Parco d'assedio e genio | 45 | 16 orchi serventi delle catapulte, 16 hobgoblin guastatori, 2 ogre Frantumapietra, 2 troll dell'ariete, 9 goblin carrettieri `[CANONE — DM 2026-12-25, delegata: il parco d'assedio]` |
+| 4ª — Comando e riserva | 66 | Comando centrale: Generale Grimjaw, Gorthak il Trifronte |
 | Supporto aereo | 1 | Fauci di Palude + Cavaliere Hobgoblin |
 | Fianchi | 50 | Goblin Worg Riders |
+
+**Statistiche del parco d'assedio e genio**
+
+- Orchi serventi, 4 per catapulta: `Bestiario/mostri/orco-regular-warrior4-cr3.md`.
+  `[INFERRED — Quante catapulte ha l'orda, e quanti serventi per ciascuna?; base: 4 serventi a macchina per 4 catapulte; nessuna fonte del repo dà il numero]`
+- Hobgoblin guastatori: `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md`.
+- Ogre Frantumapietra: `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`.
+- Troll dell'ariete `[CANONE — DM 2026-11-05, P16, i troll dell'ariete]`:
+  scheda in `ARC08-DEF-2`, Appendice A.2.
+- Goblin carrettieri: `Bestiario/mostri/goblin-warrior1-cr05.md`.
+  `[INFERRED — Chi porta i carri dell'orda, e in quanti?; base: 9 goblin sono il resto che chiude il conto a 900]`
 
 **Marcia**: la colonna avanza compatta, con i Worg Riders dei fianchi
 in avanscoperta (sono loro che la pattuglia di ricognizione del
