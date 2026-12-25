@@ -7815,3 +7815,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la 2B resta com'è su main. La 2B 40×34 è stata mostrata: Jfs il 24/12 ha approvato solo la bozza, con la virata a nord da allargare (cmsg_019sykApdKEBBe8D8NJyiFEGJrmXewDLhDP5TNChG3G9zp); versione finale in attesa del sì. Per la 1D sono approvati i due schizzi, non le mappe vere (cmsg_019sykApdKEBBe8D8NJyiFEGXwmXigt4e6LLS42hVswwJj).
 - **Questioni aperte:** in `ARC08-04-MARCIA-MANO-ROSSA.md` §2 il titolo (riga 40) dice 900 unità e le righe della tabella (47-52) sommano 845; nessuna somma dà il 900, che è nel repo dal 2025-12-29: la scelta è del DM. La 2B è da pubblicare col lavoro 2B/1D.
 - **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/fortezza-json/`, `ARC08-DEF-2` (casella di Borin), nodo R-346.
+
+### MS-0628 · 2026-12-25 · ARC-08: chiarezza di ARC08-18 e ARC08-19, tabella del bianco di DEF-1
+
+- **Data:** 2026-12-25
+- **PR:** #1130
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 battaglia-campale chiarezza orda tabella-del-bianco test lettori-simulati
+- **Origine:** rilievi dei lettori simulati su ARC08-18 e ARC08-19, e un residuo della #1128.
+- **Testo:** chiariti il conto di fine assedio, le due eccezioni al modo comune, il limite di due reparti per il capitano di chi ha perso l'eroe, il +6 dei veterani, i bonus di Dara, il posto in più sul fronte, il round di esempio del §13 (ora con gli hobgoblin), i round dell'urgenza di Gorthak e la caduta del cancello il Giorno 3. La tabella del bianco di DEF-1 §0-bis passa ai numeri dell'orda terrificante, con la riga per l'orda feroce. Un nuovo test di `test_sim.py` legge i numeri dell'orda nei master dell'arco e quella tabella.
+- **Decisioni:** i numeri dei briganti di ARC08-06 restano quelli di prima, perché i briganti non sono l'orda; il simulatore tiene ferocia 2 come base delle misure.
+- **Misura:** 97 test della battaglia campale verdi; il nuovo test fallisce con la DEF-1 di prima; `validate_booklets.py` verde su 29 manifest, senza `--stampa`; nove valori confermati da custode-canone.
+- **Questioni aperte:** nessuna prova al tavolo. I file generati sotto `homebrew/` e `build/` non sono stati letti.
+- **Rimandi:** MS-0626, `plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py`, nodo R-367.
