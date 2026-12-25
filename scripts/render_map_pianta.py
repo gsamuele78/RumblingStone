@@ -668,6 +668,10 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     occupate_f = {(c, rn - row_nums[0]) for c, rn in sigle}
     occupate_f |= {q for coord, lato in capi.items() for q in R._ingombro((coord[0], coord[1] - row_nums[0]), lato)}
     o.extend(R._tende_e_dirupi(ann, row_nums, ox, oy))
+    # «@stampa-pulita»: la linea di rotta sta sotto i pezzi, così non copre una sigla
+    rotta_sotto = bool(stampa and ann.get("stampa_pulita") and ann["tratti"])
+    if rotta_sotto:
+        o.extend(R._tratti_di_rotta(ann, ox, oy, row_nums[0], cz)[:1])
     for k in coni:              # sotto le pedine
         o.append(R._disegno_cono(k, ox, oy, (ox, oy, gw, gh)).replace(' mask="url(#m_pedine)"', ""))
     for s_ in R._schiere_svg(rows, ann, ox, oy, occupate_f):
@@ -778,7 +782,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         (x1, y1), (x2, y2) = pts[-2], pts[-1]
         w(R._arrowhead(x1, y1, x2, y2, p["color"]))
     o.extend(sopra)
-    o.extend(R._tratti_di_rotta(ann, ox, oy, r0, cz if stampa else 13))
+    tratti_svg = R._tratti_di_rotta(ann, ox, oy, r0, cz if stampa else 13)
+    o.extend(tratti_svg[1:] if rotta_sotto else tratti_svg)
+    o.extend(R._frecce_soffio(ann, ox, oy, r0))
     quote = R._quote_scale(rows, row_nums, ann, ox, oy)
     if not stampa:      # in stampa starebbero sotto i 7 pt: la quota sta nel testo della zona
         scritte += [R._scritta_mobile("quota", re.search(r'data-quota="([^"]*)"', q).group(1),

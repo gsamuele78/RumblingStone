@@ -114,3 +114,16 @@ def test_tende_e_targhe_sono_ostacoli_dei_richiami(disegna):
     disegna(_griglia("@stampa-pulita", "@tenda A2-B3", *marche), "prova.md", stampa=True, parte="mappa", registro=con)
     disegna(_griglia("@stampa-pulita", *marche), "prova.md", stampa=True, parte="mappa", registro=senza)
     assert len(con["ostacoli"]) > len(senza["ostacoli"])
+
+
+def test_freccia_del_soffio_anche_nella_stampa_pianta():
+    """La stampa dei volumi passa dal tema pianta: la freccia deve esserci anche lì."""
+    svg = render_pianta(_griglia("@stampa-pulita", "@freccia dal soffio ; 3.5,2.5 9.5,2.5 ; #5b1f7a"),
+                        "prova.md", stampa=True, parte="mappa")
+    assert 'class="freccia-soffio"' in svg and "#5b1f7a" in svg
+
+
+def test_la_rotta_passa_sotto_i_segnalini_nella_stampa_pianta():
+    svg = render_pianta(_griglia("@stampa-pulita", "@tratto 1 · 60 m ; 1.5,2.5 8.5,2.5 ; #7b2cbf ; 9.5,4.5 ; prova",
+                                 "@mark 1 ; C04 ; Re di prova ; RT"), "prova.md", stampa=True, parte="mappa")
+    assert svg.index('class="rotta"') < svg.index('class="pedina-nominata"')
