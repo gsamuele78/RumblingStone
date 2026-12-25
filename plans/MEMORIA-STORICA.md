@@ -7636,6 +7636,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 ### MS-0615 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
 
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
+- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
+- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
+- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.
+
 ### MS-0616 · 2026-12-25 · R-346: la M7-B vera, in due copie
 
 - **Data:** 2026-12-25
@@ -7715,6 +7724,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la leva della difficoltà, da decidere col DM: con l'orda Terrificante (ferocia 3) 69,8/12,6, misurata e non applicata; il livello perso con *rianimare morti*: `ARC08-DEF-2` dice «se il DM vuole», `ARC08-19` segue l'SRD, e la card del 25/12 decide solo quando l'eroe torna (domanda al DM); la conferma che il capitano resta senza terzo reparto; il richiamo anticipato del comandante resta nel foglio del DM in attesa della scelta; la scheda di Dana non elenca *rianimare morti*; l'esito dell'assedio non è simulato con la morte; manca la prova al tavolo.
 - **Rimandi:** nodi R-367 e R-368; PR #1107 e #1115; `plans/esperimenti/battaglia-campale-2026-12-24/` (`morti.py`, `morti_coppie.py`, `misure.txt`, README).
 
+### MS-0622 · 2026-12-25 · R-377: la legenda delle mappe ha un controllo
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
 - **Nodo:** R-377
 - **Temi:** mappe legenda qualita_mappe verifica_mappe direttive arc08
 - **Origine:** definizione del coordinatore del 25/12 (non di Jfs).
@@ -7722,14 +7736,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** elenco per impronta invece di correggere le tre mappe, come chiesto dal coordinatore; il controllo sta sui dati del renderer e non sui pixel dell'SVG.
 - **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
 - **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
-
-### MS-0622 · 2026-12-25 · R-377: la legenda delle mappe ha un controllo
-
-- **Data:** 2026-12-25
-- **PR:** —
-- **ADR:** —
-- **Nodo:** R-267
-- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
-- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
-- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
-- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.
