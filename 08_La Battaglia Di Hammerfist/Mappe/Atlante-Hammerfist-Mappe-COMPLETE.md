@@ -992,7 +992,6 @@ Multi-threat simultaneous:
 - Se miss: React post-attack (Damage already done)
 
 **DARA:**
-- Ranger Favored Enemy (Goblinoids): +4 vs Hobgoblin/Bugbear
 - Position: Elevated stalagmite (Scalare CD 10, +2 di circostanza per il terreno rialzato)
 - Precise Shot: Target Bugbear mixed melee
 
