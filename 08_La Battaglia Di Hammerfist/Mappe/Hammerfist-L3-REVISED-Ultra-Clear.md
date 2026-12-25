@@ -598,7 +598,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Borin Q15** (a nord del pilastro: la sua **Osservare CD 25 al round 1** è la migliore occasione di scoprire l'imboscata → azione preparata)
 - **Harbek O19** (fianco del Re: *Barriera di Lame* per sigillare un tunnel; poi cure di massa; priorità assoluta = Thorek vivo)
 - **Nala O15** (*Polvere Luccicante* CD 16 per rivelare i bugbear; Controcanto; Ispirare Coraggio +2)
-- **Dara L9**, ai piedi della stalagmite S5 (L7): ci sale con Scalare CD 10, +2 circostanza a Osservare; Nemico Prescelto goblinoidi +4; Tiro Preciso
+- **Dara L9**, ai piedi della stalagmite S5 (L7): ci sale con Scalare CD 10, +2 circostanza a Osservare; Tiro Preciso
 - **Stalagmiti S1-S8 🔺** (copertura, 2-3 m): S1 L8 · S5 L7 (scalabile) · S2 V7 · S3 F13 · S4 AB12 · S6 G22 · S7 AA23 · S8 U28
 - **Torce 🏮** piantate in K12, W12, K22, W22 (le altre 16 sono in mano ai nani)
 - **Bugbear EST** AE16-AF17 e **OVEST** B17-C18: nell'ombra della bocca del tunnel, 6-9 m dall'anello

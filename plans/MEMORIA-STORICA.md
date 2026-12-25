@@ -7683,3 +7683,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rilievi minori:** in scheda la riga «Gli argani», e l'aiuto dei PG agli argani; balestra per le guardie reali e incremento di 36 m del rampino, marcati INFERRED dove manca la fonte; Schivare vale contro il drago designato; il dominio dei Nani di Brynja dà «Tempra Possente» (prima «Grande Tempra») e Brynja sta in K14. Re Thorek è «avvelenato» invece di «morente»; in Q20 sta Dana e il balestriere passa in Q21. Aggiornate le righe citate da `test_sim.py` della battaglia campale.
 - **Decisioni:** le quattro qui sopra sono di Jfs.
 - **Questioni aperte:** la riga del pregen morto di `ARC08-19` è nella PR #1115. «Morente» resta nel box narrante di `ARC08-01` (r.1532). `ARC08-17` r.83 vende *rianimare morti* fra un'ondata e l'altra: riguarda i PG, non i pregen, e va chiesto a Jfs se vale la stessa regola. Se il re a pochi pf esce come esca resta a Jfs. Agli argani: 4 nani a fossa, 12 dagli 800 veterani, scelta del coordinatore del 25/12, reversibile. Le mappe con «fianco est» sono in mano al thread mappe.
+
+### MS-0619 · 2026-12-25 · Dara: Nemico Prescelto del ranger 8°, orchi +4 e giganti +2
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** arc08 pregen dara ranger nemico-prescelto orchi giganti draghi goblinoidi duelli simulati canone
+- **Origine:** Jfs, card del 25/12: «+4, come da regole». La scheda dava +6/+4/+2 e le righe 883 e 889 di `ARC08-01` si contraddicevano sulla fonte.
+- **Testo:** Dara ha due nemici prescelti, orchi +4 e giganti +2, a colpire e ai danni; niente draghi. Ricalcolati guida, regolamento, handout, libretto, segreti dell'orda, assedio (parti 1 e 2), mappe L2 e L3, Bestiario e conto delle abilità; rifatti i duelli simulati con Dara.
+- **Decisioni:** i goblinoidi non sono orchi: contro di loro resta il solo +1 dei nani. Contro Fauci a CA 40 colpisce solo col 20 naturale.
+- **Misura:** Dara da sola dalla torre, Gorthak fugge 95 volte su cento in 3,8 round (prima 86 in 3,0); Borin con Dara a terra 81 (prima 65).
+- **Questioni aperte:** `ERRATA-ARC08-35-Verification` riporta ancora +6, come registro di una verifica passata.
+

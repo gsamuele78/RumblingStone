@@ -86,7 +86,7 @@
 > 9. **Le frecce ammazzadraghi di Dara. Decisa** `[CANONE — DM 2026-11-04, P16]`: ci sono. La guida gliene dava due per il
 >    Giorno 3; la sua carta dei poteri non le ha. Il master le fa dare dal Re
 >    all'alba del Giorno 3, dall'armeria: se il DM non le vuole, Dara tira con
->    Nemico Prescelto (draghi) e basta.
+>    il suo arco e basta.
 > 10. **Quanti nani arrivano al Cuore.** Decisa `[CANONE — DM 2026-11-04, P16]`:
 >     la 3A comincia con quelli che restano. Quanti sono lo dice il Registro:
 >     la somma dei PFU rimasti alle unità naniche, un nano per PFU
@@ -402,25 +402,25 @@ Le cifre sono volte su cento; i round sono la media di quell'esito.
 | Yrsa da sola | 59 | 22 | 2,9 | 3,0 | una volta su due (52) |
 | Borin, poi Yrsa | 51 | 48 | 3,0 | 3,2 | 60 |
 | Yrsa, poi Borin | 44 | 55 | 2,5 | 3,0 | una volta su cinque (19) |
-| Borin, con Dara dalla torre ² | 61 | 39 | 2,4 | 2,7 | 65 |
-| Borin, poi Yrsa, con Dara ² | 23 | 77 | 1,9 | 2,3 | 24 |
-| Yrsa, poi Borin, con Dara ² | 21 | 79 | 1,7 | 2,2 | 6 |
+| Borin, con Dara dalla torre ² | 82 | 18 | 2,7 | 2,9 | 81 |
+| Borin, poi Yrsa, con Dara ² | 30 | 70 | 2,1 | 2,6 | 33 |
+| Yrsa, poi Borin, con Dara ² | 25 | 75 | 1,9 | 2,3 | 9 |
 | Borin, poi Yrsa, con Ragnhild che apre col fuoco dalla cinta | 30 | 70 | 1,7 | 2,2 | 19 |
 | Yrsa, poi Borin, con Ragnhild che apre | 30 | 70 | 1,4 | 2,1 | 3 |
 | Harbek, poi Nala | mai | mai | — | — | sempre |
-| Harbek, poi Nala, con Dara ² | 84 | 16 | 2,8 | 3,4 | quasi sempre (95) |
+| Harbek, poi Nala, con Dara ² | 94 | 6 | 3,4 | 4,0 | quasi sempre (98) |
 | Harbek, poi Nala, con Ragnhild che apre | 98 | 2 | 2,6 | 3,0 | 93 |
-| nessuno esce: Ragnhild dalla cinta e Dara dalla torre ² | 54 | 46 | 1,6 | 2,1 | mai |
+| nessuno esce: Ragnhild dalla cinta e Dara dalla torre ² | 74 | 26 | 1,8 | 2,4 | mai |
 | nessuno esce: Ragnhild da sola dalla cinta | sempre | mai | 3,0 | — | mai (le restano due terzi dei pf) |
-| nessuno esce: Dara da sola dalla torre ² | 86 | 14 | 3,0 | 3,7 | mai |
+| nessuno esce: Dara da sola dalla torre ² | 95 | 5 | 3,8 | 4,4 | mai |
 
-² Dara tira dalla torre, da posizione più alta di Gorthak: nelle prove ha +1 a colpire (Mountain Warrior), +2 ai danni (Colpo dall'Alto del Cragtop Archer) e −1 per incremento di gittata invece di −2 (Vista Lontana); CA 20. Il nemico prescelto di Dara (+4 contro i giganti) è contato a colpire e ai
+² Dara tira dalla torre, da posizione più alta di Gorthak: nelle prove ha +1 a colpire (Mountain Warrior), +2 ai danni (Colpo dall'Alto del Cragtop Archer) e −1 per incremento di gittata invece di −2 (Vista Lontana); CA 20. Il nemico prescelto di Dara (+2 contro i giganti) è contato a colpire e ai
 danni, come sulla sua scheda: è la lettura di PF1e, ⚠️ non SRD 3.5
 (ADR-0118), che il DM ha tenuto `[CANONE — DM 2026-11-25, card «schede
 canone di Yrsa e Dara»]`. <!-- storico -->Scartato: la lettura dell'SRD 3.5, che lo dà solo
 ai danni `[SRD: Favored Enemy]`, e con cui le righe con Dara peggiorano:
-Borin, poi Yrsa, con Dara, a terra 35 volte su cento invece di 24; Dara da
-sola lo fa fuggire in 4,0 round invece di 3,0.<!-- /storico -->
+Borin, poi Yrsa, con Dara, a terra 37 volte su cento invece di 33; Dara da
+sola lo fa fuggire in 4,3 round invece di 3,8.<!-- /storico -->
 
 **Le due colonne del comandante.** Sono due esiti diversi, e un duello sta
 in uno solo. «Fugge»: al suo turno Gorthak è sotto i 101 pf, fa il round in
@@ -768,7 +768,7 @@ tutti insieme.<!-- /storico -->
 
 ### 🏹 DARA OCCHIOLESTO — Morte dai Picchi (LotR lead)
 - Dalla Torre Ovest vede tutto il fronte: il suo arco tira anche nel settore
-  vicino, e contro gli orchi vale +26. È lei che conta i giganti sulla strada,
+  vicino, e contro gli orchi vale +24. È lei che conta i giganti sulla strada,
   e col suo arco può fermare un macigno prima che parta (Scena 2, «Dara e i
   giganti»).
 - Il Giorno 3 ha il tiro impossibile: il drago in picchiata, una freccia
@@ -1038,7 +1038,7 @@ Al round 2, con la carta dei giganti:
 **Dara e i giganti.** Il libretto dice ai giocatori che i giganti non si
 attaccano dalle mura: vale per i reparti. Dara è l'eccezione, e il DM la dice
 solo se lei ci prova. Dal round 2 può tirare il suo gesto Combattere contro un
-gigante al gomito invece che contro un reparto: +23, con −2 a −6 per la
+gigante al gomito invece che contro un reparto: +22, con −2 a −6 per la
 distanza (50-100 m, l'arco ha incrementi di 33 m), contro **CA 20** (gigante
 delle colline, SRD: 102 pf, e un colpo non lo abbatte). Non toglie PFU all'orda, quindi non salva il suo settore dalla tacca, ma
 se colpisce **i macigni di quel round, nel settore che sceglie, non partono**
@@ -1091,8 +1091,8 @@ avrebbe prese comunque `[CANONE — DM 2026-10-22]`.
 
 **Prima che Borin esca, il DM lo dice in chiaro.** Gorthak e i due troll sono
 uno scontro per più eroi: da solo, Borin cade sempre, e Gorthak fugge 11
-volte su cento; con le frecce di Dara dalla torre Gorthak fugge 61 volte su
-cento e va a 0 pf o meno 39, ma Borin cade 65 volte su cento. Con Yrsa conta chi esce per primo: se esce
+volte su cento; con le frecce di Dara dalla torre Gorthak fugge 82 volte su
+cento e va a 0 pf o meno 18, ma Borin cade 81 volte su cento. Con Yrsa conta chi esce per primo: se esce
 Borin, uno dei due va a terra 60 volte su cento; se esce Yrsa, 19. E
 Gorthak non sempre fugge: va a 0 pf o meno 48 volte su cento se esce prima
 Borin, 55 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
@@ -1107,9 +1107,9 @@ dell'Appendice A.2, e il DM tiene Gorthak.
 
 Le prove non contano gli incantesimi di Harbek e di Nala, e mettono Ragnhild
 a tirare dalla cinta. Se nessuno esce e Gorthak è colpito solo dalle mura,
-fugge in meno di due round con Ragnhild e Dara insieme (54 volte su cento; le altre
-46 va a 0 pf o meno, in due round circa), in tre con Dara sola (86, e
-14 a 0 pf o meno), e nessun eroe va a terra, anche se il giavellotto arriva su Ragnhild: la
+fugge in meno di due round con Ragnhild e Dara insieme (74 volte su cento; le altre
+26 va a 0 pf o meno, in due round e mezzo circa), in quattro con Dara sola (95, e
+5 a 0 pf o meno), e nessun eroe va a terra, anche se il giavellotto arriva su Ragnhild: la
 risposta dell'orda sono i macigni dei giganti (sotto, «Contro chi lancia o
 tira dalla cinta»).
 
@@ -1268,11 +1268,11 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 **Una risposta, per chi non vola.** Ogni eroe a tiro ha un'azione contro il
 drago, al posto del gesto del round.
 
-- **Dara**: arco +22 con Nemico Prescelto (draghi), −1 per il secondo
-  incremento (Vista Lontana): +21 contro Fauci. Contro CA **40** (con *armatura magica*,
-  lanciata ore prima e durata 7 ore) colpisce col 19 o più, cioè 10%. Senza
-  l'*armatura magica* (CA **36**, col corredo) col 15 o più, cioè 30%; senza
-  il corredo (CA **32**) col 11 o più, cioè 50%. Danni 1d8+8 ×3 al critico.
+- **Dara**: arco +20 senza Nemico Prescelto (i draghi non sono fra i suoi nemici), −1 per il secondo
+  incremento (Vista Lontana): +19 contro Fauci. Contro CA **40** (con *armatura magica*,
+  lanciata ore prima e durata 7 ore) colpisce solo col 20 naturale (5%). Senza
+  l'*armatura magica* (CA **36**, col corredo) col 17 o più, cioè 20%; senza
+  il corredo (CA **32**) col 13 o più, cioè 40%. Danni 1d8+6 ×3 al critico.
 - **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 22:
   1d20+12 contro 22. Oppure *dissolvi magie* mirato (d20 + 10 contro CD 18,
   uno per incantesimo) sull'*armatura magica*: CA **36** col corredo, **32** senza. Il
@@ -1357,11 +1357,11 @@ riserva». Il giorno è finito: la notte (Scena 3).
   sceglie all'alba).
 - **Il ponte senza Borin né Yrsa**: in mischia Gorthak non si sfida. Nelle
   prove Harbek e Nala da soli vanno a terra sempre. Con Dara dalla torre
-  Gorthak fugge, in 2,8 round (84 volte su cento; 16 vanno a 0 pf o meno), ma
+  Gorthak fugge, in 3,4 round (94 volte su cento; 6 vanno a 0 pf o meno), ma
   uno dei due cade quasi sempre; con
   Ragnhild che apre col fuoco, 93. Il DM lo dice prima che escano, e
   Gorthak lo si combatte dalle mura: con le frecce di Dara e il fuoco di
-  Ragnhild fugge in meno di due round, o va a 0 pf o meno 46 volte su cento, e
+  Ragnhild fugge in meno di due round, o va a 0 pf o meno 26 volte su cento, e
   nessun eroe va a terra (§0-bis), e Harbek ha la
   *barriera di lame*.
 
@@ -2745,16 +2745,16 @@ opzioni vengono dalle schede di `ARC08-02` §3.
 **Dara** — il tiro impossibile.
 - La mira non dà bonus: in 3.5 nessuna regola
   lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Può
-  tirare dal round 1, con **+21**: il +22 contro i draghi di A.11 (Nemico
-  Prescelto compreso), −1 per la distanza (circa 40 m, secondo incremento,
+  tirare dal round 1, con **+19**: il +20 di A.11 (senza Nemico
+  Prescelto: i draghi non sono fra i suoi nemici), −1 per la distanza (circa 40 m, secondo incremento,
   Vista Lontana), come nella Scena 2; il drago resta fra 34 e 55 m da lei per
   tutta la sequenza. I
   numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 40
-  colpisce con 19 o più (10%); contro CA 36, se Harbek o Nala hanno dissolto
-  l'*armatura magica*, con 15 o più (30%); contro CA 32, senza il corredo,
-  con 11 o più (50%). Con Tiro Rapido quattro frecce, già con la distanza:
-  +19/+19/+14/+9. Le prime due colpiscono la CA 32 con 13 o più (40%), la 36
-  con 17 o più (20%), la 40 mai: con +19 serve un 21 naturale. Se la Presenza l'ha presa, −2 a tutto
+  colpisce solo col 20 naturale; contro CA 36, se Harbek o Nala hanno dissolto
+  l'*armatura magica*, con 17 o più (20%); contro CA 32, senza il corredo,
+  con 13 o più (40%). Con Tiro Rapido quattro frecce, già con la distanza:
+  +17/+17/+12/+7. Le prime due colpiscono la CA 32 con 15 o più (30%), la 36
+  con 19 o più (10%), la 40 solo col 20 naturale. Se la Presenza l'ha presa, −2 a tutto
   dal round 2.
 - **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
   (senza Grazia del Gatto e Nemico Prescelto, −1 di distanza) colpisce con 4: con Tiro Rapido
@@ -2779,7 +2779,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   *colpo infuocato*, baliste), dopo la carica, al round 7, il drago atterra su un bastione
   invece di risalire (MAPPA 2B, «Tattiche»), e la scena va avanti sulla
   griglia coi suoi attacchi in mischia (Appendice A.5). Sotto i ~**230 pf**
-  sale in quota e se ne va. Con *armatura magica* su (CA 40), le sole frecce di Dara ci arrivano col 19 o più: serve Harbek, o un *dissolvi magie*.
+  sale in quota e se ne va. Con *armatura magica* su (CA 40), le sole frecce di Dara ci arrivano col solo 20 naturale: serve Harbek, o un *dissolvi magie*.
   Quante volte ci si arriva, alla fine del round, con le sue difese già
   contate (*armatura magica*, *immagine speculare*, *oscurità*):
 
@@ -3131,7 +3131,7 @@ una via da tenere, o resta col Re.
 **Come si tiene una via** `[CANONE — DM 2026-10-22]`. Una prova
 per fase per ogni via tenuta da un pregen: d20 + il suo bonus Combattere
 (Appendice A.11) contro **CD 28** nella fase 1, **30** nella 2, **32** nella 3
-(Dara contro gli orchi ha +26). Se riesce, la via regge e non cade nessuno;
+(Dara contro gli orchi ha +24). Se riesce, la via regge e non cade nessuno;
 se fallisce, cadono **1d4 nani** e il pregen prende **3d6**. Un incantesimo
 di 3° o più speso sulla via, o un uso di canto di Nala, vale la prova
 riuscita per quella fase. Una via **senza nessuno** costa **1d4 nani a
@@ -3425,9 +3425,8 @@ prima non è sulla carta di Nala, la seconda c'è<!-- /storico -->).
   al Re: la sua Presenza Comandante dà +2 ai TS entro 9 m, e la Tempra contro
   l'attacco mortale è un TS.
 - **Dara**: da S5 vede meglio di tutti (Osservare +18, +2 della stalagmite:
-  +20, ed è a circa 12 m dalla bocca ovest, −4). La 3Z le dà anche +4 di Nemico Prescelto contro i
-  goblinoidi, ma la sua carta elenca orchi, giganti e draghi: i bugbear non ci
-  sono, e il +4 non vale. Da lassù tira con Tiro Rapido sui bugbear che
+  +20, ed è a circa 12 m dalla bocca ovest, −4). I bugbear sono goblinoidi: il suo
+  Nemico Prescelto, orchi e giganti, qui non vale. Da lassù tira con Tiro Rapido sui bugbear che
   toccano l'anello.
 - **Harbek**: accanto al Re. *Barriera di lame* su una bocca di tunnel la
   sigilla: 12d6 a chi la attraversa, metà con un Riflessi per la barriera,
@@ -3779,8 +3778,8 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 | CA | 40 | 36 | 32 |
 | contatto | 10 | 10 | 8 |
 | Tempra · Riflessi · Volontà | +24 · +19 · +20 | +24 · +19 · +20 | +21 · +16 · +17 |
-| Dara nella Scena 2 (arco +21 a 45 m), tiro minimo | 19 | 15 | 11 |
-| Dara nella Scena 6 (arco +21 a circa 40 m), tiro minimo | 19 | 15 | 11 |
+| Dara nella Scena 2 (arco +19 a 45 m), tiro minimo | 20 | 17 | 13 |
+| Dara nella Scena 6 (arco +19 a circa 40 m), tiro minimo | 20 | 17 | 13 |
 | baliste (+8 a 45 m), tiro minimo | 20 | 20 | 20 |
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
@@ -3803,7 +3802,7 @@ in `ARC08-15`.
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
 | **Borin** | 142 | 26 | +5 | +15 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 22, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
-| **Dara** | 102 | 20 | +11 | +14 | +5 | **+20** (+26 orchi, +24 giganti, +22 draghi) | Tiro Rapido; *grazia del gatto* (+22, Riflessi +13); Comando Balestrieri |
+| **Dara** | 102 | 20 | +11 | +14 | +5 | **+20** (+24 orchi, +22 giganti) | Tiro Rapido; *grazia del gatto* (+22, Riflessi +13); Comando Balestrieri |
 | **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+14** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
