@@ -1,8 +1,9 @@
 # 3Z: l'Incrocio Silenzioso, copia del DM
 
 **Non mostrare ai giocatori.** La pianta è quella di `Hammerfist-L3-REVISED-Ultra-Clear.md`; qui in più c'è la rotta
-dei 30 orchi del round 4, che dal foglio comune resta fuori (scelta del DM, 2026-12-25). Quando parte lo dice
-`ARC08-DEF-2`, Scena 7.
+dei 30 orchi del round 4, che dal foglio comune resta fuori (scelta del DM, 2026-12-25). Se arrivano lo dice
+`ARC08-DEF-2`, Scena 7; quando partono, Scena 8. Sono 30 − N − F: N uccisi dalle rune di Zeth, F morti
+nella fucina grande.
 
 ## MAPPA 3Z COPIA DEL DM
 
