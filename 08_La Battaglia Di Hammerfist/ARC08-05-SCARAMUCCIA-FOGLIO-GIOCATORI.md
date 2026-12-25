@@ -149,8 +149,9 @@ all'**assalto** dei briganti. I Tagliaborse hanno assalto **30**.
 | resta sotto di 6, 7, 8, 9 o 10 | **2** |
 | resta sotto di 11 o più | **3**, e l'eroe che guida è **ferito** |
 
-**Dove si segna.** Per ogni brigante caduto annerite una casella dei briganti. La
-fila è una per tutti, in cima al foglio dei Veterani. Il DM intanto
+**Dove si segna.** Per ogni brigante caduto barrate una casella della fila
+stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
+diciotto. Il DM intanto
 corregge il numero accanto al cerchio. Per ogni soldato perso annerite una casella
 sul foglio della vostra coppia.
 
@@ -308,9 +309,6 @@ prima   Soldati  □ □ □ □ □ □ □      dopo   Soldati  ■ □ □ �
 ## Il foglio dei Veterani
 
 ```
-CASELLE DEI BRIGANTI, per tutte e due le coppie. A 18 avete vinto.
-□ □ □ □ □   □ □ □ □ □   □ □ □ □ □   □ □ □
-
 VETERANI: Yrsa e Harbek
 
 Soldati, una casella ciascuno. Annerite chi cade.   □ □ □ □ □ □ □
