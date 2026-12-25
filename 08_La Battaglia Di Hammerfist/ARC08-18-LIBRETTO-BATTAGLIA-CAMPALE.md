@@ -374,6 +374,9 @@ A zero punti ferita l'eroe esce dalla battaglia per il resto del giorno, e i
 suoi reparti combattono senza gesto. Una cura può rimetterlo in piedi, ma nella
 battaglia dei reparti rientra solo il giorno dopo.
 
+**Se l'eroe muore** (a −10 pf o meno; da −1 a −9 è morente, e una cura lo ferma), resta morto fino alla fine dell'assedio: prima di allora non
+lo riporta in vita nemmeno *rianimare morti*. Tu continui da subito col capitano del §9 (modo C), nello stesso settore.
+
 ### Gli altri poteri della scheda
 
 **Gli incantesimi di 1° e 2° livello** non sono un gesto. In un round puoi
@@ -510,8 +513,8 @@ All'inizio della giornata scegliete insieme un modo solo per tutti, di norma il
 nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
-Fa eccezione solo chi non vuole un eroe già pronto, che gioca **il capitano** (modo C): **tre**
-reparti dello stesso tipo, senza scheda e senza gesto. Sta nel settore dell'eroe che avrebbe guidato, coi reparti di quel tipo; quell'eroe, se è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
+Fa eccezione solo chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre**
+reparti dello stesso tipo, senza scheda e senza gesto. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
 **+8** alle prove di gruppo. Chi preferisce può giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.

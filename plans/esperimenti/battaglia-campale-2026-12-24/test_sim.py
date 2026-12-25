@@ -59,10 +59,10 @@ def test_ordini():
 
 
 def test_reparti_nanici_e_dell_orda():
-    cita("18", 610, "| 11 | 22 | 12 |"); cita("18", 611, "| 10 | 21 | 11 |")
-    cita("18", 612, "| 9 | 18 | 9 |"); cita("18", 619, "| 12 | 22 | 10 |")
-    cita("18", 620, "| 8 | 20 | 11 |"); cita("18", 621, "| 9 | 16 | 8 |")
-    cita("18", 622, "| 9 | 19 | 10 |")
+    cita("18", 613, "| 11 | 22 | 12 |"); cita("18", 614, "| 10 | 21 | 11 |")
+    cita("18", 615, "| 9 | 18 | 9 |"); cita("18", 622, "| 12 | 22 | 10 |")
+    cita("18", 623, "| 8 | 20 | 11 |"); cita("18", 624, "| 9 | 16 | 8 |")
+    cita("18", 625, "| 9 | 19 | 10 |")
     assert sim.NANI["guardia"] == (11, 22, 12)
     assert (sim.nemico("hob").au, sim.nemico("hob").du, sim.nemico("hob").pf) == (12, 22, 10)
 
@@ -74,7 +74,7 @@ def test_mazzo():
 
 
 def test_bonus_eroi_dara_contro_orchi():
-    cita("18", 626, "Dara **+20** (+26 contro gli orchi")
+    cita("18", 629, "Dara **+20** (+26 contro gli orchi")
     assert sim.bonus_eroe("Dara", "orchi") == 26
     assert sim.bonus_eroe("Dara", "hob") == 20
     assert sim.bonus_eroe("Borin", "orchi") == 21
@@ -135,13 +135,13 @@ def test_sbilanciare():
 
 
 def test_muro_di_scudi():
-    cita("18", 611, "**+6** al bianco")
+    cita("18", 614, "**+6** al bianco")
     b = battaglia(); s = b.sett["Mura"]
     assert b.bonus_bianco(s, s.reparti[0], "tenere", None) - b.bonus_bianco(s, s.reparti[0], "colpire", None) == 6
 
 
 def test_merlature_e_primo_giorno():
-    cita("18", 461, "dal secondo giorno")
+    cita("18", 464, "dal secondo giorno")
     b = battaglia()
     assert b.muro(b.sett["Cancello"]) == 1
     b.g = 2
@@ -151,14 +151,14 @@ def test_merlature_e_primo_giorno():
 
 
 def test_balestrieri_sulle_torri_e_balista():
-    cita("18", 463, "d20 + 10")
+    cita("18", 466, "d20 + 10")
     b = battaglia(); s = b.sett["Torre Ovest"]
     assert b.bonus_rosso(s, s.reparti[0], "colpire") == 2     # morale +1 e torre +1
     assert sim.BALISTA == 10
 
 
 def test_morale_al_massimo_due_sui_dadi():
-    cita("18", 413, "±2")
+    cita("18", 416, "±2")
     b = battaglia(); b.morale = 4
     assert b.mor_dadi() == 2
     b.morale = -5
@@ -166,7 +166,7 @@ def test_morale_al_massimo_due_sui_dadi():
 
 
 def test_morale_reparto_distrutto_e_breccia():
-    cita("18", 419, "**−1**"); cita("18", 420, "**−2**")
+    cita("18", 422, "**−1**"); cita("18", 423, "**−2**")
     b = battaglia(); s = b.sett["Mura"]
     b.cede(s)
     b.applica_morale()
@@ -174,7 +174,7 @@ def test_morale_reparto_distrutto_e_breccia():
 
 
 def test_terza_tacca_e_breccia():
-    cita("18", 439, "terza tacca")
+    cita("18", 442, "terza tacca")
     b = battaglia("niente", trappole=0); s = b.sett["Mura"]
     for _ in range(3):
         b.tacca(s)
@@ -182,7 +182,7 @@ def test_terza_tacca_e_breccia():
 
 
 def test_trappola_annulla_una_tacca_solo_giorni_1_e_2():
-    cita("18", 464, "annulla una tacca")
+    cita("18", 467, "annulla una tacca")
     b = battaglia("niente"); s = b.sett["Mura"]
     b.tacca(s)
     assert s.tacche == 0 and b.trappole == 3
@@ -198,14 +198,14 @@ def test_riserva_entra_nel_settore_che_cede():
 
 
 def test_breccia_non_distrugge_i_reparti():
-    cita("18", 439, "terza tacca")
+    cita("18", 442, "terza tacca")
     b = battaglia(); s = b.sett["Cancello"]
     b.cede(s)
     assert s.reparti[0].pf == 12
 
 
 def test_notte():
-    cita("18", 476, "**recupera 1 PFU**")
+    cita("18", 479, "**recupera 1 PFU**")
     b = battaglia(); s = b.sett["Mura"]
     s.reparti[0].pf, s.reparti[1].pf = 5, 0
     b.notte()

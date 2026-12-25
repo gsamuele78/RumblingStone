@@ -767,7 +767,7 @@ così. Si controlla dopo.
 | **hanno ceduto tutti i settori** | la battaglia di oggi è finita: passate alla sera. Domani ogni schiera torna al suo posto coi reparti vivi |
 | **la riserva è finita** | il settore che cede non riceve nessuno, e il +2 non c'è |
 | **un eroe va a 0 pf** | i suoi reparti combattono senza gesto fino a sera. Al giocatore date i nemici di un settore da muovere, o i troll nel duello |
-| **un eroe muore** | sceglie il giocatore: torna domani con *rianimare morti*, se c'è un diamante (Harbek, o Dana se il morto è Harbek; `ARC08-DEF-2`, Scena 3), oppure prende il capitano (libretto §9) |
+| **un eroe muore** | non torna finché dura l'assedio. Il giocatore continua da subito col capitano, nello stesso settore (libretto §9). I dettagli sono qui sotto, in «Se un eroe muore» |
 | **manca un giocatore** | la tabella del §6. Se va via a metà serata, i suoi reparti li muove il vicino, senza gesto |
 | **è tutto troppo facile**: nessuna tacca nei primi due round | orda terrificante dal round 3, e raccontate che sono arrivati i reparti migliori |
 | **è tutto troppo duro**: due settori con due tacche al round 3 | orda normale fino a sera, e raccontate che le file si sono allentate |
@@ -785,33 +785,56 @@ di un reparto nanico. I giocatori li hanno sul foglio.
 
 ### Se un eroe muore
 
-Questa è una proposta: finché il DM non la approva vale la riga della tabella
-qui sopra. `[INFERRED — Durante l'assedio nessuno rianima (i diamanti si spendono solo dopo), oppure c'è un solo diamante per tutti e tre i giorni?; base: plans/esperimenti/battaglia-campale-2026-12-24/morti.txt]`
+**La regola.** Un eroe morto torna in vita solo ad assedio finito: i diamanti di
+Harbek e di Dana si usano dopo la battaglia. Chi perde l'eroe continua da subito
+col capitano (libretto §9, modo C), nello stesso settore
+`[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`. Il capitano non ha
+gesto e non va alle urgenze (libretto §12): da lì in poi contate un eroe in meno.
+Se chi gioca Harbek vuole usare subito il diamante, ditegli che *rianimare
+morti* deve aspettare la fine dell'assedio: è scritto nel libretto, §5.
 
-1. **Il pericolo si vede prima.** Prima che i giocatori scelgano chi va,
-   mostrate che cosa fa il generale a chi gli sta davanti. Non dite chi mandare.
-2. **Chi cade è morente** (da -1 a -9 pf). Un compagno può lasciare il suo
-   posto per trascinarlo via, e per quel round il suo settore resta scoperto. Se
-   non va nessuno, muore. A -10 o meno muore sul colpo.
-3. **Chi perde l'eroe prende subito Borin o Ragnhild.**
-4. **Il morto resta morto** per il resto dell'assedio e nelle serate dopo.
+**Il perché, solo per voi.** I Rumbling Stones arrivano in una fortezza che ha
+pagato un prezzo. La morte resta nella storia anche se poi l'eroe viene rianimato
+`[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`. Ai giocatori date
+la regola, non questo motivo.
 
-| Se è morto | Che cosa cambia dopo (`ARC08-DEF-2`) |
+<!-- storico -->
+Fino al 2026-12-25 la tabella qui sopra faceva tornare l'eroe il giorno dopo con *rianimare morti*, e questo blocco proponeva di passare subito a Borin o Ragnhild. La card del DM ha sostituito tutte e due le cose.
+<!-- /storico -->
+
+**Prima che succeda.** Prima che i giocatori scelgano chi va al duello, mostrate
+che cosa fa il generale a chi gli sta davanti. Non dite chi mandare (§10).
+
+**Morente e morto.** Da −1 a −9 pf l'eroe è morente: perde 1 pf a round, e ogni
+round ha una probabilità su dieci di stabilizzarsi da solo. Lo fermano una cura
+o Guarire **CD 15**. A −10 pf o meno è morto `[SRD: Injury and Death]`. Yrsa fa
+eccezione: non scende sotto −9 (`ARC08-DEF-2`, Scena 6).
+
+**Due cose ancora da decidere.**
+
+- Un compagno può trascinare via il morente? Se sì, lascia il suo posto, e per
+  quel round il suo settore resta scoperto. Non è deciso. `[INFERRED — Un compagno può trascinare via il morente lasciando scoperto il suo settore per un round?; base: nessuna regola del libretto; le prove qui sotto contano ogni morente come salvato]`
+- Il capitano riceve un terzo reparto? L'eroe ne guidava due. Non è deciso:
+  per ora guida quelli rimasti. `[INFERRED — Il terzo reparto del capitano entra dall'alba dopo, e fino a sera si gioca coi reparti rimasti?; base: libretto §1, il rinforzo di una schiera comincia a combattere il giorno dopo]`
+
+| Se è morto | Che cosa cambia fino alla fine dell'assedio (`ARC08-DEF-2`) |
 |---|---|
 | **Borin** | nessuno spinge il Re fuori dal cono del soffio (Scena 6) |
 | **Dara** | sul drago tirano solo le baliste, Harbek e Ragnhild (Scena 6) |
 | **Harbek** | la *protezione dall'energia* c'è solo se Dana l'ha messa (Scena 6); il Re va stabilizzato da qualcun altro (`ARC08-10` §5.3) |
 | **Nala** | il drago non perde il round dietro all'illusione (Scena 6); la statua va aperta con un'altra prova (§0-bis) |
 | **Ragnhild** | i 50 danni al drago non arrivano quasi mai (Scena 6) |
-| **Yrsa** | accanto al Re e nei tunnel lo stendardo lo porta un altro nano, senza i suoi poteri |
 
-**Quanto succede**, nei due duelli, quando va Yrsa con Dara, Harbek o Nala, o
-con Borin: senza rianimazione muore almeno un eroe da 2 a 4 assedi su 10;
-con un diamante resta un morto in meno di 1 assedio su 10. Le cure di Harbek
-contano molto: chi lo porta al duello rischia la metà. Due eroi senza Yrsa né
-Borin rischiano molto di più. Sono 20.000 prove al computer, con Harbek che
-cura chi è sotto metà e lancia *colpo infuocato*, e Nala che canta al primo
-turno.
+**Quanto succede.** Contando i due duelli, almeno un eroe muore sul colpo in
+2-32 assedi su cento, a seconda di chi va; ne muoiono due o più in 0-3 su cento.
+Le coppie provate sono Yrsa con Dara, con Harbek, con Nala o con Borin, e Yrsa
+non conta mai fra i morti. Il rischio più basso è con Yrsa e Dara contro
+Gorthak, poi Yrsa e Harbek contro Grimjaw. Harbek e Nala da soli rischiano molto
+di più: ne muore almeno uno in 87 duelli su cento con Gorthak e in 73 con
+Grimjaw. Sono 20.000 prove al computer, con Harbek che cura chi è sotto metà e
+lancia *colpo infuocato*, e Nala che canta al primo turno. Il conto semplifica
+due cose: chi muore contro Gorthak è di nuovo in piedi contro Grimjaw, e ogni
+morente si salva.
 
 ---
 
