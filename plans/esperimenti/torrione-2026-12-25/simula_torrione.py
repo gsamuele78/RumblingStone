@@ -70,6 +70,19 @@ RIFL_CD, SCAL_CD = 15, 15   # TS Riflessi per non cadere (20 se spinto), Scalare
 CIRCONDATI = {"Nala": 50, "Dara": 50, "Borin": 20, "Harbek": 20, "Yrsa": 5}
 
 
+def contesa(rng, bon_a, bon_b):
+    """Prova contrapposta (main #1125): d20+bonus contro d20+bonus. Vince il totale piu' alto;
+    a pari totale vince il bonus piu' alto; a pari bonus l'eroe si ritira (vince lui).
+    Restituisce True se vince a."""
+    ta = rng.randint(1, 20) + bon_a
+    tb = rng.randint(1, 20) + bon_b
+    if ta != tb:
+        return ta > tb
+    if bon_a != bon_b:
+        return bon_a > bon_b
+    return True
+
+
 def dadi(rng, n, s):
     return sum(rng.randint(1, s) for _ in range(n))
 
@@ -111,14 +124,14 @@ def _p(nome, pf, ca, ini, spd, equil, atks, pg=False, riflessi=0, scalare=0, **e
 def gruppo_base():
     """Nala, Harbek, Dara, Yrsa: i quattro giocatori (ipotesi di lavoro, da confermare)."""
     return [
-        _p("Nala", 90, 20, 4, 6, 6, [(14, (1, 6), 3, 15, 2), (9, (1, 6), 3, 15, 2)],
+        _p("Nala", 90, 20, 4, 6, 4, [(14, (1, 6), 3, 15, 2), (9, (1, 6), 3, 15, 2)],
            pg=True, dex=4, ghiaia=6, mult=4, parte=10, silenzio=True, riflessi=14, scalare=2),
         _p("Harbek", 114, 22, 1, 6, -5, [(13, (1, 8), 5, 20, 2), (8, (1, 8), 5, 20, 2)],
            pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20, riflessi=5, scalare=-3),
         _p("Dara", 102, 20, 4, 6, 4, [(20, (1, 8), 6, 20, 3), (15, (1, 8), 6, 20, 3), (10, (1, 8), 6, 20, 3)],
            pg=True, dex=4, ghiaia=12, mult=4, parte=6, circ=50, riflessi=11, scalare=18),
         _p("Yrsa", 114, 32, 1, 9, -5, [(19, (1, 10), 18, 20, 3), (14, (1, 10), 18, 20, 3), (9, (1, 10), 18, 20, 3)],
-           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5, riflessi=8, scalare=-1),
+           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5, riflessi=8, scalare=1),
     ]
 
 
@@ -416,7 +429,7 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
             if orc_x < fuga[rear]:
                 break
             contatto = True
-            vince = rng.randint(1, 20) + P[rear]["dex"] >= rng.randint(1, 20) + ORC_DEX
+            vince = contesa(rng, P[rear]["dex"], ORC_DEX)
             if rear in held:
                 if vince:
                     held.pop(rear)
@@ -460,7 +473,7 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
             # la pattuglia vive (ipotesi piu' semplice: niente combattimento sulla cengia).
             pat_vive = any(q["vivo"] for q in pat)
             if pat_vive and H is not None and n not in visto and r >= partenze.get(n, r) + INCONTRO_ROUND:
-                visto[n] = not (rng.randint(1, 20) + MS_BONUS.get(n, 0) > rng.randint(1, 20) + WORG_CONTATTO)
+                visto[n] = not contesa(rng, MS_BONUS.get(n, 0), WORG_CONTATTO)
             if pat_vive and visto.get(n):
                 continue
             x = fuga[n]
@@ -612,12 +625,12 @@ def discesa_sola(rng, p, corsa, n=20000):
                 continue
             if orc is not None and orc >= x and not contesa:
                 contesa = True
-                if rng.randint(1, 20) + q["dex"] >= rng.randint(1, 20) + ORC_DEX:
+                if contesa(rng, q["dex"], ORC_DEX):
                     esito = "via"
                     break
                 presa = True
             if presa:
-                if rng.randint(1, 20) + q["dex"] >= rng.randint(1, 20) + ORC_DEX:
+                if contesa(rng, q["dex"], ORC_DEX):
                     esito = "via"
                     break
                 for _ in range(2):

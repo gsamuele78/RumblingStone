@@ -185,7 +185,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | Cosa | Prova | Dove |
 |---|---|---|
 | leggere il vento e il giro della pattuglia | Sopravvivenza **CD 15** | Scena 4, Fase 1 |
-| passare la pattuglia | Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare e Ascoltare dei goblin (+3/+1) e dei worg (+7/+7), che perdono 1 ogni 3 m; serve un riparo; a pari vince il bonus più alto | Scena 4, Fase 1 |
+| passare la pattuglia | Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare e Ascoltare dei goblin (+3/+1) e dei worg (+7/+7), che perdono 1 ogni 3 m; serve un riparo; a pari vince il bonus più alto, a pari bonus si ritira | Scena 4, Fase 1 |
 | afferrarsi al ciglio | Riflessi **CD 15** se si scivola, **CD 20** se spinti o colpiti (⚠️ regola di casa) | Scena 4, Fase 1 |
 | risalire, da appesi | Scalare **CD 15** a round; **CD 5** con una corda, o se un compagno tiene (Forza CD 10, ⚠️) | Scena 4, Fase 1 |
 | resistere alla spinta di un worg | Forza contrapposta, worg +3; i nani +4 | Scena 4, Fase 1 |
@@ -679,6 +679,8 @@ strada sola: una cengia larga **3 m**, due quadretti, che sale verso nord per
 la parete; a **ovest**, a sinistra, il vuoto. Fuori dalla cengia non c'è un
 posto dove andare. In salita ogni quadretto ne costa due `[SRD: Steep Slope]`: chi ha
 velocità 6 m percorre 3 m di strada con un movimento, 6 m con due; in discesa 6 e 12.
+Yrsa, con gli stivali, ha 9 m: 4,5 e 9 in salita, 9 e 18 in discesa. Dara sale come gli altri.<!-- apparato -->
+`[INFERRED — L'Andatura Montana di Dara non toglie il costo doppio della salita?; base: scelta del coordinatore, da confermare a Jfs; ignora il terreno difficile in montagna (ARC08-02), e la pendenza (SRD, Steep Slope) non è terreno difficile]`<!-- /apparato -->
 Fin qui si è **al passo**. **Di corsa** è chi fa più di due movimenti: dove ogni quadretto
 ne costa due non si corre e non si carica `[SRD: Run, Charge]`, quindi in salita no, in
 discesa e sul ponte sì.<!-- apparato -->
@@ -697,7 +699,7 @@ Prima di precipitare c'è un tiro per prendersi al bordo.
 Chi riesce resta appeso: non attacca, e perde la Destrezza alla CA (⚠️).
 
 **Tenere un compagno.** Uno tiene e un altro lo può aiutare: Aiutare un altro, 10 o più,
-dà +2 alla prova `[SRD: Aid Another]`. Tenere non costa un'azione. Se la Forza CD 10 fallisce non
+dà +2 alla prova `[SRD: Aid Another]`, **+4** se ad aiutare è Yrsa (la sua scheda, «Aiutare gli Alleati»). Tenere non costa un'azione. Se la Forza CD 10 fallisce non
 molla nessuno e non cade nessuno: quel round la CD resta 15, e si ritenta il round dopo.<!-- apparato -->
 `[INFERRED — Chi tiene e fallisce ritenta il round dopo, senza lasciare la presa, uno tiene e uno solo aiuta, e tenere non costa un'azione?; base: scelta del coordinatore, da confermare a Jfs; SRD, Climb e Aid Another; il testo dava solo la CD]`<!-- /apparato -->
 
@@ -744,9 +746,10 @@ Il primo a vederli, se li vede:
 Al secondo incrocio il box vale con una parola cambiata: i lupi **risalgono** la
 cengia, e arrivano da sotto.
 
-**La finestra.** Con Sopravvivenza **CD 15** Dara (+17) legge il vento, le orme e il
+**La finestra.** Con Sopravvivenza **CD 15** Dara (+19 all'aperto) legge il vento, le orme e il
 giro: il DM dice in che gomito è la pattuglia, da che parte va, e quale riparo c'è
-prima dell'incrocio. Il gruppo sceglie dove aspettarla. Senza, la vede quando
+prima dell'incrocio. Se Dara non c'è può tirare chiunque, anche senza gradi: Harbek +6, Yrsa e
+Ragnhild +1, Borin e Nala +0. Il gruppo sceglie dove aspettarla. Se la prova non riesce, la vede quando
 spunta dal gomito sopra, a circa 18 m: due round.<!-- apparato -->
 `[INFERRED — Senza la prova di Dara il gruppo ha due round per nascondersi?; base: due gomiti di seguito stanno a circa 18 m di strada, e i worg scendono a 9 m a round]`<!-- /apparato -->
 
@@ -1262,7 +1265,7 @@ a Yrsa 5. Lì vincere è quasi impossibile; sganciarsi si può, in tre passi:
    tiene gli orchi, e finché sta in piedi chi è più in basso passa senza tirare.
 
 **Scendere di corsa.** Chi vuole, al posto della Destrezza tira **Equilibrio CD
-10** (Borin, Harbek e Yrsa −5, Ragnhild +2, Dara +4, Nala +6). Se riesce è via. Se
+10** (Borin, Harbek e Yrsa −5, Ragnhild +2, Dara e Nala +4). Se riesce è via. Se
 fallisce di poco inciampa, ed è preso. Se fallisce **di 5 o più** scivola oltre il
 ciglio. Chi corre anche sul foglio 2 fa partire i massi, se sono ancora su (Riflessi CD 15),
 e chi corre sul ponte del foglio 3 lì tira di nuovo, CD 12; al passo non si tira. In
@@ -1301,7 +1304,7 @@ che sono sei.
 <!-- apparato -->
 `[INFERRED — In fuga dal torrione la raffica del foglio 4 non si tira?; base: la prova di discesa è una sola (qui sotto), e in 12 m a round il foglio 4 si passa in cinque round, una o due raffiche]`
 Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
-Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala Des +4, più 2 di sinergia da Acrobazia (5 gradi); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
+Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala +4 dalla sua scheda (`ARC08-02`); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
 Terreno e presa: regole dei quattro fogli, approvate dal DM il 25/12 (sentiero 54 + 60 + 51 + 55 m, 15 m di salita a foglio). Riflessi dalle schede di `ARC08-01`. Scalare: Borin e Dara da A.6; gli altri For meno la penalità d'armatura (Harbek +3 −6, Yrsa +7 −6, Nala +2, Ragnhild −1). La presa al bordo è una regola di casa, ⚠️ non SRD: per l'SRD (*Climb*) riafferrarsi cadendo è CD della parete +20.
 Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo nelle regole della casa): una caduta non è un attacco, e qui non si applica. Se il DM la estende alle cadute: con 20d6 i 50 danni si superano quasi sempre (99,6 su cento) e si muore nel 5% delle cadute per Borin, Dara, Harbek e Yrsa, nel 35% per Nala; con 15d6 nel 3% e nel 23%.
 Orco: Des 13, For 18; velocità 6 m (SRD: umanoide medio da 9 m, 6 m in armatura media).
@@ -2346,7 +2349,7 @@ giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per gra
 | **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
-| **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +10 (+2 contro incantesimi) | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Diplomazia **+17**, Intimidire **+17**, Ascoltare **+16** e Osservare **+16** (nella scheda PF1e sono un'abilità sola), Cavalcare +16, Furtività −5 | Comune, Nanico |
+| **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +10 (+2 contro incantesimi) | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Diplomazia **+17**, Intimidire **+17**, Ascoltare **+16** e Osservare **+16** (nella scheda PF1e sono un'abilità sola), Cavalcare +16, Scalare +1, Equilibrio −5, Furtività −5 | Comune, Nanico |
 
 Le righe di Ragnhild e Yrsa hanno una fonte sola, `ARC08-02` §3;
 Nascondersi, Muoversi Silenziosamente e Furtività sono il conto della Scena

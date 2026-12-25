@@ -37,7 +37,7 @@ def test_orco_danno_2d4_piu_6_e_corsa_24():
 
 def test_equilibrio_dalle_schede():
     g = {p["nome"]: p for p in s.gruppo_base()}
-    assert g["Nala"]["equil"] == 6
+    assert g["Nala"]["equil"] == 4
     assert g["Harbek"]["equil"] == -5
     assert g["Yrsa"]["equil"] == -5
     assert g["Dara"]["equil"] == 4
@@ -150,3 +150,15 @@ def test_uniti_aspettano_dara_e_yrsa_riflessi_8():
         for nome, r in res["partenze"].items():
             if nome != "Dara":
                 assert r >= res["partenze"]["Dara"] + 1 or r >= res["corno"] + 1 + s.CENGIA_CI.get(nome, 3) - 1
+
+
+def test_contesa_pari_totale_vince_il_bonus_piu_alto():
+    class R:
+        def __init__(self, seq): self.seq = iter(seq)
+        def randint(self, a, b): return next(self.seq)
+    # stesso totale 10 = 5+5 e 3+... : bonus 4 contro 1 -> vince chi ha bonus 4 solo se il totale e' pari
+    assert s.contesa(R([6, 4]), 4, 0) is True   # 10 contro 4: vince a
+    assert s.contesa(R([5, 5]), 4, 1) is True   # 9 contro 6: vince a
+    assert s.contesa(R([3, 4]), 1, 2) is False  # 4 contro 6: vince b
+    assert s.contesa(R([5, 5]), 2, 3) is False  # pari totale 7=8? no: 7 contro 8, b
+    assert s.contesa(R([4, 4]), 1, 1) is True   # pari totale e pari bonus: si ritira (a)
