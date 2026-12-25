@@ -73,7 +73,7 @@ prendono quelli di chi non è in gioco.
 
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa.
 Yrsa la muove un giocatore. Harbek, Dara e Nala stanno al loro posto, ognuno
-mosso dal suo giocatore. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
+mosso dal suo giocatore. All'alba Nala è sul bastione G1, accanto al cancello: il suo settore resta la Torre Est. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
 muoverla; altrimenti lo tiene un capitano del re. Yrsa è già al Cancello: dove la
 tabella la indica come riserva, non vale.
 
