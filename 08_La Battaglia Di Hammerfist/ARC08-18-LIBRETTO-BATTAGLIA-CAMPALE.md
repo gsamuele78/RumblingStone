@@ -627,8 +627,9 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
 portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
-la ranger Dara **+20** (+24 contro gli orchi, uno dei suoi nemici prescelti, +22 con *grazia del gatto*, +26
-con tutti e due), il guerriero Borin **+21**, la maga Ragnhild **+5**.
+la ranger Dara **+20** (contro i suoi nemici prescelti **+24** agli orchi e
+**+22** ai giganti; con *grazia del gatto* +2 a ognuno di questi numeri),
+il guerriero Borin **+21**, la maga Ragnhild **+5**.
 
 Il +1 dei nani contro orchi e goblinoidi vale nei combattimenti sulla mappa. Nel
 gesto Combattere non si aggiunge.
