@@ -13,11 +13,11 @@ ca-dettaglio: touch 11, flat-footed 18 (+5 cotta di maglia perfetta, +3 scudo pe
 pf: 32
 pf-dado: 5d8+10
 ts: Temp +7, Rifl +3, Vol +1
-attributi: For 13 Des 13 Cos 14 Int 10 Sag 9 Car 8
+attributi: For 14 Des 13 Cos 14 Int 10 Sag 9 Car 8
 velocita: 6 m
 iniziativa: +1
 attacchi:
-  - Mischia spada lunga perfetta +8 (1d8+1/19-20)
+  - Mischia spada lunga perfetta +9 (1d8+2/19-20)
 voci:
   - Talenti: Allerta, Arma Focalizzata (spada lunga)
   - Equipaggiamento da combattimento: pozione di cura ferite moderate
@@ -25,16 +25,16 @@ voci:
 ```
 
 
-> [GENERATO] `attributi` riportati dalla scheda `hobgoblin-regular-warrior3-cr2` (stessa razza, stessi punteggi: il guerriero non cambia caratteristiche con i livelli).
+> [GENERATO] `attributi` riportati dalla scheda `hobgoblin-regular-warrior3-cr2`, con For 13 → 14 per l'aumento del 4° DV (la regola di avanzamento dei mostri: +1 a una caratteristica ogni 4 DV; le schede Warrior 4 e 6 del repo hanno For 14). Gli altri punteggi restano quelli della W3.
 
-Medium humanoid (goblinoid), Warrior 5, LE. **hp 32** (5d8+10, media 32,5 arrotondata per difetto); **AC 19**, touch 11, flat-footed 18. Init +1; Vel 6 m. TS Temp +7, Rifl +3, Vol +1. BAB +5; Lotta +6.
-**Mischia** spada lunga perfetta +8 (1d8+1/19-20). **Distanza** arco lungo composito (+1) +6 (1d8+1/x3). Scurovisione 18 m. Talenti: Allerta, Arma Focalizzata (spada lunga). Linguaggi: Comune, Goblin.
+Medium humanoid (goblinoid), Warrior 5, LE. **hp 32** (5d8+10, media 32,5 arrotondata per difetto); **AC 19**, touch 11, flat-footed 18. Init +1; Vel 6 m. TS Temp +7, Rifl +3, Vol +1. BAB +5; Lotta +7.
+**Mischia** spada lunga perfetta +9 (1d8+2/19-20). **Distanza** arco lungo composito (+1) +6 (1d8+1/x3). Scurovisione 18 m. Talenti: Allerta, Arma Focalizzata (spada lunga). Linguaggi: Comune, Goblin.
 
 **Conto (legale, SRD 3.5):**
 - Classe Warrior NPC, d8, BAB pieno: 5 livelli danno BAB +5, Tempra +4 (2 + 5/2), Riflessi +1 (5/3), Volontà +1 (5/3). Sono le righe della tabella SRD `npcClasses/warrior`.
-- Modificatori: Cos +2 → Tempra +6; Des +1 → Riflessi +2; Sag −1 → Volontà +0. Mantello della resistenza +1 su tutti e tre → Temp +7, Rifl +3, Vol +1. Le stesse tre cifre che la scheda W3 ottiene con lo stesso mantello, a un livello in meno.
+- Modificatori: Cos +2 → Tempra +6; Des +1 → Riflessi +2; Sag −1 → Volontà +0. Mantello della resistenza +1 su tutti e tre → Temp +7, Rifl +3, Vol +1. Il confronto con la W3 (Temp +6, Rifl +3, Vol +1): la Tempra sale a +7 perché è buona (2 + DV/2: da 3 a 5 DV passa da +1 a +2); Riflessi e Volontà restano +3 e +1, perché 3/3 e 5/3 danno lo stesso 1.
 - Pf: 5d8 + 10 (Cos +2 per livello). Media per dado: 4,5 × 5 = 22,5, più 10 = 32,5, arrotondato per difetto come nelle schede SRD (il Hobgoblin 1° da 1d8+2 ha 6 pf).
-- Attacco: BAB +5, For +1, Arma Focalizzata +1, spada perfetta +1 = +8. Danno: 1d8 + For +1. Un solo attacco: BAB +5 dà un attacco (SRD, Attacco Base).
+- Attacco: BAB +5, For +2, Arma Focalizzata +1, spada perfetta +1 = +9. Danno: 1d8 + For +2. Lotta: BAB +5 + For +2 = +7. L'arco resta +6 (1d8+1/x3): il composito (+1 For) non aggiunge più del suo +1, e il tiro usa la Des. Un solo attacco: BAB +5 dà un attacco (SRD, Attacco Base).
 - Talenti: 1 + ⌊DV/3⌋ = 2 a 5 DV, come la scheda W3. Nessun talento nuovo a questo livello. `[INFERRED — regola MM dei talenti dei mostri, non verificata sul testo; base: scheda W3 (2) e W6 (3) del repo]`.
 - CA: invariata, 19. Il guerriero non porta armatura migliore: la cotta perfetta e lo scudo sono gli stessi.
 - Ricchezza: lo stesso corredo della scheda W3, più nulla. `[INFERRED — valore a livello effettivo 6 da confermare sulla tabella di ricchezza del DMG; non ricostruita qui]`.

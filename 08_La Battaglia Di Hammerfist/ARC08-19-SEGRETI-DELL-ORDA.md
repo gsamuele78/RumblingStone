@@ -59,7 +59,7 @@ Come si raccontano, la prima volta:
 È la versione più dura, la stessa di `avanguardia.py`. La ferocia è quella
 dell'assedio: terrificante, se il DM non dice altro. I reparti hanno i numeri del
 libretto §11 (all'orda terrificante, il grado di partenza dal 2026-12-25: lupi e goblin AU 10,
-DU 20, PFU 10; orchi AU 9, DU 17, PFU 8; hobgoblin AU 13, DU 23, PFU 10).
+DU 20, PFU 10; hobgoblin AU 13, DU 23, PFU 10; i reparti d'orchi non stanno nell'avanguardia).
 
 | Round | Carta | Cosa arriva |
 |---|---|---|
@@ -139,7 +139,7 @@ Osservare +7, Nascondersi +4, Muoversi Silenziosamente +7, Sopravvivenza +2
 velocità 15 m · morso +9 (1d8+4) e **sbilanciare** gratuito (+3) · Allerta,
 Attacco Naturale Migliorato (morso), Robustezza Migliorata (⚠️ non SRD).
 
-La pattuglia intera: EL 8 (tre GS 5; i worg non la alzano di un punto intero).
+La pattuglia intera: EL 9 (tre GS 5 fanno 8,2; i tre worg GS 2 la portano a 9,0).
 
 **Hobgoblin regolare** (×9, la postazione degli scout) · *hobgoblin
 regular*, non SRD · GS 2 · hobgoblin combattente 3°, Medio, LM · Iniz +1 ·
@@ -150,8 +150,8 @@ perfetta, scudo pesante +1), contatto 11, colto alla sprovvista 18 · pf 23
 Focalizzata (spada lunga) · *mantello della resistenza +1*, una pozione di
 *cura ferite moderate* · lingue Comune, Goblin.
 
-Gli scout sono nove più **il sergente** qui sopra: EL 9 circa. Pattuglia e
-scout insieme: EL 10 circa. Con tre pregen gli scout sono sei più il
+Gli scout sono nove più **il sergente** qui sopra: EL 9 circa (9,4). Pattuglia e
+scout insieme: EL 11 circa (11,2). Con tre pregen gli scout sono sei più il
 sergente.
 
 ### Il tracciatore dell'avanguardia
