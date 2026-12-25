@@ -150,7 +150,8 @@ def _uniforma_rampe(base: dict, rampe: list, row_nums: list, diretto) -> None:
                 base[row_nums[r]][c] = scelto
 
 
-def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str = "mappa", foglio: float = 0.0) -> str:
+def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str = "mappa", foglio: float = 0.0,
+                  registro: "dict | None" = None) -> str:
     """`stampa`: il modo di stampa di render_map_svg (LARGHEZZA_STAMPA_PT), con
     `parte` "mappa" o "legenda" (luoghi, zone, percorsi e legenda)."""
     if not R.stile_nuovo(grid):
@@ -214,7 +215,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                    if e_ and (simboli.get(e_) or {}).get("mode") == "unit"}
     sigle = R._sigle_mappa(ann, unita_celle)
     # «@stampa-pulita» con le fazioni: i nostri e il nemico col nome si leggono anche in stampa
-    sigle_celle = sigle if not stampa or (ann.get("stampa_pulita") and ann["fazioni"]) else {}
+    mobile = not stampa or bool(ann.get("stampa_pulita"))     # sigle nei segnalini, numeri di fianco
+    sigle_celle = sigle if mobile else {}
     capi = R._creature(rows, ann, sigle)
     sotto_il_capo = {cella_: rows[coord[1]][coord[0]] for coord, lato_ in capi.items()
                      for cella_ in R._ingombro(coord, lato_) - {coord}}
@@ -705,8 +707,10 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                     pedina = R._disegno_pedina(
                         e, cx + grande[1], cy + grande[2], nominato, sigle_celle.get((c, rn), ""),
                         ruoli.get((c, r), ""), grande[0], scuro=pulita and e == "⚫")
-                    if pulita and nominato:      # il nome resta sopra il corpo minimo di stampa
-                        pedina = pedina.replace('font-size="10"', 'font-size="11"')
+                    if stampa and ann.get("stampa_pulita") and nominato:    # nomi e sigle leggibili in stampa
+                        pedina = (pedina.replace('font-size="10"', 'font-size="11"')
+                                  .replace(f'font-size="{R._n(CELL * 0.46)}"',
+                                           f'font-size="{R._n(max(CELL * 0.46, cz * 0.96))}" textLength="{R._n(CELL * 0.8)}" lengthAdjust="spacingAndGlyphs"'))
                     (sopra if nominato else o).append(pedina)
             elif sp and sp.get("prop"):
                 var = R.VARIANTS.get(sp["prop"], [sp["prop"]])
@@ -789,16 +793,40 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
           f'stroke="{C["marker_t"]}" stroke-width="1.4"/>')
         w(_testo(bx, by + (cz * 0.36 if stampa else 3.6), m["n"], cz if stampa else 10, "middle",
                  C["marker_t"], "bold"))
-        if not stampa:
+        if mobile:
             pezzo = "".join(o[inizio:])
             del o[inizio:]
+            rb = cz * 0.68 + 0.5 if stampa else 9
             scritte.append(R._scritta_mobile("richiamo", str(m["n"]), pezzo,
-                                             R.Box(bx - 9, by - 9, bx + 9, by + 9),
+                                             R.Box(bx - rb, by - rb, bx + rb, by + rb),
                                              R.Box(cx - CELL / 2, cy - CELL / 2, cx + CELL / 2, cy + CELL / 2)))
+    if stampa and ann.get("stampa_pulita") and ann.get("soffio"):
+        # il cono: contorno spesso delle sue caselle e il conto scritto accanto
+        dentro = {(c, rn) for a, b in ann["soffio"]["aree"]
+                  for rn in range(min(a[1], b[1]), max(a[1], b[1]) + 1)
+                  for c in range(min(a[0], b[0]), max(a[0], b[0]) + 1)}
+        lati = []
+        for c, rn in sorted(dentro):
+            x, y = ox + c * CELL, oy + row_nums.index(rn) * CELL
+            for vicino, tratto in (((c - 1, rn), f"M{_n(x)} {_n(y)}v{CELL}"), ((c + 1, rn), f"M{_n(x + CELL)} {_n(y)}v{CELL}"),
+                                   ((c, rn - 1), f"M{_n(x)} {_n(y)}h{CELL}"), ((c, rn + 1), f"M{_n(x)} {_n(y + CELL)}h{CELL}")):
+                if vicino not in dentro:
+                    lati.append(tratto)
+        w(f'<path class="cono-contorno" d="{"".join(lati)}" fill="none" stroke="#1f3d0c" stroke-width="5" stroke-linecap="square"/>')
+        testo = f"Cono: {len(dentro)} quadretti"
+        x = ox + min(c for c, _ in dentro) * CELL - R._largo(testo, cz) - 1.5 * cz
+        y = oy + (row_nums.index(min(rn for _, rn in dentro)) - 0.6) * CELL
+        w(f'<rect x="{_n(x)}" y="{_n(y - 0.85 * cz)}" width="{_n(R._largo(testo, cz) + cz)}" height="{_n(1.5 * cz)}" '
+          f'rx="4" fill="#1f3d0c"/>')
+        w(_testo(x + cz / 2, y + 0.3 * cz, testo, cz, "start", "#fdf6e0", "bold"))
     da_scansare: list = []
-    if not stampa:
+    if mobile:
+        if stampa:      # un numero non copre nemmeno una scritta
+            ostacoli_scritti = [R.Ostacolo("simbolo", b) for b in R._box_testi("\n".join(o))]
+        else:
+            ostacoli_scritti = []
         ostacoli = R._ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo, sigle_celle,
-                                                assorbite, ox, oy)
+                                                assorbite, ox, oy) + ostacoli_scritti
         for k in cammini:
             ostacoli += R._ostacoli_camminamento(k, ox, oy)
         frecce = []
@@ -810,6 +838,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                 frecce.append(((x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)) if rampa["sale"] in "EO"
                               else (((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)))
         pose = R.posa(scritte, ostacoli, frecce, R.Box(ox, oy, ox + gw, oy + gh))
+        if registro is not None:
+            registro.update(etichette=scritte, pose=pose, ostacoli=list(ostacoli))
         o.extend(R._emetti_scritte(scritte, pose))
         da_scansare = [o_.box for o_ in ostacoli] + [p_.box for p_ in pose]
     w("</g>")

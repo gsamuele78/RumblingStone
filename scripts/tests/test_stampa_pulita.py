@@ -7,8 +7,11 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import render_map_svg as R  # noqa: E402
+from render_map_pianta import render_pianta  # noqa: E402
 
 RIGHE = ["🟩" * 20] * 3 + ["🟩" + "🔴" * 8 + "🟩" * 11] * 2 + ["🟩" * 20] * 3
 
@@ -62,3 +65,22 @@ def test_nessuna_voce_di_legenda_ne_copre_un_altra():
     assert len(colonne) >= 2
     for ys in colonne.values():
         assert all(b - a >= 11 for a, b in zip(sorted(ys), sorted(ys)[1:]))
+
+
+def _sovrapposti(a, b, tocco=6.0):
+    dx = min(a.x1, b.x1) - max(a.x0, b.x0)
+    dy = min(a.y1, b.y1) - max(a.y0, b.y0)
+    return dx > 0 and dy > 0 and dx * dy > tocco
+
+
+@pytest.mark.parametrize("disegna", [R.render_svg, render_pianta])
+def test_sulla_mappa_nessun_numero_copre_un_segnalino_o_un_altro_numero(disegna):
+    """I richiami stanno proprio sulle caselle delle pedine: devono spostarsi di lato."""
+    marche = [f"@mark {n} ; {chr(65 + n)}04 ; pezzo {n}" for n in range(1, 9)]
+    registro: dict = {}
+    disegna(_griglia("@stampa-pulita", *marche), "prova.md", stampa=True, parte="mappa", registro=registro)
+    pose = [p.box for p in registro["pose"]]
+    ostacoli = [o.box for o in registro["ostacoli"]]
+    assert len(pose) >= len(marche) and len(ostacoli) >= 16     # c'è qualcosa da coprire
+    assert not [(p, o) for p in pose for o in ostacoli if _sovrapposti(p, o)]
+    assert not [(a, b) for i, a in enumerate(pose) for b in pose[i + 1:] if _sovrapposti(a, b)]

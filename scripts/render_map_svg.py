@@ -1139,6 +1139,11 @@ def parse_annotations(raw_lines: list[str]) -> dict:
                     {"a": ends[0], "b": ends[-1], "testo": parts[1] if len(parts) > 1 else ""})
         elif kind == "fuori-scala":
             ann["fuori_scala"] = True
+        elif kind == "ingrandisci" and len(parts) >= 2:
+            # «@ingrandisci AD38 AF39 ; 2»: con «@stampa-pulita», quei segni escono più grandi
+            for p_ in parts[0].split():
+                if c_ := coord_to_cell(p_):
+                    ann.setdefault("ingrandite", {})[c_] = float(parts[1].replace(",", "."))
         elif kind == "stampa-pulita":      # opzione di stampa: scritte che si evitano, indicazioni su due colonne
             ann["stampa_pulita"] = True
         elif kind == "fazioni":            # oro i nostri; il nemico nominato resta nero e rosso
@@ -2988,7 +2993,7 @@ def _quota_volo_stampa(cx: float, y: float, quota: str, corpo: float) -> str:
 
 
 def _disegno_volante(x: float, y: float, lato: int, sigla: str, quota: str, capo: bool,
-                     corpo_stampa: float = 0) -> str:
+                     corpo_stampa: float = 0, targa_alta: bool = False) -> str:
     misura = lato * CELL
     cx, cy, r = x + misura / 2, y + misura / 2 - 5, misura * 0.25
     scritta = f"in volo · {quota}" if quota else "in volo"
@@ -3006,7 +3011,7 @@ def _disegno_volante(x: float, y: float, lato: int, sigla: str, quota: str, capo
             + rombo(r - 3, 'fill="none" stroke="#f4ead0" stroke-width="1.3"')
             + (f'<text x="{_n(cx)}" y="{_n(cy + r * 0.34)}" font-size="{_n(r * 0.92)}" font-weight="bold" '
                f'text-anchor="middle" fill="#fdf6e0">{_esc(sigla)}</text>' if sigla else "")
-            + (_quota_volo_stampa(cx, y + misura - corpo_stampa * 0.3, quota, corpo_stampa) if corpo_stampa else
+            + (_quota_volo_stampa(cx, y + misura - corpo_stampa * (-0.6 if targa_alta else 0.3), quota, corpo_stampa) if corpo_stampa else
                _targa_quota(scritta, cx, y + misura - 9.5, largo, 13, 10, 0.8) if quota else
                f'<rect x="{_n(cx - largo / 2)}" y="{_n(y + misura - 16)}" width="{_n(largo)}" height="13" rx="3" '
                f'fill="{PAPER}" stroke="#1a140a" stroke-width="0.6"/>'
@@ -3157,7 +3162,8 @@ def _disegno_creatura(emoji: str, coord: tuple, ann: dict, x: float, y: float, l
         sopra = any(m.get("targa_sopra") for m in ann["marks"] if m["coord"] == coord)
         return _disegno_generale(x, y, lato, generale, corpo_stampa, sopra, ann.get("scala"))
     if coord in ann["volo"]:
-        return _disegno_volante(x, y, lato, sigla, ann["volo"][coord], capo, corpo_stampa)
+        return _disegno_volante(x, y, lato, sigla, ann["volo"][coord], capo, corpo_stampa,
+                                bool(corpo_stampa and ann.get("stampa_pulita")))
     if _alleata(emoji, coord, ann):
         return _disegno_alleato_grande(x, y, lato, sigla)
     return _disegno_capo(x, y, lato, sigla, capo=capo, tipo=tipo)
@@ -3929,7 +3935,7 @@ def _salti(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
     return esito
 
 
-def _trappola(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
+def _trappola(ann: dict, row_nums: list, ox: float, oy: float, corpo_scritta: float = 16) -> list[str]:
     """I pezzi di un congegno sul terreno: impronte d'arrivo, partenze vuote e baliste puntate."""
     esito = []
     centro = lambda c: (ox + (c[0] + 0.5) * CELL, oy + (c[1] - row_nums[0] + 0.5) * CELL)
@@ -3979,9 +3985,10 @@ def _trappola(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
                      f'{paletti}{nome(z["testo"], x + w / 2, y + 12)}</g>')
     for z in ann["scritte"]:
         x, y = centro(z["coord"])
-        largo = _largo(z["testo"], 16) + 16
-        esito.append(f'<g class="scritta"><rect x="{_n(x - largo / 2)}" y="{_n(y - 12)}" width="{_n(largo)}" height="24" rx="4" '
-                     f'fill="#1a140a"/><text x="{_n(x)}" y="{_n(y + 6)}" font-size="16" font-weight="bold" '
+        k = corpo_scritta / 16
+        largo = _largo(z["testo"], corpo_scritta) + 16 * k
+        esito.append(f'<g class="scritta"><rect x="{_n(x - largo / 2)}" y="{_n(y - 12 * k)}" width="{_n(largo)}" height="{_n(24 * k)}" rx="4" '
+                     f'fill="#1a140a"/><text x="{_n(x)}" y="{_n(y + 6 * k)}" font-size="{_n(corpo_scritta)}" font-weight="bold" '
                      f'text-anchor="middle" fill="#f4ead2">{_esc(z["testo"])}</text></g>')
     for z in ann["impronte"]:
         (x0, y0), (x1, y1) = centro(z["a"]), centro(z["b"])
@@ -6922,15 +6929,30 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         out.extend(_schiere_svg(rows, ann, ox, oy, nominate))
         celle_torretta = set().union(set(), *(_area_zona(z, row_nums[0]) for z in ann["torrette"]))
         in_torretta: list = []
+        ingrandite = ann.get("ingrandite", {}) if stampa and ann.get("stampa_pulita") else {}
+        da_ingrandire: list = []      # (inizio, inizio_sigle, centro, fattore) della casella in corso
+
+        def _ingrandisci_la_casella() -> None:
+            while da_ingrandire:
+                da, da_s, gx, gy, f = da_ingrandire.pop()
+                pezzi = out[da:] + sigle_svg[da_s:]
+                del out[da:], sigle_svg[da_s:]
+                if pezzi:      # sopra il resto: un segno grande non finisce sotto il vicino
+                    sigle_svg.append(f'<g class="ingrandito" transform="translate({_n(gx)} {_n(gy)}) scale({_n(f)}) '
+                                     f'translate({_n(-gx)} {_n(-gy)})">{"".join(pezzi)}</g>')
+
         for r, rn in enumerate(row_nums):
             cells = rows[rn]
             for c in range(n_cols):
+                _ingrandisci_la_casella()
                 emoji = cells[c] if c < len(cells) else None
                 if emoji is None or (c, r) in assorbite or sotto_il_capo.get((c, rn)) == emoji:
                     continue
                 spec = SYMBOLS.get(emoji)
                 x, y = ox + c * CELL, oy + r * CELL
                 cx, cy = x + CELL / 2, y + CELL / 2
+                if (c, rn) in ingrandite:
+                    da_ingrandire.append((len(out), len(sigle_svg), cx, cy, ingrandite[(c, rn)]))
                 if emoji in _CON_SEGNO:
                     dx, dy = _rientro(c, r, torri)
                     x, y, cx, cy = x + dx, y + dy, cx + dx, cy + dy
@@ -6948,7 +6970,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                     # la taglia è quella vera anche sul ponte
                     sigle_svg.append(_disegno_creatura(
                         emoji, (c, rn), ann, x, y, capi[(c, rn)], sigle_celle.get((c, rn), ""),
-                        CORPO_STAMPA_PT * u if stampa else 0, _tipo_capo(rows, ann, (c, rn))))
+                        CORPO_STAMPA_PT * u / ingrandite.get((c, rn), 1) if stampa else 0, _tipo_capo(rows, ann, (c, rn))))
                 elif (c, r) in cantatrici:
                     out.append(_disegno_cantatrice(cx, cy, CELL * 0.43))
                 elif spec and spec["mode"] == "unit" and (c, r) in nelle_forze and (c, rn) not in sigle:
@@ -7006,6 +7028,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                             f'<text x="{cx}" y="{cy + 6}" font-size="17" '
                             f'text-anchor="middle">{emoji}</text>'
                         )
+
+        _ingrandisci_la_casella()
 
         # --- coordinates ------------------------------------------------------------
         c_coord = _n(CORPO_STAMPA_PT * u) if stampa else "10"
@@ -7182,8 +7206,9 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         out.extend(soffi)               # trasparente: sotto restano portone e camminamento
         out.extend(_crepe(ann, row_nums, ox, oy))
         out.extend(_strisciate(rows, ann, ox, oy))
-        out.extend(_tratti_di_rotta(ann, ox, oy, row_nums[0]))
-        out.extend(_trappola(ann, row_nums, ox, oy))
+        pulita = stampa and bool(ann.get("stampa_pulita"))
+        out.extend(_tratti_di_rotta(ann, ox, oy, row_nums[0], CORPO_STAMPA_PT * u if pulita else 13))
+        out.extend(_trappola(ann, row_nums, ox, oy, CORPO_STAMPA_PT * u if pulita else 16))
 
         # numbered callouts (badge at cell corner)
         for m in ann["marks"]:
@@ -7198,7 +7223,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             out.append(f'<text x="{_n(bx)}" y="{_n(by + (cm * 0.36 if stampa else 3.4))}" font-size="{_n(cm)}" '
                        f'font-weight="bold" text-anchor="middle" fill="#fff">'
                        f'{_esc(str(m["n"]))}</text>')
-            if not stampa:
+            if not stampa or bool(ann.get("stampa_pulita")):
                 pezzo = "".join(out[inizio:])
                 del out[inizio:]
                 c_, r_ = m["coord"][0], m["coord"][1] - row_min
@@ -7207,8 +7232,9 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 a_ = _rett(c_, r_, 1, 1)
                 ancora = next((_riq_gruppo(g) for g in gruppi if (c_, r_) in g["celle"]),
                               Box(a_.x0 + dx, a_.y0 + dy, a_.x1 + dx, a_.y1 + dy))
+                rb = cm * 0.68 + 0.5 if stampa else 7.5
                 scritte.append(_scritta_mobile("richiamo", str(m["n"]), pezzo,
-                                               Box(bx - 7.5, by - 7.5, bx + 7.5, by + 7.5), ancora))
+                                               Box(bx - rb, by - rb, bx + rb, by + rb), ancora))
                 if m["coord"] in unita_celle and ancora.x1 - ancora.x0 == CELL:
                     scritte[-1].dati["raggio"] = CELL * 0.36
 
@@ -7312,9 +7338,15 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             out.extend(_continuazioni(ann, row_nums, ox, oy))
             out.extend(livelli)
 
-        if not stampa:
+        if not stampa or bool(ann.get("stampa_pulita")):
             ostacoli = _ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo,
                                                   sigle_celle, assorbite, ox, oy)
+            if stampa:      # «@stampa-pulita»: un numero non copre nemmeno una scritta o un nome
+                ostacoli += [Ostacolo("simbolo", b) for b in _box_testi("\n".join(out + sigle_svg))]
+                ostacoli += [Ostacolo("simbolo", Box(float(a_), float(b_), float(a_) + float(c_), float(b_) + float(d_)))
+                             for a_, b_, c_, d_ in re.findall(
+                                 r'<rect class="targa-nome" x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)"',
+                                 "".join(sigle_svg))]
             n_percorsi = len(tratti)
             for rampa in _scale(rows, row_nums, ann)[0]:
                 if rampa["sale"] and not rampa.get("piega"):
