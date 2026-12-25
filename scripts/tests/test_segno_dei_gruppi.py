@@ -7,9 +7,8 @@ casella, su ogni mappa con «@stile simboli».
 """
 
 import sys
+import unittest
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -23,12 +22,10 @@ MASTER = sorted(ROOT.glob("0[0-9]_*/**/*.md"))
 
 
 def _mappe():
-    esito = []
     for f in MASTER:
         for g in R.extract_maps(f.read_text(encoding="utf-8")):
             if R.stile_nuovo(g):
-                esito.append(pytest.param(g, id=f"{f.stem}:{g['title'][:30]}"))
-    return esito
+                yield f"{f.stem}:{g['title'][:30]}", g
 
 
 def _macchia(rows, rm, da):
@@ -60,28 +57,32 @@ def senza_segno(grid):
     return esito
 
 
-@pytest.mark.parametrize("grid", _mappe())
-def test_ogni_schiera_ha_il_suo_segno(grid):
-    assert senza_segno(grid) == []
+class TestSegnoDeiGruppi(unittest.TestCase):
 
+    def test_ogni_schiera_ha_il_suo_segno(self):
+        mappe = list(_mappe())
+        self.assertTrue(mappe, "nessuna mappa con lo stile nuovo")
+        for nome, grid in mappe:
+            with self.subTest(nome):
+                self.assertEqual(senza_segno(grid), [])
 
-def test_la_prova_vede_il_nome_che_non_comincia_dal_ruolo():
-    finta = {"rows": {1: ["🔵"] * 3}, "annotations": ["@mark 1 ; A1 ; Torre Est: 3 balestrieri"]}
-    assert senza_segno(finta) == ["Torre Est: 3 balestrieri"]
-    finta["annotations"] = ["@mark 1 ; A1 ; Balestrieri Torre Est: 3"]
-    assert senza_segno(finta) == []
+    def test_la_prova_vede_il_nome_che_non_comincia_dal_ruolo(self):
+        finta = {"rows": {1: ["🔵"] * 3}, "annotations": ["@mark 1 ; A1 ; Torre Est: 3 balestrieri"]}
+        self.assertEqual(senza_segno(finta), ["Torre Est: 3 balestrieri"])
+        finta["annotations"] = ["@mark 1 ; A1 ; Balestrieri Torre Est: 3"]
+        self.assertEqual(senza_segno(finta), [])
 
+    def test_la_copia_dm_della_3z_e_il_foglio_comune_piu_la_rotta_del_round_4(self):
+        mappe = ROOT / "08_La Battaglia Di Hammerfist" / "Mappe"
 
-def test_la_copia_dm_della_3z_e_il_foglio_comune_piu_la_rotta_del_round_4():
-    mappe = ROOT / "08_La Battaglia Di Hammerfist" / "Mappe"
+        def leggi(nome):
+            testo = (mappe / nome).read_text(encoding="utf-8")
+            return next(g for g in R.extract_maps(testo) if "3Z" in g["title"])
 
-    def leggi(nome):
-        testo = (mappe / nome).read_text(encoding="utf-8")
-        return next(g for g in R.extract_maps(testo) if "3Z" in g["title"])
-
-    comune = leggi("Hammerfist-L3-REVISED-Ultra-Clear.md")
-    dm = leggi("ARC08-MAPPA-3Z-COPIA-DM.md")
-    assert dm["rows"] == comune["rows"]
-    in_piu = [a for a in dm["annotations"] if a not in comune["annotations"]]
-    assert len(in_piu) == 1 and in_piu[0].startswith("@path Round 4")
-    assert not [a for a in comune["annotations"] if a not in dm["annotations"]]
+        comune = leggi("Hammerfist-L3-REVISED-Ultra-Clear.md")
+        dm = leggi("ARC08-MAPPA-3Z-COPIA-DM.md")
+        self.assertEqual(dm["rows"], comune["rows"])
+        in_piu = [a for a in dm["annotations"] if a not in comune["annotations"]]
+        self.assertEqual(len(in_piu), 1)
+        self.assertTrue(in_piu[0].startswith("@path Round 4"))
+        self.assertEqual([a for a in comune["annotations"] if a not in dm["annotations"]], [])
