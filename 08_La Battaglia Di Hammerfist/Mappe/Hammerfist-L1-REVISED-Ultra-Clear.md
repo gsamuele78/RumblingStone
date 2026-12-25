@@ -336,7 +336,7 @@ Round 81-100: Col 24, Row 28 (loop restart)
 ## MAPPA 1A-1 REVISED: IL SENTIERO NASCOSTO - ULTRA CHIARA
 **SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map02_mappa-1a-1-revised-il-sentiero-nascosto-canyon-c.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 30m × 150m (20 colonne × 100 righe, 1,5 m/quadretto)
-**Incontro:** infiltrazione — 3 goblin cavalcatori su 3 worg (pattuglia, goblin GS 5, worg da 6 DV; EL 8)
+**Incontro:** infiltrazione — 3 goblin cavalcatori su 3 worg (pattuglia, goblin GS 5, worg da 6 DV; EL 9)
 **Quando si usa:** Sessione 1, Incontro 1A FASE 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4)
 **Origine griglia:** compilata da JSON (Modalità 3) — coordinate identiche al Lotto-1 storico (K52/L52/L53, rocce 1-7, partenza riga 99)
 
