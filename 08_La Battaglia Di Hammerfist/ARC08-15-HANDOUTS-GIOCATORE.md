@@ -286,6 +286,7 @@ Per le due asce non hai il talento: le righe hanno già −4 alla principale e �
 | Tiro Multiplo (azione standard, entro 9 m, tre frecce con un tiro, −6 sul +21) | +15 | 1d8+7 l'una | ×3 | +20, 1d8+11 l'una | +16, 1d8+7 l'una |
 
 Tiro Rapido entro 9 m e *Grazia del Gatto* hanno le loro righe in tabella: entro 9 m i numeri sono già quelli scritti. Incremento di gittata dell'arco: 49,5 m, −1 per ogni incremento in più. Le due colonne contro hanno già il +1 dei nani (e, contro gli orchi, il Nemico Prescelto): non aggiungerli di nuovo. Goblin, hobgoblin e bugbear sono goblinoidi: il Nemico Prescelto non vale.
+<!-- Nemico Prescelto anche al tiro per colpire: è la versione PF1e (ADR-0118); in 3.5 SRD vale solo su danni e prove. -->
 
 ##### Attacchi speciali
 

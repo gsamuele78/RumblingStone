@@ -24,7 +24,8 @@ nemici davanti a ciascuno, e li affrontano i reparti di quel settore (§2).
 l'orda: si vince e si perde un pezzo alla volta. Alla fine il DM conta le
 brecce, i reparti ancora in piedi, i comandanti cacciati, il Re e la gente che avete protetto, e da quel conto dipende che cosa
 succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Dopo
-il terzo giorno la storia va avanti comunque, e il conto dice in che condizioni. Se
+il terzo giorno la storia va avanti comunque: il conto decide quanti nani
+affronteranno quello che viene, e in che condizioni sarà il Re. Se
 cedono tutti i settori, per quel giorno è finita.
 
 **Che cosa serve al tavolo.** Per ogni giocatore:
@@ -628,8 +629,10 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
 portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
 la ranger Dara **+20** (**+24** contro gli orchi e **+22** contro i giganti,
-suoi nemici prescelti; con *grazia del gatto* +2 a ognuno di questi numeri),
+suoi nemici prescelti; con *grazia del gatto* +2 a ognuno di questi numeri, e un altro +1 a colpire
+i nemici entro 9 metri),
 il guerriero Borin **+21**, la maga Ragnhild **+5**.
+<!-- Dara: il bonus del Nemico Prescelto anche al tiro per colpire è la versione PF1e (ADR-0118); in 3.5 SRD vale solo su danni e prove. Il +1 entro 9 m è Tiro Ravvicinato. -->
 
 Il +1 dei nani contro orchi e goblinoidi vale nei combattimenti sulla mappa. Nel
 gesto Combattere non si aggiunge.
