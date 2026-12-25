@@ -167,7 +167,7 @@ numero stampato nel quadrato del vostro reparto.
    colpisce qualcuno, contro quale cerchio: sinistra o destra. Poi ognuno scrive la sua
    scelta sul foglio, e non si cambia più.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
-   tira un dado rosso della sua coppia, a parte da quello del reparto.
+   tira il dado rosso della coppia una volta in più: un tiro a parte da quello del reparto.
 5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
    briganti sono 18, avete vinto e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un bianco contro il suo

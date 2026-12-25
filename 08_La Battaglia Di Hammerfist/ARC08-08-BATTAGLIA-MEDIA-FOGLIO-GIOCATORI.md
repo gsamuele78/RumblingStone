@@ -237,7 +237,7 @@ capitano non è un cerchio: in battaglia non lo si colpisce, lo si affronta solo
   parlate (passo 2),
   con **uno o due eroi**, di qualunque settore. La sfida è il gesto di quel round; l'ordine
   al suo reparto chi va lo dà lo stesso.
-- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**.
+- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**, chiunque lo sfidi.
 - **Se un eroe finisce fuori combattimento**, in quel round il rosso del suo reparto lo tira
   l'altro eroe del settore, il bianco il suo giocatore. Se nel settore nessuno è in piedi, il
   reparto tira solo il bianco.
@@ -374,7 +374,7 @@ a 0 **punti ferita**, cioè a quanti danni regge, è fuori combattimento fino al
   Chi è accanto al palo, come lo siete alla partenza, può mollarla **una volta** in tutto
   il duello. Solo in quel momento chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a
   terra: chi l'attacca ha **+4**. Nel suo turno si rialza, con un passo e un attacco o un incantesimo.
-- **Il carro** ferma anche la carica. Finché il capitano non si è mosso ci sta dietro, e colpirlo con l'arco è più difficile.
+- **Il carro** ferma anche la carica. Finché il capitano non si è mosso ci sta dietro, e colpirlo con l'arco è più difficile: la sua difesa sale di 4, a **25**.
 
 
 | | Yrsa | Harbek | Dara | Nala |
@@ -399,7 +399,8 @@ Harbek ha 126 punti ferita perché conta il potere divino.
 **Nala** ha ***suggestione***, due volte, entro 9 quadretti: convince il capitano che
 stasera non vale la pena. Se non resiste se ne va, e avete vinto.
 
-Per tutti e tre, se il capitano resiste lo decide un dado del DM. Gli incantesimi del duello sono a
+Per tutti e tre, se il capitano resiste lo decide un dado del DM: per il *colpo infuocato* con 17 o più,
+per la *barriera di lame* con 18 o più, per la *suggestione* con 9 o più. Gli incantesimi del duello sono a
 parte: non consumano quelli della battaglia.
 
 **Un esempio, con Yrsa da sola.** Seguitelo sulla mappa. Yrsa è in colonna 2, riga 5; il
