@@ -101,6 +101,7 @@ python3 scripts/qualita_mappe.py FILE.md            # metriche, rilievi e voto
 python3 scripts/qualita_mappe.py --classifica       # tutto il corpus, dal peggiore
 python3 scripts/qualita_mappe.py FILE.md --strict   # esce 1 se resta un errore
 python3 scripts/qualita_mappe.py --json OUT.json    # per un altro programma
+python3 scripts/qualita_mappe.py --aggiorna-noti    # riscrive l'elenco del controllo della legenda
 ```
 
 Gli **errori** (E) sono fatti: l'intestazione mente, una direttiva punta fuori
@@ -111,7 +112,10 @@ con un motivo di almeno 15 caratteri, come nel collaudo.
 | Codice | Classe | Regola e soglia | Fonte |
 |---|---|---|---|
 | `scala/dichiarata` | E | l'intestazione `N col × M righe` coincide con la griglia disegnata | contratto di fedeltà (SKILL.md, regola 6) |
-| `direttive/fuori-griglia` | E | ogni cella scritta in `@mark`, `@path`, `@zone`, `@taglia`, `@collega`, `@verso` esiste | idem |
+| `direttive/fuori-griglia` | E | ogni cella che il renderer legge da una direttiva, e ogni coordinata scritta nel testo di `@mark` e `@zone`, esiste nella griglia; restano esclusi CD, DV e GS | R-377 |
+| `direttive/senza-pedina` | E | un `@ruolo` ha almeno una pedina nella sua area: il riferimento e il disegno coincidono | R-377 |
+| `legenda/senza-voce` | E | ogni simbolo della griglia e ogni ruolo hanno un nome in legenda | R-377 |
+| `legenda/voce-orfana` | E | ogni voce della `LEGENDA` scritta nel master ha almeno una cella sulla mappa | R-377 |
 | `scala/tattica-non-a-1-5` | A | una mappa tattica è a 1,5 m per quadretto | SKILL.md, regola 2; Flip-Mat |
 | `scala/titolo` | A | le misure in metri del titolo valgono la griglia per la scala, ±15%; un titolo «strategico» vuole `@tipo strategica` | audit 2026-10-21 (1A-3, MAPPA 1) |
 | `dimensioni/oltre-tavolo` | A | una tattica non supera due Flip-Mat Enormous (2.760 quadretti) | Paizo, Flip-Mat Enormous 30 × 46 |
@@ -138,6 +142,12 @@ con un motivo di almeno 15 caratteri, come nel collaudo.
 | `contesto/quota-illeggibile` | E | `@quota` e `@dislivello` hanno un numero in metri o piedi | contratto di fedeltà |
 | `contesto/quota-mancante` | A | una mappa all'aperto, di abitato o strategica dichiara `@quota` e `@dislivello` | DM, 2026-10-22; NSS, controllo verticale |
 | `contesto/quote-discordi` | A | le mappe con lo stesso `@luogo` dichiarano la stessa quota, entro 5 m | DM, 2026-10-22 |
+
+Il controllo della legenda (R-377) blocca le mappe nuove o modificate. Quelle che lo
+fallivano il giorno in cui è entrato stanno in `docs/audit/legenda-mappe-noti.json` e
+danno un avviso finché griglia, direttive e `LEGENDA` non cambiano. Il controllo guarda
+i dati che il renderer legge; non confronta i pixel dell'SVG e non sa se un testo
+descrive bene ciò che sta in una casella.
 
 Il punteggio parte da 100. Ogni errore toglie 12 punti, gli avvisi i pesi
 scritti in testa allo script (da 1 a 6). Pesano anche i rilievi del collaudo:
