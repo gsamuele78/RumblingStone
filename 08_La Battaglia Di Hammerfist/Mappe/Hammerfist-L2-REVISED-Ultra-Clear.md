@@ -559,7 +559,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Re Thorek, al corno del drago:** sale sul cancello, sopra l'androne (BG-BJ 70-72), per tenere i nani ai loro posti; è lì che prende il soffio (MAPPA 2B-CORRETTA). I portatori lo riportano nel cortile interno per la scala ovest della scarpa
 - **Dara:** ancora AD69, +20 m (copre la ritirata)
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
-- **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
+- **Harbek:** BH34 (Guarigione CD 25 a ogni round sul Re a 8 PF; le *cure ferite* non fermano il veleno)
 - **Nala:** BG22, accanto alla statua (dal colpo al Re può provare a spostarla, per aprire il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
 - **Re Thorek:** BH34 (avvelenato, a 8 PF, va portato)
 

@@ -1553,7 +1553,7 @@ assedio, non dell'SRD. Harbek ha un diamante
 da 5.000 mo e Dana ne ha un altro nel tesoro del tempio: si usano a battaglia
 finita. Se il morto è Harbek, lo rianima la Madre Superiora, col suo diamante.
 Il giocatore continua da subito col capitano («Libretto» §9), nello stesso
-settore. Al ritorno il livello in meno si applica se il DM vuole il prezzo
+settore. Quando torna in gioco, il livello in meno si applica se il DM vuole il prezzo
 dell'SRD `[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`.
 
 **Se vanno a rompere la rampa.** È la cosa che un tavolo prova. La rampa è
