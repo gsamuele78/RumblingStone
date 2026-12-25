@@ -361,7 +361,7 @@ prende tacche.
   duello.
 - **Il duello è perso** se l'eroe cade o si ritira. Il comandante resta dov'era,
   il morale non cambia, e dal round dopo lo si può sfidare di nuovo. Per quel
-  round il settore non prende tacche lo stesso. Se la serata è in ritardo, il DM può dirvi che un comandante viene richiamato dai suoi dopo il quinto round di combattimento: vale come un duello perso.
+  round il settore non prende tacche lo stesso.
 
 ### L'eroe ferito
 
