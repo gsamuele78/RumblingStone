@@ -3189,10 +3189,10 @@ round 4, nessun pregen tiene la scala ovest, il suo camminamento o la torretta, 
 nessuna *barriera di lame* o *muro di pietra* lo chiude. I nani ai posti non
 contano: guardano le rampe. Il DM controlla una volta sola, al round 4, contato
 dall'inizio della scena come quelli dell'orda. Allora altri quattro hobgoblin,
-che non sono i minatori della Scena 5, (Appendice A.12: le cifre
+che non sono i minatori della Scena 5 (Appendice A.12: le cifre
 del guastatore, CA 19, 26 pf) scendono coi rampini dal fianco della montagna e
-al round 4 sono sul camminamento ovest. I due soldati di D24 e F24 li tengono
-impegnati fino al round 6. Un pregen che li raggiunge li combatte sulla griglia.
+al round 4 sono sul camminamento ovest. I due soldati del presidio in D24 e F24, che non sono
+pregen, li tengono impegnati fino al round 6. Un pregen che li raggiunge li combatte sulla griglia.
 Se al round 6 nessuno è arrivato, i nani li buttano giù da soli: tira **2d4**
 una volta sola, tanti nani dell'arco ovest cadono, e cadono anche i quattro
 hobgoblin. Questo prezzo si paga in più dell'1d4 a round della via

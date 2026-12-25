@@ -89,6 +89,14 @@ vede il prima e il dopo.
 - **Forme.** `@sale <c1[-c2]> ; N|S|E|O [; da ; a]`, `@porta <casella> ; lato`,
   `@torretta`, `@ponticello`, `@vuoto`, `@fascia <righe> ; quota ; nome`,
   `@livello`, `@soffio`, `@acido`, `@tratto`, `@veste <area> ; dati ; disegno`.
+- **Congegni e scena sul terreno.** `@punta`, `@impronta`, `@partenza`,
+  `@fossa`, `@tronco`, `@legati`, `@scritta`, `@fuori-scala`, `@fazioni`,
+  `@nomi-interi` e `@nome <glifo> ; -`: la forma di ciascuna è nella tabella di
+  `docs/reference/RIFERIMENTO-MAPPE.md` §5.8. Il tema pianta non disegna i pezzi
+  sul terreno.
+- **Due copie.** Se la scena ha un segreto, la mappa del DM porta «copia-del-dm»
+  o «copia-DM» nel nome e quella dei giocatori sta in un file suo:
+  `validate_booklets.py` boccia la copia del DM in un manifest dei giocatori.
 - **Quote** senza «s.l.m.» nel disegno: al margine la quota del terreno, dentro
   le altezze dal terreno.
 - **Controllo.** Con la direttiva `collaudo_mappe.py` avvisa anche

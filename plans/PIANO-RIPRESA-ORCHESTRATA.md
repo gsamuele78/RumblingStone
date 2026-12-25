@@ -1229,13 +1229,16 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 ## 8. Ondata F · Casi in sospeso e disciplina
 
-- [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
+- [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): cieco fatto, chiusa senza unione (MS-0283)
   - Padre: F · Milestone: continuo
   - Resp: Jfs per il cieco, poi `art-director` · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1
   - Chiusura: il cieco è fatto, la PR è riallineata a main e unita o chiusa.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state` risponde closed.
   - Criteri:
     - [x] la #519 è chiusa, unita o no · `test "$(gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state)" = closed`
+  - Stato 2026-12-03: il cieco è fatto e la #519 è chiusa senza unione (MS-0283): è entrato solo il fix dei pesi vietati, ADR-0150 no. Il marcatore del nodo resta com'era finché non passa dal `Visto`.
+  - Stato 2026-12-25 (Drappo di Tarsilia, pipeline ibrida FLUX 3, MS-0617): Jfs ha approvato la v28, che nel ramo di lavoro ha sostituito `il-drappo.png` e la copia web; non è ancora su main. Regole e correzioni per le altre immagini ambientali: [GUIDA-IMMAGINI §8](../docs/how-to/GUIDA-IMMAGINI.md).
+  - Difetti noti della v28 (approvata con questi): 4 teste su 9 fuori scala di oltre il 20% rispetto all'immagine Gemini (la peggiore è il vecchio col libro, +38%); i cavalieri sono circa 6 contro circa 9 di Gemini e stanno in posizioni diverse; il bordo sinistro della barba è netto; un lembo di manica si capisce poco; la donna col velo non ha la fascia bianca; il ragazzo non ha il neo; l'incarnato è meno porcellana. Il master è 864×1536 contro 1536×2752: nel booklet circa 238 dpi effettivi contro i 236 di prima, perché la copia web quasi non cambia.
 
 - [!] **R-051** #424 (ADR-0135, trascrizione locale della serata): decidere se unire
   - Padre: F · Milestone: continuo
@@ -2632,16 +2635,18 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-346** I simboli delle mappe si leggono: chi è chi, quanto è grande e da che parte si sale
   - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
-  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Dei master la accendono per ora le quattro mappe dell'assedio approvate (2A, H3-1, 3Y, 3Z; PR #1109); le altre arrivano dopo il prima e dopo.
+  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Dei master la accendono per ora le quattro mappe dell'assedio approvate (2A, H3-1, 3Y, 3Z; PR #1109) e M7-B del cortile 372, in copia del DM e dei giocatori (MS-0616); le altre arrivano dopo il prima e dopo.
   - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 149 da stampa allineate con il renderer nuovo) e le prove dei criteri.
   - Criteri:
     - [x] a. senza la direttiva il disegno è quello di prima · `python3 -m pytest -q scripts/tests/test_stile_opt_in.py`
     - [x] b. taglie, segni, scale, porte, soffi e scritte · `python3 -m pytest -q scripts/tests/test_simboli_mappe.py`
     - [x] c. segnalino dorato per pregenerati, Re e Madre Dagmar, nota per le Cantatrici · `python3 -m pytest -q scripts/tests/test_segni_eroi.py`
     - [x] f. rosa dei venti, NORD e SUD nel margine e tavole con legenda a parte · `python3 -m pytest -q scripts/tests/test_rosa_venti.py`
+    - [x] g. congegni e scena sul terreno · `python3 -m pytest -q scripts/tests/test_direttive_congegno.py`
     - [ ] d. Jfs approva lo stile e le mappe di ARC-08 lo accendono · `non verificabile: la risposta sta nella chat`
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
   Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
+  Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0

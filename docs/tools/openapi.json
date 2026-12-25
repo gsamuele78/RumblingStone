@@ -17429,7 +17429,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "Etichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza manifesto firmato la copia resta senza.",
+    "summary": "Etichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master o, se non ne dà, dal marcatore «sorgente digitale IPTC: <termine>» nella riga del file in PROVENIENZA.txt, e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza termine la copia resta senza.",
     "tags": [
      "nucleo"
     ],

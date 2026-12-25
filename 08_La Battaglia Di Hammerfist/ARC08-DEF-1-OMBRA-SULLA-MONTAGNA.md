@@ -1581,8 +1581,8 @@ Furiosa (`ARC08-01`).
   silenziosa* il sergente non insegue: resta sul sentiero, F11-G12, e
   aspetta che lei torni a portata. Se lei arriva al tronco, vale il round 3
   della tabella.
-- **La frana** (E5-G6) è dei pregen: chi taglia le corde al round 1 la manda
-  sul sentiero, F7-G12, mentre il sergente ci sale. I sassi colpiscono
+- **La frana** (E5-G6) è dei pregen: chi taglia le corde, al round 1 o più tardi, la manda una volta
+  sola sul sentiero, F7-G12. Il sergente ci sale: se è lì, tira come gli altri. I sassi colpiscono
   chiunque stia in quella striscia, amici compresi: 4d6, e un tiro di Riflessi contro la frana, CD 15, dimezza (MAPPA 1D). I veterani del sergente non ne escono fuori gioco: hanno
   43 pf. Le squadre che scavano sono fuori dalla striscia, e chi taglia sta a
   monte e non rischia. La striscia è sempre la stessa: il DM la indica sulla mappa prima che

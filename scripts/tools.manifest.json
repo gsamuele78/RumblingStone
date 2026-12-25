@@ -610,7 +610,7 @@
       "category": "D-materials",
       "language": "python",
       "invocation": "python3 scripts/provenienza_immagini.py [cartella ...] [--scrivi] [--check] [--json]",
-      "summary": "Etichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza manifesto firmato la copia resta senza.",
+      "summary": "Etichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master o, se non ne dà, dal marcatore «sorgente digitale IPTC: <termine>» nella riga del file in PROVENIENZA.txt, e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza termine la copia resta senza.",
       "use_case": "«Le immagini generate che finiscono nei booklet dicono ancora di essere generate, come i loro master?»",
       "stability": "beta",
       "stdlib_only": false,
