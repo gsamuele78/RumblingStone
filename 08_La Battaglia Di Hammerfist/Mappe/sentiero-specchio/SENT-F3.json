@@ -624,5 +624,28 @@
  ],
  "notes": [
   "Foglio 3 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte."
+ ],
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Salita di Hammerfist, versante del sentiero",
+ "dislivello": "+45 m ; ciglio del foglio, da +30 a +45 m",
+ "tattiche": [
+  "Foglio 3, da +30 a +45 m. Il ponte 3 x 6 m sul canalone, il tratto più scoperto.",
+  "Camminando non si tira niente. Di corsa Equilibrio CD 12; fallita di 5 o più si scivola (presa CD 15).",
+  "Caduta dal ponte 12d6 (36 m). Sul resto del foglio 33 m 11d6, 39 m 13d6, 42 m 14d6."
+ ],
+ "evoluzione": [
+  {
+   "stato": "ponte di corsa",
+   "trigger": "chi corre sul ponte",
+   "griglia": "ponte L12-M15",
+   "effetto": "Equilibrio CD 12; fallita di 5 o più scivola"
+  },
+  {
+   "stato": "caduta dal ponte",
+   "trigger": "scivolata non presa",
+   "griglia": "canalone",
+   "effetto": "12d6, il canalone arriva al fondo"
+  }
  ]
 }

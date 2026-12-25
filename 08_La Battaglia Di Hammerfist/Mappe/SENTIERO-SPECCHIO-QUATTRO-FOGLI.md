@@ -48,6 +48,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
+@tipo tattica esterno
+@luogo Salita di Hammerfist, versante del sentiero
+@dislivello +15 m ; ciglio del foglio, da +0 a +15 m
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -59,17 +62,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- Foglio 1, da +0 a +15 m. La pattuglia di tre goblin su worg scende e risale su questo foglio.
+- Vie di fuga, salendo: S1 (riga 21), N1 (riga 16), F1 (colonna O, riga 10), A1 (colonna F, riga 6). F1 copre tutti e quattro senza Nascondersi.
+- Caduta: 3 m 1d6, 6 m 2d6, 12 m 4d6. Chi è scoperto passa all allarme e alla spinta del worg.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | Foglio 1 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte. | [effetto] |
+| pattuglia in vista | fiuto entro 9 m o gruppo visto | invariata | allarme: i goblin sbarrano la cengia e tirano con l arco |
+| spinta del worg | worg adiacente | A1 o F1 | Forza contrapposta, +3; esce chi è sul quadretto esterno |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 
@@ -116,6 +119,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
+@tipo tattica esterno
+@luogo Salita di Hammerfist, versante del sentiero
+@dislivello +30 m ; ciglio del foglio, da +15 a +30 m
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -127,17 +133,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- Foglio 2, da +15 a +30 m. Caduta massi sul tratto F14-H17, dove il gomito sporge sul vuoto.
+- Vie di fuga: prima dei massi N2 (riga 19); dopo F2 (colonna O, riga 13), S2 (colonna O, riga 7), A2 (colonna F, riga 4).
+- Sul tratto: Riflessi CD 15, fallita 3d6 e spinta oltre il ciglio (presa CD 20). Caduta: 18 m 6d6, 21 m 7d6, 30 m 10d6.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | Foglio 2 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte. | [effetto] |
+| caduta massi | corsa, rumore forte o worg che passano | F14-H17 sul tratto | Riflessi CD 15 per scansarsi; fallita 3d6 e spinta |
+| pattuglia distratta | fragore dei massi | invariata | +5 a Muoversi Silenziosamente per un round |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 
@@ -184,6 +190,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
+@tipo tattica esterno
+@luogo Salita di Hammerfist, versante del sentiero
+@dislivello +45 m ; ciglio del foglio, da +30 a +45 m
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -195,17 +204,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- Foglio 3, da +30 a +45 m. Il ponte 3 x 6 m sul canalone, il tratto più scoperto.
+- Camminando non si tira niente. Di corsa Equilibrio CD 12; fallita di 5 o più si scivola (presa CD 15).
+- Caduta dal ponte 12d6 (36 m). Sul resto del foglio 33 m 11d6, 39 m 13d6, 42 m 14d6.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | Foglio 3 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte. | [effetto] |
+| ponte di corsa | chi corre sul ponte | ponte L12-M15 | Equilibrio CD 12; fallita di 5 o più scivola |
+| caduta dal ponte | scivolata non presa | canalone | 12d6, il canalone arriva al fondo |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 
@@ -252,6 +261,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
+@tipo tattica esterno
+@luogo Salita di Hammerfist, versante del sentiero
+@dislivello +60 m ; ciglio del foglio, da +45 a +60 m
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -263,16 +275,16 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- Foglio 4, da +45 a +60 m. Il vento da nord, con raffiche di Forza 15.
+- Una raffica ogni 1d4+1 round. Fallita di 5 o più: il vento sposta di 1,5 m verso sud.
+- Caduta: 48 m 16d6, 54 m 18d6, 60 m 20d6. Il torrione è in cima.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | Foglio 4 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte. | [effetto] |
+| raffica | 1d4+1 round dalla precedente | ciglio del foglio | Forza CD 15; fallita di 5 o più spinti, presa CD 20 |
+| pattuglia in vista | fiuto entro 4,5 m o 18 m | invariata | allarme e corno del capo al primo turno libero |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.

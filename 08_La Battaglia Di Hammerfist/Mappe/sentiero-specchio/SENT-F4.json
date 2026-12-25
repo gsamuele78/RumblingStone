@@ -668,5 +668,28 @@
  ],
  "notes": [
   "Foglio 4 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte."
+ ],
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Salita di Hammerfist, versante del sentiero",
+ "dislivello": "+60 m ; ciglio del foglio, da +45 a +60 m",
+ "tattiche": [
+  "Foglio 4, da +45 a +60 m. Il vento da nord, con raffiche di Forza 15.",
+  "Una raffica ogni 1d4+1 round. Fallita di 5 o più: il vento sposta di 1,5 m verso sud.",
+  "Caduta: 48 m 16d6, 54 m 18d6, 60 m 20d6. Il torrione è in cima."
+ ],
+ "evoluzione": [
+  {
+   "stato": "raffica",
+   "trigger": "1d4+1 round dalla precedente",
+   "griglia": "ciglio del foglio",
+   "effetto": "Forza CD 15; fallita di 5 o più spinti, presa CD 20"
+  },
+  {
+   "stato": "pattuglia in vista",
+   "trigger": "fiuto entro 4,5 m o 18 m",
+   "griglia": "invariata",
+   "effetto": "allarme e corno del capo al primo turno libero"
+  }
  ]
 }

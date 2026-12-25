@@ -654,5 +654,28 @@
  ],
  "notes": [
   "Foglio 1 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte."
+ ],
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Salita di Hammerfist, versante del sentiero",
+ "dislivello": "+15 m ; ciglio del foglio, da +0 a +15 m",
+ "tattiche": [
+  "Foglio 1, da +0 a +15 m. La pattuglia di tre goblin su worg scende e risale su questo foglio.",
+  "Vie di fuga, salendo: S1 (riga 21), N1 (riga 16), F1 (colonna O, riga 10), A1 (colonna F, riga 6). F1 copre tutti e quattro senza Nascondersi.",
+  "Caduta: 3 m 1d6, 6 m 2d6, 12 m 4d6. Chi è scoperto passa all allarme e alla spinta del worg."
+ ],
+ "evoluzione": [
+  {
+   "stato": "pattuglia in vista",
+   "trigger": "fiuto entro 9 m o gruppo visto",
+   "griglia": "invariata",
+   "effetto": "allarme: i goblin sbarrano la cengia e tirano con l arco"
+  },
+  {
+   "stato": "spinta del worg",
+   "trigger": "worg adiacente",
+   "griglia": "A1 o F1",
+   "effetto": "Forza contrapposta, +3; esce chi è sul quadretto esterno"
+  }
  ]
 }

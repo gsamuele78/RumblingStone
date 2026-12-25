@@ -738,5 +738,28 @@
  ],
  "notes": [
   "Foglio 2 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte."
+ ],
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Salita di Hammerfist, versante del sentiero",
+ "dislivello": "+30 m ; ciglio del foglio, da +15 a +30 m",
+ "tattiche": [
+  "Foglio 2, da +15 a +30 m. Caduta massi sul tratto F14-H17, dove il gomito sporge sul vuoto.",
+  "Vie di fuga: prima dei massi N2 (riga 19); dopo F2 (colonna O, riga 13), S2 (colonna O, riga 7), A2 (colonna F, riga 4).",
+  "Sul tratto: Riflessi CD 15, fallita 3d6 e spinta oltre il ciglio (presa CD 20). Caduta: 18 m 6d6, 21 m 7d6, 30 m 10d6."
+ ],
+ "evoluzione": [
+  {
+   "stato": "caduta massi",
+   "trigger": "corsa, rumore forte o worg che passano",
+   "griglia": "F14-H17 sul tratto",
+   "effetto": "Riflessi CD 15 per scansarsi; fallita 3d6 e spinta"
+  },
+  {
+   "stato": "pattuglia distratta",
+   "trigger": "fragore dei massi",
+   "griglia": "invariata",
+   "effetto": "+5 a Muoversi Silenziosamente per un round"
+  }
  ]
 }
