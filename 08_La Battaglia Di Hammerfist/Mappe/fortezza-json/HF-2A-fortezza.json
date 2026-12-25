@@ -3448,7 +3448,7 @@
         ]
       },
       "quantity": 30,
-      "name": "Difensori bastione B1 Nord",
+      "name": "Bastione B1 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3458,7 +3458,7 @@
         36.0,
         37.5
       ],
-      "name": "Difensori bastione B1 Nord",
+      "name": "Bastione B1 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3473,7 +3473,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione B1 Nord",
+      "name": "Bastione B1 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3544,7 +3544,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3554,7 +3554,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3564,7 +3564,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3574,7 +3574,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3584,7 +3584,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3594,7 +3594,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3622,7 +3622,7 @@
         ]
       },
       "quantity": 5,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3637,7 +3637,7 @@
         ]
       },
       "quantity": 28,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3677,7 +3677,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3692,7 +3692,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4276,7 +4276,7 @@
         ]
       },
       "quantity": 36,
-      "name": "Difensori bastione G2",
+      "name": "Bastione G2",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4406,7 +4406,7 @@
         ]
       },
       "quantity": 30,
-      "name": "Difensori bastione B2 Nord",
+      "name": "Bastione B2 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4421,7 +4421,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione B2 Nord",
+      "name": "Bastione B2 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4431,7 +4431,7 @@
         142.5,
         37.5
       ],
-      "name": "Difensori bastione B2 Nord",
+      "name": "Bastione B2 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },

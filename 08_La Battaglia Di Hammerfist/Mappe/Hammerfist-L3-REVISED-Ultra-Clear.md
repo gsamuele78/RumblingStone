@@ -47,16 +47,16 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 07 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🪨 ⬜ ⚒ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
 08 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟦 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
 09 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
-10 🔳 🎯 🔳 🔳 🪜 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 🔵 ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🪜 🔳 🔳 🎯 🔳
+10 🔳 🎯 🔳 🔳 🪜 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧫 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 🔵 ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🪜 🔳 🔳 🎯 🔳
 11 🏰 🏰 🏰 🏰 🚪 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🚪 🏰 🏰 🏰 🏰
 12 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🪨 🪨 ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
 13 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
-14 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
+14 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧫 ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
 15 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
 16 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
-17 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
+17 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧫 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
 18 ⛰ ⛰ 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 ⛰ ⛰
-19 🪨 🪨 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 🪨 🪨
+19 🪨 🪨 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧫 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 🪨 🪨
 20 🪨 🪨 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🔳 🔳 🔳 🏰 🪨 🪨
 21 🪨 🪨 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 🪨 🪨
 22 🪨 🪨 🏰 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🏰 🪨 🪨
@@ -135,17 +135,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @deroga oggetti/porta-enorme ; la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2
 @torretta D26-F28 ; rinforzata S ; rinforzata N
 @vuoto D29-F29
-@zone D26-F28 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina E11
+@zone D26-F28 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina E11
 @zone E29-E29 ; Camminamento tagliato: davanti alla porta bassa; il ponticello di legno è tolto dalla Scena 7
 @torretta BO26-BQ28 ; rinforzata S ; rinforzata N
 @vuoto BO29-BQ29
-@zone BO26-BQ28 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina BP11
+@zone BO26-BQ28 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro: la bassa (sud) sbarrata da dentro contro gli orchi, l'alta (nord) con la sbarra solo sul lato dei nani, che chi sale da dentro alza: non ritarda gli orchi (round 14); dentro 2 balestrieri; in cima si va alla porticina BP11
 @zone BP29-BP29 ; Camminamento tagliato: davanti alla porta bassa; il ponticello di legno è tolto dalla Scena 7
 @mark 1 ; AM10 ; Nucleo (portatori, feriti, leader) (misti)
 @mark 2 ; AA11 ; Anello difensivo — arco OVEST (guerrieri)
 @mark 3 ; AT11 ; Anello difensivo — arco EST (guerrieri)
 @mark 4 ; AE16 ; Anello difensivo — arco SUD (verso la Porta Interna) (guerrieri)
-@mark 5 ; AJ10 ; Re Thorek XIII (barella) (8 PF, morente) ; RT
+@mark 5 ; AJ10 ; Re Thorek XIII (barella) (8 PF, ferito) ; RT
 @mark 6 ; AK10 ; Harbek Runaforte (Clr) ; HR
 @mark 7 ; AI5 ; Borin Giuraferro (Ftr) ; BG
 @mark 8 ; AK5 ; Dara Occhiolesto (Rgr) ; DO
@@ -221,7 +221,49 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @sale BP10 ; E
 @sale Z23-AH23 ; E
 @sale AM23-AU23 ; O
+@stile simboli
+@ruolo AE9-AF9 ; veterani
+@ruolo AM9-AP9 ; veterani
+@ruolo AA10-AA10 ; veterani
+@ruolo AE10-AF10 ; veterani
+@ruolo AN10-AP10 ; veterani
+@ruolo AA11-AB11 ; veterani
+@ruolo AE11-AG11 ; veterani
+@ruolo AM11-AP11 ; veterani
+@ruolo AS11-AT11 ; veterani
+@ruolo AA12-AB12 ; veterani
+@ruolo AS12-AT12 ; veterani
+@ruolo AA13-AB13 ; veterani
+@ruolo AS13-AT13 ; veterani
+@ruolo AA14-AB14 ; veterani
+@ruolo AS14-AT14 ; veterani
+@ruolo AD15-AM15 ; veterani
+@ruolo AS15-AS15 ; veterani
+@ruolo AD16-AM16 ; veterani
+@ruolo D24-D24 ; veterani
+@ruolo F24-F24 ; veterani
+@ruolo BO24-BO24 ; veterani
+@ruolo BQ24-BQ24 ; veterani
+@ruolo AG9-AH9 ; balestriere
+@ruolo AL9-AL9 ; balestriere
+@ruolo AG10-AG10 ; balestriere
+@ruolo AM10-AM10 ; balestriere
+@ruolo AH11-AH11 ; balestriere
+@ruolo AL11-AL11 ; balestriere
+@ruolo AI12-AI12 ; balestriere
+@composizione AA10-AB14 ; AA10 ; ARCO OVEST ; 9 veterani
+@composizione AD15-AM16 ; AD15 ; ARCO SUD ; 20 veterani
+@composizione AS11-AT15 ; AS11 ; ARCO EST ; 9 veterani
+@composizione P25-V25 ; P25 ; MURO OVEST ; 4 balestriere
+@composizione AY25-BE25 ; AY25 ; MURO EST ; 4 balestriere
+@composizione D24-F24 ; D24 ; CAMMINAM. O ; 2 veterani
+@composizione BO24-BQ24 ; BO24 ; CAMMINAM. E ; 2 veterani
+@composizione D27-F27 ; D27 ; TORRETTA O ; 2 balestriere
+@composizione BO27-BQ27 ; BO27 ; TORRETTA E ; 2 balestriere
+@composizione AE9-AP12 ; AE9 ; NUCLEO ; 18 veterani ; 8 balestriere ; 10 - di scorta
 ```
+
+**Da sapere su questa mappa:** il tempo di salita dei gradini nelle torrette è una stima.
 
 ### 📍 POSIZIONI PRECISE:
 
@@ -262,7 +304,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Il nucleo è aperto**: del muro del 372 restano solo tracce a terra (macerie) sui lati ovest ed est; a sud il nucleo finisce contro la Porta Interna. Gli orchi arrivano all'anello dalla Porta Interna e, quando una torretta cede, dalla scala interna di quel lato; nella cinta non ci sono brecce (le cenge di roccia sui fianchi, come nella 2A, non portano dentro). `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]`
 
 **PERICOLI RESIDUI (soffio del drago):**
-- **Pozze d'acido 💀** (Q10, AM14, Y19, BA17): 1d6 acido/round ad attraversarle, evaporano in ~10 min
+- **Pozze d'acido 🧫** (Q10, AM14, Y19, BA17): 1d6 acido/round ad attraversarle, evaporano in ~10 min
 - **Strisciata d'acido** (BA17-BR23): il soffio a linea di Fauci, 30 × 1,5 m, dalla pozza BA17 attraverso la tettoia est; ha rotto la merlatura della cinta est. 1d6 acido/round, evapora in ~10 min `[CANONE — DM 2026-12-23, mappa H3-1 approvata]`
 - **Incendi 🔥** ai lati delle scale interne, fuori dalla loro strada: AB-AE e AO-AR, righe 21-22: 1d6 fuoco/round, fumo (occultamento 20% entro 3 m)
 - **Macerie 🪨** sulle tracce del muro del 372: terreno difficile, copertura +4 CA
@@ -290,7 +332,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Scale dei bastioni nord 🪜 | E10 e BP10, porticine di ferro in E11 e BP11, sbarrate da dentro | l'imbocco di una scala chiusa nella roccia, circa 36 m di gradini per 20 m di quota: un nano sale o scende in **6 round**, **3** col doppio movimento (niente corsa); dentro non si è sotto tiro `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]` |
 | Scale della scarpa 🪜 | O-AH e AM-BF / 26-27 | 3 m di larghezza; **gradini rotti dall'assedio, terreno difficile: metà velocità** nei due sensi (3 quadretti con un movimento, 6 con doppio movimento; niente corsa); chi cade dal lato aperto fa un volo fino a 20 m (1d6 ogni 3 m di caduta, SRD: fino a 6d6 dal punto più alto) |
 | Scarpa 🏰 | P-BE / 28 | parete di 20 m: si scala solo con corde (Scalare CD 25) |
-| Pozze d'acido 💀 | Q10, AM14, Y19, BA17 | 1d6 acido/round; evaporano in ~10 min |
+| Pozze d'acido 🧫 | Q10, AM14, Y19, BA17 | 1d6 acido/round; evaporano in ~10 min |
 | Strisciata d'acido | BA17-BR23, 30 × 1,5 m | 1d6 acido/round a chi la attraversa; evapora in ~10 min; taglia il camminamento fra la torretta est e la porticina BP11, e lì la merlatura est non dà più copertura |
 | Incendi 🔥 | AB-AE e AO-AR / 21-22 | 1d6 fuoco/round; fumo: occultamento 20% entro 3 m |
 
@@ -345,7 +387,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 11 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
 12 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
 13 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
-14 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🕳 🌉 🌉 🕳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
+14 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
 15 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
 16 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
 17 ⛰ ⛰ ⛰ ⛰ 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🌉 🌉 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 ⛰ ⛰ ⛰ ⛰
@@ -366,10 +408,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 2 ; M5 ; Dara Occhiolesto (Rgr)
 @mark 3 ; U5 ; Harbek Runaforte (Clr)
 @mark 4 ; Q4 ; Nala Cantapietre (Brd)
-@mark 5 ; M4 ; Colonna superstiti in marcia (85 nani, un quadretto ogni quattro)
+@mark 5 ; M4 ; Colonna superstiti in marcia (85 nani, un quadretto ogni cinque)
 @mark 6 ; S4 ; Colonna superstiti in marcia
 @mark 7 ; P4 ; Colonna superstiti, i portatori
-@mark 8 ; P3 ; Re Thorek XIII sulla barella (8 PF, morente)
+@mark 8 ; P3 ; Re Thorek XIII sulla barella (8 PF, ferito)
 @mark 9 ; P25 ; Inseguitori, prima ondata (Orchi/Hobgoblin) (GS 1/2-1)
 @path Colonna nanica → uscita nord (verso 3Z) ; Q8 Q3 Q1 ; #2c8c3c
 @path Spinta inseguitori → ponte ; I26 Q21 Q14 ; #d62828
@@ -378,6 +420,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone Z5-AB7 ; Colonna di roccia, sponda nord
 @zone I20-K22 ; Colonna di roccia, sponda sud
 @zone W20-Y22 ; Colonna di roccia, sponda sud
+@dirupo E10-P19 ; NS ; 60 m
+@dirupo S10-AD19 ; NS ; 60 m
+@stile simboli
+@composizione K3-T4 ; K3 ; COLONNA SUPERSTITI ; 85 - nani, 1 pedina ogni 5
 ```
 
 ### 📍 POSIZIONI PRECISE:
@@ -446,13 +492,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 11 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 12 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🏮 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🏮 🟤 🔵 🟤 🟤 🔺 🟤 🟤 ⛰ ⛰ ⛰
 13 ⛰ ⛰ ⛰ 🟤 🟤 🔺 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
-14 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+14 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 15 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🟤 🔵 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 16 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 ⛰ ⛰ ⛰ 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔴 🔴 🟤
 17 🟤 🔴 🔴 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 ⛰ ⛰ ⛰ 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔴 🔴 🟤
 18 🟤 🔴 🔴 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 ⛰ ⛰ ⛰ 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤
 19 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
-20 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+20 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 21 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 22 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🔺 🟤 🔵 🟤 🏮 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🏮 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 23 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🔺 🟤 🟤 🟤 ⛰ ⛰ ⛰
@@ -477,7 +523,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 6 ; Q20 ; Balestrieri, cerchio interno SUD
 @mark 7 ; N17 ; Balestrieri, cerchio interno OVEST
 @mark 8 ; T17 ; Balestrieri, cerchio interno EST
-@mark 9 ; Q19 ; Re Thorek XIII sulla barella (8 PF, morente)
+@mark 9 ; Q19 ; Re Thorek XIII sulla barella (8 PF, ferito)
 @mark 10 ; P19 ; Portatori della barella
 @mark 11 ; R19 ; Portatori della barella
 @mark 12 ; Q15 ; Borin Giuraferro (Ftr)
@@ -491,15 +537,62 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 20 ; E4 ; Hobgoblin di diversione, tunnel NORD-OVEST
 @mark 21 ; E3 ; Hobgoblin di diversione, tunnel NORD-OVEST
 @path Round 1: diversione hobgoblin (NO → anello nord) ; E4 I8 M9 ; #e0a100
+@deroga freccia/bloccata ; la freccia arriva sull'anello nord, dove il richiamo 15 mette Dara; resa approvata com'è
 @path Round 2 (anello) e Round 3 (bersagli): bugbear EST → Re Thorek ; AE17 Z18 U19 R20 ; #d62828
 @path Round 2 (anello) e Round 3 (bersagli): bugbear OVEST → comandanti ; C18 H18 N17 ; #d62828
 @path Round 4 (eventuale): 30 orchi inseguitori dal SUD ; Q33 Q29 Q25 ; #8c2fb8
 @zone P16-R18 ; Pilastro dell'Incrocio, roccia viva incisa di rune: il giro attorno
+@stile simboli
+@ruolo I10-Y10 ; veterani
+@ruolo I11-I11 ; veterani
+@ruolo Y11-Y11 ; veterani
+@ruolo I12-I12 ; veterani
+@ruolo Y12-Y12 ; veterani
+@ruolo I13-I13 ; veterani
+@ruolo Y13-Y13 ; veterani
+@ruolo I14-I14 ; veterani
+@ruolo Y14-Y14 ; veterani
+@ruolo I15-I15 ; veterani
+@ruolo Y15-Y15 ; veterani
+@ruolo I16-I16 ; veterani
+@ruolo Y16-Y16 ; veterani
+@ruolo I17-I17 ; veterani
+@ruolo Y17-Y17 ; veterani
+@ruolo I18-I18 ; veterani
+@ruolo Y18-Y18 ; veterani
+@ruolo I19-I19 ; veterani
+@ruolo Y19-Y19 ; veterani
+@ruolo I20-I20 ; veterani
+@ruolo Y20-Y20 ; veterani
+@ruolo I21-I21 ; veterani
+@ruolo Y21-Y21 ; veterani
+@ruolo I22-I22 ; veterani
+@ruolo Y22-Y22 ; veterani
+@ruolo I23-I23 ; veterani
+@ruolo Y23-Y23 ; veterani
+@ruolo I24-Y24 ; veterani
+@ruolo O14-S14 ; balestriere
+@ruolo N15-N15 ; balestriere
+@ruolo T15-T15 ; balestriere
+@ruolo N16-N16 ; balestriere
+@ruolo T16-T16 ; balestriere
+@ruolo N17-N17 ; balestriere
+@ruolo T17-T17 ; balestriere
+@ruolo N18-N18 ; balestriere
+@ruolo T18-T18 ; balestriere
+@ruolo N19-N19 ; balestriere
+@ruolo T19-T19 ; balestriere
+@ruolo O20-S20 ; balestriere
+@ruolo P19-P19 ; reale
+@ruolo R19-R19 ; reale
+@composizione I10-Y24 ; I10 ; ANELLO ESTERNO ; 60 veterani
+@composizione N14-T20 ; N14 ; CERCHIO INTERNO ; 20 balestriere
+@composizione P19-R19 ; P19 ; BARELLA ; 2 reale portatori (Guardia Reale)
 ```
 
 ### 📍 POSIZIONI PRECISE:
 - **Anello esterno, 60 guerrieri veterani** (scudi in fuori): righe 10 e 24 (colonne I-Y) e colonne I e Y (righe 11-23). Un quadretto per nano: l'anello è un quadrato di 25 m di lato.
-- **Cerchio interno, 20 balestrieri:** righe 14 e 20 (colonne N-T) e colonne N e T (righe 15-19), a 7 m dall'anello: sparano sopra le teste dei veterani.
+- **Cerchio interno, 20 balestrieri:** righe 14 e 20 (colonne O-S) e colonne N e T (righe 15-19), a 7 m dall'anello: sparano sopra le teste dei veterani.
 - **Pilastro dell'Incrocio ⛰ P16-R18:** colonna di roccia viva di 4,5 m, incisa di rune di direzione; copertura totale, e il giro attorno al Re.
 - **Re Thorek Q19** (barella, 8 PF) fra i due portatori P19 e R19, a sud del pilastro — bersaglio dei 4 bugbear EST
 - **Borin Q15** (a nord del pilastro: la sua **Osservare CD 25 al round 1** è la migliore occasione di scoprire l'imboscata → azione preparata)

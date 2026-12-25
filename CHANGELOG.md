@@ -18,6 +18,8 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
+- Mappe dell'assedio di Hammerfist (2A, H3-1, 3Y, 3Z): difensori distinti per tipo, cartigli che dicono di che cosa è fatta una postazione (`@composizione`), vuoto ai fianchi e tende; la legenda da stampa usa meno fogli.
+- ARC-08: la battaglia di Hammerfist si può giocare come battaglia campale, con il libretto dei giocatori, il booklet del DM e due prove brevi coi pregenerati (scaramuccia e battaglia media). Non è ancora provata al tavolo (R-364).
 - Stampa di ARC-08 per i pregen: un volumetto per ciascuno dei quattro eroi scelti, gli eroi del DM, le sei schede insieme e l'handout. Nei manifest, `sezioni` accetta `inserisci:percorso`, `Titolo@N` e `senza-immagini:Titolo`, e la riga `<!-- indice-mappe -->` stampa l'elenco delle figure con la pagina; un salto di pagina scritto in HTML non esce più come testo.
 - `dm.py regola tabelle-gioco --sistema pf1e` mostra anche le regole in prosa di combattimento e magia del Core Rulebook come nomi e numeri: 12 attacchi speciali, portate, durate, bersagli e tempi di lancio (R-325).
 - `verifica_scheda` legge le sei pregenerate di PF1e e le schede di `PG/schede` come schede separate; `validate_pg` legge anche le pregenerate, senza che cambino il suo esito. Nel Drappo di Tarsilia l'iniziativa di Tesio Marca passa da +2 a +6 (R-324).
