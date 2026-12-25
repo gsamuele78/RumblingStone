@@ -3958,7 +3958,8 @@ def _salti(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
     return esito
 
 
-def _trappola(ann: dict, row_nums: list, ox: float, oy: float, corpo_scritta: float = 16) -> list[str]:
+def _trappola(ann: dict, row_nums: list, ox: float, oy: float, corpo_scritta: float = 16,
+              corpo_impronta: float = 11) -> list[str]:
     """I pezzi di un congegno sul terreno: impronte d'arrivo, partenze vuote e baliste puntate."""
     esito = []
     centro = lambda c: (ox + (c[0] + 0.5) * CELL, oy + (c[1] - row_nums[0] + 0.5) * CELL)
@@ -4018,8 +4019,8 @@ def _trappola(ann: dict, row_nums: list, ox: float, oy: float, corpo_scritta: fl
         x, y, w, h = x0 - CELL / 2, y0 - CELL / 2, x1 - x0 + CELL, y1 - y0 + CELL
         righe = z["testo"].split(" cade ")
         righe = [righe[0], "cade " + righe[1]] if len(righe) == 2 else [z["testo"]]
-        scritte = "".join(f'<text x="{_n(x + w / 2)}" y="{_n(y + 15 + i * 12)}" '
-                          f'font-size="11" font-weight="bold" text-anchor="middle" fill="#5a0f14" stroke="{PAPER}" '
+        scritte = "".join(f'<text x="{_n(x + w / 2)}" y="{_n(y + corpo_impronta + 4 + i * (corpo_impronta + 1))}" '
+                          f'font-size="{_n(corpo_impronta)}" font-weight="bold" text-anchor="middle" fill="#5a0f14" stroke="{PAPER}" '
                           f'stroke-width="3" paint-order="stroke">{_esc(t)}</text>' for i, t in enumerate(righe))
         esito.append(f'<g class="impronta-arrivo"><rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" '
                      f'rx="8" fill="#a3161c" fill-opacity="0.14" stroke="#7a1d22" stroke-width="2.4" '
@@ -6415,6 +6416,23 @@ def _nome_capo(testo: str) -> str:
     return m.group(1).capitalize() if m else ""
 
 
+def _box_cartellini(pezzi: list) -> list["Box"]:
+    """I fondi scuri di nomi e scritte, dove stanno sul foglio anche se il pezzo è ingrandito."""
+    boxes = []
+    for pezzo in pezzi:
+        t = re.match(r'<g class="ingrandito" transform="translate\(([\d.-]+) ([\d.-]+)\) scale\(([\d.]+)\) '
+                     r'translate\(([\d.-]+) ([\d.-]+)\)"', pezzo)
+        for x, y, w, h in re.findall(r'<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)" '
+                                     r'rx="[\d.]+" fill="#1a(?:0c0c|140a)"', pezzo):
+            x0, y0, x1, y1 = float(x), float(y), float(x) + float(w), float(y) + float(h)
+            if t:
+                gx, gy, f, ux, uy = map(float, t.groups())
+                x0, x1 = gx + f * (x0 + ux), gx + f * (x1 + ux)
+                y0, y1 = gy + f * (y0 + uy), gy + f * (y1 + uy)
+            boxes.append(Box(x0, y0, x1, y1))
+    return boxes
+
+
 def _targhe_capi(rows: dict, ann: dict) -> None:
     """Il nome del capo va sopra il rombo quando sotto c'è una pedina e sopra no."""
     def pedina(c, rn):
@@ -7371,11 +7389,14 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             ostacoli = _ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo,
                                                   sigle_celle, assorbite, ox, oy)
             if stampa:      # «@stampa-pulita»: un numero non copre nemmeno una scritta o un nome, né una tenda
+                ostacoli += [Ostacolo("simbolo", b) for b in _box_cartellini(out + sigle_svg)]
                 ostacoli += [Ostacolo("simbolo", b) for b in _box_testi("\n".join(out + sigle_svg))]
                 ostacoli += [Ostacolo("simbolo", Box(float(a_), float(b_), float(a_) + float(c_), float(b_) + float(d_)))
                              for a_, b_, c_, d_ in re.findall(
                                  r'<rect class="targa-nome" x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)"',
                                  "".join(out + sigle_svg))]
+                ostacoli += [Ostacolo("simbolo", _rett(c, r, 1, 1)) for r, rn in enumerate(row_nums)
+                             for c, e in enumerate(rows[rn]) if e == "🎪"]
                 for z in ann["tende"]:
                     c0, c1 = sorted((z["a"][0], z["b"][0]))
                     r0, r1 = sorted((z["a"][1] - row_nums[0], z["b"][1] - row_nums[0]))

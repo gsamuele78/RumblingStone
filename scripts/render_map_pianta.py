@@ -782,6 +782,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         (x1, y1), (x2, y2) = pts[-2], pts[-1]
         w(R._arrowhead(x1, y1, x2, y2, p["color"]))
     o.extend(sopra)
+    if stampa and ann.get("stampa_pulita"):     # dove arriva il congegno, e da dove si parte
+        solo = {**ann, "legati": [], "scritte": [], "punta": []}
+        o.extend(R._trappola(solo, row_nums, ox, oy, corpo_impronta=cz))
     tratti_svg = R._tratti_di_rotta(ann, ox, oy, r0, cz if stampa else 13)
     o.extend(tratti_svg[1:] if rotta_sotto else tratti_svg)
     o.extend(R._frecce_soffio(ann, ox, oy, r0))
