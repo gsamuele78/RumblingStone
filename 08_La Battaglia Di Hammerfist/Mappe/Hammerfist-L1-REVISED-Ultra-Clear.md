@@ -784,7 +784,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 15    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
 16    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
 ════════════════════════════════════════════════════════════════════════
-LEGENDA · 🔵 eroi · 🟢 guastatori · 🔴 hobgoblin · ⚫ sergente · 🐺 lupi · 🪨 frana
+LEGENDA · 🔵 eroi · 🟢 guastatori · 🔴 hobgoblin · ⚫ sergente · 🪨 frana
 @north N
 @deroga posa/nel-muro ; il cancello sta nella cinta coi merli, che è muro
 @stile simboli
