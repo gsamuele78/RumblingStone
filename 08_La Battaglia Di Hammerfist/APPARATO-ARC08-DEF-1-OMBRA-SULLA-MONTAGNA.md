@@ -39,8 +39,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | foglio 3 lì tira di nuovo | 12 |
 | SCENA 4 | Riflessi | 15 |
 | SCENA 4 | Riflessi, alternativa | 20 |
-| SCENA 4 | Riflessi, alternativa, alternativa | 5 |
 | SCENA 4 | Scalare | 15 |
+| SCENA 4 | Scalare, alternativa | 5 |
 | SCENA 4 | che ci sono sopra tirano Riflessi | 15 |
 | SCENA 4 | da 50 o più, Tempra | 15 |
 | SCENA 4 | Equilibrio | 10 |

@@ -1030,8 +1030,8 @@ per chi è colpito dai massi, orchi compresi.
 
 | Cosa | Prova |
 |---|---|
-| **afferrarsi al bordo** | Riflessi **CD 15**; **CD 20** se spinto o colpito; **CD 5** se un compagno sul ciglio lo tiene (Forza CD 10). Borin e Harbek +5, Yrsa +8, Ragnhild +9, Dara +11, Nala +14; un orco +2 |
-| **risalire**, da appeso | Scalare **CD 15**, una prova a round; se fallisce di 5 o più, precipita. Borin e Ragnhild −1, Harbek −3, Yrsa +1, Nala +2, Dara +18 |
+| **afferrarsi al bordo** | Riflessi **CD 15**; **CD 20** se spinto o colpito. Borin e Harbek +5, Yrsa +8, Ragnhild +9, Dara +11, Nala +14; un orco +2 |
+| **risalire**, da appeso | Scalare **CD 15**, una prova a round; **CD 5** se un compagno sul ciglio lo tiene e lo tira (Forza CD 10); se fallisce di 5 o più, precipita. Borin e Ragnhild −1, Harbek −3, Yrsa +1, Nala +2, Dara +18 |
 | **mancata la presa** | precipita: **1d6 ogni 3 m** di quota del ciglio, al massimo 20d6 |
 
 <!-- quota-caduta: la sola tabella delle quote; se la card del DM sul fondo cambia, si cambia qui -->
@@ -1043,6 +1043,13 @@ per chi è colpito dai massi, orchi compresi.
 | foglio 1 | da +15 m a terra | 5d6 o meno |
 
 Chi sopravvive alla caduta è alla base, fuori dall'inseguimento.
+
+**Chi è caduto** è sul fondo della gola, prono, ferito e da solo, e da lì alla
+cengia non si risale. Per ricongiungersi segue il fondo verso sud fino al piede
+del sentiero e arriva alla rocca un'ora dopo gli altri; se la pattuglia è viva
+scende a cercarlo, e il suo worg lo fiuta a 9 m. Se era il solo ad aver
+contato, il numero arriva solo quando arriva lui.<!-- apparato -->
+`[INFERRED — Dove finisce chi precipita, quanto ci mette e chi trova?; base: il DM ha detto che è lì la conseguenza; il fondo della gola non è su nessuna mappa; fiuto 9 m dalle regole dei quattro fogli]`<!-- /apparato -->
 
 Chi si butta di corsa dall'imbocco tira sul foglio 4: è il punto più alto. Con una
 spinta (SRD, *Bull Rush*) si può mandare di sotto chi sta sul quadretto esterno;
@@ -1075,7 +1082,7 @@ che sono sei.
 Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
 Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala Des +4, più 2 di sinergia da Acrobazia (5 gradi); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
 Terreno e presa: regole dei quattro fogli, approvate dal DM il 25/12 (sentiero 54 + 60 + 51 + 55 m, 15 m di salita a foglio). Riflessi dalle schede di `ARC08-01`. Scalare: Borin e Dara da A.6; gli altri For meno la penalità d'armatura (Harbek +3 −6, Yrsa +7 −6, Nala +2, Ragnhild −1). La presa al bordo è una regola di casa, ⚠️ non SRD: per l'SRD (*Climb*) riafferrarsi cadendo è CD della parete +20.
-Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo nelle regole della casa): una caduta non è un attacco, e qui non si applica.
+Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo nelle regole della casa): una caduta non è un attacco, e qui non si applica. Se il DM la estende alle cadute: con 20d6 i 50 danni si superano quasi sempre (99,6 su cento) e si muore nel 5% delle cadute per Borin, Dara, Harbek e Yrsa, nel 35% per Nala; con 15d6 nel 3% e nel 23%.
 Orco: Des 13, For 18; velocità 6 m (SRD: umanoide medio da 9 m, 6 m in armatura media).
 `[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo in discesa, 12 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio]`
 `[INFERRED — Equilibrio CD 10 per scendere di corsa, senza aggiungere la ghiaia, una prova sola, e oltre il ciglio fallendo di 5?; base: SRD, Steep Slope: correre in discesa CD 10 sul primo quadretto, inciampo se si fallisce, prono se di 5 o più; Scree su pendenza ripida aggiungerebbe 5; oltre il ciglio invece che prono è la regola del DM]`
