@@ -7634,6 +7634,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Guastatori:** card 24/12 «Solo se l'ovest è vuoto»: in `ARC08-DEF-2` Scena 7 quattro hobgoblin coi rampini al round 4. Correzioni del 25/12: sono altri rispetto ai minatori della Scena 5; i due soldati di D24 e F24 li tengono impegnati fino al round 6; il round si conta dall'inizio della scena; il prezzo (2d4 nani, una volta sola) si paga oltre all'1d4 a round della via vuota. Tutto INFERRED tranne il «solo se l'ovest è vuoto».
 - **Questioni aperte:** nessuna sui balestrieri di Dara: `ARC08-19`, tabella «Se una sera manca un giocatore», riga «Dara», dice che resta suo e che la muove il DM, con ordini, gesto e dadi; i suoi reparti non si scambiano e il punto eroe non lo spende.
 
+### MS-0615 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
+- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
+- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
+- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.
+
 ### MS-0616 · 2026-12-25 · R-050: il Drappo v28, e le regole per le immagini ambientali
 
 - **Data:** 2026-12-25

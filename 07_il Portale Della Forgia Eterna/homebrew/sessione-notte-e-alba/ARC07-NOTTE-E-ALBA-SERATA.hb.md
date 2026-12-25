@@ -4320,7 +4320,7 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
 | **Dal round 2** | Una passata a round; fra un turno e l'altro resta a 19,5 m. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
 | **Chi sceglie** | La lista «Chi sceglie, se più cose lo chiamano», qui sotto; il re in campo, se lo ha sfidato, viene prima (A.5). Se nessuno lo chiama: balestre o campane, poi il re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
-| **Le corde** | Solo senza il re in campo. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
+| **Le corde** | Ripiego, se il re non scende. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
 | **Quote, cortile** | Mura **10,5 m**, camminamento **3 m**; caduta **3d6**, muro sud **10d6**. La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
@@ -4425,8 +4425,9 @@ DI LACRIME.»*
 
 #### Ordine di scena col re — round, innesco, chi agisce
 
-Vale solo se il DM porta il re in campo.
-Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
+È la scena normale: il re scende in campo. Se il DM
+lo tiene dentro, si gioca la Scena 11 senza di lui, con le corde delle gru dal
+ciglio del cortile.
 
 - **Dove sta il re.** All'inizio è nel cortile in L17, davanti alla porta
   principale che gli arieti battono, alle spalle dei PG.
@@ -4441,18 +4442,18 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
   da prima dell'alba, e avanzano con lui: il segnale è il re che avanza. Nel
   round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
   mette mai sulla linea del soffio. I balestrieri restano sul camminamento nord.
-- **Quale aggancio vale.** Con il re in campo vale il congegno degli argani di
-  A.5: agganciato, il drago resta sotto il tetto dei cavi (19,5 m, meno 6,5 m per
-  ogni argano vinto) finché i cavi tengono. Senza il
-  re valgono le corde del cortile, che lo tengono a terra un round.
-  I due congegni non si sommano.
+- **Quale aggancio vale.** La scena normale è il congegno degli argani di A.5,
+  col re in campo. Agganciato, il drago resta sotto
+  il tetto dei cavi: 13 m con un argano vinto, 6,5 m con due, a terra con tre.
+  Se il re non scende, valgono le corde delle gru dal ciglio del cortile, che lo
+  tengono a terra un round. I due congegni non si sommano.
 
 | Round | Innesco | Chi agisce |
 |---|---|---|
 | Prima dell'alba | — | Brynja lancia sul re *libertà di movimento* e la protezione dall'acido; la guardia è in fila ai lati del re; i cavi sono stesi, gli argani nelle fosse coperte |
 | Al corno | il re avanza (scelta del DM, sopra) | il re va da L17 a L13 e chiama il drago; Brynja lancia *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto*; il drago arriva |
-| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco |
-| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
+| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco su «quando i cavi lo portano a terra» |
+| 2 | i rampini hanno agganciato | gli argani tirano; se il drago tocca terra il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
 | 3 | il drago è basso | il re fa l'attacco completo se il drago è a terra; il drago prova a rompere un cavo |
 | 4 e dopo | il re è sotto i 60 pf | il re arretra dietro la guardia; a 112 pf la prima paura («Soglia») |
 
@@ -4649,10 +4650,11 @@ quello che cambia davvero.
   (Scena 10). Il Rubino lo ricorda come il
   giorno in cui il re è caduto.
   ⚠ Ora il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di
-  Brynja, e due morsi non lo fermano. Fino alla scelta del DM vale il canone
-  com'è scritto qui sopra; la card è in A.5, «Le card aperte di A.5», n. 14.
-- **La sfida del re**. Se il DM porta il re in
-  campo, il re esce come esca: posizioni, momento, guardie e round stanno in
+  Brynja, e due morsi non lo fermano. Vale la soglia a colpi di A.5
+  («G2-08 vale come regola di scena»).
+- **La sfida del re**. Il re esce come esca: è la
+  scena normale; se il DM lo tiene dentro, valgono
+  le corde delle gru. Con il re in campo posizioni, momento, guardie e round stanno in
   «Ordine di scena col re». Le tre baliste con gli argani aspettano nelle
   fosse coperte del cortile (M7-B, A.5). Quando il drago picchia sul re, i
   rampini lo agganciano e i cavi gli mettono un tetto: 19,5 m, meno 6,5 m per
@@ -4691,10 +4693,13 @@ quello che cambia davvero.
   parlare è un'azione gratuita `[SRD: Action Types]`.
 - **Azione preparata: segnale e attacco.** Il grido è il segnale: chi aveva
   preparato un'azione sul grido (guardie, baliste, argani) agisce adesso. Il re
-  colpisce con l'attacco preparato «quando picchia» (**+27** contro il drago, A.5).
+  colpisce con l'attacco preparato quando i cavi lo portano a terra (**+27** contro
+  il drago, A.5): prima fa il passo di 1,5 m in L12. In volo il drago morde da
+  4,5 m e l'ascia non ci arriva (Scena 11, «Preparare un'azione»). Se il drago
+  resta alto, l'azione è persa.
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
-- **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
-  questa scena, ed è provvisorio (A.5, card 13). La prima volta che il re lo
+- **Il grido è in una lingua inventata.** «Drakh gorûn» è un comando in nanico
+  inventato per questa scena. La prima volta che il re lo
   grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
   vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*.
@@ -4832,7 +4837,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 | Nel cortile c'è | Se qualcuno lo usa |
 |---|---|
-| **Le corde delle gru sul ciglio del cortile**, tese e bagnate | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve |
+| **Le corde delle gru sul ciglio del cortile** (se il re non scende), tese e bagnate | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve |
 | **La fucina originale**, accesa da stanotte | ci si può spingere dentro qualcosa. Il drago è **immune all'acido, non al calore della forgia**: 4d6 e — più utile — il fumo gli toglie l'olfatto per 1d4 round |
 | **La cisterna sotto il pozzo** | l'acido colpisce l'acqua e **ribolle**: nuvola che oscura, −4 agli attacchi di tutti. Danneggia i PG quanto lui. È una **scelta**, non un trucco |
 | **Le campane della torre nord** | il suono nell'aria fredda copre il battito d'ali: con le campane suonate il drago **perde il round di sorpresa** della picchiata: Ascoltare CD 20 per sentirlo arrivare (e chi le suona si fa **bersagliare**) |
@@ -4879,7 +4884,7 @@ Per tutti, tre cose SRD:
   colpisce per primo, poi è attacco completo. È il round di Thorik e di Tordek,
   e il colpo preparato di Tordek può essere il suo Pugno Stordente.
 - **Le corde delle gru** (la tabella qui sopra).
-  Valgono solo senza il re in campo; con il re vale il congegno degli argani
+  Sono il ripiego se il re non scende; col re vale il congegno degli argani
   («Ordine di scena col re», «Quale aggancio vale»). Si fa **tutto
   nello stesso momento**, con azioni preparate sullo stesso innesco: *«quando
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
@@ -5944,6 +5949,7 @@ Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scri
 
 - Quanto sono lunghe le scale d'assedio? (vedi «ZONA 3 — Le Mura all'Alba»)
 - Quanto arriva Aegis Fang scagliata? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- L'attacco preparato del re scatta quando il drago è a terra, non sulla picchiata? (vedi «Tattiche di Skullcrusher — regia round per round»)
 - Il grido di ripiego è «Agli argani!»? (vedi «Tattiche di Skullcrusher — regia round per round»)
 - Il terremoto tocca un drago in volo? (vedi «PG che volano o saltano — quota, raggio, cosa non possono fare»)
 
