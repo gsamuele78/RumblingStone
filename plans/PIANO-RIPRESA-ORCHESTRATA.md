@@ -2649,6 +2649,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
   Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
   Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
+  Aperto (2026-12-25): ripristinate le balestre della Torre Est sulla 2A e aggiunta la copia del DM della 3Z (MS-0631). `ARC08-DEF-2` mette veterani alla Torre Est, la 2A solo balestrieri: decide il DM.
 
 - [ ] **R-377** La legenda delle mappe corrisponde al disegno, e un controllo lo pretende
   - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: definizione del coordinatore del 25/12, per le mappe di ARC-08 · Budget: 20 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
