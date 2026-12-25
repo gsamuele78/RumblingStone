@@ -81,7 +81,7 @@ def test_bonus_eroi_dara_contro_orchi():
 
 
 def test_fronti_e_gorthak():
-    cita("18", 69, "| 3 |"); cita("18", 71, "| 2 |"); cita("19", 232, "il fronte del Cancello è 4")
+    cita("18", 69, "| 3 |"); cita("18", 71, "| 2 |"); cita("19", 232, "sale di uno")
     b = battaglia()
     assert [b.fronte(b.sett[n]) for n in sim.SETTORI] == [3, 3, 2, 2]
     b.gorthak_in_campo = True
