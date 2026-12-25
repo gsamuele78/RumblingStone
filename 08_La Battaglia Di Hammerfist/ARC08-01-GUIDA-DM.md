@@ -2865,6 +2865,8 @@ SCALA: Orizzontale ~ 20m per sezione | Verticale ~ 3m per livello
 QUOTE (sul cortile esterno, che è +80 m sulla piana): scarpa di 20 m con due scale,
 cortile interno +20 m, bastioni nord +40 m. La fortezza del 372 era il cortile
 interno e la torre nord; il ripiano esterno era la spianata degli arieti.
+LA TORRE DELLE CAMPANE del 372 nel 1372 è inglobata nel muro nord; B2 è una
+costruzione nuova [CANONE — DM 2026-12-24].
 
                                                                    (MONTAGNA)
                                                                     /

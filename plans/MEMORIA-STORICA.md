@@ -7607,7 +7607,34 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `collaudo_mappe` 7 mappe, 0 errori; `validate_maps` verde senza rigenerare SVG; 51 prove su contratti e sovrapposizione 372/1372. Una prima versione passava gli stessi controlli e contraddiceva la vista approvata: se n'è accorto solo il confronto delle immagini.
 - **Questioni aperte:** il testo della griglia mette ancora la postierla in W18, e altri passi di DEF-4, atlante e Hammerfist L2-L3 la tengono a est (PR delle mappe che segue); da che fianco si scende dopo B10 lo decide Jfs; la balista «dentro la montagna» a 12 m e B1 nella fossa vanno conciliate; il DEF-4 dice ancora che l'immagine disegna gli argani in C-E e T-V (PR delle baliste nascoste); la leggibilità al tavolo la dice Jfs dopo una serata.
 
-### MS-0613 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
+### MS-0613 · 2026-12-24 · R-346: le quattro mappe dell'assedio approvate entrano coi segni nuovi
+
+- **Data:** 2026-12-24
+- **PR:** #1109
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe assedio 2A H3-1 3Y 3Z renderer stile simboli legenda stampa dirupo targhetta cartigli difensori
+- **Origine:** scelte di Jfs sulle rese (riportate dal coordinatore): 2A con i difensori distinti e gli stessi segni sulle altre; H3-1 con «ferito»; 3Y nella versione senza voragini; 3Z con «ferito» e targa ×6.
+- **Testo:** i master di L2 (2A) e L3 (H3-1, 3Y, 3Z) portano `@stile simboli` e le direttive delle rese approvate; in H3-1 quattro caselle passano da fossa a pozza d'acido, in 3Y P14 e S14 tornano baratro, come il resto della riga fuori dal ponte; in 3Z N14, T14, N20 e T20 tornano pavimento della caverna. La legenda di stampa va a capo misurata e usa una pagina, o il minor numero di fogli.
+- **Decisioni:** 2B e M7-B restano fuori perché Jfs non le ha approvate. Il renderer accende i segni nuovi dalla direttiva della mappa, senza la variabile `RS_STILE_MAPPE`.
+- **Misura:** prima della correzione la legenda resa da validate_maps differiva da quella del comando; dopo, validate_maps è verde. La ricerca del posto dei cartigli misurava il filo su ogni quarto di casella: validate_maps era passato da 11 s a 438 s; corretto, gira in circa 33 s con gli stessi byte.
+- **Questioni aperte:** il cono nella griglia 2B; M7-B (porta segreta, verso delle scale, porte delle torri e merli non ancora su main, resa in `simboli-mappe/giro65/`); il contratto JSON di M7-B da aggiornare quando entra. Il custode del canone ha dato sette rilievi gialli, nessun rosso: due corretti nella PR, restano aperti: (1) In 3Y `@dirupo S10-AD19` copre anche la colonna AD, che è roccia (come nella resa approvata): `Hammerfist-L3-REVISED-Ultra-Clear.md:424`; chiude questo thread. (2) Nala è sul Bastione G1 nella mappa 2A e alla Torre Est nel libretto campale (già su main): `Hammerfist-L2-REVISED-Ultra-Clear.md:428, 553, 873` · `ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md:61`; chiude 6SvvfjgB, con la scelta del DM. (3) Il «CUNEO AL CANCELLO» sta in realtà nel cortile esterno: `Hammerfist-L2-REVISED-Ultra-Clear.md:430`; chiude questo thread. (4) Re Thorek è detto «morente», le mappe nuove dicono «ferito» (già su main): `Hammerfist-L2-REVISED-Ultra-Clear.md:564` · `ARC08-01-GUIDA-DM.md:1619, 1643` · `ARC08-11-PONTE-ARRIVO.md:73`; chiude questo thread la riga 564 della mappa; 6SvvfjgB gli altri due file. (5) In 3Z Dana cammina in Q20, dove la mappa mette i balestrieri del cerchio interno sud: `ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md:3294` · `Hammerfist-L3-REVISED-Ultra-Clear.md:523`; chiude 6SvvfjgB.
+
+
+### MS-0614 · 2026-12-24 · Italiano delle serate, Dara e la torre delle campane
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc08 italiano traduttese read-aloud dara gemma-viola torre-campane hammerfist bastione-b2 canone
+- **Origine:** Jfs, 24/12 17:39 (le frasi tradotte dall'inglese si correggono anche se votate) e card delle 18:26 sulla torre.
+- **Testo:** Tre frasi dei box di `ARC08-DEF-1` e `DEF-2` riscritte in italiano. Quattro frasi votate che la passata aveva cambiato (Consiglio, pattuglia, primo urto, porta di mithral) sono tornate com'erano il 25/12: decide Jfs su prima e dopo. Su Dara, canone è solo il messaggio del 30/11: se nessuno prende la gemma viola la muove il DM come guida della ricognizione. «Non è mai del DM» (25/11) era una nostra deduzione, senza card: ora i master dicono «meglio se la gioca qualcuno; altrimenti la muove il DM»; il libretto `ARC08-18`, già su main, dice «resta Dara, e la muove il DM». Canone 24/12 (card «torre delle campane»): la torre a nord del 372 nel 1372 è inglobata nel muro nord, B2 è una costruzione nuova, mappe invariate.
+- **Frana e lupi (`ARC08-DEF-1`, Scena 8):** la frana colpisce chiunque sia in F7-G12, eroi compresi; chi taglia le corde quando l'eroe è già nella striscia colpisce anche lui. I lupi escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava.
+- **Guastatori:** card 24/12 «Solo se l'ovest è vuoto»: in `ARC08-DEF-2` Scena 7 quattro hobgoblin coi rampini al round 4. Correzioni del 25/12: sono altri rispetto ai minatori della Scena 5; i due soldati di D24 e F24 li tengono impegnati fino al round 6; il round si conta dall'inizio della scena; il prezzo (2d4 nani, una volta sola) si paga oltre all'1d4 a round della via vuota. Tutto INFERRED tranne il «solo se l'ovest è vuoto».
+- **Questioni aperte:** nessuna sui balestrieri di Dara: `ARC08-19`, tabella «Se una sera manca un giocatore», riga «Dara», dice che resta suo e che la muove il DM, con ordini, gesto e dadi; i suoi reparti non si scambiano e il punto eroe non lo spende.
+
+### MS-0615 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
 
 - **Data:** 2026-12-25
 - **PR:** —

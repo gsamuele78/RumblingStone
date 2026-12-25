@@ -636,8 +636,9 @@ DM»]`:
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
 | **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 5 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
-Dara gioca sempre: se nessun giocatore la prende, la muove il DM alla Torre Ovest (`ARC08-DEF-1`, Scena 8). Le prove simulate non contano l'eroe
-del DM.
+Dara: meglio se la gioca qualcuno; altrimenti la muove il DM alla Torre Ovest
+(`ARC08-DEF-1`, Scena 8), con le sue righe di tattica di `ARC08-01`. Le prove
+simulate non contano l'eroe del DM.
 
 **Il gesto da leggenda: un punto eroe a testa** `[CANONE — DM 2026-11-25,
 card «gesto da leggenda»]`. La regola intera, con la fonte, gli usi e le
@@ -820,7 +821,8 @@ tutti insieme.<!-- /storico -->
 La geometria è quella della tabella MISURE della MAPPA 2A<!-- apparato -->, in testa a
 `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->, con le quote a gradoni<!-- apparato --> decise
 dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sulla piana,
-cortile interno a +100, bastioni nord e cittadella a +120. Gli accampamenti
+cortile interno a +100, bastioni nord e cittadella a +120. La torre delle campane che nel 372 stava a nord è oggi
+inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. Gli accampamenti
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
 con cinque gomiti, e dal gomito di M35 (MAPPA 1), a circa 100 m, i giganti
 arrivano a tirare.
@@ -926,7 +928,7 @@ mezz'ora di marcia dalla statua.
 > il fumo dei fuochi della notte, e la polvere che non si posa. Sulla strada a
 > tornanti i giganti trascinano qualcosa di pesante. Più su, fra gli
 > stendardi rossi, un orog sopra un lupo nero non si muove; accanto a lui una
-> sagoma più alta degli altri discute con se stessa in tre voci. Sulle mura
+> sagoma più alta degli altri discute con se stessa a tre voci. Sulle mura
 > nessuno parla. Poi, da laggiù, un corno.*
 
 <!-- storico -->Il box sostituisce l'introduzione della prima stesura, che metteva «la spada
@@ -1869,7 +1871,7 @@ Il canto non è una carta: è la ragione per cui le Mura devono reggere.
   canto:
 
 > **Read-aloud (Tolkien lead) — le Mura, al tramonto.** *L'ultima nota non
-> finisce. Passa dalle voci alla pietra, e la pietra la tiene. Sotto i piedi
+> finisce. Passa dalle voci alla pietra, e la pietra la trattiene. Sotto i piedi
 > il camminamento vibra come una corda pizzicata, e lungo tutta la cinta la
 > polvere si alza dalle fessure e ricade. Giù, sulla rampa, un gigante perde
 > l'appoggio. Sigrun Cantoprofondo apre gli occhi, e per la prima volta dal
@@ -1893,8 +1895,8 @@ cortile per il settore dopo (il libretto dice «entra come terzo
 reparto», al singolare). Quando entra, il morale sale di **2** `[CANONE — DM 2026-11-08, MASTER-DEF D6, la riserva a +2]`.
 
 > **Read-aloud (Casa di Davide lead) — il cortile esterno, la riserva.** *Il
-> capitano della riserva si alza dalla cassa prima che il corno abbia finito.
-> Non dice niente. Batte due volte lo scudo col manico dell'ascia, e trenta
+> capitano della riserva si alza dalla cassa di quadrelli prima che il corno
+> abbia finito. Non dice niente. Batte due volte lo scudo col manico dell'ascia, e trenta
 > nani che hanno aspettato due giorni seduti nella polvere si alzano tutti
 > insieme. Il rumore dei loro stivali sul selciato copre per un momento
 > quello della battaglia. Che fate?*
@@ -1933,7 +1935,7 @@ in più se qualcuno scende nelle gallerie (sotto, «La mina sotto le torri»).
 > tanto passa il pollice sull'angolo lucido della targa, sempre lo stesso,
 > come si fa con una cosa che si conosce a memoria. Sotto, nel cortile
 > esterno, i feriti dormono contro la scarpa, e l'orda accende i suoi fuochi
-> sulla piana più vicino di ieri.*
+> sulla piana, più vicini di ieri.*
 
 La targa è quella di bronzo sopra l'arco, nera di fumo, che il re incise
 mille anni fa (`ARC08-DEF-1`, Zona 2): il box non la spiega.
@@ -2118,8 +2120,8 @@ giunzione era aperta.*
 
 > **Read-aloud (Tolkien lead, Salvatore support) — le gallerie di Zeth.** *Dietro
 > le pietre smosse l'aria è più fredda della cantina, e sa di polvere
-> bagnata. La scala scende diritta e stretta, un nano alla volta, fra pareti
-> lavorate a scalpello, a tacche piccole e pari, e in una fessura è rimasto
+> bagnata. La scala scende diritta, così stretta che ci passa un nano alla volta, fra pareti
+> lavorate a scalpello, a tacche piccole e regolari, e in una fessura è rimasto
 > un anello di ferro con un capo di corda marcita. In fondo, subito sotto le
 > fondamenta, la roccia è aperta di fresco, a scaglie chiare, e c'è odore di
 > legno appena tagliato. Dal buio, lontani, arrivano i colpi del piccone: due,
@@ -2541,8 +2543,8 @@ piattaforma.
 > dell'orda. Lo suona il cavaliere. Il drago scende in cerchio di là dal
 > fossato, dalla parte della Torre Ovest, nero contro il fumo della piana,
 > finché si distinguono le cinghie della sella. L'ombra passa sulle facce una
-> per una. Dentro la scala del bastione ovest si sente salire il ferro della
-> Guardia. Che fate?*
+> per una. Dentro la scala del bastione ovest si sente la Guardia che sale,
+> con un gran rumore di ferro. Che fate?*
 
 Se nessuno lo ha trattenuto, al corno il Re è all'ultima rampa della scala di
 G1, e al round 2 è sulla piattaforma sopra il cancello, fra G1 e G2, dietro gli
@@ -2679,8 +2681,8 @@ contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi ogg
 Al round 3, quando prepara il cono:
 
 > **Read-aloud (Salvatore lead) — il round 3, il respiro.** *Il drago resta
-> sospeso dov'è e spalanca le fauci, quanto può una bestia e poi ancora,
-> finché si sente scattare un osso. Il petto si gonfia, e dentro c'è un rumore
+> sospeso dov'è e spalanca le fauci, quanto può una bestia, e anche oltre,
+> finché si sente schioccare un osso. Il petto si gonfia, e dentro c'è un rumore
 > come di una pentola enorme che comincia a bollire. Dalle narici escono due
 > fili di fumo verde che scendono fino all'acqua del fossato e la fanno
 > sfrigolare. Il Re alza lo scudo. Non si muove di un passo. Che fate?*
@@ -2980,7 +2982,7 @@ Se la protezione ha retto (sopra, «Se la protezione regge»):
 
 > **Read-aloud (Mercer lead) — il cancello, dopo il soffio, il Re in piedi.**
 > *L'acido smette di cadere, e per un momento si sente solo la pietra che
-> frigge. Poi il fumo si apre. Il Re è in piedi. L'acido gli scorre giù dallo
+> sfrigola. Poi il fumo si apre. Il Re è in piedi. L'acido gli scorre giù dallo
 > scudo e gocciola a terra, e lui si guarda la mano, come se fosse di un
 > altro. Giù nel cortile esterno un nano batte l'ascia sullo scudo, una volta.
 > Poi gli altri gli vanno dietro. Che fate?*
@@ -3181,6 +3183,23 @@ la prova gli riesce gli orchi non arrivano. Se fallisce paga il prezzo della
 via, e quel lato cade al round tirato<!-- apparato -->
 `[INFERRED — Il lato della torretta caduta conta come una via, anche nella fase 3?; base: «Come si tiene una via», DM 2026-10-22; la fase 3 aveva solo il chokepoint, e gli orchi delle torrette arrivano lì]`<!-- /apparato -->.
 
+**I quattro coi rampini** `[CANONE — DM 2026-12-24, card «guastatori da
+ovest»: solo se l'ovest è vuoto]`. Il lato ovest è sguarnito se, all'inizio del
+round 4, nessun pregen tiene la scala ovest, il suo camminamento o la torretta, e
+nessuna *barriera di lame* o *muro di pietra* lo chiude. I nani ai posti non
+contano: guardano le rampe. Il DM controlla una volta sola, al round 4, contato
+dall'inizio della scena come quelli dell'orda. Allora altri quattro hobgoblin,
+che non sono i minatori della Scena 5 (Appendice A.12: le cifre
+del guastatore, CA 19, 26 pf) scendono coi rampini dal fianco della montagna e
+al round 4 sono sul camminamento ovest. I due soldati del presidio in D24 e F24, che non sono
+pregen, li tengono impegnati fino al round 6. Un pregen che li raggiunge li combatte sulla griglia.
+Se al round 6 nessuno è arrivato, i nani li buttano giù da soli: tira **2d4**
+una volta sola, tanti nani dell'arco ovest cadono, e cadono anche i quattro
+hobgoblin. Questo prezzo si paga in più dell'1d4 a round della via
+vuota; gli orchi della torretta arrivano al loro round. Il DM non annuncia i
+quattro prima<!-- apparato -->
+`[INFERRED — La soglia e il prezzo dei quattro sono questi (lato vuoto al round 4; i due soldati li tengono fino al round 6; 2d4 nani una volta sola, oltre all'1d4 a round della via vuota)?; base: proposta del 22/12 (quattro hobgoblin, rampini, round 4)]`<!-- /apparato -->.
+
 **Richiamarli, e quando.** Dalla torretta al cortile ci vogliono **4 o 5
 round**: porticina, camminamento, salita interna. Per entrare con gli ultimi
 vanno chiamati **entro il round 14**. Chi li chiama lascia il lato vuoto: gli
@@ -3254,7 +3273,7 @@ minuti.
 > **Read-aloud (Salvatore lead) — l'incrocio, il silenzio.** *Il tunnel si
 > apre in una caverna più grande, e le torce non arrivano alle pareti. Sei
 > bocche nere intorno, e in mezzo una colonna di roccia viva coperta di rune
-> di direzione. Le stalagmiti salgono dal pavimento come alberi pietrificati,
+> che indicano la strada. Le stalagmiti salgono dal pavimento come alberi pietrificati,
 > e le ombre delle torce ci girano intorno. Le urla degli orchi sono lontane,
 > adesso. Troppo lontane. Sulla barella il Re respira piano, a scatti. Nessuno
 > dice niente, perché nessuno vuole essere il primo a dire che c'è troppo
@@ -3521,7 +3540,7 @@ ordini dei pregen.*
 > luce delle torce resta bianco, e sulla porta sono incisi re che nessuno
 > dei vivi ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
 > primo dei portatori ci appoggia la mano, la porta si apre verso l'interno
-> senza un suono. Dentro, molto più in basso, si sente l'acqua.*
+> senza fare rumore. Dentro, molto più in basso, si sente l'acqua.*
 
 La porta si apre perché sulla barella c'è il Re con la Corona: risponde al
 sangue di Hammerfist, e il primo portatore è solo la mano che tocca. Se il
