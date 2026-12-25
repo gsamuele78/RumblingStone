@@ -629,6 +629,26 @@
       "deterministic": true
     },
     {
+      "name": "genera_fogli_salita",
+      "description": "«Ristampo i fogli della salita: come rifaccio le immagini approvate?»\n\nProvvisorio: i quattro fogli della salita a Hammerfist, per giocatori e DM, in 8 PNG da stampare in 08_La Battaglia Di Hammerfist/Mappe/salita-stampa/, con il credito delle icone in una fascia in fondo. Geometria e testi sono scritti nello script, che non legge i contratti di sentiero-specchio/. Lo sostituirà render_map_svg (proposta ADR-0202, non ancora nel repo). Rasterizza con genera_fogli_salita.js: vuole node e playwright installati a mano (canale unstable).",
+      "use_case": "«Ristampo i fogli della salita: come rifaccio le immagini approvate?»",
+      "invocation": "python3 scripts/genera_fogli_salita.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "08_La Battaglia Di Hammerfist/Mappe/salita-stampa/"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "node o playwright mancanti, o rasterizzazione fallita"
+      },
+      "deterministic": false
+    },
+    {
       "name": "genera_pianta_citta",
       "description": "«Ho spostato una porta di Rethmar nel programma: come rifaccio la pianta, e come so che quella nel repo è ancora quella vera?»\n\nRigenera le piante di Rethmar, Dauth e Channathgate dai loro programmi in scripts/piante/ (motore organica.py: Voronoi, vie, lotti, mura), nel posto canonico; con --check controlla che le piante committate siano identiche a quelle che i programmi producono (ADR-0102).",
       "use_case": "«Ho spostato una porta di Rethmar nel programma: come rifaccio la pianta, e come so che quella nel repo è ancora quella vera?»",
