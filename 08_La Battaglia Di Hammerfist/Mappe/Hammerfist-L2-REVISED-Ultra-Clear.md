@@ -312,7 +312,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; BH54 ; Borin Giuraferro (Ftr) ; BG
 @mark 9 ; AD69 ; Dara Occhiolesto (Rgr) ; DO
 @mark 10 ; AC69 ; Balestrieri Torre Ovest (GS 3)
-@mark 11 ; CM69 ; Balestrieri Torre Est (GS 3)
+@mark 11 ; CM69 ; Torre Est: 10 balestrieri (GS 3); con gli 8 serventi, 18 segnalini
 @mark 12 ; AY66 ; Nala Cantapietre (Brd) ; NC
 @mark 13 ; BB69 ; Bastione G1: 30 veterani, 10 balestrieri, 8 serventi
 @mark 14 ; BP69 ; Bastione G2: 30 veterani, 10 balestrieri, 8 serventi
@@ -657,6 +657,8 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
 
+> Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dalla riserva fuori griglia nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi è nel mazzo a fine giorno resta lì. Le caselle di quei reparti le sceglie il DM al momento.
+>
 > Gli stati sono esiti aperti (D13): il trigger è dei dadi e delle scelte
 > dei PG (quanto riescono a rallentare i danni strutturali), mai del
 > copione — i PF/giorno sopra sono il ritmo di riferimento del file, non
@@ -908,6 +910,8 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 ## MAPPA 2B-CORRETTA REVISED: ATTACCO DEL DRAGO - ULTRA CHIARA
 **SVG**: `rendered/Hammerfist-L2-REVISED-Ultra-Clear_map03_mappa-2b-corretta-revised-attacco-del-drago-sui.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 60m × 39m (40 colonne × 26 righe, 1,5 m/quadretto)
+> PROPOSTA (INFERRED): il testo (ARC08-DEF-2, «Comparse» e «Dove sta chi») dà il numero e il luogo del presidio di G1 (circa 28 nani, più il servente alla balista M20), non le caselle. Qui sono nelle righe 14-16 di G1 (colonne I-R) e il servente in N20, accanto alla balista. Il cavaliere hobgoblin, alla spalla del drago, è in V24. Da confermare col DM.
+
 **Incontro:** Incontro Boss 2E — Il Soffio della Morte (Fauci di Palude, picchiata sul comando)
 **Quando si usa:** Giorno 3, round speciale (guida: `../ARC08-01-GUIDA-DM.md` § Incontro 2B/2E e "MAPPA 2B-CORRETTA")
 **Dove sta nella 2A:** è il tratto centrale del fronte sud, colonne AO-CB e righe 53-78 della 2A (colonna 2B = colonna 2A − 40, riga 2B = riga 2A − 52). Nord in alto: il cortile esterno sopra, il fossato e l'orda sotto.
@@ -933,17 +937,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 11 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 12 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 13 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🪜 🔵 🔵 🔵 🔵 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 17 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫
 18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
 19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🔵 🔵 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔵 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
 21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
 22 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🪵 🪵 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 23 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
-24 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
+24 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🔴 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 25 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 26 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩
 
@@ -954,7 +958,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @dislivello +15 m ; sul cortile esterno (+95 m sulla piana)
 @taglia T24 ; Enorme
 @mark 1 ; T24 ; Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)
-@mark 2 ; U18 ; Guardie Reali (Elite, PF ~42)
+@mark 2 ; U18 ; Guardie Reali (Elite, PF ~42), dodici sulla piattaforma
 @mark 3 ; T19 ; Re Thorek XIII (Ftr/Nobile, PF 195): salito sul cancello al corno del drago, per tenere i nani ai posti
 @mark 4 ; S19 ; Borin Giuraferro (Ftr)
 @mark 5 ; AC16 ; Harbek Runaforte (Clr)
@@ -963,6 +967,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; AA9 ; Cantitrici della Pietra (Clr/Brd)
 @mark 9 ; K26 ; Orchi sulla riva del fossato
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
+@mark 11 ; N16 ; Presidio di G1 (nani del bastione, GS 3-4)
+@mark 12 ; K14 ; Presidio di G1 (nani del bastione, GS 3-4)
+@mark 13 ; P14 ; Presidio di G1 (nani del bastione, GS 3-4)
+@mark 14 ; N20 ; Ingegneri da Guerra, serventi della balista M20 (Bastione G1) (GS 3)
+@mark 15 ; V24 ; Cavaliere hobgoblin in piastre nere, GS 11, sella bassa alla spalla del drago (PROPOSTA)
 @path Picchiata di Fauci (60 → 34,5 → 31,5 → 18 m di quota, round 1-5; picchiata fino a 24 m), da sud ; AI26 V24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
