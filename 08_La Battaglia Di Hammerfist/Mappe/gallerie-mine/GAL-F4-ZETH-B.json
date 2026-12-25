@@ -1,320 +1,316 @@
 {
- "schema_version": "1.0",
- "title": "GALLERIE 4 DI 4: Zeth-B, parete della runa e sentinelle",
- "scale_m_per_square": 1.5,
- "units_in": "squares",
- "map_size": [
-  40,
-  16
- ],
- "base_terrain": "⛰",
- "tipo": "tattica",
- "ambiente": "caverna",
- "north": "N",
- "regions": [
-  {
-   "terrain": "🟤",
-   "rect": [
-    7,
-    8,
-    2,
-    1
-   ]
+  "schema_version": "1.0",
+  "title": "GALLERIE 4 DI 4: Zeth-B, parete della runa e sentinelle",
+  "scale_m_per_square": 1.5,
+  "units_in": "squares",
+  "map_size": [
+    40,
+    16
+  ],
+  "base_terrain": "⛰",
+  "tipo": "tattica",
+  "ambiente": "caverna",
+  "north": "N",
+  "regions": [
+    {
+      "terrain": "🟤",
+      "rect": [
+        7,
+        8,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        4,
+        9,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        24,
+        9,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        2,
+        10,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        8,
+        10,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        22,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        2,
+        11,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        10,
+        11,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        20,
+        11,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        30,
+        11,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        11,
+        12,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        19,
+        12,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        32,
+        12,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        13,
+        13,
+        8,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        35,
+        13,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        16,
+        14,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        0,
+        10,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        0,
+        11,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        36,
+        12,
+        1,
+        1
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "type": "⬛",
+      "at": [
+        3,
+        11
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        3,
+        10
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        25,
+        9,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        25,
+        10,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        25,
+        11,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        37,
+        13
+      ]
+    }
+  ],
+  "units": [
+    {
+      "faction": "Nemici",
+      "name": "Sentinella hobgoblin",
+      "token": "🔴",
+      "at": [
+        15,
+        12
+      ],
+      "quantity": 1,
+      "cr": "INFERRED"
+    },
+    {
+      "faction": "Nemici",
+      "name": "Sentinella hobgoblin",
+      "token": "🔴",
+      "at": [
+        15,
+        13
+      ],
+      "quantity": 1,
+      "cr": "INFERRED"
+    }
+  ],
+  "sale": [
+    {
+      "at": [
+        37,
+        13
+      ],
+      "verso": "N"
+    },
+    {
+      "rect": [
+        25,
+        9,
+        2,
+        3
+      ],
+      "verso": "E",
+      "quota_da": "-37,5 m",
+      "quota_a": "-36 m"
+    }
+  ],
+  "tattiche": [
+    "Le due sentinelle stanno a 18 m dalla parete con la runa: il limite della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.",
+    "Il pozzo centrale e' un quadretto che sale allo Zeth-A: si passa spremendosi."
+  ],
+  "evoluzione": [
+    {
+      "stato": "A (iniziale)",
+      "trigger": "-",
+      "griglia": "com'e' disegnata",
+      "effetto": "-"
+    },
+    {
+      "stato": "Runa aperta",
+      "trigger": "runa attivata dalla parete",
+      "griglia": "quadretto della porta (3,10) aperto",
+      "effetto": "passaggio verso la M7-E"
+    }
+  ],
+  "note_dm": [
+    "Zeth-B e' la galleria antica intera, senza crolli. Le rune sono sulla parete e non compaiono in griglia."
+  ],
+  "luogo": "Zeth-B, galleria antica verso la giunzione M7-E",
+  "quota": "-36 m ; livello -2 della M7-S, INFERRED",
+  "dislivello": "+1,5 m ; la galleria sale verso est",
+  "nomi_in_legenda": {
+    "🚪": "Parete con la runa (si apre solo con la runa)",
+    "🪜": "Gradini (+1,5 m) e, a est, il pozzo",
+    "⬛": "Parete di roccia lavorata, accanto alla porta della runa"
   },
-  {
-   "terrain": "🟤",
-   "rect": [
-    4,
-    9,
-    6,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    24,
-    9,
-    6,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    2,
-    10,
-    5,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    8,
-    10,
-    4,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    22,
-    10,
-    10,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    2,
-    11,
-    2,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    10,
-    11,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    20,
-    11,
-    5,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    30,
-    11,
-    5,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    11,
-    12,
-    6,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    19,
-    12,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    32,
-    12,
-    6,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    13,
-    13,
-    8,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    35,
-    13,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    16,
-    14,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    0,
-    10,
-    4,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    0,
-    11,
-    4,
-    1
-   ]
-  }
- ],
- "structures": [
-  {
-   "type": "⬛",
-   "at": [
-    3,
-    11
-   ]
-  },
-  {
-   "type": "🚪",
-   "at": [
-    3,
-    10
-   ]
-  },
-  {
-   "type": "🪜",
-   "rect": [
-    25,
-    9,
-    2,
-    1
-   ]
-  },
-  {
-   "type": "🪜",
-   "rect": [
-    25,
-    10,
-    2,
-    1
-   ]
-  },
-  {
-   "type": "🪜",
-   "rect": [
-    25,
-    11,
-    2,
-    1
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    36,
-    12
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    37,
-    13
-   ]
-  }
- ],
- "units": [
-  {
-   "faction": "Nemici",
-   "name": "Sentinella hobgoblin",
-   "token": "🔴",
-   "at": [
-    15,
-    12
-   ],
-   "quantity": 1,
-   "cr": "INFERRED"
-  },
-  {
-   "faction": "Nemici",
-   "name": "Sentinella hobgoblin",
-   "token": "🔴",
-   "at": [
-    15,
-    13
-   ],
-   "quantity": 1,
-   "cr": "INFERRED"
-  }
- ],
- "sale": [
-  {
-   "at": [
-    36,
-    12
-   ],
-   "verso": "E"
-  },
-  {
-   "at": [
-    37,
-    13
-   ],
-   "verso": "N"
-  },
-  {
-   "rect": [
-    25,
-    9,
-    2,
-    3
-   ],
-   "verso": "O",
-   "quota_da": "-36 m",
-   "quota_a": "-37,5 m"
-  }
- ],
- "tattiche": [
-  "Le due sentinelle stanno a 18 m dalla parete con la runa: il limite della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.",
-  "Il pozzo centrale e' un quadretto che sale allo Zeth-A: si passa spremendosi."
- ],
- "evoluzione": [
-  {
-   "stato": "A (iniziale)",
-   "trigger": "-",
-   "griglia": "com'e' disegnata",
-   "effetto": "-"
-  },
-  {
-   "stato": "Runa aperta",
-   "trigger": "runa attivata dalla parete",
-   "griglia": "quadretto della porta (3,10) aperto",
-   "effetto": "passaggio verso la M7-E"
-  }
- ],
- "note_dm": [
-  "Zeth-B e' la galleria antica intera, senza crolli. Le rune sono sulla parete e non compaiono in griglia."
- ],
- "luogo": "Zeth-B, galleria antica verso la giunzione M7-E",
- "quota": "-36 m ; livello -2 della M7-S, INFERRED",
- "dislivello": "+1,5 m ; la galleria sale verso est",
- "nomi_in_legenda": {
-  "🚪": "Parete con la runa (si apre solo con la runa)",
-  "🪜": "Pozzo coi gradini"
- },
- "deroghe": [
-  {
-   "codice": "zone/separate",
-   "motivo": "la parete con la runa separa la galleria dalla M7-E di proposito: si apre solo con la runa"
-  }
- ]
+  "deroghe": [
+    {
+      "codice": "zone/separate",
+      "motivo": "la parete con la runa separa la galleria dalla M7-E di proposito: si apre solo con la runa"
+    }
+  ]
 }

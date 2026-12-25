@@ -25,7 +25,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 01 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 02 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 ⛰ ⛰ ⛰ ⛰ 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 ⛰ ⛰ ⛰ 🟫 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 05 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🟤 ⛰ ⛰ 🟤 🟤 ⛰
 06 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🕳 🟤 🟤 🟤 🟤 🪜 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🕳 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰
@@ -34,13 +34,19 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 @north N
 @stile simboli
-@scritta B2 ; ZETH-A
+@scritta F2 ; STRETTOIA
+@scritta A6 ; FRATTURA
+@scritta O2 ; TORRE OVEST (NUOVO)
+@scritta Y2 ; ZETH-A: VECCHIA, 372
+@scritta AO2 ; TORRE EST (NUOVO)
+@scritta R8 ; FENDITURA
+@scritta Y8 ; GIÙ ALLO ZETH-B
 @tipo tattica caverna
 @luogo Zeth-A, galleria antica sotto Hammerfist
 @quota −21 m ; quota della galleria, INFERRED
 @dislivello −9 m ; sotto il ramo nuovo ovest, INFERRED
 @deroga zone/separate ; la fenditura 1,5 m taglia lo Zeth-A di proposito: il passaggio e' un salto (schizzo DM, foglio 1)
-@nome 🪨 ; Strettoia, un quadretto
+@nome 🪨 ; Calcinacci (terreno difficile); in E4 la strettoia di un quadretto
 @nome 🕳 ; Fenditura 1,5 m, fonda 6 m
 @nome 🪜 ; Pozzo centrale: scala giu' allo Zeth-B
 @sale Y6 ; S
@@ -122,7 +128,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo S5-S5 ; hobgoblin
 @ruolo R6-R6 ; hobgoblin
 @ruolo Q5-Q5 ; hobgoblin
-@scritta B2 ; TORRE OVEST
+@scritta K3 ; TORRE OVEST: CAMERA
+@scritta N11 ; RAMO NUOVO DEI NANI
+@scritta E29 ; ZETH-A: VECCHIA, 372
 @tipo tattica caverna
 @luogo Sotto la Torre Ovest, camera e ramo dei nani
 @quota -9 m ; camera Ovest, INFERRED
@@ -131,9 +139,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @nome 🪜 ; Scala a gradini, quota in metri
 @nome 💀 ; Soffitto instabile: zona di crollo
 @taglia V5 ; grande
-@sale K8-L13 ; S ; -9 m ; -13 m
-@sale M14-Q15 ; O ; -13 m ; -17 m
-@sale R17-S23 ; S ; -17 m ; -21 m
+@sale K8-L13 ; N ; -13 m ; -9 m
+@sale M14-Q15 ; O ; -17 m ; -13 m
+@sale R17-S23 ; N ; -21 m ; -17 m
 @sale AB5 ; N
 @mark 1 ; W6 ; Ogre (INFERRED)
 @mark 2 ; S5 ; Hobgoblin guastatore
@@ -196,9 +204,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 01 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪵 🪵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🪵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🪵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⚫ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -230,20 +238,22 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo P12-P12 ; hobgoblin
 @ruolo Q13-Q13 ; hobgoblin
 @ruolo S8-S8 ; veterano
-@scritta B2 ; TORRE EST
+@scritta L4 ; TORRE EST: CAMERA
+@scritta P16 ; RAMO NUOVO DEI NANI
+@scritta E29 ; ZETH-A: VECCHIA, 372
 @tipo tattica caverna
 @luogo Sotto la Torre Est, camera e nicchia del sergente
-@quota -9 m ; camera Est, INFERRED
+@quota -7,5 m ; camera Est, 1,5 m sopra la galleria, INFERRED
 @dislivello -21 m ; Zeth-A sotto la torre, INFERRED
 @nome 🪵 ; Puntello di legno vecchio
 @nome 🟨 ; Scavo di stanotte, roccia chiara
 @nome 💧 ; Pozza d'acqua 2x3 sul pavimento
 @nome 🪜 ; Scala bagnata: Equilibrio CD 15 in discesa
 @taglia M12 ; grande
-@sale I10-J11 ; N ; -9 m ; -13 m
-@sale M14-N17 ; S ; -13 m ; -17 m
-@sale R18-W19 ; E ; -17 m ; -17 m
-@sale Z20-AA25 ; S ; -17 m ; -21 m
+@sale I10-J11 ; N ; -9 m ; -7,5 m
+@sale M14-N17 ; N ; -13 m ; -9 m
+@sale R18-W19 ; O ; -17 m ; -13 m
+@sale Z20-AA25 ; N ; -21 m ; -17 m
 @mark 1 ; N13 ; Ogre (INFERRED)
 @mark 2 ; P12 ; Hobgoblin guastatore
 @mark 3 ; Q13 ; Hobgoblin guastatore
@@ -311,7 +321,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 10 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🪜 🪜 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 11 ⬜ ⬜ ⬜ 🚪 🟤 🟤 🟤 ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🪜 🪜 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 12 ⬜ ⬜ ⬜ ⬛ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🪜 🪜 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
-13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🔴 🟤 ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪜 🟤 ⛰ ⛰
+13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🔴 🟤 ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
 14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🔴 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🪜 ⛰ ⛰
 15 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 16 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -320,17 +330,19 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @stile simboli
 @ruolo P13-P13 ; hobgoblin
 @ruolo P14-P14 ; hobgoblin
-@scritta B2 ; ZETH-B
+@scritta E3 ; ZETH-B: VECCHIA, 372
+@scritta E9 ; PARETE DELLA RUNA
+@scritta AH16 ; POZZO: SU ALLO ZETH-A
+@nome ⬛ ; Parete di roccia lavorata, accanto alla porta della runa
 @tipo tattica caverna
 @luogo Zeth-B, galleria antica verso la giunzione M7-E
 @quota -36 m ; livello -2 della M7-S, INFERRED
 @dislivello +1,5 m ; la galleria sale verso est
 @deroga zone/separate ; la parete con la runa separa la galleria dalla M7-E di proposito: si apre solo con la runa
 @nome 🚪 ; Parete con la runa (si apre solo con la runa)
-@nome 🪜 ; Pozzo coi gradini
-@sale AK13 ; E
+@nome 🪜 ; Gradini (+1,5 m) e, a est, il pozzo
 @sale AL14 ; N
-@sale Z10-AA12 ; O ; -36 m ; -37,5 m
+@sale Z10-AA12 ; E ; -37,5 m ; -36 m
 @mark 1 ; P13 ; Sentinella hobgoblin (INFERRED)
 @mark 2 ; P14 ; Sentinella hobgoblin (INFERRED)
 ```
