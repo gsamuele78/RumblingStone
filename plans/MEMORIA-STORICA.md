@@ -7683,3 +7683,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rilievi minori:** in scheda la riga «Gli argani», e l'aiuto dei PG agli argani; balestra per le guardie reali e incremento di 36 m del rampino, marcati INFERRED dove manca la fonte; Schivare vale contro il drago designato; il dominio dei Nani di Brynja dà «Tempra Possente» (prima «Grande Tempra») e Brynja sta in K14. Re Thorek è «avvelenato» invece di «morente»; in Q20 sta Dana e il balestriere passa in Q21. Aggiornate le righe citate da `test_sim.py` della battaglia campale.
 - **Decisioni:** le quattro qui sopra sono di Jfs.
 - **Questioni aperte:** la riga del pregen morto di `ARC08-19` è nella PR #1115. «Morente» resta nel box narrante di `ARC08-01` (r.1532). `ARC08-17` r.83 vende *rianimare morti* fra un'ondata e l'altra: riguarda i PG, non i pregen, e va chiesto a Jfs se vale la stessa regola. Se il re a pochi pf esce come esca resta a Jfs. Agli argani: 4 nani a fossa, 12 dagli 800 veterani, scelta del coordinatore del 25/12, reversibile. Le mappe con «fianco est» sono in mano al thread mappe.
+
+### MS-0619 · 2026-12-25 · Yrsa può morire, e il Nemico Prescelto di Dara secondo le regole
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 arc07 yrsa pregen-morto dara nemico-prescelto orchi giganti draghi ettin gorthak fauci simulatore canone
+- **Origine:** scelte di Jfs del 25/12; per Dara la card «Dara: quanto vale il suo bonus contro gli orchi», risposta «+4, come da regole».
+- **Testo:** Yrsa muore a −10 come gli altri eroi e torna ad assedio finito: supera la card del 25/11 «Yrsa non scende sotto −9». Il Nemico Prescelto di Dara vale +4 contro gli orchi e +2 contro i giganti; contro i draghi non c'è. Supera +6/+4/+2. Toccati `ARC08-DEF-1`, `ARC08-DEF-2`, `ARC07-DEF-5`, `ARC08-10`, la scheda di Yrsa nel Bestiario, il booklet volume-arco, il simulatore dei duelli e il suo test. Rigenerate le impronte dei sistemi: l'uscita di `validate_modules` perde l'avviso su `ARC07-DEF-5`, che ora ha una marca INFERRED (dato, non codice).
+- **Decisioni:** le due qui sopra sono di Jfs. Lo stendardo nella Scena 2 di `ARC07-DEF-5`, se Yrsa è morta, è `INFERRED`: la proposta è un altro dei dieci capi, senza nome.
+- **Misura:** nel simulatore il bonus contro l'ettin Gorthak passa a +2; in `ARC08-DEF-2`, con Borin e Dara dalla torre, Gorthak fugge 82 volte su cento (prima 61) e Borin cade 81 (prima 65).
+- **Catena:** autore-master, regolista, custode-canone, autore-documenti.
+- **Questioni aperte:** dicono ancora +6/+4/+2 le schede (`ARC08-01`, `-02`, `-15`, `-18`, `-19`), la mappa L2 (r.983), il Bestiario di Dara, `sim.py` e `test_sim.py` della campale: le porta chi ha le schede. Chi tiene lo stendardo se Yrsa è morta. La tabella dei 50 danni della picchiata usa il vecchio +2 di Dara contro i draghi, e il suo script non è nel repo. Il cavaliere di Fauci tiene −1 di distanza.

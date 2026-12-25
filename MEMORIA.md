@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12: Yrsa può morire come gli altri eroi e torna ad assedio… | 🟡 le schede dicono ancora +6/+4/+2; resta aperto chi tiene lo stendardo se Yrsa è morta |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-050: la v28 del Drappo (pipeline ibrida FLUX 3), approvata da Jfs, sostituisc… | 🟡 approvata con difetti noti, scritti nel nodo (scala di 4 teste su 9, cavalieri, barba, manica, velo, neo, incarnato, 864×1536); non ancora su main; il nodo r… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12 su card: corrette le quattro frasi votate delle serate… | ✅ i disegni del lato ovest sono entrati con la #1119 |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le baliste nascoste coi cavi, col re in campo, diventano la scena normale del d… | 🟡 non giocata coi numeri nuovi |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-358: la CI confronta le impronte dei sistemi a ogni PR; rigenerata la fotogra… | ✅ `impronte.py --confronta` usciva 1 su `conformita_statblocchi` e `derive_statblocks` (main 457c78bb); la prova incrociata dice che la differenza viene solo d… |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-359: il lettore delle schede non prende i numeri da Boost log, Benchmark, cha… | ✅ proposte di `derive_statblocks` 6 → 3; `verifica_scheda`, `conformita_statblocchi` e `validate_bestiario` identici; nessun numero di scheda cambiato. Undici… |
-| 2026-12-24 | PIANO-STANDARD-STAMPA | Drappo di Tarsilia: la tavola della vigilia è ritagliata, l'ultimo quarto era u… | Booklet DM: stesse 86 pagine. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 618 voci, l'ultima MS-0618 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 619 voci, l'ultima MS-0619 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
