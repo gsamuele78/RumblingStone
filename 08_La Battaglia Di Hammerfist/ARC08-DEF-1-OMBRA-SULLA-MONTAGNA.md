@@ -1996,11 +1996,11 @@ quel file come MAPPA 1D, con il suo SVG<!-- /apparato -->.
 
 ### MAPPA 1D — IL PENDIO: l'avanguardia (Scena 8, tattica)
 
-![MAPPA 1D — Il pendio sotto le mura](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura.svg)
+![MAPPA 1D — Il pendio sotto le mura](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map03_mappa-1d-il-pendio-sotto-le-mura.svg)
 
 <!-- nuova-pagina -->
 
-![MAPPA 1D — Il pendio sotto le mura — Luoghi, zone e legenda](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura_legenda.svg)
+![MAPPA 1D — Il pendio sotto le mura — Luoghi, zone e legenda](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map03_mappa-1d-il-pendio-sotto-le-mura_legenda.svg)
 
 <!-- nuova-pagina -->
 

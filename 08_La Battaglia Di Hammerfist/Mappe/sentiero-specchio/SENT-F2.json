@@ -1,4 +1,5 @@
 {
+ "simboli_locali": {"🪝": "appiglio: ci si cala appesi sotto il ciglio"},
  "schema_version": "1.0",
  "title": "SALITA FOGLIO 2 DI 4: parete a est, vuoto a ovest",
  "scale_m_per_square": 1.5,
@@ -463,7 +464,7 @@
  ],
  "structures": [
   {
-   "type": "🔼",
+   "type": "🪝",
    "at": [
     5,
     3

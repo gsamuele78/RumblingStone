@@ -26,7 +26,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 04 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 05 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 🌫 🌫 🌫 🌫 🌫 🔼 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 🌫 🌫 🌫 🌫 🌫 🪝 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -46,6 +46,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 
 @north N
 @tipo tattica esterno
@@ -95,7 +96,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 🌫 🌫 🌫 🌫 🌫 🔼 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 🌫 🌫 🌫 🌫 🌫 🪝 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 05 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 06 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰
 07 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰
@@ -117,6 +118,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 
 @north N
 @tipo tattica esterno
@@ -185,9 +187,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 20 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 21 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 22 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-23 🌫 🌫 🌫 🌫 🌫 🌫 🔼 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🌫 🌫 🌫 🌫 🌫 🌫 🪝 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 
 @north N
 @tipo tattica esterno
@@ -256,9 +259,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T
 20 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
 21 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
 22 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🔼 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🪝 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 
 @north N
 @tipo tattica esterno

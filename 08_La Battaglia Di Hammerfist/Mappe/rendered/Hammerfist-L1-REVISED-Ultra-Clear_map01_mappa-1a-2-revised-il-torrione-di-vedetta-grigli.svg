@@ -129,9 +129,9 @@
 <ellipse cx="705.4" cy="852.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="704.0" cy="850.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="704.0" cy="850.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
-<ellipse cx="117.4" cy="1104.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
-<circle cx="116.0" cy="1102.0" r="10.36" fill="url(#g_1d6fd8)" stroke="#241c10" stroke-width="1.6"/>
-<circle cx="116.0" cy="1102.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+<ellipse cx="593.4" cy="1104.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="592.0" cy="1102.0" r="10.36" fill="url(#g_1d6fd8)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="592.0" cy="1102.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="621.4" cy="1104.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="620.0" cy="1102.0" r="10.36" fill="url(#g_1d6fd8)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="620.0" cy="1102.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
@@ -251,8 +251,8 @@
 <text x="656.4" y="1097" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
 <circle cx="684.4" cy="1093.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
 <text x="684.4" y="1097" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
-<circle cx="124.4" cy="1093.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
-<text x="124.4" y="1097" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<circle cx="600.4" cy="1093.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="600.4" y="1097" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
 <circle cx="684.4" cy="785.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
 <text x="684.4" y="789" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
 <circle cx="656.4" cy="673.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
@@ -285,7 +285,7 @@
 <text x="68" y="1301" font-size="11" fill="#3b2e1e">W37 — Nala Cantapietre (Brd)</text>
 <circle cx="54" cy="1312" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1315.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
-<text x="68" y="1316" font-size="11" fill="#3b2e1e">C37 — Borin Giuraferro (Ftr)</text>
+<text x="68" y="1316" font-size="11" fill="#3b2e1e">T37 — Borin Giuraferro (Ftr)</text>
 <circle cx="54" cy="1327" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1330.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
 <text x="68" y="1331" font-size="11" fill="#3b2e1e">W26 — Sergente Hobgoblin (sveglio, comando) (GS 6)</text>

@@ -3,15 +3,15 @@
 
 > **Stato**: canonico — **master tattico completo della Sessione 1** (piano
 > ARC-08, lotto MAPPE-UC 2026-07-23). Copre in griglia ultra-clear TUTTE le
-> mappe della sessione: **1A-2** (Torrione, sotto), **1A-1** (Sentiero
-> Nascosto), **1A-3** (Campo della Mano Rossa, vista strategica) e **1D**
+> mappe della sessione: **1A-2** (Torrione, sotto), **1A-1** (la salita,
+> in quattro fogli a parte), **1A-3** (Campo della Mano Rossa, vista strategica) e **1D**
 > (il pendio dell'avanguardia).
 > Narrativa/immagini: `Atlante-Hammerfist-Mappe-COMPLETE.md` (master visivo).
 > Le griglie nuove sono compilate da JSON (Modalità 3, `compile_map_json.py`).
 
 ### Indice mappe di questo file
 1. **MAPPA 1A-2 REVISED** — Torrione di Vedetta (40×40, 1,5 m)
-2. **MAPPA 1A-1 REVISED** — Il Sentiero Nascosto (20×100, 1,5 m)
+2. **MAPPA 1A-1** — La salita in quattro fogli (20×25 ciascuno, 1,5 m), in `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`
 3. **MAPPA 1A-3 REVISED** — Campo della Mano Rossa (60×60, 3 m/quadretto, strategica)
 4. **MAPPA 1D** — Il pendio sotto le mura, l'avanguardia (12×12, 1,5 m)
 
@@ -66,7 +66,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 34 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 35 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 36 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
-37 ⛰ ⛰ 🔵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔵 🔵 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+37 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔵 🔵 🔵 🔵 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 38 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 39 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 40 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
@@ -75,7 +75,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 1 ; U37 ; Dara Occhiolesto (poi cima torre) (Rgr)
 @mark 2 ; V37 ; Harbek Runaforte (Clr)
 @mark 3 ; W37 ; Nala Cantapietre (Brd)
-@mark 4 ; C37 ; Borin Giuraferro (Ftr)
+@mark 4 ; T37 ; Borin Giuraferro (Ftr)
 @mark 5 ; W26 ; Sergente Hobgoblin (sveglio, comando) (GS 6)
 @mark 6 ; V22 ; Guardia 1 (pattuglia) (GS 2)
 @mark 7 ; X28 ; Guardia 2 (pattuglia) (GS 2)
@@ -102,7 +102,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 ```
 VISTA DAL BASSO (PG Guardano Verso Torre) ↑
 
-        DIRUPO 40m ⛰️⛰️⛰️                                     
+        DIRUPO 60m ⛰️⛰️⛰️                                     
         │││││││││                                       CAMPO HOBGOBLIN
         │││││││││                                       (400m EST →→→)
         │││││││││                                            ⬜⬜⬜
@@ -200,15 +200,15 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 - Light: Bright 6m radius, Dim 12m radius
 - Effect: -5 prove di Nascondersi entro 12m
 
-**4 PG POSIZIONI INIZIALI 🔵:**
-- **Borin:** Colonna 03, Riga 37 (ovest solo, backup difensivo)
+**4 PG POSIZIONI INIZIALI 🔵** (arrivano dal foglio 4 della salita):
+- **Borin:** Colonna 20, Riga 37 (sud, retroguardia)
 - **Dara:** Colonna 21, Riga 37 (sud, poi scala torre)
 - **Harbek:** Colonna 22, Riga 37 (sud centro, spell support)
 - **Nala:** Colonna 23, Riga 37 (sud est, infiltrazione?)
 
 **DIRUPO OVEST ⛰️:**
 - Colonne 01-10, Righe 01-40 (intero lato ovest)
-- Caduta: 40m = 40d6 danni (morte quasi certa)
+- Caduta: 60 m = 20d6 danni, il tetto dell'SRD (morte quasi certa)
 - Warning: Visivamente ovvio (bordo chiaro)
 
 **ROCCE COPERTURA 🟫:**
@@ -243,14 +243,14 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 **FASE 4 - USCITA:**
 - **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono.
 - **Scontro**: EL 9 circa. Il sergente sotto i 25 pf fugge e, se ha un'azione, suona il corno.
-- **Corno**: dopo che Dara ha contato è «visti ma via»; prima, «allarme, e niente vista». Dopo il corno, cinquanta orchi in 10 round: si scappa per il canyon.
+- **Corno**: dopo che Dara ha contato è «visti ma via»; prima, «allarme, e niente vista». Dopo il corno, cinquanta orchi in 10 round: si scappa giù per la cengia.
 
 ---
 
 ### 🔍 DISTANZE CHIAVE:
 
 **PG Start → Torre Base:**
-- Borin (Col 03, Row 37) → Torre (Col 15, Row 11): 36m (24 quadrati)
+- Borin (Col 20, Row 37) → Torre (Col 15, Row 11): 39m (26 quadrati)
 - Dara (Col 21, Row 37) → Torre (Col 15, Row 11): 39m (26 quadrati)
 
 **Torre → Campo Hobgoblin:**
@@ -262,7 +262,7 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 
 **Dirupo → Torre:**
 - Cliff Edge (Col 10) → Torre Base (Col 14): 6m (4 quadrati)
-- DANGER: Any forced movement west = fall 40m!
+- DANGER: Any forced movement west = fall 60m!
 
 ---
 
@@ -300,12 +300,12 @@ Round 81-100: Col 24, Row 28 (loop restart)
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
 | Torrione antico 🗼 | col 14-17, righe 10-13; cima +18 m | **Scalare CD 12** (6 round di salita); in cima copertura quasi totale verso la valle; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
-| Dirupo Ovest ⛰️ | col 01-10, tutto il lato | **caduta 40 m = 40d6** (morte quasi certa); qualunque spinta a ovest è letale |
+| Dirupo Ovest ⛰️ | col 01-10, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
 | Rocce copertura 🟫 | col 11-12, righe 05-07 | **+4 CA** (copertura parziale); riparo per Nascondersi, contrapposto all'Osservare delle guardie |
 | Fuoco centrale 🔥 | col 22-24, righe 25-26 | luce intensa 6 m / fioca 12 m → **−5 a Nascondersi entro 12 m** |
 | Campo Hobgoblin | col 21-25, righe 20-28 | tende dei dormienti + fuoco (vedi TATTICHE) |
 
-**Distanze chiave**: PG start (riga 37) → base torre = ~36-39 m/24-26 q; base torre → fuoco campo = 22 m/15 q; bordo dirupo (col 10) → base torre (col 14) = solo 6 m/4 q (attenzione alle spinte).
+**Distanze chiave**: PG start (riga 37) → base torre = ~39 m/26 q; base torre → fuoco campo = 22 m/15 q; bordo dirupo (col 10) → base torre (col 14) = solo 6 m/4 q (attenzione alle spinte).
 
 ### ⚔️ TATTICHE (companion T5b, consolidato da SEQUENZA TATTICA + PATROL)
 
@@ -324,7 +324,7 @@ Round 81-100: Col 24, Row 28 (loop restart)
 |---|---|---|---|
 | A — Avvicinamento (righe 37→30) | prove contrapposte | i PG si posizionano; Borin e Harbek restano giù | nessun allarme |
 | B — Scalata + osservazione | timing pattuglie | Dara sale (6 round), cinque round di Osservare | gradino 20 / 25 / 30 |
-| C — Pulito | nessuno li vede, o i corpi spariscono | ritiro per il canyon | «Eliminazione silenziosa» |
+| C — Pulito | nessuno li vede, o i corpi spariscono | ritiro giù per la cengia | «Eliminazione silenziosa» |
 | C' — Scontro | i PG ingaggiano | il sergente fugge sotto i 25 pf | se suona dopo il conto «visti ma via», prima «allarme, e niente vista» |
 
 > Esiti aperti: dipendono dai tiri e dalle scelte dei PG, non da un copione.
@@ -332,217 +332,30 @@ Round 81-100: Col 24, Row 28 (loop restart)
 
 ---
 
-## MAPPA 1A-1 REVISED: IL SENTIERO NASCOSTO - ULTRA CHIARA
-**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map02_mappa-1a-1-revised-il-sentiero-nascosto-canyon-c.svg` (rigenerare dopo ogni modifica)
-**Dimensioni:** 30m × 150m (20 colonne × 100 righe, 1,5 m/quadretto)
+## MAPPA 1A-1: LA SALITA IN QUATTRO FOGLI
+**Griglie e contratti**: `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` e `sentiero-specchio/SENT-F1..F4.json`
+**Dimensioni:** quattro fogli da 30 m × 37,5 m (20 colonne × 25 righe, 1,5 m/quadretto), uno dopo l'altro
 **Incontro:** infiltrazione — 3 goblin cavalcatori su 3 worg (pattuglia, goblin GS 5, worg da 6 DV; EL 8)
 **Quando si usa:** Sessione 1, Incontro 1A FASE 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4)
-**Origine griglia:** compilata da JSON (Modalità 3) — coordinate identiche al Lotto-1 storico (K52/L52/L53, rocce 1-7, partenza riga 99)
 
-### 🎯 OBIETTIVO PG:
-**Risalire il canyon da SUD (riga 99) a NORD (verso il Torrione) senza allertare la pattuglia di Worg che taglia il sentiero alla riga 52.**
+La salita è una cengia larga 3 m e lunga circa 220 m: a est la parete, a
+ovest il vuoto fino alla piana. Sale di 15 m a foglio, da 0 a +60 m.
 
-### VISTA 1: GRIGLIA COMPLETA CON COORDINATE (20×100)
-
-```
-MAPPA 1A-1 REVISED: Il Sentiero Nascosto (canyon completo)
-COLONNE:  A B C D E F G H I J K L M N O P Q R S T
-01 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-03 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-05 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-06 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-07 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-08 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-09 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-10 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟫 🟫 🟫 🟫 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-11 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟫 🟫 🟫 🟫 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟫 🟫 🟫 🟫 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟫 🟫 🟫 🟫 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟫 🟫 🟫 🟫 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-15 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🪨 🪨 🪨 🟩 🟩 ⛰ ⛰
-16 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🪨 🪨 🪨 🟩 🟩 ⛰ ⛰
-17 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🪨 🪨 🪨 🟩 🟩 ⛰ ⛰
-18 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-19 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-20 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-21 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-22 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-23 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-24 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-25 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-26 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-27 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-28 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-29 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-30 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-31 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-32 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-33 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-34 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-35 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-36 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-37 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-38 ⛰ ⛰ 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-39 ⛰ ⛰ 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-40 ⛰ ⛰ 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-41 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-42 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-43 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-44 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-45 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-46 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-47 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-48 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-49 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-50 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-51 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-52 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-53 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 ⚫ 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-54 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-55 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-56 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-57 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-58 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-59 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-60 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🪨 🪨 🪨 🟩 ⛰ ⛰
-61 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🪨 🪨 🪨 🟩 ⛰ ⛰
-62 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🪨 🪨 🪨 🟩 ⛰ ⛰
-63 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-64 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-65 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-66 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-67 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-68 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-69 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-70 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-71 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-72 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-73 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-74 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-75 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-76 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-77 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-78 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-79 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-80 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-81 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-82 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🪨 🪨 🪨 🟩 🟩 ⛰ ⛰
-83 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🪨 🪨 🪨 🟩 🟩 ⛰ ⛰
-84 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🪨 🪨 🪨 🟩 🟩 ⛰ ⛰
-85 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-86 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-87 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-88 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-89 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-90 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-91 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-92 ⛰ ⛰ 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-93 ⛰ ⛰ 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-94 ⛰ ⛰ 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-95 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-96 ⛰ ⛰ 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-97 ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-98 ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-99 ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🔵 🔵 🔵 🔵 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-100 ⛰ ⛰ ⛰ ⛰ ⛰ 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰
-
-@north N
-@mark 1 ; K52 ; Goblin su worg 1 (goblin guerriero 5°, GS 5)
-@mark 2 ; L52 ; Goblin su worg 2 (goblin guerriero 5°, GS 5)
-@mark 3 ; L53 ; Goblin su worg, il capo (goblin guerriero 5°, GS 5)
-@mark 4 ; H99 ; Borin Giuraferro (Ftr/Campione nanico)
-@mark 5 ; I99 ; Dara Occhiolesto (Rgr)
-@mark 6 ; J99 ; Harbek Runaforte (Clr)
-@mark 7 ; K99 ; Nala Cantapietre (Brd)
-@path Pattuglia Worg (loop 5 min) ; K50 K75 K95 loop ; #d62828
-@path Rotta furtiva PG (sud→nord) ; J99 I93 O84 I74 P62 I40 O17 L14 J6 ; #1d6fd8
-@zone H5-L5 ; Roccia 1 (H05-L05): copertura totale +8 CA
-@zone N15-P17 ; Roccia 2 (N15-P17): copertura parziale +4 CA
-@zone G38-I40 ; Roccia 3 (G38-I40): copertura totale +8 CA
-@zone O60-Q62 ; Roccia 4 (O60-Q62): copertura parziale +4 CA
-@zone H72-J74 ; Roccia 5 (H72-J74): copertura totale +8 CA
-@zone N82-P84 ; Roccia 6 (N82-P84): copertura parziale +4 CA
-@zone G92-I94 ; Roccia 7 (G92-I94): copertura totale +8 CA
-@tipo tattica esterno
-@luogo Sentiero Nascosto, canyon di Hammerfist
-@quota 550 m ; s.l.m., il fondo del canyon a metà salita
-@dislivello +30 m ; sulla piana, alla bocca sud del canyon
-@deroga fazioni/lontane ; è una ricognizione furtiva: la pattuglia di worg gira lontana apposta, e il contatto è il fallimento della scena
-@deroga spazio/disperso ; il canyon è lungo 150 m perché la scena è la risalita, non lo scontro: si gioca a tratti, riga per riga
-```
-
-### 📍 POSIZIONI PRECISE CON COORDINATE:
-
-**3 GOBLIN SU WORG (pattuglia circolare, loop 5 minuti):**
-- **Worg 1** (fiancheggiatore sinistro): **K52**
-- **Worg 2** (fiancheggiatore destro): **L52**
-- **Worg 3 — CAPO** (porta il corno d'allarme): **L53**
-- **Percorso pattuglia:** K50 → K75 → K95 → K50 (avanti e indietro lungo il sentiero, loop 5 minuti)
-
-**4 PG (partenza sud, riga 99):**
-- **Borin:** H99 (avanguardia) · **Dara:** I99 (scout) · **Harbek:** J99 (supporto divino, *Silenzio* pronto) · **Nala:** K99 (infiltrazione)
-
-**COPERTURE (rocce sul sentiero):**
-| Roccia | Coordinate | Copertura |
+| Foglio | Quota | Che cosa c'è |
 |---|---|---|
-| 1 | H05-L05 | totale +8 CA |
-| 2 | N15-P17 | parziale +4 CA |
-| 3 | G38-I40 | totale +8 CA |
-| 4 | O60-Q62 | parziale +4 CA |
-| 5 | H72-J74 | totale +8 CA |
-| 6 | N82-P84 | parziale +4 CA |
-| 7 | G92-I94 | totale +8 CA |
+| 1 | 0 → +15 m | i pregen partono in fondo (righe 24-25) |
+| 2 | +15 → +30 m | massi a +21 m |
+| 3 | +30 → +45 m | ponte di 3 × 6 m a +36 m |
+| 4 | +45 → +60 m | raffica; la pattuglia parte dalla cima e scende |
 
-### 🎯 PROVE FURTIVE (come nel master, Scena 4, Fase 1):
-
-> Le prove e gli esiti sono quelli del master (`../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`):
-> la sfida a successi della prima stesura è superata.
-
-- Ognuno tira **Nascondersi** contro l'Osservare migliore della pattuglia (il worg, +7) e **Muoversi Silenziosamente** contro l'Ascoltare (il worg, +7); il DM tira una volta per tutta la pattuglia. Nascondersi chiede un riparo: fra una roccia e l'altra chi è allo scoperto è visto, se la pattuglia guarda da quella parte.
-- **La finestra**: con Sopravvivenza CD 15 Dara legge il vento e il giro; il gruppo passa quando i worg sono in fondo al giro (K75-K95), a più di 30 m e sottovento: **−10** all'Osservare e all'Ascoltare della pattuglia, e il fiuto fuori raggio. Senza la finestra si passa a 6 m, senza penalità.
-
-### 🔍 DISTANZE CHIAVE:
-- Partenza PG (riga 99) → linea pattuglia (riga 52): **~70 m (47 quadretti)** = 4-5 prove furtive
-- Linea pattuglia → uscita nord (riga 01): **~76 m (51 quadretti)**
-- Fiuto dei worg: **9 m** (6 quadretti); **18 m** se il vento porta l'odore verso di loro, **4,5 m** se lo porta via. Il fiuto dice presenza e direzione, non il quadretto (master, Scena 4)
-
-### 🌍 AMBIENTE (companion — regole, non prosa)
-
-| Elemento | Dove | Effetto meccanico 3.5 |
-|---|---|---|
-| Pareti del canyon ⛰ | colonne A-B e S-T (+ gole a nord) | impraticabili senza Scalare CD 20; bloccano linea di vista |
-| Sentiero 🟫 | colonne I-L, tutta la lunghezza | percorso naturale: veloce ma esposto |
-| Rocce 🪨 (1-7) | tabella sopra | copertura +4/+8 CA; +4 a Nascondersi |
-| Strozzatura | righe 10-14, colonne H-M | passaggio obbligato largo 9 m (6 quadretti) fra pareti di roccia |
-| Luce | tutta la mappa | mattina presto, luce piena: nessun occultamento, la scurovisione non conta |
-
-### ⚔️ TATTICHE (pattuglia Worg)
-
-> Le prove e gli esiti sono quelli del master, Scena 4, Fase 1 (`../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`):
-> questa tabella li riassume.
-
-- **Routine:** avanti e indietro fra le righe 50 e 95, un giro ogni cinque minuti; Worg 3 (il capo, piuma rossa) resta 1 quadretto dietro i fiancheggiatori.
-- **Se il fiuto scatta:** la pattuglia si ferma, il worg annusa, e per un round Osservare e Ascoltare a **+5**. Chi è invisibile non è trovato, ma la pattuglia resta lì un altro giro.
-- **Se un PG è visto:** i goblin non caricano. Il primo fischia, i worg si mettono di traverso sul sentiero, i goblin tirano con l'arco. Il capo suona il corno se ha un round libero; se no gira il worg e scappa verso il campo, 60 m a round.
-- **Eliminazione silenziosa:** nessuno fugge e i corpi si nascondono (Forza CD 10, un minuto a corpo); una pattuglia che non rientra viene cercata.
-
-### 🔄 EVOLUZIONE
-
-| Stato | Trigger | Cosa cambia | Effetto |
-|---|---|---|---|
-| A — Routine | — | pattuglia in giro | passaggio possibile, meglio con la finestra |
-| B — Fiuto | qualcuno passa nel raggio | la pattuglia si ferma, +5 per un round | seconda prova |
-| C — Visti | prova persa o allo scoperto | fischio, worg di traverso, archi | il capo suona o scappa |
-| D — Fuga o corno | il capo esce dal canyon, o suona | l'allarme arriva al campo | la ricognizione finisce al massimo «visti ma via» |
-
-> Esiti aperti: dipendono dai tiri e dal timing sulla pattuglia, non dal copione.
+Ogni foglio ha quattro ripari: nicchia (N), fenditura (F), spiazzo (S) e
+appiglio (A). Lo spiazzo dà +4 a Nascondersi contro il worg, +6 se si è
+invisibili. In cima al foglio 4 si arriva al Torrione (MAPPA 1A-2).
 
 ---
 
 ## MAPPA 1A-3 REVISED: CAMPO DELLA MANO ROSSA - VISTA STRATEGICA
-**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map03_mappa-1a-3-revised-campo-della-mano-rossa-vista.svg` (rigenerare dopo ogni modifica)
+**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map02_mappa-1a-3-revised-campo-della-mano-rossa-vista.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 180m × 180m (60 colonne × 60 righe · **3 m/quadretto**, mappa strategica: `@tipo strategica`)
 **Contratto:** `fortezza-json/HF-1A3-campo-mano-rossa.json` (rifatta il 2026-10-22 sul modello della M7-C di ARC-07)
 **Dove sta:** sulla piana a 520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`, a qualche miglio dalle mura (le sentinelle vedono solo polvere e fuochi: DEF-1, Zona 1). Il Torrione la guarda da 400 m. Quando l'assedio comincia, l'orda si riaccampa con lo stesso ordine a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m), e sale per la strada a tornanti (L2, MAPPA 1).
@@ -674,7 +487,7 @@ La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal
 ---
 
 ## MAPPA 1D: IL PENDIO SOTTO LE MURA — L'AVANGUARDIA
-**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura.svg` (rigenerare dopo ogni modifica)
+**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map03_mappa-1d-il-pendio-sotto-le-mura.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 18 m × 18 m (12 colonne × 12 righe, 1,5 m/quadretto)
 **Incontro:** la scaramuccia dell'avanguardia (battaglia campale, libretto §13) e il duello col sergente hobgoblin (GS 6)
 **Quando si usa:** Sessione 1, Incontro 1D (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 8 e Appendice B)
