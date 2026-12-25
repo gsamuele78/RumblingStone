@@ -5771,7 +5771,7 @@ Dalla torre nord, il punto più alto della fortezza, si vede tutta la notte che 
 
 
 - **La torre nord**, a +120 m sulla piana.
-- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco est della montagna, che è la via degli eroi nella notte.
+- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco ovest della montagna, che è la via degli eroi nella notte.
 - **Le mura**, sul ciglio del gradone. Sul fronte sud la cima è 30,5 m sopra la spianata, e le scale non ci arrivano. Sul tratto est il fianco della montagna arriva al piede delle mura, ed è lì che salgono le scale d'assedio.
 - **La spianata degli arieti**, a +80 m. Gli arieti si montano lì, e da lì una rampa che sale di venti metri, addossata al gradone, arriva fino alla porta.
 - **Il pendio sotto la spianata.** Dalla piana alla spianata sono ottanta metri di salita ripida, che la strada vince a tornanti larghi sei metri, due carri affiancati. Il pendio è lo stesso del 1372.

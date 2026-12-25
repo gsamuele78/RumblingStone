@@ -53,7 +53,7 @@ griglia a mano.
 ════════════════════════════════════════════════════════════════════════════════
   NORD (la montagna)                                          SUD (il campo)
   ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️
-  ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ 🔔🗼          🗼▫
+  ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ 🔔🗼          🗼 
   ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ ║ CORTILE  ║  mura +10,5 m      ⛺⛺⛺⛺
    0  sala del consiglio ═══🚪══ ║  M7-B    ║🚪 porta (targa)   campo dell'orda
       (lunga quanto una strada)  ║ forgia · statua ║
@@ -79,7 +79,7 @@ griglia a mano.
       sbarrato l'atrio scende per la fucina di Gunnvor, coi due fabbri anziani,
       e aspetta la colonna nelle gallerie (M7-D 1372, stato B). Poi arrivano gli orchi, dal
       corridoio principale, e saccheggiano il livello.
-LEGENDA · ⛰️ roccia · 🔔 campane · 🗼 torri · ▫ postierla · 🚪 porte ·
+LEGENDA · ⛰️ roccia · 🔔 campane · 🗼 torri · 🚪 porte · la postierla è nel muro ovest, fuori sezione ·
 🪜 scale fra i livelli · ⇣ discesa · ═ corridoio principale.
 ════════════════════════════════════════════════════════════════════════════════
 ```

@@ -702,7 +702,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 ════════════════════════════════════════════════════════════════════════
 LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
-principale alla statua, alla porta della montagna e alla postierla ·
+principale alla statua e alla porta della montagna ·
 🪨 macerie (copertura +4) ·
 🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
 dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
@@ -821,7 +821,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li prende tutti.
   Skullcrusher a V1, quota ~45 m: il soffio è una linea
   di 30 m, quindi al round 1 prima scende entro 30 m dai PG (movimento), poi
-  soffia (azione standard). Le 2 wyvern di scorta (N2, O2) entrano dal round 2
+  soffia (azione standard). Le 2 wyvern di scorta (M1, O1) entrano dal round 2
   (Scena 11, sidebar di scala). I Treant dell'alba, se uno viene richiamato,
   entrano dalla porta principale L-M18.
   **Nota DM [INFERRED]**. Domanda: nel 372 c'è un passaggio segreto dietro la statua del

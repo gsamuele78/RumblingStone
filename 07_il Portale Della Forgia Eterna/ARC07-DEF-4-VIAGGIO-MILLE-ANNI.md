@@ -5305,8 +5305,8 @@ salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
 volano o saltano»; la fonte è lo
 specchietto<!-- apparato --> `plans/esperimenti/tattica-re-r173-2026-12-05/SPECCHIETTO-ARTEFATTI-E-SALTO.md`<!-- /apparato -->.
 La mappa degli argani su M7-B è
-<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->: è del DM, e resta fuori
-dall'atlante perché mostra le fosse.
+<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->: è la copia del DM di M7-B,
+e ai giocatori si dà la copia senza le fosse.
 
 **Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
 attuale». Ogni card ha la sua marca nel punto indicato.
@@ -5717,7 +5717,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 ════════════════════════════════════════════════════════════════════════
 LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
-principale alla statua, alla porta della montagna e alla postierla ·
+principale alla statua e alla porta della montagna ·
 🪨 macerie (copertura +4) ·
 🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
 dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;

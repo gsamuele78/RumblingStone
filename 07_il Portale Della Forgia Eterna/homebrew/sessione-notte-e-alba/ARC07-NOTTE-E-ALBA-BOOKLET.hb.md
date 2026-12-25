@@ -7234,8 +7234,8 @@ salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
 volano o saltano»; la fonte è lo
 specchietto.
 La mappa degli argani su M7-B è
-: è del DM, e resta fuori
-dall'atlante perché mostra le fosse.
+: è la copia del DM di M7-B,
+e ai giocatori si dà la copia senza le fosse.
 
 **Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
 attuale». Ogni card ha la sua marca nel punto indicato.
