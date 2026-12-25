@@ -1015,8 +1015,9 @@ libretto, 25 in più se qualcuno sfida Gorthak, 5 il sorvolo.
 > pietre. Che fate?*
 
 **Come si gioca il giorno.** Cinque round di libretto, settore per settore.
-All'inizio di ogni round il DM pesca dal mazzo di ogni settore finché il
-fronte è pieno (§0-bis), poi gioca le carte.
+All'inizio di ogni round il DM pesca dal mazzo di ogni
+settore finché il fronte è pieno (§0-bis),
+poi gioca le carte.
 
 | Round | Le carte del DM | Cosa si racconta |
 |---|---|---|
