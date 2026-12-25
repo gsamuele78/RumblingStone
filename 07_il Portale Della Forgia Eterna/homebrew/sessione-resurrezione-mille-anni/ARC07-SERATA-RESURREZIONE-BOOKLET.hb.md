@@ -6827,8 +6827,8 @@ ciglio del cortile.
 |---|---|---|
 | Prima dell'alba | — | Brynja lancia sul re *libertà di movimento* e la protezione dall'acido; la guardia è in fila ai lati del re; i cavi sono stesi, gli argani nelle fosse coperte |
 | Al corno | il re avanza (scelta del DM, sopra) | il re va da L17 a L13 e chiama il drago; Brynja lancia *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto*; il drago arriva |
-| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco |
-| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
+| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco su «quando i cavi lo portano a terra» |
+| 2 | i rampini hanno agganciato | gli argani tirano; se il drago tocca terra il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
 | 3 | il drago è basso | il re fa l'attacco completo se il drago è a terra; il drago prova a rompere un cavo |
 | 4 e dopo | il re è sotto i 60 pf | il re arretra dietro la guardia; a 112 pf la prima paura («Soglia») |
 
@@ -7068,7 +7068,10 @@ quello che cambia davvero.
   parlare è un'azione gratuita `[SRD: Action Types]`.
 - **Azione preparata: segnale e attacco.** Il grido è il segnale: chi aveva
   preparato un'azione sul grido (guardie, baliste, argani) agisce adesso. Il re
-  colpisce con l'attacco preparato «quando picchia» (**+27** contro il drago, A.5).
+  colpisce con l'attacco preparato quando i cavi lo portano a terra (**+27** contro
+  il drago, A.5): prima fa il passo di 1,5 m in L12. In volo il drago morde da
+  4,5 m e l'ascia non ci arriva (Scena 11, «Preparare un'azione»). Se il drago
+  resta alto, l'azione è persa.
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
 - **Il grido è in una lingua inventata.** «Drakh gorûn» è un comando in nanico
   inventato per questa scena. La prima volta che il re lo
@@ -8419,8 +8422,7 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   agganciato parte da 19,5 m e perde 6,5 m di tetto per argano vinto: 13 m, 6,5 m,
   a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
   drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
-- **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. Nel
-  repo non c'è la scheda di una guardia reale. L'ascia da guerra nanica +1 del
+- **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. L'ascia da guerra nanica +1 del
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).
 - **Il grido degli argani**. «Drakh
   gorûn» è un comando in nanico: lo grida il re quando il drago picchia, ed è il
@@ -8489,8 +8491,8 @@ qui sotto conta i round da quando avanza.
 |---|---|---|---|---|---|
 | Prima dell'alba | riceve *libertà di movimento* e la protezione dall'acido | li lancia | in fila ai lati; i balestrieri sul camminamento nord, senza tirare | — | i cavi stesi dagli ancoraggi, gli argani nelle fosse coperte |
 | Al corno | va da L17 a L13 e chiama il drago per nome | *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto* | *benedizione* | arriva; dal round 2 le due wyvern, su chi tiene la corda e su chi vola | — |
-| 1 | prepara un attacco «quando picchia» | — | balestre; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
-| 2 | attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* se il re è sotto 60 pf | attacca in fila | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
+| 1 | prepara un attacco «quando i cavi lo portano a terra» | — | balestre; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
+| 2 | se il drago è a terra, passo in L12 e attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* se il re è sotto 60 pf | attacca in fila | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
 | 3 | se il drago è a terra, attacco completo | *cura ferite leggere di massa* sulla guardia | attacca | sale fino al tetto dei cavi, o è a terra (vedi la scala) | il drago prova a rompere un cavo: 5% |
 | 4 e dopo | sotto i 60 pf arretra dietro la guardia | cura, o niente | continua | a 112 pf, la prima paura (Scena 11, «Soglia») | — |
 
@@ -9138,6 +9140,7 @@ Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scri
 
 - Quanto sono lunghe le scale d'assedio? (vedi «ZONA 3 — Le Mura all'Alba»)
 - Quanto arriva Aegis Fang scagliata? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- L'attacco preparato del re scatta quando il drago è a terra, non sulla picchiata? (vedi «Tattiche di Skullcrusher — regia round per round»)
 - Il grido di ripiego è «Agli argani!»? (vedi «Tattiche di Skullcrusher — regia round per round»)
 - Il terremoto tocca un drago in volo? (vedi «PG che volano o saltano — quota, raggio, cosa non possono fare»)
 - I numeri del re vanno bene così? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
