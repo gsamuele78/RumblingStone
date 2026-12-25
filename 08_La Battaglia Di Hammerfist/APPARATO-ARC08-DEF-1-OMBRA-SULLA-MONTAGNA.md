@@ -45,6 +45,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Riflessi | 20 |
 | SCENA 4 | +3 contro | 20 |
 | SCENA 4 | Scalare | 12 |
+| SCENA 4 | ltre a Scalare | 12 |
 | SCENA 4 | Entro 9 m dal fuoco, Ascoltare | 15 |
 | SCENA 4 | +6 (+8) contro | 16 |
 | SCENA 4 | Ascoltare | 20 |
