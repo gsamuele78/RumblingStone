@@ -106,20 +106,20 @@ sul pendio (§13); gli altri servono dall'alba dell'assedio.
 
 Per ora lascia stare mura e morale. Yrsa, la portastendardo, guida un reparto di
 Guardia del Cancello (AU 11, DU 22, PFU 12). Davanti c'è un reparto di guerrieri
-hobgoblin (AU 8, DU 20, PFU 11).
+hobgoblin (AU 9, DU 21, PFU 11).
 
 **Si comincia dal rosso.** Il reparto tira d20 + la sua AU, e deve arrivare alla
 DU del nemico. Yrsa tira d20 + il suo bonus d'attacco, che è 23.
 
-- Al reparto esce 13: 13 + 11 = **24** contro 20. Supera il bersaglio di 4: i
+- Al reparto esce 13: 13 + 11 = **24** contro 21. Supera il bersaglio di 3: i
   guerrieri perdono **1 PFU**.
-- A Yrsa esce 9: 9 + 23 = **32** contro 20. Lo supera di 12: altri **3 PFU**.
+- A Yrsa esce 9: 9 + 23 = **32** contro 21. Lo supera di 11: altri **3 PFU**.
 
 **Poi si passa al bianco.** Adesso attaccano loro, ma a tirare sei sempre tu.
 Tiri d20 + la DU del tuo reparto, e devi arrivare a 22 + l'AU del nemico, che
-qui fa 22 + 8 = **30**.
+qui fa 22 + 9 = **31**.
 
-- Esce 4: 4 + 22 = **26** contro 30. Resti sotto di 4: il tuo reparto perde **1
+- Esce 4: 4 + 22 = **26** contro 31. Resti sotto di 5: il tuo reparto perde **1
   PFU**.
 
 **Il conto.** Ai guerrieri restano 7 PFU, alla Guardia 11.
@@ -136,16 +136,16 @@ subisci.
 **Colpire** o **Caricare**. Ecco che cosa succede alla Guardia di prima con gli
 stessi due dadi, 8 sul rosso e 4 sul bianco, se cambia soltanto l'ordine.
 
-| Ordine | Rosso, contro 20 | Bianco, contro 30 |
+| Ordine | Rosso, contro 21 | Bianco, contro 31 |
 |---|---|---|
-| **Tenere** | non si tira | 4 + 22 + 4 = **30**: niente |
-| **Colpire** | 8 + 11 = **19**: niente | 4 + 22 = **26**, sotto di 4: perdi 1 PFU |
-| **Caricare** | 8 + 11 + 2 = **21**: togli 1 PFU | 4 + 22 − 2 = **24**, sotto di 6: perdi 2 PFU |
+| **Tenere** | non si tira | 4 + 22 + 4 = **30**, sotto di 1: perdi 1 PFU |
+| **Colpire** | 8 + 11 = **19**: niente | 4 + 22 = **26**, sotto di 5: perdi 1 PFU |
+| **Caricare** | 8 + 11 + 2 = **21**: togli 1 PFU | 4 + 22 − 2 = **24**, sotto di 7: perdi 2 PFU |
 
 **I gesti.** Anche l'eroe fa una cosa sola per round. Combattere lo conosci già.
 Se invece sceglie **Comandare**, non colpisce nessuno, ma i suoi reparti hanno
 +2 a tutti i dadi: con l'ordine Colpire, il rosso di prima diventa 8 + 11 + 2 =
-**21** e toglie 1 PFU, il bianco diventa 4 + 22 + 2 = **28** e perdi comunque 1
+**21** e toglie 1 PFU, il bianco diventa 4 + 22 + 2 = **28**, sotto di 3: perdi comunque 1
 PFU.
 
 Un incantesimo funziona così. Harbek, il chierico, lancia *colpo infuocato* su
@@ -156,7 +156,7 @@ avrebbero persi **2**.
 
 **Il morale.** È un numero solo per tutta la rocca, e si somma ai dadi dei
 reparti. Con morale +1 il rosso della Guardia con l'ordine Colpire passa da 19 a
-**20**: adesso ci arriva, e i guerrieri perdono 1 PFU. Sul tiro
+**20**: manca ancora di 1 contro i 21 dei guerrieri. Con morale +2 sarebbe **21**, e ci arriva: i guerrieri perdono 1 PFU. Sul tiro
 di Yrsa, la portastendardo, il morale invece non conta.
 
 **Le tacche e la breccia.** A fine round si contano i PFU che la tua schiera ha
@@ -230,8 +230,8 @@ poi i bianchi.
   reparto è già caduto, quel reparto tira contro un altro dello stesso settore.
 - **Bianco, la difesa.** Tira un bianco per ogni reparto nemico **ancora in
   piedi**: d20 + la DU del tuo reparto che gli sta davanti. Il totale deve
-  arrivare al numero che dice il DM, di norma **22 + l'AU** del nemico (§11): contro gli hobgoblin, che hanno AU 12,
-  è 34. Se il DM dice un numero più
+  arrivare al numero che dice il DM, di norma **22 + l'AU** del nemico (§11): contro gli hobgoblin, che hanno AU 13,
+  è 35. Se il DM dice un numero più
   alto, non è un errore: quei nemici hanno una capacità che rende l'attacco più
   forte. Chi è caduto sotto i rossi non attacca più.
 
@@ -536,9 +536,9 @@ re. A sera il DM tira 1d6: con **1-2** il settore ha ceduto, ed è una breccia.
 Cancello, che chiamiamo A e B (AU 11, DU 22, PFU 12). Il morale è +1 e le mura
 sono intatte: **+1** al rosso, **+2** al bianco. Davanti ci sono tre reparti:
 
-- gli hobgoblin (AU 12, DU 22, PFU 10), contro cui il bianco deve fare 34;
-- i guerrieri (AU 8, DU 20, PFU 11), contro cui deve fare 30;
-- gli orchi (AU 9, DU 16, PFU 8), contro cui deve fare 31.
+- gli hobgoblin (AU 13, DU 23, PFU 10), contro cui il bianco deve fare 35;
+- i guerrieri (AU 9, DU 21, PFU 11), contro cui deve fare 31;
+- gli orchi (AU 9, DU 17, PFU 8), contro cui deve fare 31.
 
 **Round 1.** A e B hanno l'ordine **Tenere** e Yrsa comanda. I bianchi riescono
 tutti, ma nessuno ha attaccato: l'orda non ha perso PFU, e ne servivano almeno
@@ -552,17 +552,17 @@ davanti agli hobgoblin e B davanti ai guerrieri, tutti e due con l'ordine
 
 | Chi tira | Conto | Contro | Esito |
 |---|---|---|---|
-| Yrsa | 7 + 23 = **30** | orchi, 16 | supera di 14: **3 PFU** |
-| A | 12 + 11 + 1 = **24** | hobgoblin, 22 | supera di 2: **1 PFU** |
-| B | 4 + 11 + 1 = **16** | guerrieri, 20 | niente |
+| Yrsa | 7 + 23 = **30** | orchi, 17 | supera di 13: **3 PFU** |
+| A | 12 + 11 + 1 = **24** | hobgoblin, 23 | supera di 1: **1 PFU** |
+| B | 4 + 11 + 1 = **16** | guerrieri, 21 | niente |
 
 Poi i bianchi, uno per ogni nemico in piedi. Contro gli orchi il giocatore ha
 scelto, con gli ordini, di far difendere A:
 
 | Chi si difende | Conto | Contro | Esito |
 |---|---|---|---|
-| A | 14 + 22 + 2 = **38** | hobgoblin, 34 | niente |
-| B | 5 + 22 + 2 = **29** | guerrieri, 30 | sotto di 1: perde **1 PFU** |
+| A | 14 + 22 + 2 = **38** | hobgoblin, 35 | niente |
+| B | 5 + 22 + 2 = **29** | guerrieri, 31 | sotto di 2: perde **1 PFU** |
 | A | 11 + 22 + 2 = **35** | orchi, 31 | niente |
 
 *Il conto.* L'orda ha perso 4 PFU: nessuna tacca. Restano 9 PFU agli hobgoblin,
@@ -570,17 +570,17 @@ scelto, con gli ordini, di far difendere A:
 
 **Round 3.** A **tiene** davanti agli hobgoblin, B **colpisce** i guerrieri,
 Yrsa **comanda**. Può farlo, perché il round prima ha combattuto. C'è un rosso
-solo, quello di B: 6 + 11 + 1 di morale + 2 di Comandare = **20** contro 20. Ci
-arriva di misura e toglie **1 PFU**. Poi i bianchi:
+solo, quello di B: 6 + 11 + 1 di morale + 2 di Comandare = **20** contro 21. Resta
+sotto di 1 e non toglie niente. Poi i bianchi:
 
 | Chi si difende | Conto | Contro | Esito |
 |---|---|---|---|
-| A, che tiene | 7 + 22 + 2 + 2 + 4 = **37** | hobgoblin, 34 | niente |
-| B | 2 + 22 + 2 + 2 = **28** | guerrieri, 30 | sotto di 2: perde **1 PFU** |
+| A, che tiene | 7 + 22 + 2 + 2 + 4 = **37** | hobgoblin, 35 | niente |
+| B | 2 + 22 + 2 + 2 = **28** | guerrieri, 31 | sotto di 3: perde **1 PFU** |
 | B | 1 + 22 + 2 + 2 = **27** | orchi, 31 | sotto di 4: perde **1 PFU** |
 
-*Il conto.* L'orda ha perso 1 PFU, meno di 2: **seconda tacca**. Ai guerrieri ne
-restano 10. B scende a 9.
+*Il conto.* L'orda non ha perso PFU, meno di 2: **seconda tacca**. Ai guerrieri ne
+restano 11. B scende a 9.
 
 **Round 4.** La seconda urgenza richiede due eroi per un round. Vanno Yrsa e Dara,
 la ranger della Torre Ovest, e la risolvono. Al Cancello A e B colpiscono da
@@ -594,7 +594,7 @@ insieme a lei, B colpisce i guerrieri e, per scelta fatta con gli ordini, si dif
 anche dagli hobgoblin. Yrsa toglie 3 PFU e A ne toglie 2: gli
 orchi ne avevano 5 e sono **distrutti** prima di poter attaccare. Il rosso di B
 non va a segno. Poi B tira due bianchi. Contro i guerrieri ci arriva e non perde
-niente; contro gli hobgoblin, che nessuno attaccava, resta sotto di 7, perde
+niente; contro gli hobgoblin, che nessuno attaccava, resta sotto di 8, perde
 **2 PFU** e scende a 7. L'orda ha perso 5
 PFU: nessuna tacca.
 
@@ -619,10 +619,10 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 
 | Reparto | AU | DU | PFU | Che cosa si vede |
 |---|---|---|---|---|
-| **Hobgoblin** | 12 | 22 | 10 | il grosso dell'orda |
-| **Guerrieri hobgoblin** | 8 | 20 | 11 | lenti, duri a morire |
-| **Orchi** | 9 | 16 | 8 | arrivano di corsa, a testa bassa |
-| **Lupi e goblin** | 9 | 19 | 10 | veloci, vengono dai fianchi |
+| **Hobgoblin** | 13 | 23 | 10 | il grosso dell'orda |
+| **Guerrieri hobgoblin** | 9 | 21 | 11 | lenti, duri a morire |
+| **Orchi** | 9 | 17 | 8 | arrivano di corsa, a testa bassa |
+| **Lupi e goblin** | 10 | 20 | 10 | veloci, vengono dai fianchi |
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
 portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
@@ -716,10 +716,10 @@ trappole. Si contano alla fine, e una mezza che avanza è persa. Intanto l'eroe
 fa il suo gesto come sempre: può combattere mentre i suoi scavano.
 
 **Un round di esempio.** Morale +1. I veterani di Harbek (DU 21) scavano, e
-davanti hanno un reparto di guerrieri hobgoblin (AU 8, DU 20). Harbek combatte:
-12 + 13 = **25** contro 20, supera di 5 e toglie **2 PFU**. Tanto basta: la
+davanti hanno un reparto di guerrieri hobgoblin (AU 9, DU 21). Harbek combatte:
+13 + 13 = **26** contro 21, supera di 5 e toglie **2 PFU**. Tanto basta: la
 squadra non prende tacche. Poi il bianco dei veterani: 7 + 21 + 1 − 2 = **27**
-contro 30, sotto di 3. La squadra perde **1 PFU** e ha preparato mezza trappola.
+contro 31, sotto di 4. La squadra perde **1 PFU** e ha preparato mezza trappola.
 
 **La ritirata è di tutto il gruppo.** Alla fine di ogni round decidete insieme
 se restare o correre alle mura a dare l'allarme. Se correte, il round dopo è

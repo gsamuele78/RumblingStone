@@ -267,11 +267,11 @@ punto intero)», e «tutti e due insieme **10** circa». Il conto coi worg dà
 | Guardia del Cancello (Borin) | 11 | 22 | 12 | |
 | veterani (Harbek, Nala, il capitano) | 10 | 21 | 11 | Muro di scudi: con Tenere +6 al bianco |
 | balestrieri (Dara) | 9 | 18 | 9 | Fuoco di copertura |
-| lupi e goblin | 9 | 19 | 10 | Sbilanciare: −2 al bianco di chi hanno davanti |
-| hobgoblin | 12 | 22 | 10 | Formazione tattica: con due reparti sul fronte, +1 DU |
+| lupi e goblin | 10 | 20 | 10 | Sbilanciare: −2 al bianco di chi hanno davanti |
+| hobgoblin | 13 | 23 | 10 | Formazione tattica: con due reparti sul fronte, +1 DU |
 
 Il **bianco** si tira contro **22 + AU** del nemico. Il DM lo dice sempre ad
-alta voce: «stavolta contro 31».
+alta voce: «stavolta contro 32».
 
 | Round | Il bianco contro i lupi | contro gli hobgoblin |
 |---|---|---|
@@ -1807,17 +1807,17 @@ l'unico trucco che ferma un reparto è l'inganno, qui sotto.
 
 ### Tattiche dell'avanguardia, round per round
 
-Il mazzo è quello di `ARC08-19` §2, con l'orda **feroce** se il DM non dice
+Il mazzo è quello di `ARC08-19` §2, con l'orda **terrificante** se il DM non dice
 altro (la ferocia è in `ARC08-19` §4). Il giocatore dell'orda, se c'è, pesca
 le carte e sceglie su quale squadra cadono i lupi.
 
 | Round | Cosa arriva | Cosa fa l'orda | Il bianco |
 |---|---|---|---|
-| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
-| **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 31 |
-| **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 32 i lupi, 35 gli hobgoblin |
+| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 32 |
+| **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 32 |
+| **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 33 i lupi, 36 gli hobgoblin |
 | **4** | niente di nuovo | gli hobgoblin chiudono gli scudi: con due reparti sul fronte hanno +1 DU | come al 3 |
-| **5** | **il corno di Grimjaw** | un altro **+1** ad AU e DU, +2 in tutto col sergente. Si legge il box del corno | 33 i lupi, 36 gli hobgoblin |
+| **5** | **il corno di Grimjaw** | un altro **+1** ad AU e DU, +2 in tutto col sergente. Si legge il box del corno | 34 i lupi, 37 gli hobgoblin |
 | **6** | niente di nuovo | l'avanguardia è lunga quanto la pazienza del gruppo | come al 5 |
 
 All'arrivo dei lupi, nel round 1:
@@ -2001,12 +2001,12 @@ Furiosa (`ARC08-01`).
   round 2 uno dei due tira su di lei invece che sull'eroe in mischia.
 
 **Quanto restare.** Lo si può dire ai giocatori, se lo chiedono: nelle prove,
-con l'orda feroce, chi si ritira dopo il **round 2** porta a casa quattro
-trappole sicure e nessuna squadra persa. Dopo il **3**, in media cinque
-trappole, una volta su tre sei o più, e una squadra travolta ogni quattro
-serate. Dopo il **4**, lo stesso numero di trappole e quasi una squadra
-travolta ogni volta. Chi resta fino al **6** ne porta a casa due, e perde tre
-squadre su quattro («Libretto» §13).
+con l'orda terrificante, chi si ritira dopo il **round 2** porta a casa quattro
+trappole sicure e nessuna squadra persa. Dopo il **3**, in media quasi cinque
+trappole, una volta su quattro sei o più, e due squadre travolte ogni cinque
+serate. Dopo il **4**, in media quattro trappole e più di una squadra
+travolta a serata. Chi resta fino al **6** ne porta a casa una o due, e perde più di
+tre squadre su quattro («Libretto» §13).
 
 **Il conto alla ritirata.** Le mezze trappole delle squadre non travolte,
 divise per due, per difetto: quelle delle squadre travolte le ha disfatte
@@ -2035,11 +2035,11 @@ Ogni squadra travolta o a 0 PFU ha tolto 1 al morale.
 
 - **Il tavolo è in ritardo**: il corno arriva al round **4**, e il DM propone
   la ritirata alla fine del 4.
-- **Il tavolo va troppo liscio** (nessuna tacca ai round 1 e 2): l'orda
-  **terrificante** (+1 ad AU e DU, `ARC08-19` §4) dal round 3. È la versione
-  più dura, quella che il DM preferisce `[CANONE — DM 2026-11-04, P16, il morale]`.
+- **Il tavolo va troppo liscio** (nessuna tacca ai round 1 e 2): l'orda resta
+  **terrificante**, che è già la normale (`ARC08-19` §4); il sergente e il corno
+  restano le leve di round `[CANONE — DM 2026-11-04, P16, il morale]` `[CANONE — DM 2026-12-25, la ferocia normale dell'assedio]`.
 - **Il tavolo è in difficoltà** (due squadre con due tacche al round 2):
-  l'orda **normale** (−1 ad AU e DU) per il resto della scena, e il DM lo dice
+  l'orda **feroce** (−1 ad AU e DU) per il resto della scena, e il DM lo dice
   come un fatto del pendio: il sole basso negli occhi dei lupi.
 - **Tre pregen, o cinque giocatori**: le soglie qui sopra. Gli scout della
   ricognizione, con tre pregen, sono sei più il sergente.

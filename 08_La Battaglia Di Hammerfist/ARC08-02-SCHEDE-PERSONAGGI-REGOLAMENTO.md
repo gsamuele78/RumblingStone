@@ -954,6 +954,34 @@ Questa regola è essenziale per rendere la minaccia dell'assedio concreta e per 
 
 ## **5. UNITÀ DELL'ESERCITO DELLA MANO ROSSA**
 
+> **Nell'assedio si usano i numeri del libretto** (`ARC08-18` §11), non
+> quelli delle schede qui sotto. L'orda è **terrificante** e il bonus è già
+> dentro: per la ferocia non si somma nulla `[CANONE — DM 2026-12-25]`.
+> Restano solo i bonus di quel round (sergente, Grimjaw, capacità dei
+> reparti: `ARC08-19` §1, §2 e §5).
+>
+> | Reparto | AU | DU | PFU | Il bianco si tira contro |
+> |---|---|---|---|---|
+> | hobgoblin | 13 | 23 | 10 | 35 |
+> | guerrieri hobgoblin | 9 | 21 | 11 | 31 |
+> | orchi | 9 | 17 | 8 | 31 |
+> | lupi e goblin (worg riders) | 10 | 20 | 10 | 32 |
+>
+> Le schede danno i valori di base: l'AU è l'attacco della creatura singola
+> (§4), e la ferocia non lo cambia.
+>
+> **Regola di casa: la AU del reparto discende dall'attacco della creatura.**
+> AU del reparto = attacco della creatura singola + scarto del reparto. Gli
+> scarti attuali sono: hobgoblin +4 sul veterano dell'orda (+9, scheda
+> `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`) = 13; orchi +4 sull'
+> orco (+5, §5 «Fanteria orchesca») = 9; guerrieri hobgoblin +4 sul guerriero 3
+> (lancia +5, ARC08-01 «HOBGOBLIN WARRIOR 3») = 9; lupi e goblin (worg riders) +5 sulla
+> lancia del goblin (+5) = 10. Gli scarti includono il +1 dell'orda Terrificante
+> (ferocia 3). Il veterano dell'orda serve **solo** ai reparti
+> dell'assedio: la scheda del guerriero hobgoblin usata sulla griglia non cambia.
+> `[INFERRED — il DM conferma la regola di casa e gli scarti?; base: decisione
+> del coordinatore del 2026-12-25, reversibile dal DM]`
+
 ---
 ### **FANTERIA HOBGOBLIN (Standard)**
 *Fanteria Leggera, 1ª Linea d'Assalto (30 Unità)*

@@ -10567,6 +10567,235 @@
     ]
    }
   },
+  "Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md": {
+   "controlla": [],
+   "genera": [
+    {
+     "Car": 9,
+     "Cos": 14,
+     "Des": 12,
+     "For": 14,
+     "Int": 8,
+     "Sag": 9
+    },
+    [
+     "array standard del Manuale del DM (PNG con classe)",
+     "variazione a seme fisso: Sag +1, Des −1",
+     "un avanzamento ogni 4 livelli, contati sul GS 4 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
+     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
+     "Des 12 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Cos 14 **ricavata da pf 32 su 5 DV** — il vincolo batte l'array",
+     "For 14 **ricavata da BAB e lotta** — il vincolo batte l'array",
+     "Sag 9 **ricavata da Vol +1 (base +2)** — il tetto del TS batte l'array"
+    ]
+   ],
+   "genera_senza_fonte": [
+    {
+     "Car": 9,
+     "Cos": 14,
+     "Des": 12,
+     "For": 14,
+     "Int": 8,
+     "Sag": 9
+    },
+    [
+     "array standard del Manuale del DM (PNG con classe)",
+     "variazione a seme fisso: Sag +1, Des −1",
+     "un avanzamento ogni 4 livelli, contati sul GS 4 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
+     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
+     "Des 12 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Cos 14 **ricavata da pf 32 su 5 DV** — il vincolo batte l'array",
+     "For 14 **ricavata da BAB e lotta** — il vincolo batte l'array",
+     "Sag 9 **ricavata da Vol +1 (base +2)** — il tetto del TS batte l'array"
+    ]
+   ],
+   "giudica": {
+    "come_la_fonte": [],
+    "decisione": null,
+    "esito": {
+     "BAB": [
+      5,
+      5,
+      0
+     ],
+     "Rifl": [
+      3,
+      3,
+      0
+     ],
+     "Temp": [
+      7,
+      7,
+      0
+     ],
+     "Vol": [
+      1,
+      1,
+      0
+     ],
+     "attacco": [
+      9,
+      9,
+      0
+     ],
+     "iniziativa": [
+      1,
+      1,
+      0
+     ],
+     "lotta": [
+      7,
+      7,
+      0
+     ],
+     "pf": [
+      32,
+      "15-50",
+      0
+     ],
+     "pf_media": 32
+    },
+    "file": "Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md",
+    "provenienza": "a mano",
+    "scarti": {},
+    "template": null,
+    "template_dichiarati": [],
+    "verificabile": true
+   },
+   "letture": {
+    "composizione": [
+     [
+      {
+       "bab": 1.0,
+       "buoni": [
+        "temp"
+       ],
+       "dado": 8,
+       "n": 5,
+       "nome": "Warrior"
+      }
+     ],
+     true
+    ],
+    "dadi_di_pf": [
+     [
+      5,
+      8
+     ]
+    ],
+    "dadi_vita": [
+     [
+      [
+       5,
+       8
+      ]
+     ],
+     10,
+     "pf-dado"
+    ],
+    "dalla_fonte": null,
+    "dalla_scheda": null,
+    "dv_totali": 5,
+    "iniziativa_ambigua": null,
+    "numeri_della_fonte": {},
+    "pf_dado_sospetto": null,
+    "pf_dado_sospetto_col_gs": null,
+    "provenienza": "a mano",
+    "senza_note": 3939,
+    "sestine_citate": [],
+    "taglia": 0,
+    "talenti": {
+     "Rifl": 1,
+     "Temp": 1,
+     "Vol": 1
+    },
+    "template_dichiarati": [],
+    "tetti_dai_ts": {
+     "Cos": [
+      2,
+      "ricavata da Temp +7 (base +5)"
+     ],
+     "Des": [
+      1,
+      "ricavata da Rifl +3 (base +2)"
+     ],
+     "Sag": [
+      -1,
+      "ricavata da Vol +1 (base +2)"
+     ]
+    },
+    "vincoli": {
+     "cos_da_pf": [
+      14,
+      "ricavata da pf 32 su 5 DV"
+     ],
+     "des_da_iniziativa": [
+      12,
+      "ricavata dall'iniziativa"
+     ],
+     "des_vincolata": [
+      12,
+      "letta da ca-dettaglio"
+     ],
+     "for_da_lotta": [
+      14,
+      "ricavata da BAB e lotta"
+     ]
+    }
+   },
+   "pf_dado_corretto": null,
+   "pf_dado_corretto_forzato": {
+    "bonus": "da Cos 14",
+    "dadi": "dalle classi del `tipo` coi dadi SRD",
+    "fascia": [
+     15,
+     50
+    ],
+    "file": "Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md",
+    "legale": true,
+    "media": 32,
+    "motivo": null,
+    "nuovo": "5d8+10",
+    "pf": 32,
+    "vecchio": "5d8+10"
+   },
+   "scheda": {
+    "attributi": {
+     "Car": 8,
+     "Cos": 14,
+     "Des": 13,
+     "For": 14,
+     "Int": 10,
+     "Sag": 9
+    },
+    "bab": 5,
+    "composizione_nota": true,
+    "gruppi": [
+     {
+      "bab": 1.0,
+      "buoni": [
+       "temp"
+      ],
+      "dado": 8,
+      "n": 5,
+      "nome": "Warrior"
+     }
+    ],
+    "gs": 4.0,
+    "lotta": 7,
+    "mischia": "spada lunga perfetta +9 (1d8+2/19-20)",
+    "pf": 32,
+    "provenienza": "a mano",
+    "tipo": "Medium humanoid (goblinoid), Warrior 5, LE",
+    "ts": [
+     7,
+     3,
+     1
+    ]
+   }
+  },
   "Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md": {
    "controlla": [],
    "genera": [
@@ -44870,9 +45099,9 @@
    "decisioni_aperte": 0,
    "del_generatore": 0,
    "spiegati_da_template": 0,
-   "statblocchi": 121,
-   "tornano": 120,
-   "verificabili": 120
+   "statblocchi": 122,
+   "tornano": 121,
+   "verificabili": 121
   },
   "genera_attributi_controlla": [],
   "genera_attributi_proponi": [
