@@ -14,7 +14,7 @@ una tacca; alla terza tacca dello stesso giorno cede: per quel giorno è
 perduto, e il morale di tutta la rocca scende (§7). Un reparto distrutto è
 perso per tutto l'assedio. Intanto,
 in altri punti della fortezza, può succedere qualcosa per cui serve un eroe.
-Non sempre ce ne sono abbastanza per tutto. Questo è l'assedio, che comincia dalla seconda serata: la prima battaglia che giocate è più piccola, sul pendio (§13), e si impara coi gradini 1 e 2.
+Non sempre ce ne sono abbastanza per tutto. Questo è l'assedio, che comincia dalla seconda serata. La prima battaglia, quella sul pendio (§13), si gioca alla fine della prima serata: è più piccola, e si impara coi gradini 1 e 2.
 
 **Dove sono i nemici.** Davanti a te, al tuo settore. I settori sono quattro:
 Cancello, Mura, Torre Ovest e Torre Est. All'inizio di ogni round il DM mette i
@@ -74,7 +74,7 @@ prendono quelli di chi non è in gioco.
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa.
 Harbek guida le Mura, Dara la Torre Ovest, Nala la Torre Est. Ognuno dei quattro
 è mosso dal suo giocatore. All'alba Nala si trova sul bastione G1, accanto al cancello, ma in battaglia guida i veterani della Torre Est, non il Cancello. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
-muoverla; altrimenti lo tiene un capitano del re. Yrsa è già al Cancello: dove la
+muoverla; se la muove il DM, lo tiene un capitano del re (§9). Vale anche per le Mura, la sera che nessuno gioca Harbek. Yrsa è già al Cancello: dove la
 tabella la indica come riserva, non vale.
 
 Finché non comincia il primo round potete scambiarvi i reparti; quelli di Dara
@@ -229,10 +229,10 @@ poi i bianchi.
   in cui tirano l'eroe e i reparti lo scegli tu; se il nemico davanti a un
   reparto è già caduto, quel reparto tira contro un altro dello stesso settore.
 - **Bianco, la difesa.** Tira un bianco per ogni reparto nemico **ancora in
-  piedi**: d20 + la DU del tuo reparto che gli sta davanti. Il numero da
-  raggiungere è **22 + l'AU** del nemico: contro gli hobgoblin, che hanno AU 12,
-  devi fare 34. L'AU e la DU di partenza sono al §11, e il conto puoi farlo da te. Il numero però lo dice sempre il DM, e vale il suo. Se è più alto di 22 +
-  l'AU, non è un errore: quei nemici hanno una capacità che rende l'attacco più
+  piedi**: d20 + la DU del tuo reparto che gli sta davanti. Il totale deve
+  arrivare al numero che dice il DM, di norma **22 + l'AU** del nemico (§11): contro gli hobgoblin, che hanno AU 12,
+  è 34. Se il DM dice un numero più
+  alto, non è un errore: quei nemici hanno una capacità che rende l'attacco più
   forte. Chi è caduto sotto i rossi non attacca più.
 
 **4 · Il conto.** Ognuno segna sul foglio i PFU persi dai suoi reparti; quelli
@@ -344,12 +344,12 @@ A ogni round il tuo eroe fa **una** di queste cose. Se risponde a un'urgenza
     reparto può avere un solo aiuto di questo tipo: il secondo non si somma,
     nemmeno se viene da un altro eroe dello stesso settore.
 - **Sfidare.** Si può solo quando c'è un comandante nemico nel tuo settore, o
-  quando il DM ne annuncia uno come urgenza (§12). Le regole sono qui sotto.
+  quando il DM ne annuncia uno come urgenza (§12). Quando l'eroe di quel settore sfida, uno di un altro settore può unirsi al duello al posto del suo gesto, ma il settore che lascia può prendere tacche. Dara lo fa tirando dalla sua torre, senza scendere. Le regole sono qui sotto.
 
 ### La sfida
 
 Il duello si gioca sulla mappa con le regole normali, per tutti i round di
-combattimento che servono. Nella battaglia vale **un round solo**: in quel round
+combattimento che servono: finché il comandante fugge o cade, oppure cadete o vi ritirate voi. In certi duelli, se la serata è in ritardo, il DM può fermarlo dopo il quinto round di combattimento, e allora vale come perso. Lungo o corto, nella battaglia dei reparti occupa **un round solo**: in quel round
 i tuoi reparti tirano senza di te, e il settore dove si combatte il duello non
 prende tacche.
 
@@ -644,7 +644,7 @@ lungo si può spezzare (§8).
 
 **Quando spiegare le regole.** All'inizio della prima serata bastano trenta
 secondi: ci sarà una battaglia fra reparti, con un dado rosso e uno bianco.
-Subito prima del pendio si spiegano, in dieci o quindici minuti, i gradini 1 e
+Alla fine della stessa serata, subito prima del pendio, si spiegano, in dieci o quindici minuti, i gradini 1 e
 2, lo Scavare e il §13, poi si gioca con calma un round. Il resto si spiega
 all'inizio della seconda serata.
 
@@ -691,7 +691,7 @@ L'esempio è al gradino 3. Quali urgenze arriveranno, e quando, lo sa solo il DM
 
 ## 13. La prima battaglia: sul pendio
 
-È la prima battaglia, e la più piccola. Si gioca a fine serata, e nella storia è
+È la prima battaglia, e la più piccola. Si gioca alla fine della prima serata, e nella storia è
 il giorno prima che l'orda sia sotto le mura. Servono i gradini 1 e 2 e queste
 due pagine.
 

@@ -672,7 +672,7 @@ Le prove non contano gli incantesimi di Harbek e Nala, che al tavolo aiutano.
    escono dallo sportello uno a round. Grimjaw sta in cima alla rampa, dietro
    due guardie: prima se ne abbatte una. Le posizioni e le tattiche sono in
    `ARC08-DEF-2`, «Tattiche dei comandanti, round per round». Dara può tirare su
-   Gorthak dalla sua torre: conta come uno dei due eroi e perde il gesto.
+   Gorthak dalla sua torre, senza scendere, e perde il gesto. Nell'urgenza conta come uno dei due eroi. Fuori dall'urgenza non può sfidarlo lei: comincia l'eroe del Cancello (libretto §5), e Dara si unisce (`ARC08-DEF-2`, Scena 2).
 3. **Chi non duella ha qualcosa da fare.** Contro Gorthak muove i due troll dell'ariete (numeri in `ARC08-DEF-2`, Appendice A.2),
    che al round di combattimento 1 reggono il tronco e dal 2 entrano nel duello; contro Grimjaw le due guardie dietro. Il comandante lo tenete voi.
 4. **Si gioca con le regole normali**, per tutti i round di combattimento che
