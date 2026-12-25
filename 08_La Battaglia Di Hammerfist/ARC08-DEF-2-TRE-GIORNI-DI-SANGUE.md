@@ -612,10 +612,10 @@ perché di Gorthak Avanzato scartato è in A.1-bis.*
 | veterani (Harbek, Nala) | 10 | 21 | 11 |
 | balestrieri (Dara) | 9 | 18 | 9 |
 | con Ragnhild o Yrsa | i reparti dell'eroe non scelto (sotto) | | |
-| hobgoblin | 12 | 22 | 10 |
-| guerrieri hobgoblin | 8 | 20 | 11 |
-| orchi | 9 | 16 | 8 |
-| lupi e goblin | 9 | 19 | 10 |
+| hobgoblin | 13 | 23 | 10 |
+| guerrieri hobgoblin | 9 | 21 | 11 |
+| orchi | 9 | 17 | 8 |
+| lupi e goblin | 10 | 20 | 10 |
 
 **Sei eroi, quattro giocatori**: chi prende quale squadra, e le domande al
 DM, sono in `ARC08-DEF-1`, Scena 8; nell'assedio vale per il settore come per
@@ -678,9 +678,9 @@ tiene la fronte più lunga, e lo stendardo lo vedono tutti; Ragnhild sulla
 Torre Est sta sopra la rampa dove sale Grimjaw quando le tacche e i reparti
 sono pari (Scena 4, la carta del round 1).
 
-Il **bianco** si tira contro **22 + AU** del nemico: 34 gli hobgoblin, 30 i
-guerrieri, 31 gli orchi e i lupi, all'orda feroce. Con l'orda terrificante
-+1, con la normale −1. Gli orchi nel round in cui arrivano fanno 32 (Carica
+Il **bianco** si tira contro **22 + AU** del nemico: 35 gli hobgoblin, 31 i
+guerrieri, 31 gli orchi, 32 i lupi, all'orda terrificante (il grado di partenza dal 2026-12-25). Con l'orda
+feroce −1, con la normale −2. Gli orchi nel round in cui arrivano fanno 32 (Carica
 selvaggia), e 32 anche sotto i 5 PFU (Furia). Il DM lo dice sempre ad alta
 voce.
 
@@ -968,7 +968,7 @@ nominano loro, il DM conferma.
    «comandante a 0 pf nell'assedio»]`.
 3. **Le scelte.** Il gruppo sceglie il modo per il Giorno 1 (B è il
    consigliato), conferma «Chi tiene cosa» o lo cambia, e decide chi gioca il
-   capitano se un pregen è morto. Il DM dice la **ferocia**: feroce, se non
+   capitano se un pregen è morto. Il DM dice la **ferocia**: terrificante, se non
    ha deciso altro (`ARC08-19` §4).
 
 **Scheda d'entrata — Re Thorek Hammerfist, il re di Hammerfist** *(statistiche: `ARC08-02` §2<!-- apparato -->; `Bestiario/png/Re_Thorek_Hammerfist.md`<!-- /apparato -->. CA 30, 196 pf)*
@@ -1015,9 +1015,9 @@ libretto, 25 in più se qualcuno sfida Gorthak, 5 il sorvolo.
 > pietre. Che fate?*
 
 **Come si gioca il giorno.** Cinque round di libretto, settore per settore.
-All'inizio di ogni round il DM pesca dal mazzo di ogni settore finché il
-fronte è pieno (§0-bis), poi gioca le carte. Con l'orda feroce e senza carte,
-un settore regge da solo: sono le carte e i duelli a decidere la giornata.
+All'inizio di ogni round il DM pesca dal mazzo di ogni
+settore finché il fronte è pieno (§0-bis),
+poi gioca le carte.
 
 | Round | Le carte del DM | Cosa si racconta |
 |---|---|---|
@@ -1346,10 +1346,11 @@ riserva». Il giorno è finito: la notte (Scena 3).
 - **Il tavolo è in ritardo**: Gorthak si sfida o no al round 3, ma il duello
   non va oltre i cinque round: al sesto la testa centrale lo richiama
   comunque, senza la fuga e senza il +2.
-- **Il tavolo va troppo liscio** (nessuna tacca ai round 1-2): l'orda
-  **terrificante** (+1 ad AU e DU) dal round 3: il bianco (22 + AU) sale di uno con lei, non di due.
+- **Il tavolo va troppo liscio** (nessuna tacca ai round 1-2): l'orda resta
+  **terrificante**, che è già la normale; non c'è un grado più duro nella scala
+  `[INFERRED — Come si rende più dura un'orda già terrificante? Nessuna regola nuova: da decidere col DM]`.
 - **Il tavolo è in difficoltà** (due settori con due tacche al round 3):
-  l'orda **normale** per il resto del giorno, e il DM la racconta come un
+  l'orda **feroce** per il resto del giorno, e il DM la racconta come un
   fatto: gli orchi delle scale hanno finito il vino.
 - **Tre pregen**: il quarto settore lo tiene un capitano del re
   («Libretto» §9): a fine giorno 1d6, con 1-2 ha ceduto. **Cinque giocatori**: il quinto
@@ -1914,11 +1915,10 @@ scorta», e sulla scheda va la riga ORDA col suo −3 (−1 se Grimjaw è in cam
 
 - **Il tavolo è in ritardo**: Grimjaw lo affronta il Re, a racconto, già al
   round 1.
-- **Il tavolo va troppo liscio** (nessuna breccia il Giorno 1): l'orda
-  **terrificante** dal round 1, e Grimjaw scende nel settore del pregen più
-  forte, quello di Borin.
+- **Il tavolo va troppo liscio** (nessuna breccia il Giorno 1): Grimjaw scende
+  nel settore del pregen più forte, quello di Borin, al round 1 (l'orda resta terrificante).
 - **Il tavolo è in difficoltà** (due brecce il Giorno 1, morale sotto zero):
-  l'orda **normale**, e Grimjaw arriva al round 3 invece che all'1.
+  l'orda **feroce**, e Grimjaw arriva al round 3 invece che all'1.
 - **Tre pregen o cinque giocatori**: come nella Scena 2. Il settore senza
   eroe lo tiene un capitano (1d6, con 1-2 cede); il quinto giocatore ha la
   riserva.
@@ -2411,8 +2411,8 @@ nicchia, e la rete è diventata mista; la runa è il glifo di D48.*
 chiude qui (§0). Si compila la scheda con le righe dei Giorni 1 e 2, e con
 la riga della mina. Se il tavolo è in ritardo e scende comunque, la galleria
 si risolve col gesto Combattere del «Libretto» §5, un tiro a testa contro
-la DU degli hobgoblin (22, §0-bis): chi riesce ferma la mina sotto la sua
-torre<!-- apparato --> `[INFERRED — Col tavolo in ritardo, la galleria si risolve con un gesto Combattere contro DU 22?; base: libretto §5, il gesto Combattere contro la DU di un reparto nemico]`<!-- /apparato -->.
+la DU degli hobgoblin (23, §0-bis): chi riesce ferma la mina sotto la sua
+torre<!-- apparato --> `[INFERRED — Col tavolo in ritardo, la galleria si risolve con un gesto Combattere contro DU 23?; base: libretto §5, il gesto Combattere contro la DU di un reparto nemico]`<!-- /apparato -->.
 
 **Sviluppi.** All'alba del Giorno 3 la Madre Superiora porta al Re l'acqua
 benedetta e gli allaccia l'armatura; l'armaiolo porta a Dara le frecce
@@ -2519,13 +2519,13 @@ senza di lui e prende le tacche, come per chi scende a un duello
 
 | Dove sta | Che cosa gli succede al round 1 | Il suo settore e i PFU |
 |---|---|---|
-| **in galleria, col gruppo** | se la mina non è fermata, lo scontro si chiude in un tiro: il gesto Combattere contro la DU 22 degli hobgoblin (come al punto di taglio C). Riesce: la mina è fermata, +1. Fallisce: la torre cede, e lui è nella zona di scivolamento (3d6, Riflessi CD 15 nega) | senza di lui al round 1; risale e c'è dal round 2 |
+| **in galleria, col gruppo** | se la mina non è fermata, lo scontro si chiude in un tiro: il gesto Combattere contro la DU 23 degli hobgoblin (come al punto di taglio C). Riesce: la mina è fermata, +1. Fallisce: la torre cede, e lui è nella zona di scivolamento (3d6, Riflessi CD 15 nega) | senza di lui al round 1; risale e c'è dal round 2 |
 | **nella camera, sotto il crollo** | la torre cede: zona di seppellimento, 8d6, Riflessi CD 15 dimezza, e chi fallisce resta sepolto («Il crollo», Scena 5) | senza di lui finché non lo tirano fuori: un reparto del suo settore che scende a scavarlo non tira e non perde PFU in quel round, e lo porta su alla fine del round |
 | **in risalita**, sulla scala o più giù | arriva alla fine del round 1; se la sua torre cede mentre è sulla scala, è nella zona di scivolamento (3d6, Riflessi CD 15 nega) | senza di lui al round 1, con lui dal round 2 |
 
 Un pregen sepolto che nessuno scava resta fuori per tutto il Giorno 3, e
 risale con la colonna della ritirata, se i suoi lo trovano<!-- apparato -->
-`[INFERRED — Il pregen ancora giù all'alba manca al round 1 come chi scende a un duello, e quello sepolto resta fuori finché un reparto non lo scava, per un round?; base: domanda 14 (DM 2026-10-22), il settore lasciato prende le tacche; SRD, Cave-ins and Collapses (chi non è sepolto scava chi lo è); punto di taglio C (Scena 5), il gesto Combattere contro la DU 22; la durata del round del libretto non è in minuti, e lo scavo in un round è una scelta]`<!-- /apparato -->.
+`[INFERRED — Il pregen ancora giù all'alba manca al round 1 come chi scende a un duello, e quello sepolto resta fuori finché un reparto non lo scava, per un round?; base: domanda 14 (DM 2026-10-22), il settore lasciato prende le tacche; SRD, Cave-ins and Collapses (chi non è sepolto scava chi lo è); punto di taglio C (Scena 5), il gesto Combattere contro la DU 23; la durata del round del libretto non è in minuti, e lo scavo in un round è una scelta]`<!-- /apparato -->.
 
 Il round 2 di battaglia lo tirano i reparti da soli: al corno gli eroi
 corrono al cancello (Dara resta sulla Torre Ovest e tira da lì), e ogni
@@ -3313,9 +3313,7 @@ quattro lati del quadrato (righe 10 e 24, colonne I e Y), i 20 balestrieri
 dentro (righe 14 e 20), il **Re** in Q19 sulla barella coi portatori in P19 e
 R19, a sud del Pilastro. **Dana** cammina accanto alla barella, in Q20, fra
 i balestrieri del cerchio interno: il balestriere che stava in Q20 passa in Q21. I
-pregen dove li mette il giocatore. La mappa propone Borin Q15, ma Q15 è a
-nord del Pilastro, dalla parte opposta del Re: qui il posto suggerito di
-Borin è **S19**, fra il Re e la bocca est da cui arrivano i suoi quattro
+pregen dove li mette il giocatore. Il posto suggerito di Borin è **S19**, fra il Re e la bocca est da cui arrivano i suoi quattro
 assassini. Harbek O19, Nala O15, Dara L9, a circa 3 m dalla stalagmite S5 (L7).
 
 Le sei bocche (MAPPA 3Z): **nord** P-R 1-3, la via giusta, che scende alla

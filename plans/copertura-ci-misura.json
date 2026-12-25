@@ -117,6 +117,7 @@
   "scripts/gate_locale.py": 60.7,
   "scripts/genera_attributi.py": 56.2,
   "scripts/genera_creatura.py": 96.6,
+  "scripts/genera_fogli_salita.py": 99.6,
   "scripts/genera_pianta_citta.py": 51.9,
   "scripts/gpu_orchestra.py": 89.8,
   "scripts/gruppo_nuovo.py": 73.2,

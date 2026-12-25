@@ -1,0 +1,652 @@
+{
+ "simboli_locali": {"🪝": "appiglio: ci si cala appesi sotto il ciglio"},
+ "schema_version": "1.0",
+ "title": "SALITA FOGLIO 3 DI 4: parete a est, vuoto a ovest",
+ "scale_m_per_square": 1.5,
+ "units_in": "squares",
+ "map_size": [
+  20,
+  25
+ ],
+ "base_terrain": "🌫",
+ "north": "N",
+ "regions": [
+  {
+   "terrain": "🟫",
+   "rect": [
+    8,
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    10,
+    0,
+    10,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    7,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    9,
+    1,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    2,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    3,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    5,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    7,
+    4,
+    13,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    5,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    7,
+    5,
+    13,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    6,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    8,
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    10,
+    7,
+    10,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    8,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    12,
+    8,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    9,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    9,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    10,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    10,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    15,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    16,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    16,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    17,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    12,
+    17,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    7,
+    18,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    9,
+    18,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    5,
+    19,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    7,
+    19,
+    13,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    5,
+    20,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    7,
+    20,
+    13,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    21,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    21,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    22,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    22,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    7,
+    23,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    9,
+    23,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    8,
+    24,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    10,
+    24,
+    10,
+    1
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "type": "🟤",
+   "at": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    8,
+    2
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    9,
+    2
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    10,
+    2
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    11,
+    2
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    12,
+    2
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    13,
+    2
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    8,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    9,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    10,
+    3
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    11,
+    3
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    12,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    13,
+    3
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    9,
+    7
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    10,
+    7
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    11,
+    7
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    12,
+    7
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    13,
+    7
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    14,
+    7
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    11,
+    11
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    12,
+    11
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    11,
+    12
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    12,
+    12
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    11,
+    13
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    12,
+    13
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    11,
+    14
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    12,
+    14
+   ]
+  },
+  {
+   "type": "🕳",
+   "at": [
+    9,
+    17
+   ]
+  },
+  {
+   "type": "🕳",
+   "at": [
+    9,
+    18
+   ]
+  },
+  {
+   "type": "🕳",
+   "at": [
+    10,
+    18
+   ]
+  },
+  {
+   "type": "🕳",
+   "at": [
+    9,
+    19
+   ]
+  },
+  {
+   "type": "🪝",
+   "at": [
+    6,
+    22
+   ]
+  }
+ ],
+ "notes": [
+  "Foglio 3 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte."
+ ],
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Salita di Hammerfist, versante del sentiero",
+ "dislivello": "+45 m ; ciglio del foglio, da +30 a +45 m",
+ "tattiche": [
+  "Foglio 3, da +30 a +45 m. Il ponte 3 x 6 m sul canalone, il tratto più scoperto.",
+  "Camminando non si tira niente. Di corsa Equilibrio CD 12; fallita di 5 o più si scivola (presa CD 15).",
+  "Caduta dal ponte 12d6 (36 m). Sul resto del foglio 33 m 11d6, 39 m 13d6, 42 m 14d6."
+ ],
+ "evoluzione": [
+  {
+   "stato": "ponte di corsa",
+   "trigger": "chi corre sul ponte",
+   "griglia": "ponte L12-M15",
+   "effetto": "Equilibrio CD 12; fallita di 5 o più scivola"
+  },
+  {
+   "stato": "caduta dal ponte",
+   "trigger": "scivolata non presa",
+   "griglia": "canalone",
+   "effetto": "12d6, il canalone arriva al fondo"
+  }
+ ]
+}

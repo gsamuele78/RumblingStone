@@ -7737,7 +7737,100 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
 - **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
 
-### MS-0624 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
+### MS-0623 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
+
+- **Data:** 2026-12-25
+- **PR:** #1125
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc08 pregen schede-eroi stampa tabella-numeri equipaggiamento velocità-quadretti punto-eroe talenti yrsa pathfinder verifica-copie lettori-simulati
+- **Origine:** il DM ha approvato il formato il 25/12 e ha chiesto velocità (anche in quadretti), equipaggiamento e il confronto con le schede consegnate. Alle 07:52 dello stesso giorno ha chiesto ogni elenco in tabella, senza ripetizioni, anche se la scheda si allunga di una pagina, con la rilettura di lettori DM e giocatori.
+- **Testo:** Nelle sei schede di `ARC08-15` sono tabelle i numeri, gli Attacchi (con la colonna contro orchi e goblinoidi già calcolata), la CA voce per voce, Lingue, Battaglia campale, Talenti, Tratti nanici, sigle, equipaggiamento (che rimanda a CA e Attacchi invece di ripetere il numero), Punto eroe e, per Yrsa, «Se vieni da D&D 3.5». Velocità in metri e quadretti. La riga del settore di Ragnhild segue la tabella «Manca» di `ARC08-DEF-1`. L'esportatore impara `<!-- tabella: numeri -->` e `<!-- tabella: intera -->` (la tabella e il suo titolo non si spezzano); le tabelle pesate hanno 3 pt d'aria. `verifica_copie_pregen.py` legge i riquadri e la tabella «Attacchi» (mai la colonna contro orchi) e non scambia le note per la scheda.
+- **Decisioni:** il passaggio a tabelle tiene i numeri di main. Cambia solo Dara: su card del 25/12 il DM ha scelto «+4, come da regole», cioè il Nemico Prescelto del ranger 8° dell'SRD: orchi +4, giganti +2, draghi niente (prima +6, +4, +2), a colpire e ai danni. Ricalcolati `ARC08-01`, `-02`, `-15`, `-18`, `DEF-1`, `DEF-2`, la scheda del Bestiario, `ABILITA-PREGEN` e i duelli simulati. I ritratti segnaposto e le voci di manifest che li mettono nei volumi restano locali, per i PDF di consegna, come in #1106. «Che cosa è cambiato» non sta più nei PDF dei giocatori: è un PDF a parte per eroe, fuori dal repo.
+- **Lettura:** lettori simulati (agenti, non persone). Primo giro, tre lettori: voti del giocatore 5-6, del DM 4-6. Secondo giro, tre lettori nuovi: 5-6 e 4-5, con errori poi corretti (Attacco Poderoso di Borin, Resistenza Fisica resa come Tempra Possente, note interne, rimandi a un riquadro che non c'è, contraddizione sul canto di Nala, critici mancanti). Un controllo intermedio: 5-8. Poi dalle carte dei poteri sono uscite le righe che ripetevano la scheda (Dara: Arco, Tiro Preciso, Frecce +2; Nala: Mobilità, Pugnali, Spia Maestra, coi dati in Attacchi e Abilità), «no» è diventato «—» nella colonna della battaglia, la frase sul +1 contro orchi è stata riscritta, talenti e colonne corretti. Lettura finale, un giro sulla versione definitiva: giocatori 6 (abituato alla 3.5) e 6 (altri giochi), DM 7 (3.5) e 6 (PF1e).
+- **Numero:** MS-0623, dato dal coordinatore al via.
+- **Dopo la lettura finale:** i Reparti di Borin e Yrsa seguono il libretto `ARC08-18` (sono gli stessi due reparti di Guardia del Cancello: li guida Borin, o Yrsa se nessuno lo gioca); l'Attacco Poderoso di Yrsa è scritto fisso a −4 e +8; Dara ha i numeri contro orchi, anche entro 9 m, e le carte li hanno già; le tabelle della CA di Borin e Yrsa non si spezzano più. Un lettore simulato ha controllato solo queste correzioni: due note di Dara ambigue, corrette.
+- **Orchi e goblinoidi (25/12):** la colonna unica delle schede a tabelle dava ai goblinoidi anche il +4 del Nemico Prescelto, che vale solo sugli orchi. Nella scheda di Dara le colonne sono due; tolto «Nemico Prescelto goblinoidi +4» dalla L3. Gli altri eroi hanno solo il +1 dei nani.
+- **Misura:** `verifica_copie_pregen` 7 personaggi coincidenti; `test_verifica_copie_pregen.py` e `test_booklets.py` 107 passati dopo il merge di main; `misura_stampa --check` entro i tetti. PDF di consegna, con i ritratti: 13 pagine gli eroi del DM, 7 ogni volumetto (Borin 5), 45 le schede insieme. `parole_ripetute`, in prova, sale in cinque booklet su sei.
+- **Dara ricalcolata (commit `115acbb5` e `98b0df6b`):** nel duello simulato, Dara da sola dalla torre: Gorthak fugge 95 volte su cento in 3,8 round (erano 86 in 3,0). Borin con Dara: Borin a terra 81 volte su cento (erano 65). Il Combattere di Dara contro un reparto d'orchi è +24. Nessun lettore ha riletto queste modifiche. L'ordine PF1e dei blocchi, provato sulla scheda di Dara e approvato dal DM, vale ora per tutte e sei.
+- **Ultimo giro (commit da `9d7799ed` a `bcd50a51`):** in ogni volume la carta dei poteri segue la scheda e «Battaglia campale» sta in fondo, su un foglio nuovo: la direttiva `<!-- foglio-nuovo -->` va alla pagina dispari e in coda al volume non aggiunge pagine bianche (test in `test_booklets.py`). Tabelle delle abilità e del Punto eroe intere; Acrobazia −5 nella scheda di Yrsa. Dara ha livello da incantatore 5 (ranger − 3, scelta del DM del 9/11): *Passare senza Tracce* 5 ore, *Intralciare* 180 m e 5 minuti, *Grazia del Gatto* 5 minuti (5 round nella battaglia). Borin: contatto 12 contro gli altri, CA 29 in Postura contro gli altri.
+- **Lettori a freddo nuovi:** un giocatore e un DM simulati sui sei eroi. I 10 rilievi di regola del DM, controllati, non sono stati applicati perché il testo era giusto: Robustezza 3.5 +3, Attacco Poderoso, penalità di armatura 0 del cuoio magico, Tiro Multiplo, *Pelle di Pietra* al 6° del dominio Terra, *Muro di Fuoco* 2d6+13, CD 20 della pergamena, *Immagine Speculare* 1d4+2, le schivare di Borin alla sprovvista.
+- **Dopo il merge di main (#1115, #1124):** il custode del canone ha trovato 5 errori, tutti corretti (commit `fe33bdf9`): il gesto Combattere vale solo sui reparti del proprio settore, tranne per Dara; nella riga Sfidare c'è l'unione al duello di un eroe di un altro settore; Rianimare Morti si lancia solo ad assedio finito; Dara lancia al 5° e combatte a +22 (+26 contro gli orchi) anche in DEF-1.
+- **Consegna al DM:** ha chiesto le sei schede nell'ordine dei blocchi nuovo, le ha ricevute il 25/12 alle 15:52 e finora non ha segnalato nulla. Non è un'approvazione: un rilievo che arriva dopo si corregge dopo.
+- **Rilievi lasciati aperti:** «RI 15» (scudo di Harbek) non è spiegata nella scheda. Le descrizioni dei talenti sono riscontrate sull'SRD solo in parte.
+- **Questioni aperte:** «in un round se ne spende al massimo uno» (Punto eroe) vale per eroe o per tavolo? PFU per tipo di reparto (Guardia 12, veterani 11, balestrieri 9): il thread della battaglia li conferma voluti nel libretto `ARC08-18`; `ARC08-02` dice 10 come regola generale, e che la differenza sia stata decisa come canone non è verificato. Nala ha il *Kit da Scasso Perfetto* ma nessun grado in Scassinare Serrature e Disattivare Congegni, che senza gradi non si tentano. Il libretto non dice che cosa guida Yrsa se Borin è giocato e tutti gli altri settori pure: la scheda non lo inventa. La velocità del cavallo di Yrsa non ha una fonte. Per il foglio di consegna: la colonna «Prima» è la versione su main fra il 18/12 e il 24/12 (commit `a9d9c8ab`), e il ramo `campaign-group-rumblingstone` ha per Dara e Nala 6 m dove «Prima» dice 9 m, per Yrsa 9 m dove dice 6 m: va chiesto quale copia hanno i giocatori.
+
+### MS-0624 · 2026-12-25 · R-378: gli avvisi che shellcheck 0.12 dà e la CI no
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-378
+- **Temi:** shellcheck ci shell pipefail sigpipe prove-4050 distrobox webp
+- **Origine:** la shellcheck installata in locale è la 0.12.0, la CI usa la 0.9.0 e passa.
+- **Testo:** con `pipefail`, `grep -q` chiude il tubo alla prima corrispondenza e il produttore può morire di SIGPIPE: il test risulta falso anche se il testo c'è. Quattro test ora mettono l'uscita in una variabile, e il fallimento del comando conta come prima; in `prosa.sh` due `cp -r` sono `cp -R`, la forma POSIX.
+- **Decisioni:** si correggono gli script, senza spegnere gli avvisi.
+- **Misura:** sei avvisi con la 0.12 su ef8dd52c (SC2337 quattro, SC2336 due), 0 dopo; 0.9.0 esce 0; `test_prove_4050*.py` 58 passati; con produttori finti a uscita lunga le righe vecchie davano NO anche col testo presente.
+- **Questioni aperte:** la CI resta sulla 0.9.0 e non vede SC2336 e SC2337: possono rientrare.
+
+### MS-0625 · 2026-12-25 · R-346: la salita a Hammerfist in quattro fogli
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe sentiero salita fogli icone caduta strapiombo leggibilità
+- **Origine:** commenti di Jfs sulle mappe del 25/12: il sentiero incassato con il dirupo da un lato, poi simboli migliori, poi il sì alle mappe più leggibili.
+- **Testo:** quattro fogli 20×25 da 1,5 m sostituiscono la MAPPA 1A-1 a canyon, che passa in `_ARCHIVIO/`; immagini per giocatori e DM in `Mappe/salita-stampa/`, contratti in `sentiero-specchio/`. Il generatore entra nel repo (`scripts/genera_fogli_salita.py` e `.js`, con i suoi test) e stampa il credito CC BY 3.0 in fondo a tutti gli otto fogli. La raffica nel contratto SENT-F4 è allineata a quella dei fogli, e la scheda 1A-1 dell'Atlante è riscritta sui quattro fogli. Il +3 del worg alla spinta (+5 in carica) sta sul foglio 1 del DM, nel contratto SENT-F1 e nella tabella di `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`. Sul foglio 2 i massi non cadono al passo dei worg, come nel testo di gioco della salita. Nella 1A-2 il dirupo è di 60 m e 20d6.
+- **Decisioni:** icone solo dove si capiscono senza legenda; spiazzo e appiglio solo sigla; ponte e massi solo disegno.
+- **Misura:** lettori simulati, senza legenda: simboli di prima 1,5 su 11; serie mista sulla mappa, 6 lettori: nicchia, fenditura, caduta, salita, raffica e pattuglia 6 su 6; massi e ponte 2 su 6; spiazzo e appiglio 0 su 6, anche dopo un ridisegno. `verifica_mappe.py` sui fogli e sulla L1: 7 mappe, 0 bloccanti, 20 avvisi.
+- **Raffica:** scelta del coordinatore del 2026-12-25: il foglio resta, la regola è di casa (RC-003 in `campaign/REGOLE-CUSTOM.md`, con le due fonti), da confermare col DM.
+- **Questioni aperte:** la Scena 4 di `ARC08-DEF-1` descrive ancora il vecchio canyon, e la chiude il thread del torrione. Sui fogli la pattuglia parte dalla cima, con gli scout molto più vicini dei 90 m di canone. Il renderer disegna la salita a scaletta: le immagini approvate vengono dallo script, provvisorio, che non legge i contratti.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/salita-stampa/` (con `ATTRIBUZIONE.md`), `scripts/genera_fogli_salita.py`, nodo R-346.
+
+### MS-0626 · 2026-12-25 · ARC-08: la ferocia normale dell'assedio è terrificante
+
+- **Data:** 2026-12-25
+- **PR:** #1128
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 ferocia terrificante orda numeri-stampati sim-urgenze brecce misura
+- **Origine:** il DM ha scelto, il 25/12, che l'orda dell'assedio sia terrificante, cioè +1 ad AU e DU di ogni reparto nemico, e che sia la regola normale: i numeri stampati dei nemici sono già aumentati ovunque compaiono, e il DM non somma nulla al tavolo.
+- **Testo:** Nel simulatore la ferocia 3 è esattamente +1 ad AU e DU su tutti i reparti dell'orda (`sim.nemico`, `ferocia − 2`, PFU invariati): la scelta del DM coincide con il modello. Nuovi numeri: hobgoblin 13/23/10, guerrieri 9/21/11, orchi 10/17/8, lupi e goblin 10/20/10. Bianco contro 35, 31, 32, 32. Aggiornati ARC08-18 (gradini 1-2, §10 e §11, esempio di Harbek), ARC08-19 (§2, §4, tabella di riferimento con le misure, Grimjaw, tabella dei comandanti), ARC08-DEF-1 (tabelle e round dell'avanguardia) e ARC08-DEF-2 (tabella dei reparti, bianco, DU 23 della galleria). Scaramuccia e battaglia media (ARC08-05..09) non toccate. Poi, nella stessa giornata (sera), per decisione del coordinatore: gli orchi scendono da AU 10 a AU 9 ovunque nell'assedio (ARC08-18, ARC08-19, ARC08-DEF-2, ARC08-01, ARC08-02 §5; `ORDA` del simulatore a 8 con ferocia 3 = 9, test aggiornati). Hobgoblin resta 13. Nuova regola di casa, deduzione e non canone: l'AU del reparto discende dall'attacco della creatura singola più uno scarto (hobgoblin +4 sul veterano dell'orda +9, nuova scheda `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`, solo per i reparti dell'assedio; orchi +4 sull'orco +5; guerrieri +4 sul guerriero 3 con lancia +5 (ARC08-01); lupi e goblin +5 sulla lancia +5; gli scarti includono il +1 della ferocia terrificante), marcata INFERRED e reversibile dal DM, registrata come RC-004 in `campaign/REGOLE-CUSTOM.md`. Misura rifatta (ferocia 3, C2, «stato», squadra A, 3 semi × 4.000): bene 70,8 / caso 13,7 (prima 70,0 / 12,7). ARC08-DEF-1 non ha reparti d'orchi nell'avanguardia: nessuna cifra da cambiare. ARC08-05..09 non toccate.
+- **Decisioni:** la scala della ferocia resta com'era (normale −2, feroce −1, terrificante come nel libretto), ribasata: il libretto ora è terrificante. Le leve «troppo liscio» che alzavano l'orda a terrificante non hanno più un grado sopra: lasciato come domanda al DM in ARC08-19 §11 e DEF-2, senza regole nuove.
+- **Misura:** `misura_fer` (driver fuori dal repo) su `urgenze.py`, schema C2, politica «stato», 3 semi × 4.000. Ferocia 2 riproduce 84,7 / 29,9 contro il 84,8 / 29,8 registrato; ferocia 3 dà 70,0 / 12,7 (senza brecce G1-2). Breccia nel G3: 56,7 / 96,9. Il sim resta con `ferocia=2` come default.
+- **Limiti:** le percentuali di prova del 2026-10-21 sulla ferocia in ARC08-19 §4 non sono state rifatte dove valgono ancora; quelle dell'avanguardia in DEF-1 sì (`avanguardia.py 3 R`, 3.000 serate, seme 1372). Le note di ARC08-06 e ARC08-09 vanno ritoccate dopo il 6/1. ARC08-01, 02 e 03 tengono i valori di base delle schede (hobgoblin AU +6, DU 18), perché l'AU è l'attacco della creatura singola (DM 2026-11-09), con il rimando ai numeri dell'assedio (ARC08-18 §11).
+- **Risolto:** l'AU 13 degli hobgoblin torna con la scheda del veterano dell'orda, Warrior 5 con For 14 (il 4° DV dà +1 a una caratteristica, come nelle schede W4 e W6): spada +9, e lo scarto è +4, non +5. Il conto è ricostruito, non ricavato dalle vecchie schede di prima del 2026-11-09. Resta un'INFERRED sull'AU del reparto (regola di casa, reversibile dal DM). I numeri del libretto non sono stati toccati.
+- **Numero:** MS-0626, provvisorio fino al coordinatore.
+
+### MS-0627 · 2026-12-25 · R-346: i contratti delle mappe ARC-08 seguono il testo
+
+- **Data:** 2026-12-25
+- **PR:** #1129
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc08 mappe contratti json 1d 1a-2 1a-3 2a 3z borin dagmar balestrieri
+- **Origine:** lavoro del thread ARC-08 sui contratti JSON delle mappe, ramo `contratti-arc08`.
+- **Testo:** nella 1D le unità rosse hanno il nome del testo. Nella 1A-2 ci sono tre tende, due guardie che partono da T21 e Y25 (caselle proposte, il testo non le fissa) e i dormienti: 10 nemici con quattro pregen, 7 con tre. La 1A-3 ha in `note_dm` ciò che Dara vede dal torrione. La 3Z segue `ARC08-DEF-2`: Borin in S19 fra il Re e la bocca est, 20 balestrieri interni, Madre Dagmar in Q20 (il balestriere passa in Q21); i 30 orchi condizionali non sono pedine e la loro rotta non sta sul foglio comune. Nella casella di DEF-2 è tolto il confronto con la vecchia posizione Q15. La 2A dice Torre Est 10 balestrieri e 8 serventi, mette i serventi su due baliste e annota che la fanteria dell'orda entra dal mazzo nei settori.
+- **Decisioni:** la 2B resta com'è su main. La 2B 40×34 è stata mostrata: Jfs il 24/12 ha approvato solo la bozza, con la virata a nord da allargare (cmsg_019sykApdKEBBe8D8NJyiFEGJrmXewDLhDP5TNChG3G9zp); versione finale in attesa del sì. Per la 1D sono approvati i due schizzi, non le mappe vere (cmsg_019sykApdKEBBe8D8NJyiFEGXwmXigt4e6LLS42hVswwJj).
+- **Questioni aperte:** in `ARC08-04-MARCIA-MANO-ROSSA.md` §2 il titolo (riga 40) dice 900 unità e le righe della tabella (47-52) sommano 845; nessuna somma dà il 900, che è nel repo dal 2025-12-29: la scelta è del DM. La 2B è da pubblicare col lavoro 2B/1D.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/fortezza-json/`, `ARC08-DEF-2` (casella di Borin), nodo R-346.
+
+### MS-0628 · 2026-12-25 · ARC-08: chiarezza di ARC08-18 e ARC08-19, tabella del bianco di DEF-1
+
+- **Data:** 2026-12-25
+- **PR:** #1130
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 battaglia-campale chiarezza orda tabella-del-bianco test lettori-simulati
+- **Origine:** rilievi dei lettori simulati su ARC08-18 e ARC08-19, e un residuo della #1128.
+- **Testo:** chiariti il conto di fine assedio, le due eccezioni al modo comune, il limite di due reparti per il capitano di chi ha perso l'eroe, il +6 dei veterani, i bonus di Dara, il posto in più sul fronte, il round di esempio del §13 (ora con gli hobgoblin), i round dell'urgenza di Gorthak e la caduta del cancello il Giorno 3. La tabella del bianco di DEF-1 §0-bis passa ai numeri dell'orda terrificante, con la riga per l'orda feroce. Un nuovo test di `test_sim.py` legge i numeri dell'orda nei master dell'arco e quella tabella.
+- **Decisioni:** i numeri dei briganti di ARC08-06 restano quelli di prima, perché i briganti non sono l'orda; il simulatore tiene ferocia 2 come base delle misure.
+- **Misura:** 97 test della battaglia campale verdi; il nuovo test fallisce con la DEF-1 di prima; `validate_booklets.py` verde su 29 manifest, senza `--stampa`; nove valori confermati da custode-canone.
+- **Questioni aperte:** nessuna prova al tavolo. I file generati sotto `homebrew/` e `build/` non sono stati letti.
+- **Rimandi:** MS-0626, `plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py`, nodo R-367.
+
+### MS-0629 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
 
 - **Data:** 2026-12-25
 - **PR:** —

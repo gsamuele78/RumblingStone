@@ -57,9 +57,9 @@ Come si raccontano, la prima volta:
 ### Il mazzo, round per round
 
 È la versione più dura, la stessa di `avanguardia.py`. La ferocia è quella
-dell'assedio: feroce, se il DM non dice altro. I reparti hanno i numeri del
-libretto §11 (all'orda feroce: lupi e goblin AU 9, DU 19, PFU 10; hobgoblin
-AU 12, DU 22, PFU 10).
+dell'assedio: terrificante, se il DM non dice altro. I reparti hanno i numeri del
+libretto §11 (all'orda terrificante, il grado di partenza dal 2026-12-25: lupi e goblin AU 10,
+DU 20, PFU 10; hobgoblin AU 13, DU 23, PFU 10; i reparti d'orchi non stanno nell'avanguardia).
 
 | Round | Carta | Cosa arriva |
 |---|---|---|
@@ -125,7 +125,7 @@ in `Bestiario/mostri/`).
 non SRD · GS 5 · goblin guerriero 5°, Piccolo, LM · Iniz +4 · scurovisione
 18 m · Ascoltare +1, Osservare +3, Nascondersi +9, Muoversi Silenziosamente
 +9, Cavalcare +17 · CA 19, contatto 15, colto alla sprovvista 15 · pf 42
-(5d10+10) · Temp +6, Rifl +5, Vol +1 · *arco corto composito perfetto* +12
+(5d10+10) · Temp +7, Rifl +6, Vol +2 · *arco corto composito perfetto* +12
 (1d4, ×3), entro 9 m +13 (1d4+1); *scimitarra perfetta* +7 (1d4, 18-20) ·
 Tiro in Sella, Combattere in Sella, Tiro Ravvicinato, Tiro Preciso, Arma
 Focalizzata (arco corto) · lingue Comune, Draconico, Goblin.
@@ -139,7 +139,7 @@ Osservare +7, Nascondersi +4, Muoversi Silenziosamente +7, Sopravvivenza +2
 velocità 15 m · morso +9 (1d8+4) e **sbilanciare** gratuito (+3) · Allerta,
 Attacco Naturale Migliorato (morso), Robustezza Migliorata (⚠️ non SRD).
 
-La pattuglia intera: EL 8 (tre GS 5; i worg non la alzano di un punto intero).
+La pattuglia intera: EL 9 (tre GS 5 fanno 8,2; i tre worg GS 2 la portano a 9,0).
 
 **Hobgoblin regolare** (×9, la postazione degli scout) · *hobgoblin
 regular*, non SRD · GS 2 · hobgoblin combattente 3°, Medio, LM · Iniz +1 ·
@@ -150,8 +150,8 @@ perfetta, scudo pesante +1), contatto 11, colto alla sprovvista 18 · pf 23
 Focalizzata (spada lunga) · *mantello della resistenza +1*, una pozione di
 *cura ferite moderate* · lingue Comune, Goblin.
 
-Gli scout sono nove più **il sergente** qui sopra: EL 9 circa. Pattuglia e
-scout insieme: EL 10 circa. Con tre pregen gli scout sono sei più il
+Gli scout sono nove più **il sergente** qui sopra: EL 9 circa (9,4). Pattuglia e
+scout insieme: EL 11 circa (11,2). Con tre pregen gli scout sono sei più il
 sergente.
 
 ### Il tracciatore dell'avanguardia
@@ -209,11 +209,13 @@ Si pesca a caso. Quello che resta nel mazzo a fine giorno non torna.
 ad AU e DU di tutti i reparti dell'orda. Le percentuali sono dalle prove con
 il terreno, le capacità, le baliste e da tre a sei trappole.
 
-| Orda | AU e DU | Breccia contenuta, «pieno» | Posizioni tenute, «pieno» |
+Dal 2026-12-25 la ferocia normale è **terrificante** (default): i numeri del libretto §11 sono già quelli di terrificante, e il DM non somma nulla. Per scendere di grado si sottrae, come sotto. Misure del 2026-12-25 (`plans/esperimenti/battaglia-campale-2026-12-24/`, schema C2, politica «stato», 3 semi × 4.000; «bene» = gioco buono, «caso» = gioco a caso):
+
+| Orda | AU e DU rispetto al libretto §11 | Senza brecce G1-2, bene / caso | Breccia nel G3, bene / caso |
 |---|---|---|---|
-| **Normale** | −1 rispetto al libretto §11 | quasi sempre | quasi 9 volte su 10 |
-| **Feroce** (default) | come in §11 | 8-9 volte su 10 | 6 volte su 10 |
-| **Terrificante** | +1 rispetto al libretto §11 | 5-6 volte su 10 | 2 volte su 10 |
+| **Normale** | −2 | 93,7 / 50,4 | 17,2 / 70,8 |
+| **Feroce** | −1 | 84,7 / 29,9 | 34,5 / 87,0 |
+| **Terrificante** (default) | come in §11 | 70,0 / 12,7 | 56,7 / 96,9 |
 
 Con le trappole che valgono il primo e il secondo giorno, ognuna fino alla
 sesta toglie all'orda feroce tre o quattro probabilità su cento di aprire una
@@ -260,7 +262,7 @@ mattino +21/+16/+11, 2d6+10 l'una), e la sua entrata nella Scena 2. Quelli di Fa
 recenti, scelti dal DM il 2026-12-23.
 
 Nessuno di loro è un reparto: non ha AU, DU e PFU e non occupa un posto sul
-fronte. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Combattere e baliste non lo colpiscono (§12). Così si gioca stasera, finché il DM non risponde alla domanda
+fronte. Quando la sua carta dice che il fronte sale di uno, il posto in più va a un reparto del mazzo. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Combattere e baliste non lo colpiscono (§12). Così si gioca stasera, finché il DM non risponde alla domanda
 `[INFERRED — Un comandante si può colpire anche coi rossi dei reparti e col gesto Combattere, e con che DU?; base: libretto §5, che dà solo Sfidare; ARC08-DEF-2 non dà a nessuno di loro AU, DU e PFU]`.
 
 ### Grimjaw
@@ -268,7 +270,7 @@ fronte. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Comb
 | | |
 |---|---|
 | **Entra** | Giorno 2, round 1, nel settore che ha preso più tacche ieri; a pari, dove ci sono meno reparti; a pari ancora, alla Torre Est. Giorno 3, round 1, se il DM gioca la carta: dove il Giorno 2 non è stato sfidato o da dove è fuggito, coi pf che la notte gli ha lasciato |
-| **Nel round di battaglia** | i reparti dell'orda nel suo settore hanno **+1** ad AU e DU. Con l'orda feroce il bianco si tira contro **35** (hobgoblin), **31** (guerrieri), **32** (orchi, lupi); la Carica selvaggia e la Furia si aggiungono come sempre |
+| **Nel round di battaglia** | i reparti dell'orda nel suo settore hanno **+1** ad AU e DU. Con l'orda terrificante il bianco si tira contro **36** (hobgoblin), **32** (guerrieri, orchi), **33** (lupi); la Carica selvaggia e la Furia si aggiungono come sempre |
 | **Un attacco suo ai reparti** | nessuno `[INFERRED — Nel round di battaglia Grimjaw toglie PFU di persona, oltre al +1 che dà ai suoi?; base: ARC08-DEF-2, Scena 4, che gli dà solo il +1]` |
 | **Nel duello** | CA 27, 122 pf; *spada bastarda* +24/+19/+14 (1d10+10, 17-20). Dal round di combattimento 2, in Furia: +28 pf, +26/+21/+16 (1d10+12). Presenza: Volontà CD 19, o −2 a colpire entro 9 m |
 | **Sotto 61 pf** | ripiega dietro la guardia: **+2** al morale della rocca, la carta esce per quel giorno |
@@ -399,7 +401,7 @@ gesto Incantesimo. Ragnhild ha **+5**, e il suo gesto è l'Incantesimo.
 1. **Quanto si gioca.** Di norma un giorno d'assedio a serata (libretto §12). I
    tempi di `ARC08-DEF-2`, §0, sono ancora quelli dei tre giorni in una sera
    sola: servono per la durata di ogni scena, non per il totale.
-2. **La ferocia.** Feroce, se non avete un motivo per cambiare (§4). Si dice
+2. **La ferocia.** Terrificante, se non avete un motivo per cambiare (§4). Si dice
    prima di cominciare, e si cambia solo coi rimedi del §12.
 3. **Il morale di partenza.** Quello scritto sulla scheda della Sessione 1. Se
    la scheda manca, **+1**.
@@ -421,7 +423,7 @@ I quattro passi sono quelli del libretto, §2. Qui c'è la vostra parte.
 |---|---|---|
 | **1 · L'orda avanza** | togliete i reparti distrutti; pescate dal mazzo di ogni settore finché il fronte è pieno; giocate la carta del round (§8); annunciate l'urgenza | il box, se c'è; poi, settore per settore, chi è arrivato; poi la carta e il suo effetto; per ultima l'urgenza |
 | **2 · Gli ordini** | aspettate. Date un tempo: due minuti bastano, urgenza compresa | *«Un ordine per reparto, un gesto per l'eroe, chi affronta chi. Quando avete scritto tutti, si tira.»* |
-| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round. Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri. Poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 22. Bianchi contro 34.»* Un numero per ogni nemico, sempre ad alta voce. Si tira un bianco per ogni nemico in piedi: se sono più dei reparti, un reparto ne tira due (libretto §2) |
+| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round. Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri. Poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 23. Bianchi contro 35.»* Un numero per ogni nemico, sempre ad alta voce. Si tira un bianco per ogni nemico in piedi: se sono più dei reparti, un reparto ne tira due (libretto §2) |
 | **il duello, se c'è** | si gioca sulla mappa quando tutti hanno tirato (§10) | |
 | **4 · Il conto** | segnate i PFU dei nemici; tacche; morale | quanti PFU restano a ogni nemico, quante tacche ha ogni settore, il morale nuovo e perché è cambiato |
 
@@ -431,15 +433,14 @@ comincia a combattere il giorno dopo.
 
 ### I numeri da dire
 
-Con l'orda feroce. Con la normale togliete 1 a tutti, con la terrificante
-aggiungete 1.
+Con l'orda terrificante, i numeri stampati. Con la feroce togliete 1 a tutti, con la normale 2.
 
 | Nemico | PFU | Rosso: arrivare a | Bianco: arrivare a | Quando cambia |
 |---|---|---|---|---|
-| **Hobgoblin** | 10 | **22** | **34** | rosso **23** se sul fronte ce ne sono due reparti o più |
-| **Guerrieri** | 11 | **20** | **30** | mai |
-| **Orchi** | 8 | **16** | **31** | nel round in cui arrivano, rosso **14** e bianco **32**. Con 4 PFU o meno, bianco **32**; se sono appena arrivati e già ridotti così, **33** |
-| **Lupi e goblin** | 10 | **19** | **31** | il reparto nanico che hanno davanti ha −2 a tutti i suoi bianchi: ditegli numeri più alti di 2 |
+| **Hobgoblin** | 10 | **23** | **35** | rosso **24** se sul fronte ce ne sono due reparti o più |
+| **Guerrieri** | 11 | **21** | **31** | mai |
+| **Orchi** | 8 | **17** | **31** | nel round in cui arrivano, rosso **15** e bianco **32**. Con 4 PFU o meno, bianco **32**; se sono appena arrivati e già ridotti così, **33** |
+| **Lupi e goblin** | 10 | **20** | **32** | il reparto nanico che hanno davanti ha −2 a tutti i suoi bianchi: ditegli numeri più alti di 2 |
 
 - **Con Grimjaw nel settore**: tutti i numeri di quel settore salgono di 1.
 - **Il +1 dei balestrieri, delle mura e del morale** lo sommano i giocatori: non
@@ -637,7 +638,7 @@ duello è lo stesso.
 
 | Comandante | Quando c'è | Come lo si affronta |
 |---|---|---|
-| **Gorthak**, 202 pf | Giorno 1, dal round 3 al 5; Giorno 2, dal round 3 al 5, se ha più di 101 pf | il Giorno 1 è un'urgenza; dopo, col gesto dal Cancello |
+| **Gorthak**, 202 pf | Giorno 1, dal round 3 al 5 (l'urgenza del §9 copre i round 3 e 4; se va male o nessuno risponde, Gorthak resta); Giorno 2, dal round 3 al 5, se ha più di 101 pf | il Giorno 1 è un'urgenza; dopo, col gesto dal Cancello |
 | **Grimjaw**, 122 pf | Giorno 2, round 1 e 2; Giorno 3, round 1 | il Giorno 2 col gesto dal suo settore; il Giorno 3 è un'urgenza |
 
 ### Prima che partano, ditelo in chiaro
@@ -707,7 +708,7 @@ dei reparti fino a domani, anche se qualcuno lo cura.
    massimo. I distrutti non tornano. Gli eroi recuperano punti ferita e
    incantesimi. Le trappole non usate il Giorno 1 valgono ancora il Giorno 2.
 5. **Il cancello**: ha 200 pf. Ogni giorno ne perde 80, o 40 se Gorthak è stato
-   cacciato o abbattuto; ogni notte ne riprende 20. Il Giorno 3 cade comunque.
+   cacciato o abbattuto; ogni notte ne riprende 20. Il Giorno 3 cade comunque, qualunque sia il numero di pf rimasti.
 6. **I pf di Gorthak, di Grimjaw e del Re**, se hanno combattuto.
 7. **La scena della notte**: `ARC08-DEF-2`, Scena 3 dopo il Giorno 1, Scena 5
    dopo il Giorno 2. Nella seconda c'è la mina, e chi scende non dorme.
@@ -769,8 +770,8 @@ così. Si controlla dopo.
 | **un eroe va a 0 pf** | i suoi reparti combattono senza gesto fino a sera. Al giocatore date i nemici di un settore da muovere, o i troll nel duello con Gorthak (§10) |
 | **un eroe muore** | non torna finché dura l'assedio. Il giocatore continua da subito col capitano, nello stesso settore (libretto §9). I dettagli sono qui sotto, in «Se un eroe muore» |
 | **manca un giocatore** | la tabella del §6. Se va via a metà serata, i suoi reparti li muove il vicino, senza gesto |
-| **è tutto troppo facile**: nessuna tacca nei primi due round | orda terrificante dal round 3, e raccontate che sono arrivati i reparti migliori |
-| **è tutto troppo duro**: due settori con due tacche al round 3 | orda normale fino a sera, e raccontate che le file si sono allentate |
+| **è tutto troppo facile**: nessuna tacca nei primi due round | l'orda resta terrificante, che è già la normale; non c'è un grado più duro nella scala `[INFERRED — Come si rende più dura un'orda che è già terrificante? Nessuna regola nuova: da decidere col DM]` |
+| **è tutto troppo duro**: due settori con due tacche al round 3 | orda feroce fino a sera, e raccontate che le file si sono allentate |
 | **il round dura troppo** | tirate tutti insieme, non a turno. Le carte e le urgenze restano: tagliate le descrizioni |
 | **siete in ritardo prima di un duello** | dite che il comandante si tiene a distanza e lasciatelo in campo coi suoi effetti; oppure fermatevi dopo il conto e aprite la prossima serata col duello |
 | **vogliono colpire Grimjaw o Gorthak coi reparti** | non si può: non sono un reparto. Si sfidano (§5) |
@@ -786,7 +787,7 @@ di un reparto nanico. I giocatori li hanno sul foglio.
 ### Se un eroe muore
 
 **La regola.** Un eroe morto torna in vita solo ad assedio finito: i diamanti di
-Harbek e di Dana si usano dopo la battaglia. Chi perde l'eroe continua da subito
+Harbek e della Madre Superiora Dana si usano dopo la battaglia. Chi perde l'eroe continua da subito
 col capitano (libretto §9, modo C), nello stesso settore
 `[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`. Il capitano non ha
 gesto e non va alle urgenze (libretto §12): da lì in poi contate un eroe in meno.

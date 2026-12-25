@@ -19,11 +19,14 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Corretto
 
+- ARC-08, battaglia campale: nella tabella del bianco di DEF-1 i nove numeri erano più bassi di 1 rispetto all'orda terrificante. Il libretto e la parte del DM dicono meglio che cosa decide il conto di fine assedio, quanti reparti guida il capitano di chi ha perso l'eroe e i bonus di Dara, compreso il +1 a colpire entro 9 metri.
 - ARC-08: il Nemico Prescelto di Dara Occhiolesto è quello del ranger 8°
   (orchi +4, giganti +2); i numeri che ne dipendono e i duelli simulati sono
   ricalcolati.
 
 ### Aggiunto
+- ARC-08: le schede dei sei eroi si stampano a riquadri e tabelle, compresi attacchi, Classe Armatura, talenti, tratti, equipaggiamento e Punto eroe, con la velocità anche in quadretti. Nei master da stampare c'è la direttiva `<!-- tabella: numeri -->` per i riquadri dei numeri.
+- ARC-08: Dara Occhiolesto ha il Nemico Prescelto del ranger di 8° livello: +4 contro gli orchi (era +6), +2 contro i giganti (era +4), niente contro i draghi (era +2). Chi gioca Dara ristampa il suo foglio: contro gli orchi l'arco passa da +27 a +25 e i danni da 1d8+12 a 1d8+10. Schede, assedio e percentuali dei duelli sono ricalcolati.
 - Cortile di Hammerfist nel 372 (M7-B): la mappa vera al posto dello schizzo degli argani, in copia del DM e copia dei giocatori. La porta segreta è in B10, nel muro ovest, e si scende dal fianco ovest (anche in M7-A e M7-R).
 - Mappe con `@stile simboli`: direttive per i congegni e la scena sul terreno (`@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`, `@scritta`, `@fuori-scala`, `@fazioni`, `@nomi-interi`, `@nome <glifo> ; -`).
 - `validate_booklets.py` boccia una mappa «copia del DM» in un manifest dei giocatori o in un capitolo da consegnare.
@@ -67,6 +70,12 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 - `verifica_scheda.py` giudica i dadi di eldritch blast e le invocazioni conosciute del Warlock (R-176, seconda parte del lotto 9): devono essere quelli della tabella al livello scritto, senza tolleranza; i dati vengono da due fonti che concordano. Una scheda con un talento o una classe di prestigio che cambiano il conto resta fra i non verificabili. Lo Swordsage ha una fonte sola, quindi ogni livello scritto è un non verificabile dichiarato e non si giudica. Misura su `Bestiario 0*/` (152 schede): violazioni 3 → 9 (le 6 nuove sono di Artemis, nei master di ARC07), non verificabili 338 → 377 (39 sono del Warlock e dello Swordsage); su `Bestiario` solo, il cancello in CI: 0 violazioni, 223 non verificabili, nessuna voce nuova. Nei master `07_…` e `09_…` la regola ha trovato 6 violazioni, tutte di Artemis (Warlock 13: 7d6 contro 6d6 e 7 invocazioni contro 8). I dadi sono stati corretti dopo la scelta di Jfs (6d6, dono a 5d6); resta la riga delle invocazioni. Il PF1e non ha la capacità.
 
 ### Cambiato
+- ARC-08: l'orda dell'assedio di Hammerfist è terrificante come regola normale.
+  I reparti nemici stampati nei libretti hanno +1 ad AU e DU (gli orchi si
+  fermano ad AU 9, per la regola di casa RC-004, da confermare col DM) e al
+  tavolo non si somma nulla. Nel simulatore la quota di assedi senza brecce nei
+  primi due giorni scende da 84,7 a 70,8 su cento con il gioco buono e da 29,9 a
+  13,7 con il gioco a caso.
 - Nel Drappo di Tarsilia l'immagine del drappo è la v28, composta con FLUX 3 Image Klein e approvata da Jfs: il master è 864×1536 (prima 1536×2752) e ha difetti noti, scritti nel piano (R-050). La copia web si dichiara composta con IA.
 - L'etichetta IPTC delle copie `web/` si può dare anche scrivendo `sorgente digitale IPTC: <termine>` nella riga del file in `PROVENIENZA.txt`, quando il manifesto del master non la dà (ADR-0132).
 - Nei PDF e nei booklet non compaiono più le note di lavoro `[INFERRED…]`: l'esportatore le toglie e dice quante e da quale file, nei sorgenti restano. Una scelta ancora aperta si legge in stampa senza segno: si controlla nel sorgente.

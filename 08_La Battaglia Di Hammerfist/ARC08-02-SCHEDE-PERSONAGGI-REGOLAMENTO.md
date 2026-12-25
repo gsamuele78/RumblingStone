@@ -714,7 +714,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Abilità:** Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1*, *Mantello Elfico*, cannocchiale.
-**Incantesimi da ranger** (LI 4°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
+**Incantesimi da ranger** (LI 5°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
 
 **ABILITÀ PRINCIPALI:**
 *   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+4)**, **Giganti (+2)** (a colpire e ai danni).
@@ -743,7 +743,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
-**Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5.
+**Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico, Terran.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1*, *Martello da Guerra Sacro +2*, *Simbolo Sacro di Mithral*, *Amuleto della Salute +2*.
 
@@ -779,7 +779,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
 | **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
 
-**Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7, Sopravvivenza +0.
+**Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7, Sopravvivenza +0.
 **Lingue:** Comune, Nanico, Orchesco, Goblin (capisce gli ordini dell'orda entro 9 m, Ascoltare CD 15).
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
@@ -953,6 +953,34 @@ Questa regola è essenziale per rendere la minaccia dell'assedio concreta e per 
 <div style="page-break-before:always"></div>
 
 ## **5. UNITÀ DELL'ESERCITO DELLA MANO ROSSA**
+
+> **Nell'assedio si usano i numeri del libretto** (`ARC08-18` §11), non
+> quelli delle schede qui sotto. L'orda è **terrificante** e il bonus è già
+> dentro: per la ferocia non si somma nulla `[CANONE — DM 2026-12-25]`.
+> Restano solo i bonus di quel round (sergente, Grimjaw, capacità dei
+> reparti: `ARC08-19` §1, §2 e §5).
+>
+> | Reparto | AU | DU | PFU | Il bianco si tira contro |
+> |---|---|---|---|---|
+> | hobgoblin | 13 | 23 | 10 | 35 |
+> | guerrieri hobgoblin | 9 | 21 | 11 | 31 |
+> | orchi | 9 | 17 | 8 | 31 |
+> | lupi e goblin (worg riders) | 10 | 20 | 10 | 32 |
+>
+> Le schede danno i valori di base: l'AU è l'attacco della creatura singola
+> (§4), e la ferocia non lo cambia.
+>
+> **Regola di casa: la AU del reparto discende dall'attacco della creatura.**
+> AU del reparto = attacco della creatura singola + scarto del reparto. Gli
+> scarti attuali sono: hobgoblin +4 sul veterano dell'orda (+9, scheda
+> `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`) = 13; orchi +4 sull'
+> orco (+5, §5 «Fanteria orchesca») = 9; guerrieri hobgoblin +4 sul guerriero 3
+> (lancia +5, ARC08-01 «HOBGOBLIN WARRIOR 3») = 9; lupi e goblin (worg riders) +5 sulla
+> lancia del goblin (+5) = 10. Gli scarti includono il +1 dell'orda Terrificante
+> (ferocia 3). Il veterano dell'orda serve **solo** ai reparti
+> dell'assedio: la scheda del guerriero hobgoblin usata sulla griglia non cambia.
+> `[INFERRED — il DM conferma la regola di casa e gli scarti?; base: decisione
+> del coordinatore del 2026-12-25, reversibile dal DM]`
 
 ---
 ### **FANTERIA HOBGOBLIN (Standard)**

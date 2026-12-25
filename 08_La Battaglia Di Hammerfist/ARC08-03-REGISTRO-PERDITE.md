@@ -218,7 +218,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 ### **Nani d'Élite (Guardia del Cancello)**
 **Quantità Totale:** 5 Unità | **Statistiche Chiave:** AU: **+9** | DU: **20** | Morale Base: **+2**
-*Valori di base, come nella scheda di `ARC08-02` §6: il morale si somma ad AU e DU, quindi in scena (`ARC08-18` §11, `ARC08-DEF-1`) la Guardia è AU 11, DU 22.*
+*Valori di base, come nella scheda di `ARC08-02` §6: il morale si somma ad AU e DU, quindi in scena (`ARC08-18` §11, `ARC08-DEF-1`) la Guardia è AU 11, DU 22. I numeri dell'orda nell'assedio sono in `ARC08-18` §11.*
 **Abilità Speciali:** Guardia del Re (+2 Morale), Tenere la Posizione (DU 23), Spezzare la Carica (1/battaglia, 1d4 PFU).
 
 | # | Punti Ferita Unità (PFU) | Note / Status Attuale |

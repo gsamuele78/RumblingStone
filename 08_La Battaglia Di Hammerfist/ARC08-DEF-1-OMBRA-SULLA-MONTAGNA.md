@@ -261,19 +261,21 @@ punto intero)», e «tutti e due insieme **10** circa». Il conto coi worg dà
 | Guardia del Cancello (Borin) | 11 | 22 | 12 | |
 | veterani (Harbek, Nala, il capitano) | 10 | 21 | 11 | Muro di scudi: con Tenere +6 al bianco |
 | balestrieri (Dara) | 9 | 18 | 9 | Fuoco di copertura |
-| lupi e goblin | 9 | 19 | 10 | Sbilanciare: −2 al bianco di chi hanno davanti |
-| hobgoblin | 12 | 22 | 10 | Formazione tattica: con due reparti sul fronte, +1 DU |
+| lupi e goblin | 10 | 20 | 10 | Sbilanciare: −2 al bianco di chi hanno davanti |
+| hobgoblin | 13 | 23 | 10 | Formazione tattica: con due reparti sul fronte, +1 DU |
 
 Il **bianco** si tira contro **22 + AU** del nemico. Il DM lo dice sempre ad
-alta voce: «stavolta contro 31».
+alta voce: «stavolta contro 32».
 
 | Round | Il bianco contro i lupi | contro gli hobgoblin |
 |---|---|---|
-| 1-2 | **31** | — |
-| 3-4, col sergente | **32** | **35** |
-| 3-4, senza il sergente | **31** | **34** |
-| 5, col corno e col sergente | **33** | **36** |
-| 5, col corno senza il sergente | **32** | **35** |
+| 1-2 | **32** | — |
+| 3-4, col sergente | **33** | **36** |
+| 3-4, senza il sergente | **32** | **35** |
+| 5, col corno e col sergente | **34** | **37** |
+| 5, col corno senza il sergente | **33** | **36** |
+
+Con l'orda feroce togliete 1 a tutti i numeri.
 
 **Il morale della rocca** parte da **+1**, va da −5 a +5 e sui dadi conta al
 massimo ±2. Si somma ai dadi dei reparti, non ai gesti. Stasera lo muovono
@@ -1397,17 +1399,17 @@ l'unico trucco che ferma un reparto è l'inganno, qui sotto.
 
 ### Tattiche dell'avanguardia, round per round
 
-Il mazzo è quello di `ARC08-19` §2, con l'orda **feroce** se il DM non dice
+Il mazzo è quello di `ARC08-19` §2, con l'orda **terrificante** se il DM non dice
 altro (la ferocia è in `ARC08-19` §4). Il giocatore dell'orda, se c'è, pesca
 le carte e sceglie su quale squadra cadono i lupi.
 
 | Round | Cosa arriva | Cosa fa l'orda | Il bianco |
 |---|---|---|---|
-| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
-| **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 31 |
-| **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 32 i lupi, 35 gli hobgoblin |
+| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 32 |
+| **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 32 |
+| **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 33 i lupi, 36 gli hobgoblin |
 | **4** | niente di nuovo | gli hobgoblin chiudono gli scudi: con due reparti sul fronte hanno +1 DU | come al 3 |
-| **5** | **il corno di Grimjaw** | un altro **+1** ad AU e DU, +2 in tutto col sergente. Si legge il box del corno | 33 i lupi, 36 gli hobgoblin |
+| **5** | **il corno di Grimjaw** | un altro **+1** ad AU e DU, +2 in tutto col sergente. Si legge il box del corno | 34 i lupi, 37 gli hobgoblin |
 | **6** | niente di nuovo | l'avanguardia è lunga quanto la pazienza del gruppo | come al 5 |
 
 All'arrivo dei lupi, nel round 1:
@@ -1481,7 +1483,7 @@ dell'arco di Dara (330 m). Guarda, e ricorda chi ha visto.
 - **Un incantesimo di 3° o più**: *colpo infuocato* toglie 1d4+1 PFU a un
   reparto, TS d20 + 4 per dimezzare. *Preghiera* e il canto di Nala danno +1
   ai dadi della squadra fino a sera. *Grazia del gatto* non è un gesto: Dara
-  la lancia in più, e per quattro round combatte a **+21**.
+  la lancia in più, e per cinque round combatte a **+22** (+26 contro gli orchi).
 
 #### Sfidare il sergente, round per round
 
@@ -1591,12 +1593,12 @@ Furiosa (`ARC08-01`).
   round 2 uno dei due tira su di lei invece che sull'eroe in mischia.
 
 **Quanto restare.** Lo si può dire ai giocatori, se lo chiedono: nelle prove,
-con l'orda feroce, chi si ritira dopo il **round 2** porta a casa quattro
-trappole sicure e nessuna squadra persa. Dopo il **3**, in media cinque
-trappole, una volta su tre sei o più, e una squadra travolta ogni quattro
-serate. Dopo il **4**, lo stesso numero di trappole e quasi una squadra
-travolta ogni volta. Chi resta fino al **6** ne porta a casa due, e perde tre
-squadre su quattro («Libretto» §13).
+con l'orda terrificante, chi si ritira dopo il **round 2** porta a casa quattro
+trappole sicure e nessuna squadra persa. Dopo il **3**, in media quasi cinque
+trappole, una volta su quattro sei o più, e due squadre travolte ogni cinque
+serate. Dopo il **4**, in media quattro trappole e più di una squadra
+travolta a serata. Chi resta fino al **6** ne porta a casa una o due, e perde più di
+tre squadre su quattro («Libretto» §13).
 
 **Il conto alla ritirata.** Le mezze trappole delle squadre non travolte,
 divise per due, per difetto: quelle delle squadre travolte le ha disfatte
@@ -1625,11 +1627,11 @@ Ogni squadra travolta o a 0 PFU ha tolto 1 al morale.
 
 - **Il tavolo è in ritardo**: il corno arriva al round **4**, e il DM propone
   la ritirata alla fine del 4.
-- **Il tavolo va troppo liscio** (nessuna tacca ai round 1 e 2): l'orda
-  **terrificante** (+1 ad AU e DU, `ARC08-19` §4) dal round 3. È la versione
-  più dura, quella che il DM preferisce `[CANONE — DM 2026-11-04, P16, il morale]`.
+- **Il tavolo va troppo liscio** (nessuna tacca ai round 1 e 2): l'orda resta
+  **terrificante**, che è già la normale (`ARC08-19` §4); il sergente e il corno
+  restano le leve di round `[CANONE — DM 2026-11-04, P16, il morale]` `[CANONE — DM 2026-12-25, la ferocia normale dell'assedio]`.
 - **Il tavolo è in difficoltà** (due squadre con due tacche al round 2):
-  l'orda **normale** (−1 ad AU e DU) per il resto della scena, e il DM lo dice
+  l'orda **feroce** (−1 ad AU e DU) per il resto della scena, e il DM lo dice
   come un fatto del pendio: il sole basso negli occhi dei lupi.
 - **Tre pregen, o cinque giocatori**: le soglie qui sopra. Gli scout della
   ricognizione, con tre pregen, sono sei più il sergente.
@@ -1947,8 +1949,8 @@ giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per gra
 |---|---|---|---|---|---|---|
 | **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
 | **Dara** | 102 | 20 | +5 | **+20** (+24 contro gli orchi, +22 contro i giganti `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`; +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
-| **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
-| **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
+| **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
+| **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +10 (+2 contro incantesimi) | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Diplomazia **+17**, Intimidire **+17**, Ascoltare **+16** e Osservare **+16** (nella scheda PF1e sono un'abilità sola), Cavalcare +16, Furtività −5 | Comune, Nanico |
 
@@ -1996,11 +1998,11 @@ quel file come MAPPA 1D, con il suo SVG<!-- /apparato -->.
 
 ### MAPPA 1D — IL PENDIO: l'avanguardia (Scena 8, tattica)
 
-![MAPPA 1D — Il pendio sotto le mura](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura.svg)
+![MAPPA 1D — Il pendio sotto le mura](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map03_mappa-1d-il-pendio-sotto-le-mura.svg)
 
 <!-- nuova-pagina -->
 
-![MAPPA 1D — Il pendio sotto le mura — Luoghi, zone e legenda](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1d-il-pendio-sotto-le-mura_legenda.svg)
+![MAPPA 1D — Il pendio sotto le mura — Luoghi, zone e legenda](Mappe/rendered-stampa-pianta/Hammerfist-L1-REVISED-Ultra-Clear_map03_mappa-1d-il-pendio-sotto-le-mura_legenda.svg)
 
 <!-- nuova-pagina -->
 
@@ -2030,6 +2032,10 @@ LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa
 @mark 3 ; C8 ; Harbek e i veterani
 @mark 4 ; J8 ; Nala e i veterani
 @mark 5 ; F11 ; il sergente (dal round 3)
+@mark 6 ; F12 ; hobgoblin di scorta del sergente
+@mark 7 ; H12 ; hobgoblin di scorta del sergente
+@mark 8 ; B11 ; lupo cavalcato da goblin
+@mark 9 ; K11 ; lupo cavalcato da goblin
 @zone D3-H3 ; Pino abbattuto
 @zone B4-C4 ; Cantiere 1
 @zone J4-K4 ; Cantiere 2

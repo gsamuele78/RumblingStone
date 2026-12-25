@@ -1,0 +1,696 @@
+{
+ "simboli_locali": {"🪝": "appiglio: ci si cala appesi sotto il ciglio"},
+ "schema_version": "1.0",
+ "title": "SALITA FOGLIO 4 DI 4: parete a est, vuoto a ovest",
+ "scale_m_per_square": 1.5,
+ "units_in": "squares",
+ "map_size": [
+  20,
+  25
+ ],
+ "base_terrain": "🌫",
+ "north": "N",
+ "regions": [
+  {
+   "terrain": "🟫",
+   "rect": [
+    9,
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    11,
+    0,
+    9,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    9,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    11,
+    1,
+    9,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    9,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    11,
+    2,
+    9,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    12,
+    3,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    14,
+    4,
+    6,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    13,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    15,
+    5,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    13,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    15,
+    6,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    13,
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    15,
+    7,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    8,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    8,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    9,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    12,
+    9,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    8,
+    10,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    10,
+    10,
+    10,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    7,
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    9,
+    11,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    12,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    12,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    5,
+    13,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    7,
+    13,
+    13,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    6,
+    14,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    8,
+    14,
+    12,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    7,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    9,
+    15,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    8,
+    16,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    10,
+    16,
+    10,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    17,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    12,
+    17,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    18,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    18,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    13,
+    19,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    15,
+    19,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    13,
+    20,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    15,
+    20,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    13,
+    21,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    15,
+    21,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    12,
+    22,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    14,
+    22,
+    6,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    23,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    13,
+    23,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    24,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    12,
+    24,
+    8,
+    1
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "type": "🟤",
+   "at": [
+    13,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    14,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    15,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    16,
+    3
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    17,
+    3
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    18,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    19,
+    3
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    13,
+    4
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    14,
+    4
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    15,
+    4
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    16,
+    4
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    17,
+    4
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    18,
+    4
+   ]
+  },
+  {
+   "type": "🟤",
+   "at": [
+    19,
+    4
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    10,
+    9
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    11,
+    9
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    12,
+    9
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    13,
+    9
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    14,
+    9
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    15,
+    9
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    10,
+    10
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    11,
+    10
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    12,
+    10
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    13,
+    10
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    14,
+    10
+   ]
+  },
+  {
+   "type": "⬇",
+   "at": [
+    15,
+    10
+   ]
+  },
+  {
+   "type": "🕳",
+   "at": [
+    10,
+    16
+   ]
+  },
+  {
+   "type": "🕳",
+   "at": [
+    11,
+    16
+   ]
+  },
+  {
+   "type": "🪝",
+   "at": [
+    12,
+    22
+   ]
+  }
+ ],
+ "notes": [
+  "Foglio 4 di 4 della salita, versione specchiata: parete a est, vuoto a ovest. Celle ricavate dalla geometria del generatore (cengia 2 quadretti = 3 m, cengia = sentiero 🟫). Simboli: 🟫 cengia, ⛰ parete, 🌫 vuoto, 🕳 nicchia, ⬇ fenditura, 🟤 spiazzo, 🪨 masso, 🔼 appiglio sul ciglio, 🌉 ponte."
+ ],
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Salita di Hammerfist, versante del sentiero",
+ "dislivello": "+60 m ; ciglio del foglio, da +45 a +60 m",
+ "tattiche": [
+  "Foglio 4, da +45 a +60 m. Il vento da nord, con raffiche di Forza 15.",
+  "Una raffica ogni 1d4+1 round. Fallita di 5 o più: il vento porta oltre il ciglio (Riflessi CD 20). Al preavviso chi si aggrappa alla parete non tira.",
+  "Caduta: 48 m 16d6, 54 m 18d6, 60 m 20d6. Il torrione è in cima."
+ ],
+ "evoluzione": [
+  {
+   "stato": "raffica",
+   "trigger": "1d4+1 round dalla precedente",
+   "griglia": "ciglio del foglio",
+   "effetto": "Forza CD 15; fallita di 5 o più oltre il ciglio, Riflessi CD 20 (regola di casa RC-003)"
+  },
+  {
+   "stato": "pattuglia in vista",
+   "trigger": "fiuto entro 4,5 m o 18 m",
+   "griglia": "invariata",
+   "effetto": "allarme e corno del capo al primo turno libero"
+  }
+ ]
+}
