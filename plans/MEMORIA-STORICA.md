@@ -7866,7 +7866,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** arc08 scena-5 gallerie zeth pericoli pozza fenditura scalinata soffitto-instabile playtest-simulato
 - **Origine:** due card del DM sullo schizzo delle gallerie: «Più pericoli e varietà», poi «Pericolo a est nello scontro».
 - **Testo:** nella Scena 5 di DEF-2 entrano la pozza sotto la Torre Est (terreno difficile, con un riquadro nuovo), la scalinata bagnata, la fenditura con la corda coi nodi, la strettoia, l'eco sullo Zeth-B e il soffitto instabile sotto la Torre Ovest; i rami nanici diventano scalinate. EL e ritirata del Re invariati.
-- **Decisioni:** il DM vuole vedere il testo prima che entri nel progetto; il ramo resta locale, senza PR.
-- **Misura:** prova al tavolo solo simulata: giocatori 5/10, DM 6/10, prima delle correzioni; il testo corretto non è stato rivotato.
-- **Questioni aperte:** spostare il soffitto instabile sopra l'ogre (consigliato) o lasciarlo come nello schizzo; la pozza resta fra i pregen e l'ogre (consigliato) o si sposta; riquadro della pozza senza voto; mappa da rifare; durata non misurata; numeri marcati `[INFERRED]` nel master.
+- **Decisioni:** il DM vuole vedere il testo prima che entri nel progetto; il ramo resta locale, senza PR. Scelte del coordinatore, reversibili e marcate `[INFERRED]`: il soffitto instabile sta sopra l'ogre e il puntello marcio si strappa con un'azione di movimento, senza prova; la pozza resta fra i pregen e l'ogre, che aspetta un quadretto oltre il bordo.
+- **Misura:** prova al tavolo solo simulata: giocatori 5/10 e DM 6/10 sul testo iniziale, poi 6/10 e 7/10 prima delle ultime correzioni; i giocatori restano sotto 7 perché lo scontro dura circa 2 round e la pozza pesa solo sui nani in armatura.
+- **Questioni aperte:** le ultime correzioni non hanno un voto; riquadro della pozza senza voto; mappa da rifare; durata non misurata; numeri marcati `[INFERRED]` nel master.
 - **Rimandi:** `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`, nodo R-268.

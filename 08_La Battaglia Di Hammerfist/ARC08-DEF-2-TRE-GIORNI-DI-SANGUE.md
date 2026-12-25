@@ -366,7 +366,7 @@ sono quelle del manuale o delle schede.
 | la pozza sotto la Torre Est | nessuna prova: ogni quadretto ne costa due, niente corsa né carica | Scena 5 |
 | la strettoia della frattura | nessuna prova per i pregen, che passano in fila; l'ogre si spreme, −4 a colpire e alla CA | Scena 5 |
 | passare senza farsi sentire dalle sentinelle dello Zeth-B | Muoversi Silenziosamente contro il loro Ascoltare **+4**, eco compresa | Scena 5 |
-| abbattere il puntello vecchio sotto la Torre Ovest; la volta che cade sull'ogre | Forza **CD 20**, azione standard; nella zona 3d6, Riflessi **CD 15** annulla, chi fallisce cade prono; la torre non cede | Scena 5 |
+| strappare il puntello marcio sotto la Torre Ovest; la volta che cade sull'ogre | nessuna prova, un'azione di movimento; nella zona 3d6, Riflessi **CD 15** annulla, chi lo fallisce cade prono; la torre non cede | Scena 5 |
 | dissolvere l'*armatura magica* di Fauci | *dissolvi magie* mirato, d20 + livello (massimo +10) contro **CD 18** | Scene 2 e 6 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -2315,13 +2315,14 @@ picconi in mano.
   `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`.
   ⚠ **Non SRD**. Regola di casa: l'acqua del fossato filtra fin quaggiù<!-- apparato -->
   `[INFERRED — La pozza arriva al ginocchio di un nano, e non ci si annega?; base: SRD, Marsh, shallow bog: circa 30 cm d'acqua, due quadretti di movimento per quadretto; la card del 2026-12-25 sceglie il posto, non la profondità]`<!-- /apparato -->.
-  Un nano con 6 m di velocità la attraversa con due azioni di movimento, e
-  l'ogre, che ha 3 m di portata, lo raggiunge mentre è ancora in acqua. Per
-  questo l'ogre aspetta sul bordo, e col Colpo Terrificante ci ributta dentro
-  chi ne è uscito, ma mai lo stesso pregen due round di fila. Se dalla camera
+  Un nano con 6 m di velocità la attraversa con due azioni di movimento.
+  L'ogre aspetta all'asciutto, un quadretto oltre il bordo: chi esce
+  dall'acqua ha dove mettere i piedi, ma con 3 m di portata l'ogre lo
+  raggiunge già nell'ultimo quadretto bagnato. Col Colpo Terrificante ributta
+  dentro chi è uscito, ma mai lo stesso pregen due round di fila. Se dalla camera
   lo bersagliano da lontano entra in acqua lui: il terreno gli costa uguale,
   non può caricare, e i pregen hanno il tempo di tirargli ancora<!-- apparato -->
-  `[INFERRED — L'ogre aspetta sul bordo della pozza, non usa il Colpo Terrificante sullo stesso pregen due round di fila, ed entra in acqua solo se lo colpiscono da lontano?; base: la portata di 3 m e il talento della sua scheda; il limite dei due round evita che un giocatore passi lo scontro prono nell'acqua]`<!-- /apparato -->.
+  `[INFERRED — L'ogre aspetta un quadretto oltre il bordo della pozza, non usa il Colpo Terrificante sullo stesso pregen due round di fila, ed entra in acqua solo se lo colpiscono da lontano?; base: la portata di 3 m e il talento della sua scheda; il limite dei due round evita che un giocatore passi lo scontro prono nell'acqua]`<!-- /apparato -->.
 
 > **Read-aloud (Salvatore lead) — la pozza della Torre Est.** *Un filo d'acqua cola
 > dalla volta, e l'odore è quello del fossato: fango, erba marcia. Dove la
@@ -2358,30 +2359,33 @@ picconi in mano.
 - **Il soffitto instabile, sotto la Torre Ovest.** La volta è crepata sopra
   l'ogre, per tutta la larghezza e per tre quadretti di lunghezza: i due
   dell'ogre e quello davanti a lui, verso la camera. La regge un puntello
-  vecchio, annerito, contro una parete, nel quadretto davanti all'ogre. Si vede
+  vecchio e marcio, contro una parete, nel quadretto davanti all'ogre. Si vede
   a occhio, senza tirare. Non è uno dei due della camera e non conta nella riga
   «spezzano o bruciano i puntelli»: se cade questo la torre resta in piedi, la
   mina va avanti e il morale non scende.
-  Lo si abbatte dal quadretto accanto, dalla parte della camera: Forza
-  **CD 20**, un'azione standard. Lì si è fuori dal crollo, ma a portata
+  Lo si strappa dal quadretto accanto, dalla parte della camera, con un'azione
+  di movimento e senza prova. Lì si è fuori dal crollo, ma a portata
   dell'ogre. La volta viene giù subito: chi è nella zona, l'ogre e il pregen
   che gli sta davanti, prende **3d6**, e niente con Riflessi **CD 15**
   `[SRD: Cave-ins and Collapses]`. I tre quadretti diventano calcinacci,
   terreno difficile, e si attraversano; i puntelli della mina e la scala della
   cantina restano fuori dal crollo.
-  ⚠ **Non SRD**. Regola di casa: chi fallisce il tiro cade prono, e nessuno
-  resta sepolto<!-- apparato -->
-  `[INFERRED — Il soffitto instabile sta sopra l'ogre, per tre quadretti di lunghezza, e chi fallisce il tiro cade prono senza restare sepolto?; base: scelta del coordinatore del 2026-12-25, reversibile; lo schizzo dello stesso giorno lo metteva dietro i guastatori, dove i pregen non arrivano finché l'ogre è vivo; per l'SRD chi fallisce resta sepolto; la camera è ad almeno quattro quadretti, da confermare sulla griglia (R-268)]`<!-- /apparato -->.
+  ⚠ **Non SRD**. Regola di casa: il puntello marcio cede senza prova, chi
+  fallisce il Riflessi **CD 15** cade prono, e nessuno resta sepolto<!-- apparato -->
+  `[INFERRED — Il soffitto instabile sta sopra l'ogre, per tre quadretti di lunghezza, il puntello marcio si strappa con un'azione di movimento e senza prova, e chi fallisce il Riflessi cade prono senza restare sepolto?; base: scelte del coordinatore del 2026-12-25, reversibili; nella prova simulata lo scontro dura circa due round, e il crollo deve arrivare in tempo; lo schizzo dello stesso giorno è superato su questo punto, perché metteva il soffitto dietro i guastatori, dove i pregen non arrivano finché l'ogre è vivo; per l'SRD chi fallisce resta sepolto; la camera è ad almeno quattro quadretti, da confermare sulla griglia (R-268)]`<!-- /apparato -->.
   L'ogre (Riflessi **+2**) a terra tappa ancora la galleria, ma chi lo colpisce
   in mischia ha +4, chi gli tira da lontano −4, e i suoi attacchi hanno −4.
-  Per rialzarsi spende un'azione di movimento e subisce attacchi di
+  Chi era già accanto al puntello ha ancora l'azione standard per
+  approfittarne.
+  Per rialzarsi l'ogre spende un'azione di movimento e subisce attacchi di
   opportunità `[SRD: Prone]`.
 - **Quando smettono.** Se cade metà del gruppo, gli hobgoblin lasciano
   picconi e puntelli e scappano verso la frattura. L'ogre resta
-  finché ha qualcuno davanti. Chi scappa dalla Torre Est corre giù per la
-  scalinata bagnata e salta la fenditura, con le stesse prove dei pregen;
-  chi li insegue dalla camera ha prima la pozza. Il sergente fugge sotto metà
-  dei suoi pf, come i comandanti del «Libretto» §5.
+  finché ha qualcuno davanti. I guastatori della Torre Est la pozza non
+  la attraversano: sono già dalla parte delle scalinate. Corrono giù per
+  quella bagnata e saltano la fenditura, con le stesse prove dei pregen. La
+  pozza la attraversa chi li insegue dalla camera, prima di tutto il resto. Il
+  sergente fugge sotto metà dei suoi pf, come i comandanti del «Libretto» §5.
 - **Chi sente.** Il gruppo dell'altra torre no: i due gruppi stanno sotto
   due torri lontane (la distanza è nel primo punto dei Dati per il DM), e
   chi scava ha il suo rumore in testa: −5, e −1 ogni 3 m di distanza
