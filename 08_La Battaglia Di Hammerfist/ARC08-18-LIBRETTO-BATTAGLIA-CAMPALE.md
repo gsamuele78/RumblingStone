@@ -10,10 +10,21 @@ tiri i dadi per tutti e tre.
 
 **Come funziona.** Difendi un pezzo della fortezza, il tuo **settore**. Se in un
 round la tua schiera non infligge abbastanza perdite all'orda, il settore prende
-una tacca; alla terza tacca dello stesso giorno cede, e della breccia fa le
-spese tutta la rocca. Un reparto distrutto è perso per tutto l'assedio. Intanto,
+una tacca; alla terza tacca dello stesso giorno cede: per quel giorno è
+perduto, e il morale di tutta la rocca scende (§7). Un reparto distrutto è
+perso per tutto l'assedio. Intanto,
 in altri punti della fortezza, può succedere qualcosa per cui serve un eroe.
-Non sempre ce ne sono abbastanza per tutto.
+Non sempre ce ne sono abbastanza per tutto. Questo è l'assedio, che comincia dalla seconda serata. La prima battaglia, quella sul pendio (§13), si gioca alla fine della prima serata: è più piccola, e si impara coi gradini 1 e 2.
+
+**Dove sono i nemici.** Davanti a te, al tuo settore. I settori sono quattro:
+Cancello, Mura, Torre Ovest e Torre Est. All'inizio di ogni round il DM mette i
+nemici davanti a ciascuno, e li affrontano i reparti di quel settore (§2).
+
+**Come va a finire.** L'assedio dura tre giorni, e non lo vinci sterminando
+l'orda: si vince e si perde un pezzo alla volta. Alla fine il DM conta le
+brecce, i reparti ancora in piedi, i comandanti cacciati, il Re e la gente che avete protetto, e da quel conto dipende che cosa
+succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Se
+cedono tutti i settori, per quel giorno è finita.
 
 **Che cosa serve al tavolo.** Per ogni giocatore:
 
@@ -50,7 +61,7 @@ e, quando serve, pochi altri tiri.
 ### Chi difende cosa
 
 Si decide all'alba del primo giorno. Se non vi mettete d'accordo, vale questa
-tabella. Ragnhild, la maga, e Yrsa, la portastendardo, non hanno reparti loro:
+tabella, scritta per qualunque gruppo; il vostro caso è subito sotto. Ragnhild, la maga, e Yrsa, la portastendardo, non hanno reparti loro:
 prendono quelli di chi non è in gioco.
 
 | Settore | Reparti | Fronte | Li guida | Chi lo muove | Se nessuno lo gioca |
@@ -61,9 +72,10 @@ prendono quelli di chi non è in gioco.
 | **la Torre Est** | due di veterani | 2 | **Nala**, barda | un giocatore | Ragnhild o Yrsa, quella rimasta libera |
 
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa.
-Yrsa la muove un giocatore. Harbek, Dara e Nala stanno al loro posto, ognuno
-mosso dal suo giocatore. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
-muoverla; altrimenti lo tiene un capitano del re.
+Harbek guida le Mura, Dara la Torre Ovest, Nala la Torre Est. Ognuno dei quattro
+è mosso dal suo giocatore. All'alba Nala si trova sul bastione G1, accanto al cancello, ma in battaglia guida i veterani della Torre Est, non il Cancello. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
+muoverla; se la muove il DM, lo tiene un capitano del re (§9). Vale anche per le Mura, la sera che nessuno gioca Harbek. Yrsa è già al Cancello: dove la
+tabella la indica come riserva, non vale.
 
 Finché non comincia il primo round potete scambiarvi i reparti; quelli di Dara
 no, se la muove il DM.
@@ -217,20 +229,20 @@ poi i bianchi.
   in cui tirano l'eroe e i reparti lo scegli tu; se il nemico davanti a un
   reparto è già caduto, quel reparto tira contro un altro dello stesso settore.
 - **Bianco, la difesa.** Tira un bianco per ogni reparto nemico **ancora in
-  piedi**: d20 + la DU del tuo reparto che gli sta davanti. Il numero da
-  raggiungere è **22 + l'AU** del nemico: contro gli hobgoblin, che hanno AU 12,
-  devi fare 34. Te lo dice sempre il DM. Se ti dà un numero più alto di 22 +
-  l'AU, non è un errore: quei nemici hanno una capacità che rende l'attacco più
+  piedi**: d20 + la DU del tuo reparto che gli sta davanti. Il totale deve
+  arrivare al numero che dice il DM, di norma **22 + l'AU** del nemico (§11): contro gli hobgoblin, che hanno AU 12,
+  è 34. Se il DM dice un numero più
+  alto, non è un errore: quei nemici hanno una capacità che rende l'attacco più
   forte. Chi è caduto sotto i rossi non attacca più.
 
 **4 · Il conto.** Ognuno segna sul foglio i PFU persi dai suoi reparti; quelli
 dei nemici li segna il DM, che dice a voce quanti ne restano. Poi le tacche (§7)
 e per ultimo il morale (§6). Il morale nuovo vale dal round dopo: fino al
 conto tutti hanno tirato con quello che c'era prima dei dadi, anche se nel
-settore accanto è appena caduto un reparto.
+settore accanto è appena caduto un reparto. C'è un'eccezione sola. Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri.
 
 **Chi affronta chi.** Lo decidi tu insieme agli ordini, prima dei dadi, e puoi
-cambiare a ogni round. Ogni reparto affronta un nemico diverso.
+cambiare a ogni round. Se i nemici sono tanti quanti i tuoi reparti, ogni reparto ne affronta uno diverso. Se il numero non è lo stesso, si fa così.
 
 - **I nemici sono più dei tuoi reparti.** Attaccano anche quelli in più. Per
   ognuno scegli quale reparto si difende: quel reparto tira un bianco in più.
@@ -290,8 +302,7 @@ Il morale dà +1 a tutti e due i dadi e le mura danno +1 al bianco. Il totale è
 Ogni reparto ha il suo ordine: uno può tenere mentre l'altro carica.
 
 Ogni reparto ha anche una **capacità** (§11). Quella dei veterani rende più forte
-l'ordine Tenere. La Guardia del Cancello e i balestrieri, invece, usano la loro
-**al posto dell'ordine**: in quel round il reparto non tira il rosso, e il suo
+l'ordine Tenere. La Guardia del Cancello e i balestrieri, invece, quando la usano la mettono **al posto dell'ordine** (negli altri round hanno un ordine come tutti): in quel round il reparto non tira il rosso, e il suo
 bianco non ha né il +4 di Tenere né altri modificatori d'ordine.
 
 ---
@@ -333,12 +344,12 @@ A ogni round il tuo eroe fa **una** di queste cose. Se risponde a un'urgenza
     reparto può avere un solo aiuto di questo tipo: il secondo non si somma,
     nemmeno se viene da un altro eroe dello stesso settore.
 - **Sfidare.** Si può solo quando c'è un comandante nemico nel tuo settore, o
-  quando il DM ne annuncia uno come urgenza (§12). Le regole sono qui sotto.
+  quando il DM ne annuncia uno come urgenza (§12). Quando l'eroe di quel settore sfida, uno di un altro settore può unirsi al duello al posto del suo gesto, ma il settore che lascia può prendere tacche. Dara lo fa tirando dalla sua torre, senza scendere. Le regole sono qui sotto.
 
 ### La sfida
 
 Il duello si gioca sulla mappa con le regole normali, per tutti i round di
-combattimento che servono. Nella battaglia vale **un round solo**: in quel round
+combattimento che servono: finché il comandante fugge o cade, oppure cadete o vi ritirate voi. In certi duelli, se la serata è in ritardo, il DM può fermarlo dopo il quinto round di combattimento, e allora vale come perso. Lungo o corto, nella battaglia dei reparti occupa **un round solo**: in quel round
 i tuoi reparti tirano senza di te, e il settore dove si combatte il duello non
 prende tacche.
 
@@ -363,6 +374,9 @@ A zero punti ferita l'eroe esce dalla battaglia per il resto del giorno, e i
 suoi reparti combattono senza gesto. Una cura può rimetterlo in piedi, ma nella
 battaglia dei reparti rientra solo il giorno dopo.
 
+**Se l'eroe muore** (a −10 pf o meno; da −1 a −9 è morente, e una cura lo ferma), resta morto fino alla fine dell'assedio: prima di allora non
+lo riporta in vita nemmeno *rianimare morti*. Tu continui da subito col capitano del §9 (modo C), nello stesso settore.
+
 ### Gli altri poteri della scheda
 
 **Gli incantesimi di 1° e 2° livello** non sono un gesto. In un round puoi
@@ -375,7 +389,7 @@ nessuno ha effetto: guarda l'ultima colonna della tua carta.
   Postura Difensiva di Borin): l'effetto vale per tutto il round di battaglia
   in cui lo usi, e nello stesso round puoi scegliere Combattere. Se la durata
   è in minuti, vale un round di battaglia per ogni minuto: *grazia del gatto* di
-  Dara ne dura quattro.
+  Dara ne dura cinque.
 - **Meno di dieci**: nella battaglia dei reparti non vale.
 
 **Il punto eroe.** Ne avete uno a testa per tutto l'assedio, dall'alba del primo
@@ -499,9 +513,8 @@ All'inizio della giornata scegliete insieme un modo solo per tutti, di norma il
 nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
-Solo chi non vuole un eroe già pronto gioca **il capitano** (modo C): **tre**
-reparti dello stesso tipo, senza scheda e senza gesto; l'eroe lo tiene il DM
-nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
+Fa eccezione solo chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre**
+reparti dello stesso tipo, senza scheda e senza gesto. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
 **+8** alle prove di gruppo. Chi preferisce può giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.
@@ -517,7 +530,7 @@ re. A sera il DM tira 1d6: con **1-2** il settore ha ceduto, ed è una breccia.
 
 ## 10. Un giorno al Cancello
 
-È un esempio per imparare: al tavolo le urgenze arrivano in altri round e sono altre.
+È un esempio dell'assedio, non la prima battaglia da giocare (quella è sul pendio, §13): al tavolo le urgenze arrivano in altri round e sono altre.
 
 È il primo giorno. Yrsa, la portastendardo, guida due reparti di Guardia del
 Cancello, che chiamiamo A e B (AU 11, DU 22, PFU 12). Il morale è +1 e le mura
@@ -631,7 +644,7 @@ lungo si può spezzare (§8).
 
 **Quando spiegare le regole.** All'inizio della prima serata bastano trenta
 secondi: ci sarà una battaglia fra reparti, con un dado rosso e uno bianco.
-Subito prima del pendio si spiegano, in dieci o quindici minuti, i gradini 1 e
+Alla fine della stessa serata, subito prima del pendio, si spiegano, in dieci o quindici minuti, i gradini 1 e
 2, lo Scavare e il §13, poi si gioca con calma un round. Il resto si spiega
 all'inizio della seconda serata.
 
@@ -662,8 +675,8 @@ del re (§9) non si fa.
 | meno eroi del richiesto | succede quello che il DM aveva annunciato |
 | nessuno | succede quello che il DM aveva annunciato |
 
-Se l'urgenza va male, l'effetto arriva nel suo ultimo round, prima dei
-tiri. Se fa scendere il morale, quei tiri si fanno già col morale nuovo.
+Se l'urgenza va male, l'effetto arriva nel suo ultimo round, prima dei tiri.
+Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri.
 
 **Se l'urgenza è un comandante**, andarci non basta: bisogna affrontarlo, con le
 regole della sfida (§5). Può farlo anche un eroe di un altro settore. In quel
@@ -678,7 +691,7 @@ L'esempio è al gradino 3. Quali urgenze arriveranno, e quando, lo sa solo il DM
 
 ## 13. La prima battaglia: sul pendio
 
-È la prima battaglia, e la più piccola. Si gioca a fine serata, e nella storia è
+È la prima battaglia, e la più piccola. Si gioca alla fine della prima serata, e nella storia è
 il giorno prima che l'orda sia sotto le mura. Servono i gradini 1 e 2 e queste
 due pagine.
 

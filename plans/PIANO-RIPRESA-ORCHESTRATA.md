@@ -1120,13 +1120,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: E · Ordine: 91 · Milestone: continuo
   - Resp: `regolista`, poi `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: — · Dal: 2026-12-15 · Fonte: Jfs 15/12 («controlla le schede dei pregen per l'arc08, mi sembra che manchino gli incantesimi per giorno e magari altre cose»); ADR-0118, ADR-0126 · Budget: 30 · Thread: Completare le schede dei pregen dell'ARC-08
   - Avanzamento 24/12 (MS-0604): schede ricontrollate e corrette, cancello `scripts/verifica_copie_pregen.py` in CI. Numeri e percentuali riportati anche in DEF-1 e DEF-2. Tre scelte di regola sono del coordinatore e reversibili: Yrsa Attacco Poderoso +8 ai danni, Postura di Borin 2 al giorno, *Suggestione* di Nala di 2° (CD 16).
+  - Avanzamento 25/12 (MS-0623): le sei schede da stampa passano a riquadri e tabelle, con velocità in metri e quadretti, equipaggiamento in tabella, Punto eroe in tabella nella scheda e, per Yrsa, il riquadro «Se vieni da D&D 3.5». Poi, su richiesta del DM delle 07:52, anche attacchi, CA, talenti, tratti, lingue e battaglia passano in tabella, riletti da lettori simulati. Il passaggio a tabelle tiene i numeri di main; su card del DM cambia il Nemico Prescelto di Dara (ranger 8° dell'SRD: orchi +4, giganti +2, draghi niente), coi duelli risimulati. `verifica_copie_pregen.py` legge anche le tabelle, e i criteri sull'attacco di Harbek e sui Talenti cercano le tabelle.
   - Chiusura: le schede giocatore (`ARC08-02` §3, handout 1-4b, carte dei poteri) dicono incantesimi al giorno e CD per Harbek, Nala e Dara, l'equipaggiamento di tutti e sei, e la carta di Harbek ha i domini Protezione e Terra con tanti incantesimi quanti gli slot; i numeri che il conto smentisce (attacco di Harbek +13, Potere Divino +20/+15/+10, Giusto Potere, furtivo di Nala +1d6, TS di Borin) sono corretti. Le scelte di regola che restano (tabella del bardo di Nala, livello d'incantatore di Dara, TS di Harbek e Nala, CA e RD di Giusto Potere) sono su card a Jfs.
   - Misura: incantesimi della carta di Harbek oltre gli slot, da 3 a 0 (prima della PR: Cura Moderate ×3, Gravi ×2 e Critiche ×2 contro 7, 6 e 5 slot); schede giocatore senza riga Equipaggiamento in ARC08-02 §3, da 6 a 0: `grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md"` (da 0 nelle schede degli eroi a 6).
   - Criteri:
     - [ ] la carta di Harbek non ha più i domini Guerra · `! grep -qE "Arma Magica\*\*\* \(1°, dominio\)|Arma Spirituale\*\*\* \(2°, dominio\)" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
-    - [ ] l'handout di Harbek dice +13/+8 · `grep -q "Attacco\*\* +13/+8 in mischia — \*Martello da Guerra Sacro" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
+    - [ ] l'handout di Harbek dice +13/+8 · `grep -qF "| +13/+8 | 1d8+5 |" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
     - [ ] le schede giocatore hanno l'equipaggiamento · `test "$(grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md")" -ge 6`
-    - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^- \*\*Talenti\*\*' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
+    - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^| Talento |' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
     - [ ] le card di Jfs sulle scelte di regola hanno risposta · `non verificabile: la risposta sta nella chat`
 
 - [ ] **R-338** Le mura di Hammerfist nel 372 sono alte 10,5 m e le quote si leggono a colpo d'occhio
@@ -2646,6 +2647,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
   Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
   Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
+
+- [ ] **R-377** La legenda delle mappe corrisponde al disegno, e un controllo lo pretende
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: definizione del coordinatore del 25/12, per le mappe di ARC-08 · Budget: 20 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
+  - Chiusura: `qualita_mappe.py` segnala simboli e ruoli senza voce, voci senza cella, coordinate fuori griglia e `@ruolo` senza pedina; `verifica_mappe.py` blocca le mappe nuove o modificate; le altre stanno in un elenco.
+  - Misura: `python3 scripts/verifica_mappe.py`; il 25/12, su main 730377bb, 72 mappe: 3 falliscono (una voce senza cella ciascuna), 0 simboli senza voce, 0 coordinate fuori griglia, 0 ruoli senza pedina.
+  - Criteri:
+    - [x] a. i quattro rilievi mordono e tacciono · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py`
+    - [x] b. una mappa in elenco avvisa, e blocca di nuovo se cambia · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py -k noto`
+    - [x] c. il corpus passa con 0 bloccanti · `python3 scripts/verifica_mappe.py`
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0

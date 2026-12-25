@@ -7,7 +7,8 @@ I pregen di Hammerfist sono scritti più volte: `ARC08-02` §3 (per Dana il §2)
 gli handout e le carte di `ARC08-15`, le schede di `ARC08-01`, e la scheda di
 `Bestiario/png/` quando scrive numeri. Il riferimento è `ARC08-02`; ogni altra
 copia si confronta con quello. Si leggono solo le righe etichettate delle
-schede: pf, CA, contatto, sprovvista, tiri salvezza, velocità, attacco e danni
+schede, le tabelle dei numeri (riga d'intestazione, riga dei valori) e la tabella
+«Attacchi» (Tiro e Danni della prima arma, mai la colonna «Contro orchi»): pf, CA, contatto, sprovvista, tiri salvezza, velocità, attacco e danni
 dell'arma principale, Attacco Poderoso, usi al giorno dei poteri, danni di scacciare. La storia
 (`storico`, «Boost log», «Benchmark») non conta.
 
@@ -48,6 +49,12 @@ POTERI = ("Colpo Devastante", "Postura Difensiva", "Scacciare Non Morti", "Rune 
           "Musica Bardica", "Sfida", "Tattico", "Canto di Battaglia")
 
 _ATTACCO = re.compile(r"\*\*(Attacco(?: Melee| a [Dd]istanza| Completo| base)?|Mischia):?\*\*")
+# le colonne delle tabelle dei numeri: intestazione -> campo
+COLONNE = {"PF": "pf", "CA": "CA", "CA di contatto": "contatto", "CA alla sprovvista": "sprovvista",
+           "Velocità": "velocità", "Tempra": "Tempra", "Riflessi": "Riflessi", "Volontà": "Volontà"}
+# una nota sotto le tabelle, non l'attacco della scheda
+_BASE_IN_PROSA = re.compile(r"(?<!\*)\bAttacco base \+\d+(?![\d/])")
+
 _TOKEN = re.compile(r"(?<![\w(])(\+\d+(?:/\+\d+)*)|\b(\d+d\d+(?:\s?[+−-]\d+)?)")
 
 
@@ -96,7 +103,8 @@ def numeri(nome: str, riga: str) -> list[tuple[str, str]]:
         for campo, rx in (("Tempra", r"Temp(?:ra)?"), ("Riflessi", r"Rifl(?:essi)?"), ("Volontà", r"Vol(?:ontà)?")):
             if m := re.search(rf"\b{rx}[\s*]*\+(\d+)", riga):
                 out.append((campo, m.group(1)))
-    if "**Velocità" in riga and (m := re.search(r"\*\*Velocità:?\*\*:?[\s|*]*(\d+)", riga)):
+    # «6 m senza gli Stivali» è la velocità di riserva, non quella della scheda
+    if "**Velocità" in riga and (m := re.search(r"\*\*Velocità:?\*\*:?[\s|*]*(\d+)(?!\d| ?m senza\b)", riga)):
         out.append(("velocità", m.group(1)))
     out += _attacco(nome, riga)
     if "Attacco Poderoso" in riga:
@@ -112,7 +120,64 @@ def numeri(nome: str, riga: str) -> list[tuple[str, str]]:
     return out
 
 
+def _celle(riga: str) -> list[str]:
+    return [c.replace("**", "").strip() for c in riga.strip().strip("|").split("|")]
+
+
+def _colonne(intestazione: list[str], valori: list[str]) -> list[tuple[str, str]]:
+    """Le coppie (campo, valore) di una tabella dei numeri."""
+    return [(COLONNE[titolo], m.group(1)) for titolo, cella in zip(intestazione, valori)
+            if titolo in COLONNE and (m := re.match(r"\+?(\d+)", cella))]
+
+
+def _arma(nome: str, intestazione: list[str], valori: list[str],
+          sotto_distanza: bool = False) -> list[tuple[str, str]]:
+    """Le coppie di una riga della tabella «Attacchi»: solo le colonne Tiro e Danni.
+
+    Una tabella sotto il titolo «A distanza» è a distanza, anche se il nome
+    dell'arma non la dice (le righe Tiro Rapido o Tiro Multiplo dell'arco)."""
+    celle = dict(zip(intestazione, valori))
+    distanza = PREGEN[nome][2]
+    a_distanza = sotto_distanza or bool(distanza and distanza in celle["Arma"])
+    arma = "distanza" if a_distanza else "mischia"
+    out = []
+    for campo, titolo, rx in (("attacco", "Tiro", r"\+\d+(?:/\+\d+)*"), ("danni", "Danni", r"\d+d\d+(?:[+-]\d+)?")):
+        if m := re.match(rx, celle.get(titolo, "").replace("−", "-").replace(" ", "")):
+            out.append((f"{campo} ({arma})", m.group(0)))
+    return out
+
+
+def dichiarati(nome: str, righe: list[tuple[int, str]]) -> list[tuple[int, str, str]]:
+    """Le terne (riga, campo, valore) di una scheda: righe etichettate e tabelle."""
+    out: list[tuple[int, str, str]] = []
+    intestazione: list[str] = []  # della tabella aperta, se è dei numeri o degli attacchi
+    armi: set[str] = set()  # i campi già letti in questa tabella: conta la prima arma
+    sotto_distanza = False  # l'ultimo titolo della scheda dice «A distanza»
+    for i, (n, riga) in enumerate(righe):
+        if riga.startswith("#"):
+            sotto_distanza = "distanza" in riga.lower()
+        if not riga.startswith("|"):
+            intestazione = []
+        elif intestazione:
+            if riga.startswith("|-"):
+                pass
+            elif "Arma" in intestazione:
+                nuove = [(c, v) for c, v in _arma(nome, intestazione, _celle(riga), sotto_distanza)
+                         if c not in armi]
+                armi.update(c for c, _ in nuove)
+                out += [(n, c, v) for c, v in nuove]
+            else:
+                out += [(n, c, v) for c, v in _colonne(intestazione, _celle(riga))]
+        elif i + 1 < len(righe) and righe[i + 1][1].startswith("|-"):
+            celle = _celle(riga)
+            if {"PF", "Tempra", "Velocità"} & set(celle) or {"Arma", "Tiro", "Danni"} <= set(celle):
+                intestazione, armi = celle, set()
+        out += [(n, c, v) for c, v in numeri(nome, riga)]
+    return out
+
+
 def _attacco(nome: str, riga: str) -> list[tuple[str, str]]:
+    riga = _BASE_IN_PROSA.sub("", riga)
     m = _ATTACCO.search(riga)
     if not m:
         return []
@@ -158,27 +223,27 @@ def confronta(radice: Path = REPO) -> list[str]:
                 continue
             righe = list(enumerate(testi[f], 1)) if bestiario else sezioni(testi[f], nome)
             # una scheda è tale se dice i pf: la sola carta dei poteri non basta
-            if not bestiario and not any(c == "pf" for _, r in righe for c, _v in numeri(nome, r)):
+            letti = dichiarati(nome, righe)
+            if not bestiario and not any(c == "pf" for _, c, _v in letti):
                 difetti.append(f"{f.name}: {nome}: scheda non trovata")
                 continue
-            for n, riga in righe:
-                for campo, valore in numeri(nome, riga):
-                    chiave, visto = campo, valore
-                    if campo.startswith("primo attacco"):
-                        chiave = campo.replace("primo attacco", "attacco")
-                    if chiave not in attesi:
-                        if f.name == RIFERIMENTO:
-                            attesi[chiave] = (valore, n)
-                        else:
-                            attesi.setdefault(chiave, (valore, -n))
-                        continue
-                    atteso, dove = attesi[chiave]
-                    if chiave != campo:
-                        atteso = atteso.split("/")[0]
-                    if visto != atteso:
-                        fonte = f"{RIFERIMENTO}:{dove}" if dove > 0 else f"la prima copia (riga {-dove})"
-                        etichetta = f"{campo} {visto}" if campo in POTERI else f"{chiave} {visto}"
-                        difetti.append(f"{f.name}:{n}: {nome}: {etichetta}, ma {fonte} scrive {atteso}")
+            for n, campo, valore in letti:
+                chiave, visto = campo, valore
+                if campo.startswith("primo attacco"):
+                    chiave = campo.replace("primo attacco", "attacco")
+                if chiave not in attesi:
+                    if f.name == RIFERIMENTO:
+                        attesi[chiave] = (valore, n)
+                    else:
+                        attesi.setdefault(chiave, (valore, -n))
+                    continue
+                atteso, dove = attesi[chiave]
+                if chiave != campo:
+                    atteso = atteso.split("/")[0]
+                if visto != atteso:
+                    fonte = f"{RIFERIMENTO}:{dove}" if dove > 0 else f"la prima copia (riga {-dove})"
+                    etichetta = f"{campo} {visto}" if campo in POTERI else f"{chiave} {visto}"
+                    difetti.append(f"{f.name}:{n}: {nome}: {etichetta}, ma {fonte} scrive {atteso}")
     return difetti
 
 

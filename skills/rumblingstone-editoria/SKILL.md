@@ -184,7 +184,17 @@ volume che ha una didascalia.
 
 La riga `<!-- colonne: 1.4 1.2 3.5 1.1 -->`, scritta prima di una tabella, ne
 pesa le colonne: ogni numero è la larghezza relativa di una colonna. Se i numeri
-non sono quanti le colonne, la stampa avvisa e li ignora.
+non sono quanti le colonne, la stampa avvisa e li ignora. Una tabella pesata ha
+anche 3 pt d'aria ai lati, perché non tocchi la linguetta del margine.
+
+La riga `<!-- tabella: numeri -->`, scritta prima di una tabella, la stampa come
+riquadro dei numeri di una scheda: intestazioni a 8,5 pt, valori a 16 pt,
+centrati e senza giustificazione. Vale per la prima tabella che segue. Senza
+`colonne:` ogni colonna prende la larghezza del suo contenuto; con `colonne:`
+vincono i pesi, e i caratteri restano quelli del riquadro.
+
+La riga `<!-- tabella: intera -->` tiene la tabella che segue, col titolo che la
+precede, in un blocco che non si spezza fra due colonne o due pagine.
 
 Un titolo del master che nessuna voce copre **non va in stampa e nessuno
 avvisa**: dopo aver scritto `sezioni`, si scorrono i titoli del master fino al
