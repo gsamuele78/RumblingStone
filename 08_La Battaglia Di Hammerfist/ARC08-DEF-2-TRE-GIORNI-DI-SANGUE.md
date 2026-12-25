@@ -366,7 +366,7 @@ sono quelle del manuale o delle schede.
 | la pozza sotto la Torre Est | nessuna prova: ogni quadretto ne costa due, niente corsa né carica | Scena 5 |
 | la strettoia della frattura | nessuna prova per i pregen, che passano in fila; l'ogre si spreme, −4 a colpire e alla CA | Scena 5 |
 | passare senza farsi sentire dalle sentinelle dello Zeth-B | Muoversi Silenziosamente contro il loro Ascoltare **+4**, eco compresa | Scena 5 |
-| il puntello vecchio sotto la Torre Ovest: abbatterlo; la volta che cade | Forza **CD 20**; Riflessi **CD 15** annulla 3d6; la torre non cede | Scena 5 |
+| abbattere il puntello vecchio sotto la Torre Ovest; la volta che cade sull'ogre | Forza **CD 20**, azione standard; nella zona 3d6, Riflessi **CD 15** annulla, chi fallisce cade prono; la torre non cede | Scena 5 |
 | dissolvere l'*armatura magica* di Fauci | *dissolvi magie* mirato, d20 + livello (massimo +10) contro **CD 18** | Scene 2 e 6 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -2060,7 +2060,7 @@ decidere dentro la notte non conta.
   soffitto instabile sotto la Torre Ovest, la pozza sotto la Est («Nella
   galleria»). Chi va più giù trova gli altri. Dalla camera Est sono in fila:
   la pozza, la scalinata bagnata e, se si va verso la frattura, la fenditura.
-  Le misure e il posto sono una scelta del DM
+  Le misure e il posto, tranne quello del soffitto, sono una scelta del DM
   `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`;
   le CD vengono dall'SRD, salvo dove c'è scritto «Regola di casa»:
   - **la fenditura** taglia lo Zeth-A da parete a parete, fra il punto sotto
@@ -2355,21 +2355,27 @@ picconi in mano.
   di scivolamento: 3d6, e niente con Riflessi **CD 15**
   `[SRD: Cave-ins and Collapses]`<!-- apparato -->
   `[INFERRED — La torre cede alla fine del round, con le zone del crollo dell'SRD?; base: SRD, Cave-ins and Collapses, con le sue due zone; il round di margine è una scelta, perché chi spezza il puntello sta nella camera]`<!-- /apparato -->.
-- **Il soffitto instabile, sotto la Torre Ovest.** Dietro i guastatori,
-  verso le scalinate, la volta è crepata per tre quadretti di lunghezza, e la
-  regge un puntello vecchio, annerito. Si vede a occhio, senza tirare. Non è uno
-  dei due della camera e non conta nella riga «spezzano o bruciano i puntelli»:
-  se cade questo la torre resta in piedi, la mina va avanti e il morale non
-  scende.
-  Si abbatte con Forza **CD 20**, come gli altri, e la volta viene giù subito,
-  anche addosso a chi l'ha abbattuto: **3d6**, e niente con Riflessi **CD 15**.
-  Nessuno resta sepolto e la galleria non si chiude; i quadretti del crollo
-  diventano calcinacci, terreno difficile `[SRD: Cave-ins and Collapses]`
-  `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`.
-  ⚠ **Non SRD**. Regola di casa: il crollo ha la sola zona di scivolamento<!-- apparato -->
-  `[INFERRED — Il soffitto instabile copre tre quadretti di lunghezza, sta dietro i guastatori, si riconosce senza prova e non ha una zona di seppellimento?; base: lo schizzo del 2026-12-25, foglio della Torre Ovest, che il DM ha visto prima della card; griglia da fare, R-268; un pericolo che il tavolo può usare va mostrato]`<!-- /apparato -->.
-  Sta sulla via di fuga degli hobgoblin, verso le scalinate: se cade mentre ci
-  passano li prende, se cade prima i calcinacci li rallentano.
+- **Il soffitto instabile, sotto la Torre Ovest.** La volta è crepata sopra
+  l'ogre, per tutta la larghezza e per tre quadretti di lunghezza: i due
+  dell'ogre e quello davanti a lui, verso la camera. La regge un puntello
+  vecchio, annerito, contro una parete, nel quadretto davanti all'ogre. Si vede
+  a occhio, senza tirare. Non è uno dei due della camera e non conta nella riga
+  «spezzano o bruciano i puntelli»: se cade questo la torre resta in piedi, la
+  mina va avanti e il morale non scende.
+  Lo si abbatte dal quadretto accanto, dalla parte della camera: Forza
+  **CD 20**, un'azione standard. Lì si è fuori dal crollo, ma a portata
+  dell'ogre. La volta viene giù subito: chi è nella zona, l'ogre e il pregen
+  che gli sta davanti, prende **3d6**, e niente con Riflessi **CD 15**
+  `[SRD: Cave-ins and Collapses]`. I tre quadretti diventano calcinacci,
+  terreno difficile, e si attraversano; i puntelli della mina e la scala della
+  cantina restano fuori dal crollo.
+  ⚠ **Non SRD**. Regola di casa: chi fallisce il tiro cade prono, e nessuno
+  resta sepolto<!-- apparato -->
+  `[INFERRED — Il soffitto instabile sta sopra l'ogre, per tre quadretti di lunghezza, e chi fallisce il tiro cade prono senza restare sepolto?; base: scelta del coordinatore del 2026-12-25, reversibile; lo schizzo dello stesso giorno lo metteva dietro i guastatori, dove i pregen non arrivano finché l'ogre è vivo; per l'SRD chi fallisce resta sepolto; la camera è ad almeno quattro quadretti, da confermare sulla griglia (R-268)]`<!-- /apparato -->.
+  L'ogre (Riflessi **+2**) a terra tappa ancora la galleria, ma chi lo colpisce
+  in mischia ha +4, chi gli tira da lontano −4, e i suoi attacchi hanno −4.
+  Per rialzarsi spende un'azione di movimento e subisce attacchi di
+  opportunità `[SRD: Prone]`.
 - **Quando smettono.** Se cade metà del gruppo, gli hobgoblin lasciano
   picconi e puntelli e scappano verso la frattura. L'ogre resta
   finché ha qualcuno davanti. Chi scappa dalla Torre Est corre giù per la
@@ -2393,7 +2399,7 @@ picconi in mano.
   `[INFERRED — Un puntello acceso dalla palla di fuoco fa cedere la torre come quelli bruciati all'alba?; base: la palla di fuoco incendia i combustibili (SRD), e la mina cede quando «all'alba li brucia», sotto]`<!-- /apparato -->.
   Sotto la Torre Ovest il puntello vecchio è a ridosso del gruppo: la palla
   di fuoco accende quello, e cade la volta, non la torre<!-- apparato -->
-  `[INFERRED — La palla di fuoco sul gruppo della Torre Ovest fa cadere anche il soffitto instabile?; base: la stessa regola dei puntelli della camera, qui sopra; nello schizzo del 2026-12-25 il puntello vecchio sta a meno di 6 m dal gruppo]`<!-- /apparato -->.
+  `[INFERRED — La palla di fuoco sul gruppo della Torre Ovest fa cadere anche il soffitto instabile?; base: la stessa regola dei puntelli della camera, qui sopra; il puntello vecchio sta nel quadretto davanti all'ogre («Il soffitto instabile», sopra)]`<!-- /apparato -->.
 - **Scalare lo scontro.**
 
   | Pregen | Quali gruppi | Hobgoblin per gruppo | EL (A.12) |

@@ -74,7 +74,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | spezza con una prova di Forza | 20 |
 | SCENA 5 | 8d6 danni, Riflessi | 15 |
 | SCENA 5 | 3d6, e niente con Riflessi | 15 |
-| SCENA 5 | Si abbatte con Forza | 20 |
+| SCENA 5 | Forza | 20 |
+| SCENA 5 | prende 3d6, e niente con Riflessi | 15 |
 | SCENA 5 | tempo del ritorno, tira Sapienza Magica | 15 |
 | SCENA 5 | +25, Harbek +16) o Decifrare Scritture | 20 |
 | SCENA 5 | lì si sa con Conoscenze (storia) | 18 |
