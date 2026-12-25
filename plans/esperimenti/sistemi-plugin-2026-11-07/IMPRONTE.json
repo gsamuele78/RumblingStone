@@ -1,7 +1,7 @@
 {
  "conformita_statblocchi": {
   "byte": 212,
-  "sha256": "ac1043244e4b1eb89cc0c751e7a57e91c6545f1662db22d1725e5f19125771f1",
+  "sha256": "0dd4c79926e378cccf31a5ae5cdd3ca7870e692bd11623c877265d4dce4b0eb4",
   "uscita": 0
  },
  "derive_statblocks": {
@@ -26,7 +26,7 @@
  },
  "suggest_encounter": {
   "byte": 2315,
-  "sha256": "61218cc0cc4f560a35d82f83bcfb38e3e2d7ebe1ce70208b3a0cd822a78d4a50",
+  "sha256": "71722e27a2a6dee8b0fcf5774dcdcf3c24e5b3c8df6e6f63e296b92168a8c273",
   "uscita": 0
  },
  "suggest_loot_el13": {
@@ -46,7 +46,7 @@
  },
  "validate_bestiario": {
   "byte": 78,
-  "sha256": "5887bd315c58872fb25d9d6de2e171eadfb21003c4c06c513f1ef0d563467295",
+  "sha256": "6cac3b134e0e8eec84fa0c648981de2c856fab49aa1d318363ace7aa1c80c8ae",
   "uscita": 0
  },
  "validate_modules": {
