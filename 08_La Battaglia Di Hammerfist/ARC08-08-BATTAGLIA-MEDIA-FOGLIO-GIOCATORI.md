@@ -361,7 +361,7 @@ Allontanarsi dal capitano non costa niente. Potete anche restare fermi e non far
 **Il turno del capitano.** Lo muove il DM, e vi dice contro chi va, se attacca una volta,
 due o nessuna, e che numero sommare. Gli attacchi di un turno sono contro lo stesso eroe.
 **I dadi li tira chi non duella**, uno per attacco; se sono due, uno a testa. Ogni dado
-deve arrivare alla **difesa** dell'eroe, e ogni colpo fa **18** danni. Un eroe che arriva
+deve arrivare alla **difesa** dell'eroe, e ogni colpo fa **13** danni. Un eroe che arriva
 a 0 **punti ferita**, cioè a quanti danni regge, è fuori combattimento fino alla fine del duello.
 
 **Il luogo, per scegliere la mossa:**
@@ -411,7 +411,7 @@ capitano in colonna 16, riga 5, e ha l'iniziativa più alta.
   sono 5 quadretti, la pedana conta due: **7**. Il suo movimento è 6 e non basta. Sceglie
   **Corsa**, che arriva a 12, e sale. Passa sotto il carico, ma nessuno molla la fune: nessun danno. Niente attacchi.
 - **Giro 2, il capitano.** Entra nel ghiaccio, in colonna 9, riga 6, ed è accanto a lei. Il DM dice: un
-  attacco, +19. Tira Harbek: 15 + 19 = **34**, la difesa di Yrsa è 32. Colpita: 18 danni, da 114 scende a **96**.
+  attacco, +19. Tira Harbek: 15 + 19 = **34**, la difesa di Yrsa è 32. Colpita: 13 danni, da 114 scende a **101**.
 - **Giro 2, Yrsa.** Il DM dice difesa **21**. È già accanto: **Tutti gli attacchi**, col
   +2 della pedana. Il dado fa 6: 6 + 23 + 2 = **31**, colpito. Fa 4: 4 + 18 + 2 = **24**, colpito.
   Fa 3: 3 + 13 + 2 = **18**, mancato. Due colpi da 15: «**30** danni», e il DM li toglie.

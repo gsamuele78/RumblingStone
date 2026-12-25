@@ -72,8 +72,8 @@ def lancia(c, x, y, k=1.0):
     ref.linea(c, [(x - 2.6 * k, y + 3.4 * k), (x, y + 8.0 * k), (x + 2.6 * k, y + 3.4 * k)], lw=1.0, chiudi=True, fill=WHITE)
 
 
-def spadone(c, x, y):
-    """Spadone con la lama a punta in alto, elsa e pomolo (dentro il tondo da 20 mm)."""
+def spada(c, x, y):
+    """Spada con la lama a punta in alto, elsa e pomolo (dentro il tondo da 20 mm)."""
     ref.linea(c, [(x - 1.3, y - 0.5), (x, y + 5.8), (x + 1.3, y - 0.5)], lw=1.0, chiudi=True, fill=WHITE)
     ref.linea(c, [(x - 4.0, y - 0.5), (x + 4.0, y - 0.5)], lw=1.6)
     ref.linea(c, [(x, y - 0.5), (x, y - 3.2)], lw=1.6)
@@ -192,7 +192,7 @@ def capitano(c, x, y):
     c.circle(L(x), L(y), L(10), stroke=1, fill=1)
     c.circle(L(x), L(y), L(8.4), stroke=1, fill=0)
     c.restoreState()
-    spadone(c, x, y)
+    spada(c, x, y)
     nome(c, x, y - 7.2, ['CAPITANO'], pt=6)
     taglio_cerchio(c, x, y, 10)
 
@@ -296,7 +296,7 @@ def ponte(c):
     global PASSO_R
     PASSO_R = 42.0
     intestazione(c, 'La scaramuccia al ponte del Salice · segnalini da ritagliare',
-                 'Stampare al 100%. Quadrati e cerchi da 30 mm, i tondi degli eroi da 20 mm; il carro da 17 mm (per un'altra scaramuccia). Ritagliare lungo le linee tratteggiate.',
+                 "Stampare al 100%. Quadrati e cerchi da 30 mm, i tondi degli eroi da 20 mm; il carro da 17 mm (per un'altra scaramuccia). Ritagliare lungo le linee tratteggiate.",
                  ['Nani: quadrato a bordo doppio (Veterani, Balestrieri). Briganti: cerchio tratteggiato (Tagliaborse, Mazzieri). Eroi: tondo da 20 mm.',
                   'Figure: scudo = Veterani, balestra = Balestrieri, mazza = Mazzieri, coltello = Tagliaborse, stendardo = Yrsa, simbolo = Harbek, arco = Dara, liuto = Nala.'])
     sotto = {

@@ -45,7 +45,7 @@ CA = {n: epici.EROI[n]["ca"] for n in EROI}
 INIZ = {n: epici.EROI[n]["iniz"] for n in EROI}
 PASSI = dict(Yrsa=6, Harbek=4, Dara=4, Nala=4)  # quadretti da 1,5 m (ARC08-15)
 MISCHIA = dict(Yrsa=((23, 18, 13), 15), Harbek=((20, 15, 10), 12), Nala=((14, 9), 6))
-CAPITANO = dict(ca=21, carro=25, pf=115, attacchi=(19, 14), danni=18, passi=4, iniz=1, rifl=4, vol=7)
+CAPITANO = dict(ca=21, carro=25, pf=115, attacchi=(19, 14), danni=13, passi=4, iniz=1, rifl=4, vol=7)
 GELO = (7,)  # quadretti dalla partenza degli eroi: colonna 9 della mappa
 PEDANA = 6  # colonna 8
 SOTTO = (1, 2)  # colonne 3 e 4, sotto il carico; la fune si raggiunge dalle colonne 1 e 2

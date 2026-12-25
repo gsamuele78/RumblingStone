@@ -180,8 +180,8 @@ round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
-> *Un uomo grosso scende sull'aia senza elmo, con lo spadone sulla spalla come un
-> badile. Dice due parole a uno zoppo, gli toglie lo zaino e lo manda in
+> *Un uomo grosso scende sull'aia senza elmo, con lo scudo al braccio e la spada sulla
+> spalla come un badile. Dice due parole a uno zoppo, gli toglie lo zaino e lo manda in
 > seconda fila. Poi guarda il mulino.*
 
 ### Round 5 · Il freddo
@@ -215,8 +215,8 @@ il Mulino non prende tacche. Se **vincono gli eroi**, il capitano se ne va alla 
 | **Difesa** | 21; **25** contro le frecce, finché non si è mosso e sta dietro il carro |
 | **Iniziativa** | +1: il DM tira il d20 per lui, come per voi |
 | **Movimento** | 4 quadretti |
-| **Spadone** | +19, +14 con tutti gli attacchi; +19 dopo un movimento; +21 in carica |
-| **Danni** | 18 a ogni colpo |
+| **Spada lunga e scudo** | +19, +14 con tutti gli attacchi; +19 dopo un movimento; +21 in carica |
+| **Danni** | 13 a ogni colpo |
 
 **Le posizioni.** Il capitano parte sulla sua casella, dietro il carro; gli eroi sulle
 loro, a 14 quadretti da lui.
@@ -282,8 +282,8 @@ e carico; il canale c'è sempre:
 |---|---|---|---|---|
 | **Yrsa** | 65% | **71%** | 9% | 62% |
 | **Harbek** | 75% | 33% | **82%** | 75% |
-| **Dara** | 71% | 12% | 71% | 75% |
-| **Nala** | 64% | 64% | 64%, e non finisce mai fuori combattimento | 64% |
+| **Dara** | 71% | 15% | 71% | 75% |
+| **Nala** | 64% | 64% | 64% | 64% |
 
 | In coppia | Vanno avanti | Col piano migliore |
 |---|---|---|
@@ -292,8 +292,7 @@ e carico; il canale c'è sempre:
 | Dara e Nala | 92% | quasi sempre: Nala alla fune |
 | le altre tre | quasi sempre | quasi sempre |
 
-In due si vince quasi di sicuro, e si pagano due gesti. Da sola, Nala che va avanti
-finisce fuori combattimento una volta su cinque. Se vi chiedono chi mandare, non
+In due si vince quasi di sicuro, e si pagano due gesti. Se vi chiedono chi mandare, non
 rispondete: è la scelta che stiamo provando.
 
 ## 5. Quando finisce
@@ -373,7 +372,7 @@ dentro *grazia del gatto*: se ve lo chiedono, stasera non ce l'ha.
 - un eroe a 0 pf che vince il duello torna dal round dopo, invece di uscire per il giorno: la prova dura un giorno solo, e il suo giocatore resterebbe fermo fino alla fine.
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte per la serata di prova, non canone.
-Fanti = guerrieri hobgoblin, Picchieri = hobgoblin (ARC08-18 §11): difesa = DU, assalto = 22 + AU, mercenari = PFU. Il capitano ha i numeri di Bestiario/mostri/teschio-nero-commander-cr10.md senza nome, fazione e tatuaggio, già in ira (+4 For e Cos, +2 Volontà, −2 CA): CA 23−2, pf 95+20, spadone +17/+12 → +19/+14, 2d6+8 → 2d6+11, in media 18. Il test test_duello_capitano.py lega i numeri alla scheda. La CA 23 della scheda conta uno scudo che lo spadone a due mani non lascia portare: qui si tiene il numero scritto.
+Fanti = guerrieri hobgoblin, Picchieri = hobgoblin (ARC08-18 §11): difesa = DU, assalto = 22 + AU, mercenari = PFU. Il capitano ha i numeri di Bestiario/mostri/teschio-nero-commander-cr10.md senza nome, fazione e tatuaggio, già in ira (+4 For e Cos, +2 Volontà, −2 CA): CA 23−2, pf 95+20, spada lunga +17/+12 → +19/+14, 1d8+7 → 1d8+9, in media 13 [CANONE — DM 2026-12-25, card «Come armiamo il capitano Scorzanera?»: spada lunga e scudo]. Il test test_duello_capitano.py lega i numeri alla scheda.
 Perché la Sfida di Yrsa resta fuori: con +18 danni vince il 100% dei duelli. Perché niente fuga sotto metà: con quella regola Yrsa, Harbek e Dara vincono il 100%. Perché la soglia 4: con quella del libretto si vince il 99% (misure in battaglia_media.txt).
 [INFERRED — Restano nella battaglia vera il morale di partenza 2 e i gesti Muro di pietra e Ispirare competenza?; base: configurazione «morale 2 + gesti» di sim.py; senza Muro la prova scende dal 74 al 60%, senza Ispirare competenza al 72%]
 [INFERRED — In coppia il duello si vince quasi sempre: va bene, o in due il capitano ha più punti ferita?; base: duello_capitano.py, 88-100%]

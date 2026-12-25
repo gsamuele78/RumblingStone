@@ -97,7 +97,7 @@ def mappa(path):
                 'Un settore che in un round fa cadere meno di 4 mercenari prende una tacca,', 'EBG', 9)
     ref.scritta(c, 6, 11.5, 'salvo che siano caduti tutti e due i cerchi.', 'EBG', 9)
     ref.scritta(c, 6, 6.0, 'Torre = Guardia · scudo = Veterani · balestra = Balestrieri · '
-                'lancia = Fanti · picca = Picchieri · spadone = capitano', 'EBG', 9)
+                'lancia = Fanti · picca = Picchieri · spada = capitano', 'EBG', 9)
 
     c.translate(0, L(ALT))  # da qui le coordinate sono quelle della richiesta (y in alto)
 

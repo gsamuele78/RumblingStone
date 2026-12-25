@@ -1,4 +1,5 @@
 """Test del duello col capitano (duello_capitano.py): i numeri vengono dalle schede, l'obiettivo e' misurato."""
+import math
 import random
 import re
 from pathlib import Path
@@ -13,9 +14,9 @@ def test_il_capitano_e_la_scheda_del_bestiario_in_ira():
     c = D.CAPITANO
     assert c["ca"] == int(re.search(r"^ca: (\d+)", SCHEDA, re.M)[1]) - 2
     assert c["pf"] == int(re.search(r"^pf: (\d+)", SCHEDA, re.M)[1]) + 20  # +4 Cos su 10 DV
-    a, b, fisso = map(int, re.search(r"greatsword \+(\d+)/\+(\d+) \(2d6\+(\d+)", SCHEDA).groups())
-    assert c["attacchi"] == (a + 2, b + 2)  # +4 For
-    assert c["danni"] == 7 + fisso + 3  # +4 For a due mani, da +5 a +7: +7 diventa +10
+    a, b, dado, fisso = map(int, re.search(r"Spada lunga perfetta \(.*?\): \+(\d+)/\+(\d+), 1d(\d+)\+(\d+)", SCHEDA).groups())
+    assert c["attacchi"] == (a + 2, b + 2)  # +4 For in ira: mod da +5 a +7
+    assert c["danni"] == math.floor(dado / 2 + 0.5 + fisso + 2)  # 1d8 in media, +2 For in ira (una mano), media arrotondata in giu'
     rifl, vol = map(int, re.search(r"Rifl \+(\d+), Vol \+(\d+)", SCHEDA).groups())
     assert (c["rifl"], c["vol"]) == (rifl, vol + 2)
 
