@@ -558,9 +558,9 @@ Gli incantesimi di Harbek, per livello e per giorno, sono nella sua carta dei po
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
 | Concentrazione | **+20** | Sopravvivenza | +6 |
-| Conoscenze (religione) | **+16** | Guarire | +6 |
+| Conoscenze (religione) | **+8** | Guarire | +6 |
 | Sapienza Magica | **+16** | Diplomazia | +2 |
-| Artigianato (pietra) | **+3** | Intimidire | +2 |
+| Artigianato (pietra) | +11 | Intimidire | +2 |
 | Ascoltare | +6 | Nascondersi | −5 |
 | Osservare | +6 | Muoversi Silenziosamente | −5 |
 | Percepire Intenzioni | +6 | Scalare | −3 |
@@ -686,7 +686,7 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 | Schivare | +1 |
 | **Totale** | **20** |
 
-CA 20 contro l'avversario scelto per la schivare; contro gli altri è 19. Contatto e alla sprovvista restano 15.
+CA 20 contro l'avversario scelto per la schivare; contro gli altri è 19, e di contatto 14. Alla sprovvista resta 15.
 
 <!-- tabella: intera -->
 <!-- colonne: 2.4 3 -->
@@ -759,7 +759,7 @@ Nala conosce e lancia gli incantesimi della sua carta dei poteri, con i numeri g
 | Ascoltare | **+15** | Acrobazia | +9 |
 | Osservare | **+15** | Conoscenze (locali) | +7 |
 | Camuffare (+16 per recitare una parte) | **+14** | Intimidire | +6 |
-| Nascondersi | **+14** | Falsificare | +2 |
+| Nascondersi | **+14** | Falsificare | +6 |
 | Muoversi Silenziosamente | **+14** | Scalare | +2 |
 | Equilibrio | +4 | Sopravvivenza | +0 |
 
@@ -1009,7 +1009,7 @@ Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall
 | Il tuo posto | |
 |---|---|
 | Settore | nessuno tuo: vedi Reparti |
-| Reparti | nessuno tuo. Se la tabella «Manca» (§1) ti manda in un settore, prendi i suoi reparti: le Mura se nessuno gioca Harbek; la Torre Est se nessuno gioca Nala, a meno che la prenda Yrsa; il Cancello se nessuno gioca Yrsa. Se nessuno li muove, li tiene un capitano del re (§1) |
+| Reparti | nessuno tuo. Se la tabella «Manca» (libretto, §1) ti manda in un settore, prendi i suoi reparti: le Mura se nessuno gioca Harbek; la Torre Est se nessuno gioca Nala, a meno che la prenda Yrsa; il Cancello se nessuno gioca né Borin né Yrsa. Se nessuno li muove, li tiene un capitano del re (§1) |
 | Capacità | quella dei reparti che prendi: Muro di scudi (veterani) o Spezzare la carica (Guardia del Cancello), vedi le schede di Harbek, Nala e Yrsa |
 
 A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
@@ -1017,7 +1017,7 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 <!-- colonne: 1.6 4 -->
 | Gesto | Cosa fai |
 |---|---|
-| **Combattere** | d20 **+5**, con il bastone. Si tira contro la DU di un reparto nemico del settore che la tabella «Manca» ti assegna (vedi Reparti); colonna del rosso. Il +1 dei nani qui non vale |
+| **Combattere** | d20 **+5**, con il bastone. Si tira contro la DU di un reparto nemico del settore che ti assegna il libretto (vedi Reparti); colonna del rosso. Il +1 dei nani qui non vale |
 | **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
 | **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
@@ -1033,7 +1033,7 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 *Nana Cavaliera 12°, Ordine del Drago — GS 12*
 > *Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di
 > Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro.
-> Il campione nemico lo abbatteranno altri: tu tieni salda la fila mentre ci provano.*
+> Abbattere il campione nemico tocca ad altri: tu tieni salda la fila mentre ci provano.*
 
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
