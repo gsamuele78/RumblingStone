@@ -237,7 +237,7 @@ dritto, e se la strada passa sotto il carico ci passa. Se i giocatori non parlan
 cose, indicatele sulla mappa e rileggete le frasi di `ARC08-08`. Fermatevi lì.
 
 I suoi dadi li tirano i giocatori che non duellano: un dado per attacco, e con due attacchi
-due giocatori diversi. I suoi numeri li avete
+due giocatori diversi. I numeri dei suoi attacchi li avete
 solo voi, nella tabella in cima al paragrafo: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
 il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 
