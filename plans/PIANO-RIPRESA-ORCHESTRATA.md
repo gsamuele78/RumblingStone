@@ -1120,13 +1120,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: E · Ordine: 91 · Milestone: continuo
   - Resp: `regolista`, poi `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: — · Dal: 2026-12-15 · Fonte: Jfs 15/12 («controlla le schede dei pregen per l'arc08, mi sembra che manchino gli incantesimi per giorno e magari altre cose»); ADR-0118, ADR-0126 · Budget: 30 · Thread: Completare le schede dei pregen dell'ARC-08
   - Avanzamento 24/12 (MS-0604): schede ricontrollate e corrette, cancello `scripts/verifica_copie_pregen.py` in CI. Numeri e percentuali riportati anche in DEF-1 e DEF-2. Tre scelte di regola sono del coordinatore e reversibili: Yrsa Attacco Poderoso +8 ai danni, Postura di Borin 2 al giorno, *Suggestione* di Nala di 2° (CD 16).
+  - Avanzamento 25/12 (MS-0623): le sei schede da stampa passano a riquadri e tabelle, con velocità in metri e quadretti, equipaggiamento in tabella, Punto eroe in tabella nella scheda e, per Yrsa, il riquadro «Se vieni da D&D 3.5». Poi, su richiesta del DM delle 07:52, anche attacchi, CA, talenti, tratti, lingue e battaglia passano in tabella, riletti da lettori simulati. Il passaggio a tabelle tiene i numeri di main; su card del DM cambia il Nemico Prescelto di Dara (ranger 8° dell'SRD: orchi +4, giganti +2, draghi niente), coi duelli risimulati. `verifica_copie_pregen.py` legge anche le tabelle, e i criteri sull'attacco di Harbek e sui Talenti cercano le tabelle.
   - Chiusura: le schede giocatore (`ARC08-02` §3, handout 1-4b, carte dei poteri) dicono incantesimi al giorno e CD per Harbek, Nala e Dara, l'equipaggiamento di tutti e sei, e la carta di Harbek ha i domini Protezione e Terra con tanti incantesimi quanti gli slot; i numeri che il conto smentisce (attacco di Harbek +13, Potere Divino +20/+15/+10, Giusto Potere, furtivo di Nala +1d6, TS di Borin) sono corretti. Le scelte di regola che restano (tabella del bardo di Nala, livello d'incantatore di Dara, TS di Harbek e Nala, CA e RD di Giusto Potere) sono su card a Jfs.
   - Misura: incantesimi della carta di Harbek oltre gli slot, da 3 a 0 (prima della PR: Cura Moderate ×3, Gravi ×2 e Critiche ×2 contro 7, 6 e 5 slot); schede giocatore senza riga Equipaggiamento in ARC08-02 §3, da 6 a 0: `grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md"` (da 0 nelle schede degli eroi a 6).
   - Criteri:
     - [ ] la carta di Harbek non ha più i domini Guerra · `! grep -qE "Arma Magica\*\*\* \(1°, dominio\)|Arma Spirituale\*\*\* \(2°, dominio\)" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
-    - [ ] l'handout di Harbek dice +13/+8 · `grep -q "Attacco\*\* +13/+8 in mischia — \*Martello da Guerra Sacro" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
+    - [ ] l'handout di Harbek dice +13/+8 · `grep -qF "| +13/+8 | 1d8+5 |" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
     - [ ] le schede giocatore hanno l'equipaggiamento · `test "$(grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md")" -ge 6`
-    - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^- \*\*Talenti\*\*' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
+    - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^| Talento |' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
     - [ ] le card di Jfs sulle scelte di regola hanno risposta · `non verificabile: la risposta sta nella chat`
 
 - [ ] **R-338** Le mura di Hammerfist nel 372 sono alte 10,5 m e le quote si leggono a colpo d'occhio
@@ -2655,6 +2656,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] a. i quattro rilievi mordono e tacciono · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py`
     - [x] b. una mappa in elenco avvisa, e blocca di nuovo se cambia · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py -k noto`
     - [x] c. il corpus passa con 0 bloccanti · `python3 scripts/verifica_mappe.py`
+
+- [ ] **R-378** Gli script shell passano shellcheck sia con la versione della CI sia con la 0.12
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: shellcheck 0.12 in locale contro 0.9.0 della CI, MS-0625 · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: i cinque script non hanno più i sei avvisi della 0.12: quattro `grep -q` sotto `pipefail` leggono l'uscita da una variabile, due `cp -r` sono `cp -R`.
+  - Misura: `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`; il 25/12 la 0.12 dà 6 avvisi su ef8dd52c e 0 dopo la correzione, la 0.9.0 esce 0 dopo.
+  - Criteri:
+    - [x] a. il comando della CI esce 0 con shellcheck 0.9.0 e 0.12 · `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`
+    - [x] b. le prove degli script della 4050 passano · `python3 -m pytest -q scripts/tests/test_prove_4050*.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0

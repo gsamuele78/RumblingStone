@@ -389,7 +389,7 @@ nessuno ha effetto: guarda l'ultima colonna della tua carta.
   Postura Difensiva di Borin): l'effetto vale per tutto il round di battaglia
   in cui lo usi, e nello stesso round puoi scegliere Combattere. Se la durata
   è in minuti, vale un round di battaglia per ogni minuto: *grazia del gatto* di
-  Dara ne dura quattro.
+  Dara ne dura cinque.
 - **Meno di dieci**: nella battaglia dei reparti non vale.
 
 **Il punto eroe.** Ne avete uno a testa per tutto l'assedio, dall'alba del primo
