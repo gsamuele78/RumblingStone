@@ -90,7 +90,7 @@
 | Schivare (Difensore Nanico) | +1 |
 | **Totale** | **26** |
 
-Contro gli altri avversari la CA è 25: il +1 del talento Schivare vale solo contro l'avversario che scegli, quello del Difensore Nanico contro tutti. La sprovvista è 26 per la Schivare Prodigiosa (Campione Nanico 2°, il Difensore Nanico dell'SRD): tieni il bonus di Destrezza e la schivare anche colto alla sprovvista.
+Contro gli altri avversari la CA è 25 e quella di contatto 12: il +1 del talento Schivare vale solo contro l'avversario che scegli, quello del Difensore Nanico contro tutti. La sprovvista è 26 per la Schivare Prodigiosa (Campione Nanico 2°, il Difensore Nanico dell'SRD): tieni il bonus di Destrezza e la schivare anche colto alla sprovvista.
 
 <!-- tabella: intera -->
 <!-- colonne: 2.4 3 -->
@@ -194,6 +194,7 @@ Le capacità di Borin sono nella sua carta dei poteri: Attacco Poderoso, Colpo D
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
+| **Quando** | Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1. Un eroe mosso dal DM non lo spende. |
 | **Spinta** | **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo |
 | **Ripeti** | ripeti un tiro e tieni il secondo, anche se è peggiore |
 | **Azione in più** | nel tuo turno, standard o di movimento; se usi quel movimento per raggiungere il nemico, attacchi una volta sola |
@@ -201,8 +202,6 @@ Le capacità di Borin sono nella sua carta dei poteri: Attacco Poderoso, Colpo D
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
-
-Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra. Un eroe mosso dal DM non lo spende.
 
 
 <!-- nuova-pagina -->
@@ -392,6 +391,7 @@ Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, L
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
+| **Quando** | Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1. |
 | **Spinta** | **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo |
 | **Ripeti** | ripeti un tiro e tieni il secondo, anche se è peggiore |
 | **Azione in più** | nel tuo turno, standard o di movimento; se usi quel movimento per raggiungere il nemico, attacchi una volta sola |
@@ -399,8 +399,6 @@ Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, L
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
-
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra.
 
 Nella battaglia campale il punto si spende come dice il foglio della battaglia.
 
@@ -554,6 +552,7 @@ Gli incantesimi e le capacità di chierico sono nella carta dei poteri.
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
+| **Quando** | Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1. |
 | **Spinta** | **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo |
 | **Ripeti** | ripeti un tiro e tieni il secondo, anche se è peggiore |
 | **Azione in più** | nel tuo turno, standard o di movimento; se usi quel movimento per raggiungere il nemico, attacchi una volta sola |
@@ -561,8 +560,6 @@ Gli incantesimi e le capacità di chierico sono nella carta dei poteri.
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
-
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra.
 
 
 <!-- nuova-pagina -->
@@ -718,6 +715,7 @@ Nala conosce e lancia gli incantesimi della «Carta di Nala», subito dopo la sc
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
+| **Quando** | Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1. |
 | **Spinta** | **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo |
 | **Ripeti** | ripeti un tiro e tieni il secondo, anche se è peggiore |
 | **Azione in più** | nel tuo turno, standard o di movimento; se usi quel movimento per raggiungere il nemico, attacchi una volta sola |
@@ -725,8 +723,6 @@ Nala conosce e lancia gli incantesimi della «Carta di Nala», subito dopo la sc
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
-
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra.
 
 
 <!-- nuova-pagina -->
@@ -879,6 +875,7 @@ Gli incantesimi, la Perla del Potere, le pergamene e il Bastone del Fuoco sono n
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
+| **Quando** | Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1. Un eroe mosso dal DM non lo spende. |
 | **Spinta** | **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo |
 | **Ripeti** | ripeti un tiro e tieni il secondo, anche se è peggiore |
 | **Azione in più** | nel tuo turno, standard o di movimento; se usi quel movimento per raggiungere il nemico, attacchi una volta sola |
@@ -886,8 +883,6 @@ Gli incantesimi, la Perla del Potere, le pergamene e il Bastone del Fuoco sono n
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
-
-Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra. Un eroe mosso dal DM non lo spende.
 
 
 <!-- nuova-pagina -->
@@ -1060,6 +1055,7 @@ Sfida, Stendardo, Tattico, Strategia, Aiutare gli Alleati e Carica del Cavaliere
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
+| **Quando** | Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1. |
 | **Spinta** | **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo |
 | **Ripeti** | ripeti un tiro e tieni il secondo, anche se è peggiore |
 | **Azione in più** | nel tuo turno, standard o di movimento; se usi quel movimento per raggiungere il nemico, attacchi una volta sola |
@@ -1067,8 +1063,6 @@ Sfida, Stendardo, Tattico, Strategia, Aiutare gli Alleati e Carica del Cavaliere
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
-
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra. Vale per tutti gli eroi dell’assedio.
 
 
 <!-- nuova-pagina -->
@@ -1101,7 +1095,7 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 |---|---|---|---|
 | **Attacco Poderoso** | prima di tirare, a ogni attacco del turno | togli 3: +18/+13/+8, danni 1d8+12 · togli 6: +15/+10/+5, danni 1d8+15 · togli 10: +11/+6/+1, danni 1d8+19 · contro orchi (+1 al tiro): togli 3 +19/+14/+9; togli 6 +16/+11/+6; togli 10 +12/+7/+2, stesso danno | — |
 | **Colpo Devastante** | 3 volte al giorno, azione gratuita, lo dichiari prima di attaccare | se colpisci, **+4d6** danni (in media 14) | — |
-| **Postura Difensiva** | 2 volte al giorno (dal 3° livello di Campione Nanico), azione gratuita nel tuo turno; dura 10 round di combattimento (3 + il modificatore di Costituzione, +7 con Cos 24 in postura) | **+2 For, +4 Cos** (+2 pf per livello, **+26 pf** mentre dura), **+2 a tutti i TS**, **+4 CA** di schivare; non ti muovi dal punto che difendi. Con la Postura: attacco **+22/+17/+12** (contro orchi **+23/+18/+13**), danni **1d8+10**, CA **30**, pf **168**, Tempra **+19**, Riflessi **+7**, Volontà **+10**. Alla fine sei senza fiato: −2 For fino a fine scontro, e i 26 pf in più si perdono | Combattere **+22** nel round di battaglia in cui la usi |
+| **Postura Difensiva** | 2 volte al giorno (dal 3° livello di Campione Nanico), azione gratuita nel tuo turno; dura 10 round di combattimento (3 + il modificatore di Costituzione, +7 con Cos 24 in postura) | **+2 For, +4 Cos** (+2 pf per livello, **+26 pf** mentre dura), **+2 a tutti i TS**, **+4 CA** di schivare; non ti muovi dal punto che difendi. Con la Postura: attacco **+22/+17/+12** (contro orchi **+23/+18/+13**), danni **1d8+10**, CA **30** (29 contro gli avversari che non hai scelto per Schivare), pf **168**, Tempra **+19**, Riflessi **+7**, Volontà **+10**. Alla fine sei senza fiato: −2 For fino a fine scontro, e i 26 pf in più si perdono | Combattere **+22** nel round di battaglia in cui la usi |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
 <!-- foglio-nuovo -->
