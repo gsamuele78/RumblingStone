@@ -7788,14 +7788,29 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la Scena 4 di `ARC08-DEF-1` descrive ancora il vecchio canyon, e la chiude il thread del torrione. Sui fogli la pattuglia parte dalla cima, con gli scout molto più vicini dei 90 m di canone. Il renderer disegna la salita a scaletta: le immagini approvate vengono dallo script, provvisorio, che non legge i contratti.
 - **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/salita-stampa/` (con `ATTRIBUZIONE.md`), `scripts/genera_fogli_salita.py`, nodo R-346.
 
-### MS-0628 · 2026-12-25 · R-346: i contratti delle mappe ARC-08 seguono il testo
+### MS-0626 · 2026-12-25 · ARC-08: la ferocia normale dell'assedio è terrificante
+
+- **Data:** 2026-12-25
+- **PR:** #1128
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 ferocia terrificante orda numeri-stampati sim-urgenze brecce misura
+- **Origine:** il DM ha scelto, il 25/12, che l'orda dell'assedio sia terrificante, cioè +1 ad AU e DU di ogni reparto nemico, e che sia la regola normale: i numeri stampati dei nemici sono già aumentati ovunque compaiono, e il DM non somma nulla al tavolo.
+- **Testo:** Nel simulatore la ferocia 3 è esattamente +1 ad AU e DU su tutti i reparti dell'orda (`sim.nemico`, `ferocia − 2`, PFU invariati): la scelta del DM coincide con il modello. Nuovi numeri: hobgoblin 13/23/10, guerrieri 9/21/11, orchi 10/17/8, lupi e goblin 10/20/10. Bianco contro 35, 31, 32, 32. Aggiornati ARC08-18 (gradini 1-2, §10 e §11, esempio di Harbek), ARC08-19 (§2, §4, tabella di riferimento con le misure, Grimjaw, tabella dei comandanti), ARC08-DEF-1 (tabelle e round dell'avanguardia) e ARC08-DEF-2 (tabella dei reparti, bianco, DU 23 della galleria). Scaramuccia e battaglia media (ARC08-05..09) non toccate. Poi, nella stessa giornata (sera), per decisione del coordinatore: gli orchi scendono da AU 10 a AU 9 ovunque nell'assedio (ARC08-18, ARC08-19, ARC08-DEF-2, ARC08-01, ARC08-02 §5; `ORDA` del simulatore a 8 con ferocia 3 = 9, test aggiornati). Hobgoblin resta 13. Nuova regola di casa, deduzione e non canone: l'AU del reparto discende dall'attacco della creatura singola più uno scarto (hobgoblin +4 sul veterano dell'orda +9, nuova scheda `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`, solo per i reparti dell'assedio; orchi +4 sull'orco +5; guerrieri +4 sul guerriero 3 con lancia +5 (ARC08-01); lupi e goblin +5 sulla lancia +5; gli scarti includono il +1 della ferocia terrificante), marcata INFERRED e reversibile dal DM, registrata come RC-004 in `campaign/REGOLE-CUSTOM.md`. Misura rifatta (ferocia 3, C2, «stato», squadra A, 3 semi × 4.000): bene 70,8 / caso 13,7 (prima 70,0 / 12,7). ARC08-DEF-1 non ha reparti d'orchi nell'avanguardia: nessuna cifra da cambiare. ARC08-05..09 non toccate.
+- **Decisioni:** la scala della ferocia resta com'era (normale −2, feroce −1, terrificante come nel libretto), ribasata: il libretto ora è terrificante. Le leve «troppo liscio» che alzavano l'orda a terrificante non hanno più un grado sopra: lasciato come domanda al DM in ARC08-19 §11 e DEF-2, senza regole nuove.
+- **Misura:** `misura_fer` (driver fuori dal repo) su `urgenze.py`, schema C2, politica «stato», 3 semi × 4.000. Ferocia 2 riproduce 84,7 / 29,9 contro il 84,8 / 29,8 registrato; ferocia 3 dà 70,0 / 12,7 (senza brecce G1-2). Breccia nel G3: 56,7 / 96,9. Il sim resta con `ferocia=2` come default.
+- **Limiti:** le percentuali di prova del 2026-10-21 sulla ferocia in ARC08-19 §4 non sono state rifatte dove valgono ancora; quelle dell'avanguardia in DEF-1 sì (`avanguardia.py 3 R`, 3.000 serate, seme 1372). Le note di ARC08-06 e ARC08-09 vanno ritoccate dopo il 6/1. ARC08-01, 02 e 03 tengono i valori di base delle schede (hobgoblin AU +6, DU 18), perché l'AU è l'attacco della creatura singola (DM 2026-11-09), con il rimando ai numeri dell'assedio (ARC08-18 §11).
+- **Risolto:** l'AU 13 degli hobgoblin torna con la scheda del veterano dell'orda, Warrior 5 con For 14 (il 4° DV dà +1 a una caratteristica, come nelle schede W4 e W6): spada +9, e lo scarto è +4, non +5. Il conto è ricostruito, non ricavato dalle vecchie schede di prima del 2026-11-09. Resta un'INFERRED sull'AU del reparto (regola di casa, reversibile dal DM). I numeri del libretto non sono stati toccati.
+- **Numero:** MS-0626, provvisorio fino al coordinatore.
+
+### MS-0627 · 2026-12-25 · R-346: i contratti delle mappe ARC-08 seguono il testo
 
 - **Data:** 2026-12-25
 - **PR:** —
 - **ADR:** —
 - **Nodo:** R-346
 - **Temi:** arc08 mappe contratti json 1d 1a-2 1a-3 2a 3z borin dagmar balestrieri
-- **Origine:** lavoro del thread ARC-08 sui contratti JSON delle mappe, ramo `contratti-arc08`. Il numero MS-0628 è provvisorio.
+- **Origine:** lavoro del thread ARC-08 sui contratti JSON delle mappe, ramo `contratti-arc08`.
 - **Testo:** nella 1D le unità rosse hanno il nome del testo. Nella 1A-2 ci sono tre tende, due guardie che partono da T21 e Y25 (caselle proposte, il testo non le fissa) e i dormienti: 10 nemici con quattro pregen, 7 con tre. La 1A-3 ha in `note_dm` ciò che Dara vede dal torrione. La 3Z segue `ARC08-DEF-2`: Borin in S19 fra il Re e la bocca est, 20 balestrieri interni, Madre Dagmar in Q20 (il balestriere passa in Q21); i 30 orchi condizionali non sono pedine e la loro rotta non sta sul foglio comune. Nella casella di DEF-2 è tolto il confronto con la vecchia posizione Q15. La 2A dice Torre Est 10 balestrieri e 8 serventi, mette i serventi su due baliste e annota che la fanteria dell'orda entra dal mazzo nei settori.
 - **Decisioni:** la 2B resta com'è su main. La 2B 40×34 è stata mostrata: Jfs il 24/12 ha approvato solo la bozza, con la virata a nord da allargare (cmsg_019sykApdKEBBe8D8NJyiFEGJrmXewDLhDP5TNChG3G9zp); versione finale in attesa del sì. Per la 1D sono approvati i due schizzi, non le mappe vere (cmsg_019sykApdKEBBe8D8NJyiFEGXwmXigt4e6LLS42hVswwJj).
 - **Questioni aperte:** in `ARC08-04-MARCIA-MANO-ROSSA.md` §2 il titolo (riga 40) dice 900 unità e le righe della tabella (47-52) sommano 845; nessuna somma dà il 900, che è nel repo dal 2025-12-29: la scelta è del DM. La 2B è da pubblicare col lavoro 2B/1D.
