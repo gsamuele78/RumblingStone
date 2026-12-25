@@ -7580,3 +7580,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Seconda parte della giornata:** battaglia media (`ARC08-08`, `09`) col duello su canale, pedana e carico; booklet del DM `ARC08-19`; fascicoli brevi generati da `fascicoli.py` (scaramuccia 8 e 3 pagine, battaglia media 10 e 4), con le mappe dentro e tenuti fuori dal repo. I test del simulatore sono ora 96. Col duello vero il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: per la prova valgono morale 2 e i due gesti, regola di prova.
 - **Questioni aperte:** se il presagio di Dara tolga agli orchi il +1 AU e il −2 DU (consigliato sì); le varianti del duello con Grimjaw, dopo il 6/1; in `battaglia media` Harbek supera la fascia (82% con la fune) e il duello in coppia si vince fra 88 e 100%. Manca la prova al tavolo.
 - **Rimandi:** nodi R-364..R-374; dipendenza da R-264 (schede dei pregen).
+
+### MS-0611 · 2026-12-25 · Battaglia campale ARC-08: punti della lettura al volo e morte degli eroi in proposta
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc-08 battaglia campale libretto booklet-dm morti diamante macigni lettura-al-volo pregen
+- **Origine:** Jfs, 24/12: tutto comprensibile al volo per giocatori e DM; il duello col generale per i pregen dev'essere difficile e può scapparci un morto.
+- **Testo:** in `ARC08-18` la prima pagina dice dove sono i nemici e come va a finire, e chiarisce breccia, Guardia, balestrieri e capitano del modo C. In `ARC08-19` i macigni hanno un tiro solo dalla fonte (d20+9), Gorthak in ritardo conta come riga «perso», e il §12 ha il blocco «Se un eroe muore» come proposta marcata da confermare.
+- **Decisioni:** la scelta sulla rianimazione durante l'assedio è su card a Jfs, senza risposta.
+- **Misura:** almeno un morto per assedio senza rianimazione 17-36%, con un diamante 2-9%, con due sotto 1% (`morti.py`, 20.000 prove, seme 1372). Generali battuti o in fuga 82-97%.
+- **Questioni aperte:** regola sulla morte e sul livello perso nel libretto dopo la scelta; l'esito dell'assedio non è simulato con la morte.
+- **Rimandi:** nodi R-367 e R-368; PR #1107; `plans/esperimenti/battaglia-campale-2026-12-24/morti.py`.
