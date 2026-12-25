@@ -302,8 +302,7 @@ Il morale dà +1 a tutti e due i dadi e le mura danno +1 al bianco. Il totale è
 Ogni reparto ha il suo ordine: uno può tenere mentre l'altro carica.
 
 Ogni reparto ha anche una **capacità** (§11). Quella dei veterani rende più forte
-l'ordine Tenere. La Guardia del Cancello e i balestrieri, invece, usano la loro
-**al posto dell'ordine**: in quel round il reparto non tira il rosso, e il suo
+l'ordine Tenere. La Guardia del Cancello e i balestrieri, invece, quando la usano la mettono **al posto dell'ordine** (negli altri round hanno un ordine come tutti): in quel round il reparto non tira il rosso, e il suo
 bianco non ha né il +4 di Tenere né altri modificatori d'ordine.
 
 ---
@@ -512,8 +511,7 @@ nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
 Solo chi non vuole un eroe già pronto gioca **il capitano** (modo C): **tre**
-reparti dello stesso tipo, senza scheda e senza gesto; l'eroe lo tiene il DM
-nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
+reparti dello stesso tipo, senza scheda e senza gesto, nel settore dell'eroe che sostituisce; quell'eroe lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
 **+8** alle prove di gruppo. Chi preferisce può giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.

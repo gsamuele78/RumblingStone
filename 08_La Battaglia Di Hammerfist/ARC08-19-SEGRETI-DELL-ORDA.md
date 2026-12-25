@@ -228,7 +228,7 @@ dell'orda sono al §1.
 
 | Giorno | Carta | Effetto |
 |---|---|---|
-| 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (la DU ha il morale e, il primo giorno, il +1 delle mura intatte; le merlature delle Mura non contano). Il 9 è già tutto: +8 il masso, +1 il morale dei giganti (`ARC08-DEF-2`, Scena 2). I giocatori non tirano il bianco; si usa la tabella del rosso |
+| 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (la DU ha il morale e, il primo giorno, il +1 delle mura intatte; le merlature delle Mura non contano). Il 9 è già tutto: +8 il masso, +1 il morale dei giganti (`ARC08-DEF-2`, Scena 2). I giocatori non tirano il bianco; si usa la colonna del rosso: i PFU li perde il reparto colpito |
 | 1-2 | **Gorthak al cancello** | comandante: il Cancello può **Sfidare**. Finché c'è, il fronte del Cancello sale di uno |
 | 1-2 | **La palla di fuoco** | 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 contro 16, se riesce dimezza |
 | 2 | **La breccia del cancello** | non occupa un round: dall'inizio del giorno il fronte del Cancello è 4, e 5 finché c'è Gorthak |
@@ -767,7 +767,7 @@ così. Si controlla dopo.
 | **hanno ceduto tutti i settori** | la battaglia di oggi è finita: passate alla sera. Domani ogni schiera torna al suo posto coi reparti vivi |
 | **la riserva è finita** | il settore che cede non riceve nessuno, e il +2 non c'è |
 | **un eroe va a 0 pf** | i suoi reparti combattono senza gesto fino a sera. Al giocatore date i nemici di un settore da muovere, o i troll nel duello |
-| **un eroe muore** | torna domani con *rianimare morti* (`ARC08-DEF-2`, Scena 3), o il giocatore prende il capitano (libretto §9) |
+| **un eroe muore** | sceglie il giocatore: torna domani con *rianimare morti*, se c'è un diamante (Harbek, o Dana se il morto è Harbek; `ARC08-DEF-2`, Scena 3), oppure prende il capitano (libretto §9) |
 | **manca un giocatore** | la tabella del §6. Se va via a metà serata, i suoi reparti li muove il vicino, senza gesto |
 | **è tutto troppo facile**: nessuna tacca nei primi due round | orda terrificante dal round 3, e raccontate che sono arrivati i reparti migliori |
 | **è tutto troppo duro**: due settori con due tacche al round 3 | orda normale fino a sera, e raccontate che le file si sono allentate |
