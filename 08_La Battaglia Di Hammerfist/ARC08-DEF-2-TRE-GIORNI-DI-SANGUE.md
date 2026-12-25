@@ -3421,9 +3421,8 @@ prima non è sulla carta di Nala, la seconda c'è<!-- /storico -->).
   al Re: la sua Presenza Comandante dà +2 ai TS entro 9 m, e la Tempra contro
   l'attacco mortale è un TS.
 - **Dara**: da S5 vede meglio di tutti (Osservare +18, +2 della stalagmite:
-  +20, ed è a circa 12 m dalla bocca ovest, −4). La 3Z le dà anche +4 di Nemico Prescelto contro i
-  goblinoidi, ma la sua carta elenca orchi e giganti: i bugbear non ci
-  sono, e il +4 non vale. Da lassù tira con Tiro Rapido sui bugbear che
+  +20, ed è a circa 12 m dalla bocca ovest, −4). I bugbear sono goblinoidi: il suo
+  Nemico Prescelto, orchi e giganti, qui non vale. Da lassù tira con Tiro Rapido sui bugbear che
   toccano l'anello.
 - **Harbek**: accanto al Re. *Barriera di lame* su una bocca di tunnel la
   sigilla: 12d6 a chi la attraversa, metà con un Riflessi per la barriera,
