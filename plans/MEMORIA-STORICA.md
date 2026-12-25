@@ -7580,3 +7580,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Seconda parte della giornata:** battaglia media (`ARC08-08`, `09`) col duello su canale, pedana e carico; booklet del DM `ARC08-19`; fascicoli brevi generati da `fascicoli.py` (scaramuccia 8 e 3 pagine, battaglia media 10 e 4), con le mappe dentro e tenuti fuori dal repo. I test del simulatore sono ora 96. Col duello vero il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: per la prova valgono morale 2 e i due gesti, regola di prova.
 - **Questioni aperte:** se il presagio di Dara tolga agli orchi il +1 AU e il −2 DU (consigliato sì); le varianti del duello con Grimjaw, dopo il 6/1; in `battaglia media` Harbek supera la fascia (82% con la fune) e il duello in coppia si vince fra 88 e 100%. Manca la prova al tavolo.
 - **Rimandi:** nodi R-364..R-374; dipendenza da R-264 (schede dei pregen).
+
+### MS-0611 · 2026-12-24 · R-375: le prove non scrivono più nel repo
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-375
+- **Temi:** test pytest parallelo rosso-casuale validate_docs misura_documentazione CI
+- **Origine:** coordinatore, 24/12; il difetto era fra le questioni aperte di MS-0608.
+- **Testo:** `test_validate_docs.py` scriveva ADR e documenti finti dentro il repo. Con la suite in parallelo, `test_misura_documentazione` e le altre prove sul repo vero li vedevano e diventavano rosse a caso. Ora i documenti finti stanno in cartelle temporanee e le collisioni di numero in un repo git minimo con la copia di `validate_docs.py`, verde prima di ogni ADR finto. In CI e nel gate il modulo girava in serie (`SCRIVONO_NEL_REPO`), quindi la corsa capitava con `pytest -n auto` senza filtro; ora il modulo torna nel giro parallelo.
+- **Decisioni:** spostare le scritture e togliere il modulo dall'elenco di quelli in serie di `conftest.py`.
+- **Misura:** file scritti nel repo da quelle prove da 7 a 0; con un ADR finto in `plans/adr/` `test_misura_documentazione` fallisce (riprodotto prima della correzione).
+- **Questioni aperte:** la prova di guardia copre `Path.write_text` delle prove di `validate_docs`, non le altre suite.
