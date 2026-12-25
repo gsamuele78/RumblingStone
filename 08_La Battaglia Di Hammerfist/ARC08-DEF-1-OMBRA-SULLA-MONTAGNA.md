@@ -960,9 +960,10 @@ via».
 
 **La salita.** Scalare **CD 12**, sei round, per arrivare in cima (Dara
 +18 prende 10 e sale). In cima, la merlatura dà copertura quasi totale a chi
-guarda verso la valle. Chi porta l'armatura pesante non sale: Borin, Harbek e
-Yrsa, quelli che sono al tavolo. Le loro armature fanno rumore sulla pietra
-(Muoversi Silenziosamente −5, e la salita è a 21 m dal fuoco).
+guarda verso la valle. Chi porta l'armatura pesante (Borin, Harbek, Yrsa) può
+provarci, ma la pietra suona: oltre a Scalare CD 12 tira Muoversi Silenziosamente
+(−5) contro l'Ascoltare di guardie e sergente, che sono a 21 m. Se uno di loro
+sente, il campo si sveglia («Se si combatte»).
 
 **Gli scout.** Nove hobgoblin e il sergente (sei e il sergente con tre
 pregen). Due guardie girano intorno alle tende, un giro ogni due minuti; il
@@ -985,10 +986,11 @@ quello che il sergente dice alle guardie. Lo dice in goblin:
 sale l'avanguardia e quando: la Scena 8 non cambia nei numeri, ma i
 giocatori arrivano sul pendio sapendo cosa aspettarsi.
 
-**Se gli scout vedono qualcuno,** chi porta l'armatura pesante (Borin, Harbek,
-Yrsa) è rimasto indietro, al riparo delle rocce K5-L7, o gira largo sul fianco
-per prenderli alle spalle: il fiancheggiamento è una scelta del giocatore, non
-una posizione di partenza.
+**Chi resta giù** sta al riparo delle rocce K5-L7, o gira largo sul fianco per
+prenderli alle spalle: il fiancheggiamento è una scelta del giocatore, non una
+posizione di partenza. Da giù passa la strada dei due scout che corrono a
+chiamare la pattuglia, e si fermano anche bloccando l'imbocco; il sergente veglia
+al fuoco, e se muore o è preso qui l'avanguardia sale senza di lui.
 
 **Se si combatte**: EL 9 circa (10 col sergente della versione più dura,
 che si gioca se fra gli eroi c'è Borin o Yrsa: §0-bis). Al primo colpo chi
