@@ -414,7 +414,8 @@ Da fare **allo zoom**, ritagliando a piena risoluzione (mai sulla miniatura).
 | Incarnato, in generale | meno porcellana di Gemini |
 | Cavalieri sullo sfondo | non coerenti: circa 6 contro circa 9, in posizioni diverse |
 
-Jfs ha approvato la v28 con questi difetti: l'approvazione non li cancella.
+Jfs ha approvato la v28 con questi difetti: l'approvazione non li cancella. Restano limiti noti
+dell'immagine: non si rilancia per correggerli.
 
 **Limiti della prova.** La misura a pixel (la distanza di `misura_ritaglio.py`)
 non è stata fatta su questo confronto. Sulla Ruota è stata guardata allo zoom

@@ -1228,14 +1228,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 ## 8. Ondata F · Casi in sospeso e disciplina
 
-- [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
+- [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): cieco fatto, chiusa senza unione (MS-0283)
   - Padre: F · Milestone: continuo
   - Resp: Jfs per il cieco, poi `art-director` · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1
   - Chiusura: il cieco è fatto, la PR è riallineata a main e unita o chiusa.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state` risponde closed.
   - Criteri:
     - [x] la #519 è chiusa, unita o no · `test "$(gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state)" = closed`
-  - Stato 2026-12-03: il cieco è fatto e la #519 è chiusa senza unione (MS-0283): è entrato solo il fix dei pesi vietati, ADR-0150 no. La riga del titolo «attende il cieco A/B» è superata; il marcatore del nodo resta com'era finché non passa dal `Visto`.
+  - Stato 2026-12-03: il cieco è fatto e la #519 è chiusa senza unione (MS-0283): è entrato solo il fix dei pesi vietati, ADR-0150 no. Il marcatore del nodo resta com'era finché non passa dal `Visto`.
   - Stato 2026-12-25 (Drappo di Tarsilia, pipeline ibrida FLUX 3, MS-0616): Jfs ha approvato la v28, che nel ramo di lavoro ha sostituito `il-drappo.png` e la copia web; non è ancora su main. Regole e correzioni per le altre immagini ambientali: [GUIDA-IMMAGINI §8](../docs/how-to/GUIDA-IMMAGINI.md).
   - Difetti noti della v28 (approvata con questi): 4 teste su 9 fuori scala di oltre il 20% rispetto all'immagine Gemini (la peggiore è il vecchio col libro, +38%); i cavalieri sono circa 6 contro circa 9 di Gemini e stanno in posizioni diverse; il bordo sinistro della barba è netto; un lembo di manica si capisce poco; la donna col velo non ha la fascia bianca; il ragazzo non ha il neo; l'incarnato è meno porcellana. Il master è 864×1536 contro 1536×2752: nel booklet circa 238 dpi effettivi contro i 236 di prima, perché la copia web quasi non cambia.
 
