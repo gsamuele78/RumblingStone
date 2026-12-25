@@ -7833,7 +7833,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0629 · 2026-12-25 · R-267: la salita sui quattro fogli e i rinforzi del torrione
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1131
 - **ADR:** —
 - **Nodo:** R-267
 - **Temi:** arc08 scena-4 torrione corno pattuglia orchi salita quattro-fogli ripari fiuto raffica caduta simulatore pregen
