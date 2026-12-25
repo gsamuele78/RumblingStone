@@ -65,7 +65,6 @@ def in_typst(markdown, blocchi):
 def foglio(testo, nome):
     """Un foglio di coppia a pagina intera, da scrivere a matita."""
     blocco = re.search(r"```\n(.*?)\n```", sezione(testo, f"## Il foglio dei {nome}"), re.S).group(1)
-    soldati = blocco.count("□", blocco.index("Soldati"), blocco.index("ORDINE"))
     ordini = re.findall(r"(?m)^(Colpire|Caricare|Tenere) +(rosso \+ \d+|non si tira) +(bianco \+ \d+)", blocco)
     gesti = re.search(r"GESTO(.*?)\n\n", blocco, re.S).group(1)
     gesti = [re.split(r" {2,}", r.strip(), maxsplit=1) for r in gesti.strip().splitlines()]
@@ -189,7 +188,7 @@ def media_giocatori():
              "[Mercenari davanti], [11], [11], [Soldati], [6], [6], [Chi attacca chi], [Guardia e Yrsa: il cerchio di sinistra], [Veterani: il cerchio di destra], [Gesto], [Combattere], [cantare: +1 ai due reparti])")
     dopo = ("#table(columns: (1fr, 1fr, 1fr), [*Dopo*], [*La Guardia*], [*I Veterani*], [Mercenari davanti], [9], [10], [Soldati], [6], [5])\n\n"
             "Sul foglio del Mulino, round 1: tre caselle annerite su quattro in «Caduti qui», un soldato annerito ai Veterani di Nala. Sulla mappa: *una tacca* su tre al Mulino.")
-    mappa = ('#place(auto, float: true, scope: "parent", figure(image("tavolo.png", width: 80%), '
+    mappa = ('#place(auto, float: true, scope: "parent", figure(image("tavolo.png", width: 68%), '
              'caption: [Il tavolo pronto. Il mulino a sinistra, il granaio a destra.], supplement: none, numbering: none))')
     # celle un filo più strette dei 6pt di pandoc: le regole devono stare nelle pagine 1-3
     testo = in_typst(corpo, [mappa, prima, dopo]).replace("inset: 6pt", "inset: 4.5pt")
@@ -207,8 +206,8 @@ def media_giocatori():
            + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n")
     piena = lambda f: f'#pagebreak()\n#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{f}", width: 100%, height: 100%, fit: "contain")'
     return "\n".join([
-        TESTA, "= Il mulino e il granaio", "#columns(2, gutter: 6mm)[", testo, "]",
-        "#pagebreak(weak: true)", "= Come si gioca il duello", "#columns(2, gutter: 6mm)[", duello, "]",
+        TESTA, "= Il mulino e il granaio", "#columns(2, gutter: 6mm)[", "#set text(size: 9.6pt)\n#set par(leading: 0.5em, spacing: 0.65em)", testo, "]",
+        "#pagebreak(weak: true)", "= Come si gioca il duello", "#columns(2, gutter: 6mm)[", "#set text(size: 9.4pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", duello, "]",
         "#pagebreak(weak: true)", "#block(stroke: 1pt, inset: 10pt, width: 100%)[#[", pro, "]]",
         "#pagebreak()", foglio_settore(t, "Mulino"), "#pagebreak()", foglio_settore(t, "Granaio"),
         piena("battaglia.png"), piena("duello.png"),
@@ -249,7 +248,7 @@ def media_master():
     fine = in_typst(r, [esito, regole])
     return "\n".join([TESTA, "= Il mulino e il granaio: il foglio del DM", "#columns(2, gutter: 6mm)[", prima, "]",
                       "#pagebreak(weak: true)", "= Conduci il round", conduci,
-                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", dopo, "]",
+                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", "#set text(size: 9.5pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", dopo, "]",
                       "#pagebreak(weak: true)", "= Dopo la battaglia", fine])
 
 
