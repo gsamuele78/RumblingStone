@@ -39,11 +39,13 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | serve Equilibrio | 12 |
 | SCENA 4 | serve Equilibrio, alternativa | 15 |
 | SCENA 4 | Forza | 15 |
-| SCENA 4 | Forza, alternativa | 20 |
+| SCENA 4 | Riflessi | 20 |
 | SCENA 4 | +3 contro | 20 |
 | SCENA 4 | Scalare | 12 |
 | SCENA 4 | Entro 9 m dal fuoco, Ascoltare | 15 |
 | SCENA 4 | +6 (+8) contro | 16 |
+| SCENA 4 | Ascoltare | 20 |
+| SCENA 4 | Ascoltare, alternativa | 20 |
 | SCENA 4 | Intimidire | 23 |
 | SCENA 4 | descrive le tonache, tira Conoscenze (religione) | 23 |
 | SCENA 4 | al posto della Destrezza tira Equilibrio | 10 |
@@ -96,8 +98,9 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il sentiero, il ponte | Tolkien lead | 7 |
 | SCENA 4 | il sentiero, il vento | Salvatore lead | 7 |
 | SCENA 4 | il torrione | LotR lead | 6 |
+| SCENA 4 | il torrione, la risposta dai tornanti (solo se la pattuglia è viva) | Salvatore lead | 4 |
 | SCENA 4 | il torrione, i due che corrono | Mercer lead | 5 |
-| SCENA 4 | round 6, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
+| SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
 | SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
 | SCENA 4 | il campo, il primo sguardo | LotR lead | 5 |
 | SCENA 4 | il campo, il conto | Salvatore lead | 5 |

@@ -41,9 +41,20 @@ import math
 import random
 
 SEME = 20261225
-PAT_ARRIVA = 6          # round dal corno: la pattuglia arriva (d10 sul tavolo)
+PAT_ARRIVA = 7          # round dal corno: la pattuglia arriva (d10 sul tavolo)
 ORC_ARRIVA = 10         # round dal corno: gli orchi sul crinale
-CORRIDORI_GRIDO = 3     # round dopo la soglia: il grido dei corridori
+CORRIDORI_GRIDO = 2     # round dopo la soglia: il grido dei corridori (testo: «al 2° round gridano»)
+WORG_INI = 2            # iniziativa del worg (Des +2), pattuglia()
+BENE_LIKE = ("bene", "uniti")   # «bene» e «bene e uniti» giocano allo stesso modo, salvo l'attesa
+PASSO_TESTO = 12.0      # passo di discesa del testo: 12 m a round (220 m, 19 round)
+P_GRIDO_90M = 0.40      # la pattuglia sente il grido a 90 m: Ascoltare CD 20, worg +7 -> d20 >= 13 (8/20)
+BENE_PRIMA_PATTUGLIA = False  # scelta di chi gioca bene (sensibilita': False = come prima)
+BENE_OFF = 1            # chi gioca bene esce il round dopo il corno (il corno e' il round 1 del conteggio)
+def arrivo_imbocco(s, ci):
+    """Conteggio dei round inclusi (testo): partire al round s e impiegare ci round vuol dire
+    essere all'imbocco alla FINE del round s+ci-1 (es. Dara: parte al 6, 6..10, fine del 10)."""
+    return s + ci - 1
+CENGIA_CI = {"Nala": 1, "Yrsa": 2, "Harbek": 3, "Borin": 3, "Dara": 5}  # rounds dal torrione all'imbocco (testo)
 SOGLIA_SERG = 25        # pf del sergente: sotto, suona (se puo') e fugge
 LOST_SCOUT = 4          # scout morti per la soglia
 ORC_PIANO, ORC_GHIAIA = 24.0, 6.0
@@ -85,7 +96,7 @@ def equilibrio(rng, eq):
 
 
 def _p(nome, pf, ca, ini, spd, equil, atks, pg=False, riflessi=0, scalare=0, **extra):
-    d = dict(nome=nome, pf=pf, ca=ca, ini=ini, spd=spd, equil=equil, atks=atks, pg=pg,
+    d = dict(nome=nome, pf=pf, pf_max=pf, ca=ca, ini=ini, spd=spd, equil=equil, atks=atks, pg=pg,
              riflessi=riflessi, scalare=scalare, appeso=False,
              vivo=True, fuori=False, morto=False, fuggito=False, dorme=False,
              svegliato=False, sergente=False, corre=False, attivo=False, silenziato=False,
@@ -104,7 +115,7 @@ def gruppo_base():
         _p("Dara", 102, 20, 4, 6, 4, [(20, (1, 8), 6, 20, 3), (15, (1, 8), 6, 20, 3), (10, (1, 8), 6, 20, 3)],
            pg=True, dex=4, ghiaia=12, mult=4, parte=6, circ=50, riflessi=11, scalare=18),
         _p("Yrsa", 114, 32, 1, 9, -5, [(19, (1, 10), 18, 20, 3), (14, (1, 10), 18, 20, 3), (9, (1, 10), 18, 20, 3)],
-           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5, riflessi=5, scalare=-1),
+           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5, riflessi=8, scalare=-1),
     ]
 
 
@@ -124,7 +135,7 @@ def scout(vedetta=False):
         guardia = i < 2
         ved = vedetta and i == 8
         lst.append(_p(f"Hob{i+1}", 23, 19, 1, 6, 0, [(6, (1, 8), 1, 19, 2)],
-                      svegliato=guardia or ved, dorme=not (guardia or ved), vedetta=ved))
+                      svegliato=guardia or ved, dorme=not (guardia or ved), vedetta=ved, guardia=guardia))
     return lst
 
 
@@ -159,15 +170,68 @@ def _scivola(rng, p, x, n, cadute):
         _precipita(rng, p, x)
 
 
-def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=ORC_PIANO, max_r=120, variante="A"):
+SOGLIE = {
+    # nome: (descrizione)
+    "attuale": "sergente sotto 25 pf, o 4 scout morti (regola in vigore)",
+    "serg_meta": "sergente a meta' pf o meno (<= 25 di 50)",
+    "scout1": "primo scout morto",
+    "scout2": "due scout morti",
+    "serg_meta_o_scout2": "sergente a meta' pf o meno, o due scout morti",
+    "serg_meta_o_scout1": "sergente a meta' pf o meno, o primo scout morto",
+    "pg_meta": "un PG a meta' pf o meno (segnale di difficolta' dei PG, non del sergente)",
+    "A_guardie": "sergente a meta' pf OPPURE le due guardie a terra (lettura adottata)",
+    "B_guardie": "sergente a meta' pf E le due guardie a terra",
+    "A_scout2": "sergente a meta' pf OPPURE due scout a terra (qualsiasi)",
+    "B_scout2": "sergente a meta' pf E due scout a terra (qualsiasi)",
+}
+SERG_META = 25          # meta' di 50 pf (base del sergente)
+
+
+def guardie_morte(sc):
+    """Quante delle due guardie (quelle che girano e corrono ai tornanti) sono a terra."""
+    return sum(1 for y in sc if y.get("guardia") and not y["vivo"])
+
+
+def soglia_scattata(soglia, morti_scout, sergente, party=None, sc=None):
+    """True quando la soglia di LOST e' raggiunta a fine round (il corno parte al turno successivo)."""
+    if soglia == "attuale":
+        return morti_scout >= LOST_SCOUT or sergente["pf"] < SOGLIA_SERG
+    if soglia == "serg_meta":
+        return sergente["pf"] <= SERG_META
+    if soglia == "scout1":
+        return morti_scout >= 1
+    if soglia == "scout2":
+        return morti_scout >= 2
+    if soglia == "serg_meta_o_scout2":
+        return sergente["pf"] <= SERG_META or morti_scout >= 2
+    if soglia == "serg_meta_o_scout1":
+        return sergente["pf"] <= SERG_META or morti_scout >= 1
+    if soglia == "A_guardie":        # lettura adottata: sergente a meta' OPPURE due guardie a terra
+        return sergente["pf"] <= SERG_META or guardie_morte(sc) >= 2
+    if soglia == "B_guardie":        # sergente a meta' E due guardie a terra
+        return sergente["pf"] <= SERG_META and guardie_morte(sc) >= 2
+    if soglia == "A_scout2":         # sergente a meta' OPPURE due scout a terra (qualsiasi)
+        return sergente["pf"] <= SERG_META or morti_scout >= 2
+    if soglia == "B_scout2":         # sergente a meta' E due scout a terra
+        return sergente["pf"] <= SERG_META and morti_scout >= 2
+    if soglia == "pg_meta":
+        return any(p["vivo"] and p["pf"] <= p["pf_max"] / 2 for p in party)
+    raise ValueError(f"soglia ignota: {soglia}")
+
+
+def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=ORC_PIANO, max_r=120, variante="A", soglia="attuale", pat_top=False):
     """variante: A = il corno del sergente solo dopo la soglia (default, come il master);
     B = il sergente suona al suo primo turno ingaggiato (fermabile solo uccidendolo prima o con silenzio);
     C = come A, piu' la vedetta in cima (un dormiente, Hob9) che suona al round 1 ed e' fuori dalla mischia."""
     """Una partita: torre, corno, pattuglia, partenze, fuga. Restituisce l'esito e i round."""
     P = {p["nome"]: p for p in party}
+    # pattuglia a 90 m (card 25/11): 6 round in salita a 15 m (testo); in cima (sensibilita'): 1d4 round
+    # il corno e' il round 1: il round k del testo e' H+k-1
+    pat_off = (rng.randint(1, 4) if pat_top else PAT_ARRIVA) - 1
     sc = scout(vedetta=(variante == "C"))
     pat = pattuglia() if patrol_viva else []
     H = None                 # round del corno (allarme)
+    H_by = None              # chi suona: "sergente", "guardie", "vedetta"
     lost = None
     corre_da = None
     grido = None
@@ -179,6 +243,9 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
     fuga = {}                # nome -> metri percorsi dall'imbocco
     partenze = {}            # nome -> round di partenza
     held = {}                # nome -> metri, chi tiene la presa sul sentiero
+    arrivo = {}              # nome -> round in cui arriva all'imbocco (solo strategia bene)
+    diario = {}              # nome -> arrivo all'imbocco, se la pattuglia era viva, se e' passato
+    tie_fatti = set()        # PG gia' passati attraverso il pareggio con la pattuglia
     escaped, cadute = set(), set()
     contatto = False
     orc_x = None
@@ -190,14 +257,15 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
         if corre_da is not None and grido is None and r == corre_da + CORRIDORI_GRIDO:
             if any(y["vivo"] and y["corre"] for y in sc):
                 grido = r
-                if H is None and pat:
+                if H is None and pat and rng.random() < (1.0 if pat_top else P_GRIDO_90M):
                     H = r
+                    H_by = "guardie"
         # 2) Pattuglia e orchi, dal corno
-        if H is not None and pat and patrol_attiva_r is None and r == H + PAT_ARRIVA:
+        if H is not None and pat and patrol_attiva_r is None and r == H + pat_off:
             patrol_attiva_r = r
             for p in pat:
                 p["attivo"] = True
-        if H is not None and orc_x is None and r == H + ORC_ARRIVA:
+        if H is not None and orc_x is None and r == H + ORC_ARRIVA - 1:
             orc_x = 0.0
             orc_r = r
         pat_attiva = [p for p in pat if p["vivo"] and p["attivo"]]
@@ -205,15 +273,49 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
         attivi_torre += pat_attiva
         torre = [p for p in party if p["vivo"] and not p["fuori"] and p["nome"] not in fuga]
         torre_sgombra = not attivi_torre
-        # 3) Partenze: la tabella «Quando si parte», o subito se la torre e' sgombra
-        if H is not None and not pat_attiva:
+        # 3) Partenze: il round di partenza (tabella «Quando si parte», il bene esce subito),
+        # poi il tempo di cengia (CENGIA_CI, conteggio dei round inclusi); all'imbocco passa
+        # solo se la pattuglia non e' ancora sull'imbocco a quel round
+        if H is not None:
             for p in torre:
-                if r - H >= p["parte"] or torre_sgombra:
-                    fuga[p["nome"]] = 0.0
-                    partenze[p["nome"]] = r
+                nome = p["nome"]
+                if nome not in arrivo:
+                    if torre_sgombra:
+                        s_part = r
+                    elif strategia == "uniti" and nome != "Dara":
+                        # i tre aspettano Dara: partono il round dopo che lei e' passata all'imbocco;
+                        # se lei e' morta o fuori, parte il bene; se e' bloccata e la pattuglia e' all'imbocco
+                        # (round 6), vanno in quattro a affrontarla
+                        d = P.get("Dara")
+                        if "Dara" in partenze:
+                            s_part = partenze["Dara"] + 1
+                        elif d is None or not d["vivo"] or d["fuori"]:
+                            s_part = H + BENE_OFF
+                        elif r >= H + PAT_ARRIVA:
+                            s_part = r
+                        else:
+                            s_part = None
+                    elif strategia in BENE_LIKE:
+                        s_part = H + BENE_OFF
+                    else:
+                        s_part = H + p["parte"] - 1     # «parte al piu' tardi al round k»: k = H+k-1
+                    if s_part is not None and r >= s_part:
+                        arrivo[nome] = arrivo_imbocco(max(r, s_part), CENGIA_CI.get(nome, 3))
+                passa = bool(nome in arrivo and r >= arrivo[nome] and not pat_attiva)
+                if (nome in arrivo and r >= arrivo[nome] and pat_attiva and patrol_attiva_r == r
+                        and nome not in tie_fatti):
+                    # pareggio: la pattuglia arriva all'imbocco nello stesso round (round 6 del testo).
+                    # Conta l'iniziativa: d20+iniziativa del PG contro d20+2 del worg, a parita' vince il worg
+                    tie_fatti.add(nome)
+                    passa = rng.randint(1, 20) + p["ini"] > rng.randint(1, 20) + WORG_INI
+                if nome in arrivo and r >= arrivo[nome] and nome not in diario:
+                    diario[nome] = dict(arrivo=r, pattuglia_viva=bool(pat_attiva), passa=passa)
+                if passa:
+                    fuga[nome] = 0.0
+                    partenze[nome] = r
         torre = [p for p in torre if p["nome"] not in fuga]
         # 4) Chi e' ancora sulla torre quando arrivano gli orchi
-        if orc_x is not None:
+        if orc_x is not None and r > orc_r:
             for p in torre:
                 contatto = True
                 p["pf"] -= CIRCONDATI.get(p["nome"], 20)
@@ -230,19 +332,25 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
             if x["pg"]:
                 if x["nome"] in fuga:
                     continue
-                if x["nome"] == "Nala" and strategia == "bene" and silenzio and not silenzio_usato and H is None:
+                if x["nome"] == "Nala" and strategia in BENE_LIKE and silenzio and not silenzio_usato and H is None:
                     s = next((y for y in sc if y["sergente"] and y["vivo"] and not y["fuggito"]), None)
                     if s is not None:
                         silenzio_usato = True
                         if rng.randint(1, 20) + 6 < 16:   # Volonta' del sergente contro CD 16
                             s["silenziato"] = True
                         continue
-                if strategia == "bene":
-                    cand = [y for y in sc if y["vivo"] and not y["fuggito"] and (y["sergente"] or y["svegliato"])]
+                # i corridori (guardie che scendono ai tornanti) sono fuori portata di mischia:
+                # 24 m a round, dal round dopo la soglia; si colpiscono solo se la pattuglia non li ha gia' lasciati
+                if strategia in BENE_LIKE:
+                    cand = [y for y in sc if y["vivo"] and not y["fuggito"] and not y["corre"] and (y["sergente"] or y["svegliato"])]
                     cand += pat_attiva
                     cand.sort(key=lambda y: (0 if y["sergente"] else 1 if y["corre"] else 2, y["pf"]))
+                    if pat_attiva and (BENE_PRIMA_PATTUGLIA or strategia == "uniti"):
+                        # chi gioca bene sa che la pattuglia tappa l'imbocco: la colpisce per prima
+                        ids = {id(q) for q in pat_attiva}
+                        cand.sort(key=lambda y: 0 if id(y) in ids else 1)
                 else:
-                    cand = [y for y in sc if y["vivo"] and not y["fuggito"]] + pat_attiva
+                    cand = [y for y in sc if y["vivo"] and not y["fuggito"] and not y["corre"]] + pat_attiva
                     cand = [rng.choice(cand)] if cand else []
                 if not cand:
                     continue
@@ -267,6 +375,11 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
                 if x["sergente"]:
                     if (lost is not None or variante == "B") and H is None and not x["silenziato"]:
                         H = r                 # il corno: l'allarme
+                        H_by = "sergente"
+                        # suonare costa la sua azione: niente attacco in questo turno
+                        if x["pf"] < SOGLIA_SERG:
+                            x["fuggito"] = True
+                        continue
                     if x["pf"] < SOGLIA_SERG:
                         x["fuggito"] = True   # sotto la soglia fugge verso il campo
                         continue
@@ -283,7 +396,7 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
                 elif t["pf"] <= 0:
                     t["fuori"] = True
         # 6) Fine round: la soglia di LOST, i corridori
-        if lost is None and (morti_scout >= LOST_SCOUT or any(y["sergente"] and y["pf"] < SOGLIA_SERG for y in sc)):
+        if lost is None and soglia_scattata(soglia, morti_scout, sc[0], party, sc):
             lost = r
             guardie = [y for y in sc if y["vivo"] and not y["sergente"] and y["svegliato"] and not y["fuggito"]]
             for y in guardie[:2]:
@@ -345,7 +458,8 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
                     _precipita(rng, p, x)
                 continue
             if _ghiaia(x):
-                v = p["ghiaia"]
+                # testo (apparato, SRD Scree): la ghiaia non toglie velocita'; il passo e' 12 m a round
+                v = PASSO_TESTO if strategia in BENE_LIKE else p["ghiaia"]
                 if strategia == "male":
                     e = equilibrio(rng, p["equil"])
                     if e == "caduta":
@@ -354,7 +468,7 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
                     if e == "inciampo":
                         v = 0
             else:
-                v = p["spd"] * p["mult"]
+                v = PASSO_TESTO if strategia in BENE_LIKE else p["spd"] * p["mult"]
             fuga[n] = x + v
             if fuga[n] >= SENT:
                 escaped.add(n)
@@ -386,29 +500,68 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
         esito = "fuga riuscita"
     else:
         esito = "vittoria e partenza pulita"
-    return dict(esito=esito, corno=H, lost=lost, pattuglia_r=patrol_attiva_r, orchi_r=orc_r,
+    sergente = sc[0]
+    return dict(esito=esito, corno=H, corno_da=H_by, lost=lost, pattuglia_r=patrol_attiva_r, orchi_r=orc_r,
                 allarme=allarme, partenze=partenze, escaped=sorted(escaped), cadute=sorted(cadute),
-                morti=morti, grido=grido)
+                morti=morti, grido=grido, diario=diario,
+                pf_persi=sum(p["pf_max"] - p["pf"] for p in party),
+                a_terra=sum(1 for p in party if p["pf"] <= 0),
+                allarme_fine=H is not None,   # corno suonato: dal sergente, o dal grido sentito dalla pattuglia
+                # morto prima di poter suonare: morto senza aver suonato e non silenziato da Nala
+                sergente_morto_prima=(not sergente["vivo"]) and H_by != "sergente" and not sergente["silenziato"],
+                sergente_suona=H_by == "sergente")
 
 
-def scenario(seed, strategia, gruppo_fn, patrol_viva=True, silenzio=True, n=2000, orc_corsa=ORC_PIANO, variante="A"):
-    """Esegue n partite con il seme; accumula gli esiti."""
+def scenario(seed, strategia, gruppo_fn, patrol_viva=True, silenzio=True, n=2000, orc_corsa=ORC_PIANO,
+             variante="A", soglia="attuale"):
+    """Esegue n partite con il seme; restituisce gli esiti (conteggi) e le metriche per 100 partite.
+
+    Metriche (per 100): silenzio = nessun corno; partenza_pulita = corno e fuga senza morti ne' caduti;
+    almeno_un_morto = qualche PG morto; sergente_morto_prima = sergente morto prima di poter suonare;
+    corno_sergente = corno suonato dal sergente stesso."""
     rng = random.Random(seed)
     conta = {}
+    m = dict(silenzio=0, partenza_pulita=0, almeno_un_morto=0, sergente_morto_prima=0, corno_sergente=0, corno=0)
     for _ in range(n):
-        res = partita(rng, strategia, gruppo_fn(), patrol_viva=patrol_viva, silenzio=silenzio, orc_corsa=orc_corsa, variante=variante)
+        res = partita(rng, strategia, gruppo_fn(), patrol_viva=patrol_viva, silenzio=silenzio,
+                      orc_corsa=orc_corsa, variante=variante, soglia=soglia)
         conta[res["esito"]] = conta.get(res["esito"], 0) + 1
+        if res["corno"] is None:
+            m["silenzio"] += 1
+        else:
+            m["corno"] += 1
+            if res["escaped"] and not res["morti"] and not res["cadute"]:
+                m["partenza_pulita"] += 1
+        if res["morti"]:
+            m["almeno_un_morto"] += 1
+        if res["sergente_morto_prima"]:
+            m["sergente_morto_prima"] += 1
+        if res["sergente_suona"]:
+            m["corno_sergente"] += 1
+    conta["_per100"] = {k: round(100 * v / n, 2) for k, v in m.items()}
     return conta
 
 
-def tabella(seed=SEME, n=2000, orc_corsa=ORC_PIANO, variante="A"):
+def tabella(seed=SEME, n=2000, orc_corsa=ORC_PIANO, variante="A", soglia="attuale"):
     righe = []
     for nome, fn in [("base (Nala, Harbek, Dara, Yrsa)", gruppo_base), ("con Borin al posto di Harbek", gruppo_con_borin)]:
         for strat in ["bene", "male"]:
             for pat in [True, False]:
-                c = scenario(seed, strat, fn, patrol_viva=pat, silenzio=True, n=n, orc_corsa=orc_corsa, variante=variante)
+                c = scenario(seed, strat, fn, patrol_viva=pat, silenzio=True, n=n, orc_corsa=orc_corsa,
+                             variante=variante, soglia=soglia)
                 righe.append((nome, strat, "viva" if pat else "uccisa", c))
     return righe
+
+
+def riga_metriche(nome, strat, pat, c):
+    """Una riga per 100 partite: esiti e metriche (silenzio, partenza pulita, morto, sergente)."""
+    m = c.pop("_per100")
+    tot = sum(c.values())
+    esiti = "; ".join(f"{k} {100*v/tot:.1f}%" for k, v in sorted(c.items(), key=lambda kv: -kv[1]))
+    return (f"{nome} | {strat} | pattuglia {pat} | silenzio {m['silenzio']:.1f} | corno {m['corno']:.1f} "
+            f"(sergente {m['corno_sergente']:.1f}) | partenza pulita dopo corno {m['partenza_pulita']:.1f} | "
+            f"almeno un morto {m['almeno_un_morto']:.1f} | sergente morto prima di suonare "
+            f"{m['sergente_morto_prima']:.1f} | {esiti}")
 
 
 if __name__ == "__main__":
@@ -416,11 +569,13 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--orc-corsa", type=float, default=ORC_PIANO)
     ap.add_argument("--variante", choices=["A", "B", "C"], default="A")
+    ap.add_argument("--soglia", choices=list(SOGLIE), default="attuale")
+    ap.add_argument("--tutte-le-soglie", action="store_true", help="una tabella per ogni soglia")
     a = ap.parse_args()
-    print(f"variante {a.variante}")
-    for nome, strat, pat, c in tabella(n=a.n, orc_corsa=a.orc_corsa, variante=a.variante):
-        tot = sum(c.values())
-        print(f"{nome} | {strat} | pattuglia {pat} | " + "; ".join(f"{k} {100*v/tot:.1f}%" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
+    for sog in (list(SOGLIE) if a.tutte_le_soglie else [a.soglia]):
+        print(f"variante {a.variante} | soglia {sog}: {SOGLIE[sog]}")
+        for nome, strat, pat, c in tabella(n=a.n, orc_corsa=a.orc_corsa, variante=a.variante, soglia=sog):
+            print(riga_metriche(nome, strat, pat, c))
 
 
 def discesa_sola(rng, p, corsa, n=20000):

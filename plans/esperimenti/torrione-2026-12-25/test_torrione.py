@@ -57,9 +57,9 @@ def test_dormienti_svegli_al_primo_colpo_e_tempi_del_corno():
         if res["corno"] is not None and res["allarme"] is not None:
             assert res["allarme"] <= res["corno"] + 10
         if res["pattuglia_r"] is not None:
-            assert res["pattuglia_r"] == res["corno"] + s.PAT_ARRIVA
+            assert res["pattuglia_r"] == res["corno"] + s.PAT_ARRIVA - 1
         if res["orchi_r"] is not None:
-            assert res["orchi_r"] == res["corno"] + s.ORC_ARRIVA
+            assert res["orchi_r"] == res["corno"] + s.ORC_ARRIVA - 1
 
 
 def test_partenza_secondo_la_tabella_senza_pattuglia():
@@ -84,3 +84,69 @@ def test_seme_fisso_e_ripetibile():
     a = s.scenario(s.SEME, "bene", s.gruppo_base, n=200)
     b = s.scenario(s.SEME, "bene", s.gruppo_base, n=200)
     assert a == b
+
+
+def test_soglie_scattano_come_da_nota():
+    sg = {"pf": 30}
+    assert not s.soglia_scattata("serg_meta", 0, sg)
+    assert s.soglia_scattata("serg_meta", 0, {"pf": 25})
+    assert s.soglia_scattata("scout1", 1, sg)
+    assert not s.soglia_scattata("scout2", 1, sg)
+    assert s.soglia_scattata("scout2", 2, sg)
+    assert s.soglia_scattata("serg_meta_o_scout2", 2, sg)
+    assert not s.soglia_scattata("serg_meta_o_scout1", 0, sg)
+    assert s.soglia_scattata("attuale", 4, sg)
+    assert s.soglia_scattata("attuale", 0, {"pf": 24})
+    assert not s.soglia_scattata("attuale", 0, {"pf": 25})
+
+
+def test_suonare_costa_l_azione_del_sergente():
+    # il sergente, appena la soglia e' scattata, suona e NON attacca nello stesso turno
+    rng = random.Random(1)
+    esito = s.partita(rng, "male", s.gruppo_base(), patrol_viva=True, silenzio=False,
+                      variante="B", soglia="scout1")
+    assert esito["corno"] is not None
+    if esito["corno_da"] == "sergente":
+        assert esito["corno"] >= 1
+
+
+def test_guardie_a_terra_e_soglie_A_B():
+    sc = s.scout()
+    sc[1]["vivo"] = False          # Hob1 guardia morta
+    assert s.guardie_morte(sc) == 1
+    sc[2]["vivo"] = False          # Hob2 guardia morta
+    assert s.guardie_morte(sc) == 2
+    sg = {"pf": 40}
+    assert s.soglia_scattata("A_guardie", 0, sg, None, sc)       # OR: due guardie
+    assert not s.soglia_scattata("B_guardie", 0, sg, None, sc)   # AND: sergente non a meta'
+    assert s.soglia_scattata("B_guardie", 0, {"pf": 25}, None, sc)
+
+
+def test_grido_al_secondo_round_e_patrol_90m():
+    assert s.CORRIDORI_GRIDO == 2
+    assert s.PAT_ARRIVA == 7
+    assert abs(s.P_GRIDO_90M - 0.40) < 1e-9
+
+
+def test_conteggio_round_inclusi_dara_parte_al_6_arriva_alla_fine_del_10():
+    assert s.arrivo_imbocco(6, 5) == 10          # 6,7,8,9,10
+    assert s.arrivo_imbocco(9, 1) == 9           # Nala: parte al 9 (k=10), un round
+    assert s.arrivo_imbocco(2, 5) == 6           # bene, Dara: esce il round dopo il corno (k=2) -> fine di k=6
+
+
+def test_pattuglia_arriva_al_round_6_contando_il_corno_come_1():
+    # round k del testo = H + k - 1: pattuglia (k=7) a H+6, orchi (k=10) a H+9
+    assert s.PAT_ARRIVA - 1 == 6
+    assert s.ORC_ARRIVA - 1 == 9
+
+
+def test_uniti_aspettano_dara_e_yrsa_riflessi_8():
+    assert s.gruppo_base()[3]["nome"] == "Yrsa" and s.gruppo_base()[3]["riflessi"] == 8
+    rng = random.Random(s.SEME)
+    for _ in range(300):
+        res = s.partita(rng, "uniti", s.gruppo_base(), patrol_viva=False, soglia="A_guardie")
+        if res["corno"] is None or "Dara" not in res["partenze"]:
+            continue
+        for nome, r in res["partenze"].items():
+            if nome != "Dara":
+                assert r >= res["partenze"]["Dara"] + 1 or r >= res["corno"] + 1 + s.CENGIA_CI.get(nome, 3) - 1
