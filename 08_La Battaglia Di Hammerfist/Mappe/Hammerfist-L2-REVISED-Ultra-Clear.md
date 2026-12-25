@@ -559,9 +559,9 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Re Thorek, al corno del drago:** sale sul cancello, sopra l'androne (BG-BJ 70-72), per tenere i nani ai loro posti; è lì che prende il soffio (MAPPA 2B-CORRETTA). I portatori lo riportano nel cortile interno per la scala ovest della scarpa
 - **Dara:** ancora AD69, +20 m (copre la ritirata)
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
-- **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
+- **Harbek:** BH34 (Guarigione CD 25 a ogni round sul Re a 8 PF; le *cure ferite* non fermano il veleno)
 - **Nala:** BG22, accanto alla statua (dal colpo al Re può provare a spostarla, per aprire il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
-- **Re Thorek:** BH34 (morente a 8 PF, va portato)
+- **Re Thorek:** BH34 (avvelenato, a 8 PF, va portato)
 
 ---
 
@@ -980,7 +980,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### 📍 OPZIONI DIFENSIVE PNG (dalla guida, con coordinate):
 - **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re con prova contrapposta (Borin +5, +7 con Postura o forza del toro, +9 con tutti e due, contro il Re +9: 30, 38 o 48 volte su 100) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
-- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +21 (senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
+- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +19 (i draghi non sono suoi nemici prescelti; senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
 - **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · (niente cure di massa né invocazione: il DM le dice non regole, ARC08-DEF-2 Scena 6)
 - **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 15 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
 

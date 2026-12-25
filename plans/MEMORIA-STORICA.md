@@ -7671,7 +7671,73 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
 - **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
 
-### MS-0618 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
+### MS-0618 · 2026-12-25 · Quattro frasi votate, discesa da ovest, balista B1 in fossa e pregen morto
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc08 arc07 read-aloud frasi-votate porta-segreta fianco-ovest baliste B1 argani pregen-morto rianimare-morti re-thorek dana canone
+- **Origine:** scelte di Jfs del 25/12 su card; rilievi minori sulle baliste.
+- **Testo:** Le quattro frasi votate delle serate 1-2 (Consiglio, pattuglia, primo urto, porta di mithral) sono corrette: per scelta di Jfs di oggi sostituiscono la versione votata, e chiudono l'attesa di MS-0614. Dalla porta segreta del 372 si scende dal lato ovest e si arriva alla tenda del comando da nord-ovest: supera il canone del 22/10 sul lato; i disegni li fa il thread mappe. La B1 sta in fossa coperta nel cortile come le altre due e si raggiunge a piedi: superati i 12 m «dentro la montagna» del 9/12. Il pregen morto nell'assedio resta morto fino alla fine, anche con *rianimare morti*; il giocatore passa subito al capitano.
+- **Rilievi minori:** in scheda la riga «Gli argani», e l'aiuto dei PG agli argani; balestra per le guardie reali e incremento di 36 m del rampino, marcati INFERRED dove manca la fonte; Schivare vale contro il drago designato; il dominio dei Nani di Brynja dà «Tempra Possente» (prima «Grande Tempra») e Brynja sta in K14. Re Thorek è «avvelenato» invece di «morente»; in Q20 sta Dana e il balestriere passa in Q21. Aggiornate le righe citate da `test_sim.py` della battaglia campale.
+- **Decisioni:** le quattro qui sopra sono di Jfs.
+- **Questioni aperte:** la riga del pregen morto di `ARC08-19` è nella PR #1115. «Morente» resta nel box narrante di `ARC08-01` (r.1532). `ARC08-17` r.83 vende *rianimare morti* fra un'ondata e l'altra: riguarda i PG, non i pregen, e va chiesto a Jfs se vale la stessa regola. Se il re a pochi pf esce come esca resta a Jfs. Agli argani: 4 nani a fossa, 12 dagli 800 veterani, scelta del coordinatore del 25/12, reversibile. Le mappe con «fianco est» sono in mano al thread mappe.
+
+### MS-0619 · 2026-12-25 · Yrsa può morire, e il Nemico Prescelto di Dara secondo le regole
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 arc07 yrsa pregen-morto dara nemico-prescelto orchi giganti draghi ettin gorthak fauci simulatore canone
+- **Origine:** scelte di Jfs del 25/12; per Dara la card «Dara: quanto vale il suo bonus contro gli orchi», risposta «+4, come da regole».
+- **Testo:** Yrsa muore a −10 come gli altri eroi e torna ad assedio finito: supera la card del 25/11 «Yrsa non scende sotto −9». Il Nemico Prescelto di Dara vale +4 contro gli orchi e +2 contro i giganti; contro i draghi non c'è. Supera +6/+4/+2. Toccati `ARC08-DEF-1`, `ARC08-DEF-2`, `ARC07-DEF-5`, `ARC08-10`, la scheda di Yrsa nel Bestiario, il booklet volume-arco, il simulatore dei duelli e il suo test. Rigenerate le impronte dei sistemi: l'uscita di `validate_modules` perde l'avviso su `ARC07-DEF-5`, che ora ha una marca INFERRED (dato, non codice).
+- **Decisioni:** le due qui sopra sono di Jfs. Lo stendardo nella Scena 2 di `ARC07-DEF-5`, se Yrsa è morta, è `INFERRED`: la proposta è un altro dei dieci capi, senza nome.
+- **Misura:** nel simulatore il bonus contro l'ettin Gorthak passa a +2; in `ARC08-DEF-2`, con Borin e Dara dalla torre, Gorthak fugge 82 volte su cento (prima 61) e Borin cade 81 (prima 65).
+- **Catena:** autore-master, regolista, custode-canone, autore-documenti.
+- **Questioni aperte:** dicono ancora +6/+4/+2 le schede (`ARC08-01`, `-02`, `-15`, `-18`, `-19`), la mappa L2 (r.983), il Bestiario di Dara, `sim.py` e `test_sim.py` della campale: le porta chi ha le schede. Chi tiene lo stendardo se Yrsa è morta. La tabella dei 50 danni della picchiata usa il vecchio +2 di Dara contro i draghi, e il suo script non è nel repo. Il cavaliere di Fauci tiene −1 di distanza.
+### MS-0620 · 2026-12-25 · Dara: Nemico Prescelto del ranger 8°, orchi +4 e giganti +2
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** arc08 pregen dara ranger nemico-prescelto orchi giganti draghi goblinoidi duelli simulati canone
+- **Origine:** Jfs, card del 25/12: «+4, come da regole». La scheda dava +6/+4/+2 e le righe 883 e 889 di `ARC08-01` si contraddicevano sulla fonte.
+- **Testo:** Dara ha due nemici prescelti, orchi +4 e giganti +2, a colpire e ai danni; niente draghi. Ricalcolati guida, regolamento, handout, libretto, segreti dell'orda, assedio (parti 1 e 2), mappe L2 e L3, Bestiario e conto delle abilità; rifatti i duelli simulati con Dara.
+- **Decisioni:** i goblinoidi non sono orchi: contro di loro resta il solo +1 dei nani. Contro Fauci a CA 40 colpisce solo col 20 naturale.
+- **Misura:** Dara da sola dalla torre, Gorthak fugge 95 volte su cento in 3,8 round (prima 86 in 3,0); Borin con Dara a terra 81 (prima 65).
+- **Questioni aperte:** `ERRATA-ARC08-35-Verification` riporta ancora +6, come registro di una verifica passata.
+
+### MS-0621 · 2026-12-25 · Battaglia campale ARC-08: punti della lettura al volo, morte degli eroi (Yrsa compresa) e misure rifatte
+
+- **Data:** 2026-12-25
+- **PR:** #1115
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc-08 battaglia campale libretto booklet-dm morti diamante macigni lettura-al-volo pregen capitano yrsa dara sorvolo misure difficolta
+- **Origine:** Jfs, 24/12: tutto comprensibile al volo per giocatori e DM; il duello col generale per i pregen dev'essere difficile e può scapparci un morto. Scelte del DM del 25/12 su morte degli eroi, Yrsa e Dara.
+- **Testo:** in `ARC08-18` la prima pagina dice dove sono i nemici e come va a finire, e chiarisce breccia, Guardia, balestrieri, capitano del modo C, morale delle urgenze, chi guida il Cancello, ordine delle battaglie, numero da battere, Mura senza Harbek, serata del pendio, Dara nel duello e durata del duello. In `ARC08-19` i macigni hanno un tiro solo dalla fonte (d20+9), Gorthak in ritardo conta come riga «perso», troll e carta di Grimjaw sono chiariti per il DM, e il §12 «Se un eroe muore» è la regola, con il motivo scritto solo per il DM.
+- **Decisioni:** del DM, 25/12: un eroe pregen morto torna in vita solo ad assedio finito (i diamanti di Harbek e Dana si usano dopo la battaglia) e il giocatore continua col capitano; Yrsa può morire come gli altri eroi, e la card del 25/11 «Yrsa non scende sotto −9» è superata, nel testo del booklet resta come storico; il Nemico Prescelto di Dara contro gli orchi vale +4, quindi il bonus in assedio è +24. Del coordinatore, reversibili: i settori restano (Nala guida la Torre Est) e il bastione G1 è solo dove si trova all'alba; il capitano non riceve un terzo reparto. Nessuna regola nuova.
+- **Misura:** `morti.py`, 20.000 prove, seme 1372: almeno un eroe morto in 17-36 assedi su cento secondo le coppie, due o più in 2-9; un duello a testa 21-89 (`morti_coppie.py`, tutte le 36 coppie 10-98). Prima, con Yrsa salva, 2-32. I file delle misure arrivati con la #1107 erano di prima della scelta del DM «il sorvolo colpisce un solo reparto di balestrieri» e sono rigenerati. Sulle regole adottate (urgenze, schema C2, politica «stato», 3 semi × 4.000), senza brecce nei giorni 1-2, bene/a caso: da 69,7/19,2 (sorvolo su tutti) a 84,8/29,8. Il gioco buono sta al bordo alto della fascia 60-85; il gioco a caso resta sotto la soglia 40, come prima. 96 test del simulatore verdi. INFERRED aperti 130, baseline da 129 a 130.
+- **Questioni aperte:** la leva della difficoltà, da decidere col DM: con l'orda Terrificante (ferocia 3) 69,8/12,6, misurata e non applicata; il livello perso con *rianimare morti*: `ARC08-DEF-2` dice «se il DM vuole», `ARC08-19` segue l'SRD, e la card del 25/12 decide solo quando l'eroe torna (domanda al DM); la conferma che il capitano resta senza terzo reparto; il richiamo anticipato del comandante resta nel foglio del DM in attesa della scelta; la scheda di Dana non elenca *rianimare morti*; l'esito dell'assedio non è simulato con la morte; manca la prova al tavolo.
+- **Rimandi:** nodi R-367 e R-368; PR #1107 e #1115; `plans/esperimenti/battaglia-campale-2026-12-24/` (`morti.py`, `morti_coppie.py`, `misure.txt`, README).
+
+### MS-0622 · 2026-12-25 · R-377: la legenda delle mappe ha un controllo
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-377
+- **Temi:** mappe legenda qualita_mappe verifica_mappe direttive arc08
+- **Origine:** definizione del coordinatore del 25/12 (non di Jfs).
+- **Testo:** `qualita_mappe.py` aggiunge `legenda/senza-voce`, `legenda/voce-orfana`, `direttive/senza-pedina` e allarga `direttive/fuori-griglia` a tutte le direttive lette dal renderer e ai testi di `@mark` e `@zone`. Le mappe che fallivano stanno in `docs/audit/legenda-mappe-noti.json`, con un'impronta di griglia, direttive e LEGENDA: se cambiano, tornano a bloccare.
+- **Decisioni:** elenco per impronta invece di correggere le tre mappe, come chiesto dal coordinatore; il controllo sta sui dati del renderer e non sui pixel dell'SVG.
+- **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
+- **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
+
+### MS-0624 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
 
 - **Data:** 2026-12-25
 - **PR:** —
@@ -7683,4 +7749,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva.
 - **Misura:** 99 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita.
 - **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.
-

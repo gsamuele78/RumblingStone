@@ -188,7 +188,7 @@ giro.
 | Trappole | 2d6, +2 danni, 4d6 ×3, −2 CA in quattro file | una trappola **annulla una tacca del Giorno 1 o del Giorno 2**, nel settore che i giocatori vogliono |
 | Morale | scala ±5 (`ARC08-02`), ±4 (variante 2d6), −6 (`Mappe` L3) | scala ±5, sui dadi al massimo ±2 (libretto §6) |
 | Morale all'alba del Giorno 1 | +1 (libretto fino al 2026-12-24), il numero lasciato dalla Sessione 1 (`ARC08-DEF-2` §0-bis) | quello lasciato dalla Sessione 1; **+1** se non è stata giocata `[INFERRED — All'assedio si parte dal morale lasciato dalla Sessione 1, e da +1 solo se non è stata giocata?; base: ARC08-DEF-2 §0, «se la scheda manca», e §0-bis, «Il morale della rocca»]` |
-| Quando vale il morale perso | nessuna fonte lo dice | dal conto in poi: i dadi del round usano per tutti il morale dell'inizio (libretto §2) `[INFERRED — Il morale perso in un round vale dal conto in poi, per tutti i settori?; base: libretto §10, «si tira tutti insieme»]` |
+| Quando vale il morale perso | nessuna fonte lo dice | dal conto in poi: i dadi del round usano per tutti il morale dell'inizio (libretto §2). C'è un'eccezione sola. Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri. Così fa anche il simulatore (`urgenze.py`) `[INFERRED — Il morale perso in un round vale dal conto in poi, per tutti i settori?; base: libretto §10, «si tira tutti insieme»]` |
 | Olio bollente | non c'è in nessun file | non c'è nemmeno qui |
 
 Le strutture (mura 1.800 pf in `ARC08-02` contro 240 in `Mappe` L2) restano
@@ -228,10 +228,10 @@ dell'orda sono al §1.
 
 | Giorno | Carta | Effetto |
 |---|---|---|
-| 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (con il +1 del primo giorno e il morale; le merlature delle Mura non contano), e usa la tabella del rosso |
+| 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (la DU ha il morale e, il primo giorno, il +1 delle mura intatte; le merlature delle Mura non contano). Il 9 è già tutto: +8 il masso, +1 il morale dei giganti (`ARC08-DEF-2`, Scena 2). I giocatori non tirano il bianco; si usa la colonna del rosso: i PFU li perde il reparto colpito |
 | 1-2 | **Gorthak al cancello** | comandante: il Cancello può **Sfidare**. Finché c'è, il fronte del Cancello sale di uno |
 | 1-2 | **La palla di fuoco** | 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 contro 16, se riesce dimezza |
-| 2 | **La breccia del cancello** | non occupa un round: dall'inizio del giorno il fronte del Cancello sale di uno. Con Gorthak sale di due |
+| 2 | **La breccia del cancello** | non occupa un round: dall'inizio del giorno il fronte del Cancello è 4, e 5 finché c'è Gorthak |
 | 2-3 | **Grimjaw e la guardia nera** | comandante: si può **Sfidare**. Finché c'è, i reparti dell'orda nel suo settore hanno **+1** ad AU e DU (§5) |
 | 3 | **Il soffio** | round 2: ogni reparto sulle Mura perde 1d4 PFU (§5, il drago) |
 | 3 | **La ritirata** | non occupa un round: il terzo giorno ha quattro round, poi tutti verso il Cuore della Montagna |
@@ -260,7 +260,7 @@ mattino +21/+16/+11, 2d6+10 l'una), e la sua entrata nella Scena 2. Quelli di Fa
 recenti, scelti dal DM il 2026-12-23.
 
 Nessuno di loro è un reparto: non ha AU, DU e PFU e non occupa un posto sul
-fronte. Contro un comandante c'è il gesto **Sfidare**
+fronte. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Combattere e baliste non lo colpiscono (§12). Così si gioca stasera, finché il DM non risponde alla domanda
 `[INFERRED — Un comandante si può colpire anche coi rossi dei reparti e col gesto Combattere, e con che DU?; base: libretto §5, che dà solo Sfidare; ARC08-DEF-2 non dà a nessuno di loro AU, DU e PFU]`.
 
 ### Grimjaw
@@ -272,7 +272,7 @@ fronte. Contro un comandante c'è il gesto **Sfidare**
 | **Un attacco suo ai reparti** | nessuno `[INFERRED — Nel round di battaglia Grimjaw toglie PFU di persona, oltre al +1 che dà ai suoi?; base: ARC08-DEF-2, Scena 4, che gli dà solo il +1]` |
 | **Nel duello** | CA 27, 122 pf; *spada bastarda* +24/+19/+14 (1d10+10, 17-20). Dal round di combattimento 2, in Furia: +28 pf, +26/+21/+16 (1d10+12). Presenza: Volontà CD 19, o −2 a colpire entro 9 m |
 | **Sotto 61 pf** | ripiega dietro la guardia: **+2** al morale della rocca, la carta esce per quel giorno |
-| **Sotto 30 pf, o se cade Fauci** | si ritira del tutto; il Giorno 3 vedi la domanda aperta in `ARC08-DEF-2`, Scena 4 |
+| **Sotto 30 pf, o se cade Fauci** | si ritira del tutto e torna al campo. Se succede nel duello, il **+2** è quello del ripiego e non si conta due volte. Il Giorno 3, se giocate la carta, torna nel settore da cui è fuggito, coi pf che la notte gli ha lasciato. È la regola provvisoria di `ARC08-DEF-2`, Scena 4: usatela stasera, la conferma del DM manca ancora |
 | **A 0 pf o meno** | abbattuto: **+2** al morale della rocca, al posto di quello della fuga. La carta esce dall'assedio. Il −3 dell'orda si segna sulla scheda della serata e non tocca i dadi del libretto |
 | **Se nessuno lo sfida** | Giorno 2: alla fine del round 2 lo ricaccia il Re, a racconto. La carta esce per quel giorno, **senza** il +2, e il Re prende 4d10+20 danni. Giorno 3: al corno del drago, round 2, la guardia lo porta via, senza il +2 |
 | **Da rivedere** | il duello del Giorno 3 resta com'è scritto qui e in `ARC08-DEF-2`, Scena 6, fino alla prova del 6 gennaio. Poi si rivede coi resoconti |
@@ -421,12 +421,11 @@ I quattro passi sono quelli del libretto, §2. Qui c'è la vostra parte.
 |---|---|---|
 | **1 · L'orda avanza** | togliete i reparti distrutti; pescate dal mazzo di ogni settore finché il fronte è pieno; giocate la carta del round (§8); annunciate l'urgenza | il box, se c'è; poi, settore per settore, chi è arrivato; poi la carta e il suo effetto; per ultima l'urgenza |
 | **2 · Gli ordini** | aspettate. Date un tempo: due minuti bastano, urgenza compresa | *«Un ordine per reparto, un gesto per l'eroe, chi affronta chi. Quando avete scritto tutti, si tira.»* |
-| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round; e il morale nuovo vale già per questi tiri; poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 22. Bianchi contro 34.»* Un numero per ogni nemico, sempre ad alta voce |
+| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round. Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri. Poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 22. Bianchi contro 34.»* Un numero per ogni nemico, sempre ad alta voce. Si tira un bianco per ogni nemico in piedi: se sono più dei reparti, un reparto ne tira due (libretto §2) |
 | **il duello, se c'è** | si gioca sulla mappa quando tutti hanno tirato (§10) | |
 | **4 · Il conto** | segnate i PFU dei nemici; tacche; morale | quanti PFU restano a ogni nemico, quante tacche ha ogni settore, il morale nuovo e perché è cambiato |
 
-**L'ordine del conto.** PFU, tacche, trappole, brecce, morale. Una schiera che
-ha tolto meno di **2 PFU** prende una tacca, e il gruppo può annullarla subito
+**L'ordine del conto.** PFU, tacche, trappole, brecce, morale. Una schiera che, con l'eroe e la balista, ha tolto meno di **2 PFU** prende una tacca, e il gruppo può annullarla subito
 con una trappola, il primo e il secondo giorno. Un reparto vostro distrutto toglie 1 di morale. Alla terza il settore cede: morale −2, il gruppo sceglie un reparto della riserva, morale +2. Quel reparto
 comincia a combattere il giorno dopo.
 
@@ -479,13 +478,13 @@ giocatori lasciano fare.
 
 ### Giorno 1 (Scene 1 e 2)
 
-Prima del round 1: il box dell'alba, le leve, i gradini 3, 4 e 5 del libretto,
+Prima del round 1: il box dell'alba, le leve, le regole di urgenze, sfida e notte (libretto §12, §5 e §8),
 chi difende cosa. Mura intatte: +1 al bianco per tutti, lo sommano i giocatori.
 
 | Round | Che cosa giocate | Che cosa leggete o dite | Se nessuno interviene |
 |---|---|---|---|
 | **1** | nessuna carta. Valgono le leve del round 1 | il box «il primo urto» | solo i dadi dei settori |
-| **2** | **I giganti**: due macigni per settore, d20 + 9 contro la DU di un reparto (+1 delle mura, più il morale), e la tabella del rosso. Saltano se la ricognizione è stata «pulita» | il box «i giganti» | le perdite dei macigni |
+| **2** | **I giganti**: due macigni per settore, d20 + 9 contro la DU di un reparto (con il morale e, il primo giorno, il +1 delle mura), e la tabella del rosso. I giocatori non tirano il bianco. Saltano se la ricognizione è stata «pulita» | il box «i giganti» | le perdite dei macigni |
 | **3** | **Gorthak al cancello**, e **urgenza 1** (§9) | il box di Gorthak, poi la frase dell'urgenza | al round 4 morale −2, e un reparto del Cancello perde 2d4 PFU |
 | **4** | **La palla di fuoco** sul settore con più reparti in piedi: 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 e con 16 dimezza. Poi **il sorvolo** (§5) | il box «il cielo sopra le torri» | un reparto di balestrieri perde 1d4 PFU |
 | **5** | **urgenza 2** (§9) | la frase dell'urgenza; è l'ultimo round: dopo il conto l'orda si ritira | un reparto della Torre Ovest perde 1d4 PFU |
@@ -656,7 +655,7 @@ La tabella è per voi. Non dite ai giocatori chi mandare né quanto è duro il n
 | **Yrsa** da sola | 81 | 52 | 21 | 82 |
 | **Dara** da sola, dalla torre | 100 | mai | non provato | |
 | **Harbek e Nala** | mai | sempre | mai | sempre |
-| **Harbek e Nala, con Dara** | 100 | 95 | non provato | |
+| **Harbek e Nala, con Dara** | 100 | 98 | non provato | |
 | **Yrsa, poi Borin**, se un giocatore ha Borin | 99 | 19 | 76 | 68 |
 
 Yrsa e Dara insieme contro Gorthak non sono nella tabella, ma Dara da sola lo
@@ -673,13 +672,14 @@ Le prove non contano gli incantesimi di Harbek e Nala, che al tavolo aiutano.
    escono dallo sportello uno a round. Grimjaw sta in cima alla rampa, dietro
    due guardie: prima se ne abbatte una. Le posizioni e le tattiche sono in
    `ARC08-DEF-2`, «Tattiche dei comandanti, round per round». Dara può tirare su
-   Gorthak dalla sua torre: conta come uno dei due eroi e perde il gesto.
-3. **Chi non duella ha qualcosa da fare.** Contro Gorthak muove i due troll,
-   contro Grimjaw le due guardie dietro. Il comandante lo tenete voi.
+   Gorthak dalla sua torre, senza scendere, e perde il gesto. Nell'urgenza conta come uno dei due eroi. Fuori dall'urgenza non può sfidarlo lei: comincia l'eroe del Cancello (libretto §5), e Dara si unisce (`ARC08-DEF-2`, Scena 2).
+3. **Chi non duella ha qualcosa da fare.** Contro Gorthak muove i due troll dell'ariete (numeri in `ARC08-DEF-2`, Appendice A.2),
+   che al round di combattimento 1 reggono il tronco e dal 2 entrano nel duello; contro Grimjaw le due guardie dietro. Il comandante lo tenete voi.
 4. **Si gioca con le regole normali**, per tutti i round di combattimento che
-   servono. Se siete in ritardo, il duello di Gorthak si ferma al quinto round
+   servono. Se siete in ritardo, il duello di Gorthak si ferma dopo il quinto round
    di combattimento: la
-   testa centrale lo richiama, e non è una vittoria.
+   testa centrale lo richiama, senza la fuga e senza il +2 (`ARC08-DEF-2`,
+   «Scalare lo scontro»): vale la riga «perso» qui sotto.
 5. **Al conto** segnate l'esito.
 
 | Esito | Morale | La carta | Che cosa succede dopo |
@@ -766,8 +766,8 @@ così. Si controlla dopo.
 | **un settore ha ceduto** | i suoi reparti sono fuori fino a domani. Il giocatore va a un'urgenza o rinforza un altro settore con Combattere o Comandare. Non lasciatelo fermo nemmeno un round |
 | **hanno ceduto tutti i settori** | la battaglia di oggi è finita: passate alla sera. Domani ogni schiera torna al suo posto coi reparti vivi |
 | **la riserva è finita** | il settore che cede non riceve nessuno, e il +2 non c'è |
-| **un eroe va a 0 pf** | i suoi reparti combattono senza gesto fino a sera. Al giocatore date i nemici di un settore da muovere, o i troll nel duello |
-| **un eroe muore** | torna domani con *rianimare morti* (`ARC08-DEF-2`, Scena 3), o il giocatore prende il capitano (libretto §9) |
+| **un eroe va a 0 pf** | i suoi reparti combattono senza gesto fino a sera. Al giocatore date i nemici di un settore da muovere, o i troll nel duello con Gorthak (§10) |
+| **un eroe muore** | non torna finché dura l'assedio. Il giocatore continua da subito col capitano, nello stesso settore (libretto §9). I dettagli sono qui sotto, in «Se un eroe muore» |
 | **manca un giocatore** | la tabella del §6. Se va via a metà serata, i suoi reparti li muove il vicino, senza gesto |
 | **è tutto troppo facile**: nessuna tacca nei primi due round | orda terrificante dal round 3, e raccontate che sono arrivati i reparti migliori |
 | **è tutto troppo duro**: due settori con due tacche al round 3 | orda normale fino a sera, e raccontate che le file si sono allentate |
@@ -780,6 +780,70 @@ così. Si controlla dopo.
 
 Non toccate mai, nemmeno per rimediare, i dadi già tirati e il numero dei PFU
 di un reparto nanico. I giocatori li hanno sul foglio.
+
+---
+
+### Se un eroe muore
+
+**La regola.** Un eroe morto torna in vita solo ad assedio finito: i diamanti di
+Harbek e di Dana si usano dopo la battaglia. Chi perde l'eroe continua da subito
+col capitano (libretto §9, modo C), nello stesso settore
+`[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`. Il capitano non ha
+gesto e non va alle urgenze (libretto §12): da lì in poi contate un eroe in meno.
+Se chi gioca Harbek vuole usare subito il diamante, ditegli che *rianimare
+morti* deve aspettare la fine dell'assedio: è scritto nel libretto, §5.
+
+**Il perché, solo per voi.** I Rumbling Stones arrivano in una fortezza che ha
+pagato un prezzo. La morte resta nella storia anche se poi l'eroe viene rianimato
+`[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`. Ai giocatori date
+la regola, non questo motivo.
+
+<!-- storico -->
+Fino al 2026-12-25 la tabella qui sopra faceva tornare l'eroe il giorno dopo con *rianimare morti*, e questo blocco proponeva di passare subito a Borin o Ragnhild. La card del DM ha sostituito tutte e due le cose.
+<!-- /storico -->
+
+**Prima che succeda.** Prima che i giocatori scelgano chi va al duello, mostrate
+che cosa fa il generale a chi gli sta davanti. Non dite chi mandare (§10).
+
+**Morente e morto.** Da −1 a −9 pf l'eroe è morente: perde 1 pf a round, e ogni
+round ha una probabilità su dieci di stabilizzarsi da solo. Lo fermano una cura
+o Guarire **CD 15**. A −10 pf o meno è morto `[SRD: Injury and Death]`. Vale
+per tutti, Yrsa compresa. `[CANONE — DM 2026-12-25]`
+
+<!-- storico -->
+Fino al 2026-12-25 Yrsa non scendeva sotto −9 (card del 25/11): restava a terra e il giorno dopo rientrava.
+<!-- /storico -->
+
+**Soccorrere e rianimare.** Chi è accanto al morente lo stabilizza con
+un'azione standard: una cura, o Guarire **CD 15** `[SRD: Heal]`. Non c'è una
+regola a parte per portarlo via. Chi torna con *rianimare morti*, dopo
+l'assedio, perde un livello e ha tanti pf quanti sono i suoi Dadi Vita
+`[SRD: Raise Dead]`.
+
+**Il terzo reparto.** Il capitano non ne riceve uno nuovo: guida quelli che
+restavano all'eroe, al massimo due. `[INFERRED — Confermate che il capitano resta senza terzo reparto?; base: scelta del coordinatore del 2026-12-25, reversibile]`
+
+| Se è morto | Che cosa cambia fino alla fine dell'assedio (`ARC08-DEF-2`) |
+|---|---|
+| **Borin** | nessuno spinge il Re fuori dal cono del soffio (Scena 6) |
+| **Dara** | sul drago tirano solo le baliste, Harbek e Ragnhild (Scena 6) |
+| **Harbek** | la *protezione dall'energia* c'è solo se Dana l'ha messa (Scena 6); il Re va stabilizzato da qualcun altro (`ARC08-10` §5.3) |
+| **Nala** | il drago non perde il round dietro all'illusione (Scena 6); la statua va aperta con un'altra prova (§0-bis) |
+| **Ragnhild** | i 50 danni al drago non arrivano quasi mai (Scena 6) |
+| **Yrsa** | accanto al Re non c'è lo stendardo, che dà +3 ai TS contro la paura (Scena 6) |
+
+**Quanto succede.** Contando i due duelli, almeno un eroe muore sul colpo in
+17-36 assedi su cento, a seconda di chi va; ne muoiono due o più in 2-9 su
+cento. Le coppie provate sono Yrsa con Dara, con Harbek, con Nala o con Borin.
+Il rischio più basso è con Yrsa e Harbek: 4 duelli su cento contro Gorthak e 7
+contro Grimjaw. Harbek e Nala da soli rischiano molto di più: ne muore almeno
+uno in 87 duelli su cento con Gorthak e in 73 con Grimjaw. Se invece Harbek,
+Nala, Dara e Yrsa fanno un duello a testa, almeno un eroe muore in 21-89 assedi
+su cento, secondo le coppie.
+Sono 20.000 prove al computer, con Harbek che cura chi è sotto metà e
+lancia *colpo infuocato*, e Nala che canta al primo turno. Il conto semplifica
+due cose: chi muore contro Gorthak è di nuovo in piedi contro Grimjaw, e ogni
+morente si salva.
 
 ---
 

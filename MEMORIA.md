@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | R-264, Nemico Prescelto di Dara | R-264, scelta di Jfs su card: Dara ha il Nemico Prescelto del ranger 8° (orchi +4, giganti +2, niente draghi); ricalcolati schede, guida, regolamento, segreti… |
+| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12: Yrsa può morire come gli altri eroi e torna ad assedio… | 🟡 le schede dicono ancora +6/+4/+2; resta aperto chi tiene lo stendardo se Yrsa è morta |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-050: la v28 del Drappo (pipeline ibrida FLUX 3), approvata da Jfs, sostituisc… | 🟡 approvata con difetti noti, scritti nel nodo (scala di 4 teste su 9, cavalieri, barba, manica, velo, neo, incarnato, 864×1536); non ancora su main; il nodo r… |
+| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12 su card: corrette le quattro frasi votate delle serate… | ✅ i disegni del lato ovest sono entrati con la #1119 |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le baliste nascoste coi cavi, col re in campo, diventano la scena normale del d… | 🟡 non giocata coi numeri nuovi |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-338: la mappa DM degli argani nel cortile del 372 segue la M7-B approvata (mu… | 🟡 Schizzo provvisorio, solo per il DM: lo sostituisce la mappa nello stile delle altre. Fosse, baliste e gru in posizione diversa dal testo da 3 gruppi a 0; ne… |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | Battaglia campale ARC-08, dopo la lettura al volo: il libretto dice subito dove… | ✅ scelte del DM applicate (25/12), 96 test del simulatore verdi; almeno un eroe morto in 17-36 assedi su cento; a caso si resta sotto la soglia 40; aperti la d… |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-377: il controllo della legenda delle mappe (simboli e ruoli senza voce, voci… | 72 mappe su main: 3 falliscono e stanno in elenco, le altre passano; `verifica_mappe` 0 bloccanti |
 | 2026-12-25 | … | R-373: libretti di prova della campale | In proposta: mappe a parte (8 pagine) con i generatori, scaramucce A e B col loro simulatore, libretti della battaglia media e della scaramuccia corretti dopo… |
 | 2026-12-24 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Italiano delle serate 1 e 2 (frasi tradotte dall'inglese; le quattro votate al… | 🟡 la misura automatica del traduttese sui testi è del thread schede |
 | 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-358: la CI confronta le impronte dei sistemi a ogni PR; rigenerata la fotogra… | ✅ `impronte.py --confronta` usciva 1 su `conformita_statblocchi` e `derive_statblocks` (main 457c78bb); la prova incrociata dice che la differenza viene solo d… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-359: il lettore delle schede non prende i numeri da Boost log, Benchmark, cha… | ✅ proposte di `derive_statblocks` 6 → 3; `verifica_scheda`, `conformita_statblocchi` e `validate_bestiario` identici; nessun numero di scheda cambiato. Undici… |
-| 2026-12-24 | PIANO-STANDARD-STAMPA | Drappo di Tarsilia: la tavola della vigilia è ritagliata, l'ultimo quarto era u… | Booklet DM: stesse 86 pagine. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 618 voci, l'ultima MS-0618 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 623 voci, l'ultima MS-0624 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

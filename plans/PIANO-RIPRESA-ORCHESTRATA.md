@@ -2647,6 +2647,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
   Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
 
+- [ ] **R-377** La legenda delle mappe corrisponde al disegno, e un controllo lo pretende
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: definizione del coordinatore del 25/12, per le mappe di ARC-08 · Budget: 20 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
+  - Chiusura: `qualita_mappe.py` segnala simboli e ruoli senza voce, voci senza cella, coordinate fuori griglia e `@ruolo` senza pedina; `verifica_mappe.py` blocca le mappe nuove o modificate; le altre stanno in un elenco.
+  - Misura: `python3 scripts/verifica_mappe.py`; il 25/12, su main 730377bb, 72 mappe: 3 falliscono (una voce senza cella ciascuna), 0 simboli senza voce, 0 coordinate fuori griglia, 0 ruoli senza pedina.
+  - Criteri:
+    - [x] a. i quattro rilievi mordono e tacciono · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py`
+    - [x] b. una mappa in elenco avvisa, e blocca di nuovo se cambia · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py -k noto`
+    - [x] c. il corpus passa con 0 bloccanti · `python3 scripts/verifica_mappe.py`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.

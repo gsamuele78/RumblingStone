@@ -50,8 +50,8 @@
   "uscita": 0
  },
  "validate_modules": {
-  "byte": 665,
-  "sha256": "8857ed1e9151bd2beb05dbe8c77a578111b57b20ba6d33a88947b03e21c9dc32",
+  "byte": 520,
+  "sha256": "480d2ce1c505af1be94836f59671c22c5cf5d77c188a30a3b3c4b7e1dea4978d",
   "uscita": 0
  },
  "validate_standalone": {
