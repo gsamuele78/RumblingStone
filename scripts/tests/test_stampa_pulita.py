@@ -43,3 +43,22 @@ def test_nessuna_scritta_sotto_il_corpo_minimo():
     scala = float(re.search(r'<g transform="scale\(([\d.]+)\)">', svg)[1])
     corpi = [float(x) for x in re.findall(r'<text [^>]*font-size="([\d.]+)"', svg)]
     assert min(corpi) * scala * R.LARGHEZZA_STAMPA_PT / largo >= 7.0
+
+
+def test_fuori_scala_senza_misure_nel_tema_pianta():
+    grid = _griglia("@stampa-pulita", "@fuori-scala")
+    mappa = R.render_svg(grid, "prova.md", tema="pianta", stampa=True, parte="mappa")
+    assert "fuori scala" in mappa and ">metri<" not in mappa
+    assert "quadretto di" not in mappa
+    assert "B2 —" not in R.render_svg(grid, "prova.md", tema="pianta", stampa=True, parte="legenda")
+
+
+def test_nessuna_voce_di_legenda_ne_copre_un_altra():
+    svg = _svg(_griglia("@stampa-pulita"), "legenda")
+    voci = re.findall(r'<text x="([\d.]+)" y="([\d.]+)" font-size="11"', svg)
+    colonne = {}
+    for x, y in voci:
+        colonne.setdefault(x, []).append(float(y))
+    assert len(colonne) >= 2
+    for ys in colonne.values():
+        assert all(b - a >= 11 for a, b in zip(sorted(ys), sorted(ys)[1:]))

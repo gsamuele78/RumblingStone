@@ -163,6 +163,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     gw, gh = nc * CELL, nr * CELL
     scala = grid.get("scale_m") or 1.5
     ann = R.parse_annotations(grid.get("annotations", []) or [])
+    # «@stampa-pulita» su uno schema fuori scala: niente misure, scala o coordinate
+    senza_scala = stampa and bool(ann.get("stampa_pulita")) and bool(ann.get("fuori_scala"))
     ann["scala"] = grid.get("scale_m")
     coni = R._coni(rows, row_nums, nc, ann)     # «@soffio» e «@zone Cono …»
     ann["cartigli_stretti"] = grid.get("cartigli_stretti", ())
@@ -296,7 +298,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             voci_leg += [(chiave, capo(t, mezza - 37, 10.5)) for chiave, t in voci_disegni]
             spazio = larga_c - 24 - (10 if col_v > 1 else 0)
             voci_st = [("mark", str(m["n"]), capo(
-                f"{R.col_label(m['coord'][0])}{m['coord'][1]} — {m['text']}", spazio)) for m in ann["marks"]]
+                ("" if senza_scala else f"{R.col_label(m['coord'][0])}{m['coord'][1]} — ") + m['text'], spazio)) for m in ann["marks"]]
             voci_st += [("zona", "" if R._solo_simbolo(z) else R._lettera_zona(iz, z), capo(R._testi_indicazioni(
                 {"marks": [], "paths": [], "zones": [z]})[0], spazio)) for iz, z in enumerate(ann["zones"])]
             for k in coni:      # il cono non ha lettera: la sua voce porta il colore
@@ -473,6 +475,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     w(f'<text x="{MARGIN}" y="{_n(12 * u) if stampa else 34}" font-size="{_n(corpo)}" font-weight="bold" '
       f'fill="{C["inchiostro"]}"{stretto}>{R._esc(grid["title"])}</text>')
     lato = f"{nc * scala:g} × {nr * scala:g} m · quadretto di {scala:g} m · {nc}×{nr} quadretti"
+    if senza_scala:
+        lato = "Schema fuori scala: le distanze non si contano in quadretti"
     w(_testo(MARGIN, 21 * u if stampa else 54, lato.replace(".", ","), cz if stampa else 12,
              fill=C["sbiadito"], style="italic"))
     w("</g>")
@@ -811,27 +815,28 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     # ---- cornice, coordinate, rosa, scala
     w(f'<rect x="{_n(ox)}" y="{oy}" width="{gw}" height="{gh}" fill="none" stroke="{C["inchiostro"]}" '
       f'stroke-width="2"/>')
-    for c in range(nc):
+    for c in range(0 if senza_scala else nc):
         if stampa:
             w(_testo(ox + c * CELL + CELL / 2, oy - (10.5 if sfalsa and c % 2 else 2.5) * u, R.col_label(c),
                      cz, "middle", C["sbiadito"]))
         else:
             w(_testo(ox + c * CELL + CELL / 2, oy - 7, R.col_label(c), 9, "middle", C["sbiadito"]))
-    for r, rn in enumerate(row_nums):
+    for r, rn in enumerate([] if senza_scala else row_nums):
         if stampa:
             w(_testo(ox - 4, oy + r * CELL + CELL / 2 + 0.36 * cz, f"{rn:02d}", cz, "end", C["sbiadito"]))
         else:
             w(_testo(ox - 7, oy + r * CELL + CELL / 2 + 3, f"{rn:02d}", 9, "end", C["sbiadito"]))
     passo_m = next(v for v in (1.5, 3, 7.5, 15, 30, 75, 150) if v * 5 >= nc * scala / 4 or v == 150)
     seg = passo_m / scala * CELL
-    n_seg = max(2, min(5, int(gw / seg)))
+    n_seg = 0 if senza_scala else max(2, min(5, int(gw / seg)))
     for i in range(n_seg):
         w(f'<rect x="{_n(ox + i * seg)}" y="{y_sb - 6}" width="{_n(seg)}" height="6" '
           f'fill="{C["inchiostro"] if i % 2 == 0 else C["carta"]}" stroke="{C["inchiostro"]}" stroke-width="0.8"/>')
-    for i in range(n_seg + 1):
+    for i in range(0 if senza_scala else n_seg + 1):
         w(_testo(ox + i * seg, y_sb + (cz if stampa else 12), f"{i * passo_m:g}".replace(".", ","),
                  cz if stampa else 9.5, "middle"))
-    w(_testo(ox + n_seg * seg + 14, y_sb, "metri", cz if stampa else 10.5, style="italic"))
+    w(_testo(ox + n_seg * seg + 14, y_sb, "fuori scala" if senza_scala else "metri",
+             cz if stampa else 10.5, style="italic"))
     if stampa:
         cartigli(cz)
         w("</svg>")

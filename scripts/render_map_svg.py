@@ -1776,6 +1776,8 @@ def _testi_indicazioni(ann: dict, unita: "set | None" = None) -> list[str]:
     sigle = _sigle_mappa(ann, unita) if unita else {}
     for m in ann["marks"]:
         pos = f"{col_label(m['coord'][0])}{m['coord'][1]}"
+        # fuori scala la griglia non ha coordinate: «@stampa-pulita» non le cita
+        via = "" if ann.get("stampa_pulita") and ann.get("fuori_scala") else f"{pos} — "
         testo = m["text"]
         if m.get("generale") and "+" in testo:     # «capo + seguito»: sulla mappa c'è un segno solo
             testo += " · il segno è uno solo, per il capo"
@@ -1784,9 +1786,9 @@ def _testi_indicazioni(ann: dict, unita: "set | None" = None) -> list[str]:
             if m.get("capo"):
                 taglia = ann.get("taglie", {}).get(m["coord"])
                 capo = f" — capo nemico{', ' + taglia.capitalize() if taglia else ''}"
-            testi.append(f"{sigle[m['coord']]} · {pos} — {testo}{capo}")
+            testi.append(f"{sigle[m['coord']]} · {via}{testo}{capo}")
         else:
-            testi.append(f"{pos} — {testo}")
+            testi.append(f"{via}{testo}")
     for p in ann["paths"]:
         route = " → ".join(f"{col_label(c[0])}{c[1]}" for c in p["coords"])
         if p["loop"]:
@@ -6605,7 +6607,11 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         ind_w = (leg_destra - leg_ox) / (2 if due_ind else 1)
         alte = []
         for i, t in enumerate(_testi_indicazioni(ann)):
-            righe_ind[i] = _a_capo(t, (ind_w - (36 if due_ind else 24)) / 5.5)
+            largo_extra = 0.0      # una targhetta col nome intero spinge il testo a destra
+            if ann.get("stampa_pulita") and i < len(ann["marks"]):
+                sg = _sigle_mappa(ann, unita_celle).get(ann["marks"][i]["coord"], "")
+                largo_extra = max(0.0, 6.4 * len(sg) + 6 - 16)
+            righe_ind[i] = _a_capo(t, (ind_w - (36 if due_ind else 24) - largo_extra) / 5.5)
             alte.append(15 + 13 * (len(righe_ind[i]) - 1))
         taglio_ind = next((i + 1 for i in range(len(alte)) if 2 * sum(alte[:i + 1]) >= sum(alte)),
                           len(alte)) if due_ind else len(alte)
@@ -7424,9 +7430,10 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 sg = sigle_celle[m["coord"]]
                 w_ = max(16.0, 6.4 * len(sg) + 6)
                 fondo, scritta = ("#4a0d10", "#fdf6e0") if m["coord"] in capi or (ann["fazioni"] and sg == "SE") else ("#f2d16b", "#1a140a")
-                out.append(f'<rect x="{_n(ix + 8 - w_ / 2)}" y="{ey - 11}" width="{_n(w_)}" height="14" '
+                cx_ = ix + (w_ / 2 if stampa and ann.get("stampa_pulita") else 8)
+                out.append(f'<rect x="{_n(cx_ - w_ / 2)}" y="{ey - 11}" width="{_n(w_)}" height="14" '
                            f'rx="4" fill="{fondo}" stroke="#1a140a" stroke-width="1"/>')
-                out.append(f'<text x="{ix + 8}" y="{ey - 0.8}" font-size="9" font-weight="bold" '
+                out.append(f'<text x="{_n(cx_) if stampa and ann.get("stampa_pulita") else cx_}" y="{ey - 0.8}" font-size="9" font-weight="bold" '
                            f'text-anchor="middle" fill="{scritta}">{_esc(sg)}</text>')
             else:
                 out.append(f'<circle cx="{ix + 8}" cy="{ey - 4}" r="7" fill="#1a140a" '
@@ -7434,7 +7441,11 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 out.append(f'<text x="{ix + 8}" y="{ey - 0.6}" font-size="9.5" '
                            f'font-weight="bold" text-anchor="middle" fill="#fff">'
                            f'{_esc(str(m["n"]))}</text>')
-            ey += _righe(testi_ind[n_voce], ix + max(22, 12 + (6.4 * len(sigle_celle.get(m["coord"], "")) + 6) / 2), ey)
+            sg_ = sigle_celle.get(m["coord"], "")
+            rientro = max(22, 12 + (6.4 * len(sg_) + 6) / 2)
+            if stampa and ann.get("stampa_pulita"):
+                rientro = max(22, (6.4 * len(sg_) + 6 if sg_ else 0) + 6)
+            ey += _righe(testi_ind[n_voce], ix + rientro, ey)
             n_voce += 1
         for p in ann["paths"]:
             ix, ey = _colonna(ix, ey)
