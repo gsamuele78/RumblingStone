@@ -7633,3 +7633,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Frana e lupi (`ARC08-DEF-1`, Scena 8):** la frana colpisce chiunque sia in F7-G12, eroi compresi; chi taglia le corde quando l'eroe è già nella striscia colpisce anche lui. I lupi escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava.
 - **Guastatori:** card 24/12 «Solo se l'ovest è vuoto»: in `ARC08-DEF-2` Scena 7 quattro hobgoblin coi rampini al round 4. Correzioni del 25/12: sono altri rispetto ai minatori della Scena 5; i due soldati di D24 e F24 li tengono impegnati fino al round 6; il round si conta dall'inizio della scena; il prezzo (2d4 nani, una volta sola) si paga oltre all'1d4 a round della via vuota. Tutto INFERRED tranne il «solo se l'ovest è vuoto».
 - **Questioni aperte:** nessuna sui balestrieri di Dara: `ARC08-19`, tabella «Se una sera manca un giocatore», riga «Dara», dice che resta suo e che la muove il DM, con ordini, gesto e dadi; i suoi reparti non si scambiano e il punto eroe non lo spende.
+
+### MS-0616 · 2026-12-25 · R-050: il Drappo v28, e le regole per le immagini ambientali
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0019, ADR-0132
+- **Nodo:** R-050
+- **Temi:** drappo tarsilia flux klein pipeline-ibrida ritagli gemini provenienza iptc ambienti
+- **Origine:** Jfs, 25/12 06:55: approva la v28 e chiede di tenere regole e correzioni per le altre immagini ambientali.
+- **Testo:** La v28 è composta da un frame v25 della nostra catena più nove ritagli di volto rigenerati con FLUX 3 Image Klein e ritoccati su CPU. Sostituisce nel ramo il master Gemini, che resta nella storia git. Script e parametri in `plans/esperimenti/r050-drappo-ibrida/`; richieste di Jfs, tecniche riuscite e fallite e lista di controllo in GUIDA-IMMAGINI §8. `provenienza_immagini.py` accetta un marcatore in `PROVENIENZA.txt` quando il manifesto non dà un termine IPTC.
+- **Decisioni:** il confronto con Gemini si fa figura per figura e allo zoom, con Gemini a sinistra. Le regole valgono per tutte le ambientali.
+- **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
+- **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
+
