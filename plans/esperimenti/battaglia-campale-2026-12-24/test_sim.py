@@ -74,8 +74,8 @@ def test_mazzo():
 
 
 def test_bonus_eroi_dara_contro_orchi():
-    cita("18", 616, "Dara **+20** (+26 contro gli orchi")
-    assert sim.bonus_eroe("Dara", "orchi") == 26
+    cita("18", 616, "Dara **+20** (+24 contro gli orchi")
+    assert sim.bonus_eroe("Dara", "orchi") == 24
     assert sim.bonus_eroe("Dara", "hob") == 20
     assert sim.bonus_eroe("Borin", "orchi") == 21
 
@@ -89,7 +89,7 @@ def test_fronti_e_gorthak():
 
 
 def test_breccia_del_cancello_giorni_2_e_3():
-    cita("19", 234, "sale di uno"); cita("D2", 1617, "dall'alba il fronte del Cancello è 4")
+    cita("19", 234, "sale di uno"); cita("D2", 1620, "dall'alba il fronte del Cancello è 4")
     b = battaglia(); b.g = 2
     assert b.fronte(b.sett["Cancello"]) == 4
     b.g = 1
@@ -314,7 +314,7 @@ def test_mina_spenta_di_default_non_cambia_la_battaglia():
 
 def test_mina_pesa_al_giorno_3_sulla_torre_est():
     # ARC08-DEF-2 r.2329-2345: torre non fermata = balista muta, 1d4 PFU ai reparti, una tacca, morale −2
-    cita("D2", 2367, "Se nessuno scende")
+    cita("D2", 2370, "Se nessuno scende")
     b = sim.Battaglia(politica="niente", seed=7, mina="pesa", p_fermata=0.0)
     b.g = 3
     b.applica_mina()

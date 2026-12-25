@@ -17,6 +17,12 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+### Corretto
+
+- ARC-08: il Nemico Prescelto di Dara Occhiolesto è quello del ranger 8°
+  (orchi +4, giganti +2); i numeri che ne dipendono e i duelli simulati sono
+  ricalcolati.
+
 ### Aggiunto
 - ARC-08: le schede dei sei eroi si stampano a riquadri e tabelle, compresi attacchi, Classe Armatura, talenti, tratti, equipaggiamento e Punto eroe, con la velocità anche in quadretti. Nei master da stampare c'è la direttiva `<!-- tabella: numeri -->` per i riquadri dei numeri.
 - ARC-08: Dara Occhiolesto ha il Nemico Prescelto del ranger di 8° livello: +4 contro gli orchi (era +6), +2 contro i giganti (era +4), niente contro i draghi (era +2). Chi gioca Dara ristampa il suo foglio: contro gli orchi l'arco passa da +27 a +25 e i danni da 1d8+12 a 1d8+10. Schede, assedio e percentuali dei duelli sono ricalcolati.
