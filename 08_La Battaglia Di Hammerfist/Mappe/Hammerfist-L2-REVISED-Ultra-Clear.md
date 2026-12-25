@@ -981,6 +981,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 9 ; K26 ; Orchi sulla riva del fossato
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
 @mark 11 ; S20 ; Yrsa Portastendardo (pregen), dentro il cono ; YR
+@mark 12 ; AD16 ; Ragnhild (pregen), se c'è: accanto a Harbek, fuori dal cono ; RG
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 R14 R1 ; #2c8c3c
 @zone F18-H20 ; Gradini dal camminamento (12 m) al bastione G1 (15 m): 3 m di salita, scala graduale, velocità piena, varco nei merli del bastione
 @zone AG18-AI20 ; Gradini dal camminamento (12 m) al bastione G2 (15 m): 3 m di salita, scala graduale, velocità piena, varco nei merli del bastione
@@ -1068,7 +1069,6 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo Z16-Z16 ; veterani
 @ruolo AA16-AA16 ; veterani
 @ruolo AB16-AB16 ; veterani
-@ruolo AD16-AD16 ; veterani
 @ruolo AE16-AE16 ; veterani
 @ruolo AF16-AF16 ; veterani
 @ruolo X17-X17 ; veterani
