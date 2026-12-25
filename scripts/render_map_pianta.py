@@ -213,7 +213,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     unita_celle = {(c_, rn_) for rn_, cs_ in rows.items() for c_, e_ in enumerate(cs_)
                    if e_ and (simboli.get(e_) or {}).get("mode") == "unit"}
     sigle = R._sigle_mappa(ann, unita_celle)
-    sigle_celle = {} if stampa else sigle
+    # «@stampa-pulita» con le fazioni: i nostri e il nemico col nome si leggono anche in stampa
+    sigle_celle = sigle if not stampa or (ann.get("stampa_pulita") and ann["fazioni"]) else {}
     capi = R._creature(rows, ann, sigle)
     sotto_il_capo = {cella_: rows[coord[1]][coord[0]] for coord, lato_ in capi.items()
                      for cella_ in R._ingombro(coord, lato_) - {coord}}
@@ -259,6 +260,11 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                                                                 and e not in simboli]
     quote_leg = next((v for v in voci if v[0] == "quote"), None)      # la voce delle quote è lunga: a tutta riga
     voci = [v for v in voci if v[0] != "quote"]
+    if stampa and ann.get("stampa_pulita") and ann["fazioni"] and sigle:
+        leg = [e for e in leg if e not in ("🔵", "⚫")]
+        voci = [*voci, ("nostri", "Oro: i nostri")]
+        if any(rows[rn][c] == "⚫" for c, rn in sigle):
+            voci.append(("capo-nemico", "Nero e rosso: il nemico che ha un nome"))
     # le voci che in colonna finirebbero coi puntini vanno sotto, a tutta riga, intere
     car_riga = int((width - 2 * MARGIN - 24) / 5.6)
     lunghe = [] if stampa else [v for v in voci if _corto(v[1], int(car) - 4).endswith("…")]   # in stampa vanno già a capo
@@ -695,9 +701,13 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                 nominato = (c, rn) in sigle
                 grande = grandi.get((c, r)) if (c, r) in grandi else R._media(ann.get("scala"))
                 if grande is not None:          # None: casella già dentro un segno solo
-                    (sopra if nominato else o).append(R._disegno_pedina(
+                    pulita = stampa and bool(ann.get("stampa_pulita")) and ann["fazioni"]
+                    pedina = R._disegno_pedina(
                         e, cx + grande[1], cy + grande[2], nominato, sigle_celle.get((c, rn), ""),
-                        ruoli.get((c, r), ""), grande[0]))
+                        ruoli.get((c, r), ""), grande[0], scuro=pulita and e == "⚫")
+                    if pulita and nominato:      # il nome resta sopra il corpo minimo di stampa
+                        pedina = pedina.replace('font-size="10"', 'font-size="11"')
+                    (sopra if nominato else o).append(pedina)
             elif sp and sp.get("prop"):
                 var = R.VARIANTS.get(sp["prop"], [sp["prop"]])
                 prop = var[(r * 7 + c * 13) % len(var)]
