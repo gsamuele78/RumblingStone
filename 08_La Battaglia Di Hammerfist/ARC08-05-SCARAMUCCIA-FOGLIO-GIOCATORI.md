@@ -192,7 +192,7 @@ Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
 
 - **Combattere**, tutti. L'eroe attacca un cerchio a scelta, anche quello
   dell'altra coppia. Tira il dado rosso, somma il suo numero e guarda la tabella
-  del rosso: **Yrsa +23**, **Dara +22**, **Nala +14**, **Harbek +13**.
+  del rosso: **Yrsa +23**, **Dara +22** (con la grazia del gatto), **Nala +14**, **Harbek +13**.
 - **Comandare**, tutti. I due reparti hanno **+2** ai dadi, rossi e bianchi, per
   questo round. Se comandano in due, è sempre +2.
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti hanno
