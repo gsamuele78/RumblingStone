@@ -432,6 +432,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @composizione BF33-BR34 ; BL36 ; CORTILE INTERNO ; 20 reale Guardie Reali
 ```
 
+**Da sapere sulle posizioni di questa mappa:** la casella di Fauci di Palude (AC71) e quella dei giganti sulla rampa (CS60-CT63) sono suggerite, il testo non le fissa; il tempo di salita dei gradini nelle torrette è una stima.
+
 **Grimjaw e la guardia nera sulle mura (Giorno 2).** Il settore non è una scelta libera: quello che ieri ha preso più tacche; a pari, quello con meno reparti; a pari ancora, la Torre Est, sotto la rampa (ARC08-DEF-2, Scena 4). Le caselle: breccia del Muro Est (CM-CP 59-63, CP61 posizione suggerita), Cancello (camminamento sopra l'androne, BG-BJ 70-72), Torre Ovest (camminamento della cinta a est della torre, AG-AJ 70-73; la torre resta a Dara).
 
 ---
