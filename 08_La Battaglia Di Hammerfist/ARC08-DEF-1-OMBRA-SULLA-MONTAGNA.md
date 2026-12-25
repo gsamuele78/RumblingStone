@@ -2021,7 +2021,7 @@ COLONNE:  A B C D E F G H I J K L
 08 🟩 🟩 🔵 🟩 🟩 🟫 🟩 🟩 🟩 🔵 🟩 🟩
 09 🌲 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🌲
 10 🟩 🟩 🌾 🌾 🟩 🔴 🔴 🟩 🌾 🌾 🟩 🟩
-11 🟩 🔴 🌾 🌾 🟩 ⚫ 🟫 🟩 🌾 🌾 🔴 🟩
+11 🟩 🟩 🔴 🌾 🟩 ⚫ 🟫 🟩 🌾 🔴 🟩 🟩
 12 🌲 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🌲
 LEGENDA · 🔳 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa verso sud · 🪵 pino abbattuto, 7,5 m di tronco, terreno difficile · 💀 fossa a metà, 3 × 1,5 m: un cantiere · 🪨 la frana, legata con le corde: 4d6 su F7-G12, Riflessi CD 15 dimezza · 🌲 pino · 🌾 boscaglia, occultamento 20% · 🔵 gli eroi · 🔴 lupi e hobgoblin · ⚫ il sergente
 @north N
