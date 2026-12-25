@@ -125,7 +125,7 @@ in `Bestiario/mostri/`).
 non SRD · GS 5 · goblin guerriero 5°, Piccolo, LM · Iniz +4 · scurovisione
 18 m · Ascoltare +1, Osservare +3, Nascondersi +9, Muoversi Silenziosamente
 +9, Cavalcare +17 · CA 19, contatto 15, colto alla sprovvista 15 · pf 42
-(5d10+10) · Temp +6, Rifl +5, Vol +1 · *arco corto composito perfetto* +12
+(5d10+10) · Temp +7, Rifl +6, Vol +2 · *arco corto composito perfetto* +12
 (1d4, ×3), entro 9 m +13 (1d4+1); *scimitarra perfetta* +7 (1d4, 18-20) ·
 Tiro in Sella, Combattere in Sella, Tiro Ravvicinato, Tiro Preciso, Arma
 Focalizzata (arco corto) · lingue Comune, Draconico, Goblin.
