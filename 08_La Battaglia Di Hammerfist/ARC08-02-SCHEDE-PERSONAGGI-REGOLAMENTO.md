@@ -711,13 +711,13 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −1 per ogni incremento in più (Vista Lontana); le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
-**Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
+**Abilità:** Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1*, *Mantello Elfico*, cannocchiale.
 **Incantesimi da ranger** (LI 4°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** (a colpire e ai danni).
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+4)**, **Giganti (+2)** (a colpire e ai danni).
 *   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.

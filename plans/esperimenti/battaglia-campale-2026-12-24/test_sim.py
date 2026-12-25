@@ -74,8 +74,8 @@ def test_mazzo():
 
 
 def test_bonus_eroi_dara_contro_orchi():
-    cita("18", 616, "Dara **+20** (+26 contro gli orchi")
-    assert sim.bonus_eroe("Dara", "orchi") == 26
+    cita("18", 616, "Dara **+20** (+24 contro gli orchi")
+    assert sim.bonus_eroe("Dara", "orchi") == 24
     assert sim.bonus_eroe("Dara", "hob") == 20
     assert sim.bonus_eroe("Borin", "orchi") == 21
 
