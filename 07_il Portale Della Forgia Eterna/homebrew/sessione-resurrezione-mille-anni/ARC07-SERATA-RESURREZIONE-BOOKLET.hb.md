@@ -8865,8 +8865,8 @@ Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
 D-F 9-11 (B1 in D10, ancorato alla gru D12), S-U 9-11 (B2 in U10, ancorato
 alla gru U12), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
-resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
-ancora: la pianta con gli argani è
+resta sul lato est, sopra la cisterna. La griglia qui sopra li segna, e la
+stessa pianta disegnata è
 : è del DM.
 
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud si guarda
