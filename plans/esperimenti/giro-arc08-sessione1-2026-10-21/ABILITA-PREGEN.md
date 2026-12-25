@@ -82,6 +82,8 @@ Nala, che nella ricognizione ascolta gli ordini.
 | Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Guarire | 0 | Sag +6 | | +6 |
 | Diplomazia, Intimidire | 0 | Car +3 | | +3 |
 | Artigianato (pietra) | 0 | Int +1 | razziale nanico +2 | +3 |
+| Scalare | 0 | For +3 | armatura −6 | −3 |
+| Equilibrio | 0 | Des +1 | armatura −6 | −5 |
 | Nascondersi, Muoversi Silenziosamente | 0 | Des +1 | armatura −6 | −5 |
 
 Lo statblocco dà Ascoltare e Osservare **+5**; con Sag 22 e nessun grado il
@@ -119,6 +121,9 @@ della Terra).
 | Conoscenze (locali) | 5 | Int +2 | | +7 |
 | Acrobazia | 5 | Des +4 | | +9 |
 | Intimidire | 0 | Car +4 | Persuasivo +2, sinergia di Raggirare +2 | +8 |
+| Falsificare | 0 | Int +2 | | +2 |
+| Scalare | 0 | For +2 | | +2 |
+| Equilibrio | 0 | Des +4 | | +4 |
 | Sapere bardico | | Int +2 | livello di bardo +8 | +10 |
 
 Gradi spesi: 128. Osservare non è un'abilità di classe del bardo: i 15 gradi

@@ -130,11 +130,16 @@ def _colonne(intestazione: list[str], valori: list[str]) -> list[tuple[str, str]
             if titolo in COLONNE and (m := re.match(r"\+?(\d+)", cella))]
 
 
-def _arma(nome: str, intestazione: list[str], valori: list[str]) -> list[tuple[str, str]]:
-    """Le coppie di una riga della tabella «Attacchi»: solo le colonne Tiro e Danni."""
+def _arma(nome: str, intestazione: list[str], valori: list[str],
+          sotto_distanza: bool = False) -> list[tuple[str, str]]:
+    """Le coppie di una riga della tabella «Attacchi»: solo le colonne Tiro e Danni.
+
+    Una tabella sotto il titolo «A distanza» è a distanza, anche se il nome
+    dell'arma non la dice (le righe Tiro Rapido o Tiro Multiplo dell'arco)."""
     celle = dict(zip(intestazione, valori))
     distanza = PREGEN[nome][2]
-    arma = "distanza" if distanza and distanza in celle["Arma"] else "mischia"
+    a_distanza = sotto_distanza or bool(distanza and distanza in celle["Arma"])
+    arma = "distanza" if a_distanza else "mischia"
     out = []
     for campo, titolo, rx in (("attacco", "Tiro", r"\+\d+(?:/\+\d+)*"), ("danni", "Danni", r"\d+d\d+(?:[+-]\d+)?")):
         if m := re.match(rx, celle.get(titolo, "").replace("−", "-").replace(" ", "")):
@@ -147,21 +152,25 @@ def dichiarati(nome: str, righe: list[tuple[int, str]]) -> list[tuple[int, str, 
     out: list[tuple[int, str, str]] = []
     intestazione: list[str] = []  # della tabella aperta, se è dei numeri o degli attacchi
     armi: set[str] = set()  # i campi già letti in questa tabella: conta la prima arma
+    sotto_distanza = False  # l'ultimo titolo della scheda dice «A distanza»
     for i, (n, riga) in enumerate(righe):
+        if riga.startswith("#"):
+            sotto_distanza = "distanza" in riga.lower()
         if not riga.startswith("|"):
             intestazione = []
         elif intestazione:
             if riga.startswith("|-"):
                 pass
             elif "Arma" in intestazione:
-                nuove = [(c, v) for c, v in _arma(nome, intestazione, _celle(riga)) if c not in armi]
+                nuove = [(c, v) for c, v in _arma(nome, intestazione, _celle(riga), sotto_distanza)
+                         if c not in armi]
                 armi.update(c for c, _ in nuove)
                 out += [(n, c, v) for c, v in nuove]
             else:
                 out += [(n, c, v) for c, v in _colonne(intestazione, _celle(riga))]
         elif i + 1 < len(righe) and righe[i + 1][1].startswith("|-"):
             celle = _celle(riga)
-            if {"PF", "Tempra"} & set(celle) or {"Arma", "Tiro", "Danni"} <= set(celle):
+            if {"PF", "Tempra", "Velocità"} & set(celle) or {"Arma", "Tiro", "Danni"} <= set(celle):
                 intestazione, armi = celle, set()
         out += [(n, c, v) for c, v in numeri(nome, riga)]
     return out

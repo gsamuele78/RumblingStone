@@ -34,7 +34,7 @@ DIVERGENZE = [
     ("ARC08-15", "| **+14** | **+5** | **+17** |",
      "| **+14** | **+5** | **+16** |", "Harbek: Volontà 16"),
     ("ARC08-15", "| **142** | **26** |", "| **141** | **26** |", "Borin: pf 141"),
-    ("ARC08-15", "| **102** | **20** | **14** | **16** |", "| **102** | **19** | **14** | **16** |", "Dara: CA 19"),
+    ("ARC08-15", "| **20** | **14** | **16** | **102** |", "| **19** | **14** | **16** | **102** |", "Dara: CA 19"),
     ("ARC08-15", "| **84** | **18** | **14** |", "| **84** | **18** | **13** |", "Ragnhild: contatto 13"),
     ("ARC08-15", "| **15** | **+4** | **6 m · 4 q.** |", "| **14** | **+4** | **6 m · 4 q.** |", "Nala: sprovvista 14"),
     ("ARC08-15", "**9 m · 6 q.**", "**6 m · 4 q.**", "Yrsa: velocità 6"),
@@ -91,6 +91,22 @@ class TestCopiePregen(unittest.TestCase):
         self.assertEqual(v.dichiarati("Dara", righe), [
             (3, "attacco (distanza)", "+20/+15/+10"), (3, "danni (distanza)", "1d8+6"),
             (4, "attacco (mischia)", "+17/+12/+7"), (4, "danni (mischia)", "1d6+5")])
+
+    def test_il_titolo_a_distanza_dice_la_tabella_a_distanza(self):
+        """Le tabelle «Mischia» e «A distanza» di una scheda si leggono per il loro titolo."""
+        righe = list(enumerate([
+            "##### Mischia",
+            "| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi | Note |",
+            "|---|---|---|---|---|---|",
+            "| *Stocco Affilato +1* | +14/+9 | 1d6+3 | 15-20/×2 | +15/+10 | — |",
+            "##### A distanza",
+            "| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi | Note |",
+            "|---|---|---|---|---|---|",
+            "| *Pugnali da Lancio +1* (8) | +14 | 1d4+3 | 19-20/×2 | +15 | Azione standard |",
+        ], 1))
+        self.assertEqual(v.dichiarati("Nala", righe), [
+            (4, "attacco (mischia)", "+14/+9"), (4, "danni (mischia)", "1d6+3"),
+            (8, "attacco (distanza)", "+14"), (8, "danni (distanza)", "1d4+3")])
 
     def test_le_note_sotto_le_tabelle_non_sono_la_scheda(self):
         self.assertEqual(v.numeri("Yrsa", "- **Attacco**: in mischia con *Ascia +3*, critico ×3. Attacco base +12."), [])

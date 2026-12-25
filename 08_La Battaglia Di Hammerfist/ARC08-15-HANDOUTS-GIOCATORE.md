@@ -57,25 +57,90 @@
 > vive per la battaglia. Grida "Seguitemi!" e gettati per primo nella
 > mischia. Il tuo compito è tenere la linea e proteggere il Re.*
 
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Taglia | Media |
+| Iniziativa | **+1** |
+| Sensi | Scurovisione 18 m; Ascoltare **+2**, Osservare **+2** |
+
+#### Difesa
+
 <!-- colonne: 1 1 1.2 1.2 1 1 -->
 <!-- tabella: numeri -->
 | PF | CA | CA di contatto | CA alla sprovvista | Iniziativa | Velocità |
 |---|---|---|---|---|---|
 | **142** | **26** | **13** | **26** | **+1** | **6 m · 4 q.** |
 
-*q. = quadretti: uno vale 1,5 m.*
-
-<!-- colonne: 1 1 1 1 -->
+<!-- colonne: 1 1 1 -->
 <!-- tabella: numeri -->
-| Tempra | Riflessi | Volontà | Lotta |
-|---|---|---|---|
-| **+15** | **+5** | **+8** | **+18** |
+| Tempra | Riflessi | Volontà |
+|---|---|---|
+| **+15** | **+5** | **+8** |
+
+<!-- tabella: intera -->
+<!-- colonne: 3 1 -->
+| Voce della CA | Bonus |
+|---|---|
+| Base | 10 |
+| *Armatura Completa +2* | +10 |
+| *Scudo Pesante Runico +1* | +3 |
+| Destrezza | +1 |
+| Schivare | +1 |
+| Schivare (Difensore Nanico) | +1 |
+| **Totale** | **26** |
+
+La sprovvista è 26 per la Schivare Prodigiosa (Campione Nanico 2°, il Difensore Nanico dell'SRD): tieni il bonus di Destrezza e la schivare anche colto alla sprovvista.
+
+<!-- tabella: intera -->
+<!-- colonne: 2.4 3 -->
+| Difesa | Cosa dà |
+|---|---|
+| Contro veleno | +2 ai tiri salvezza |
+| Contro incantesimi e capacità magiche | +2 ai tiri salvezza |
+| Stabilità | +4 contro spinte e sbilanciamento |
+| Contro i giganti | +4 alla CA (schivare) |
+| Contro orchi e goblinoidi | +1 a colpire sui tiri d'arma (vedi Attacco); non nel gesto Combattere |
+
+#### Attacco
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Velocità | In quadretti (1,5 m) |
+|---|---|
+| **6 m** | **4** |
+
+##### Mischia
+
+<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già col +1) | Note |
+|---|---|---|---|---|---|
+| *Martello da Guerra degli Avi +2* | +21/+16/+11 | 1d8+9 | ×3 | +22/+17/+12 | Attacco Poderoso: vedi carta |
+| Martello, gesto Combattere | +21 | — | — | — | vedi Battaglia campale |
+
+La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
+
+##### A distanza
+
+Borin non usa armi a distanza.
+
+##### Attacchi speciali
+
+Attacco Poderoso, Colpo Devastante, Postura Difensiva e Presenza Comandante sono nella sua carta dei poteri, con i numeri già calcolati.
+
+#### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
 <!-- tabella: numeri -->
 | Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
 |---|---|---|---|---|---|
 | **20** (+5) | **13** (+1) | **20** (+5) | **10** (+0) | **10** (+0) | **12** (+1) |
+
+<!-- colonne: 1 -->
+<!-- tabella: numeri -->
+| Lotta |
+|---|
+| **+18** |
 
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
@@ -86,79 +151,27 @@
 | Osservare | +2 | Nascondersi | −5 |
 | Percepire Intenzioni | +2 | Muoversi Silenziosamente | −5 |
 
-#### Attacchi
-
-<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
-| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
-|---|---|---|---|---|---|
-| *Martello da Guerra degli Avi +2* | +21/+16/+11 | 1d8+9 | ×3 | +22/+17/+12 | Attacco Poderoso: vedi carta |
-| Martello, gesto Combattere | +21 | — | — | — | vedi Battaglia campale |
-
-La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
-
-#### Classe Armatura
-
-<!-- tabella: intera -->
-<!-- colonne: 3 1 -->
-| Voce | Bonus |
+<!-- colonne: 1.6 4 -->
+| Talento | Cosa fa |
 |---|---|
-| Base | 10 |
-| *Armatura Completa +2* | +10 |
-| *Scudo Pesante Runico +1* | +3 |
-| Destrezza | +1 |
-| Schivare | +1 |
-| Schivare (Difensore Nanico) | +1 |
-| **Totale** | **26** |
-
-Contatto (13) e sprovvista (26) sono nel riquadro dei numeri. La sprovvista è 26 per la Schivare Prodigiosa (Campione Nanico 2°, il Difensore Nanico dell'SRD): tieni il bonus di Destrezza e la schivare anche colto alla sprovvista.
-
-#### Lingue
+| Attacco Poderoso | −1 a colpire per +1 ai danni in mischia con un'arma a una mano (+2 con due mani), fino al tuo attacco base. Già nella carta |
+| Incalzare | un attacco in più in mischia, contro un altro nemico a portata, quando abbatti il primo |
+| Arma Focalizzata (martello da guerra) | +1 a colpire con quell'arma. Già nel tiro |
+| Arma Specializzata (martello da guerra) | +2 ai danni con quell'arma (richiede Arma Focalizzata). Già nei danni |
+| Robustezza | +3 punti ferita. Già nei PF |
+| Schivare | +1 alla CA di schivare contro un avversario. Già nella CA |
+| Volontà di Ferro | +2 ai TS sulla Volontà. Già nei TS |
+| Resistenza Fisica | +4 a prove e TS contro stanchezza da marcia o corsa, caldo, freddo, fame, sete, apnea; dormi in armatura media senza affaticarti |
+| Spezzare Migliorato | spezzi un'arma senza subire attacco di opportunità, con +4 alla prova |
+| Riflessi in Combattimento | attacchi di opportunità extra in un round, pari al bonus di Destrezza |
+| Incalzare Potenziato | attacchi di Incalzare senza un limite per round |
 
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
 | Lingue | Comune, Nanico |
 
-#### Battaglia campale
-
-Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Combattere | **+21** |
-| Settore | Il Cancello |
-| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (se nessuno ti gioca li guida Yrsa, e tu combatti sulla mappa senza reparti) |
-| Nemici il Giorno 1 | fino a 3 reparti |
-
-#### Talenti
-
-<!-- colonne: 1.6 3 1.6 -->
-| Talento | Cosa fa | Già nei numeri? |
-|---|---|---|
-| Attacco Poderoso | −1 a colpire per +1 ai danni in mischia con un'arma a una mano (+2 con due mani), fino al tuo attacco base | sì, nella carta (valori dell'Attacco Poderoso) |
-| Incalzare | un attacco in più in mischia, contro un altro nemico a portata, quando abbatti il primo | non è un numero |
-| Arma Focalizzata (martello da guerra) | +1 a colpire con quell'arma | sì, nel tiro |
-| Arma Specializzata (martello da guerra) | +2 ai danni con quell'arma (richiede Arma Focalizzata) | sì, nei danni |
-| Robustezza | +3 punti ferita | sì, nei PF |
-| Schivare | +1 alla CA di schivare contro un avversario | sì, nella CA |
-| Volontà di Ferro | +2 ai TS sulla Volontà | sì, nei TS |
-| Resistenza Fisica | +4 a prove e TS contro stanchezza da marcia o corsa, caldo, freddo, fame, sete, apnea; dormi in armatura media senza affaticarti | non è un numero della scheda |
-| Spezzare Migliorato | spezzi un’arma senza subire attacco di opportunità, con +4 alla prova | non è un numero |
-| Riflessi in Combattimento | attacchi di opportunità extra in un round, pari al bonus di Destrezza | non è un numero |
-| Incalzare Potenziato | attacchi di Incalzare senza un limite per round | non è un numero |
-
-#### Tratti nanici
-
-<!-- colonne: 1.8 2.2 2.1 1.6 -->
-| Tratto | Cosa dà | Quando | Già contato? |
-|---|---|---|---|
-| Scurovisione | 18 m | sempre | non è un numero |
-| TS contro veleno | +2 | sempre | — |
-| TS contro incantesimi e capacità magiche | +2 | sempre | — |
-| Contro orchi e goblinoidi | +1 a colpire (vedi Attacchi) | sui tiri d'arma; non nel Combattere | sì, colonna Attacchi |
-| Contro giganti | +4 alla CA (schivare) | solo contro i giganti | non è un numero |
-| Stabilità | +4 contro spinte e sbilanciamento | sempre | non compare nella scheda |
+Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, Lotta a BMC.
 
 #### Equipaggiamento
 
@@ -167,8 +180,12 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 |---|---|---|
 | *Armatura Completa Nanica +2* | vedi CA | 1 |
 | *Scudo Pesante Runico +1* | vedi CA | 1 |
-| *Martello da Guerra degli Avi +2* | vedi Attacchi | 1 |
+| *Martello da Guerra degli Avi +2* | vedi Attacco | 1 |
 | *Pozione di Cura Ferite Gravi* | 3d8+5 | 3 |
+
+#### Capacità speciali
+
+Le capacità di Borin sono nella sua carta dei poteri: Attacco Poderoso, Colpo Devastante, Postura Difensiva (con i numeri già nella Postura) e Presenza Comandante. I tratti nanici sono in Difesa.
 
 #### Punto eroe
 
@@ -185,64 +202,63 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ripeti il tiro). Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
+
+<!-- nuova-pagina -->
+
+#### Battaglia campale · Borin
+
+*Questo foglio si stacca. DU è la difesa di un reparto nemico, PFU i suoi punti ferita; la colonna del rosso è nella tabella unica del libretto. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | Il Cancello |
+| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno. Se nessuno ti gioca li guida Yrsa, e tu combatti sulla mappa senza reparti |
+| Nemici il Giorno 1 | fino a 3 reparti |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+21**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| ***Postura Difensiva*** | il suo Combattere vale **+22** nel round di battaglia in cui la usi |
+| **Presenza Comandante** | è già dentro il gesto Comandare |
+| **Punto eroe** | sul gesto Combattere: **+8** al d20 prima di tirare, **+4** dopo, oppure ripeti il tiro. Al massimo uno per round. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
 ### HANDOUT 2 — DARA OCCHIOLESTO, *Morte dai Picchi*
+
 *Nana Ranger 8° / Esploratrice dei Picchi 4° — GS 12*
+
 > *Sei la migliore esploratrice di Hammerfist: non ti sfugge niente.
 > Colpisci dall’ombra e da lontano, e abbatti per primi quelli che contano.*
 
-<!-- colonne: 1 1 1.2 1.2 1 1 -->
-<!-- tabella: numeri -->
-| PF | CA | CA di contatto | CA alla sprovvista | Iniziativa | Velocità |
-|---|---|---|---|---|---|
-| **102** | **20** | **14** | **16** | **+4** | **6 m · 4 q.** |
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Taglia | Media |
+| Iniziativa | **+4** |
+| Sensi | Scurovisione 18 m; Ascoltare **+18**, Osservare **+18** (**+22** contro gli orchi) |
 
-*q. = quadretti: uno vale 1,5 m.*
+#### Difesa
 
 <!-- colonne: 1 1 1 1 -->
 <!-- tabella: numeri -->
-| Tempra | Riflessi | Volontà | Lotta |
+| CA | CA di contatto | CA alla sprovvista | PF |
 |---|---|---|---|
-| **+14** | **+11** | **+5** | **+15** |
+| **20** | **14** | **16** | **102** |
 
-<!-- colonne: 1 1 1.3 1.3 1 1 -->
-<!-- tabella: numeri -->
-| Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
-|---|---|---|---|---|---|
-| **16** (+3) | **18** (+4) | **18** (+4) | **12** (+1) | **14** (+2) | **10** (+0) |
-
-<!-- colonne: 2.2 1 2.2 1 -->
-| Abilità | Tiro | Abilità | Tiro |
-|---|---|---|---|
-| Osservare (+22 contro gli orchi) | **+18** | Scalare | **+18** |
-| Ascoltare (+22 contro gli orchi) | **+18** | Conoscenze (natura) | **+18** |
-| Nascondersi (con il *mantello elfico*) | **+24** | Percepire Intenzioni | +2 |
-| Muoversi Silenziosamente | **+19** | Diplomazia | +0 |
-| Sopravvivenza (+17 base; +19 all'aperto con la sinergia di Conoscenze (natura) +2; +23 sulle tracce degli orchi all'aperto, +4 del Nemico Prescelto) | **+17** | Intimidire | +0 |
-
-#### Attacchi
-
-<!-- colonne: 2 1.2 1 0.8 1.6 1.6 2 -->
-| Arma | Tiro | Danni | Critico | Contro orchi (+1 e Nemico Prescelto) | Contro goblinoidi (+1) | Note |
-|---|---|---|---|---|---|---|
-| *Arco Lungo Composito +3* | +20/+15/+10 | 1d8+6 | ×3 | +25/+20/+15, 1d8+10 | +21/+16/+11, 1d8+6 | Incremento di gittata 49,5 m, −1 per ogni incremento in più. Le *frecce +2* non si sommano: vale il +3 dell'arco |
-| Arco entro 9 m | +21/+16/+11 | 1d8+7 | ×3 | +26/+21/+16, 1d8+11 | +22/+17/+12, 1d8+7 | — |
-| Arco, gesto Combattere | +20 | — | — | +24 | +20 | contro un reparto d'orchi |
-| *Ascia da Mano +2*, una sola | +17/+12/+7 | 1d6+5 | ×3 | +22/+17/+12, 1d6+9 | +18/+13/+8, 1d6+5 | Con l'altra mano libera |
-| Due asce, principale | +13/+8/+3 | 1d6+5 | ×3 | +18/+13/+8, 1d6+9 | +14/+9/+4, 1d6+5 | — |
-| Due asce, secondaria | +9 | 1d6+3 | ×3 | +14, 1d6+7 | +10, 1d6+3 | — |
-
-Le colonne contro orchi e contro goblinoidi hanno già il +1 (e, contro gli orchi, il Nemico Prescelto): non aggiungerli di nuovo. Goblin, hobgoblin e bugbear sono goblinoidi: il Nemico Prescelto non vale. Nel gesto Combattere il +1 non vale.
-
-Per le due asce non hai il talento: le righe hanno già −4 alla principale e −8 alla secondaria.
-
-#### Classe Armatura
-
+<!-- tabella: intera -->
 <!-- colonne: 3 1 -->
-| Voce | Bonus |
+| Voce della CA | Bonus |
 |---|---|
 | Base | 10 |
 | *Armatura di Cuoio Borchiato +2* | +5 |
@@ -250,71 +266,149 @@ Per le due asce non hai il talento: le righe hanno già −4 alla principale e �
 | *Amuleto dell'Armatura Naturale +1* | +1 |
 | **Totale** | **20** |
 
-Contatto (14) e sprovvista (16) sono nel riquadro dei numeri.
+<!-- colonne: 1 1 1 -->
+<!-- tabella: numeri -->
+| Tempra | Riflessi | Volontà |
+|---|---|---|
+| **+14** | **+11** | **+5** |
 
-#### Lingue
+<!-- tabella: intera -->
+<!-- colonne: 2.4 3 -->
+| Difesa | Cosa dà |
+|---|---|
+| Contro veleno | +2 ai tiri salvezza |
+| Contro incantesimi e capacità magiche | +2 ai tiri salvezza |
+| Stabilità | +4 contro spinte e sbilanciamento |
+| Contro i giganti | +4 di schivare: CA **24** (25 con *Grazia del Gatto*), di contatto 18; alla sprovvista resta 16 |
+
+#### Attacco
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Velocità | In quadretti (1,5 m) |
+|---|---|
+| **6 m** | **4** |
+
+In montagna ignori il terreno difficile.
+
+##### Mischia
+
+<!-- colonne: 2.2 1.2 1 0.7 1.6 1.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi | Contro goblinoidi |
+|---|---|---|---|---|---|
+| *Ascia da Mano +2*, una sola (altra mano libera) | +17/+12/+7 | 1d6+5 | ×3 | +22/+17/+12, 1d6+9 | +18/+13/+8, 1d6+5 |
+| Due asce, principale | +13/+8/+3 | 1d6+5 | ×3 | +18/+13/+8, 1d6+9 | +14/+9/+4, 1d6+5 |
+| Due asce, secondaria | +9 | 1d6+3 | ×3 | +14, 1d6+7 | +10, 1d6+3 |
+
+Per le due asce non hai il talento: le righe hanno già −4 alla principale e −8 alla secondaria.
+
+##### A distanza
+
+<!-- colonne: 2.2 1.2 1 0.7 1.6 1.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi | Contro goblinoidi |
+|---|---|---|---|---|---|
+| *Arco Lungo Composito +3*, oltre 9 m | +20/+15/+10 | 1d8+6 | ×3 | +25/+20/+15, 1d8+10 | +21/+16/+11, 1d8+6 |
+| Arco entro 9 m | +21/+16/+11 | 1d8+7 | ×3 | +26/+21/+16, 1d8+11 | +22/+17/+12, 1d8+7 |
+| Tiro Rapido (attacco completo, una freccia in più) | +18/+18/+13/+8 | 1d8+6 | ×3 | +23/+23/+18/+13, 1d8+10 | +19/+19/+14/+9, 1d8+6 |
+| Tiro Multiplo (azione standard, entro 9 m, tre frecce con un tiro, −6 sul +21) | +15 | 1d8+7 l'una | ×3 | +20, 1d8+11 l'una | +16, 1d8+7 l'una |
+
+Tiro Rapido e *Grazia del Gatto* sono scritti oltre 9 m: entro 9 m aggiungi +1 a colpire e ai danni. Incremento di gittata dell'arco: 49,5 m, −1 per ogni incremento in più. Le due colonne contro hanno già il +1 dei nani (e, contro gli orchi, il Nemico Prescelto): non aggiungerli di nuovo. Goblin, hobgoblin e bugbear sono goblinoidi: il Nemico Prescelto non vale.
+
+##### Attacchi speciali
+
+<!-- colonne: 2.4 3.4 -->
+| Attacco | Cosa fa |
+|---|---|
+| **Nemico Prescelto** | orchi **+4** a colpire e ai danni (già nella colonna Contro orchi); giganti **+2** (arco +22, 1d8+8; entro 9 m +23, 1d8+9) |
+| ***Frecce Anatema degli Orchi*** (10) | +2d6 danni contro un orco, da sommare a quelli della riga |
+| ***Frecce Ricercanti*** (5) | annullano la probabilità di mancare per l'occultamento (buio, nebbia, immagini); la copertura conta ancora |
+| *Frecce +2* (20) | non si sommano all'arco: vale il suo +3 |
+
+##### Incantesimi (livello dell'incantatore 4°)
+
+<!-- colonne: 2 1 3.4 -->
+| Incantesimo | Al giorno | Cosa fa |
+|---|---|---|
+| ***Passare senza Tracce*** (1°) | 2 di 1° in tutto | per l'avvistamento. Tocchi fino a 4 creature, tu compresa: per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento |
+| ***Intralciare*** (1°) | (vedi sopra) | per l'avvistamento. Fino a 168 m, piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti |
+| ***Grazia del Gatto*** (2°) | 1 | su di te, 4 minuti (nella battaglia campale vale quattro round): **+4 Destrezza** (tabella sotto) |
+
+<!-- tabella: intera -->
+<!-- colonne: 2 1.4 1.5 1.5 -->
+| Con Grazia del Gatto | Diventa | Contro orchi | Contro goblinoidi |
+|---|---|---|---|
+| Arco | +22/+17/+12 | +27/+22/+17 | +23/+18/+13 |
+| Tiro Rapido | +20/+20/+15/+10 | +25/+25/+20/+15 | +21/+21/+16/+11 |
+| CA | 21 (il cuoio borchiato ferma la Destrezza a +5) | — | — |
+| Riflessi | +13 | — | — |
+
+#### Statistiche
+
+<!-- colonne: 1 1 1.3 1.3 1 1 -->
+<!-- tabella: numeri -->
+| Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
+|---|---|---|---|---|---|
+| **16** (+3) | **18** (+4) | **18** (+4) | **12** (+1) | **14** (+2) | **10** (+0) |
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Attacco base | Lotta |
+|---|---|
+| **+12** | **+15** |
+
+<!-- colonne: 1.8 3.4 -->
+| Talento | Cosa fa |
+|---|---|
+| Tiro Ravvicinato | +1 a colpire e ai danni con le armi a distanza entro 9 m (già nella riga dell'arco) |
+| Tiro Preciso | niente −4 quando tiri contro un nemico impegnato in mischia con un alleato |
+| Resistenza Fisica | +4 a prove e TS contro stanchezza da marcia o corsa, caldo, freddo, fame, sete, apnea; dormi in armatura media senza affaticarti |
+| Arma Focalizzata (arco lungo composito) | +1 a colpire con quell'arma (già nel tiro) |
+| Mountain Warrior | +1 a colpire da posizione più alta (non è nelle righe) |
+| Tiro Lontano | incremento di gittata +50% (già nei 49,5 m) |
+| Tiro Rapido | vedi A distanza |
+| Tiro Multiplo | vedi A distanza |
+
+<!-- colonne: 2.2 1 2.2 1 -->
+| Abilità | Tiro | Abilità | Tiro |
+|---|---|---|---|
+| Nascondersi (con il *mantello elfico*) | **+24** | Scalare | **+18** |
+| Muoversi Silenziosamente | **+19** | Conoscenze (natura) | **+18** |
+| Sopravvivenza | **+17** | Percepire Intenzioni | +2 |
+| Sopravvivenza all'aperto | **+19** | Diplomazia | +0 |
+| Sopravvivenza, tracce degli orchi all'aperto (Nemico Prescelto) | **+23** | Intimidire | +0 |
 
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
 | Lingue | Comune, Nanico, Gigante |
 
-#### Battaglia campale
-
-Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Combattere | **+20**, **+24** contro un reparto d'orchi |
-| Settore | La Torre Ovest |
-| Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno; sulle torri +1 al rosso e al bianco |
-| Nemici il Giorno 1 | fino a 2 reparti |
-| Balista | sulla torre, finché non cede, ogni round e senza gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
-
-#### Talenti
-
-<!-- colonne: 1.6 3 1.6 -->
-| Talento | Cosa fa | Già nei numeri? |
-|---|---|---|
-| Tiro Ravvicinato | +1 a colpire e ai danni con le armi a distanza entro 9 m | sì, nella tabella Attacchi (+21, 1d8+7) |
-| Tiro Preciso | niente −4 quando tiri contro un nemico impegnato in mischia con un alleato | non è un numero |
-| Resistenza Fisica | +4 a prove e TS contro stanchezza da marcia o corsa, caldo, freddo, fame, sete, apnea; dormi in armatura media senza affaticarti | non è un numero della scheda |
-| Arma Focalizzata (arco lungo composito) | +1 a colpire con quell'arma | sì, nel tiro |
-| Mountain Warrior | +1 a colpire da posizione più alta | sì, nella carta |
-| Tiro Lontano | incremento di gittata +50% | sì, nella tabella Attacchi (49,5 m) |
-| Tiro Rapido | una freccia in più nell'attacco completo, con penalità | sì, nella carta |
-| Tiro Multiplo | tre frecce con un tiro solo | sì, nella carta |
-
-#### Tratti nanici
-
-<!-- colonne: 1.8 2.2 2.1 1.6 -->
-| Tratto | Cosa dà | Quando | Già contato? |
-|---|---|---|---|
-| Scurovisione | 18 m | sempre | non è un numero |
-| TS contro veleno | +2 | sempre | — |
-| TS contro incantesimi e capacità magiche | +2 | sempre | — |
-| Contro orchi e goblinoidi | +1 a colpire (vedi Attacchi) | sui tiri d'arma; non nel Combattere | sì, colonna Attacchi |
-| Contro giganti | +4 alla CA (schivare) | solo contro i giganti | non è un numero |
-| Stabilità | +4 contro spinte e sbilanciamento | sempre | non compare nella scheda |
-| Velocità in montagna | ignori il terreno difficile in montagna | sempre | non è un numero |
+Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, Lotta a BMC.
 
 #### Equipaggiamento
 
-<!-- colonne: 2.4 2.6 1 -->
-| Oggetto | Cosa dà | Quantità |
-|---|---|---|
-| *Armatura di Cuoio Borchiato +2* | vedi CA | 1 |
-| *Arco Lungo Composito +3* | vedi Attacchi | 1 |
-| *Frecce +2* | bonus +2 (vedi Attacchi) | 20 |
-| *Frecce Anatema degli Orchi* | vedi carta | 10 |
-| *Frecce Ricercanti* | vedi carta | 5 |
-| *Ascia da Mano +2* | vedi Attacchi | 2 |
-| *Amuleto dell'Armatura Naturale +1* | vedi CA | 1 |
-| *Mantello Elfico* | Nascondersi +24, già nel tiro | 1 |
-| Cannocchiale | quello che guardi si vede due volte più grande. Senza, le CD per contare l'orda dal crinale salgono di 10 | 1 |
+<!-- colonne: 3 1 -->
+| Oggetto | Quantità |
+|---|---|
+| *Armatura di Cuoio Borchiato +2* | 1 |
+| *Arco Lungo Composito +3* | 1 |
+| *Frecce +2* | 20 |
+| *Frecce Anatema degli Orchi* | 10 |
+| *Frecce Ricercanti* | 5 |
+| *Ascia da Mano +2* | 2 |
+| *Amuleto dell'Armatura Naturale +1* | 1 |
+| *Mantello Elfico* | 1 |
+| Cannocchiale: quello che guardi si vede due volte più grande (senza, le CD per contare l'orda dal crinale salgono di 10) | 1 |
 
-<!-- nuova-pagina -->
+#### Capacità speciali
+
+<!-- colonne: 2 4 -->
+| Capacità | Cosa fa |
+|---|---|
+| Colpo dall'Alto | +2 ai danni con un attacco a distanza da posizione più alta |
+| Vista Lontana | −1 per incremento di gittata invece di −2 |
+| Tiro ad Arco | con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci |
+| Tiro all'Orizzonte | azione a round completo: un solo attacco senza penalità di gittata |
+| Scalatrice Abile | scalando tieni la Destrezza alla CA |
 
 #### Punto eroe
 
@@ -331,7 +425,37 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ripeti il tiro). Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
+Nella battaglia campale il punto si spende come dice il foglio della battaglia.
+
+<!-- nuova-pagina -->
+
+#### Battaglia campale · Dara
+
+*Questo foglio si stacca. DU è la difesa di un reparto nemico, PFU i suoi punti ferita; la colonna del rosso è nella tabella unica del libretto. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Le regole sono nel libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | La Torre Ovest |
+| Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno; sulle torri +1 al rosso e al bianco |
+| Nemici il Giorno 1 | fino a 2 reparti |
+| Balista | finché la torre non cede, a ogni round, anche se sei via e senza spendere il gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+20** (**+24** contro un reparto d'orchi), con l'arco; contro hobgoblin e goblin resta +20. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Contro la Torre Est non puoi. Il +1 dei nani qui non vale |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera; la balista no). Non due round di fila |
+| **Comando Balestrieri** | azione standard, entro 18 m: +4 al colpire di un'unità di tiratori per un round. Nella battaglia a reparti non dà il +4: vale come Comandare |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| ***Grazia del Gatto*** | dura quattro round e lanciarla non costa il gesto: Combattere **+22** (**+26** contro un reparto d'orchi) |
+| **Punto eroe** | sul gesto Combattere: **+8** al d20 prima di tirare, **+4** dopo, oppure ripeti il tiro. Al massimo uno per round. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -340,52 +464,30 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 > *Sei un vecchio saggio, e la tua fede in Moradin brucia come lava.
 > Sei il consigliere spirituale del Re e il custode delle rune.*
 
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Taglia | Media |
+| Iniziativa | **+1** |
+| Sensi | Scurovisione 18 m; Ascoltare **+6**, Osservare **+6** |
+
+#### Difesa
+
 <!-- colonne: 1 1 1.2 1.2 1 1 -->
 <!-- tabella: numeri -->
 | PF | CA | CA di contatto | CA alla sprovvista | Iniziativa | Velocità |
 |---|---|---|---|---|---|
 | **114** | **22** | **11** | **21** | **+1** | **6 m · 4 q.** |
 
-*q. = quadretti: uno vale 1,5 m.*
-
-<!-- colonne: 1 1 1 1 -->
+<!-- colonne: 1 1 1 -->
 <!-- tabella: numeri -->
-| Tempra | Riflessi | Volontà | Lotta |
-|---|---|---|---|
-| **+14** | **+5** | **+17** | **+11** |
+| Tempra | Riflessi | Volontà |
+|---|---|---|
+| **+14** | **+5** | **+17** |
 
-<!-- colonne: 1 1 1.3 1.3 1 1 -->
-<!-- tabella: numeri -->
-| Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
-|---|---|---|---|---|---|
-| **16** (+3) | **12** (+1) | **20** (+5) | **13** (+1) | **22** (+6) | **15** (+2) |
-
-<!-- colonne: 2.2 1 2.2 1 -->
-| Abilità | Tiro | Abilità | Tiro |
-|---|---|---|---|
-| Concentrazione | **+20** | Sopravvivenza | +6 |
-| Conoscenze (religione) | **+8** | Guarire | +6 |
-| Sapienza Magica | **+16** | Diplomazia | +2 |
-| Artigianato (pietra) | +11 | Intimidire | +2 |
-| Ascoltare | +6 | Nascondersi | −5 |
-| Osservare | +6 | Muoversi Silenziosamente | −5 |
-| Percepire Intenzioni | +6 |  |  |
-
-#### Attacchi
-
-<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
-| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
-|---|---|---|---|---|---|
-| *Martello da Guerra Sacro +2* | +13/+8 | 1d8+5 | ×3 | +14/+9 | Competenza nel martello da guerra come Runecaster |
-| Martello, gesto Combattere | +13 | — | — | — | vedi Battaglia campale |
-| Incantesimi di contatto | +11 | vedi carta | — | — | *ferire*, le cure su un non morto |
-
-La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
-
-#### Classe Armatura
-
+<!-- tabella: intera -->
 <!-- colonne: 3 1 -->
-| Voce | Bonus |
+| Voce della CA | Bonus |
 |---|---|
 | Base | 10 |
 | *Armatura a Bande +2* | +8 |
@@ -393,50 +495,90 @@ La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: no
 | Destrezza | +1 |
 | **Totale** | **22** |
 
-Contatto (11) e sprovvista (21) sono nel riquadro dei numeri.
+<!-- tabella: intera -->
+<!-- colonne: 2.4 3 -->
+| Difesa | Cosa dà |
+|---|---|
+| Contro veleno | +2 ai tiri salvezza |
+| Contro incantesimi e capacità magiche | +2 ai tiri salvezza |
+| Stabilità | +4 contro spinte e sbilanciamento |
+| Contro i giganti | +4 alla CA (schivare) |
+| Contro orchi e goblinoidi | +1 a colpire sui tiri d'arma (vedi Attacco); non nel gesto Combattere |
 
-#### Lingue
+#### Attacco
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Velocità | In quadretti (1,5 m) |
+|---|---|
+| **6 m** | **4** |
+
+##### Mischia
+
+<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già col +1) | Note |
+|---|---|---|---|---|---|
+| *Martello da Guerra Sacro +2* | +13/+8 | 1d8+5 | ×3 | +14/+9 | Competenza nel martello da guerra come Runecaster |
+| Martello, gesto Combattere | +13 | — | — | — | vedi Battaglia campale |
+
+La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
+
+##### A distanza
+
+Nessuna arma a distanza nella scheda.
+
+##### Attacchi speciali
+
+<!-- colonne: 2.4 3.4 -->
+| Attacco | Cosa fa |
+|---|---|
+| **Incantesimi di contatto** | tiro **+11**, con *ferire* e le cure su un non morto. I danni sono nella carta |
+
+##### Incantesimi
+
+Gli incantesimi di Harbek, per livello e per giorno, sono nella sua carta dei poteri, con i numeri già calcolati. Quelli migliori sono gesti a sé nella battaglia campale.
+
+#### Statistiche
+
+<!-- colonne: 1 1 1.3 1.3 1 1 -->
+<!-- tabella: numeri -->
+| Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
+|---|---|---|---|---|---|
+| **16** (+3) | **12** (+1) | **20** (+5) | **13** (+1) | **22** (+6) | **15** (+2) |
+
+<!-- colonne: 1 -->
+<!-- tabella: numeri -->
+| Lotta |
+|---|
+| **+11** |
+
+<!-- colonne: 2.2 1 2.2 1 -->
+| Abilità | Tiro | Abilità | Tiro |
+|---|---|---|---|
+| Concentrazione | **+20** | Sopravvivenza | +6 |
+| Conoscenze (religione) | **+16** | Guarire | +6 |
+| Sapienza Magica | **+16** | Diplomazia | +2 |
+| Artigianato (pietra) | **+3** | Intimidire | +2 |
+| Ascoltare | +6 | Nascondersi | −5 |
+| Osservare | +6 | Muoversi Silenziosamente | −5 |
+| Percepire Intenzioni | +6 | Scalare | −3 |
+| | | Equilibrio | −5 |
+
+<!-- colonne: 1.6 4 -->
+| Talento | Cosa fa |
+|---|---|
+| Incantesimi Potenziati | ×1,5 ai dadi di danno o cura, occupa uno spazio di due livelli più alto (solo fino al 4°). Già nella carta |
+| Creare Oggetti Meravigliosi | crea oggetti magici meravigliosi (costo in PX) |
+| Volontà di Ferro | +2 ai TS sulla Volontà. Già nei TS |
+| Scacciare Extra | quattro usi di scacciare in più al giorno (9 al giorno in tutto). Già nella carta |
+| Incidere Rune<!-- apparato --> [Private source — Forgotten Realms Campaign Setting]<!-- /apparato --> | vedi «Rune di Potere» nella carta |
 
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
 | Lingue | Comune, Nanico, Terran |
 
-#### Battaglia campale
-
-Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Combattere | **+13** |
-| Incantesimi | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
-| Settore | Le Mura |
-| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
-| Nemici il Giorno 1 | fino a 3 reparti |
-
-#### Talenti
-
-<!-- colonne: 1.6 3 1.6 -->
-| Talento | Cosa fa | Già nei numeri? |
-|---|---|---|
-| Incantesimi Potenziati | ×1,5 ai dadi di danno o cura, occupa uno spazio di due livelli più alto (solo fino al 4°) | sì, nella carta |
-| Creare Oggetti Meravigliosi | crea oggetti magici meravigliosi (costo in PX) | non è un numero |
-| Volontà di Ferro | +2 ai TS sulla Volontà | sì, nei TS |
-| Scacciare Extra | quattro usi di scacciare in più al giorno | sì, nella carta (9 al giorno) |
-| Incidere Rune<!-- apparato --> [Private source — Forgotten Realms Campaign Setting]<!-- /apparato --> | vedi «Rune di Potere» nella carta | sì, nella carta |
-
-#### Tratti nanici
-
-<!-- colonne: 1.8 2.2 2.1 1.6 -->
-| Tratto | Cosa dà | Quando | Già contato? |
-|---|---|---|---|
-| Scurovisione | 18 m | sempre | non è un numero |
-| TS contro veleno | +2 | sempre | — |
-| TS contro incantesimi e capacità magiche | +2 | sempre | — |
-| Contro orchi e goblinoidi | +1 a colpire (vedi Attacchi) | sui tiri d'arma; non nel Combattere | sì, colonna Attacchi |
-| Contro giganti | +4 alla CA (schivare) | solo contro i giganti | non è un numero |
-| Stabilità | +4 contro spinte e sbilanciamento | sempre | non compare nella scheda |
+Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, Lotta a BMC.
 
 #### Equipaggiamento
 
@@ -444,15 +586,19 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 | Oggetto | Cosa dà | Quantità |
 |---|---|---|
 | *Armatura a Bande +2* | vedi CA | 1 |
-| *Scudo Pesante Runico +1* (RI 15) | vedi CA; RI 15 (sotto la tabella) | 1 |
-| *Martello da Guerra Sacro +2* | vedi Attacchi | 1 |
-| *Amuleto della Salute +2* | vedi Caratteristiche (Cos 20) | 1 |
+| *Scudo Pesante Runico +1* (RI 15) | vedi CA; RI 15 nelle capacità | 1 |
+| *Martello da Guerra Sacro +2* | vedi Attacco | 1 |
+| *Amuleto della Salute +2* | vedi Statistiche (Cos 20) | 1 |
 | *Simbolo Sacro di Mithral* | focus divino | 1 |
 | *Anello di platino* (50 mo ciascuno) | per *scudo su altri* (vedi carta) | 2 |
 | *Polvere di diamante* (250 mo) | per *pelle di pietra* (vedi carta) | 2 |
 | *Diamante* (5.000 mo) | per *rianimare morti* (vedi carta) | 1 |
 
+#### Capacità speciali
+
 **RI 15** (resistenza agli incantesimi dello scudo): chi ti lancia un incantesimo, anche un alleato che ti cura, tira d20 + il suo livello da incantatore e con meno di 15 non ti tocca. I tuoi incantesimi passano sempre, soffi e capacità soprannaturali non la incontrano. Con un'azione standard la abbassi fino al tuo turno successivo (*SRD 3.5*, Resistenza agli incantesimi).
+
+Gli incantesimi e le capacità di chierico sono nella carta dei poteri.
 
 #### Punto eroe
 
@@ -469,7 +615,34 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ripeti il tiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
+
+<!-- nuova-pagina -->
+
+#### Battaglia campale · Harbek
+
+*Questo foglio si stacca. DU è la difesa di un reparto nemico, PFU i suoi punti ferita; la colonna del rosso è nella tabella unica del libretto. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | Le Mura |
+| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
+| Nemici il Giorno 1 | fino a 3 reparti |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+13**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -478,25 +651,99 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 > *Per tutti sei la barda di corte. In realtà sei gli occhi e le orecchie
 > di Hammerfist, e dietro il tuo sorriso può esserci una lama.*
 
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Taglia | Media |
+| Iniziativa | **+4** |
+| Sensi | Scurovisione 18 m; Ascoltare **+15**, Osservare **+15** |
+
+#### Difesa
+
 <!-- colonne: 1 1 1.2 1.2 1 1 -->
 <!-- tabella: numeri -->
 | PF | CA | CA di contatto | CA alla sprovvista | Iniziativa | Velocità |
 |---|---|---|---|---|---|
 | **90** | **20** | **15** | **15** | **+4** | **6 m · 4 q.** |
 
-*q. = quadretti: uno vale 1,5 m.*
-
-<!-- colonne: 1 1 1 1 -->
+<!-- colonne: 1 1 1 -->
 <!-- tabella: numeri -->
-| Tempra | Riflessi | Volontà | Lotta |
-|---|---|---|---|
-| **+7** | **+14** | **+9** | **+11** |
+| Tempra | Riflessi | Volontà |
+|---|---|---|
+| **+7** | **+14** | **+9** |
+
+<!-- tabella: intera -->
+<!-- colonne: 3 1 -->
+| Voce della CA | Bonus |
+|---|---|
+| Base | 10 |
+| *Armatura di Cuoio +2* | +4 |
+| Destrezza | +4 |
+| *Amuleto dell'Armatura Naturale +1* | +1 |
+| Schivare | +1 |
+| **Totale** | **20** |
+
+<!-- tabella: intera -->
+<!-- colonne: 2.4 3 -->
+| Difesa | Cosa dà |
+|---|---|
+| Contro veleno | +2 ai tiri salvezza |
+| Contro incantesimi e capacità magiche | +2 ai tiri salvezza |
+| Stabilità | +4 contro spinte e sbilanciamento |
+| Contro i giganti | +4 alla CA (schivare) |
+| Contro orchi e goblinoidi | +1 a colpire sui tiri d'arma (vedi Attacco); non nel gesto Combattere |
+
+#### Attacco
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Velocità | In quadretti (1,5 m) |
+|---|---|
+| **6 m** | **4** |
+
+##### Mischia
+
+<!-- colonne: 2 1.2 1 1 1.6 2.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già col +1) | Note |
+|---|---|---|---|---|---|
+| *Stocco Affilato +1* | +14/+9 | 1d6+3 | 15-20/×2 | +15/+10 | — |
+| Stocco, Attacco Furtivo | +14/+9 | 1d6+3 +1d6 | 15-20/×2 | +15/+10 | bersagli colti alla sprovvista o fiancheggiati |
+| Stocco, gesto Combattere | +14 | — | — | — | vedi Battaglia campale |
+
+##### A distanza
+
+<!-- colonne: 2 1.2 1 1 1.6 2.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già col +1) | Note |
+|---|---|---|---|---|---|
+| *Pugnali da Lancio +1* (8) | +14 | 1d4+3 | 19-20/×2 | +15 | Azione standard; gittata 3 m per incremento |
+| Pugnale, Attacco Furtivo | +14 | 1d4+3 +1d6 | 19-20/×2 | +15 | vedi carta |
+
+La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
+
+##### Attacchi speciali
+
+<!-- colonne: 2.4 3.4 -->
+| Attacco | Cosa fa |
+|---|---|
+| **Attacco Furtivo** | **+1d6** ai danni contro chi è colto alla sprovvista o fiancheggiato; è già nelle righe sopra |
+
+##### Incantesimi
+
+Nala conosce e lancia gli incantesimi della sua carta dei poteri, con i numeri già calcolati.
+
+#### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
 <!-- tabella: numeri -->
 | Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
 |---|---|---|---|---|---|
 | **14** (+2) | **18** (+4) | **18** (+4) | **14** (+2) | **10** (+0) | **18** (+4) |
+
+<!-- colonne: 1 -->
+<!-- tabella: numeri -->
+| Lotta |
+|---|
+| **+11** |
 
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
@@ -507,82 +754,22 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 | Ascoltare | **+15** | Acrobazia | +9 |
 | Osservare | **+15** | Conoscenze (locali) | +7 |
 | Camuffare (+16 per recitare una parte) | **+14** | Intimidire | +6 |
-| Nascondersi | **+14** | Falsificare | +6 |
-| Muoversi Silenziosamente | **+14** | Sopravvivenza | +0 |
+| Nascondersi | **+14** | Falsificare | +2 |
+| Muoversi Silenziosamente | **+14** | Scalare | +2 |
+| Equilibrio | +4 | Sopravvivenza | +0 |
 
 **Spia Maestra** (classe): per te contano già i numeri della tabella Abilità.
 
-#### Attacchi
-
-<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
-| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
-|---|---|---|---|---|---|
-| *Stocco Affilato +1* | +14/+9 | 1d6+3 | 15-20/×2 | +15/+10 | — |
-| Stocco, Attacco Furtivo | +14/+9 | 1d6+3 +1d6 | 15-20/×2 | +15/+10 | bersagli colti alla sprovvista o fiancheggiati |
-| Stocco, gesto Combattere | +14 | — | — | — | vedi Battaglia campale |
-| *Pugnali da Lancio +1* (8) | +14 | 1d4+3 | 19-20/×2 | +15 | Azione standard; gittata 3 m per incremento |
-| Pugnale, Attacco Furtivo | +14 | 1d4+3 +1d6 | 19-20/×2 | +15 | vedi carta |
-
-La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
-
-#### Classe Armatura
-
-<!-- colonne: 3 1 -->
-| Voce | Bonus |
+<!-- colonne: 1.6 4 -->
+| Talento | Cosa fa |
 |---|---|
-| Base | 10 |
-| *Armatura di Cuoio +2* | +4 |
-| Destrezza | +4 |
-| *Amuleto dell'Armatura Naturale +1* | +1 |
-| Schivare | +1 |
-| **Totale** | **20** |
+| Schivare | +1 alla CA di schivare contro un avversario. Già nella CA |
+| Mobilità | +4 alla CA contro gli attacchi di opportunità che provochi muovendoti |
+| Arma Accurata | usa la Destrezza al posto della Forza con un'arma leggera o da finezza. Già nel tiro dello stocco |
+| Volontà di Ferro | +2 ai TS sulla Volontà. Già nei TS |
+| Abilità Focalizzata (Raggirare) | +3 alla prova di Raggirare. Già nelle Abilità |
 
-Contatto (15) e sprovvista (15) sono nel riquadro dei numeri.
-
-#### Lingue
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Lingue | Comune, Nanico, **Orchesco**, **Goblin** |
-| Ordini dell'orda | capisci gli ordini dell'orda entro 9 m (Ascoltare CD 15). Se vuoi restare nascosta, tira anche Nascondersi contro l'Osservare di chi parla |
-
-#### Battaglia campale
-
-Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Combattere | **+14** |
-| Canto | è il gesto Incantesimo: +1 ai dadi dei tuoi reparti fino a sera (vedi carta) |
-| Settore | La Torre Est |
-| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
-| Nemici il Giorno 1 | fino a 2 reparti |
-| Balista | sulla torre, finché non cede, ogni round e senza gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
-
-#### Talenti
-
-<!-- colonne: 1.6 3 1.6 -->
-| Talento | Cosa fa | Già nei numeri? |
-|---|---|---|
-| Schivare | +1 alla CA di schivare contro un avversario | sì, nella CA |
-| Mobilità | +4 alla CA contro gli attacchi di opportunità che provochi muovendoti | non è un numero |
-| Arma Accurata | usa la Destrezza al posto della Forza con un'arma leggera o da finezza | sì, nel tiro dello stocco |
-| Volontà di Ferro | +2 ai TS sulla Volontà | sì, nei TS |
-| Abilità Focalizzata (Raggirare) | +3 alla prova di Raggirare | sì, nelle Abilità |
-
-#### Tratti nanici
-
-<!-- colonne: 1.8 2.2 2.1 1.6 -->
-| Tratto | Cosa dà | Quando | Già contato? |
-|---|---|---|---|
-| Scurovisione | 18 m | sempre | non è un numero |
-| TS contro veleno | +2 | sempre | — |
-| TS contro incantesimi e capacità magiche | +2 | sempre | — |
-| Contro orchi e goblinoidi | +1 a colpire (vedi Attacchi) | sui tiri d'arma; non nel Combattere | sì, colonna Attacchi |
-| Contro giganti | +4 alla CA (schivare) | solo contro i giganti | non è un numero |
-| Stabilità | +4 contro spinte e sbilanciamento | sempre | non compare nella scheda |
+**Lingue:** Comune, Nanico, **Orchesco**, **Goblin**. Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, Lotta a BMC.
 
 #### Equipaggiamento
 
@@ -590,11 +777,16 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 | Oggetto | Cosa dà | Quantità |
 |---|---|---|
 | *Armatura di Cuoio +2* | vedi CA | 1 |
-| *Stocco Affilato +1* | vedi Attacchi | 1 |
-| *Pugnali da Lancio +1* | vedi Attacchi | 8 |
+| *Stocco Affilato +1* | vedi Attacco | 1 |
+| *Pugnali da Lancio +1* | vedi Attacco | 8 |
 | *Amuleto dell'Armatura Naturale +1* | vedi CA | 1 |
-| *Kit da Scasso Perfetto* | +2 a Scassinare Serrature e Disattivare Congegni; non hai gradi in queste due, e senza gradi non si tentano | 1 |
+| *Kit da Scasso Perfetto* | +2 a Scassinare e Disattivare; senza gradi non si tentano | 1 |
 | Perla (100 mo) | per *identificare* (si consuma) | 1 |
+
+#### Capacità speciali
+
+**Ordini dell'orda**: capisci gli ordini dell'orda entro 9 m (Ascoltare CD 15). Se vuoi restare nascosta, tira anche Nascondersi contro l'Osservare di chi parla.
+
 
 #### Punto eroe
 
@@ -611,7 +803,36 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ripeti il tiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
+
+<!-- nuova-pagina -->
+
+#### Battaglia campale · Nala
+
+*Questo foglio si stacca. DU è la difesa di un reparto nemico, PFU i suoi punti ferita; la colonna del rosso è nella tabella unica del libretto. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | La Torre Est |
+| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
+| Nemici il Giorno 1 | fino a 2 reparti |
+| Balista | finché la torre non cede, a ogni round, anche se sei via e senza spendere il gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+14**, con lo stocco. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Canto** (gesto Incantesimo) | +1 ai dadi dei tuoi reparti fino a sera (vedi carta) |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
+| ***L'inganno*** | nell'avanguardia, un gesto: vedi carta |
 
 <!-- nuova-pagina -->
 
@@ -621,25 +842,85 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 > più leggere. Parli poco e scrivi molto. In battaglia sei l'artiglieria di
 > Hammerfist: dove indichi col bastone, la pietra prende fuoco.*
 
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Taglia | Media |
+| Iniziativa | **+6** |
+| Sensi | Scurovisione 18 m; Ascoltare **+1**, Osservare **+1** |
+
+#### Difesa
+
 <!-- colonne: 1 1 1.2 1.2 1 1 -->
 <!-- tabella: numeri -->
 | PF | CA | CA di contatto | CA alla sprovvista | Iniziativa | Velocità |
 |---|---|---|---|---|---|
 | **84** | **18** | **14** | **16** | **+6** | **6 m · 4 q.** |
 
-*q. = quadretti: uno vale 1,5 m.*
-
-<!-- colonne: 1 1 1 1 -->
+<!-- colonne: 1 1 1 -->
 <!-- tabella: numeri -->
-| Tempra | Riflessi | Volontà | Lotta |
-|---|---|---|---|
-| **+11** | **+9** | **+14** | **+5** |
+| Tempra | Riflessi | Volontà |
+|---|---|---|
+| **+11** | **+9** | **+14** |
+
+<!-- tabella: intera -->
+<!-- colonne: 3 1 -->
+| Voce della CA | Bonus |
+|---|---|
+| Base | 10 |
+| *Bracciali dell'Armatura +4* | +4 |
+| *Anello di Protezione +2* | +2 |
+| Destrezza | +2 |
+| **Totale** | **18** |
+
+<!-- tabella: intera -->
+<!-- colonne: 2.4 3 -->
+| Difesa | Cosa dà |
+|---|---|
+| Contro veleno, incantesimi e capacità magiche | +2 ai tiri salvezza (è il +2 dei tratti nanici, non si somma) |
+| Stabilità | +4 contro spinte e sbilanciamento |
+| Contro i giganti | +4 alla CA (schivare) |
+| Contro orchi e goblinoidi | +1 a colpire sui tiri d'arma (vedi Attacco); non nel gesto Combattere |
+
+#### Attacco
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Velocità | In quadretti (1,5 m) |
+|---|---|
+| **6 m** | **4** |
+
+##### Mischia
+
+<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già col +1) | Note |
+|---|---|---|---|---|---|
+| *Bastone ferrato* (non magico) | +5/+0 | 1d6−1 | ×2 | +6/+1 | — |
+| Bastone, gesto Combattere | +5 | — | — | — | vedi Battaglia campale |
+
+La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
+
+##### A distanza
+
+Nessuna arma a distanza nella scheda: i tuoi attacchi sono gli incantesimi, nella carta dei poteri.
+
+##### Attacchi speciali
+
+Gli incantesimi d'attacco (dardi, palle di fuoco, raggi, catene di fulmini) sono nella carta, con i danni già calcolati, e il *Bastone del Fuoco* è nell'equipaggiamento.
+
+#### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
 <!-- tabella: numeri -->
 | Forza | Destrezza | Costituzione | Intelligenza | Saggezza | Carisma |
 |---|---|---|---|---|---|
 | **8** (−1) | **14** (+2) | **18** (+4) | **25** (+7) | **12** (+1) | **6** (−2) |
+
+<!-- colonne: 1 -->
+<!-- tabella: numeri -->
+| Lotta |
+|---|
+| **+5** |
 
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
@@ -650,80 +931,25 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 | Concentrazione | **+20** | Ascoltare | +1 |
 | Decifrare Scritture | +17 | Osservare | +1 |
 
-#### Attacchi
-
-<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
-| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
-|---|---|---|---|---|---|
-| *Bastone ferrato* (non magico) | +5/+0 | 1d6−1 | ×2 | +6/+1 | — |
-| Bastone, gesto Combattere | +5 | — | — | — | vedi Battaglia campale |
-
-La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
-
-<!-- nuova-pagina -->
-
-#### Classe Armatura
-
-<!-- colonne: 3 1 -->
-| Voce | Bonus |
+<!-- colonne: 1.6 4 -->
+| Talento | Cosa fa |
 |---|---|
-| Base | 10 |
-| *Bracciali dell'Armatura +4* | +4 |
-| *Anello di Protezione +2* | +2 |
-| Destrezza | +2 |
-| **Totale** | **18** |
-
-Contatto (14) e sprovvista (16) sono nel riquadro dei numeri.
-
-#### Lingue
+| Scrivere Pergamene | copi incantesimi su pergamena |
+| Iniziativa Migliorata | +4 all'iniziativa. Già nell'Iniziativa +6 (Destrezza +2, più 4) |
+| Incantesimi Focalizzati (Invocazione) | +1 alla CD degli incantesimi di Invocazione. Già nelle CD di Invocazione |
+| Incantesimi Focalizzati Superiore (Invocazione) | +1 ulteriore alla CD degli incantesimi di Invocazione. Già nelle CD di Invocazione |
+| Abilità Focalizzata (Conoscenze arcane) | +3 alla prova di Conoscenze (arcane). Già nelle Abilità |
+| Incantesimi Massimizzati | danni massimi, con +3 livelli. Già nella carta (dardo incantato massimizzato: 25) |
+| Incantesimi Potenziati | ×1,5 ai dadi di danno o cura, con +2 livelli. Già nella carta (palla di fuoco potenziata) |
+| Incantesimi Rapidi | lanci un incantesimo come azione gratuita, con +4 livelli. Già nella carta (palla di fuoco rapida) |
+| Creare Bacchette | crea bacchette magiche |
 
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
 | Lingue | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
 
-#### Battaglia campale
-
-Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Combattere | **+5** |
-| Incantesimi | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
-| Settore | non ne hai uno: ti muove il DM, al posto di chi nessuno ha scelto |
-| Reparti | due di veterani alle Mura e alla Torre Est; due di Guardia del Cancello al Cancello |
-| Se manca Harbek | tieni le Mura |
-| Se manca Nala, ma non Harbek | tieni la Torre Est, salvo che la prenda Yrsa |
-| Se manca Borin e non c'è Yrsa | tieni il Cancello |
-
-#### Talenti
-
-<!-- colonne: 1.6 3 1.6 -->
-| Talento | Cosa fa | Già nei numeri? |
-|---|---|---|
-| Scrivere Pergamene | copi incantesimi su pergamena | non è un numero |
-| Iniziativa Migliorata | +4 all'iniziativa | sì, nell'Iniziativa +6 (Destrezza +2, più 4) |
-| Incantesimi Focalizzati (Invocazione) | +1 alla CD degli incantesimi di Invocazione | sì, nelle CD di Invocazione |
-| Abilità Focalizzata (Conoscenze arcane) | +3 alla prova di Conoscenze (arcane) | sì, nelle Abilità |
-| Incantesimi Massimizzati | danni massimi, con +3 livelli | sì, nella carta (dardo incantato massimizzato: 25) |
-| Incantesimi Potenziati | ×1,5 ai dadi di danno o cura, con +2 livelli | sì, nella carta (palla di fuoco potenziata) |
-| Creare Bacchette | crea bacchette magiche | non è un numero |
-| Incantesimi Focalizzati Superiore (Invocazione) | +1 ulteriore alla CD degli incantesimi di Invocazione | sì, nelle CD di Invocazione |
-| Incantesimi Rapidi | lanci un incantesimo come azione gratuita, con +4 livelli | sì, nella carta (palla di fuoco rapida) |
-
-#### Tratti nanici
-
-<!-- colonne: 1.8 2.2 2.1 1.6 -->
-| Tratto | Cosa dà | Quando | Già contato? |
-|---|---|---|---|
-| Scurovisione | 18 m | sempre | non è un numero |
-| TS contro veleno, incantesimi e capacità magiche | +2 (è il +2 dei tratti nanici, non si somma) | sempre | — |
-| Contro orchi e goblinoidi | +1 a colpire (vedi Attacchi) | sui tiri d'arma; non nel Combattere | sì, colonna Attacchi |
-| Contro giganti | +4 alla CA (schivare) | solo contro i giganti | non è un numero |
-| Stabilità | +4 contro spinte e sbilanciamento | sempre | non compare nella scheda |
-
-**Sapere** +10: funziona come la conoscenza bardica, su leggende, persone e luoghi.
+Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, Lotta a BMC.
 
 #### Equipaggiamento
 
@@ -731,8 +957,8 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 | Oggetto | Cosa dà | Quantità |
 |---|---|---|
 | *Bastone del Fuoco* | vedi carta | 1 |
-| *Fascia dell'Intelletto +4* | vedi Caratteristiche (Int 25) | 1 |
-| *Amuleto della Salute +2* | vedi Caratteristiche (Cos 18) | 1 |
+| *Fascia dell'Intelletto +4* | vedi Statistiche (Int 25) | 1 |
+| *Amuleto della Salute +2* | vedi Statistiche (Cos 18) | 1 |
 | *Bracciali dell'Armatura +4* | vedi CA | 1 |
 | *Anello di Protezione +2* | vedi CA | 1 |
 | *Mantello della Resistenza +3* | +3 a tutti i TS, già contato nella riga TS del riquadro dei numeri | 1 |
@@ -740,12 +966,16 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 | *Pergamene di Palla di Fuoco Ritardata* | vedi carta | 2 |
 | *Pozione di Cura Ferite Moderate* | 2d8+3 | 3 |
 | Libro degli incantesimi | le liste di incantesimi della maga (vedi carta) | 1 |
-| *Bastone ferrato* (non magico) | vedi Attacchi | 1 |
+| *Bastone ferrato* (non magico) | vedi Attacco | 1 |
 | Polvere di diamante (250 mo) | per *pelle di pietra* (vedi carta) | 1 |
 | Specchio d'argento (1.000 mo) | per *scrutare* | 1 |
 | Perla (100 mo) | per *identificare* | 1 |
 
-<!-- nuova-pagina -->
+#### Capacità speciali
+
+**Sapere** +10: funziona come la conoscenza bardica, su leggende, persone e luoghi.
+
+Gli incantesimi, la Perla del Potere, le pergamene e il Bastone del Fuoco sono nella carta dei poteri.
 
 #### Punto eroe
 
@@ -762,7 +992,36 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ripeti il tiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
+
+<!-- nuova-pagina -->
+
+#### Battaglia campale · Ragnhild
+
+*Questo foglio si stacca. DU è la difesa di un reparto nemico, PFU i suoi punti ferita; la colonna del rosso è nella tabella unica del libretto. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | non ne hai uno: ti muove il DM, al posto di chi nessuno ha scelto |
+| Reparti | due di veterani alle Mura e alla Torre Est; due di Guardia del Cancello al Cancello |
+| Se manca Harbek | tieni le Mura |
+| Se manca Nala, ma non Harbek | tieni la Torre Est, salvo che la prenda Yrsa |
+| Se manca Borin e non c'è Yrsa | tieni il Cancello |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+5**, con il bastone. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -771,6 +1030,15 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 > *Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di
 > Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro.
 > Il campione nemico lo abbatteranno altri: tu tieni salda la fila mentre ci provano.*
+
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Taglia | Media |
+| Iniziativa | **+5** |
+| Sensi | Scurovisione 18 m; Percezione **+16** (Ascoltare e Osservare in un solo numero) |
+
+#### Difesa
 
 <!-- colonne: 1 1 1.2 1.2 1 1 -->
 <!-- tabella: numeri -->
@@ -785,6 +1053,56 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 | Tempra | Riflessi | Volontà | BMC | DMC |
 |---|---|---|---|---|
 | **+14** | **+8** | **+10** | **+19** | **32** (**36** contro spingere e sbilanciare) |
+
+<!-- tabella: intera -->
+<!-- colonne: 3 1 -->
+| Voce della CA | Bonus |
+|---|---|
+| Base | 10 |
+| *Armatura Completa +3* (PF1e: armatura completa 9, più 3) | +12 |
+| *Scudo Pesante d'Acciaio +2*, con Scudo Focalizzato (PF1e: scudo pesante d'acciaio 2, più 2, più 1 dello Scudo Focalizzato) | +5 |
+| Destrezza | +1 |
+| *Anello di Protezione +2* | +2 |
+| *Amuleto dell'Armatura Naturale +2* | +2 |
+| **Totale** | **32** |
+
+<!-- tabella: intera -->
+<!-- colonne: 2.4 3 -->
+| Difesa | Cosa dà |
+|---|---|
+| Contro veleno, incantesimi e capacità magiche | +2 ai tiri salvezza (è il +2 dei tratti nanici, non si somma) |
+| Stabilità | +4 contro spinte e sbilanciamento (già nella DMC) |
+| Contro i giganti | +4 alla CA (schivare) |
+| Contro orchi e goblinoidi | +1 a colpire sui tiri d'arma (vedi Attacco); non nel gesto Combattere |
+
+#### Attacco
+
+<!-- colonne: 1 1 -->
+<!-- tabella: numeri -->
+| Velocità | In quadretti (1,5 m) |
+|---|---|
+| **9 m** | **6** |
+
+##### Mischia
+
+<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
+| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già col +1) | Note |
+|---|---|---|---|---|---|
+| *Ascia da Guerra Nanica +3* | +23/+18/+13 | 1d10+10 | ×3 | +24/+19/+14 | Attacco base +12 |
+| Ascia, Attacco Poderoso | +19/+14/+9 | 1d10+18 | ×3 | +20/+15/+10 | vedi carta |
+| Ascia, gesto Combattere | +23 | — | — | — | vedi Battaglia campale |
+
+La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
+
+##### A distanza
+
+Nessuna arma a distanza nella scheda.
+
+##### Attacchi speciali
+
+Attacco Poderoso, Sfida e le capacità del cavaliere (Stendardo, Tattico, Strategia, Aiutare gli Alleati, Carica) sono nella sua carta dei poteri, con i numeri già calcolati.
+
+#### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
 <!-- tabella: numeri -->
@@ -801,54 +1119,6 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 | Cavalcare | +16 | Muoversi Silenziosamente | −5 |
 | Scalare | +1 | | |
 
-#### Attacchi
-
-<!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
-| Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
-|---|---|---|---|---|---|
-| *Ascia da Guerra Nanica +3* | +23/+18/+13 | 1d10+10 | ×3 | +24/+19/+14 | Attacco base +12 |
-| Ascia, Attacco Poderoso | +19/+14/+9 | 1d10+18 | ×3 | +20/+15/+10 | vedi carta |
-| Ascia, gesto Combattere | +23 | — | — | — | vedi Battaglia campale |
-
-La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
-
-#### Classe Armatura
-
-<!-- tabella: intera -->
-<!-- colonne: 3 1 -->
-| Voce | Bonus |
-|---|---|
-| Base | 10 |
-| *Armatura Completa +3* (PF1e: armatura completa 9, più 3) | +12 |
-| *Scudo Pesante d'Acciaio +2*, con Scudo Focalizzato (PF1e: scudo pesante d'acciaio 2, più 2, più 1 dello Scudo Focalizzato) | +5 |
-| Destrezza | +1 |
-| *Anello di Protezione +2* | +2 |
-| *Amuleto dell'Armatura Naturale +2* | +2 |
-| **Totale** | **32** |
-
-Contatto (13) e sprovvista (31) sono nel riquadro dei numeri.
-
-#### Lingue
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Lingue | Comune, Nanico |
-
-#### Battaglia campale
-
-Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
-
-<!-- colonne: 1.3 4 -->
-| Voce | Valore |
-|---|---|
-| Combattere | **+23** |
-| Settore | Il Cancello |
-| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (sono quelli di Borin: li guidi tu se nessuno lo gioca) |
-| Nemici il Giorno 1 | fino a 3 reparti |
-
-#### Talenti
-
 <!-- colonne: 1.6 3 1.6 -->
 | Talento | Cosa fa | Già nei numeri? |
 |---|---|---|
@@ -856,46 +1126,21 @@ Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo f
 | Arma Focalizzata (ascia da guerra nanica) | +1 a colpire con quell'arma | sì, nel tiro |
 | Robustezza | PF1e: +1 punto ferita per dado vita (+12) | sì, nei PF (114) |
 | Volontà di Ferro | +2 ai TS sulla Volontà | sì, nei TS |
-| Concentrazione Furiosa | toglie la penalità di Attacco Poderoso al primo attacco, solo con un’arma impugnata a due mani | no: porti lo scudo |
+| Concentrazione Furiosa | toglie la penalità di Attacco Poderoso al primo attacco, solo con un'arma impugnata a due mani | no: porti lo scudo |
 | Iniziativa Migliorata | +4 all'iniziativa | sì, nell'Iniziativa +5 (Destrezza +1, più 4) |
 | Riflessi in Combattimento | attacchi di opportunità extra in un round, pari al bonus di Destrezza | non è un numero |
 | Scudo Focalizzato | +1 alla CA dallo scudo | sì, nella CA (scudo +5) |
 | Muro di Scudi | vedi carta: talento di squadra del Tattico | sì, nella carta |
 | Difesa Coordinata | vedi carta: talento di squadra del Tattico | sì, nella carta |
 
-#### Tratti nanici
+<!-- colonne: 1.3 4 -->
+| Voce | Valore |
+|---|---|
+| Lingue | Comune, Nanico |
 
-<!-- colonne: 1.8 2.2 2.1 1.6 -->
-| Tratto | Cosa dà | Quando | Già contato? |
-|---|---|---|---|
-| Scurovisione | 18 m | sempre | non è un numero |
-| TS contro veleno, incantesimi e capacità magiche | +2 (è il +2 dei tratti nanici, non si somma) | sempre | — |
-| Contro orchi e goblinoidi | +1 a colpire (vedi Attacchi) | sui tiri d'arma; non nel Combattere | sì, colonna Attacchi |
-| Contro giganti | +4 alla CA (schivare) | solo contro i giganti | non è un numero |
-| Stabilità | +4 contro spinte e sbilanciamento | sempre | sì, nella DMC (32; 36 contro spingere e sbilanciare) |
+Per chi viene da D&D 3.5: Percezione sostituisce Ascoltare e Osservare, BMC è la Lotta; la tabella qui sotto dice cosa cambia.
 
-#### Equipaggiamento
-
-<!-- colonne: 2.4 2.6 1 -->
-| Oggetto | Cosa dà | Quantità |
-|---|---|---|
-| *Armatura Completa +3* | vedi CA | 1 |
-| *Scudo Pesante d'Acciaio +2* | vedi CA (con Scudo Focalizzato) | 1 |
-| *Ascia da Guerra Nanica +3* | vedi Attacchi | 1 |
-| *Cintura della Forza del Gigante +4* | vedi Caratteristiche (For 24) | 1 |
-| *Fascia del Fascino Seducente +2* | vedi Caratteristiche (Car 14) | 1 |
-| *Mantello della Resistenza +3* | +3 a tutti i TS, già contato nella riga TS del riquadro dei numeri | 1 |
-| *Anello di Protezione +2* | vedi CA | 1 |
-| *Amuleto dell'Armatura Naturale +2* | vedi CA | 1 |
-| *Stivali dell'Andatura e del Balzo* | velocità 9 m (riga Velocità del riquadro dei numeri) | 1 |
-| *Pozione di Cura Ferite Gravi* | 3d8+5 | 3 |
-| Lo stendardo di Hammerfist | vedi «Stendardo» nella carta di Yrsa | 1 |
-
-Il cavallo da guerra resta nelle stalle durante l'assedio.
-
-<!-- nuova-pagina -->
-
-#### Se vieni da D&D 3.5
+##### Se vieni da D&D 3.5
 
 Yrsa è una cavaliera di **Pathfinder 1e**. I numeri sono già calcolati: usali come sono. Al tavolo, rispetto alla 3.5, cambiano queste cose.
 
@@ -909,6 +1154,29 @@ Yrsa è una cavaliera di **Pathfinder 1e**. I numeri sono già calcolati: usali 
 | Percezione | Ascoltare e Osservare sono abilità separate | Percezione sostituisce entrambe: +16 nella tabella Abilità |
 | Attacco Poderoso | scegli quanti punti togliere dal tiro | non scegli: o non lo usi, o prendi **−4** al tiro e **+8** ai danni (vedi carta) |
 | Sfida e Tattico | non esistono | capacità del cavaliere: spiegate nella tua carta |
+
+#### Equipaggiamento
+
+<!-- colonne: 2.4 2.6 1 -->
+| Oggetto | Cosa dà | Quantità |
+|---|---|---|
+| *Armatura Completa +3* | vedi CA | 1 |
+| *Scudo Pesante d'Acciaio +2* | vedi CA (con Scudo Focalizzato) | 1 |
+| *Ascia da Guerra Nanica +3* | vedi Attacco | 1 |
+| *Cintura della Forza del Gigante +4* | vedi Statistiche (For 24) | 1 |
+| *Fascia del Fascino Seducente +2* | vedi Statistiche (Car 14) | 1 |
+| *Mantello della Resistenza +3* | +3 a tutti i TS, già contato nella riga TS del riquadro dei numeri | 1 |
+| *Anello di Protezione +2* | vedi CA | 1 |
+| *Amuleto dell'Armatura Naturale +2* | vedi CA | 1 |
+| *Stivali dell'Andatura e del Balzo* | velocità 9 m (riga Velocità del riquadro dei numeri) | 1 |
+| *Pozione di Cura Ferite Gravi* | 3d8+5 | 3 |
+| Lo stendardo di Hammerfist | vedi «Stendardo» nella carta di Yrsa | 1 |
+
+Il cavallo da guerra resta nelle stalle durante l'assedio.
+
+#### Capacità speciali
+
+Sfida, Stendardo, Tattico, Strategia, Aiutare gli Alleati e Carica del Cavaliere sono nella carta dei poteri. Il cavaliere non si muove sulle mura: la Carica non si usa lì.
 
 #### Punto eroe
 
@@ -925,8 +1193,36 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ripeti il tiro). Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto.
 
+<!-- nuova-pagina -->
+
+#### Battaglia campale · Yrsa
+
+*Questo foglio si stacca. DU è la difesa di un reparto nemico, PFU i suoi punti ferita; la colonna del rosso è nella tabella unica del libretto. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | Il Cancello |
+| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (sono quelli di Borin: li guidi tu se nessuno lo gioca) |
+| Nemici il Giorno 1 | fino a 3 reparti |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+23**, con l'ascia. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila. Lo stendardo è già dentro questo gesto |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa, con la Sfida della carta |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| ***Sfida*** | sì, nel duello del gesto Sfidare |
+| ***Tattico*** | — (dura meno di un round di battaglia) |
+| ***Strategia*** | — (dura meno di un round di battaglia) |
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
 
 ---
 
