@@ -7736,3 +7736,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** elenco per impronta invece di correggere le tre mappe, come chiesto dal coordinatore; il controllo sta sui dati del renderer e non sui pixel dell'SVG.
 - **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
 - **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
+
+### MS-0623 · 2026-12-25 · R-346: la salita a Hammerfist in quattro fogli
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe sentiero salita fogli icone caduta strapiombo leggibilità
+- **Origine:** commenti di Jfs sulle mappe del 25/12: il sentiero incassato con il dirupo da un lato, poi simboli migliori, poi il sì alle mappe più leggibili.
+- **Testo:** quattro fogli 20×25 da 1,5 m sostituiscono la MAPPA 1A-1 a canyon; immagini per giocatori e DM in `Mappe/salita-stampa/`, contratti in `sentiero-specchio/`.
+- **Decisioni:** icone solo dove si capiscono senza legenda; spiazzo e appiglio solo sigla; ponte e massi solo disegno.
+- **Misura:** lettori simulati, senza legenda: simboli di prima 1,5 su 11; serie mista sulla mappa, 6 lettori: nicchia, fenditura, caduta, salita, raffica e pattuglia 6 su 6; massi e ponte 2 su 6; spiazzo e appiglio 0 su 6, anche dopo un ridisegno.
+- **Questioni aperte:** il renderer disegna la salita a scaletta; le immagini approvate vengono da un generatore fuori dal repository. Il credito delle icone non è stampato sui fogli.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/salita-stampa/`, nodo R-346.

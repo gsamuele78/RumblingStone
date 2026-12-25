@@ -334,6 +334,7 @@ Round 81-100: Col 24, Row 28 (loop restart)
 
 ## MAPPA 1A-1: LA SALITA IN QUATTRO FOGLI
 **Griglie e contratti**: `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` e `sentiero-specchio/SENT-F1..F4.json`
+**Da stampare**: `salita-stampa/foglio1…4-giocatori.png` e `-dm.png`
 **Dimensioni:** quattro fogli da 30 m × 37,5 m (20 colonne × 25 righe, 1,5 m/quadretto), uno dopo l'altro
 **Incontro:** infiltrazione — 3 goblin cavalcatori su 3 worg (pattuglia, goblin GS 5, worg da 6 DV; EL 8)
 **Quando si usa:** Sessione 1, Incontro 1A FASE 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4)
