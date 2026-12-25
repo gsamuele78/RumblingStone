@@ -1146,6 +1146,86 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] Jfs ha scelto sulle domande aperte (gru, argani, drago a 19,5 m, GS di M7-B, passaggio segreto) · `non verificabile: la risposta sta nella chat`
     - [ ] le quote si leggono a colpo d'occhio al tavolo · `non verificabile: lo dice Jfs dopo una serata col booklet`
 
+- [ ] **R-364** La battaglia campale di Hammerfist: libretto dei giocatori, booklet del DM, simulatore e prova al tavolo
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: libretto dei giocatori, booklet del DM (ARC08-19), scaramuccia e battaglia media con mappe e fascicoli brevi, in proposta e letti solo da lettori simulati; nessuna prova al tavolo.
+  - Chiusura: i nodi figli sono chiusi: i due booklet sono scritti sull'arco esistente, le soglie sono misurate, la prova del 6/1/2027 è stata giocata e i resoconti sono entrati nei testi.
+  - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` passa; la prova al tavolo non è verificabile da un comando.
+  - Criteri:
+    - [ ] i sei figli sono chiusi · `! grep -qE '^- \[[ ~!]\] \*\*R-(36[5-9]|373)\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+- [ ] **R-365** Urgenze, esiti e posture dell'orda: regole scritte per giocatori e DM
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `regolista` e `custode-canone` · Dip: — · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: urgenze nel libretto §12 e nel gradino 3; taratura nel simulatore (il secondo e il terzo giorno restano fuori soglia).
+  - Chiusura: due urgenze al giorno (una da due eroi) con esito scritto, le posture dell'orda con i loro segnali, orsi delle carogne e fumo sono nel libretto e in ARC08-19, e il DM ha detto sì su ciò che è ancora proposta.
+  - Misura: `grep -c "rgenz" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"` trova la regola in entrambi i file.
+  - Criteri:
+    - [x] il libretto dice le urgenze · `grep -q "### Le urgenze" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [x] le posture dell'orda sono nella parte del DM · `grep -qi "tenaglia" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"`
+
+- [ ] **R-366** Simulatore e misure della battaglia campale
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `sviluppatore` con `regolista` · Dip: R-264 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: sim.py, urgenze.py, scaramuccia.py, battaglia_media.py e duello_capitano.py con le misure in plans/esperimenti; senza brecce G1-2 73% bene e 19% a caso con le regole di partenza; urgenze.py gioca il duello col comandante e il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: non tutte le soglie passano.
+  - Chiusura: il simulatore di riferimento gioca le regole del libretto (compreso il duello col comandante nelle urgenze) e le soglie fissate prima delle misure sono rispettate, oppure lo scarto è accettato dal DM.
+  - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` (96 test il 24/12).
+  - Criteri:
+    - [x] i test del simulatore passano · `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24`
+    - [ ] le soglie sono rispettate o lo scarto è accettato · non verificabile: il giudizio sta nella chat
+
+- [ ] **R-367** Il libretto dei giocatori della campale (ARC08-18): tutorial a gradini, fogli e regole
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-prosa-gioco` con `lettore-a-freddo` e `custode-canone` · Dip: R-264, R-365 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: tre giri di lettori simulati, punti oscuri 4/4/11, poi 3/3/3, poi 0/0/0; consegna ai giocatori prevista il 30/12 e non fatta.
+  - Chiusura: i lettori a freddo giocano senza punti oscuri, i giocatori lo hanno ricevuto e le loro critiche sull'italiano e sulle regole sono entrate.
+  - Misura: `python3 scripts/validate_prosa.py --documenti "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"` e le risposte dei giocatori, non verificabili da comando.
+  - Criteri:
+    - [x] il libretto ha i cinque gradini · `grep -q "Gradino 5" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] i giocatori lo hanno letto e risposto · non verificabile: la consegna e le risposte stanno fuori dal repo
+
+- [ ] **R-368** Il booklet del DM della campale (ARC08-19 e ciò che gli sta intorno)
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-master` con `regolista`, `custode-canone` e `lettore-a-freddo` · Dip: R-264, R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: ARC08-19 ha chi muove chi, urgenze, comandanti e pause; un lettore simulato l'ha provato. Domanda al DM, dopo il 6/1: il presagio di Dara toglie agli orchi il +1 AU e il −2 DU al primo round? Consigliata: sì, tutti e due.
+  - Chiusura: il DM ha un documento unico per arbitrare, con chi muove chi, urgenze, posture, comandanti e pause, e le frasi dell'arco che contraddicono il libretto sono allineate (DEF-1 sulla consegna del libretto, ARC08-19 sul sorvolo, DEF-2 su Dara).
+  - Misura: `python3 scripts/validate_modules.py` e la lettura di Jfs, non verificabile da comando.
+  - Criteri:
+    - [x] ARC08-19 non ha più la domanda aperta sul sorvolo · `! grep -q "è uno solo in tutto" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"`
+    - [x] DEF-2 non dice più che Dara non è mai del DM · `! grep -q "non è mai del DM" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
+    - [x] DEF-1 è allineato alla consegna anticipata del libretto · `! grep -q "che i giocatori non hanno ancora" "08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md"`
+
+- [ ] **R-369** Fogli delle perdite e pause fra le sessioni
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-master` con `regolista` e `impaginatore` · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: nel libretto ci sono il foglio delle perdite e il gradino sulla pausa; in ARC08-19 §11 ci sono il rapporto delle perdite e la pausa fra due serate; manca l'impaginazione del booklet del DM.
+  - Chiusura: ogni eroe ha il suo foglio delle perdite e il DM il suo, con gli eventi e il rapporto perdite fra una sessione e l'altra, e le pagine stanno nei booklet.
+  - Misura: non verificabile: la resa a stampa la giudica Jfs a vista.
+  - Criteri:
+    - [x] il foglio delle perdite è nel libretto · `grep -q "### Il foglio delle perdite" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] il foglio del DM e le pause sono scritti e impaginati · non verificabile: il testo è in ARC08-19 §11, il booklet del DM non è impaginato
+
+- [ ] **R-373** Prove della campale: letture a freddo, scaramuccia al ponte e tavolo del 6/1/2027
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: scaramuccia (ARC08-05..07) e battaglia media (ARC08-08, 09) lette a freddo da lettori simulati; fascicoli brevi con le mappe dentro, di 8+3 e 10+4 pagine, congelati per il 6/1 fuori dal repo (cartella di progetto `battaglia-campale/congelati-per-il-6-gennaio`); vittorie simulate della scaramuccia 74/80/86% con scelte buone al 50/60/70; regole di prova, non canone.
+  - Chiusura: la scaramuccia ha la sua mappa disegnata, è giocata al tavolo il 6/1/2027 e il foglio dei resoconti (ARC08-07) è compilato e portato nei testi.
+  - Misura: non verificabile: la prova è al tavolo; `python3 scripts/validate_maps.py` dirà se la mappa entra.
+  - Criteri:
+    - [x] i tre fogli della scaramuccia sono nel repo · `test -f "08_La Battaglia Di Hammerfist/ARC08-05-SCARAMUCCIA-FOGLIO-GIOCATORI.md" && test -f "08_La Battaglia Di Hammerfist/ARC08-06-SCARAMUCCIA-FOGLIO-DM.md" && test -f "08_La Battaglia Di Hammerfist/ARC08-07-SCARAMUCCIA-FOGLIO-RESOCONTI.md"`
+    - [ ] la scaramuccia ha la mappa disegnata · non verificabile: la mappa è nel fascicolo dei giocatori, fuori dal repo; nel foglio c'è lo schema
+    - [ ] la prova è giocata e i resoconti sono entrati · non verificabile: avviene al tavolo
+
+- [ ] **R-374** Dopo la prova: la storia che segue la campale del 6/1/2027
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: non iniziato.
+  - Chiusura: ciò che la prova e le serate della campale cambiano (regole tenute, perdite, esiti) è scritto in ARC08-10 e nelle serate successive, e il giocato è sul ramo di gruppo.
+  - Misura: non verificabile: dipende dal tavolo.
+  - Criteri:
+    - [ ] la prova R-373 è chiusa · `grep -q "^- \[x\] \*\*R-373\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
@@ -2288,8 +2368,27 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il passo è bloccante, entra nel pre-push e il rosso si spiega · `python3 -m pytest -q scripts/tests/test_impronte_sistemi.py`
     - [x] la fotografia committata combacia con le uscite · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
     - [x] il passo gira verde su un runner GitHub (#1097, job «Validate skills & scripts», 6 s, 24/12) · `grep -q 'impronte.py --confronta' .github/workflows/ci.yml`
-- [ ] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
-  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0
+- [ ] **R-375** Le prove di validate_docs non scrivono nel repo
+  - Padre: R-161 · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, rosso casuale nella suite in parallelo · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: i documenti e gli ADR finti di `test_validate_docs.py` stanno in cartelle temporanee (le collisioni di numero in un repo git minimo con la copia del cancello), e una prova rossa se una di quelle prove scrive dentro il repo.
+  - Misura: scritture dentro il repo durante le prove di `validate_docs`: da 7 file a 0. Con un ADR finto in `plans/adr/`, `test_misura_documentazione` falliva («il «N ADR» del README non torna con i file»).
+  - Ambito: In CI e nel gate il modulo girava in serie (`SCRIVONO_NEL_REPO`), quindi la corsa capitava con `pytest -n auto` senza filtro; ora il modulo torna nel giro parallelo.
+  - Limiti: la prova nuova guarda `Path.write_text` delle prove di `validate_docs`, non le altre suite né chi scrive con `open`.
+  - Criteri:
+    - [x] le prove di `validate_docs` non scrivono nel repo · `python3 -m pytest -q scripts/tests/test_prove_non_scrivono_nel_repo.py`
+    - [x] le prove di `validate_docs` restano verdi · `python3 -m pytest -q scripts/tests/test_validate_docs.py`
+    - [ ] unita su main con la CI verde · `git cat-file -e origin/main:scripts/tests/test_prove_non_scrivono_nel_repo.py`
+- [ ] **R-362** Le note di lavoro non vanno in stampa
+  - Padre: R-267 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, stampa dell'ARC-08 · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: `dmcore.testo.leggi_per_la_stampa` toglie le note `[INFERRED…]` e dice quante e da quale file; nei sorgenti restano. I volumi del DM le elencano in fondo, «Scelte ancora da confermare», con la scena; quelli dei giocatori no.
+  - Misura: testo da stampa di `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` (`leggi_per_la_stampa`): note `[INFERRED…]` da 14 a 0.
+  - Limiti: il riscontro scritto a parole («va riscontrato», «da verificare») resta in stampa e il cricchetto lo conta. Il conteggio dell'avviso è per file letto, non per booklet.
+  - Criteri:
+    - [x] la stampa non porta note `[INFERRED…]` e il sorgente resta com'è · `python3 -m pytest -q scripts/tests/test_note_di_lavoro_fuori_stampa.py`
+    - [x] i tetti del cricchetto scendono · `python3 -m pytest -q scripts/tests/test_misura_standard_tavolo.py`
+    - [ ] unita su main con la CI verde · `git cat-file -e origin/main:scripts/tests/test_note_di_lavoro_fuori_stampa.py`
+- [x] **R-359** Il lettore delle schede non prende i numeri dalle righe di storia
+  - Padre: R-319 · Canale: unstable · Resp: `integratore-dm` · Dip: R-358 · Dal: 2026-12-24 · Fonte: questione aperta di MS-0593 · Budget: 20 · Milestone: v1.6.0 · Visto: #1098 · e48ac98f · 2026-12-24 · thread «Portare a zero le schede non verificabili»
   - Chiusura: le righe «Boost log», «Benchmark», «changelog», «era:» e i blocchi `storico` non entrano nelle letture numeriche: `dmcore.testo.senza_storia` le toglie tenendo i numeri di riga, per `estrai`, il lettore delle creature, `derive_statblocks`, `validate_bestiario`, `verifica_scheda` e i recinti dei master. Fonti citate e template dichiarati si leggono ancora dal file com'è. Nessun numero di scheda cambia.
   - Misura: `python3 -m pytest -q scripts/tests/test_numeri_dalla_storia.py`; proposte di `derive_statblocks` da 6 a 3 (Orion, Signore Ventolesto e zog-tar nascevano da righe di storia).
   - Limiti: restano letti una riga di storia senza etichetta, «era:» a capo di un paragrafo senza riga vuota e i valori di prima in una tabella sotto un titolo qualunque. `derive_statblocks` propone ancora numeri per i dossier `[RIMANDO]`, e su skullcrusher legge «barbaro 14» dalla prosa senza effetto sulle uscite scritte. Il riepilogo «Scheda 2: DARA» di `ARC08-01-GUIDA-DM.md` scrive ancora CA 21 contro 20 di `ARC08-02` §3: è contenuto, non toccato.
@@ -2587,6 +2686,22 @@ Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del
 | R-123 | `piano.yml` fissato per SHA | `test_il_workflow_chiama_solo_modi_che_esistono` | gli altri workflow |
 | R-119..R-122 | campo `Canale` e controllo in `--check`, `--promozioni` e `--proponi`, job `promozioni` di `piano.yml` | `test_canali_si_sale_di_uno`, `test_promozione_unstable_testing_per_urgenza`, `test_promozione_ferma_per_blocchi_e_sotto_aperto`, `test_promozione_a_stable_vuole_corse_e_visto_di_jfs`, `test_proponi_scrive_solo_il_nodo_e_non_due_volte` | nessuna promozione è avvenuta: i nodi sono aperti, e non c'è un controllo che vieti un tag fuori da main oltre a quello già in `release.yml` |
 | R-106, R-108 | niente | | le deroghe come nodi e la coda di merge generata restano da fare |
+
+- [ ] **R-363** Il controllo «italiano, non traduttese» sulla prosa dei booklet: lettori a freddo con una regola fissata prima della prova
+  - Padre: B · Canale: unstable · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: richieste di Jfs del 24/12 (misurare e ridurre l'inglese tradotto; standard solo se la misura migliora davvero) · Budget: 10 · Thread: Portare a zero le schede non verificabili · Milestone: v1.5.0
+  - Chiusura: l'esito della regola a due lettori sui read-aloud delle serate 1-2 (superata, bocciata o non valutabile) è scritto nel nodo e nella memoria storica. Il nodo non adotta uno standard da sé.
+  - Misura: densità di frasi segnate per 1.000 parole prima e dopo nello stesso giro, due giri, e scelte di tre giudici ciechi su 20 coppie. non verificabile: la fanno agenti lettori, non un comando del repo.
+  - Regola provata e bocciata, «basta un lettore» (frase segnata se la segna almeno uno dei quattro): sul testo congelato del libretto campale la densità per 1.000 parole cala da 14,3 a 10,4 (-27%) nel primo giro e da 19,2 a 15,7 (-18%) nel secondo, sotto la soglia del 50%. I tre giudici ciechi scelgono la nuova 15, 14 e 15 volte su 20 nel primo giro, 12, 14 e 13 nel secondo, sotto le 14 richieste. Esito: non passa.
+  - Regola «due lettori», fissata il 24/12 alle 19:59 UTC prima di vedere testi nuovi: una frase è segnata se la segnano almeno due dei quattro lettori (consegne e modelli invariati). Passa se in entrambi i giri la densità per 1.000 parole cala almeno del 50% rispetto a «prima» nello stesso giro e ognuno dei tre giudici ciechi sceglie la nuova almeno 14 volte su 20. Testo di prova: i read-aloud delle serate 1-2, mai usati. Un solo tentativo, nessuna terza regola. Se non passa, il metodo resta un aiuto alla rilettura.
+  - Perdita dichiarata prima della prova, sul campione annotato di 199 frasi: con due lettori si trova il 78% dei calchi (intervallo 69-85) contro l'87% con uno; sui calchi veri il 34% (20-53, 10 su 29) contro il 62%. Due calchi veri su tre non si vedono. In cambio le frasi segnate per errore su avventure italiane scendono da 5 su 40 a 1 su 40.
+  - Lettura della prova, scritta il 24/12 alle 23:16 UTC e comunicata al coordinatore prima di lanciare i lettori: «prima» è il testo delle serate fermato a e5c90b4d, «dopo» è lo stesso testo riscritto con l'elenco dei lettori, soglie invariate. Contro 8bc8a530 i read-aloud cambiavano solo in 7 frasi, troppo poche per le 20 coppie. Se le frasi riscritte sono meno di 20, la prova non è valutabile e il numero non si abbassa.
+  - Esito: **non valutabile**. Nei read-aloud di DEF-1 e DEF-2 (184 frasi, 2873 parole) due lettori su quattro segnano 17 frasi (5,9 per 1.000 parole), meno delle 20 coppie richieste. La prova non si fa e non si ritenta, nessuno standard: il controllo resta un aiuto alla rilettura, e le frasi segnate da due lettori si correggono comunque.
+  - La passata si fa sempre (Jfs, 24/12 alle 23:36 UTC): una volta su ogni testo di gioco nuovo o riscritto, prima della stampa, fuori i testi congelati dal voto cieco. Non blocca una PR e non promette una soglia. Come si fa: i quattro lettori (lessico; sintassi; pronomi, possessivi e quantificatori; voce, cioè la frase che al tavolo nessuno direbbe) leggono a freddo le frasi numerate; si correggono quelle segnate da due, quelle di uno solo se il difetto è evidente. La riga sta in `italiano-nativo.md` §8 e in `docs/how-to/GUIDA-BOOKLET-E-PDF.md` §9. L'elenco è in `/mnt/project-files/italiano-2026-12-24/controllo/serate/ELENCO.md`.
+  - Per riusare il metodo: le istruzioni dei quattro lettori sono `p-lessico.txt`, `p-ordine.txt`, `p-pronomi.txt` e `p-voce.txt` nella stessa cartella `controllo/serate/` (lessico, sintassi e pronomi su Sonnet, voce su Opus, senza skill). Vanno cambiati il percorso del file di frasi e il loro numero.
+  - Limiti: sul libretto già visto la regola a due lettori darebbe -89% e -59%, ma è scelta dopo quei dati e non vale come prova; i giudici del secondo giro (12, 14, 13) lo boccerebbero comunque. Il numero assoluto non si usa (lo stesso «prima» ha dato 17,1 e 5,9): vale solo il confronto prima e dopo nello stesso giro, con il confronto cieco a tre come prova principale. Costo di un booklet: quattro lettori e tre giudici per giro, due giri, prima della stampa e non a ogni modifica; i token non sono misurati. Consegne e dati stanno fuori dal repo, in `/mnt/project-files/italiano-2026-12-24/controllo/`.
+  - Criteri:
+    - [x] la regola, le soglie e la perdita sono scritte nel nodo prima della prova · `grep -q 'fissata il 24/12 alle 19:59 UTC' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [x] l'esito sui read-aloud delle serate 1-2 è scritto qui: non valutabile, nessuno standard · `grep -q 'La prova non si fa e non si ritenta' plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
 ## 9-quinquies. Sei difese del sistema (approvate da Jfs il 2/12, perimetro chiuso)
 

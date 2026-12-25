@@ -7513,3 +7513,83 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** validate_modules 0 errori; apparati rigenerati.
 - **Questioni aperte:** la frase del Re all'arrivo (`ARC08-11` §3.2); se il salto sia già stato giocato; celle del cono nella griglia 2B.
 
+### MS-0606 · 2026-12-24 · ARC-08: riverifica delle schede, quattro errori della correzione precedente
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc-08 pregen schede riverifica velocita fiotto-acido strategia canone lingua
+- **Origine:** due errori trovati dopo la #1102; il coordinatore ha chiesto a un verificatore indipendente di ricontrollare tutte le voci cambiate.
+- **Testo:** 126 blocchi ricontrollati da due verificatori: 16 segnati «sbagliata» e 48 «dubbia». Errori veri quattro: Fiotto Acido tolto a Ragnhild, che può averlo (le scuole proibite sono Ammaliamento e Illusione); «te compresa» tolto alla Strategia di Yrsa (Order of the Dragon: gli alleati entro 30 ft, lei compresa); Velocità portata da +9 a +6 m (SRD 3.5, Haste: +30 ft, al massimo il doppio); marche di canone e [PF1e] tolte dai titoli del regolamento. Corretti anche 18 punti di lingua nelle carte dei pregen.
+- **Decisioni:** respinte, con la fonte: Borin alla sprovvista 26 (Schivare Prodigioso); Silenzio 8 e 12 minuti (SRD 3.5, 1 min per livello); Colpo Infuocato 12d6 (Harbek ha LI 12, ARC08-01); Nemico Prescelto +6/+4/+2 (canone, Boost log di Dara); Attacco Poderoso -4/+8 (PF1e, BAB 12).
+- **Misura:** verifica_copie_pregen: 7 personaggi coincidono; controlla_marche contro main: nessuna.
+- **Questioni aperte:** un verificatore senza sistema, LI e Boost log nel mandato produce falsi positivi: vanno messi nel mandato.
+
+### MS-0607 · 2026-12-24 · ARC-08: schede e handout da stampa, e le voci nuove di `sezioni`
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** —
+- **Temi:** arc08 stampa booklet manifest sezioni inserisci indice-mappe pregen schede serate mappe
+- **Origine:** Jfs, 24/12: l'arco 08 va stampato per la settimana del 6 gennaio. Il gruppo ha già giocato il salto e scelto i pregen: ai giocatori va prima della serata la scheda corretta, col libretto della campale quando è pronto. I giocatori criticano l'italiano che sa di inglese tradotto: va misurato e ridotto.
+- **Testo:** sette manifest in `08_La Battaglia Di Hammerfist/homebrew/`: quattro volumetti per giocatore, eroi del DM, sei schede insieme, handout. Leggono ARC08-15 con `sezioni`, senza copie. `sezioni` acquista `inserisci:`, `Titolo@N`, `senza-immagini:` e `titolo-nudo:`; `<!-- colonne: … -->` pesa le colonne della tabella che segue; la direttiva `<!-- indice-mappe -->` elenca le figure con la pagina; il `<div style="page-break…">` diventa un salto di pagina. Il censimento delle schede (`misura_statblocchi_booklet`) non conta più le righe delle tabelle che cominciano con «Potere» o «Incantesimo».
+- **Decisioni:** le serate 1 e 2 (due manifest, i fogli serata e le mappe accanto alla scena) escono da questa PR e vanno in una a parte dopo la prova della campale del 6 gennaio (indicazione del coordinatore). Il layout «schede» non è adottato: vuole dati strutturati che ARC08-15 non ha. Gli handout 0 e 6 restano fuori dal volume dei giocatori perché anticipano il finale.
+- **Misura:** schede insieme 16 pagine, eroi del DM 6, volumetti da 2 a 3, handout 1. `validate_booklets --stampa`: verde sui sette. `misura_stampa --tutti --check`: 29 booklet, nessuno sopra i tetti. Nessun testo sotto 7 pt e niente fuori margine. Fogli letti dal coordinatore: corretti il settore di Yrsa (per esteso), la marca di fonte privata, «scheda canone», le colonne dei poteri, la sigla «HANDOUT» nel titolo.
+- **Questioni aperte:** il nodo del piano è da proporre; il gate d'uscita non è passato (v0.1-prova nel colophon). Per la PR delle serate, misurato sulla prova locale: serate di 56 e 88 pagine, 3 rilievi d'apparato ciascuna da ARC08-03 (li corregge la PR di MS-0605); `### Scalare lo scontro` di DEF-2 non stava in nessuna voce e spariva dalla stampa senza avviso, e nessun controllo lo cerca; la versione da stampa della 2A approvata non è stata trovata; la legenda della H3-1 occupa tre pagine semivuote; la testatina di pagina 1 esce dal margine; la frase di DEF-1 «Sotto c'è la mappa del pendio» non vale con le mappe spostate.
+
+### MS-0608 · 2026-12-24 · R-362: le note di lavoro fuori dalla stampa
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-362
+- **Temi:** stampa booklet inferred note-di-lavoro arc07 arc08 lettura-a-freddo
+- **Origine:** coordinatore, 24/12, stampa dell'ARC-08.
+- **Testo:** `dmcore.testo.togli_note_di_lavoro`, chiamata da `leggi_per_la_stampa`, toglie le note `[INFERRED…]` e scrive su stderr quante e da quale file. Nei sorgenti restano; la marca nuda fra apici inversi citata in una frase resta; il riscontro scritto a parole resta e il cricchetto lo conta.
+- **Decisioni:** toglierle dalla stampa invece di tenerle come avviso al DM (com'era il commento in `misura_standard_tavolo.py`): al tavolo il DM le ha lette ad alta voce il 2026-11-03.
+- **Misura:** note `[INFERRED…]` nel testo da stampa di `ARC07-DEF-4` da 14 a 0; tolti i tetti di cinque booklet ARC-07 (18, 1, 19, 18, 3), resta 1 nel Giardino PF1e; `validate_booklets`: 29 manifest ok.
+- **Questioni aperte:** rilievo del lettore a freddo: senza la nota, scelte non confermate dal DM stampano come fatti (in `ARC07-DEF-4`, per esempio i numeri del re e del congegno, la posizione degli argani sulla mappa). La frase «Equipaggiamento e talenti sono INFERRED» delle guardie reali è testo e resta. La nota su «Drakh gorûn» (A.5) dice «card aperta», ma la tabella delle domande la dà chiusa il 05/12: da togliere o aggiornare nel sorgente.
+- **Seguito (24/12):** il coordinatore non ha accettato che una scelta mai confermata sembrasse un fatto: i volumi con almeno un capitolo `tag: dm` chiudono con «Scelte ancora da confermare», una riga per domanda con la scena (13 nel volume d'arco). Il rosso di `test_misura_documentazione` nella suite intera è una corsa fra prove che succede anche su main: `test_validate_docs` scrive ADR finti in `plans/adr/` mentre l'altra conta gli ADR del README.
+
+### MS-0609 · 2026-12-24 · R-363: italiano non traduttese, nessuno standard
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-363
+- **Temi:** italiano traduttese calchi lettori a freddo giudici ciechi booklet campale serate misura prosa
+- **Origine:** Jfs, 24/12: i giocatori criticano l'italiano che sa di inglese tradotto; va misurato e ridotto, e il metodo diventa standard per i booklet solo se la misura migliora davvero.
+- **Testo:** quattro lettori a freddo specializzati (lessico, ordine, pronomi, voce) e tre giudici ciechi. Provati prima i lettori generici (45-55% dei calchi messi apposta) e un classificatore su testi dell'Ottocento (inutile sugli archi), scartati.
+- **Decisioni:** bocciata la regola a un lettore, non valutabile quella a due: sui read-aloud delle serate (184 frasi, 2873 parole) due lettori ne segnano 17, meno delle 20 coppie per i giudici, e il numero non si abbassa. Nessuno standard, nessun altro tentativo: resta un aiuto alla rilettura, e le frasi segnate da due lettori si correggono comunque (Jfs voleva lo standard solo se la misura migliorava davvero). La passata di correzione si fa comunque su ogni testo di gioco nuovo o riscritto, prima della stampa (Jfs, 24/12 alle 23:36): `italiano-nativo.md` §8 e `GUIDA-BOOKLET-E-PDF.md` §9, senza cancello.
+- **Misura:** «basta un lettore» sul libretto congelato: densità -27% e -18%, giudici 15/14/15 e 12/14/13 su 20, non passa. Prova su 199 frasi: un lettore 87% dei calchi e 62% di quelli veri, due lettori 78% e 34% (10 su 29). Lo stesso testo «prima» ha dato 17,1 e 5,9 per 1.000 in giri diversi.
+- **Questioni aperte:** il costo in token per booklet non è misurato. Istruzioni dei lettori, elenco e risultati stanno in `/mnt/project-files/italiano-2026-12-24/controllo/serate/`, fuori dal repo.
+
+### MS-0610 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-364
+- **Temi:** arc-08 battaglia campale libretto urgenze sorvolo gesti simulatore scaramuccia pregen canone
+- **Origine:** incarico di Jfs del 24/12: rifinire i manuali della campale che sono nell'arco, senza manuali nuovi, con giocatori e DM distinti, esempi a gradini, pregen e unità speciali; il 6 gennaio si prova con scaramucce dalla semplice alla complessa.
+- **Testo:** `ARC08-18` riscritto; fogli `ARC08-05`, `06`, `07` per la scaramuccia al ponte; simulatore in `plans/esperimenti/battaglia-campale-2026-12-24/`. Ai lettori simulati i punti oscuri del libretto sono scesi da 4/4/11 a 0/0/0 in tre giri; nella scaramuccia, al terzo giro, due lettori su tre senza punti oscuri e il terzo uno solo, poi chiuso. Sono letture simulate, non il tavolo. I numeri dei giudici a freddo sul testo di partenza: giocatori 6/10, DM 4/10.
+- **Decisioni:** di Jfs: 2 urgenze al giorno, una da due eroi, orda che reagisce, orsi e fumo, tutorial a gradini, pausa col foglio perdite, «Comandare non due round di fila», finale fisso con perdite possibili, libretto ai giocatori prima del DM (card «Sì, si parte»); il sorvolo di Fauci colpisce un solo reparto di balestrieri; l'eroe del settore caduto continua altrove; un solo modo di gioco per tutto il gruppo, di norma B; la tabella «Chi difende cosa» segue lo schema originale, con chi muove e i sostituti. Del thread, reversibili: Yrsa al Cancello, duello col comandante al primo dei due round dell'urgenza, con la retroguardia nemmeno 0 PFU costa morale, soglia della scaramuccia a 18. Del coordinatore, regole di prova e non canone: 2 PFU senza tiro ed eroe ferito senza 3d6.
+- **Misura:** 62 test del simulatore verdi, ora lanciati anche dalla CI. INFERRED aperti da 107 a 118 e box read-aloud da 609 a 614 nella prima parte; a fine giornata 125 e 621 (baseline aggiornata). Regole di partenza, senza brecce nei giorni 1-2: 73% giocando bene, 19% a caso. Scaramuccia, vittorie simulate 74/80/86% con scelte buone al 50/60/70. Durata dei round stimata 40-95 minuti se si tira tutti insieme. Il gesto di Muro di Pietra, reso come gesto vero, porta il terzo giorno solo da 43,4±1,4 a 41,7±1,1; la «terza voce» di Nala è contro il canone (il Coro vuole tre Cantitrici) ed è diventata Ispirare Competenza su Sigrun.
+- **Seconda parte della giornata:** battaglia media (`ARC08-08`, `09`) col duello su canale, pedana e carico; booklet del DM `ARC08-19`; fascicoli brevi generati da `fascicoli.py` (scaramuccia 8 e 3 pagine, battaglia media 10 e 4), con le mappe dentro e tenuti fuori dal repo. I test del simulatore sono ora 96. Col duello vero il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: per la prova valgono morale 2 e i due gesti, regola di prova.
+- **Questioni aperte:** se il presagio di Dara tolga agli orchi il +1 AU e il −2 DU (consigliato sì); le varianti del duello con Grimjaw, dopo il 6/1; in `battaglia media` Harbek supera la fascia (82% con la fune) e il duello in coppia si vince fra 88 e 100%. Manca la prova al tavolo.
+- **Rimandi:** nodi R-364..R-374; dipendenza da R-264 (schede dei pregen).
+
+### MS-0611 · 2026-12-24 · R-375: le prove non scrivono più nel repo
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-375
+- **Temi:** test pytest parallelo rosso-casuale validate_docs misura_documentazione CI
+- **Origine:** coordinatore, 24/12; il difetto era fra le questioni aperte di MS-0608.
+- **Testo:** `test_validate_docs.py` scriveva ADR e documenti finti dentro il repo. Con la suite in parallelo, `test_misura_documentazione` e le altre prove sul repo vero li vedevano e diventavano rosse a caso. Ora i documenti finti stanno in cartelle temporanee e le collisioni di numero in un repo git minimo con la copia di `validate_docs.py`, verde prima di ogni ADR finto. In CI e nel gate il modulo girava in serie (`SCRIVONO_NEL_REPO`), quindi la corsa capitava con `pytest -n auto` senza filtro; ora il modulo torna nel giro parallelo.
+- **Decisioni:** spostare le scritture e togliere il modulo dall'elenco di quelli in serie di `conftest.py`.
+- **Misura:** file scritti nel repo da quelle prove da 7 a 0; con un ADR finto in `plans/adr/` `test_misura_documentazione` fallisce (riprodotto prima della correzione).
+- **Questioni aperte:** la prova di guardia copre `Path.write_text` delle prove di `validate_docs`, non le altre suite.

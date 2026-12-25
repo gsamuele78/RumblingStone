@@ -236,6 +236,7 @@ ricorda (P1, D14). Il trattino lungo dopo «lui» è caduto con loro.
       riscrivi)
 - [ ] Zero: *realizzare* · *eventualmente* · *assumere* · *supportare* ·
       *confidente* · *attualmente* · *opportunità* (→ *occasione*)
+- [ ] Prima della stampa, **passata a due lettori** (piano di ripresa, R-363)?
 
 ---
 

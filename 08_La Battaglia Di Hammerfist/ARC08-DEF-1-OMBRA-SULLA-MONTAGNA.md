@@ -84,7 +84,7 @@ Scena 1) `[CANONE — DM 2026-11-30]`.
    decide la ricognizione (1A), e il suo prezzo è non farsi vedere.
 2. **Le decisioni.** Come si dividono le forze, dove sta il Re, chi scende
    nelle gallerie, cosa si rinforza (1B). Ogni prova dà una leva del
-   libretto. Il modo di gioco e «Chi tiene cosa» si scelgono all'alba del
+   libretto. Il modo di gioco e «Chi difende cosa» si scelgono all'alba del
    Giorno 1, nella Sessione 2.
 3. **La prima battaglia.** Sul pendio, le squadre dei quattro scavano
    trappole finché l'avanguardia non le scaccia (1D). Ogni trappola annulla
@@ -115,8 +115,8 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 - Le **sei schede** con le **carte dei poteri** (Handout 1-4b e 1-4b bis):
   i giocatori le hanno già, scelte con le gemme la sera del duello; le altre
   due restano al DM con i loro eroi. L'**Handout 0**, in apertura.
-- Il **libretto** (`ARC08-18`), che si spiega a pezzi: stasera i paragrafi 1, 3
-  e 4, Combattere e Comandare del 5, la tacca del 7 e il 13. L'ordine è al §5 di
+- Il **libretto** (`ARC08-18`), che si spiega a pezzi: stasera i gradini 1
+  e 2, lo Scavare e il paragrafo 13. L'ordine è al §5 di
   questo master, ripreso dal «Libretto» §12. Il mazzo, le carte e la ferocia sono del DM (`ARC08-19` §4).
 - **Quattro d20 rossi e quattro bianchi**; il **foglio dei reparti**
   («Libretto» §14), una riga a testa; il **tracciatore dell'avanguardia**
@@ -978,16 +978,16 @@ e una prova la sostiene.
 
 | Decisione | Cosa si decide | La prova | La leva |
 |---|---|---|---|
-| **1 · Distribuzione delle forze** | i capitani hanno già diviso i reparti fra i settori; i quattro dicono dove la divisione non regge | Diplomazia **CD 18** | riuscita, all'alba del Giorno 1 il gruppo scambia **due reparti** fra i settori |
+| **1 · Distribuzione delle forze** | i capitani hanno già diviso i reparti fra i settori; i quattro dicono dove la divisione non regge | Diplomazia **CD 18** | riuscita, all'alba del Giorno 1 il gruppo scambia **due reparti** fra i settori `[INFERRED — Che cosa vale questa leva, se il libretto lascia scambiare i reparti a tutti prima del primo round?; base: «Libretto» §1, «Finché non comincia il primo round potete scambiarvi i reparti»]` |
 | **2 · Difese magiche** | dove vanno le rune e i chierici | nessuna qui | si fa nella Preparazione, opzione B (Scena 6) |
 | **3 · Il Re e il Cancello** | dove sta il Re il primo giorno | Diplomazia **CD 18**, o una ragione che regga (sotto) | riuscita, il Re comanda dal cortile; se no, è al Cancello accanto a Borin |
 | **4 · Evacuazione dei civili** | quanti scendono nelle gallerie, e quando | Diplomazia **CD 18** | riuscita, la riga «Evacuazione» di `ARC08-10` §5.3 non scende sotto «parziale» |
 
-Il Consiglio non usa il libretto, che i giocatori non hanno ancora. Come si
-combatte (i modi A, B e C del «Libretto» §9) e chi tiene quale settore (la
-tabella «Chi tiene cosa», «Libretto» §1) si scelgono all'alba del Giorno 1, all'inizio
-della Sessione 2, quando il libretto lo chiede; lì si applicano anche i due
-reparti scambiati.
+Il Consiglio non usa il libretto, anche se i giocatori l'hanno già ricevuto e
+letto prima della serata. Il modo di giocare, uno solo per tutto il gruppo e di
+norma il B («Libretto» §9), e chi tiene quale settore («Chi difende cosa»,
+«Libretto» §1) si scelgono all'alba del Giorno 1, all'inizio della Sessione 2;
+lì si applicano anche i due reparti scambiati.
 
 **Il Re e il Cancello.** Il Re vuole stare al Cancello il primo giorno.
 Borin lo conosce: con Diplomazia **CD 18** o con una ragione che regga (un re al
@@ -999,7 +999,7 @@ così `[CANONE — DM 2026-11-04, P16, Grimjaw e il Re]`.
 
 **La Madre Superiora e le Cantitrici.** Dana vuole le Cantitrici sulle
 Mura. Se i quattro la sostengono, è lì che il secondo giorno saranno da
-proteggere: è l'obiettivo «Cantitrici protette» del libretto, che si annuncia
+proteggere: è l'obiettivo «Cantitrici protette» dell'assedio, che si annuncia
 all'alba del Giorno 2 (`ARC08-19` §4). Se la contraddicono, le Cantitrici
 vanno dove decide il Re, e l'obiettivo resta lo stesso.
 
@@ -1076,18 +1076,17 @@ pezzo del libretto viene dopo il drago (§5).
 
 ## §5 — IL LIBRETTO, A PEZZI `[CANONE — DM 2026-10-21]`
 
-Il libretto si spiega quando serve, non tutto in apertura. Tre pezzi, gli
-stessi del «Libretto» §12 («Cosa si spiega quando») e dell'Handout 0: se
-cambiano lì, si cambiano qui.
+I giocatori hanno il libretto in mano da prima della serata e lo leggono da
+soli. Al tavolo si riprende quando serve, in tre pezzi, gli stessi del
+«Libretto» §12 («Quando spiegare le regole»): se cambiano lì, si cambiano qui.
 
 | Quando | Quanto | Cosa si spiega |
 |---|---|---|
 | **in apertura** (Scena 1) | 30 secondi | che stasera c'è una battaglia a reparti, con un dado rosso e uno bianco, e che le regole arrivano prima della battaglia |
-| **dopo il drago, prima della scaramuccia** (fra la Scena 7 e la Scena 8) | 10-15 minuti | i paragrafi 1 (in una pagina), 3 (la tabella unica) e 4 (gli ordini) con lo **Scavare**, il gesto Combattere e Comandare del 5, la tacca del 7 e le regole del pendio del 13; poi il primo round giocato piano, come l'esempio del 10. Il morale non si spiega: il DM dice quanto vale sui dadi («+1 a tutti i vostri dadi») |
-| **all'inizio della Sessione 2** | il resto | il morale (paragrafo 6), la notte (8), i modi di gioco (9) con «Chi tiene cosa» (1) |
+| **dopo il drago, prima della scaramuccia** (fra la Scena 7 e la Scena 8) | 10-15 minuti | i gradini 1 e 2, l'ordine **Scavare** e il paragrafo 13, quello del pendio; poi un round giocato con calma. Il morale è nel gradino 2: il DM ne dice il numero di stasera |
+| **all'inizio della Sessione 2** | il resto | i gradini 3, 4 e 5 (urgenze, sfida, fine del giorno), «Chi difende cosa» (1), la breccia e le macchine (7 e 7-bis), il modo di giocare (9) |
 
-Quello che il «Libretto» §12 non nomina (i paragrafi 2, 7-bis, 11 e
-14, e il resto del 5) i giocatori lo leggono da sé, e il DM lo richiama quando serve.
+Il resto i giocatori lo hanno letto da sé, e il DM lo richiama quando serve.
 
 **Il primo round si gioca lento.** Nel round 1 dell'avanguardia il DM
 chiama i passi uno alla volta («l'orda avanza», «gli ordini», «i rossi», «i
@@ -1756,7 +1755,7 @@ da **+1**; le leve di morale si sommano, tetto ±5, sui dadi ±2.
 | 1A · «pulito» («Eliminazione silenziosa») | la carta **I giganti** non si gioca il Giorno 1 | |
 | 1A · il prigioniero ha parlato (Intimidire CD 23) | +2 a colpire nei primi 3 round del duello **Sfidare** contro Gorthak | |
 | 1A · il sergente morto o preso | nella Scena 8 il round 3 arriva senza il suo +1 | |
-| 1B-1 · Diplomazia CD 18, le forze | all'alba del Giorno 1 il gruppo scambia due reparti fra i settori di «Chi tiene cosa» | |
+| 1B-1 · Diplomazia CD 18, le forze | all'alba del Giorno 1 il gruppo scambia due reparti fra i settori di «Chi difende cosa» | |
 | 1B-1 · il Re convinto (Diplomazia CD 18, o una ragione) | il Re comanda dal cortile il Giorno 1; se no, è al Cancello accanto a Borin | |
 | 1B-1 · Diplomazia CD 18, l'evacuazione | | `ARC08-10` §5.3 Evacuazione non sotto «parziale» |
 | 1B-2 · Artigianato (pietra) CD 20, o *scolpire pietra* | +1 al bianco in un settore a scelta, il Giorno 2 | |

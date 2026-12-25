@@ -790,7 +790,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
     *   **Suggestione:** Puoi influenzare le azioni di una creatura.
 *   **Incantesimi** (CD 14 + livello): al giorno 3 trucchetti, 4 di 1°, 4 di 2°, 2 di 3°; ne conosci 6, 4, 4 e 3.
 *   **Incantesimi Chiave:**
-    *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +6 m di velocità (12 m in tutto).
+    *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità (al massimo il doppio: un nano a 6 m arriva a 12 m).
     *   **Suggestione (2° liv, TS Volontà CD 16):** come quella della musica, ma dura 8 ore.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
@@ -800,7 +800,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 ---
 <div style="page-break-before:always"></div>
 
-### **RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco**
+### **RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco** `[CANONE — DM 2026-11-15]`
 **Classe:** Nana Maga Invocatrice 10°/Maestra del Sapere 3° (GS 13)
 **Ruolo:** Artiglieria arcana, controllo del campo, sapere antico.
 > *"Hai passato quarant'anni a ricopiare le rune che i chierici non sanno più leggere. Parli poco e scrivi molto. In battaglia sei l'artiglieria di Hammerfist: dove indichi col bastone, la pietra prende fuoco."*
@@ -831,7 +831,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 ---
 <div style="page-break-before:always"></div>
 
-### **YRSA PORTASTENDARDO, lo Stendardo dei Novanta**
+### **YRSA PORTASTENDARDO, lo Stendardo dei Novanta** `[CANONE — DM 2026-11-15]` `[PF1e]`
 **Classe:** Nana Cavaliera 12°, Ordine del Drago (GS 12; classe di Pathfinder 1e)
 **Ruolo:** Portastendardo, comandante di fila, supporto in mischia.
 > *"Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro. Non sei tu che uccidi il campione nemico: sei tu che fai reggere la fila mentre gli altri lo fanno."*
@@ -855,7 +855,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
 *   **Sfida (4/giorno, azione veloce):** scegli un nemico. Contro di lui fai **+18 danni** in mischia (12 della sfida, 6 del bonus della classe preferita), i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri. Tu hai −2 alla CA contro tutti gli altri.
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, +2 alla DMC, +4 se chi tenta la manovra è più grande di te e dell'alleato): uno per uso.
-*   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
+*   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m, te compresa, dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.
 *   **Carica del Cavaliere e Carica Possente** valgono solo in sella: sulle mura non si usano.
 *   **Attacco Poderoso:** −4 a colpire e +8 ai danni (regola PF1e della scheda canone, Bestiario/png/Yrsa): **+19/+14/+9** (1d10+18).
