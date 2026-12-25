@@ -12383,6 +12383,11 @@ intorno al re o verso la porta: un'azione standard, alla gittata di
 | Hrolf Spaccascudi e Yrsa Portastendardo | due dei dieci capi, gli unici con un nome. Hrolf è il primo che sale sull'altare quando cade Dana. Yrsa tiene lo stendardo di Hammerfist in mezzo al blocco di scudi, e quando i novanta gridano lo alza | Hrolf non parla, si mette davanti. Yrsa grida il nome della fortezza per prima, e gli altri le vanno dietro |
 | il capo degli orchi | il più grosso, con un elmo nanico preso sulle mura. Vuole uscire vivo e tenersi l'elmo | urla ordini in orchesco finché ha qualcuno a cui darli, poi niente |
 
+**Se Yrsa è morta nell'assedio** (`ARC08-DEF-2`, Scena 3, «Se un pregen è
+morto»), qui non c'è: torna ad assedio finito. Lo stendardo lo tiene un altro
+dei dieci capi, senza nome, e il nome della fortezza lo grida lui per primo.
+
+
 **Scheda d'entrata — Re Thorek Hammerfist, il re che doveva morire oggi** *(statistiche: Appendice A.6, e la Guida DM dell'ARC-08, PNG Alleati)*
 
 | | |
@@ -12986,7 +12991,7 @@ ginocchio sul re, sull'altare.
   | 9-10 | **Grimjaw + 10 Orog** (se vivo) | vede il ribaltone: ritirata strategica O sfida personale a Thorik; se già morto → capitano minore, auto-ritirata |
 - **⏱️ Timing dell'Apparizione (due regie valide)**: giocando il **3B completo**
   (lato ARC-08, coi PNG giocabili Borin/Dara/Harbek/Nala; nella regia breve
-  sono fra i dieci capi al centro, e non parlano) i PG appaiono al
+  quelli ancora vivi sono fra i dieci capi al centro, e non parlano) i PG appaiono al
   **Round 8**, nel mezzo dell'ondata 3; giocando **solo il lato ARC-07**
   (questo capitolo Scena 2, arrivo compresso) appaiono nell'istante in cui le porte cedono.
   Stessa scena, stesso altare: cambia solo quanto assedio si gioca prima.
@@ -13591,4 +13596,5 @@ Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scri
 - Equipaggiamento: nessuna fonte (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 - La distribuzione delle caratteristiche (Des 13) non ha fonte nel repo; Des 13 serve a Schivare e non cambia il modificatore, +1 come con 12 (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
 - Il regolista conferma questi danni medi? (vedi «A.5 Re Thorek I, Sorella Brynja e il congegno degli argani»)
+- Se Yrsa è morta nell'assedio, chi tiene lo stendardo nella Scena 2? (vedi «Il round di sorpresa, un gesto a testa»)
 

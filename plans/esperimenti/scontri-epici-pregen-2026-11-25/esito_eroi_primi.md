@@ -62,8 +62,8 @@
 |---|---|---|---|---|---|---|---|
 | Borin | 25% | 0% | 0% | 2.9 | – | 99% | 0% |
 | Borin + Yrsa | 71% | 29% | 4% | 2.0 | 2.0 | 52% | 20% |
-| Borin + Dara | 92% | 8% | 12% | 1.9 | 2.1 | 59% | 13% |
-| Borin + Yrsa + Dara | 68% | 32% | 64% | 1.1 | 1.9 | 4% | 47% |
+| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.2 | 71% | 7% |
+| Borin + Yrsa + Dara | 59% | 41% | 47% | 1.2 | 2.0 | 10% | 44% |
 | Borin + Yrsa + Ragnhild | 84% | 16% | 85% | 1.0 | 1.8 | 2% | 46% |
 
 ## Gorthak, oggi, con lo sportello
@@ -74,17 +74,17 @@
 | Yrsa | 77% | 9% | 4% | 2.5 | 2.7 | 48% | 17% |
 | Borin + Yrsa | 86% | 14% | 0% | 2.3 | 2.9 | 55% | 9% |
 | Yrsa + Borin | 86% | 14% | 4% | 2.1 | 2.6 | 10% | 34% |
-| Borin + Dara | 92% | 8% | 13% | 1.9 | 2.0 | 67% | 9% |
-| Borin + Yrsa + Dara | 56% | 44% | 13% | 1.8 | 2.0 | 21% | 30% |
-| Yrsa + Borin + Dara | 51% | 49% | 25% | 1.5 | 2.0 | 2% | 54% |
+| Borin + Dara | 98% | 2% | 5% | 2.1 | 2.2 | 81% | 4% |
+| Borin + Yrsa + Dara | 74% | 26% | 5% | 1.9 | 2.0 | 34% | 21% |
+| Yrsa + Borin + Dara | 58% | 42% | 12% | 1.8 | 2.0 | 4% | 50% |
 | Borin + Yrsa + Ragnhild | 71% | 29% | 44% | 1.4 | 2.0 | 14% | 31% |
 | Yrsa + Borin + Ragnhild | 76% | 24% | 63% | 1.2 | 1.9 | 2% | 54% |
 | Harbek + Nala | 0% | 0% | 0% | – | – | 100% | 0% |
-| Harbek + Nala + Dara | 99% | 1% | 3% | 2.3 | 2.7 | 98% | 0% |
+| Harbek + Nala + Dara | 100% | 0% | 1% | 2.8 | 3.1 | 99% | 0% |
 | Harbek + Nala + Ragnhild | 100% | 0% | 4% | 2.1 | – | 97% | 0% |
-| Ragnhild + Dara | 98% | 2% | 85% | 1.1 | 1.9 | 0% | 87% |
+| Ragnhild + Dara | 99% | 1% | 68% | 1.3 | 1.9 | 0% | 86% |
 | Ragnhild | 100% | 0% | 0% | 2.5 | – | 0% | 72% |
-| Dara | 99% | 1% | 2% | 2.5 | 3.0 | 0% | 100% |
+| Dara | 100% | 0% | 0% | 3.2 | 3.0 | 0% | 100% |
 
 ## Gorthak, oggi, con lo sportello, il secondo randello come sulla scheda (2d6+5)
 
@@ -93,8 +93,8 @@
 | Borin | 28% | 0% | 0% | 2.9 | – | 98% | 0% |
 | Borin + Yrsa | 84% | 16% | 0% | 2.3 | 2.9 | 47% | 12% |
 | Yrsa + Borin | 86% | 14% | 3% | 2.2 | 2.6 | 5% | 40% |
-| Borin + Dara | 91% | 9% | 12% | 1.9 | 2.0 | 55% | 13% |
-| Borin + Yrsa + Dara | 54% | 46% | 12% | 1.8 | 2.0 | 16% | 35% |
+| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.1 | 67% | 7% |
+| Borin + Yrsa + Dara | 72% | 28% | 5% | 1.9 | 2.0 | 26% | 25% |
 | Borin + Yrsa + Ragnhild | 69% | 31% | 44% | 1.4 | 2.0 | 9% | 39% |
 | Yrsa + Borin + Ragnhild | 77% | 23% | 64% | 1.2 | 1.9 | 0% | 59% |
 
@@ -105,8 +105,8 @@
 | Borin | 29% | 0% | 0% | 2.9 | – | 98% | 0% |
 | Borin + Yrsa | 84% | 16% | 0% | 2.3 | 3.0 | 41% | 14% |
 | Yrsa + Borin | 87% | 13% | 4% | 2.1 | 2.6 | 5% | 41% |
-| Borin + Dara | 90% | 10% | 13% | 1.9 | 2.0 | 53% | 14% |
-| Borin + Yrsa + Dara | 55% | 45% | 12% | 1.8 | 2.0 | 13% | 37% |
+| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.2 | 65% | 7% |
+| Borin + Yrsa + Dara | 72% | 28% | 5% | 1.9 | 2.0 | 20% | 28% |
 | Borin + Yrsa + Ragnhild | 71% | 29% | 44% | 1.4 | 2.0 | 8% | 39% |
 | Yrsa + Borin + Ragnhild | 76% | 24% | 62% | 1.2 | 1.9 | 1% | 60% |
 
@@ -114,12 +114,12 @@
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.1 | 80% | 4% |
-| Borin + Yrsa + Dara | 75% | 25% | 6% | 1.9 | 2.1 | 34% | 20% |
-| Yrsa + Borin + Dara | 60% | 40% | 12% | 1.8 | 2.0 | 4% | 49% |
-| Harbek + Nala + Dara | 100% | 0% | 1% | 3.0 | 3.6 | 99% | 0% |
-| Ragnhild + Dara | 98% | 2% | 63% | 1.4 | 2.0 | 0% | 85% |
-| Dara | 100% | 0% | 1% | 3.4 | 3.8 | 0% | 100% |
+| Borin + Dara | 98% | 2% | 3% | 2.2 | 2.2 | 84% | 3% |
+| Borin + Yrsa + Dara | 81% | 19% | 3% | 2.0 | 2.1 | 39% | 17% |
+| Yrsa + Borin + Dara | 64% | 36% | 10% | 1.9 | 2.0 | 5% | 47% |
+| Harbek + Nala + Dara | 100% | 0% | 0% | 3.2 | – | 100% | 0% |
+| Ragnhild + Dara | 99% | 1% | 58% | 1.4 | 2.0 | 0% | 84% |
+| Dara | 100% | 0% | 0% | 3.7 | 4.5 | 0% | 100% |
 
 ## Gorthak Avanzato (scartato), con lo sportello
 
@@ -128,8 +128,8 @@
 | Borin | 1% | 0% | 0% | 2.6 | – | 100% | 0% |
 | Borin + Yrsa | 83% | 4% | 0% | 3.0 | 3.2 | 93% | 1% |
 | Yrsa + Borin | 81% | 9% | 3% | 2.7 | 2.9 | 56% | 10% |
-| Borin + Dara | 100% | 0% | 2% | 2.4 | 2.1 | 97% | 1% |
-| Borin + Yrsa + Dara | 90% | 10% | 2% | 2.1 | 2.3 | 74% | 5% |
+| Borin + Dara | 100% | 0% | 0% | 3.0 | 2.5 | 99% | 0% |
+| Borin + Yrsa + Dara | 93% | 7% | 1% | 2.3 | 2.6 | 81% | 3% |
 | Borin + Yrsa + Ragnhild | 88% | 12% | 8% | 1.9 | 2.0 | 66% | 7% |
 | Yrsa + Borin + Ragnhild | 84% | 16% | 24% | 1.7 | 2.1 | 21% | 27% |
 
