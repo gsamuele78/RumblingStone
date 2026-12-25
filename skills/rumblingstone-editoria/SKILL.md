@@ -303,6 +303,11 @@ I primi da cercare quando «il PDF viene male».
    (`validate_corredo.py`). Il rilevatore legge il testo del PDF, perché la
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
+9. **Le note di lavoro `[INFERRED…]`** (R-362). Nel sorgente segnano ciò che
+   non è canone; al tavolo il DM le leggeva ad alta voce. →
+   `dmcore.testo.togli_note_di_lavoro` le toglie dalla stampa e dice quante e
+   da quale file. Restano nei sorgenti, e in stampa la scelta aperta si legge
+   come un fatto. Il riscontro scritto a parole («da verificare») non si toglie.
 
 ### Il fregio del margine e il carattere (ADR-0184, ADR-0189, ADR-0197)
 

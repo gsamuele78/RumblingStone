@@ -5928,3 +5928,20 @@ Quello che gli eroi notano in ogni zona senza tirare un dado, e quello che il DM
 | Mare di tende | mille fuochi fino all'orizzonte; una tenda più alta, nera | un russare che non si interrompe mai del tutto | grasso bruciato, ferro, bestia | quale tenda è del generale, se non l'hanno dedotta; chi è Vatore |
 | Mura all'alba | scale contro la pietra; nani spalla a spalla | il boato di diecimila gole che diventa uno solo | fumo, sangue di nano, corda bagnata degli arieti | che la linea terrà; il nome di Hald, se non l'hanno letto sulla lastra o avuto da Balvar |
 
+
+\page
+
+# Scelte ancora da confermare
+
+{{note
+##### ⚠ SOLO DM
+Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
+}}
+
+Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scritte come le altre.
+
+- Quanto sono lunghe le scale d'assedio? (vedi «ZONA 3 — Le Mura all'Alba»)
+- Quanto arriva Aegis Fang scagliata? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- Il grido di ripiego è «Agli argani!»? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- Il terremoto tocca un drago in volo? (vedi «PG che volano o saltano — quota, raggio, cosa non possono fare»)
+
