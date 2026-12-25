@@ -258,9 +258,9 @@
     {
       "terrain": "🟤",
       "rect": [
+        25,
         24,
-        24,
-        5,
+        4,
         1
       ]
     },
@@ -578,6 +578,26 @@
       "label": "soffitto instabile",
       "codice": "crollo-ovest",
       "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        24,
+        23
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        24,
+        24
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
     }
   ],
   "units": [
@@ -704,7 +724,8 @@
     "🪵": "Puntello di legno vecchio",
     "🪜": "Scala a gradini, quota in metri",
     "💀": "Soffitto instabile: zona di crollo",
-    "🟨": "Scavo di stanotte, roccia chiara"
+    "🟨": "Scavo di stanotte, roccia chiara",
+    "🕳": "Fenditura 1,5 m, fonda 6 m"
   },
   "taglie": [
     {

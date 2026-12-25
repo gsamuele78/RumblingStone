@@ -137,7 +137,7 @@
 <text x="37" y="909.0" font-size="10" text-anchor="end" fill="#7a6a50">30</text>
 <g class="scritta"><rect x="329.46" y="166" width="189.07" height="24" rx="4" fill="#1a140a"/><text x="424" y="184" font-size="16" font-weight="bold" text-anchor="middle" fill="#f4ead2">TORRE EST: CAMERA</text></g>
 <g class="scritta"><rect x="424.81" y="502" width="222.38" height="24" rx="4" fill="#1a140a"/><text x="536" y="520" font-size="16" font-weight="bold" text-anchor="middle" fill="#f4ead2">RAMO NUOVO DEI NANI</text></g>
-<g class="scritta"><rect x="160.23" y="502" width="191.54" height="24" rx="4" fill="#1a140a"/><text x="256" y="520" font-size="16" font-weight="bold" text-anchor="middle" fill="#f4ead2">ACQUA SUI GRADINI</text></g>
+<g class="scritta"><rect x="469.18" y="642" width="245.65" height="24" rx="4" fill="#1a140a"/><text x="592" y="660" font-size="16" font-weight="bold" text-anchor="middle" fill="#f4ead2">SCALA DI MEZZO BAGNATA</text></g>
 <g class="scritta"><rect x="49.09" y="866" width="245.82" height="24" rx="4" fill="#1a140a"/><text x="172" y="884" font-size="16" font-weight="bold" text-anchor="middle" fill="#f4ead2">ZETH-A VECCHIA: FOGLIO 1</text></g>
 <g class="capo" data-lato="2"><rect x="355.5" y="389.5" width="53" height="53" fill="#4a0d10" fill-opacity="0.22" stroke="#1a140a" stroke-width="2.4" stroke-dasharray="7 3"/><polygon points="382,388 410,416 382,444 354,416" fill="#c8282e" stroke="#0d0906" stroke-width="3.5"/><polygon points="382,392 406,416 382,440 358,416" fill="none" stroke="#f4ead0" stroke-width="1.8"/><path class="sagoma gigante" transform="translate(382 416) scale(0.1540)" fill="#fdf6e0" d="M16 -52C40 -60 62 -34 46 -14C38 -2 24 -6 16 -2L-30 46Q-40 54 -48 46Q-54 38 -46 30L2 -18C0 -34 4 -46 16 -52Z"/></g>
 <g class="richiamo"><path d="M428.27 458L458.27 458" stroke="#efe4c9" stroke-width="3.6" fill="none"/><path d="M428.27 458L458.27 458" stroke="#1a140a" stroke-width="1.3" fill="none"/><circle cx="428.27" cy="458" r="2.6" fill="#1a140a"/></g>
@@ -194,7 +194,7 @@
 <rect x="46" y="1278" width="19" height="15" fill="#b7a888" stroke="#4a3c26"/><rect x="46" y="1278" width="19" height="15" fill="url(#t_pendio)"/><circle cx="55.5" cy="1285.5" r="3.5" fill="#8d8270" stroke="#241c10"/>
 <text x="73" y="1290" font-size="11" fill="#3b2e1e">Rocce/macerie (copertura +4 CA, terreno difficile)</text>
 <rect x="46" y="1300" width="19" height="15" fill="#eee6ce"/><path d="M50.75 1300v15M55.5 1300v15M60.25 1300v15" stroke="#3a2f1e"/><path d="M46 1300h19M46 1315h19" stroke="#14100a" stroke-width="2.4"/>
-<text x="73" y="1312" font-size="11" fill="#3b2e1e">Scale, la scalinata di mezzo è bagnata (Equilibrio CD 15 in discesa)</text>
+<text x="73" y="1312" font-size="11" fill="#3b2e1e">Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 15 in discesa)</text>
 <rect x="46" y="1324" width="9" height="11" rx="2" fill="#f6eed6" stroke="#1a140a"/><rect x="56" y="1324" width="9" height="11" rx="2" fill="#1a140a" stroke="#1a140a"/>
 <text x="73" y="1334" font-size="11" fill="#3b2e1e">Quote: col segno (+95 m) = dal piano zero della mappa; targhetta nera senza segno (15 m) = altezza sul piano ai piedi, solo dove non ci sono quote col segno</text>
 <g class="ruolo" data-ruolo="hobgoblin" data-pedina="🔴"><polygon points="55.5,1343.24 63.76,1351.5 55.5,1359.76 47.24,1351.5" fill="#d62828" stroke="#241c10" stroke-width="0.9"/><path class="sagoma hobgoblin" transform="translate(55.5 1351.5) scale(0.0945)" fill="#fdf6e0" d="M0 -60L22 -18H8V54H-8V-18H-22Z"/></g>

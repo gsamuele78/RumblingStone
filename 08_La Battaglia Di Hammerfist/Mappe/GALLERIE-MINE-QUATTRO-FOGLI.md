@@ -114,8 +114,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 21 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 22 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 23 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 ⛰ ⛰
-24 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤
-25 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🪜 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤
+24 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🕳 ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤
+25 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🕳 🟤 🟤 🟤 🟤 🪜 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤
 26 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤
 27 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 28 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -132,6 +132,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @scritta N11 ; RAMO NUOVO DEI NANI
 @scritta E29 ; ZETH-A VECCHIA: FOGLIO 1
 @tipo tattica caverna
+@nome 🕳 ; Fenditura 1,5 m, fonda 6 m
 @nome 🟨 ; Scavo di stanotte, roccia chiara
 @luogo Sotto la Torre Ovest, camera e ramo dei nani
 @quota -9 m ; camera Ovest, INFERRED
@@ -242,7 +243,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo R11-R11 ; veterano
 @scritta N4 ; TORRE EST: CAMERA
 @scritta R16 ; RAMO NUOVO DEI NANI
-@scritta H16 ; ACQUA SUI GRADINI
+@scritta T21 ; SCALA DI MEZZO BAGNATA
 @scritta E29 ; ZETH-A VECCHIA: FOGLIO 1
 @tipo tattica caverna
 @luogo Sotto la Torre Est, camera e nicchia del sergente
@@ -251,7 +252,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @nome 🪵 ; Puntello di legno vecchio
 @nome 🟨 ; Scavo di stanotte, roccia chiara
 @nome 💧 ; Pozza d'acqua 2x3 sul pavimento
-@nome 🪜 ; Scale, la scalinata di mezzo è bagnata (Equilibrio CD 15 in discesa)
+@nome 🪜 ; Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 15 in discesa)
 @taglia L12 ; grande
 @sale I5 ; N
 @sale L26 ; S
@@ -281,7 +282,7 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 | Nemici | Sergente | ⚫ | 1 | — | R11 |
 
 - Pozza 2x3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio o Acrobazia +5 per correre o caricare (CD 10).
-- Il sergente sta nella nicchia (R-S, 7-11) col lume schermato, e tiene sotto tiro galleria e gradini.
+- Il sergente sta nella nicchia (R-S, 7-11) col lume schermato, e tiene sotto tiro la galleria e la testa della scala.
 - La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 15 in discesa; fallito di 5 o piu': proni.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
@@ -290,7 +291,7 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Acqua sui gradini | primo che scende o corre sulla scalinata di mezzo | gradini 17-22 bagnati (in legenda) | Equilibrio CD 15 |
+| Acqua sui gradini | primo che scende o corre sulla scalinata di mezzo | gradini R18-W19 bagnati | Equilibrio CD 15 |
 
 > Quote e misure non scritte nel testo: INFERRED, da verificare con il DM. La pozza e' la scelta del DM.
 
@@ -322,16 +323,16 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 10 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🪜 🪜 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 11 ⬜ ⬜ ⬜ 🚪 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🪜 🪜 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 ⬜ ⬜ ⬜ ⬛ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🪜 🪜 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
-13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔴 🟤 ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
-14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🔴 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🪜 ⛰ ⛰
+12 ⬜ ⬜ ⬜ ⬛ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔴 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🪜 🪜 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
+13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🔴 🟤 🟤 ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
+14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🪜 ⛰ ⛰
 15 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 16 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
 @stile simboli
-@ruolo P13-P13 ; hobgoblin
-@ruolo P14-P14 ; hobgoblin
+@ruolo O12-O12 ; hobgoblin
+@ruolo O13-O13 ; hobgoblin
 @scritta E3 ; ZETH-B: VECCHIA, 372
 @scritta E9 ; PARETE DELLA RUNA
 @scritta AH16 ; POZZO SU: FOGLIO 1
@@ -340,13 +341,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Zeth-B, galleria antica verso la giunzione M7-E
 @quota -36 m ; livello -2 della M7-S, INFERRED
 @dislivello +1,5 m ; la galleria sale verso est
-@deroga zone/separate ; la parete con la runa separa la galleria dalla M7-E di proposito: si apre solo con la runa
-@nome 🚪 ; Parete con la runa (si apre solo con la runa)
+@deroga zone/separate ; la parete con la runa separa la galleria dalla M7-E di proposito: si apre a colpi (durezza 8, 90 pf), con scolpire pietra o con disintegrazione; la runa è già scattata
+@nome 🚪 ; Punto debole di Zeth, muro di 30 cm (durezza 8, 90 pf, a colpi o con scolpire pietra o disintegrazione)
 @nome 🪜 ; Gradini (+1,5 m) e, a est, il pozzo
 @sale AL14 ; N
 @sale Z10-AA12 ; E ; -37,5 m ; -36 m
-@mark 1 ; P13 ; Sentinella hobgoblin (INFERRED)
-@mark 2 ; P14 ; Sentinella hobgoblin (INFERRED)
+@mark 1 ; O12 ; Sentinella hobgoblin (INFERRED)
+@mark 2 ; O13 ; Sentinella hobgoblin (INFERRED)
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -359,10 +360,10 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 
 | Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
 |---|---|---|---|---|---|
-| Nemici | Sentinella hobgoblin | 🔴 | 1 | INFERRED | P13 |
-| Nemici | Sentinella hobgoblin | 🔴 | 1 | INFERRED | P14 |
+| Nemici | Sentinella hobgoblin | 🔴 | 1 | INFERRED | O12 |
+| Nemici | Sentinella hobgoblin | 🔴 | 1 | INFERRED | O13 |
 
-- Le due sentinelle stanno a 18 m dalla parete con la runa: il limite della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.
+- Le due sentinelle stanno a circa 17 m dalla parete con la runa, dentro i 18 m della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.
 - Il pozzo centrale e' un quadretto che sale allo Zeth-A: si passa spremendosi.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
@@ -371,7 +372,7 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Runa aperta | runa attivata dalla parete | quadretto della porta (3,10) aperto | passaggio verso la M7-E |
+| Parete aperta | 90 pf tolti (durezza 8), scolpire pietra o disintegrazione | quadretto D11 aperto | passaggio verso la M7-E |
 
 > Zeth-B e' la galleria antica intera, senza crolli. Le rune sono sulla parete e non compaiono in griglia.
 

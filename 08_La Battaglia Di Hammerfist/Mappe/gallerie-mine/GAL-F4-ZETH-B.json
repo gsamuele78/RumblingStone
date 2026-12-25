@@ -98,7 +98,7 @@
       "rect": [
         4,
         11,
-        11,
+        10,
         1
       ]
     },
@@ -125,16 +125,16 @@
       "rect": [
         10,
         12,
-        5,
+        4,
         1
       ]
     },
     {
       "terrain": "🟤",
       "rect": [
-        16,
+        15,
         12,
-        1,
+        2,
         1
       ]
     },
@@ -161,16 +161,7 @@
       "rect": [
         13,
         13,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        16,
-        13,
-        5,
+        8,
         1
       ]
     },
@@ -249,8 +240,8 @@
       "name": "Sentinella hobgoblin",
       "token": "🔴",
       "at": [
-        15,
-        12
+        14,
+        11
       ],
       "quantity": 1,
       "cr": "INFERRED"
@@ -260,8 +251,8 @@
       "name": "Sentinella hobgoblin",
       "token": "🔴",
       "at": [
-        15,
-        13
+        14,
+        12
       ],
       "quantity": 1,
       "cr": "INFERRED"
@@ -288,7 +279,7 @@
     }
   ],
   "tattiche": [
-    "Le due sentinelle stanno a 18 m dalla parete con la runa: il limite della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.",
+    "Le due sentinelle stanno a circa 17 m dalla parete con la runa, dentro i 18 m della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.",
     "Il pozzo centrale e' un quadretto che sale allo Zeth-A: si passa spremendosi."
   ],
   "evoluzione": [
@@ -299,9 +290,9 @@
       "effetto": "-"
     },
     {
-      "stato": "Runa aperta",
-      "trigger": "runa attivata dalla parete",
-      "griglia": "quadretto della porta (3,10) aperto",
+      "stato": "Parete aperta",
+      "trigger": "90 pf tolti (durezza 8), scolpire pietra o disintegrazione",
+      "griglia": "quadretto D11 aperto",
       "effetto": "passaggio verso la M7-E"
     }
   ],
@@ -312,7 +303,7 @@
   "quota": "-36 m ; livello -2 della M7-S, INFERRED",
   "dislivello": "+1,5 m ; la galleria sale verso est",
   "nomi_in_legenda": {
-    "🚪": "Parete con la runa (si apre solo con la runa)",
+    "🚪": "Punto debole di Zeth, muro di 30 cm (durezza 8, 90 pf, a colpi o con scolpire pietra o disintegrazione)",
     "🪜": "Gradini (+1,5 m) e, a est, il pozzo",
     "⬛": "Parete di roccia lavorata, accanto alla porta della runa"
   },
