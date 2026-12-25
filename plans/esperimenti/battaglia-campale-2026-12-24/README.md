@@ -71,7 +71,7 @@ Comandare 51.
 
 ## Parametri INFERRED (nome in `sim.PARAMETRI`)
 
-- `sorvolo`: ogni reparto di balestrieri perde 1d4 (domanda aperta in `ARC08-19`).
+- `sorvolo`: un solo reparto di balestrieri della Torre Ovest perde 1d4 (`ARC08-19` §5, Giorno 1 round 4, card del DM 2026-12-24: non è più una domanda aperta); «tutti» è la leva misurata a confronto.
 - `breccia_cancello`: il fronte +1 dei giorni 2-3 è la carta «sempre» di DEF-2
   r.1588. Con `solo_se_ceduto` cambia di 0,1 punti.
 - `dm_eroi`: i due del DM stanno in retrovia.

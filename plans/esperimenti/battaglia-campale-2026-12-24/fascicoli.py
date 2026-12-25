@@ -72,7 +72,6 @@ def foglio(testo, nome):
     turni = re.findall(r"(?m)^ +(\d) +\| (\w+) +\| (\w+)", blocco)
     out = ["#set text(size: 11.5pt)\n#show table: set text(size: 11.5pt)\n#set table(inset: 5.5pt)\n", f"= Il foglio dei {nome}\n"]
     if nome == "Veterani":
-        out.append("*Caselle dei briganti, per tutte e due le coppie. A 18 avete vinto.*\n\n#caselle(10)\\\n#v(1mm)#caselle(8)\n")
         chi = "Yrsa e Harbek"
     else:
         chi = "Dara e Nala"
@@ -103,8 +102,7 @@ def giocatori(mappe, immagini):
         disegno(immagini["a"], "84%", "Il tavolo pronto. Cerchi: i briganti. Quadrati: i nani. Esagoni: gli eroi. Il cerchio da solo, sulla riva lontana, è dove aspettano i Mazzieri."),
         "",
         disegno(immagini["b"], "68%", "Alla fine del round 1: restano 7 briganti a sinistra e 9 a destra, e in ogni coppia chi guidava ora fa il gesto.")
-        + "\n\nCaselle dei briganti. Prima: nessuna annerita. Dopo: sei.\\\n"
-          "#range(6).map(i => box(width: 3.4mm, height: 3.4mm, fill: black)).join(h(0.5mm)) #h(0.2mm) #range(12).map(i => box(width: 3.4mm, height: 3.4mm, stroke: 0.6pt)).join(h(0.5mm))",
+        + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su diciotto.",
         "#table(columns: (1fr, 1fr, 1fr), [*Round 1*], [*Prima*], [*Dopo*], [Difesa / assalto], [], [20 / 30], [Ordine], [], [Colpire], "
         "[Che gesto, e contro chi], [], [Combattere, sinistra], [Soldati persi], [nessuno], [uno])",
     ]
