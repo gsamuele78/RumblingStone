@@ -2668,6 +2668,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. le prove degli script della 4050 passano · `python3 -m pytest -q scripts/tests/test_prove_4050*.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-379** Importare `render_map_blender` non sostituisce il renderer già caricato, e le prove delle mappe passano in qualunque ordine
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-25 · Fonte: 22 prove rosse (12 nomi) su main f4b12430 eseguendo insieme i quindici moduli delle mappe, MS-0627 · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: `_carica()` di `render_map_blender.py` riusa un modulo già importato dallo stesso file. Prima ne metteva in `sys.modules` una seconda copia: `render_map_pianta`, importato più tardi, leggeva `STILE` da quella, mentre le prove lo impostavano sulla prima.
+  - Misura: `python3 -m pytest -q scripts/tests/test_simboli_mappe.py scripts/tests/test_render_map_blender.py`; il 25/12 su f4b12430 le due insieme davano 22 falliti, dopo la correzione 0.
+  - Criteri:
+    - [x] a. il driver non sostituisce i moduli già importati · `python3 -m pytest -q scripts/tests/test_render_map_blender.py -k non_sostituisce`
+    - [x] b. i quindici moduli delle mappe passano in parallelo · `python3 -m pytest -q -n auto scripts/tests/test_{resa_mappe,simboli_mappe,stile_per_mappa,contratti_mappe,collaudo_mappe,composizione_mappe,mappe_muri_e_copertura,verifica_mappe,genera_fogli_salita,export_map_png,confronta_mappe,qualita_mappe,misura_mappe_schede,render_map_blender,memoria_storica}.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
