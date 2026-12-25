@@ -16,7 +16,7 @@
 
 | Decisione | Cosa fissa |
 |---|---|
-| **D44** | la postierla è nel muro sud, all'angolo sud-est, sotto la torre est |
+| **D44** | superata il 24 e 25/12: la postierla è una porta segreta nel muro ovest (B10 di M7-B) e si scende dal fianco ovest |
 | **D45** | tre fucine, una per livello: la fucina originale sul cortile, la fucina di Gunnvor al livello −1, la fucina grande sotto le gallerie |
 | **D46** | il 372 è il nucleo della fortezza del 1372: fossato, cortile esterno, torri da 20 m e bastioni vengono dopo |
 | **D47** | l'armeria è accanto alla fucina di Gunnvor |

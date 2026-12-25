@@ -7569,7 +7569,7 @@ ragioni, nelle note di M7-A dell'Atlante.
 M7-R allarga M7-A alla valle intera: le montagne a nord con le miniere, la
 fortezza sul gradone, la spianata degli arieti e i tornanti, la piana col mare
 di tende e il campo del capo, il bosco a est dove posa il portale, le colline a
-sud dove dorme il drago, e la via degli eroi giù per il fianco est. Il riquadro
+sud dove dorme il drago, e la via degli eroi giù per il fianco ovest. Il riquadro
 tratteggiato è M7-A. È uno schema disegnato come M7-A, senza griglia e senza
 scala: dice dove sta ogni cosa, e le distanze sono scritte nella legenda. Non
 serve a muovere le pedine. Si stampa nell'appendice della regione del booklet

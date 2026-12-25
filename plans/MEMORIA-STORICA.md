@@ -7653,7 +7653,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-346
 - **Temi:** arc07 hammerfist 372 M7-B mappa-DM giocatori postierla porta-segreta argani D44
 - **Origine:** Jfs ha approvato il 24/12 la copia del DM e la copia dei giocatori; via del coordinatore a prepararla dopo la #1109.
-- **Testo:** la griglia approvata entra in ARC07-MAPPE-DEFINITIVO e in DEF-4; la copia dei giocatori, senza fosse, baliste, re e postierla, sta in `Mappe/ARC07-MAPPA-M7B-GIOCATORI.md`. Lo schizzo `mappa-argani-m7b` è ora la resa della copia del DM. La postierla è la porta segreta in B10 in tutti i testi di M7-B.
+- **Testo:** la griglia approvata entra in ARC07-MAPPE-DEFINITIVO e in DEF-4; la copia dei giocatori, senza fosse, baliste, re e postierla, sta in `Mappe/ARC07-MAPPA-M7B-GIOCATORI.md`. Lo schizzo `mappa-argani-m7b` è ora la resa della copia del DM. La postierla è la porta segreta in B10 in tutti i testi di M7-B. Jfs, su card il 25/12, ha scelto la discesa dal fianco ovest: M7-A, M7-R e lo schema a caratteri mostrano la via a ovest del campo, con arrivo alla tenda da nord-ovest.
 - **Decisioni:** il controllo dei manifest riconosce anche «copia-del-dm»; le frecce di cavi, catene ed esca hanno `@deroga freccia/bloccata`, perché arrivano di proposito su un segnalino.
 - **Misura:** `validate_maps` verde, `verifica_mappe` 0 bloccanti, `validate_booklets` 29 manifest ok.
-- **Questioni aperte:** con la postierla a ovest, da che fianco scendono i PG (il testo dice ancora fianco est); il disegno strategico del campo la mostra ancora a sud-est.
+- **Questioni aperte:** la prosa di DEF-4 che dice ancora «fianco est» per la discesa (la cambia il thread dell'ARC-08).

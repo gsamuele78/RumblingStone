@@ -575,15 +575,15 @@ croce. Therysol veglia ai margini (testimone, non officiante).
    ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️
         ╔════════════ 🔔 torre nord, +120 ═══════╗
         ║  fucina originale · la statua del re    ║  ← Zona 1: HAMMERFIST GIOVANE
-        ║  CORTILE INTERNO, +100 → M7-B (duello)  ║     mura bianche, sicura
-        ╚═══ porta e targa ════════ postierla ▫ 🗼╝  ← Zona 3: mura all'alba
-              ╲ rampa finale ┊          scale ▲▲▲ ┊⇣    🌲🌲🌲🌲 BOSCO A EST
-        ░░░░░░ SPIANATA DEGLI ARIETI, +80 ░░░░░░   ┊⇣    🌲 ✦ portale, ~500 m
-                ╲╱╲╱ strada a tornanti ╲╱╲╱        ┊⇣    🌲🌲🌲🌲 (Scene 1-2)
-   · · · · · · · · · piana dell'orda, quota 0 · · ┊ · · ·  ← le tende da 500 m
-   ⛺🔥⛺   ⛺⛺🔥    ⛺🔥⛺    🔥⛺⛺   ⛺🔥⛺   ┊
-   GP1▪   i clan degli orchi, a gruppi   ▪GP2 ┊  ← Zona 2: MARE DI TENDE
-   ⛺🔥⛺ ┏━━━━━━━━━━━┳━━━━━━━━━━━┓ ⛺🔥⛺ ◄┘  via dei PG: fianco est, poi da nord
+        ▫  CORTILE INTERNO, +100 → M7-B (duello)  ║     mura bianche, sicura
+        ╚═══ porta e targa ═══════════════════ 🗼╝  ← Zona 3: mura all'alba
+ ⇣┊           ╲ rampa finale           scale ▲▲▲        🌲🌲🌲🌲 BOSCO A EST
+ ⇣┊    ░░░░░░ SPIANATA DEGLI ARIETI, +80 ░░░░░░          🌲 ✦ portale, ~500 m
+ ⇣┊            ╲╱╲╱ strada a tornanti ╲╱╲╱               🌲🌲🌲🌲 (Scene 1-2)
+ · ┊ · · · · piana dell'orda, quota 0 · · · · · · ·  ← le tende da 500 m
+ ┊ ⛺🔥⛺   ⛺⛺🔥    ⛺🔥⛺    🔥⛺⛺   ⛺🔥⛺
+ ┊ GP1▪   i clan degli orchi, a gruppi   ▪GP2   ← Zona 2: MARE DI TENDE
+ └►⛺🔥 ┏━━━━━━━━━━━┳━━━━━━━━━━━┓ ⛺🔥⛺    via dei PG: fianco ovest, poi da nord-ovest
    🔥⛺⛺ ┃ ▪▪ ▪▪ ▪▪  ┃  ▪▪ ▪▪ ▪▪ ┃ ⛺⛺🔥      ⚔️ ZOG'TAR + 4 guardie (Sc. 8, M7-C)
    ⛺⛺🔥 ┣━━━━ ╔═══╩═══╗ ━━━━━┫ 🔥⛺⛺      ~1 km di cammino: cinque blocchi
    ⛺🔥⛺ ┃ ▪▪ ▪▪ ║COMANDO║ ▪▪ ▪▪ ┃ ⛺🔥⛺      👤 VATORE fra le tende (Sc. 9)
@@ -604,13 +604,13 @@ croce. Therysol veglia ai margini (testimone, non officiante).
      0 m                                               ╲__ piana · ⛺🔥⛺ · COMANDO
          ├── dal ciglio, giù per i tornanti: circa 500 m ──┤ le tende, fino a 1 km ──┤
  La via dei PG non è questa sezione: dalla postierla (+100) giù per il
- fianco est, 100 m di dislivello, lungo il lato est del campo fino alla
+ fianco ovest, 100 m di dislivello, lungo il lato ovest del campo fino alla
  tenda, a circa 1 km di cammino; all'alba si risale lo stesso fianco.
 ────────────────────────────────────────────────────────────────────────
 LEGENDA · ⛰️ montagna · 🏰╔╗ mura bianche, nuove · 🔔 campane · 🗼 torre est ·
 ▫ postierla · ░ la spianata, nuda · ╲ la rampa finale [CANONE — DM 2026-11-04,
 P16, le mura del 372] e i tornanti · ▲ scale d'assedio sul tratto est · ⇣ la discesa
-del fianco est · ⛺🔥 i clan degli orchi, tende a gruppi attorno al fuoco
+del fianco ovest · ⛺🔥 i clan degli orchi, tende a gruppi attorno al fuoco
 della banda (copertura) · ▪▪ le lance hobgoblin, quattro tende attorno al
 fuoco, ad anello attorno al capo · ━ le vie battute · ▪GP posti di guardia · ╔╗
 la tenda del comando, sola nel suo spiazzo · ┊◄ la via dei PG · 👤 Vatore ·
@@ -625,11 +625,10 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
   porta segreta nel muro ovest, in B10 di M7-B, dietro la scala (mappa approvata
   dal DM il 24/12, che supera D44). Il campo dell'orda sta a sud,
   il bosco a est: il portale lascia i PG lì, a circa 500 m dalle mura (Scena 1).
-  **[INFERRED — Con la postierla a ovest, da che fianco scendono i PG? Base: il
-  testo scritto quando la porta stava a sud-est li fa scendere per il fianco est;
-  lo decide il DM.]** I PG escono dalla postierla, scendono per il fianco est della montagna (100 m
-  di dislivello), costeggiano il lato est del campo e arrivano alla tenda del
-  comando da nord, dalla parte della fortezza.
+  I PG escono dalla postierla, scendono per il fianco ovest della montagna
+  (100 m di dislivello), costeggiano il lato ovest del campo, lontano
+  dall'assalto, e arrivano alla tenda del comando da nord-ovest
+  `[CANONE — DM 2026-12-25]`.
 - **Le quote** `[CANONE — DM 2026-10-22, thread di ARC-08]`: la piana dell'orda, con
   il campo e la tenda M7-C, è a quota 0. La spianata nuda davanti alla porta,
   dove battono gli arieti, è un ripiano a **+80 m** e fa parte di questa

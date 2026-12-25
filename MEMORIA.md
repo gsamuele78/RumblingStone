@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le baliste nascoste coi cavi, col re in campo, diventano la scena normale del d… | 🟡 non giocata coi numeri nuovi |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-338: la mappa DM degli argani nel cortile del 372 segue la M7-B approvata (mu… | 🟡 Schizzo provvisorio, solo per il DM: lo sostituisce la mappa nello stile delle altre. Fosse, baliste e gru in posizione diversa dal testo da 3 gruppi a 0; ne… |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
 | 2026-12-24 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Italiano delle serate 1 e 2 (frasi tradotte dall'inglese; le quattro votate al… | 🟡 la misura automatica del traduttese sui testi è del thread schede |
 | 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-24 | PIANO-STANDARD-STAMPA | Drappo di Tarsilia: la tavola della vigilia è ritagliata, l'ultimo quarto era u… | Booklet DM: stesse 86 pagine. |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, terza parte: la picchiata di Fauci in Scena 6 (scelta di Jfs) | La sequenza passa da cinque a sei round: spirale, stallo con *dissolvi magie* (solo quello contro le protezioni), cono preparato a fauci spalancate, picchiata… |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, quarta parte: le serate 1 e 2 prima della stampa | Il Re Thorek scende dalla Porta Interna e in Scena 6 round, metri e posizioni tornano (la terrazza G1 è a 102 m, misurata sulla 2A). La mandibola si semina in… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-225: le scene votate del salto del Rubino arrivano su main | Scene 12, 13 e 13-bis e la sequenza del 13/12, votate dal DM, stavano solo sul ramo di gruppo: ora sono su main alla lettera, senza stato di gioco. Booklet del… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 615 voci, l'ultima MS-0615 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 616 voci, l'ultima MS-0616 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
