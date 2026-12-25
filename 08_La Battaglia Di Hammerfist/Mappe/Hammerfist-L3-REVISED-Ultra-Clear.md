@@ -468,7 +468,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 **SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map03_mappa-3z-revised-l-incrocio-silenzioso-imboscata.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 50m × 50m (33 colonne × 33 righe, 1,5 m/quadretto); la caverna è un ottagono di 40 m da parete a parete (misurato sulla griglia: 27 quadretti da ovest a est, colonne D-AD, 40,5 m; 26 da nord a sud, 39 m), sei tunnel larghi 4,5 m (il nord-ovest e il nord-est 3 m)
 **Contratto:** `fortezza-json/HF-3Z-incrocio-silenzioso.json` (si rigenera con `compile_map_json.py`)
-**Incontro:** imboscata — 8 Bugbear Assassini (Rog5/Asn2, GS 9 cad., scheda `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`) + 7 hobgoblin di diversione (+ eventuali 30 orchi al round 4)
+**Incontro:** imboscata — 8 Bugbear Assassini (Rog5/Asn2, GS 9 cad., scheda `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`) + 7 hobgoblin di diversione (+ eventuali 30 orchi dal round 4, vedi la sequenza)
 **Quando si usa:** ~30 minuti dopo l'ingresso nei tunnel (guida narrativa completa: `../ARC08-01-GUIDA-DM.md` § Incontro 2F — read-aloud, sequenza round-per-round, esiti)
 
 ### 🎯 COMPRENSIONE: sei bocche di tunnel intorno all'incrocio; i nani fanno quadrato attorno al Pilastro dell'Incrocio, la colonna di roccia viva al centro; gli assassini sono già nelle ombre dei tunnel EST e OVEST, a 6-9 m dall'anello. Il silenzio È la trappola. Attorno al pilastro e fra le stalagmiti si gira: chi cade dall'anello ha dove arretrare.
@@ -611,7 +611,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 1. **Round 1 — LA DIVERSIONE:** i 7 hobgoblin caricano urlando da NO (rotta gialla); l'anello nanico si sposta verso la minaccia visibile
 2. **Round 2 — LE LAME NEL BUIO:** gli 8 bugbear emergono simultanei da EST e OVEST (rotte rosse) e arrivano all'anello e colpiscono un veterano a testa; sui bersagli calano al **round 3**: **Attacco Mortale** (Tempra CD 16 o paralisi 1d6+2) + **Furtivo +4d6** quando fiancheggiano — a meno che Osservare CD 25 al round 1 non li abbia rivelati
 3. **Round 3-5 — LA MISCHIA NEL CERCHIO:** servono gli **ordini dei PG** (azione gratuita di comando o Ispirare Coraggio) o la formazione si sgretola
-4. **Round 4 (eventuale):** 30 orchi dal tunnel SUD, solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint, e solo quando la diversione è caduta (al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo); il round prima si sentono i passi di ferro (ARC08-DEF-2). Non in campo
+4. **Round 4 (eventuale):** 30 orchi dal tunnel SUD, solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint, e solo quando la diversione è caduta (al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo); il round prima si sentono i passi di ferro (ARC08-DEF-2). Ne arrivano 30 − N − F (N uccisi dalle rune in M7-E, F morti nella fucina M7-F). Non in campo
 5. **Round 6+ — RISOLUZIONE:** con più di 4 bugbear caduti, i superstiti si dileguano (nuova prova di Nascondersi); gli hobgoblin combattono fino alla morte. Costo: 5-15 nani → `../ARC08-03-REGISTRO-PERDITE.md`
 
 ### 🌍 AMBIENTE
