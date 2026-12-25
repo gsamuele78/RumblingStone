@@ -7661,7 +7661,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0617 · 2026-12-25 · R-050: il Drappo v28, e le regole per le immagini ambientali
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1120
 - **ADR:** ADR-0019, ADR-0132
 - **Nodo:** R-050
 - **Temi:** drappo tarsilia flux klein pipeline-ibrida ritagli gemini provenienza iptc ambienti
