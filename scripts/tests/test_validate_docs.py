@@ -9,6 +9,7 @@ quelli che ne difendono la credibilità.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -45,6 +46,12 @@ class _RepoFinto(unittest.TestCase):
     """
 
     def setUp(self):
+        # con GIT_DIR esportato (hook, `git rebase -x`) git guarderebbe il repo vero
+        ambiente = mock.patch.dict(os.environ)
+        ambiente.start()
+        self.addCleanup(ambiente.stop)
+        for nome in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+            os.environ.pop(nome, None)
         cartella = tempfile.TemporaryDirectory()
         self.addCleanup(cartella.cleanup)
         self.r = Path(cartella.name).resolve()

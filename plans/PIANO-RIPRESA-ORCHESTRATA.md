@@ -2372,6 +2372,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-161 · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, rosso casuale nella suite in parallelo · Budget: 5 · Milestone: v1.6.0
   - Chiusura: i documenti e gli ADR finti di `test_validate_docs.py` stanno in cartelle temporanee (le collisioni di numero in un repo git minimo con la copia del cancello), e una prova rossa se una di quelle prove scrive dentro il repo.
   - Misura: scritture dentro il repo durante le prove di `validate_docs`: da 7 file a 0. Con un ADR finto in `plans/adr/`, `test_misura_documentazione` falliva («il «N ADR» del README non torna con i file»).
+  - Ambito: In CI e nel gate il modulo girava in serie (`SCRIVONO_NEL_REPO`), quindi la corsa capitava con `pytest -n auto` senza filtro; ora il modulo torna nel giro parallelo.
   - Limiti: la prova nuova guarda `Path.write_text` delle prove di `validate_docs`, non le altre suite né chi scrive con `open`.
   - Criteri:
     - [x] le prove di `validate_docs` non scrivono nel repo · `python3 -m pytest -q scripts/tests/test_prove_non_scrivono_nel_repo.py`
