@@ -17,6 +17,12 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+### Corretto
+
+- ARC-08: il Nemico Prescelto di Dara Occhiolesto è quello del ranger 8°
+  (orchi +4, giganti +2); i numeri che ne dipendono e i duelli simulati sono
+  ricalcolati.
+
 ### Aggiunto
 - Cortile di Hammerfist nel 372 (M7-B): la mappa vera al posto dello schizzo degli argani, in copia del DM e copia dei giocatori. La porta segreta è in B10, nel muro ovest, e si scende dal fianco ovest (anche in M7-A e M7-R).
 - Mappe con `@stile simboli`: direttive per i congegni e la scena sul terreno (`@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`, `@scritta`, `@fuori-scala`, `@fazioni`, `@nomi-interi`, `@nome <glifo> ; -`).

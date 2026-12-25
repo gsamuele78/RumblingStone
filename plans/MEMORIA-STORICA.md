@@ -7697,3 +7697,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** nel simulatore il bonus contro l'ettin Gorthak passa a +2; in `ARC08-DEF-2`, con Borin e Dara dalla torre, Gorthak fugge 82 volte su cento (prima 61) e Borin cade 81 (prima 65).
 - **Catena:** autore-master, regolista, custode-canone, autore-documenti.
 - **Questioni aperte:** dicono ancora +6/+4/+2 le schede (`ARC08-01`, `-02`, `-15`, `-18`, `-19`), la mappa L2 (r.983), il Bestiario di Dara, `sim.py` e `test_sim.py` della campale: le porta chi ha le schede. Chi tiene lo stendardo se Yrsa è morta. La tabella dei 50 danni della picchiata usa il vecchio +2 di Dara contro i draghi, e il suo script non è nel repo. Il cavaliere di Fauci tiene −1 di distanza.
+### MS-0620 · 2026-12-25 · Dara: Nemico Prescelto del ranger 8°, orchi +4 e giganti +2
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** arc08 pregen dara ranger nemico-prescelto orchi giganti draghi goblinoidi duelli simulati canone
+- **Origine:** Jfs, card del 25/12: «+4, come da regole». La scheda dava +6/+4/+2 e le righe 883 e 889 di `ARC08-01` si contraddicevano sulla fonte.
+- **Testo:** Dara ha due nemici prescelti, orchi +4 e giganti +2, a colpire e ai danni; niente draghi. Ricalcolati guida, regolamento, handout, libretto, segreti dell'orda, assedio (parti 1 e 2), mappe L2 e L3, Bestiario e conto delle abilità; rifatti i duelli simulati con Dara.
+- **Decisioni:** i goblinoidi non sono orchi: contro di loro resta il solo +1 dei nani. Contro Fauci a CA 40 colpisce solo col 20 naturale.
+- **Misura:** Dara da sola dalla torre, Gorthak fugge 95 volte su cento in 3,8 round (prima 86 in 3,0); Borin con Dara a terra 81 (prima 65).
+- **Questioni aperte:** `ERRATA-ARC08-35-Verification` riporta ancora +6, come registro di una verifica passata.
+
