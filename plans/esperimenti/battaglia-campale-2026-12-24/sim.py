@@ -32,12 +32,12 @@ AREA = {"Harbek": [("barriera di lame", 22), ("colpo infuocato", 21)],
 # (lui fugge, lui a 0 pf o meno, un eroe a terra) per cento. DEF-2 r.391-405 e r.1698-1705,
 # ricalcolate con le schede corrette (SIMULATORE-PRIMA-DOPO.md: Borin CA 26).
 GORTHAK = {("Borin",): (11, 0, 100), ("Yrsa",): (59, 22, 52), ("Borin", "Yrsa"): (51, 48, 60),
-           ("Yrsa", "Borin"): (44, 55, 19), ("Borin", "Dara"): (61, 39, 65),
-           ("Borin", "Yrsa", "Dara"): (23, 77, 24), ("Yrsa", "Borin", "Dara"): (21, 79, 6),
+           ("Yrsa", "Borin"): (44, 55, 19), ("Borin", "Dara"): (82, 18, 81),
+           ("Borin", "Yrsa", "Dara"): (30, 70, 33), ("Yrsa", "Borin", "Dara"): (25, 75, 9),
            ("Borin", "Yrsa", "Ragnhild"): (30, 70, 19), ("Yrsa", "Borin", "Ragnhild"): (30, 70, 3),
            ("Harbek",): (0, 0, 100), ("Nala",): (0, 0, 100), ("Harbek", "Nala"): (0, 0, 100),
-           ("Harbek", "Nala", "Dara"): (84, 16, 95), ("Harbek", "Nala", "Ragnhild"): (98, 2, 93),
-           ("Ragnhild",): (100, 0, 0), ("Dara",): (86, 14, 0)}
+           ("Harbek", "Nala", "Dara"): (94, 6, 98), ("Harbek", "Nala", "Ragnhild"): (98, 2, 93),
+           ("Ragnhild",): (100, 0, 0), ("Dara",): (95, 5, 0)}
 GRIMJAW = {("Borin",): (0, 0, 100), ("Yrsa",): (16, 5, 82), ("Borin", "Yrsa"): (55, 21, 68),
            ("Borin", "Yrsa", "Harbek"): (62, 26, 77), ("Borin", "Yrsa", "Ragnhild"): (66, 34, 0),
            ("Harbek",): (0, 0, 100), ("Nala",): (0, 0, 100), ("Harbek", "Nala"): (0, 0, 100),

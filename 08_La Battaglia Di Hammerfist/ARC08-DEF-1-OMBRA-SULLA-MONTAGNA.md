@@ -530,8 +530,8 @@ Osservare quanto vuole e vede il buio. Si passa all'alba.
 > rossa dietro le creste. Dalle torri di Hammerfist le
 > sentinelle guardano la valle da un'ora, e da un'ora nessuna parla.
 > All'orizzonte, dove la valle si apre, c'è una polvere che non si posa,
-> larga quanto la valle. Sotto la polvere, a molte miglia, ci sono punti di
-> fuoco che il giorno non spegne. Ogni tanto il vento porta un tamburo, uno
+> larga quanto la valle. Sotto la polvere, a molte miglia, ci sono
+> fuochi che il giorno non spegne. Ogni tanto il vento porta un tamburo, uno
 > solo, poi niente, poi di nuovo quel tamburo.*
 
 <!-- storico -->
@@ -556,7 +556,7 @@ come un re che ha già deciso.
 
 > **Read-aloud (Casa di Davide lead) — la Porta Interna.** *La porta è più
 > vecchia delle mura che la circondano. L'arco è basso, la pietra consumata a
-> conca dove mille anni di carri l'hanno strisciata, e i battenti di quercia
+> conca dove i carri l'hanno strisciata per mille anni, e i battenti di quercia
 > sono rinforzati con ferro di tre epoche diverse. Sopra l'arco c'è una targa
 > di bronzo nera di fumo, così nera che le lettere sono solo ombre. Qualcuno
 > l'ha lucidata in un angolo, una volta, e ha smesso.*
@@ -746,8 +746,8 @@ Il primo a vederli, se li vede:
 
 > **Read-aloud (LotR lead) — il torrione.** *Il torrione è un dente di pietra
 > spezzato a mezza altezza, più vecchio di qualunque nome che gli si dia. La
-> scala dentro è crollata, ma le pietre della parete esterna sporgono come
-> gradini, e in cima resta un pezzo di merlatura, abbastanza per due. Più in
+> scala interna è crollata, ma le pietre della parete esterna sporgono come
+> gradini, e in cima resta un pezzo di merlatura, quanto basta per starci in due. Più in
 > basso, verso la valle, un filo di fumo sale da un fuoco tenuto basso, e
 > accanto al fumo c'è la tela grigia di tre tende.*
 
@@ -836,7 +836,7 @@ grosso dell'orda sono hobgoblin, e la prova si tira a +18.
 > **Read-aloud (LotR lead) — il campo, il primo sguardo.** *La valle sotto
 > il crinale è piena da un fianco all'altro. Tende, fuochi, carri, bestie,
 > uomini che non sono uomini, fino a dove il cannocchiale smette di
-> distinguere. Sono più di quanti sappiate contare. Orchi e hobgoblin, e il
+> distinguere. Sono tanti che non riuscite a contarli. Orchi e hobgoblin, e il
 > fumo di cento fuochi che il vento non riesce a portare via.*
 
 Con **Osservare 20 o più**:
@@ -943,7 +943,7 @@ i giocatori fanno quello che i capitani non osano: dicono al Re che ha torto.
 > Consiglio di Guerra si riunisce nella Sala del Trono Ancestrale. Il Re siede
 > sul trono di pietra intagliata, e intorno al grande tavolo rotondo si
 > raccolgono i capitani, i chierici e voi quattro. Prima che qualcuno parli,
-> il Re vi guarda uno per uno, e su ciascuno si ferma il tempo di un respiro,
+> il Re vi guarda uno per uno, e si ferma su ciascuno il tempo di un respiro,
 > come fa un fabbro quando conta i lingotti prima della colata. Le torce
 > fumano contro i pilastri neri. La Madre Superiora batte il bastone sulla
 > pietra, una volta, e la sala tace.*
@@ -1019,7 +1019,7 @@ del giorno dopo: la Preparazione (Scena 6).
 > dietro l'altro, le ruote cerchiate di ferro sul selciato. Una forgia da
 > campo è accesa contro il muro est, e il fumo sale dritto, perché l'aria non
 > si muove. Ai piedi della statua del Re Antenato qualcuno ha messo in fila
-> le botti d'acqua per il fuoco, e la pietra annerita della statua guarda
+> le botti d'acqua contro gli incendi, e la pietra annerita della statua guarda
 > sopra le teste di tutti verso la valle.*
 
 **Chi si trova qui**
@@ -1139,9 +1139,9 @@ sotto restano fuori.
   la categoria di Fauci (9 m per categoria d'età).
 - **Le baliste** non servono: i dardi non sono magici, e la RD 10/magia se
   li mangia tutti.
-- **Si può colpire.** Dara a 60 m è al secondo incremento (−1 con Vista Lontana), con il nemico
-  prescelto contro i draghi (+2): tira a **+21** contro **CA 36**, e colpisce
-  con 15 (col corredo, qui sotto «Il corredo»). *Colpo
+- **Si può colpire.** Dara a 60 m è al secondo incremento (−1 con Vista Lontana), e contro i
+  draghi non ha Nemico Prescelto `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`: tira a **+19** contro **CA 36**, e colpisce
+  con 17 (col corredo, qui sotto «Il corredo»). *Colpo
   infuocato* di Harbek (66 m) lo raggiunge, e la RI 22 si supera con d20 +12.
 - **La risposta.** Se qualcuno lo colpisce, Fauci risponde **una volta**:
   scende a 30 m e soffia in linea sulla postazione da cui è partito il colpo,
@@ -1200,9 +1200,9 @@ che il DM legge al tavolo.
 > **Read-aloud (Salvatore lead) — il pendio.** *Il pendio sotto le mura
 > scende verso la valle a gradoni di terra e di sasso, e i pini ci crescono
 > storti, piegati dal vento di monte. Sul sentiero ci sono già i primi tronchi
-> abbattuti, con le radici all'aria. Le fosse sono a metà: pareti di terra
+> abbattuti, con le radici all'aria. Le fosse sono scavate a metà: pareti di terra
 > fresca, pali appuntiti accatastati accanto. Più su, legata con le corde, una
-> frana di sassi aspetta solo che qualcuno tagli. Le mura sono alle spalle,
+> frana di sassi aspetta solo che qualcuno le tagli. Le mura sono alle spalle,
 > così vicine che l'ombra della cinta arriva fino alla prima fossa.*
 
 **Comparse**
@@ -1222,8 +1222,8 @@ che il DM legge al tavolo.
 | il capitano, se c'è | veterani, senza eroe: scava e non combatte | 10 | 21 | 11 |
 
 **Sei eroi, quattro giocatori.** Vale in `ARC08-DEF-1` e in `ARC08-DEF-2`.
-Dara gioca sempre: se nessuno ha preso la gemma viola, la muove il DM come
-guida del gruppo di ricognizione. Porta il gruppo sul crinale, e dove andare
+Dara: meglio se la gioca qualcuno; altrimenti, se nessuno ha preso la gemma
+viola, la muove il DM come guida del gruppo di ricognizione. Porta il gruppo sul crinale, e dove andare
 lo decidono i giocatori `[CANONE — DM 2026-11-30]`. Chi prende Ragnhild o Yrsa prende la squadra, e nell'assedio il
 settore, di Borin, Harbek o Nala, quello che nessuno ha scelto, coi suoi
 reparti e i suoi numeri; quella di Dara mai.
@@ -1403,7 +1403,7 @@ le carte e sceglie su quale squadra cadono i lupi.
 
 | Round | Cosa arriva | Cosa fa l'orda | Il bianco |
 |---|---|---|---|
-| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | scendono di traverso sul pendio, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
+| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
 | **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 31 |
 | **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 32 i lupi, 35 gli hobgoblin |
 | **4** | niente di nuovo | gli hobgoblin chiudono gli scudi: con due reparti sul fronte hanno +1 DU | come al 3 |
@@ -1414,14 +1414,14 @@ All'arrivo dei lupi, nel round 1:
 
 > **Read-aloud (Mercer lead) — il pendio, i lupi.** *Il primo a sentirli è un
 > picconiere di Borin, che si raddrizza con la pala in mano. Un ululato corre
-> lungo il pendio, poi un secondo, più in basso. Dalla boscaglia escono lupi
-> grandi come pony, coi goblin aggrappati al pelo, e scendono di traverso al
-> pendio, verso chi lavora chino. Che fate?*
+> lungo il pendio, poi un secondo, più in basso. Dalla boscaglia, da tutti e
+> due i lati, escono lupi grandi come pony, coi goblin aggrappati al pelo, e tagliano il pendio
+> di traverso, verso chi lavora chino. Che fate?*
 
 Al round 3:
 
 > **Read-aloud (Andor lead) — il pendio, la pattuglia avanzata.** *Un
-> tamburo, da sotto la cresta, e poi un passo solo, fatto da cento piedi. Le
+> tamburo, da sotto la cresta, e poi cento piedi che fanno un passo solo. Le
 > file degli hobgoblin salgono il pendio scudo contro scudo, senza fretta.
 > Davanti cammina uno più alto degli altri, in un'armatura di piastre che
 > qualcuno ha forgiato per un nano, e porta due spade. Che fate?*
@@ -1581,10 +1581,12 @@ Furiosa (`ARC08-01`).
   silenziosa* il sergente non insegue: resta sul sentiero, F11-G12, e
   aspetta che lei torni a portata. Se lei arriva al tronco, vale il round 3
   della tabella.
-- **La frana** (E5-G6) è dei pregen: chi taglia le corde al round 1 la manda
-  sul sentiero, F7-G12, mentre il sergente ci sale: 4d6, e per dimezzare un
-  Riflessi contro la frana, CD 15 (MAPPA 1D). Prende anche i veterani, ma non
-  li toglie di mezzo: hanno 43 pf.
+- **La frana** (E5-G6) è dei pregen: chi taglia le corde, al round 1 o più tardi, la manda una volta
+  sola sul sentiero, F7-G12. Il sergente ci sale: se è lì, tira come gli altri. I sassi colpiscono
+  chiunque stia in quella striscia, amici compresi: 4d6, e un tiro di Riflessi contro la frana, CD 15, dimezza (MAPPA 1D). I veterani del sergente non ne escono fuori gioco: hanno
+  43 pf. Le squadre che scavano sono fuori dalla striscia, e chi taglia sta a
+  monte e non rischia. La striscia è sempre la stessa: il DM la indica sulla mappa prima che
+  qualcuno tagli. Chi taglia quando l'eroe è già in F7-G12 colpisce anche lui.
 - **Dara** tira dalla riga 03, oltre il tronco. Nella versione più dura i veterani hanno l'arco (Bestiario), e al
   round 2 uno dei due tira su di lei invece che sull'eroe in mischia.
 
@@ -1712,7 +1714,7 @@ che fra i pregen non ci sono, e dava a Grimjaw una «magia demoniaca»: Grimjaw
 > Nessuno l'ha ordinato. A mezzanotte la base della statua è un cerchio di
 > fiammelle, e i nani passano a toccare la pietra prima di salire sulle mura,
 > come si tocca la spalla di un vecchio. Fuori, la valle brucia. Dentro, la
-> montagna tiene il fiato.*
+> montagna trattiene il fiato.*
 
 Poi il DM compila la scheda, ad alta voce, coi giocatori.
 
@@ -1931,7 +1933,7 @@ Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** 
 | CA | 36 | 32 |
 | contatto | 10 | 8 |
 | Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara (arco +21 a 60 m) | 15 | 11 |
+| Dara (arco +19 a 60 m) | 17 | 13 |
 | baliste | non servono: la RD 10/magia si mangia i dardi | non servono |
 | pergamene e pozioni | le porta, qui non le usa | nessuna |
 
@@ -1944,7 +1946,7 @@ giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per gra
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
 | **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
-| **Dara** | 102 | 20 | +5 | **+20** (+26 contro gli orchi, +24 contro i giganti, +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
+| **Dara** | 102 | 20 | +5 | **+20** (+24 contro gli orchi, +22 contro i giganti `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`; +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
 | **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
@@ -2056,7 +2058,8 @@ LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa
   pendio, ma a quella distanza non tirano.
 - **La frana**: tagliare le corde è un'azione standard da E05-G06. I sassi
   scendono lungo il sentiero, F07-G12: 4d6 contundenti, Riflessi **CD 15**
-  dimezza `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`. Una volta sola. Nella
+  dimezza `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`. Colpiscono
+  chiunque sia in quella striscia, eroi compresi. Una volta sola. Nella
   battaglia campale non conta come trappola: la usa il duello.
 - **Il duello col sergente**: il sergente sale dal sentiero (F11) con due
   hobgoblin di scorta (F12, H12), che non entrano nel duello finché l'eroe

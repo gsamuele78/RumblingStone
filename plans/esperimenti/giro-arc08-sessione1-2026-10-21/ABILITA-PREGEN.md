@@ -58,7 +58,7 @@ d'armatura e senza gradi; è −1.
 Il conto dà +17 a Osservare e Ascoltare; lo statblocco di `ARC08-01` dice
 +18, e il triage chiede di tenere i valori scritti. Il punto in più si legge
 come un bonus dell'Esploratrice dei Picchi `[INFERRED — da confermare sulla
-classe]`. Il nemico prescelto aggiunge +6 contro gli orchi a Osservare,
+classe]`. Il nemico prescelto aggiunge +4 contro gli orchi a Osservare,
 Ascoltare, Percepire Intenzioni, Raggirare e Sopravvivenza (sulle tracce).
 Il triage dava Conoscenze (natura) +16 e Sopravvivenza +17: mancavano le
 sinergie dell'SRD.

@@ -655,7 +655,7 @@ La tabella è per voi. Non dite ai giocatori chi mandare né quanto è duro il n
 | **Yrsa** da sola | 81 | 52 | 21 | 82 |
 | **Dara** da sola, dalla torre | 100 | mai | non provato | |
 | **Harbek e Nala** | mai | sempre | mai | sempre |
-| **Harbek e Nala, con Dara** | 100 | 95 | non provato | |
+| **Harbek e Nala, con Dara** | 100 | 98 | non provato | |
 | **Yrsa, poi Borin**, se un giocatore ha Borin | 99 | 19 | 76 | 68 |
 
 Yrsa e Dara insieme contro Gorthak non sono nella tabella, ma Dara da sola lo

@@ -70,7 +70,7 @@ P6-INTEGRAZIONE-Completa.md` r.621-753)**:
   `ARC08-12-CRONOLOGIA-MARCH-CLOCK.md`), **round 9-10** dell'ultima resistenza
   (guida, Incontro 3C); i giocatori prendono i loro PG al round 11.
 - **90 guerrieri nanici** superstiti, morale −4.
-- **Re Thorek** a **8 pf**, avvelenato dal soffio del drago, morente:
+- **Re Thorek** a **8 pf**, avvelenato dal soffio del drago:
   una prova di Guarigione CD 25 a ogni round finché nessuno lo cura per
   magia, e al terzo fallimento muore `[CANONE — DM 2026-10-19, D12]`.
   Madre Dana lo tiene in vita con le mani: le restano 20 pf e un solo

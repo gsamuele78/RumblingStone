@@ -103,7 +103,7 @@
 - ⬜ _(2026-12-24, R-356, ADR-0200 proposta: in sola lettura il server dei tool nega tutto salvo `scripts/sola_lettura.toml`, 163 → 75 tool; manca l'ok di Jfs, e i tool negati di uso comune si riammettono con la prova, MS-0591)_
 - ✅ _(2026-12-23, R-117: criteri tutti spuntati, gli ultimi tre script scartati con la misura; il `[x]` e il `Visto` li scrive la CI al merge della PR con «Chiude: sì», MS-0588)_
 - ⬜ _(2026-12-23, R-348, ADR-0199: simboli e separatore dei booklet con cinque tetti a zero, e lo standard di stampa in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`; manca la rilettura di Jfs del booklet di Terros. Senza misura: stacco sul PDF, pagine d'indice fuori ARC-07, fronte-retro, MS-0576)_
-- ⬜ _(2026-12-23, R-346, ADR-0201: i simboli delle mappe si accendono per mappa con `@stile simboli`; manca l'approvazione di Jfs e l'accensione sulle mappe di ARC-08)_
+- ⬜ _(2026-12-23, R-346, ADR-0201: i simboli delle mappe si accendono per mappa con `@stile simboli`; accesi su 2A, H3-1, 3Y e 3Z dell'ARC-08 (PR #1109, MS-0613); M7-B vera dentro in copia del DM e dei giocatori (MS-0616); restano 2B, le altre mappe e la libreria di posa)_
 - ⬜ _(2026-12-23, R-353, regola 3.5 sulle scale nella skill SRD: resta il Visto al merge; la tabella del terreno dello stesso file è senza fonte scritta, MS-0570)_
 - ⬜ _(2026-12-23, R-340: tattiche di M7-D, M7-E e M7-F compilate con le scelte di Jfs del 22-23/12; restano le marche INFERRED di MS-0574 e la lettura di Jfs che tiene aperto il nodo)_
 - ⬜ _(2026-12-22, R-338, mura di Hammerfist nel 372 a 10,5 m e quote a colpo d'occhio: master, mappa M7-B, booklet e simulazione aggiornati; restano le domande per il DM di MS-0569)_

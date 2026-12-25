@@ -295,12 +295,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @torretta AB43-AD45 ; rinforzata S ; rinforzata N
 @vuoto AB46-AD46
 @ponticello AC46
-@zone AB43-AD45 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina AC28
+@zone AB43-AD45 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina AC28
 @zone AC46-AC46 ; Ponticello di legno: tolto dalla Scena 7; davanti alla porta bassa il camminamento è tagliato
 @torretta CM43-CO45 ; rinforzata S ; rinforzata N
 @vuoto CM46-CO46
 @ponticello CN46
-@zone CM43-CO45 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina CN28
+@zone CM43-CO45 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina CN28
 @zone CN46-CN46 ; Ponticello di legno: tolto dalla Scena 7; davanti alla porta bassa il camminamento è tagliato
 @mark 1 ; BH34 ; Re Thorek XIII (Ftr/Nobile GS 16) ; RT
 @mark 2 ; BK34 ; Guardie Reali (elite)
@@ -314,10 +314,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AC69 ; Balestrieri Torre Ovest (GS 3)
 @mark 11 ; CM69 ; Balestrieri Torre Est (GS 3)
 @mark 12 ; AY66 ; Nala Cantapietre (Brd) ; NC
-@mark 13 ; BB69 ; Difensori bastione G1 (GS 3-4)
-@mark 14 ; BP69 ; Difensori bastione G2 (GS 3-4)
-@mark 15 ; AA24 ; Difensori bastione B1 Nord (GS 3-4)
-@mark 16 ; CQ24 ; Difensori bastione B2 Nord (GS 3-4)
+@mark 13 ; BB69 ; Bastione G1: 30 veterani, 10 balestrieri, 8 serventi
+@mark 14 ; BP69 ; Bastione G2: 30 veterani, 10 balestrieri, 8 serventi
+@mark 15 ; AA24 ; Bastione B1 Nord: 20 veterani, 10 balestrieri, 4 serventi
+@mark 16 ; CQ24 ; Bastione B2 Nord: 20 veterani, 10 balestrieri, 4 serventi
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BH23 BH22 BH21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
@@ -375,8 +375,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 18 ; BH74 ; GORTHAK il Trifronte, sul ponte davanti al battente (BH-BI 74-75) (Boss) ; GT ; capo
 @mark 19 ; BG76 ; Troll dell'ariete, lato sinistro (BG-BH 76-77) ; T1
 @mark 20 ; BI76 ; Troll dell'ariete, lato destro (BI-BJ 76-77) ; T2
-@mark 21 ; AC71 ; Fauci di Palude, Giorno 1 round 4, gira sopra la Torre Ovest a 45 m (casella: posizione suggerita)
-@zone CS60-CT63 ; Giorno 2, all'alba: giganti sulla rampa (posizione suggerita: il testo non dà la casella)
+@mark 21 ; AC71 ; Fauci di Palude, Giorno 1 round 4, gira sopra la Torre Ovest a 45 m
+@zone CS60-CT63 ; Giorno 2, all'alba: giganti sulla rampa
 @sale AM43-BF44 ; E
 @sale BK43-CD44 ; O
 @sale AX40-BF40 ; E
@@ -387,7 +387,52 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @sale CL47-CL57 ; N
 @sale BF66 ; S
 @sale BK66 ; S
+@stile simboli
+@ruolo X21-AC21 ; veterani
+@ruolo CN21-CS21 ; veterani
+@ruolo X22-AC22 ; veterani
+@ruolo CN22-CS22 ; veterani
+@ruolo X23-AC23 ; veterani
+@ruolo CN23-CS23 ; veterani
+@ruolo AB24-AC24 ; veterani
+@ruolo CR24-CS24 ; veterani
+@ruolo BS58-CB58 ; veterani
+@ruolo AX67-BF67 ; veterani
+@ruolo BL67-BT67 ; veterani
+@ruolo AX68-BF68 ; veterani
+@ruolo BL68-BT68 ; veterani
+@ruolo AX69-BF69 ; veterani
+@ruolo BL69-BT69 ; veterani
+@ruolo BD70-BF70 ; veterani
+@ruolo BR70-BT70 ; veterani
+@ruolo X24-AA24 ; balestriere
+@ruolo CN24-CQ24 ; balestriere
+@ruolo X25-AC25 ; balestriere
+@ruolo CN25-CS25 ; balestriere
+@ruolo BS56-CB56 ; balestriere
+@ruolo BS57-CB57 ; balestriere
+@ruolo AX70-BC70 ; balestriere
+@ruolo BL70-BQ70 ; balestriere
+@ruolo AY71-AY71 ; balestriere
+@ruolo BA71-BA71 ; balestriere
+@ruolo BC71-BC71 ; balestriere
+@ruolo BE71-BE71 ; balestriere
+@ruolo BM71-BM71 ; balestriere
+@ruolo BO71-BO71 ; balestriere
+@ruolo BQ71-BQ71 ; balestriere
+@ruolo BS71-BS71 ; balestriere
+@composizione W21-AD28 ; H24 ; B1 NORD ; 20 veterani veterani ; 10 balestriere balestrieri ; 4 ingegnere serventi
+@composizione CM21-CT28 ; CZ21 ; B2 NORD ; 20 veterani veterani ; 10 balestriere balestrieri ; 4 ingegnere serventi
+@composizione AA68-AF73 ; K66 ; TORRE OVEST (Dara) ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione CK68-CP73 ; CT66 ; TORRE EST ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione AW66-BF73 ; AP59 ; BASTIONE G1 (Nala) ; 30 veterani veterani ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione BK66-BT73 ; BL59 ; BASTIONE G2 ; 30 veterani veterani ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione AW52-BR54 ; AF49 ; CUNEO AL CANCELLO (Borin) ; 50 elite élite
+@composizione BS56-CB58 ; BS50 ; RISERVA ; 20 balestriere balestrieri ; 10 veterani veterani
+@composizione BF33-BR34 ; BL36 ; CORTILE INTERNO ; 20 reale Guardie Reali
 ```
+
+**Da sapere sulle posizioni di questa mappa:** la casella di Fauci di Palude (AC71) e quella dei giganti sulla rampa (CS60-CT63) sono suggerite, il testo non le fissa; il tempo di salita dei gradini nelle torrette è una stima.
 
 **Grimjaw e la guardia nera sulle mura (Giorno 2).** Il settore non è una scelta libera: quello che ieri ha preso più tacche; a pari, quello con meno reparti; a pari ancora, la Torre Est, sotto la rampa (ARC08-DEF-2, Scena 4). Le caselle: breccia del Muro Est (CM-CP 59-63, CP61 posizione suggerita), Cancello (camminamento sopra l'androne, BG-BJ 70-72), Torre Ovest (camminamento della cinta a est della torre, AG-AJ 70-73; la torre resta a Dara).
 
@@ -514,9 +559,9 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Re Thorek, al corno del drago:** sale sul cancello, sopra l'androne (BG-BJ 70-72), per tenere i nani ai loro posti; è lì che prende il soffio (MAPPA 2B-CORRETTA). I portatori lo riportano nel cortile interno per la scala ovest della scarpa
 - **Dara:** ancora AD69, +20 m (copre la ritirata)
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
-- **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
+- **Harbek:** BH34 (Guarigione CD 25 a ogni round sul Re a 8 PF; le *cure ferite* non fermano il veleno)
 - **Nala:** BG22, accanto alla statua (dal colpo al Re può provare a spostarla, per aprire il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
-- **Re Thorek:** BH34 (morente a 8 PF, va portato)
+- **Re Thorek:** BH34 (avvelenato, a 8 PF, va portato)
 
 ---
 
@@ -935,7 +980,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### 📍 OPZIONI DIFENSIVE PNG (dalla guida, con coordinate):
 - **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re con prova contrapposta (Borin +5, +7 con Postura o forza del toro, +9 con tutti e due, contro il Re +9: 30, 38 o 48 volte su 100) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
-- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +21 (senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
+- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +19 (i draghi non sono suoi nemici prescelti; senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
 - **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · (niente cure di massa né invocazione: il DM le dice non regole, ARC08-DEF-2 Scena 6)
 - **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 15 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
 
