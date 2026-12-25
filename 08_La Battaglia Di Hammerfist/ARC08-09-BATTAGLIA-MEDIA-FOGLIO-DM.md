@@ -206,8 +206,8 @@ Dite che dopo questo round fa buio.
 ## 4. Il duello col capitano
 
 Si gioca al passo 4 del round in cui lo sfidano, sulla mappa del duello. In quel round
-il Mulino non prende tacche. Se il capitano **perde il duello**, se ne va alla fine del round: fino ad allora il
-+1 ai numeri resta. Se **lo vince**, o finiscono i quattro giri, resta in campo fino alla fine della battaglia.
+il Mulino non prende tacche. Se **vincono gli eroi**, il capitano se ne va alla fine del round: fino ad allora il
++1 ai numeri resta. Se **vince il capitano**, o finiscono i quattro giri, resta in campo fino alla fine della battaglia.
 
 | Il capitano Scorzanera | |
 |---|---|

@@ -117,7 +117,7 @@ quadrati non si spostano mai.
 
 **Quando entrano i Mazzieri.** Appena cade un cerchio di Tagliaborse, il suo posto
 resta vuoto fino alla fine del round; all'inizio del round dopo il DM ci mette i
-Mazzieri. 
+Mazzieri. Succede una volta sola: quando cade il secondo cerchio, il suo posto resta vuoto. 
 
 Un cerchio cade quando non ha più briganti. Fino a quel momento attacca con gli
 stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come se fossero al completo.
@@ -226,7 +226,7 @@ tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
   2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
   perdere.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il reparto di quella coppia toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
+  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi

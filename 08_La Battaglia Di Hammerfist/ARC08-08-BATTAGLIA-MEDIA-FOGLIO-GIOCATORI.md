@@ -370,7 +370,7 @@ a 0 **punti ferita**, cioè a quanti danni regge, è fuori combattimento fino al
   ma non di carica: di carica ci si può solo finire sopra. Vale anche per il capitano.
 - **La pedana** è quella dove i carri si fermano a scaricare. Da lassù avete **+2** a ogni attacco
   contro chi sta sotto.
-- **Il carico appeso** sono quattro sacchi in una rete, tenuti su da una fune legata a un palo.
+- **Il carico appeso** sono quattro sacchi in una rete larga due quadretti e lunga quattro, tenuti su da una fune legata a un palo.
   Chi è accanto al palo, come lo siete alla partenza, può mollarla **una volta** in tutto
   il duello. Solo in quel momento chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a
   terra: chi l'attacca ha **+4**. Nel suo turno si rialza, con un passo e un attacco o un incantesimo.
