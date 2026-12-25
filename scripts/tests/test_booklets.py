@@ -769,7 +769,6 @@ class TestSchemaAsciiStampato(unittest.TestCase):
             self.assertEqual(V._schemi_ascii_stampati(m, "m.md"), [])
 
 
-@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
 class TestCopiaDelDM(unittest.TestCase):
     """La mappa col congegno nascosto non finisce fra le pagine dei giocatori."""
 
@@ -798,6 +797,7 @@ class TestCopiaDelDM(unittest.TestCase):
         self.assertFalse(self._errori("X-GIOCATORI.manifest.json", "player", "m7b-giocatori.svg"))
 
 
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
 class TestVariantiDelTema(unittest.TestCase):
     """Le chiavi di VARIANTE (R-169, fascicolo cieco): senza --input il libro è
     quello di sempre, con l'input la scelta arriva davvero alla pagina."""
