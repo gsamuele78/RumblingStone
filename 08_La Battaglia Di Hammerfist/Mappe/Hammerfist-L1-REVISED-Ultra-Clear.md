@@ -522,6 +522,10 @@ LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa
 @mark 3 ; C8 ; Harbek e i veterani
 @mark 4 ; J8 ; Nala e i veterani
 @mark 5 ; F11 ; il sergente (dal round 3)
+@mark 6 ; F12 ; hobgoblin di scorta del sergente
+@mark 7 ; H12 ; hobgoblin di scorta del sergente
+@mark 8 ; B11 ; lupo cavalcato da goblin
+@mark 9 ; K11 ; lupo cavalcato da goblin
 @zone D3-H3 ; Pino abbattuto
 @zone B4-C4 ; Cantiere 1
 @zone J4-K4 ; Cantiere 2
