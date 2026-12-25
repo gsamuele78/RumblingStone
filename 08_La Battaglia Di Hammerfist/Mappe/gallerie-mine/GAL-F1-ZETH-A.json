@@ -31,11 +31,38 @@
       ]
     },
     {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        38,
+        1,
+        2,
+        1
+      ]
+    },
+    {
       "terrain": "🟫",
       "rect": [
         1,
         2,
         3,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        2,
+        2,
         1
       ]
     },
@@ -49,16 +76,61 @@
       ]
     },
     {
-      "terrain": "🟤",
+      "terrain": "⬜",
       "rect": [
-        25,
+        38,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
         3,
-        7,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        3,
+        2,
         1
       ]
     },
     {
       "terrain": "🟤",
+      "rect": [
+        25,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        32,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        37,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
       "rect": [
         38,
         3,
@@ -76,11 +148,20 @@
       ]
     },
     {
-      "terrain": "🟤",
+      "terrain": "⬜",
       "rect": [
         12,
         4,
-        6,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        14,
+        4,
+        2,
         1
       ]
     },
@@ -89,7 +170,34 @@
       "rect": [
         22,
         4,
-        21,
+        7,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        32,
+        4,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        38,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        40,
+        4,
+        3,
         1
       ]
     },
@@ -107,7 +215,25 @@
       "rect": [
         5,
         5,
+        7,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
         14,
+        5,
+        2,
         1
       ]
     },
@@ -116,7 +242,16 @@
       "rect": [
         20,
         5,
-        6,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        25,
+        5,
+        2,
         1
       ]
     },
@@ -125,7 +260,7 @@
       "rect": [
         31,
         5,
-        7,
+        8,
         1
       ]
     },
@@ -161,7 +296,7 @@
       "rect": [
         20,
         6,
-        3,
+        4,
         1
       ]
     },
@@ -182,101 +317,18 @@
         2,
         1
       ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        1,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        38,
-        1,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        2,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        38,
-        2,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        3,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        38,
-        3,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        4,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        38,
-        4,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        5,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟫",
-      "rect": [
-        3,
-        3,
-        1,
-        1
-      ]
     }
   ],
   "structures": [
     {
       "type": "🪨",
+      "at": [
+        4,
+        3
+      ]
+    },
+    {
+      "type": "🪨",
       "rect": [
         29,
         3,
@@ -309,13 +361,6 @@
         5,
         3,
         1
-      ]
-    },
-    {
-      "type": "🪨",
-      "at": [
-        4,
-        3
       ]
     },
     {
@@ -382,7 +427,7 @@
   "quota": "−21 m ; quota della galleria, INFERRED",
   "dislivello": "−9 m ; sotto il ramo nuovo ovest, INFERRED",
   "nomi_in_legenda": {
-    "🪨": "Calcinacci (terreno difficile); in E4 la strettoia di un quadretto",
+    "🪨": "Calcinacci (terreno difficile), in E4 la strettoia di un quadretto",
     "🕳": "Fenditura 1,5 m, fonda 6 m",
     "🪜": "Pozzo centrale: scala giu' allo Zeth-B"
   },
