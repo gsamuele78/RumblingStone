@@ -2659,6 +2659,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. una mappa in elenco avvisa, e blocca di nuovo se cambia · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py -k noto`
     - [x] c. il corpus passa con 0 bloccanti · `python3 scripts/verifica_mappe.py`
 
+- [ ] **R-378** Gli script shell passano shellcheck sia con la versione della CI sia con la 0.12
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: shellcheck 0.12 in locale contro 0.9.0 della CI, MS-0625 · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: i cinque script non hanno più i sei avvisi della 0.12: quattro `grep -q` sotto `pipefail` leggono l'uscita da una variabile, due `cp -r` sono `cp -R`.
+  - Misura: `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`; il 25/12 la 0.12 dà 6 avvisi su ef8dd52c e 0 dopo la correzione, la 0.9.0 esce 0 dopo.
+  - Criteri:
+    - [x] a. il comando della CI esce 0 con shellcheck 0.9.0 e 0.12 · `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`
+    - [x] b. le prove degli script della 4050 passano · `python3 -m pytest -q scripts/tests/test_prove_4050*.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.

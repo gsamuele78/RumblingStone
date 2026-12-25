@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 207,
+  "tool_count": 208,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -1617,6 +1617,56 @@
       ],
       "docs": [
         "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "genera_fogli_salita",
+      "path": "scripts/genera_fogli_salita.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/genera_fogli_salita.py",
+      "summary": "Provvisorio: i quattro fogli della salita a Hammerfist, per giocatori e DM, in 8 PNG da stampare in 08_La Battaglia Di Hammerfist/Mappe/salita-stampa/, con il credito delle icone in una fascia in fondo. Geometria e testi sono scritti nello script, che non legge i contratti di sentiero-specchio/. Lo sostituirà render_map_svg (proposta ADR-0202, non ancora nel repo). Rasterizza con genera_fogli_salita.js: vuole node e playwright installati a mano (canale unstable).",
+      "use_case": "«Ristampo i fogli della salita: come rifaccio le immagini approvate?»",
+      "stability": "local-only",
+      "stdlib_only": true,
+      "external_bins": [
+        "node"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "08_La Battaglia Di Hammerfist/Mappe/salita-stampa/",
+          "kind": "directory",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "node o playwright mancanti, o rasterizzazione fallita"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "L'SVG è deterministico; i pixel dipendono dai caratteri di sistema e dalla versione di Chromium."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "scrive solo gli 8 PNG; gli SVG stanno in una cartella temporanea"
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_genera_fogli_salita.py"
+      ],
+      "docs": [
+        "08_La Battaglia Di Hammerfist/Mappe/salita-stampa/README.md"
       ]
     },
     {

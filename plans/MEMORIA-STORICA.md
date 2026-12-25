@@ -7760,6 +7760,34 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rilievi lasciati aperti:** «RI 15» (scudo di Harbek) non è spiegata nella scheda. Le descrizioni dei talenti sono riscontrate sull'SRD solo in parte.
 - **Questioni aperte:** «in un round se ne spende al massimo uno» (Punto eroe) vale per eroe o per tavolo? PFU per tipo di reparto (Guardia 12, veterani 11, balestrieri 9): il thread della battaglia li conferma voluti nel libretto `ARC08-18`; `ARC08-02` dice 10 come regola generale, e che la differenza sia stata decisa come canone non è verificato. Nala ha il *Kit da Scasso Perfetto* ma nessun grado in Scassinare Serrature e Disattivare Congegni, che senza gradi non si tentano. Il libretto non dice che cosa guida Yrsa se Borin è giocato e tutti gli altri settori pure: la scheda non lo inventa. La velocità del cavallo di Yrsa non ha una fonte. Per il foglio di consegna: la colonna «Prima» è la versione su main fra il 18/12 e il 24/12 (commit `a9d9c8ab`), e il ramo `campaign-group-rumblingstone` ha per Dara e Nala 6 m dove «Prima» dice 9 m, per Yrsa 9 m dove dice 6 m: va chiesto quale copia hanno i giocatori.
 
+### MS-0624 · 2026-12-25 · R-378: gli avvisi che shellcheck 0.12 dà e la CI no
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-378
+- **Temi:** shellcheck ci shell pipefail sigpipe prove-4050 distrobox webp
+- **Origine:** la shellcheck installata in locale è la 0.12.0, la CI usa la 0.9.0 e passa.
+- **Testo:** con `pipefail`, `grep -q` chiude il tubo alla prima corrispondenza e il produttore può morire di SIGPIPE: il test risulta falso anche se il testo c'è. Quattro test ora mettono l'uscita in una variabile, e il fallimento del comando conta come prima; in `prosa.sh` due `cp -r` sono `cp -R`, la forma POSIX.
+- **Decisioni:** si correggono gli script, senza spegnere gli avvisi.
+- **Misura:** sei avvisi con la 0.12 su ef8dd52c (SC2337 quattro, SC2336 due), 0 dopo; 0.9.0 esce 0; `test_prove_4050*.py` 58 passati; con produttori finti a uscita lunga le righe vecchie davano NO anche col testo presente.
+- **Questioni aperte:** la CI resta sulla 0.9.0 e non vede SC2336 e SC2337: possono rientrare.
+
+### MS-0625 · 2026-12-25 · R-346: la salita a Hammerfist in quattro fogli
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe sentiero salita fogli icone caduta strapiombo leggibilità
+- **Origine:** commenti di Jfs sulle mappe del 25/12: il sentiero incassato con il dirupo da un lato, poi simboli migliori, poi il sì alle mappe più leggibili.
+- **Testo:** quattro fogli 20×25 da 1,5 m sostituiscono la MAPPA 1A-1 a canyon, che passa in `_ARCHIVIO/`; immagini per giocatori e DM in `Mappe/salita-stampa/`, contratti in `sentiero-specchio/`. Il generatore entra nel repo (`scripts/genera_fogli_salita.py` e `.js`, con i suoi test) e stampa il credito CC BY 3.0 in fondo a tutti gli otto fogli. La raffica nel contratto SENT-F4 è allineata a quella dei fogli, e la scheda 1A-1 dell'Atlante è riscritta sui quattro fogli. Il +3 del worg alla spinta (+5 in carica) sta sul foglio 1 del DM, nel contratto SENT-F1 e nella tabella di `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`. Sul foglio 2 i massi non cadono al passo dei worg, come nel testo di gioco della salita. Nella 1A-2 il dirupo è di 60 m e 20d6.
+- **Decisioni:** icone solo dove si capiscono senza legenda; spiazzo e appiglio solo sigla; ponte e massi solo disegno.
+- **Misura:** lettori simulati, senza legenda: simboli di prima 1,5 su 11; serie mista sulla mappa, 6 lettori: nicchia, fenditura, caduta, salita, raffica e pattuglia 6 su 6; massi e ponte 2 su 6; spiazzo e appiglio 0 su 6, anche dopo un ridisegno. `verifica_mappe.py` sui fogli e sulla L1: 7 mappe, 0 bloccanti, 20 avvisi.
+- **Raffica:** scelta del coordinatore del 2026-12-25: il foglio resta, la regola è di casa (RC-003 in `campaign/REGOLE-CUSTOM.md`, con le due fonti), da confermare col DM.
+- **Questioni aperte:** la Scena 4 di `ARC08-DEF-1` descrive ancora il vecchio canyon, e la chiude il thread del torrione. Sui fogli la pattuglia parte dalla cima, con gli scout molto più vicini dei 90 m di canone. Il renderer disegna la salita a scaletta: le immagini approvate vengono dallo script, provvisorio, che non legge i contratti.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/salita-stampa/` (con `ATTRIBUZIONE.md`), `scripts/genera_fogli_salita.py`, nodo R-346.
+
 ### MS-0626 · 2026-12-25 · ARC-08: la ferocia normale dell'assedio è terrificante
 
 - **Data:** 2026-12-25
@@ -7774,4 +7802,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti:** le percentuali di prova del 2026-10-21 sulla ferocia in ARC08-19 §4 non sono state rifatte dove valgono ancora; quelle dell'avanguardia in DEF-1 sì (`avanguardia.py 3 R`, 3.000 serate, seme 1372). Le note di ARC08-06 e ARC08-09 vanno ritoccate dopo il 6/1. ARC08-01, 02 e 03 tengono i valori di base delle schede (hobgoblin AU +6, DU 18), perché l'AU è l'attacco della creatura singola (DM 2026-11-09), con il rimando ai numeri dell'assedio (ARC08-18 §11).
 - **Risolto:** l'AU 13 degli hobgoblin torna con la scheda del veterano dell'orda, Warrior 5 con For 14 (il 4° DV dà +1 a una caratteristica, come nelle schede W4 e W6): spada +9, e lo scarto è +4, non +5. Il conto è ricostruito, non ricavato dalle vecchie schede di prima del 2026-11-09. Resta un'INFERRED sull'AU del reparto (regola di casa, reversibile dal DM). I numeri del libretto non sono stati toccati.
 - **Numero:** MS-0626, provvisorio fino al coordinatore.
-
