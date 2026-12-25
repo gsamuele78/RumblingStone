@@ -1270,7 +1270,7 @@ drago, al posto del gesto del round.
 
 - **Dara**: arco +20 senza Nemico Prescelto (i draghi non sono fra i suoi nemici), −1 per il secondo
   incremento (Vista Lontana): +19 contro Fauci. Contro CA **40** (con *armatura magica*,
-  lanciata ore prima e durata 7 ore) non colpisce mai (con +19 serve un 21). Senza
+  lanciata ore prima e durata 7 ore) colpisce solo col 20 naturale (5%). Senza
   l'*armatura magica* (CA **36**, col corredo) col 17 o più, cioè 20%; senza
   il corredo (CA **32**) col 13 o più, cioè 40%. Danni 1d8+6 ×3 al critico.
 - **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 22:
@@ -2747,11 +2747,11 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   Vista Lontana), come nella Scena 2; il drago resta fra 34 e 55 m da lei per
   tutta la sequenza. I
   numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 40
-  non colpisce mai; contro CA 36, se Harbek o Nala hanno dissolto
+  colpisce solo col 20 naturale; contro CA 36, se Harbek o Nala hanno dissolto
   l'*armatura magica*, con 17 o più (20%); contro CA 32, senza il corredo,
   con 13 o più (40%). Con Tiro Rapido quattro frecce, già con la distanza:
   +17/+17/+12/+7. Le prime due colpiscono la CA 32 con 15 o più (30%), la 36
-  con 19 o più (10%), la 40 mai: con +17 non c'è tiro che la colpisca. Se la Presenza l'ha presa, −2 a tutto
+  con 19 o più (10%), la 40 solo col 20 naturale. Se la Presenza l'ha presa, −2 a tutto
   dal round 2.
 - **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
   (senza Grazia del Gatto e Nemico Prescelto, −1 di distanza) colpisce con 4: con Tiro Rapido
@@ -3775,8 +3775,8 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 | CA | 40 | 36 | 32 |
 | contatto | 10 | 10 | 8 |
 | Tempra · Riflessi · Volontà | +24 · +19 · +20 | +24 · +19 · +20 | +21 · +16 · +17 |
-| Dara nella Scena 2 (arco +19 a 45 m), tiro minimo | mai | 17 | 13 |
-| Dara nella Scena 6 (arco +19 a circa 40 m), tiro minimo | mai | 17 | 13 |
+| Dara nella Scena 2 (arco +19 a 45 m), tiro minimo | 20 | 17 | 13 |
+| Dara nella Scena 6 (arco +19 a circa 40 m), tiro minimo | 20 | 17 | 13 |
 | baliste (+8 a 45 m), tiro minimo | 20 | 20 | 20 |
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
