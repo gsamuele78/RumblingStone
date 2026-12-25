@@ -7806,7 +7806,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0627 · 2026-12-25 · R-346: i contratti delle mappe ARC-08 seguono il testo
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1129
 - **ADR:** —
 - **Nodo:** R-346
 - **Temi:** arc08 mappe contratti json 1d 1a-2 1a-3 2a 3z borin dagmar balestrieri
