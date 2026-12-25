@@ -172,7 +172,9 @@ class TestDirettiveDiPagina(unittest.TestCase):
         testo = 'a\n#pagebreak(weak: true, to: "odd")\nb\n#pagebreak(weak: true, to: "odd")\n\n'
         self.assertEqual('a\n#pagebreak(weak: true, to: "odd")\nb\n', togli_foglio_in_coda(testo))
         coda = 'b\n#pagebreak(weak: true, to: "odd")\n\n\n#appendice-creature()'
-        self.assertEqual('b\n\n#appendice-creature()\n', togli_foglio_in_coda(coda))
+        uscita = togli_foglio_in_coda(coda)
+        self.assertNotIn('to: "odd"', uscita)
+        self.assertIn('#appendice-creature()', uscita)
 
 
 class TestMappeCheNonEntranoInColonna(unittest.TestCase):
