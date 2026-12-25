@@ -838,6 +838,15 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     w(_testo(ox + n_seg * seg + 14, y_sb, "fuori scala" if senza_scala else "metri",
              cz if stampa else 10.5, style="italic"))
     if stampa:
+        if ann.get("stampa_pulita"):
+            for z in ann["scritte"]:      # «@scritta»: i nomi grandi (mura, porte) anche in stampa
+                x = ox + (z["coord"][0] + 0.5) * CELL
+                y = oy + (row_nums.index(z["coord"][1]) + 0.5) * CELL
+                largo = R._largo(z["testo"], cz) + cz
+                w(f'<g class="scritta"><rect x="{_n(x - largo / 2)}" y="{_n(y - 0.75 * cz)}" width="{_n(largo)}" '
+                  f'height="{_n(1.5 * cz)}" rx="4" fill="{C["carta"]}" stroke="{C["inchiostro"]}"/>')
+                w(_testo(x, y + 0.36 * cz, R._esc(z["testo"]), cz, "middle", C["inchiostro"], "bold"))
+                w("</g>")
         cartigli(cz)
         w("</svg>")
         # niente filtri (render_map_svg, LARGHEZZA_STAMPA_PT)
