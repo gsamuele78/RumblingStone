@@ -245,7 +245,9 @@ def media_master():
              "Tacche alla fine: Mulino #q #q #q #h(4mm) Granaio #q #q #q #h(4mm) Minuti in tutto #box(width: 25mm, stroke: (bottom: 0.5pt))\n\n"
              "Duello: #q non giocato #q vinto #q perso #h(4mm) Chi #box(width: 45mm, stroke: (bottom: 0.5pt)) round #box(width: 10mm, stroke: (bottom: 0.5pt)) giri #box(width: 10mm, stroke: (bottom: 0.5pt)) minuti #box(width: 10mm, stroke: (bottom: 0.5pt))")
     regole = ("Morale di partenza 2: #q sì #q no. Perché\n#riga\nMuro di pietra e ispirare competenza: #q sì #q no. Perché\n#riga")
-    fine = in_typst(r, [esito, regole])
+    casi = re.findall(r"(?m)^(.*?\?) +□ sì +□ no +□ mai$", r)   # le sette regole di prova, lette dal foglio
+    sette = " \\\n".join(f"{c} #q sì #q no #q mai" for c in casi)
+    fine = in_typst(r, [esito, regole, sette])
     return "\n".join([TESTA, "= Il mulino e il granaio: il foglio del DM", "#columns(2, gutter: 6mm)[", prima, "]",
                       "#pagebreak(weak: true)", "= Conduci il round", conduci,
                       "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", "#set text(size: 9.5pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", dopo, "]",

@@ -84,4 +84,16 @@ Duello   □ non giocato   □ vinto   □ perso     Chi _______________________
 Morale di partenza 2                        □ sì   □ no   Perché ______________
 Muro di pietra e ispirare competenza        □ sì   □ no   Perché ______________
 ```
+
+**Sette casi del duello e dei reparti.** «Mai successo» vale come risposta.
+
+```
+Il capitano ha dovuto girare intorno al carro: ha funzionato?   □ sì  □ no  □ mai
+In coppia, riga 5 a chi parla per primo: ha funzionato?         □ sì  □ no  □ mai
+Vinto il duello a 0 pf, rientrare al round dopo: va bene?       □ sì  □ no  □ mai
+Due passi per la pedana, il ghiaccio doppio: si è capito?       □ sì  □ no  □ mai
+Carica dal ghiaccio o fin sopra, mai attraverso: si è capito?   □ sì  □ no  □ mai
+Eroe fuori: il rosso lo tira l'altro del settore: va bene?      □ sì  □ no  □ mai
+Carro che copre solo il capitano fermo: si è capito?            □ sì  □ no  □ mai
+```
 <!-- /pagina -->
