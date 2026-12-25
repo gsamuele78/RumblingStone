@@ -733,7 +733,7 @@ Visual aid helps players understand stakes without calculating PF numericamente.
 ---
 
 ### MAPPA 2B-CORRETTA: ATTACCO DEL DRAGO
-**Griglia ultra-clear:** `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2B-CORRETTA REVISED (40×26, 1,5 m, cono del soffio)
+**Griglia ultra-clear:** `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2B-CORRETTA REVISED (40×34, 1,5 m, cono del soffio)
 **Immagine:** [156] `hammerfist-dragon.png` — **reale (C3)**: `immagini/07.webp` + `immagini/fauciDiPalude.webp` + `immagini/new_maps/Generated Image October 03, 2025 - 6_22PM.webp`
 
 **Tipo:** Moment cinematico  

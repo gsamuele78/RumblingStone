@@ -15,7 +15,7 @@
 2. **MAPPA 1 REVISED** — Disposizione Generale Giorno 1 (60×108, 3 m, regia) + **MAPPA 3 REVISED** (fasi, overlay)
 3. **MAPPA 2 REVISED** — Schieramento difensivo (tabella su coordinate 2A)
 4. **MAPPA 4 REVISED** — Evoluzione danni Giorni 1-3 (stati della 2A)
-5. **MAPPA 2B-CORRETTA REVISED** — Attacco del Drago sui bastioni del cancello (40×26, 1,5 m)
+5. **MAPPA 2B-CORRETTA REVISED** — Attacco del Drago sui bastioni del cancello (40×34, 1,5 m)
 
 ---
 
@@ -682,7 +682,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 > 🟫, larga 6 m, parte dal ponte (AD05) e piega in AW16, M35, AW54, M73 e AD90.
 >
 > ✅ Le altre due mappe di questo master **non hanno difetti**: la 2A è davvero
-> 120×80 e la 2B davvero 40×26. La tabella §6 di `RICERCA-MESTIERE` dava la 2A
+> 120×80 e la 2B davvero 40×26 (oggi 40×34, con il terreno a sud per la spirale del drago). La tabella §6 di `RICERCA-MESTIERE` dava la 2A
 > per «griglia vera 50×80»: era falso.
 
 ```
@@ -907,18 +907,18 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 
 ## MAPPA 2B-CORRETTA REVISED: ATTACCO DEL DRAGO - ULTRA CHIARA
 **SVG**: `rendered/Hammerfist-L2-REVISED-Ultra-Clear_map03_mappa-2b-corretta-revised-attacco-del-drago-sui.svg` (rigenerare dopo ogni modifica)
-**Dimensioni:** 60m × 39m (40 colonne × 26 righe, 1,5 m/quadretto)
+**Dimensioni:** 60 m × 51 m (40 colonne × 34 righe, 1,5 m/quadretto)
 **Incontro:** Incontro Boss 2E — Il Soffio della Morte (Fauci di Palude, picchiata sul comando)
 **Quando si usa:** Giorno 3, round speciale (guida: `../ARC08-01-GUIDA-DM.md` § Incontro 2B/2E e "MAPPA 2B-CORRETTA")
-**Dove sta nella 2A:** è il tratto centrale del fronte sud, colonne AO-CB e righe 53-78 della 2A (colonna 2B = colonna 2A − 40, riga 2B = riga 2A − 52). Nord in alto: il cortile esterno sopra, il fossato e l'orda sotto.
+**Dove sta nella 2A:** è il tratto centrale del fronte sud, colonne AO-CB e righe 53-86 della 2A (colonna 2B = colonna 2A − 40, riga 2B = riga 2A − 52). Nord in alto: il cortile esterno sopra, il fossato e l'orda sotto.
 
 ### 🎯 COMPRENSIONE: i bastioni G1 e G2 e la piattaforma sopra il cancello, visti dall'alto nel round della picchiata. Al corno del drago il Re è salito sul cancello per tenere i nani ai loro posti, e il soffio lo prende lì: lo prende lui, per scelta del DM. Il drago arriva da sud, dal fossato; il cono rosso è l'area del soffio centrata su Re Thorek. Chi è nel cono decide ADESSO (opzioni PNG sotto).
 
-### VISTA 1: GRIGLIA COMPLETA CON CONO DEL SOFFIO (40×26)
+### VISTA 1: GRIGLIA COMPLETA CON CONO DEL SOFFIO (40×34)
 
 ```
 MAPPA 2B-CORRETTA REVISED: Attacco del Drago sui Bastioni
-DIMENSIONI: 40 colonne × 26 righe · 1,5 m/quadretto
+DIMENSIONI: 40 colonne × 34 righe · 1,5 m/quadretto
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF AG AH AI AJ AK AL AM AN
 01 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 02 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
@@ -933,29 +933,46 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 11 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 12 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 13 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-17 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫
-18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🔵 🔵 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
+14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🪜 🟫 🟫 🟫 🟫 🪜 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+15 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜
+16 🪜 🪜 🪜 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜
+17 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜
+18 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
+19 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔵 🔵 🟣 🔵 🔵 🔵 🔵 🔳 🔵 🔳 🔵 🔵 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
+20 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🎯 🔵 🔳 🎯 🔳 🔵 🔵 🔵 🔳 🔵 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔳 🎯 🔳 🔵 🎯 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
+21 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🏰 🏰 🏰 🏰 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰
 22 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🪵 🪵 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
-23 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
-24 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
-25 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
+23 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
+24 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
+25 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 26 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩
+27 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+28 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+29 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+30 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+31 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+32 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+33 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
+34 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 
+@veste A21-H21 ; 🏰 ; 🧱
+@veste S21-V21 ; 🏰 ; 🧱
+@veste AG21-AN21 ; 🏰 ; 🧱
+@stile simboli
+@deroga percorso/solo-a-nuoto ; il ponte levatoio è crollato il Giorno 2: fra i bastioni e gli orchi oltre il fossato resta solo l'acqua
 @north N
 @tipo tattica esterno
 @luogo Hammerfist, bastioni sud
 @quota 615 m ; s.l.m., la piattaforma sopra il cancello
-@dislivello +15 m ; sul cortile esterno (+95 m sulla piana)
-@taglia T24 ; Enorme
-@mark 1 ; T24 ; Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)
+@fascia 1-21 ; 80 m ; cortile esterno
+@dislivello 15 m ; sul cortile esterno (95 m sulla piana)
+@taglia K19 ; Enorme
+@volo K19 ; 24 m
+@ruolo O18-S18 ; reale
+@ruolo T18-T18 ; reale
+@mark 1 ; K19 ; Fauci di Palude, Enorme 3 × 3 (K-M 19-21), al soffio (round 4): 24 m sopra il cortile esterno, la bocca al confine M/N fra le righe 18 e 19 (Drago Nero Vecchio) ; FP ; capo
 @mark 2 ; U18 ; Guardie Reali (Elite, PF ~42)
-@mark 3 ; T19 ; Re Thorek XIII (Ftr/Nobile, PF 195): salito sul cancello al corno del drago, per tenere i nani ai posti
+@mark 3 ; T19 ; Re Thorek XIII (Ftr/Nobile, PF 196): salito sul cancello al corno del drago, per tenere i nani ai posti; dietro gli scudi della Guardia
 @mark 4 ; S19 ; Borin Giuraferro (Ftr)
 @mark 5 ; AC16 ; Harbek Runaforte (Clr)
 @mark 6 ; D16 ; Nala Cantapietre (Brd)
@@ -963,13 +980,131 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; AA9 ; Cantitrici della Pietra (Clr/Brd)
 @mark 9 ; K26 ; Orchi sulla riva del fossato
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
-@path Picchiata di Fauci (60 → 34,5 → 31,5 → 18 m di quota, round 1-5; picchiata fino a 24 m), da sud ; AI26 V24 ; #1d6fd8
-@path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
-@zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
-@zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m
+@mark 11 ; S20 ; Yrsa Portastendardo (pregen), dentro il cono ; YR
+@path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 R14 R1 ; #2c8c3c
+@zone F18-H20 ; Gradini dal camminamento (12 m) al bastione G1 (15 m): 3 m di salita, scala graduale, velocità piena, varco nei merli del bastione
+@zone AG18-AI20 ; Gradini dal camminamento (12 m) al bastione G2 (15 m): 3 m di salita, scala graduale, velocità piena, varco nei merli del bastione
+@sale A15-D17 ; N ; 0 ; 12
+@sale AK15-AN17 ; N ; 0 ; 12
+@zone A15-D17 ; Rampa piegata della cinta sud, ovest: da 0 a 12 m, rampa di 16,5 m
+@zone AK15-AN17 ; Rampa piegata della cinta sud, est: da 0 a 12 m, rampa di 16,5 m
+@zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m, 40 nani + 2 baliste
+@zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m, 40 nani + 2 baliste
+@zone A18-H20 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
+@zone AG18-AN20 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
+@zone S18-V21 ; Camminamento sopra il cancello: piano del corpo di guardia a 15 m (sul cortile esterno), unisce i bastioni G1 e G2, merlatura a sud; sotto, il passaggio del cancello sfondato
 @zone S18-V20 ; Sopra il cancello, 15 m sul cortile esterno: il cancello è sotto, sfondato
 @zone S22-V25 ; Relitto del ponte levatoio nel fossato (crollato il Giorno 2)
-@zone N18-AA19 ; Cono del soffio, 15 m: acido 16d4, Riflessi CD 29 dimezza
+@zone K14-T21 ; Cono del soffio, 15 m (Shape Breath): 61 quadretti, K-T righe 14-21; acido 16d4, Riflessi CD 29 dimezza
+@soffio M18-N19 ; M14-Q14 ; L15-R15 ; L16-R16 ; K17-R17 ; K18-T18 ; K19-T19 ; L20-S20 ; M21-R21
+@tratto 1 · 60→34,5 m ; 13.5,28.5 13.4,27.5 13.1,26.5 12.6,25.7 11.6,24.7 10.8,24.2 9.8,23.9 8.5,23.7 7.5,23.9 6.5,24.3 5.7,24.8 4.8,25.8 4.3,26.7 4.0,27.7 4.0,29.0 4.2,30.0 4.6,30.9 5.4,32.0 6.2,32.6 7.2,33.0 8.1,33.2 9.5,33.2 10.5,33.0 11.4,32.5 12.4,31.6 12.9,30.8 13.3,29.8 13.5,28.5 ; #7b2cbf ; 7,34 ; Round 1: un giro di spirale sul lato ovest, a sud della mappa, da 60 a 34,5 m (movimento)
+@tratto 2-3 · 34,5 m ; 13.5,28.5 ; #7b2cbf ; 10.8,28.5 ; Round 2: si ferma in aria (Fluttuare) e lancia Dissolvi Magie sul Re; Presenza terrificante. Round 3: fauci spalancate, fermo tutto il round
+@tratto 4 · soffio a 24 m ; 13.5,28.5 13.5,27.8 13.5,27.1 13.5,26.2 13.5,25.4 13.5,24.6 13.5,23.8 13.5,23.1 13.5,22.2 13.5,21.5 13.5,21.2 13.5,20.9 13.5,20.6 13.5,20.2 13.5,19.9 13.5,19.5 13.5,19.2 13.5,18.9 13.5,18.5 13.5,18.1 13.5,17.5 13.5,17.0 13.5,16.4 13.5,15.8 13.5,15.3 13.5,14.7 13.5,14.1 13.5,13.5 ; #1d5fbf ; 16.6,23.5 ; Round 4: picchiata a 45° fino a 24 m, soffio con la bocca al confine M/N fra le righe 18 e 19 (direzione 66° est, 78° in giù), risale a 31,5 m (Attacco in Volo)
+@tratto 5 · 31,5→18 m ; 13.5,13.5 13.5,12.1 13.5,10.7 13.5,9.4 13.5,8.0 13.5,6.6 13.5,5.2 13.5,4.8 13.6,4.3 13.7,3.8 13.9,3.4 14.1,3.0 14.4,2.6 14.7,2.2 15.0,1.9 15.4,1.6 15.7,1.3 16.2,1.1 16.6,0.9 17.1,0.8 17.5,0.7 18.0,0.7 18.5,0.7 18.9,0.8 19.4,0.9 19.8,1.1 20.3,1.3 20.7,1.5 21.0,1.8 21.4,2.2 21.7,2.5 21.9,2.9 22.1,3.3 22.3,3.8 22.4,4.2 22.5,4.7 22.5,5.2 22.5,5.6 22.5,6.1 ; #0f6f80 ; 11.2,8 ; Round 5: prosegue a nord e vira a destra con un arco largo (raggio circa 7 m, 191 gradi), scende a 18 m e si mette sulla retta della carica
+@tratto 6 · lancia, 18 m ; 22.5,6.1 22.1,7.6 21.9,8.7 21.7,9.8 21.4,10.9 21.2,12.0 21.0,13.1 20.8,14.3 20.5,15.4 20.3,16.5 20.1,17.6 20.0,18.0 19.8,18.8 19.7,19.6 19.5,20.4 19.3,21.2 19.2,22.0 19.0,22.8 18.9,23.6 18.7,24.4 18.5,25.2 18.4,26.0 18.2,26.8 18.0,27.6 17.9,28.5 ; #b3541e ; 23.8,12.5 ; Round 6: la cavalcatura carica in linea retta, a 18 m sul Re; il cavaliere in sella (hobgoblin Guardia Nera) colpisce con la lancia e il drago prosegue in piano a 18 m
+@zone R14-R14 ; Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
+@zone W14-W14 ; Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
+@sale R14 ; S
+@sale W14 ; S
+@ruolo J15-J15 ; veterani
+@ruolo K15-K15 ; veterani
+@ruolo L15-L15 ; veterani
+@ruolo M15-M15 ; veterani
+@ruolo N15-N15 ; veterani
+@ruolo O15-O15 ; veterani
+@ruolo P15-P15 ; veterani
+@ruolo Q15-Q15 ; veterani
+@ruolo R15-R15 ; veterani
+@ruolo J16-J16 ; veterani
+@ruolo K16-K16 ; veterani
+@ruolo L16-L16 ; veterani
+@ruolo M16-M16 ; veterani
+@ruolo N16-N16 ; veterani
+@ruolo O16-O16 ; veterani
+@ruolo P16-P16 ; veterani
+@ruolo Q16-Q16 ; veterani
+@ruolo R16-R16 ; veterani
+@ruolo J17-J17 ; veterani
+@ruolo K17-K17 ; veterani
+@ruolo L17-L17 ; veterani
+@ruolo M17-M17 ; veterani
+@ruolo N17-N17 ; veterani
+@ruolo O17-O17 ; veterani
+@ruolo P17-P17 ; veterani
+@ruolo Q17-Q17 ; veterani
+@ruolo R17-R17 ; veterani
+@ruolo J18-J18 ; balestriere
+@ruolo K18-K18 ; balestriere
+@ruolo L18-L18 ; balestriere
+@ruolo M18-M18 ; balestriere
+@ruolo N18-N18 ; balestriere
+@ruolo I19-I19 ; ingegnere
+@ruolo J19-J19 ; ingegnere
+@ruolo L19-L19 ; ingegnere
+@ruolo M19-M19 ; balestriere
+@ruolo N19-N19 ; ingegnere
+@ruolo O19-O19 ; balestriere
+@ruolo Q19-Q19 ; balestriere
+@ruolo K20-K20 ; ingegnere
+@ruolo O20-O20 ; ingegnere
+@ruolo P20-P20 ; ingegnere
+@ruolo Q20-Q20 ; ingegnere
+@ruolo I14-I14 ; balestriere
+@ruolo J14-J14 ; veterani
+@ruolo K14-K14 ; veterani
+@ruolo L14-L14 ; veterani
+@ruolo M14-M14 ; balestriere
+@ruolo X15-X15 ; veterani
+@ruolo Y15-Y15 ; veterani
+@ruolo Z15-Z15 ; veterani
+@ruolo AA15-AA15 ; veterani
+@ruolo AB15-AB15 ; veterani
+@ruolo AC15-AC15 ; veterani
+@ruolo AD15-AD15 ; veterani
+@ruolo AE15-AE15 ; veterani
+@ruolo AF15-AF15 ; veterani
+@ruolo X16-X16 ; veterani
+@ruolo Y16-Y16 ; veterani
+@ruolo Z16-Z16 ; veterani
+@ruolo AA16-AA16 ; veterani
+@ruolo AB16-AB16 ; veterani
+@ruolo AD16-AD16 ; veterani
+@ruolo AE16-AE16 ; veterani
+@ruolo AF16-AF16 ; veterani
+@ruolo X17-X17 ; veterani
+@ruolo Y17-Y17 ; veterani
+@ruolo Z17-Z17 ; veterani
+@ruolo AA17-AA17 ; veterani
+@ruolo AB17-AB17 ; veterani
+@ruolo AC17-AC17 ; veterani
+@ruolo AD17-AD17 ; veterani
+@ruolo AE17-AE17 ; veterani
+@ruolo AF17-AF17 ; veterani
+@ruolo AA18-AA18 ; balestriere
+@ruolo AB18-AB18 ; balestriere
+@ruolo AC18-AC18 ; balestriere
+@ruolo AD18-AD18 ; veterani
+@ruolo AE18-AE18 ; veterani
+@ruolo AF18-AF18 ; veterani
+@ruolo Y19-Y19 ; balestriere
+@ruolo Z19-Z19 ; ingegnere
+@ruolo AA19-AA19 ; balestriere
+@ruolo AB19-AB19 ; ingegnere
+@ruolo AC19-AC19 ; balestriere
+@ruolo AD19-AD19 ; ingegnere
+@ruolo AE19-AE19 ; balestriere
+@ruolo AF19-AF19 ; ingegnere
+@ruolo X20-X20 ; ingegnere
+@ruolo Y20-Y20 ; ingegnere
+@ruolo Z20-Z20 ; ingegnere
+@ruolo AD20-AD20 ; ingegnere
+@ruolo X14-X14 ; veterani
+@ruolo Y14-Y14 ; balestriere
+@ruolo Z14-Z14 ; balestriere
+@ruolo AA14-AA14 ; balestriere
+@composizione I14-R21 ; BASTIONE G1
+@composizione W14-AF21 ; BASTIONE G2
+@composizione O18-Z19 ; GUARDIA REALE
 ```
 
 ### ⚡ MECCANICA DEL SOFFIO (round 4 della sequenza della guida):
@@ -991,12 +1126,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Piattaforma sopra il cancello, 15 m sul cortile esterno (615 m s.l.m.) | S-V, righe 18-20 | il cancello è sotto, già sfondato; qui stanno il Re e la guardia: il Re ci è salito al corno del drago per tenere i nani ai posti (MAPPA 2A, posizioni del Giorno 3) |
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
 | Merlature 🧱 | riga 21 | copertura 3/4 SOLO vs attacchi dal basso — inutili contro il cono |
-| Cono del soffio 🟥 | N-AA, righe 17-21 | vedi meccanica sopra |
-| Scale 🪜 | M14 e AB14 (bastioni), D17 e AK17 (camminamento) | discesa al cortile esterno (−15 m) in 1 round |
-| Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |
+| Cono del soffio | K-T, righe 14-21 (61 quadretti, tratteggio viola) | vedi meccanica sopra |
+| Scale chiuse nei bastioni | R14 e W14 | 15 m, 27 m di gradini: 5 round (3 col doppio movimento), dentro non si è sotto tiro |
+| Rampe piegate della cinta | A-D e AK-AN, righe 15-17 | da 0 a 12 m, 16,5 m di rampa |
+| Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 quadretti) soffia da K-M, righe 19-21, 24 m sopra il cortile esterno |
 
 ### ⚔️ TATTICHE (Fauci di Palude)
-- **Round precedente:** salita a 60 m · **questo round:** picchiata a 30 m da sud e soffio sul comando · **round dopo:** risalita, o atterraggio forzato sui bastioni se ha già subito >50 danni dai PG (un Enorme occupa 3 × 3 quadretti: sulla piattaforma S-V non entra, deve posarsi su un bastione)
+- **Round precedente:** salita a 60 m · **questo round:** picchiata a 45° fino a 24 m e soffio sul comando · **round dopo:** risalita, o atterraggio forzato sui bastioni se ha già subito >50 danni dai PG (un Enorme occupa 3 × 3 quadretti: sulla piattaforma S-V non entra, deve posarsi su un bastione)
 - Il cavaliere hobgoblin dà +2 agli attacchi del drago e può lanciare incantesimi; il drago ignora la truppa: bersaglio = leadership nanica
 - **Morale:** Fauci si ritira a quota di sicurezza se scende sotto ~230 PF in questa scena, cioè dopo circa 107 danni sui 337: resta sulle mura più a lungo e fa più male ai difensori (DM 2026-10-18, la versione più forte)
 
@@ -1005,7 +1141,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|
 | A — Picchiata | com'è disegnata | — | opzioni PNG round 1-3 |
 | B — Soffio | round 4 | cono 🟥 = acido residuo (terreno difficile); 6-8 guardie a terra | Re −80 PF circa, Cos ridotta |
-| C — Conseguenze | round 5-6 | evacuazione: scala di G1 (M14), poi 45 m di cortile esterno fino alla Porta Interna, il cortile interno e la statua; morale nanico −4 per 24h | trigger Ritirata Disperata → `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1 |
+| C — Conseguenze | round 5-6 | evacuazione: scala di G1 (R14), poi 45 m di cortile esterno fino alla Porta Interna, il cortile interno e la statua; morale nanico −4 per 24h | trigger Ritirata Disperata → `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1 |
 | C′ — Re morto | se Thorek muore | crollo morale totale | resa immediata — vedi `../ARC08-10-ESITI-E-CONTINGENZE.md` PRIMA di permetterlo |
 
 ---

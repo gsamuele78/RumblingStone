@@ -2461,7 +2461,7 @@ qui 10 round di griglia: il cancello cade al round di griglia 1, che apre il
 round 1 di battaglia, e il corno suona all'11, che apre il round 2. Dalla Porta
 Interna alla terrazza di G1 sono **102 m** di cammino sulla MAPPA 2A (30 di
 scala della scarpa, 45 di cortile, 27 di scala chiusa), e altri 13,5 dalla bocca
-della scala al posto del Re (sulla 2B, da M14 a T19).
+della scala al posto del Re (sulla 2B, da R14 a T19).
 
 | Round di griglia | Dov'è il Re | Il conto |
 |---|---|---|
@@ -2487,7 +2487,7 @@ tabella. Fauci tiene la sua sequenza e soffia al 14, dopo che il Re ha mosso.
 | **4 o più** | ancora nella scala chiusa | il cono non ci entra |
 
 Se al 12 il Re non è in vista, dai box dei round 2 e 3 si tolgono le frasi su
-di lui. `[INFERRED — Se al round 12 il Re non è ancora allo scoperto, Fauci soffia lo stesso al 14, o fa un altro giro e la sequenza slitta?; base: Fauci cerca il Re prima di fare qualsiasi altra cosa (scheda d'entrata, Scena 2); il cono della sequenza copre la terrazza di G1 da M14 a T19]`
+di lui. `[INFERRED — Se al round 12 il Re non è ancora allo scoperto, Fauci soffia lo stesso al 14, o fa un altro giro e la sequenza slitta?; base: Fauci cerca il Re prima di fare qualsiasi altra cosa (scheda d'entrata, Scena 2); il cono della sequenza copre la terrazza di G1 dalla colonna K alla T]`
 
 #### Il cancello cade
 
@@ -2570,7 +2570,7 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 | le Guardie Reali | dodici nani in armatura completa coi mantelli rossi del Re, intorno a lui sulla piattaforma | non dicono niente; nessuno scende se il Re non scende |
 | i pregen | quelli delle carte in mano ai giocatori; dove si mettono lo decidono loro | con la voce di chi li gioca |
 
-**Dove sta chi** (MAPPA 2B-CORRETTA, 40 × 26 a 1,5 m):
+**Dove sta chi** (MAPPA 2B-CORRETTA, 40 × 34 a 1,5 m):
 
 | Chi | Dove | Note |
 |---|---|---|
@@ -2583,7 +2583,7 @@ gli chiedono di scendere, il Re risponde: *«Se scendo io, scendono tutti.»*
 | **Yrsa**, se c'è | U19, accanto al Re dall'altra parte di Borin, con lo stendardo `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | nel cono; il conto è sotto la tabella |
 | **Ragnhild**, se c'è | sul Bastione G2 accanto a Harbek, AD16 `[CANONE — DM 2026-11-25, card «posti di Yrsa e Ragnhild al soffio»]` | fuori dal cono |
 | la Madre Superiora, le Cantitrici | U9 e AA9, nel cortile esterno | fuori dal cono, senza linea di vista sul drago dietro i bastioni |
-| **Fauci** | in quota, a sud-ovest; si ferma davanti a G1, sul confine fra le colonne M e N. Il segnalino va sul bordo sud della mappa; per le distanze il drago è 3 m più a sud, fuori dalla griglia | Enorme, 3 × 3 quadretti |
+| **Fauci** | in quota, a sud-ovest; si ferma davanti a G1, sul confine fra le colonne M e N. Al primo round gira in spirale a sud del fossato, righe 23-33 | Enorme, 3 × 3 quadretti |
 
 I pregen possono essersi messi altrove, se lo hanno detto all'alba o al
 round 1: valgono le loro scelte. Chi era in un settore lontano è a un round
@@ -2961,7 +2961,7 @@ pietra* fa da tetto sopra il Re, le guardie accanto a lui sono coperte come
 lui, e ne cadono **tre-quattro**<!-- apparato -->
 `[INFERRED — Il riparo che i pregen danno al Re dimezza le Guardie Reali cadute nel cono?; base: le guardie stanno intorno al Re (U18 e la piattaforma), e il tetto di pietra copre «il Re e chi gli sta accanto» (sopra, Ragnhild); il sei-otto fisso è della prima stesura]`<!-- /apparato -->.
 Il cono prende anche il presidio di G1, circa 28 nani, e il servente in M20:
-se i balestrieri sono scappati prima dalla scala (M14) non muore nessuno, e uno
+se i balestrieri sono scappati prima dalla scala (R14) non muore nessuno, e uno
 o due vanno a terra; se restano rannicchiati in cima, circa sette morti
 `[INFERRED — I nani di G1 da 4 DV o meno vanno nel panico al round 2, e quanti PFU perde chi ha il posto lì?; base: SRD, Frightful Presence; la Scena 2 dice che il morale non si muove perché la rocca il drago l'ha già visto; il soffio sulle Mura toglie 1d4 PFU a reparto]`.
 Per le Guardie il DM non tira: sceglie la riga che le scelte hanno lasciato, la dice ad
@@ -3009,7 +3009,7 @@ Al round 6, in apertura, prima del turno di Fauci e di qualunque tiro:
 
 **Dopo la lancia**, dal round 7 della sequenza: il drago risale, o atterra su
 un bastione se ha preso più di 50 danni. Il Re va portato giù: la scala
-chiusa di G1 (M14, 27 m di gradini, circa 5 round con la barella)
+chiusa di G1 (R14, 27 m di gradini, circa 5 round con la barella)
 `[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`, poi 45 m di
 cortile esterno fino alla Porta Interna, la scala della scarpa (30 m, a
 gradini rotti: costa come 60) e il cortile interno fino alla statua. **Due
@@ -3869,7 +3869,7 @@ ricopiano: si stampano a parte.
 - **MAPPA 2A** — la fortezza dall'alto, 120 × 80 a 1,5 m, con le viste di
   sezione e di fronte; **MAPPA 1** di regia (60 × 108 a 3 m) con le fasi
   (MAPPA 3); **MAPPA 2** (lo schieramento dei 300) e **MAPPA 4** (gli stati
-  dei danni); **MAPPA 2B-CORRETTA** (40 × 26 a 1,5 m, il soffio)<!-- apparato -->: tutte in
+  dei danni); **MAPPA 2B-CORRETTA** (40 × 34 a 1,5 m, il soffio)<!-- apparato -->: tutte in
   `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->;
 - **MAPPA H3-1** (72 × 40 a 1,5 m, la ritirata) e **MAPPA 3Z** (33 × 33 a
   1,5 m, l'incrocio)<!-- apparato -->: in `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`<!-- /apparato -->.

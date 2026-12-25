@@ -2,7 +2,7 @@
   "_cos_e": "Le pedine delle mappe contro le schede (scripts/misura_mappe_schede.py). In prova: --check esce 1 se «collegate» scende o le altre salgono.",
   "totale": {
     "collegate": 41,
-    "nominate": 121,
+    "nominate": 118,
     "rotte": 0,
     "taglie_discordi": 0,
     "senza_scala": 0
@@ -178,7 +178,7 @@
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-2B-bastioni-centrali.json": {
       "collegate": 0,
-      "nominate": 3,
+      "nominate": 0,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0

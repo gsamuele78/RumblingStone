@@ -1,374 +1,758 @@
 {
  "schema_version": "1.0",
  "title": "MAPPA 2B-CORRETTA REVISED: Attacco del Drago sui Bastioni",
- "units_in": "meters",
  "scale_m_per_square": 1.5,
+ "units_in": "squares",
  "map_size": [
-  60.0,
-  39.0
+  40,
+  34
  ],
- "base_terrain": "🟩",
+ "base_terrain": "🟫",
  "north": "N",
- "tipo": "tattica",
- "ambiente": "esterno",
  "regions": [
   {
-   "terrain": "🟫",
+   "terrain": "⬜",
    "rect": [
-    0.0,
-    0.0,
-    60.0,
-    25.5
-   ]
+    0,
+    17,
+    5,
+    3
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    35,
+    17,
+    5,
+    3
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    20,
+    8,
+    1
+   ],
+   "label": "Muro / roccia solida"
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    18,
+    20,
+    4,
+    1
+   ],
+   "label": "Muro / roccia solida"
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    32,
+    20,
+    8,
+    1
+   ],
+   "label": "Muro / roccia solida"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    13,
+    13,
+    4,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    27,
+    13,
+    5,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    8,
+    14,
+    1,
+    4
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    22,
+    14,
+    1,
+    3
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    15,
+    18,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    17,
+    18,
+    1,
+    2
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    20,
+    18,
+    4,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    8,
+    19,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    11,
+    19,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    13,
+    19,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    19,
+    19,
+    4,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    26,
+    19,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    28,
+    19,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    31,
+    19,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
   },
   {
    "terrain": "🟦",
    "rect": [
-    0.0,
-    31.5,
-    60.0,
-    6.0
-   ]
+    0,
+    21,
+    18,
+    4
+   ],
+   "label": "Acqua profonda"
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    22,
+    21,
+    18,
+    4
+   ],
+   "label": "Acqua profonda"
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    18,
+    22,
+    3,
+    3
+   ],
+   "label": "Acqua profonda"
+  },
+  {
+   "terrain": "🟩",
+   "rect": [
+    0,
+    25,
+    4,
+    9
+   ],
+   "label": "Pianura / area aperta"
+  },
+  {
+   "terrain": "🟩",
+   "rect": [
+    16,
+    25,
+    9,
+    9
+   ],
+   "label": "Pianura / area aperta"
+  },
+  {
+   "terrain": "🟩",
+   "rect": [
+    37,
+    25,
+    3,
+    9
+   ],
+   "label": "Pianura / area aperta"
+  },
+  {
+   "terrain": "🟩",
+   "rect": [
+    4,
+    26,
+    12,
+    8
+   ],
+   "label": "Pianura / area aperta"
+  },
+  {
+   "terrain": "🟩",
+   "rect": [
+    25,
+    26,
+    12,
+    8
+   ],
+   "label": "Pianura / area aperta"
   }
  ],
  "structures": [
   {
-   "type": "⬜",
-   "rect": [
-    0.0,
-    25.5,
-    12.0,
-    4.5
+   "type": "🎯",
+   "at": [
+    9,
+    19
    ]
   },
   {
-   "type": "⬜",
-   "rect": [
-    48.0,
-    25.5,
-    12.0,
-    4.5
+   "type": "🎯",
+   "at": [
+    12,
+    19
    ]
   },
   {
-   "type": "🔳",
-   "rect": [
-    12.0,
-    19.5,
-    15.0,
-    12.0
-   ],
-   "label": "Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m"
+   "type": "🎯",
+   "at": [
+    27,
+    19
+   ]
   },
   {
-   "type": "🔳",
-   "rect": [
-    33.0,
-    19.5,
-    15.0,
-    12.0
-   ],
-   "label": "Bastione G2, 15 m sul cortile esterno: 15 × 12 m"
-  },
-  {
-   "type": "🔳",
-   "rect": [
-    27.0,
-    25.5,
-    6.0,
-    4.5
-   ],
-   "label": "Sopra il cancello, 15 m sul cortile esterno: il cancello è sotto, sfondato"
+   "type": "🎯",
+   "at": [
+    30,
+    19
+   ]
   },
   {
    "type": "🧱",
    "rect": [
-    0.0,
-    30.0,
-    60.0,
-    1.5
+    8,
+    20,
+    10,
+    1
+   ]
+  },
+  {
+   "type": "🧱",
+   "rect": [
+    22,
+    20,
+    10,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    0,
+    14,
+    4,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    0,
+    15,
+    3,
+    2
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    3,
+    16
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    5,
+    17,
+    3,
+    3
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    17,
+    13
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    22,
+    13
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    32,
+    17,
+    3,
+    3
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    36,
+    14,
+    4,
+    3
    ]
   },
   {
    "type": "🪵",
    "rect": [
-    27.0,
-    31.5,
-    6.0,
-    6.0
-   ],
-   "label": "Relitto del ponte levatoio nel fossato (crollato il Giorno 2)"
-  },
-  {
-   "type": "🎯",
-   "at": [
-    13.5,
-    28.5
+    18,
+    21,
+    4,
+    1
    ]
   },
   {
-   "type": "🎯",
-   "at": [
-    18.0,
-    28.5
-   ]
-  },
-  {
-   "type": "🎯",
-   "at": [
-    40.5,
-    28.5
-   ]
-  },
-  {
-   "type": "🎯",
-   "at": [
-    45.0,
-    28.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    18.0,
-    19.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    40.5,
-    19.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    4.5,
-    24.0
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    54.0,
-    24.0
-   ]
-  }
- ],
- "hazards": [
-  {
-   "type": "🟥",
+   "type": "🪵",
    "rect": [
-    19.5,
-    25.5,
-    21.0,
-    3.0
-   ],
-   "label": "Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza",
-   "effect": "16d4 acido, Riflessi CD 29 dimezza; dopo, terreno difficile per 10 minuti"
-  },
-  {
-   "type": "🟥",
-   "rect": [
-    21.0,
-    24.0,
-    6.0,
-    1.5
-   ]
-  },
-  {
-   "type": "🟥",
-   "rect": [
-    33.0,
-    24.0,
-    6.0,
-    1.5
-   ]
-  },
-  {
-   "type": "🟥",
-   "rect": [
-    21.0,
-    28.5,
-    18.0,
-    1.5
-   ]
-  },
-  {
-   "type": "🟥",
-   "rect": [
-    22.5,
-    30.0,
-    15.0,
-    1.5
+    21,
+    22,
+    1,
+    3
    ]
   }
  ],
  "units": [
   {
-   "faction": "Mano Rossa",
-   "name": "Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     4,
+     25,
+     12,
+     1
+    ]
+   },
+   "quantity": 12,
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔴",
+   "area": {
+    "rect": [
+     25,
+     25,
+     12,
+     1
+    ]
+   },
+   "quantity": 12,
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    3,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     8,
+     13,
+     5,
+     1
+    ]
+   },
+   "quantity": 5,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     23,
+     13,
+     4,
+     5
+    ]
+   },
+   "quantity": 20,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     9,
+     14,
+     9,
+     4
+    ]
+   },
+   "quantity": 36,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     27,
+     14,
+     5,
+     5
+    ]
+   },
+   "quantity": 25,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     18,
+     17,
+     5,
+     1
+    ]
+   },
+   "quantity": 5,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     8,
+     18,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     11,
+     18,
+     4,
+     1
+    ]
+   },
+   "quantity": 4,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     16,
+     18,
+     1,
+     2
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     18,
+     18,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     24,
+     18,
+     3,
+     1
+    ]
+   },
+   "quantity": 3,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     14,
+     19,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    18,
+    19
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     23,
+     19,
+     3,
+     1
+    ]
+   },
+   "quantity": 3,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    29,
+    19
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    10,
+    19
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    20,
+    8
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     24,
+     8,
+     5,
+     1
+    ]
+   },
+   "quantity": 5,
+   "name": "PG / alleati"
+  },
+  {
    "token": "🟣",
-   "area": {
-    "rect": [
-     27.0,
-     33.0,
-     4.5,
-     4.5
-    ]
-   }
-  },
-  {
-   "faction": "Nani",
-   "name": "Guardie Reali (Elite, PF ~42)",
-   "token": "🔵",
-   "area": {
-    "rect": [
-     21.0,
-     25.5,
-     18.0,
-     1.5
-    ]
-   },
-   "quantity": 15
-  },
-  {
-   "faction": "Nani",
-   "name": "Re Thorek XIII (Ftr/Nobile, PF 195): salito sul cancello al corno del drago, per tenere i nani ai posti",
-   "token": "🔵",
    "at": [
-    28.5,
-    27.0
-   ]
-  },
+    10,
+    18
+   ],
+   "name": "Creatura speciale"
+  }
+ ],
+ "ambiente": "esterno",
+ "luogo": "Hammerfist, bastioni sud",
+ "quota": "615 m ; s.l.m., la piattaforma sopra il cancello",
+ "tipo": "tattica",
+ "dislivello": "15 m ; sul cortile esterno (95 m sulla piana)",
+ "taglie": [
   {
-   "faction": "Nani",
-   "name": "Borin Giuraferro (Ftr)",
-   "token": "🔵",
    "at": [
-    27.0,
-    27.0
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Harbek Runaforte (Clr)",
-   "token": "🔵",
-   "at": [
-    42.0,
-    22.5
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Nala Cantapietre (Brd)",
-   "token": "🔵",
-   "at": [
-    4.5,
-    22.5
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Madre Dagmar Forgiapietra (Clr 14)",
-   "token": "🔵",
-   "at": [
-    30.0,
-    12.0
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Cantitrici della Pietra (Clr/Brd)",
-   "token": "🔵",
-   "area": {
-    "rect": [
-     36.0,
-     12.0,
-     7.5,
-     1.5
-    ]
-   },
-   "quantity": 5
-  },
-  {
-   "faction": "Mano Rossa",
-   "name": "Orchi sulla riva del fossato",
-   "token": "🔴",
-   "area": {
-    "rect": [
-     6.0,
-     37.5,
-     18.0,
-     1.5
-    ]
-   },
-   "quantity": 12
-  },
-  {
-   "faction": "Mano Rossa",
-   "name": "Orchi sulla riva del fossato",
-   "token": "🔴",
-   "area": {
-    "rect": [
-     37.5,
-     37.5,
-     18.0,
-     1.5
-    ]
-   },
-   "quantity": 12
+    10,
+    18
+   ],
+   "taglia": "Enorme"
   }
  ],
  "movements": [
   {
-   "name": "Picchiata di Fauci (60→30 m di quota, round prec.), da sud",
+   "name": "Fauci di Palude: spirale sul lato ovest (round 1), picchiata fino a 24 m e soffio (round 4)",
    "path": [
     [
-     51.0,
-     37.5
+     13,
+     28
     ],
     [
-     31.5,
-     34.5
+     4,
+     27
+    ],
+    [
+     9,
+     33
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     13,
+     13
     ]
    ],
-   "color": "#1d6fd8"
+   "color": "#7b2cbf"
+  },
+  {
+   "name": "Fauci: arco a nord (round 5) e carica di lancia a 18 m sul Re (round 6)",
+   "path": [
+    [
+     13,
+     13
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     22,
+     6
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     18,
+     28
+    ]
+   ],
+   "color": "#b3541e"
   },
   {
    "name": "Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord)",
    "path": [
     [
-     28.5,
-     27.0
+     19,
+     18
     ],
     [
-     19.5,
-     24.0
+     13,
+     16
     ],
     [
-     18.0,
-     19.5
+     17,
+     13
     ],
     [
-     18.0,
-     0.0
+     17,
+     0
     ]
    ],
    "color": "#2c8c3c"
   }
  ],
- "taglie": [
-  {
-   "at": [
-    28.5,
-    34.5
-   ],
-   "taglia": "Enorme"
-  }
- ],
- "luogo": "Hammerfist, bastioni sud",
- "quota": "615 m ; s.l.m., la piattaforma sopra il cancello",
- "dislivello": "+15 m ; sul cortile esterno (+95 m sulla piana)"
+ "notes": [
+  "La griglia e i segni vengono dalla MAPPA 2B-CORRETTA del master; il cono e le traiettorie sono nelle direttive del master (@soffio, @tratto)."
+ ]
 }
