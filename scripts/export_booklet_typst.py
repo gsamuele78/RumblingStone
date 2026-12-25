@@ -459,7 +459,7 @@ _COMMENTO = re.compile(r"<!--.*?-->", re.S)
 #: il salto di pagina scritto in HTML: in stampa è un salto, non testo
 _SALTO_HTML = re.compile(
     r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna))\s*-->")
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -645,6 +645,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     auto: int | None = None
     forza_tabella: str | None = None
     pesi_tabella: list[str] = []
+    grandi = False                 # `<!-- tabella: numeri -->`
+    intera = False                 # `<!-- tabella: intera -->`
     presenta = ""                  # la riga che presenta la tabella che viene
     i = 0
 
@@ -682,7 +684,11 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
 
         d = _DIRETTIVA.fullmatch(ln.strip())
         if d:
-            if d.group(1).startswith("tabella"):
+            if d.group(1).endswith("numeri"):
+                grandi = True
+            elif d.group(1).endswith("intera"):
+                intera = True
+            elif d.group(1).startswith("tabella"):
                 # vale per la prima tabella che segue: `larga` la fa scavalcare
                 # le due colonne, `colonna` la tiene dentro anche se la misura
                 # direbbe il contrario
@@ -770,7 +776,10 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             if ultimo_titolo:
                 forza += " sezione: " + json.dumps(_testo_semplice(ultimo_titolo), ensure_ascii=False) + ","
             forza_tabella = None
-            titoli = [] if aperte else _titoli_della_tabella(out, righe, i)
+            # una tabella intera si porta sempre il titolo: stanno nello stesso
+            # blocco che non si spezza, e il titolo non resta orfano
+            titoli = ([] if aperte and not intera
+                      else _titoli_della_tabella(out, righe, i, sempre=intera))
             testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
             if pesi_tabella and len(pesi_tabella) != n:
                 print(f"  ⚠ colonne: {len(pesi_tabella)} pesi per una tabella di {n} colonne, ignorati",
@@ -778,6 +787,12 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             if len(pesi_tabella) == n:
                 testa_typ += f" pesi: ({', '.join(pesi_tabella)}),"
             pesi_tabella = []
+            if grandi:
+                testa_typ += " grandi: true,"
+                grandi = False
+            if intera:
+                testa_typ += " intera: true,"
+                intera = False
             if titoli:
                 # il titolo va con la tabella, che può salire in cima alla pagina
                 out += [testa_typ + presenta + " titolo: [", *titoli, "],"]
@@ -1363,15 +1378,17 @@ _RIGA_TITOLO = re.compile(r"\s*(>\s*)*#{1,6}\s")
 _PALO = re.compile(r"(?<!\\)\|")
 
 
-def _titoli_della_tabella(out: list[str], righe: list[str], dopo: int) -> list[str]:
+def _titoli_della_tabella(out: list[str], righe: list[str], dopo: int,
+                          sempre: bool = False) -> list[str]:
     """Toglie da `out`, e restituisce, i titoli di una tabella che chiude il capitolo.
 
     Vale se fra titolo e tabella non c'è altro e dalla riga `dopo` in poi non
     viene niente. Con un'altra sezione dopo, un float rimandato alla pagina
     seguente se la lascerebbe passare davanti (33 casi nei booklet, R-348).
-    Il livello 1 apre un capitolo e non si sposta.
+    Il livello 1 apre un capitolo e non si sposta. Con `sempre` (tabella
+    `intera`) il titolo che la precede va con lei anche se il capitolo continua.
     """
-    for r in righe[dopo:]:
+    for r in [] if sempre else righe[dopo:]:
         t = r.strip()
         if t and not re.match(r"---+$", t) and not (t.startswith("<!--") and t.endswith("-->")):
             return []

@@ -344,6 +344,20 @@ class TestTabelleLarghe(unittest.TestCase):
         stretta = md_to_typ("<!-- tabella: colonna -->\n" + self.TAB)
         self.assertIn("larga: false", stretta)
 
+    def test_il_marcatore_intera_vale_per_la_sola_tabella_che_segue(self):
+        typ = md_to_typ("<!-- tabella: intera -->\n" + self.TAB + "\n\n" + self.TAB)
+        self.assertEqual(typ.count("intera: true"), 1, "vale solo per la prima tabella")
+        self.assertNotIn("larga: ", typ, "`intera` non decide la larghezza")
+
+    def test_la_tabella_intera_si_porta_il_titolo(self):
+        typ = md_to_typ("#### Classe Armatura\n\n<!-- tabella: intera -->\n<!-- colonne: 3 1 -->\n"
+                        "| Voce | Bonus |\n|---|---|\n| Base | 10 |\n\nContatto e sprovvista.")
+        chiamata = typ.split("#tabella(2,", 1)[1]
+        self.assertIn("titolo: [", chiamata.split("\n", 1)[0])
+        self.assertIn("Classe Armatura", chiamata.split("\n),", 1)[0])
+        self.assertEqual(typ.count("Classe Armatura]") + typ.count("==== Classe Armatura"), 1,
+                         "il titolo si sposta, non si copia")
+
     def test_la_tabella_porta_la_sua_sezione(self):
         typ = md_to_typ("### Le prove di **gruppo**\n\n" + self.TAB)
         self.assertIn('sezione: "Le prove di gruppo"', typ)
@@ -357,6 +371,29 @@ class TestTabelleLargheCompilate(unittest.TestCase):
     segnaposto è la sua altezza."""
 
     CELLA = "una frase lunga che in una colonna da otto centimetri va a capo in ogni cella"
+
+    def test_la_tabella_intera_non_si_spezza_fra_due_pagine(self):
+        """Parte in fondo alla pagina: senza `intera` le righe si dividono."""
+        def pagine(opzione: str) -> list:
+            segno = "[#context [#metadata(here().page()) <{}>]x]"
+            celle = [segno.format("prima")] + ["[riga]"] * 8 + [segno.format("ultima")]
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "t.typ"
+                typ.write_text(
+                    '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#set page(paper: "a5")\n#v(14cm)\n'
+                    f"#tabella(1,{opzione} {', '.join(celle)})\n", encoding="utf-8")
+                return [typst_motore.valuta(
+                    typ, f"query(<{n}>).{quale}().value", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages")
+                    # la testata si ripete: di «prima» conta la prima copia
+                    for n, quale in (("prima", "first"), ("ultima", "last"))]
+
+        prima, ultima = pagine("")
+        self.assertNotEqual(str(prima), str(ultima), "la prova non mette in crisi la tabella")
+        prima, ultima = pagine(" intera: true,")
+        self.assertEqual(str(prima), str(ultima))
 
     def _float(self, corpo: str, colonne: int = 2) -> int:
         """1 se la tabella è uscita dalla colonna, 0 se ci è rimasta."""
