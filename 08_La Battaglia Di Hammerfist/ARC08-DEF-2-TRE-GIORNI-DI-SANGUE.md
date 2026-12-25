@@ -2355,7 +2355,7 @@ picconi in mano.
   di scivolamento: 3d6, e niente con Riflessi **CD 15**
   `[SRD: Cave-ins and Collapses]`<!-- apparato -->
   `[INFERRED — La torre cede alla fine del round, con le zone del crollo dell'SRD?; base: SRD, Cave-ins and Collapses, con le sue due zone; il round di margine è una scelta, perché chi spezza il puntello sta nella camera]`<!-- /apparato -->.
-- **Il soffitto instabile, sotto la Torre Ovest.** Alle spalle del gruppo,
+- **Il soffitto instabile, sotto la Torre Ovest.** Dietro i guastatori,
   verso le scalinate, la volta è crepata per tre quadretti di lunghezza, e la
   regge un puntello vecchio, annerito. Si vede a occhio, senza tirare. Non è uno
   dei due della camera e non conta nella riga «spezzano o bruciano i puntelli»:
@@ -2367,7 +2367,7 @@ picconi in mano.
   diventano calcinacci, terreno difficile `[SRD: Cave-ins and Collapses]`
   `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`.
   ⚠ **Non SRD**. Regola di casa: il crollo ha la sola zona di scivolamento<!-- apparato -->
-  `[INFERRED — Il soffitto instabile copre tre quadretti di lunghezza, sta alle spalle del gruppo si riconosce senza prova e non ha una zona di seppellimento?; base: lo schizzo del 2026-12-25, foglio della Torre Ovest, che il DM ha visto prima della card; griglia da fare, R-268; un pericolo che il tavolo può usare va mostrato]`<!-- /apparato -->.
+  `[INFERRED — Il soffitto instabile copre tre quadretti di lunghezza, sta dietro i guastatori, si riconosce senza prova e non ha una zona di seppellimento?; base: lo schizzo del 2026-12-25, foglio della Torre Ovest, che il DM ha visto prima della card; griglia da fare, R-268; un pericolo che il tavolo può usare va mostrato]`<!-- /apparato -->.
   Sta sulla via di fuga degli hobgoblin, verso le scalinate: se cade mentre ci
   passano li prende, se cade prima i calcinacci li rallentano.
 - **Quando smettono.** Se cade metà del gruppo, gli hobgoblin lasciano
