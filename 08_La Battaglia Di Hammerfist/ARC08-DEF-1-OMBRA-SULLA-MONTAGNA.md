@@ -269,11 +269,11 @@ alta voce: «stavolta contro 32».
 
 | Round | Il bianco contro i lupi | contro gli hobgoblin |
 |---|---|---|
-| 1-2 | **31** | — |
-| 3-4, col sergente | **32** | **35** |
-| 3-4, senza il sergente | **31** | **34** |
-| 5, col corno e col sergente | **33** | **36** |
-| 5, col corno senza il sergente | **32** | **35** |
+| 1-2 | **32** | — |
+| 3-4, col sergente | **33** | **36** |
+| 3-4, senza il sergente | **32** | **35** |
+| 5, col corno e col sergente | **34** | **37** |
+| 5, col corno senza il sergente | **33** | **36** |
 
 **Il morale della rocca** parte da **+1**, va da −5 a +5 e sui dadi conta al
 massimo ±2. Si somma ai dadi dei reparti, non ai gesti. Stasera lo muovono
