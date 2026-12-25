@@ -7791,7 +7791,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0626 · 2026-12-25 · ARC-08: la ferocia normale dell'assedio è terrificante
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1128
 - **ADR:** —
 - **Nodo:** R-367
 - **Temi:** arc08 ferocia terrificante orda numeri-stampati sim-urgenze brecce misura
