@@ -4256,7 +4256,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 # M7-B · Il cortile del duello
 
-La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo. È la copia del DM: quella che si mette sul tavolo è `ARC07-MAPPA-M7B-GIOCATORI.md`.
+La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo. È la copia del DM: al tavolo va la copia dei giocatori.
 
 ![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg)
 
