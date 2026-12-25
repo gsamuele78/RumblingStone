@@ -171,6 +171,8 @@ class TestDirettiveDiPagina(unittest.TestCase):
     def test_foglio_nuovo_in_fondo_al_volume_non_aggiunge_una_pagina_bianca(self):
         testo = 'a\n#pagebreak(weak: true, to: "odd")\nb\n#pagebreak(weak: true, to: "odd")\n\n'
         self.assertEqual('a\n#pagebreak(weak: true, to: "odd")\nb\n', togli_foglio_in_coda(testo))
+        coda = 'b\n#pagebreak(weak: true, to: "odd")\n\n\n#appendice-creature()'
+        self.assertEqual('b\n\n#appendice-creature()\n', togli_foglio_in_coda(coda))
 
 
 class TestMappeCheNonEntranoInColonna(unittest.TestCase):

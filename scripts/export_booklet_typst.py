@@ -1431,7 +1431,8 @@ def alleggerisci(md: str, citate: frozenset[str] = frozenset()) -> str:
 def togli_foglio_in_coda(testo: str) -> str:
     """In fondo al volume `foglio-nuovo` non ha un «dopo»: lasciato lì aggiunge
     una pagina bianca con la sola testatina."""
-    return re.sub(r'(\n#pagebreak\(weak: true, to: "odd"\)\s*)+\Z', "", testo.rstrip() + "\n").rstrip() + "\n"
+    return re.sub(r'(\n#pagebreak\(weak: true, to: "odd"\)\s*?)+(?=(\n\s*#appendice-creature\(\))?\s*\Z)',
+                  "", testo.rstrip()) + "\n"
 
 
 def segno_di_stacco(righe: list[str], i: int) -> str:

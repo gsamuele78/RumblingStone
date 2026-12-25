@@ -190,8 +190,6 @@ Le capacità di Borin sono nella sua carta dei poteri: Attacco Poderoso, Colpo D
 
 #### Punto eroe
 
-Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi. Un eroe mosso dal DM non lo spende.
-
 <!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
@@ -203,6 +201,8 @@ Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
+
+Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra. Un eroe mosso dal DM non lo spende.
 
 
 <!-- nuova-pagina -->
@@ -388,8 +388,6 @@ Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, L
 
 #### Punto eroe
 
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi.
-
 <!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
@@ -401,6 +399,8 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
+
+Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra.
 
 Nella battaglia campale il punto si spende come dice il foglio della battaglia.
 
@@ -550,8 +550,6 @@ Gli incantesimi e le capacità di chierico sono nella carta dei poteri.
 
 #### Punto eroe
 
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi.
-
 <!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
@@ -563,6 +561,8 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
+
+Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra.
 
 
 <!-- nuova-pagina -->
@@ -714,8 +714,6 @@ Nala conosce e lancia gli incantesimi della «Carta di Nala», subito dopo la sc
 
 #### Punto eroe
 
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi.
-
 <!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
@@ -727,6 +725,8 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
+
+Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra.
 
 
 <!-- nuova-pagina -->
@@ -875,8 +875,6 @@ Gli incantesimi, la Perla del Potere, le pergamene e il Bastone del Fuoco sono n
 
 #### Punto eroe
 
-Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi. Un eroe mosso dal DM non lo spende.
-
 <!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
@@ -888,6 +886,8 @@ Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
+
+Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra. Un eroe mosso dal DM non lo spende.
 
 
 <!-- nuova-pagina -->
@@ -1056,8 +1056,6 @@ Sfida, Stendardo, Tattico, Strategia, Aiutare gli Alleati e Carica del Cavaliere
 
 #### Punto eroe
 
-Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi. Vale per tutti gli eroi dell’assedio.
-
 <!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
@@ -1069,6 +1067,8 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Richiama** | recuperi un incantesimo già lanciato, o un uso di un potere giornaliero |
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
+
+Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno dei modi qui sopra. Vale per tutti gli eroi dell’assedio.
 
 
 <!-- nuova-pagina -->
@@ -1122,9 +1122,9 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round, fuori dalla battaglia a reparti | nella battaglia a reparti non dà il +4: vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 5 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | — (è per l'avvistamento) |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 180 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 5 minuti | — |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 5 minuti | **+4 Destrezza**: arco **+22/+17/+12** (contro orchi **+27/+22/+17**, goblinoidi **+23/+18/+13**), Tiro Rapido +20/+20/+15/+10 (contro orchi +25/+25/+20/+15, goblinoidi +21/+21/+16/+11), CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+26 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 5 minuti | **+4 Destrezza**: arco **+22/+17/+12** (contro orchi **+27/+22/+17**, goblinoidi **+23/+18/+13**), Tiro Rapido +20/+20/+15/+10 (contro orchi +25/+25/+20/+15, goblinoidi +21/+21/+16/+11), CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+26 contro gli orchi) per cinque round di battaglia; lanciarlo non costa il gesto |
 
-Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
+Dara ha due incantesimi di 1° e uno di 2° al giorno, al 5° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
 <!-- foglio-nuovo -->
 
