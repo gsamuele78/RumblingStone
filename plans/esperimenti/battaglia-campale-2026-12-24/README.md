@@ -152,3 +152,40 @@ capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
 
 Limiti: chi gioca «bene» guarda un round solo; il duello è su una linea, e gli eroi
 fanno sempre la mossa più ovvia; nella battaglia entra un eroe solo.
+
+## Due scaramucce corte, in bozza (25/12)
+
+In `scaramucce-nuove/` ci sono A «La scala nella roccia» e B «Il carro al guado»,
+ognuna con il foglio dei giocatori e quello del DM. Sono bozze fuori dal canone e
+nessuna è stata provata al tavolo.
+
+```
+python3 scaramucce-nuove/sim.py            # regole dei fogli
+python3 scaramucce-nuove/sim.py --facile   # le varianti più facili dei fogli del DM
+```
+
+Vittorie su 100 (`[GENERATO]`, 20.000 partite per riga):
+
+| | gioca bene | metà scelte buone | a caso |
+|---|---|---|---|
+| A | 76 | 49 | 25 |
+| A facile (cima al quinto gradino) | 96 | 76 | 49 |
+| B | 74 | 45 | 11 |
+| B facile (8 caselle) | 91 | 61 | 24 |
+
+Mappe e generatori stanno fuori dal repo, in
+`/mnt/project-files/battaglia-campale/booklet-mappe/scaramucce-AB/`, con il
+verbale dei lettori simulati (`LETTORI-2026-12-25.md`).
+
+## Scaramucce A e B, libretti della media e mappe (25/12)
+
+- `scaramucce-nuove/`: i fogli delle scaramucce A (scala) e B (guado) e il loro `sim.py`.
+- `mappe/`: i generatori del booklet delle mappe (ponte, mulino e granaio, duello, A, B, segnalini).
+  Si lanciano in quest'ordine e scrivono in `mappe/uscita/`, fuori da git; `RS_MAPPE_USCITA` cambia cartella.
+  Serve `reportlab`, che non è fra le dipendenze del repo (ADR-0037): senza, `test_mappe.py` si salta.
+
+```
+cd mappe && for f in genera-ponte genera-mulino-granaio genera-duello genera-segnalini \
+  genera-A-scala-nella-roccia genera-B-carro-al-guado monta; do python3 $f.py; done
+```
+

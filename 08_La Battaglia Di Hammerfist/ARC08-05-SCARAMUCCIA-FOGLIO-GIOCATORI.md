@@ -3,9 +3,12 @@
 <!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Nala, Harbek, Dara, Yrsa), anche se non hanno mai giocato a niente. Una copia a testa; i due fogli in fondo si stampano una volta sola, uno per coppia. Le mosse del nemico stanno in ARC08-06, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, ridotte e dette con altre parole: attacco = AU, difesa = DU, soldati = PFU, assalto = 22 + AU. Nomi, simboli e posti sono quelli della mappa. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
-campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa e i segnalini da ritagliare (le ultime due pagine),
+campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa e i segnalini da ritagliare (il foglio a parte della mappa),
 una matita, un dado rosso e uno bianco da venti facce e un dado da quattro facce per coppia,
 e un dado da venti facce per il DM.
+
+> **Stasera ognuno usa la sua pagina dell'eroe e i fogli di stasera; la scheda completa resta per
+> l'assedio.**
 
 ## La situazione
 
@@ -61,9 +64,6 @@ dopo vi scambiate.
 
 Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 **Nala**. Chi guida e chi fa il gesto, round per round, è già stampato sul foglio della vostra coppia.
-
-La scheda dell'eroe non serve: i numeri di stasera sono tutti qui. Se ne avete
-una e dice un numero diverso, vale questo foglio.
 
 <!-- pagina: una-colonna -->
 

@@ -7670,3 +7670,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il confronto con Gemini si fa figura per figura e allo zoom, con Gemini a sinistra. Le regole valgono per tutte le ambientali.
 - **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
 - **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
+
+### MS-0618 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0037, ADR-0096
+- **Nodo:** R-373
+- **Temi:** battaglia campale arc-08 scaramuccia mappe libretti prova generale pregen
+- **Origine:** Jfs, 25/12: booklet di giocatori e DM, mappe in un booklet a parte con altre mappe di scaramuccia, verificate con lettori simulati di D&D 3.5, PF1e e altri giochi.
+- **Testo:** Le mappe stanno in un booklet di 8 pagine generato da `plans/esperimenti/battaglia-campale-2026-12-24/mappe/`. Le scaramucce A (scala) e B (guado) hanno i fogli e un simulatore. Il libretto della media ha la pagina «Conduci il round»; dalla prova generale (un DM e quattro giocatori simulati, sei round e duello) sono entrati sette chiarimenti. Per il 6/1 le pagine eroe coi soli numeri della serata sostituiscono le schede e stanno fuori dal repo.
+- **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva.
+- **Misura:** 99 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita.
+- **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.
+

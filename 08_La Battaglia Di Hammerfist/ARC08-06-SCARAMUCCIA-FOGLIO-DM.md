@@ -17,7 +17,7 @@
 - dal fascicolo dei giocatori, le pagine 1-3 in quattro copie (le regole);
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
-- le pagine 7 e 8, solo fronte, la 7 in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
+- il foglio a parte della mappa, solo fronte, in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
   cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni di
   eroi.
 
