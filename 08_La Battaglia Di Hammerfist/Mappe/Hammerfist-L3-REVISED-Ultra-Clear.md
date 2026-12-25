@@ -493,13 +493,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 12 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🏮 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🏮 🟤 🔵 🟤 🟤 🔺 🟤 🟤 ⛰ ⛰ ⛰
 13 ⛰ ⛰ ⛰ 🟤 🟤 🔺 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 14 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
-15 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🟤 🔵 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+15 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 16 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 ⛰ ⛰ ⛰ 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔴 🔴 🟤
 17 🟤 🔴 🔴 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 ⛰ ⛰ ⛰ 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔴 🔴 🟤
 18 🟤 🔴 🔴 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 ⛰ ⛰ ⛰ 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤
-19 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+19 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 20 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
-21 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+21 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 22 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🔺 🟤 🔵 🟤 🏮 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🏮 🟤 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
 23 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔵 🟤 🔺 🟤 🟤 🟤 ⛰ ⛰ ⛰
 24 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
@@ -520,13 +520,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 3 ; I17 ; Anello esterno OVEST (Guerrieri veterani)
 @mark 4 ; Y17 ; Anello esterno EST (Guerrieri veterani)
 @mark 5 ; Q14 ; Balestrieri, cerchio interno NORD
-@mark 6 ; Q20 ; Balestrieri, cerchio interno SUD
+@mark 6 ; Q20 ; Madre Dagmar Forgiapietra (Dana), accanto alla barella
 @mark 7 ; N17 ; Balestrieri, cerchio interno OVEST
 @mark 8 ; T17 ; Balestrieri, cerchio interno EST
 @mark 9 ; Q19 ; Re Thorek XIII sulla barella (8 PF, ferito)
 @mark 10 ; P19 ; Portatori della barella
 @mark 11 ; R19 ; Portatori della barella
-@mark 12 ; Q15 ; Borin Giuraferro (Ftr)
+@mark 12 ; S19 ; Borin Giuraferro (Ftr)
 @mark 13 ; O19 ; Harbek Runaforte (Clr), accanto al Re
 @mark 14 ; O15 ; Nala Cantapietre (Brd)
 @mark 15 ; L9 ; Dara Occhiolesto (Rgr), ai piedi della stalagmite S5
@@ -540,7 +540,6 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @deroga freccia/bloccata ; la freccia arriva sull'anello nord, dove il richiamo 15 mette Dara; resa approvata com'è
 @path Round 2 (anello) e Round 3 (bersagli): bugbear EST → Re Thorek ; AE17 Z18 U19 R20 ; #d62828
 @path Round 2 (anello) e Round 3 (bersagli): bugbear OVEST → comandanti ; C18 H18 N17 ; #d62828
-@path Round 4 (eventuale): 30 orchi inseguitori dal SUD ; Q33 Q29 Q25 ; #8c2fb8
 @zone P16-R18 ; Pilastro dell'Incrocio, roccia viva incisa di rune: il giro attorno
 @stile simboli
 @ruolo I10-Y10 ; veterani
@@ -582,7 +581,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo T18-T18 ; balestriere
 @ruolo N19-N19 ; balestriere
 @ruolo T19-T19 ; balestriere
-@ruolo O20-S20 ; balestriere
+@ruolo O20-P20 ; balestriere
+@ruolo R20-S20 ; balestriere
+@ruolo Q21-Q21 ; balestriere
 @ruolo P19-P19 ; reale
 @ruolo R19-R19 ; reale
 @composizione I10-Y24 ; I10 ; ANELLO ESTERNO ; 60 veterani
@@ -595,7 +596,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Cerchio interno, 20 balestrieri:** righe 14 e 20 (colonne O-S) e colonne N e T (righe 15-19), a 7 m dall'anello: sparano sopra le teste dei veterani.
 - **Pilastro dell'Incrocio ⛰ P16-R18:** colonna di roccia viva di 4,5 m, incisa di rune di direzione; copertura totale, e il giro attorno al Re.
 - **Re Thorek Q19** (barella, 8 PF) fra i due portatori P19 e R19, a sud del pilastro — bersaglio dei 4 bugbear EST
-- **Borin Q15** (a nord del pilastro: la sua **Osservare CD 25 al round 1** è la migliore occasione di scoprire l'imboscata → azione preparata)
+- **Borin S19** (fra il Re e la bocca est, dal lato dei quattro assassini: la sua **Osservare CD 25 al round 1** è la migliore occasione di scoprire l'imboscata → azione preparata)
+- **Madre Dagmar Forgiapietra (Dana) Q20**, accanto alla barella; il balestriere che stava in Q20 passa in **Q21**
 - **Harbek O19** (fianco del Re: *Barriera di Lame* per sigillare un tunnel; poi cure di massa; priorità assoluta = Thorek vivo)
 - **Nala O15** (*Polvere Luccicante* CD 16 per rivelare i bugbear; Controcanto; Ispirare Coraggio +2)
 - **Dara L9**, ai piedi della stalagmite S5 (L7): ci sale con Scalare CD 10, +2 circostanza a Osservare; Tiro Preciso
@@ -609,7 +611,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 1. **Round 1 — LA DIVERSIONE:** i 7 hobgoblin caricano urlando da NO (rotta gialla); l'anello nanico si sposta verso la minaccia visibile
 2. **Round 2 — LE LAME NEL BUIO:** gli 8 bugbear emergono simultanei da EST e OVEST (rotte rosse) e arrivano all'anello e colpiscono un veterano a testa; sui bersagli calano al **round 3**: **Attacco Mortale** (Tempra CD 16 o paralisi 1d6+2) + **Furtivo +4d6** quando fiancheggiano — a meno che Osservare CD 25 al round 1 non li abbia rivelati
 3. **Round 3-5 — LA MISCHIA NEL CERCHIO:** servono gli **ordini dei PG** (azione gratuita di comando o Ispirare Coraggio) o la formazione si sgretola
-4. **Round 4 (eventuale):** 30 orchi inseguitori dal SUD (rotta viola) se i PG non li hanno rallentati
+4. **Round 4 (eventuale):** 30 orchi inseguitori dal SUD se i PG non li hanno rallentati (non in campo: il DM li porta in scena solo su questa condizione)
 5. **Round 6+ — RISOLUZIONE:** con più di 4 bugbear caduti, i superstiti si dileguano (nuova prova di Nascondersi); gli hobgoblin combattono fino alla morte. Costo: 5-15 nani → `../ARC08-03-REGISTRO-PERDITE.md`
 
 ### 🌍 AMBIENTE
