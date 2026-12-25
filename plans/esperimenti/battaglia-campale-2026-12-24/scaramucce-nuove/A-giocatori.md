@@ -32,8 +32,8 @@ fondo.
 - **Perdete** se alla fine di un round, anche dell'ultimo, i briganti sono in
   **cima**.
 
-Quanti briganti cadono qui non decide la partita. La fila di 18 caselle sul
-foglio dei Veterani non si usa.
+Quanti briganti cadono qui non decide la partita. La fila di 18 caselle della
+mappa del ponte non si usa.
 
 ## La mappa
 
