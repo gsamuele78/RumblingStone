@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In un ramo locale, non ancora su main. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; rilettura solo di lettori simulati (lettu… |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In un ramo locale, non ancora su main. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; PDF di consegna di 13 pagine (eroi del DM… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | R-264, Nemico Prescelto di Dara | R-264, scelta di Jfs su card: Dara ha il Nemico Prescelto del ranger 8° (orchi +4, giganti +2, niente draghi); ricalcolati schede, guida, regolamento, segreti… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12: Yrsa può morire come gli altri eroi e torna ad assedio… | 🟡 le schede dicono ancora +6/+4/+2; resta aperto chi tiene lo stendardo se Yrsa è morta |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-050: la v28 del Drappo (pipeline ibrida FLUX 3), approvata da Jfs, sostituisc… | 🟡 approvata con difetti noti, scritti nel nodo (scala di 4 teste su 9, cavalieri, barba, manica, velo, neo, incarnato, 864×1536); non ancora su main; il nodo r… |
