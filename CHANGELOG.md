@@ -18,6 +18,9 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
+- Cortile di Hammerfist nel 372 (M7-B): la mappa vera al posto dello schizzo degli argani, in copia del DM e copia dei giocatori. La porta segreta è in B10, nel muro ovest, e si scende dal fianco ovest (anche in M7-A e M7-R).
+- Mappe con `@stile simboli`: direttive per i congegni e la scena sul terreno (`@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`, `@scritta`, `@fuori-scala`, `@fazioni`, `@nomi-interi`, `@nome <glifo> ; -`).
+- `validate_booklets.py` boccia una mappa «copia del DM» in un manifest dei giocatori o in un capitolo da consegnare.
 - Mappe dell'assedio di Hammerfist (2A, H3-1, 3Y, 3Z): difensori distinti per tipo, cartigli che dicono di che cosa è fatta una postazione (`@composizione`), vuoto ai fianchi e tende; la legenda da stampa usa meno fogli.
 - ARC-08: la battaglia di Hammerfist si può giocare come battaglia campale, con il libretto dei giocatori, il booklet del DM e due prove brevi coi pregenerati (scaramuccia e battaglia media). Non è ancora provata al tavolo (R-364).
 - Stampa di ARC-08 per i pregen: un volumetto per ciascuno dei quattro eroi scelti, gli eroi del DM, le sei schede insieme e l'handout. Nei manifest, `sezioni` accetta `inserisci:percorso`, `Titolo@N` e `senza-immagini:Titolo`, e la riga `<!-- indice-mappe -->` stampa l'elenco delle figure con la pagina; un salto di pagina scritto in HTML non esce più come testo.

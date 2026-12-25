@@ -4254,15 +4254,15 @@ successo in più o in meno, si applica allo stesso modo.
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
-# M7-B · Il cortile del duello
+## M7-B · Il cortile del duello
 
-La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo.
+La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo. È la copia del DM: al tavolo va la copia dei giocatori.
 
-![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg)
+![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg)
 
 <!-- nuova-pagina -->
 
-![M7-B — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m_legenda.svg)
+![M7-B — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i_legenda.svg)
 
 
 \page
@@ -5771,7 +5771,7 @@ Dalla torre nord, il punto più alto della fortezza, si vede tutta la notte che 
 
 
 - **La torre nord**, a +120 m sulla piana.
-- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco est della montagna, che è la via degli eroi nella notte.
+- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco ovest della montagna, che è la via degli eroi nella notte.
 - **Le mura**, sul ciglio del gradone. Sul fronte sud la cima è 30,5 m sopra la spianata, e le scale non ci arrivano. Sul tratto est il fianco della montagna arriva al piede delle mura, ed è lì che salgono le scale d'assedio.
 - **La spianata degli arieti**, a +80 m. Gli arieti si montano lì, e da lì una rampa che sale di venti metri, addossata al gradone, arriva fino alla porta.
 - **Il pendio sotto la spianata.** Dalla piana alla spianata sono ottanta metri di salita ripida, che la strada vince a tornanti larghi sei metri, due carri affiancati. Il pendio è lo stesso del 1372.
