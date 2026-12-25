@@ -746,7 +746,7 @@ LEGENDA · 🔵 gli eroi con le squadre · 🔴 hobgoblin · ⚫ il sergente · 
 @tratto ▼ ; 5,6 5,7 6,8 6,9 ; #6b3f14 ; 5,6.8 ; dove scendono i massi
 @tratto dritta ; 5,8 5,10.6 ; #1f4e9c ; 5.6,9.0 ; prende un colpo da un veterano
 @tratto larga ; 4.8,8 3.6,9.2 3.6,10.4 5,11 ; #1f4e9c ; 2.1,9.8 ; costa un round
-@tratto ▲ ; 6.5,12.9 6,11.6 ; #8b1a1a ; 8.4,12.4 ; il sergente sale da sud
+@tratto ▲ ; 6.5,12.9 6,11.6 ; #8b1a1a ; 8.4,11.5 ; il sergente sale da sud
 @tipo tattica esterno
 @luogo Hammerfist, pendio sotto le mura
 @quota 595 m ; s.l.m., il piede della cinta
