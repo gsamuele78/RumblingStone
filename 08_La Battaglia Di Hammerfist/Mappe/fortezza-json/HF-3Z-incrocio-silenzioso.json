@@ -615,5 +615,8 @@
    "codice": "freccia/bloccata",
    "motivo": "la freccia arriva sull'anello nord, dove il richiamo 15 mette Dara; resa approvata com'è"
   }
+ ],
+ "note_dm": [
+   "Foglio DM, ingresso non in campo: 30 orchi dal tunnel SUD (da Q33 verso l'anello sud), solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint, e solo quando la diversione è caduta: al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo. Il round prima si sentono i passi di ferro nel tunnel sud. Fonte: ARC08-DEF-2, tabella dei round dell'imboscata."
  ]
 }
