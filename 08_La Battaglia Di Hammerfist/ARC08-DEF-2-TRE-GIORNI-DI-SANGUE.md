@@ -3313,9 +3313,7 @@ quattro lati del quadrato (righe 10 e 24, colonne I e Y), i 20 balestrieri
 dentro (righe 14 e 20), il **Re** in Q19 sulla barella coi portatori in P19 e
 R19, a sud del Pilastro. **Dana** cammina accanto alla barella, in Q20, fra
 i balestrieri del cerchio interno: il balestriere che stava in Q20 passa in Q21. I
-pregen dove li mette il giocatore. La mappa propone Borin Q15, ma Q15 è a
-nord del Pilastro, dalla parte opposta del Re: qui il posto suggerito di
-Borin è **S19**, fra il Re e la bocca est da cui arrivano i suoi quattro
+pregen dove li mette il giocatore. Il posto suggerito di Borin è **S19**, fra il Re e la bocca est da cui arrivano i suoi quattro
 assassini. Harbek O19, Nala O15, Dara L9, a circa 3 m dalla stalagmite S5 (L7).
 
 Le sei bocche (MAPPA 3Z): **nord** P-R 1-3, la via giusta, che scende alla

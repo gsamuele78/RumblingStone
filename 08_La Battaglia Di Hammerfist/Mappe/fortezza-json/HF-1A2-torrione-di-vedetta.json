@@ -3,137 +3,143 @@
   "title": "MAPPA 1A-2 REVISED: Il Torrione di Vedetta (griglia densa)",
   "scale_m_per_square": 1.5,
   "units_in": "squares",
-  "map_size": [
-    40,
-    40
-  ],
+  "map_size": [40, 40],
   "base_terrain": "🟩",
   "north": "N",
+  "tipo": "tattica",
+  "ambiente": "esterno",
+  "luogo": "Torrione di Vedetta, valle di Hammerfist",
+  "quota": "580 m ; s.l.m., la base del torrione",
+  "dislivello": "+60 m ; sulla piana del campo, 400 m a est",
   "regions": [
     {
       "terrain": "⛰",
-      "rect": [
-        0,
-        0,
-        10,
-        36
-      ],
+      "rect": [0, 0, 10, 36],
       "label": "Montagne / creste rocciose"
     },
     {
       "terrain": "⛰",
-      "rect": [
-        0,
-        36,
-        10,
-        4
-      ],
+      "rect": [0, 36, 10, 4],
       "label": "Montagne / creste rocciose"
     }
   ],
   "structures": [
     {
       "type": "🗼",
-      "rect": [
-        13,
-        9,
-        4,
-        4
-      ]
+      "rect": [13, 9, 4, 4],
+      "label": "Torrione di vedetta (18 m; Scalare CD 12, ~6 round; cima = copertura quasi totale, +2 circostanza a Osservare)"
     },
     {
       "type": "🪨",
-      "rect": [
-        10,
-        4,
-        2,
-        3
-      ]
+      "rect": [10, 4, 2, 3],
+      "label": "Rocce di copertura (+4 CA; riparo per Nascondersi)"
+    },
+    {
+      "type": "⛺",
+      "rect": [20, 21, 2, 2],
+      "label": "Tenda 1 (3 hobgoblin dormienti; 2 con tre pregen)"
+    },
+    {
+      "type": "⛺",
+      "rect": [20, 23, 2, 2],
+      "label": "Tenda 2 (2 hobgoblin dormienti; 1 con tre pregen)"
+    },
+    {
+      "type": "⛺",
+      "rect": [22, 26, 2, 2],
+      "label": "Tenda 3 (2 hobgoblin dormienti; 1 con tre pregen)"
     }
   ],
   "hazards": [
-    {
-      "type": "🔥",
-      "at": [
-        21,
-        25
-      ]
-    },
-    {
-      "type": "🔥",
-      "rect": [
-        22,
-        24,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🔥",
-      "at": [
-        23,
-        25
-      ]
-    }
+    {"type": "🔥", "at": [21, 25]},
+    {"type": "🔥", "rect": [22, 24, 2, 1]},
+    {"type": "🔥", "at": [23, 25]}
   ],
   "units": [
     {
       "token": "⚫",
-      "at": [
-        22,
-        25
-      ],
-      "name": "Boss / comandante"
+      "at": [22, 25],
+      "name": "Sergente hobgoblin (comando, sveglio, al fuoco)",
+      "cr": "GS 6"
     },
     {
       "token": "🔴",
-      "area": {
-        "rect": [
-          20,
-          21,
-          2,
-          4
-        ]
-      },
-      "quantity": 8,
-      "name": "Nemico standard"
+      "at": [19, 20],
+      "name": "Guardia hobgoblin 1 (sveglia, giro attorno alle tende 1-2)",
+      "cr": "GS 2"
     },
     {
       "token": "🔴",
-      "area": {
-        "rect": [
-          22,
-          26,
-          2,
-          2
-        ]
-      },
-      "quantity": 4,
-      "name": "Nemico standard"
+      "at": [24, 24],
+      "name": "Guardia hobgoblin 2 (sveglia, giro attorno alla tenda 3)",
+      "cr": "GS 2"
     },
     {
-      "token": "🔵",
-      "at": [
-        19,
-        36
-      ],
-      "name": "PG / alleati"
-    },
-    {
-      "token": "🔵",
-      "area": {
-        "rect": [
-          20,
-          36,
-          3,
-          1
-        ]
-      },
+      "token": "🔴",
+      "at": [20, 21],
       "quantity": 3,
-      "name": "PG / alleati"
+      "name": "Hobgoblin dormienti, tenda 1 (3; con tre pregen 2)",
+      "cr": "GS 2"
+    },
+    {
+      "token": "🔴",
+      "at": [20, 23],
+      "quantity": 2,
+      "name": "Hobgoblin dormienti, tenda 2 (2; con tre pregen 1)",
+      "cr": "GS 2"
+    },
+    {
+      "token": "🔴",
+      "at": [22, 26],
+      "quantity": 2,
+      "name": "Hobgoblin dormienti, tenda 3 (2; con tre pregen 1)",
+      "cr": "GS 2"
+    },
+    {
+      "token": "🔵",
+      "at": [20, 36],
+      "name": "Dara Occhiolesto (Rgr)"
+    },
+    {
+      "token": "🔵",
+      "at": [21, 36],
+      "name": "Harbek Runaforte (Clr)"
+    },
+    {
+      "token": "🔵",
+      "at": [22, 36],
+      "name": "Nala Cantapietre (Brd)"
+    },
+    {
+      "token": "🔵",
+      "at": [19, 36],
+      "name": "Borin Giuraferro (Ftr)"
     }
   ],
-  "notes": [
-    "Contratto ricavato il 2026-11-09 dalla griglia di `08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` (mappa 1) con `import_ultraclear.py`. Griglia e contratto restano identici: lo controlla `scripts/tests/test_contratti_mappe.py`. Chi cambia la mappa cambia questo file e rigenera la griglia con `compile_map_json.py`."
+  "movements": [
+    {
+      "name": "Dara scala il torrione (6 round) → osservazione +18 m",
+      "path": [[20, 36], [16, 20], [15, 10]],
+      "color": "#1d6fd8"
+    },
+    {
+      "name": "Pattuglia Guardia 1 (avanti e indietro, 2 min, a nord e a est delle tende 1-2)",
+      "path": [[19, 20], [22, 20], [22, 23]],
+      "color": "#d62828"
+    },
+    {
+      "name": "Pattuglia Guardia 2 (loop 2 min, a sud-est della tenda 3)",
+      "path": [[24, 24], [24, 28], [21, 28], [21, 26]],
+      "loop": true,
+      "color": "#d62828"
+    }
+  ],
+  "tattiche": [
+    "Con quattro pregen (10 nemici): sergente al fuoco (W26), 2 guardie sveglie che girano attorno alle tende, 7 dormienti in tre tende (3, 2, 2).",
+    "Con tre pregen (7 nemici): sergente, 2 guardie, 4 dormienti (2, 1, 1).",
+    "Il fuoco del campo (V26, W25-X25, X26) sta fra le tende e il sergente: chi ci passa si brucia. La guardia 1 va avanti e indietro, la guardia 2 fa un giro chiuso."
+  ],
+  "note_dm": [
+    "**Foglio DM, tre pregen**: mancano tre dormienti, uno per tenda (proposta: il terzo della tenda 1, il secondo della tenda 2, il secondo della tenda 3). Sergente e due guardie restano. Le caselle di guardie e tende non sono nel testo dell'arco: sono la proposta di questo contratto."
   ]
 }
