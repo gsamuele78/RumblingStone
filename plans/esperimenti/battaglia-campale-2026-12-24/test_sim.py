@@ -61,7 +61,7 @@ def test_ordini():
 def test_reparti_nanici_e_dell_orda():
     cita("18", 613, "| 11 | 22 | 12 |"); cita("18", 614, "| 10 | 21 | 11 |")
     cita("18", 615, "| 9 | 18 | 9 |"); cita("18", 622, "| 13 | 23 | 10 |")
-    cita("18", 623, "| 9 | 21 | 11 |"); cita("18", 624, "| 10 | 17 | 8 |")
+    cita("18", 623, "| 9 | 21 | 11 |"); cita("18", 624, "| 9 | 17 | 8 |")
     cita("18", 625, "| 10 | 20 | 10 |")
     assert sim.NANI["guardia"] == (11, 22, 12)
     assert (sim.nemico("hob", 3).au, sim.nemico("hob", 3).du, sim.nemico("hob", 3).pf) == (13, 23, 10)
@@ -110,10 +110,10 @@ def test_macigni_due_a_d20_piu_9():
 
 def test_capacita_orchi():
     cita("19", 40, "**+1** AU e **−2** DU"); cita("19", 41, "a 4 PFU o meno")
-    e = sim.nemico("orchi")
-    assert (sim.au_di(e, [e]), sim.du_di(e, [e])) == (10, 14)
+    e = sim.nemico("orchi", 3)  # orda terrificante: AU 9, DU 17 sul libretto
+    assert (sim.au_di(e, [e]), sim.du_di(e, [e])) == (10, 15)
     e.nuovo, e.pf = False, 4
-    assert (sim.au_di(e, [e]), sim.du_di(e, [e])) == (10, 16)
+    assert (sim.au_di(e, [e]), sim.du_di(e, [e])) == (10, 17)
 
 
 def test_formazione_tattica():

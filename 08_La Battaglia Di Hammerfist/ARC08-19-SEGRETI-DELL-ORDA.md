@@ -59,7 +59,7 @@ Come si raccontano, la prima volta:
 È la versione più dura, la stessa di `avanguardia.py`. La ferocia è quella
 dell'assedio: terrificante, se il DM non dice altro. I reparti hanno i numeri del
 libretto §11 (all'orda terrificante, il grado di partenza dal 2026-12-25: lupi e goblin AU 10,
-DU 20, PFU 10; hobgoblin AU 13, DU 23, PFU 10).
+DU 20, PFU 10; orchi AU 9, DU 17, PFU 8; hobgoblin AU 13, DU 23, PFU 10).
 
 | Round | Carta | Cosa arriva |
 |---|---|---|
@@ -270,7 +270,7 @@ fronte. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Comb
 | | |
 |---|---|
 | **Entra** | Giorno 2, round 1, nel settore che ha preso più tacche ieri; a pari, dove ci sono meno reparti; a pari ancora, alla Torre Est. Giorno 3, round 1, se il DM gioca la carta: dove il Giorno 2 non è stato sfidato o da dove è fuggito, coi pf che la notte gli ha lasciato |
-| **Nel round di battaglia** | i reparti dell'orda nel suo settore hanno **+1** ad AU e DU. Con l'orda terrificante il bianco si tira contro **36** (hobgoblin), **32** (guerrieri), **33** (orchi, lupi); la Carica selvaggia e la Furia si aggiungono come sempre |
+| **Nel round di battaglia** | i reparti dell'orda nel suo settore hanno **+1** ad AU e DU. Con l'orda terrificante il bianco si tira contro **36** (hobgoblin), **32** (guerrieri, orchi), **33** (lupi); la Carica selvaggia e la Furia si aggiungono come sempre |
 | **Un attacco suo ai reparti** | nessuno `[INFERRED — Nel round di battaglia Grimjaw toglie PFU di persona, oltre al +1 che dà ai suoi?; base: ARC08-DEF-2, Scena 4, che gli dà solo il +1]` |
 | **Nel duello** | CA 27, 122 pf; *spada bastarda* +24/+19/+14 (1d10+10, 17-20). Dal round di combattimento 2, in Furia: +28 pf, +26/+21/+16 (1d10+12). Presenza: Volontà CD 19, o −2 a colpire entro 9 m |
 | **Sotto 61 pf** | ripiega dietro la guardia: **+2** al morale della rocca, la carta esce per quel giorno |
@@ -439,7 +439,7 @@ Con l'orda terrificante, i numeri stampati. Con la feroce togliete 1 a tutti, co
 |---|---|---|---|---|
 | **Hobgoblin** | 10 | **23** | **35** | rosso **24** se sul fronte ce ne sono due reparti o più |
 | **Guerrieri** | 11 | **21** | **31** | mai |
-| **Orchi** | 8 | **17** | **32** | nel round in cui arrivano, rosso **15** e bianco **33**. Con 4 PFU o meno, bianco **33**; se sono appena arrivati e già ridotti così, **34** |
+| **Orchi** | 8 | **17** | **31** | nel round in cui arrivano, rosso **15** e bianco **32**. Con 4 PFU o meno, bianco **32**; se sono appena arrivati e già ridotti così, **33** |
 | **Lupi e goblin** | 10 | **20** | **32** | il reparto nanico che hanno davanti ha −2 a tutti i suoi bianchi: ditegli numeri più alti di 2 |
 
 - **Con Grimjaw nel settore**: tutti i numeri di quel settore salgono di 1.

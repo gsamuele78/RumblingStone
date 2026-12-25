@@ -1193,7 +1193,7 @@ L'esercito è organizzato in quattro linee d'assalto principali, con supporto ae
 
 > **Nell'assedio col libretto questi non sono i numeri dei reparti.** Valgono
 > quelli di `ARC08-18` §11, già da orda terrificante: AU e DU sono 13 e 23 per
-> gli hobgoblin, 9 e 21 per i guerrieri, 10 e 17 per gli orchi, 10 e 20 per i
+> gli hobgoblin, 9 e 21 per i guerrieri, 9 e 17 per gli orchi, 10 e 20 per i
 > lupi e goblin. Per la ferocia non si somma nulla `[CANONE — DM 2026-12-25]`.
 > Qui sotto ci sono i valori di base, che la ferocia non cambia.
 

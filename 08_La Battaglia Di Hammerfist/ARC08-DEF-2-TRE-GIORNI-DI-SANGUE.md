@@ -614,7 +614,7 @@ perché di Gorthak Avanzato scartato è in A.1-bis.*
 | con Ragnhild o Yrsa | i reparti dell'eroe non scelto (sotto) | | |
 | hobgoblin | 13 | 23 | 10 |
 | guerrieri hobgoblin | 9 | 21 | 11 |
-| orchi | 10 | 17 | 8 |
+| orchi | 9 | 17 | 8 |
 | lupi e goblin | 10 | 20 | 10 |
 
 **Sei eroi, quattro giocatori**: chi prende quale squadra, e le domande al
@@ -679,9 +679,9 @@ Torre Est sta sopra la rampa dove sale Grimjaw quando le tacche e i reparti
 sono pari (Scena 4, la carta del round 1).
 
 Il **bianco** si tira contro **22 + AU** del nemico: 35 gli hobgoblin, 31 i
-guerrieri, 32 gli orchi e i lupi, all'orda terrificante (il grado di partenza dal 2026-12-25). Con l'orda
-feroce −1, con la normale −2. Gli orchi nel round in cui arrivano fanno 33 (Carica
-selvaggia), e 33 anche sotto i 5 PFU (Furia). Il DM lo dice sempre ad alta
+guerrieri, 31 gli orchi, 32 i lupi, all'orda terrificante (il grado di partenza dal 2026-12-25). Con l'orda
+feroce −1, con la normale −2. Gli orchi nel round in cui arrivano fanno 32 (Carica
+selvaggia), e 32 anche sotto i 5 PFU (Furia). Il DM lo dice sempre ad alta
 voce.
 
 | Giorno | Al bianco dei nani | Al fronte | Le carte |

@@ -176,7 +176,8 @@ fanno sempre la mossa più ovvia; nella battaglia entra un eroe solo.
 Il DM ha scelto che l'orda dell'assedio sia **terrificante** (ferocia 3 nel simulatore:
 +1 ad AU e DU di ogni reparto dell'orda, PFU invariati; `sim.nemico`, `ferocia − 2`).
 Nei libretti i numeri stampati sono già quelli di terrificante: hobgoblin 13/23/10,
-guerrieri 9/21/11, orchi 10/17/8, lupi e goblin 10/20/10.
+guerrieri 9/21/11, orchi 9/17/8, lupi e goblin 10/20/10 (dal 2026-12-25 sera gli orchi
+scendono da 10 a 9 di AU: regola di casa, ARC08-02 §5, misura in `misura_ferocia3.txt`).
 
 Misure con `urgenze.Battaglia`, schema C2, politica «stato», squadra A, 3 semi × 4.000
 (`ferocia` è il solo parametro cambiato; driver fuori dal repo). «Bene» = gioco buono,
@@ -186,10 +187,14 @@ Misure con `urgenze.Battaglia`, schema C2, politica «stato», squadra A, 3 semi
 |---|---|---|---|
 | 1 (normale, −2 sul libretto) | 93,7 / 50,4 | 17,2 / 70,8 | 0,0 / 12,6 |
 | 2 (feroce, −1) | 84,7 / 29,9 | 34,5 / 87,0 | 0,0 / 33,5 |
-| 3 (terrificante, nuova normale) | **70,0 / 12,7** | 56,7 / 96,9 | 0,4 / 66,7 |
+| 3 (terrificante, nuova normale), orchi AU 10 | 70,0 / 12,7 | 56,7 / 96,9 | 0,4 / 66,7 |
+| 3 (terrificante), orchi AU 9 (adottata) | **70,8 / 13,7** | 54,3 / 96,3 | 0,3 / 63,8 |
 
 Confronto con prima: 84,8 / 29,8 (ferocia 2, la base precedente). La riga 2 riproduce
-quella base entro l'errore, quindi la misura è coerente. Dopo: **70,0 / 12,7**.
+quella base entro l'errore, quindi la misura è coerente. Dopo: **70,0 / 12,7** con gli orchi
+ad AU 10; con gli orchi ad AU 9 (hobgoblin 13, orchi 9, il 25/12 sera): **70,8 / 13,7**
+(`misura_ferocia3.py 4000`, 3 semi × 4.000, C2, «stato», squadra A, ferocia 3; attesa circa 70).
+Il bianco contro gli orchi scende a 31 (22 + AU 9) e il rosso resta 15 nel round d'arrivo.
 
 Che cosa sono i due numeri: «senza brecce G1-2» è la quota di battaglie in cui il
 settore non cede nei giorni 1 e 2 (la soglia del gioco buono è 60-85; quella del gioco

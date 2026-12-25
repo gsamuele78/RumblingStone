@@ -538,7 +538,7 @@ sono intatte: **+1** al rosso, **+2** al bianco. Davanti ci sono tre reparti:
 
 - gli hobgoblin (AU 13, DU 23, PFU 10), contro cui il bianco deve fare 35;
 - i guerrieri (AU 9, DU 21, PFU 11), contro cui deve fare 31;
-- gli orchi (AU 10, DU 17, PFU 8), contro cui deve fare 32.
+- gli orchi (AU 9, DU 17, PFU 8), contro cui deve fare 31.
 
 **Round 1.** A e B hanno l'ordine **Tenere** e Yrsa comanda. I bianchi riescono
 tutti, ma nessuno ha attaccato: l'orda non ha perso PFU, e ne servivano almeno
@@ -563,7 +563,7 @@ scelto, con gli ordini, di far difendere A:
 |---|---|---|---|
 | A | 14 + 22 + 2 = **38** | hobgoblin, 35 | niente |
 | B | 5 + 22 + 2 = **29** | guerrieri, 31 | sotto di 2: perde **1 PFU** |
-| A | 11 + 22 + 2 = **35** | orchi, 32 | niente |
+| A | 11 + 22 + 2 = **35** | orchi, 31 | niente |
 
 *Il conto.* L'orda ha perso 4 PFU: nessuna tacca. Restano 9 PFU agli hobgoblin,
 11 ai guerrieri, 5 agli orchi. A ha 12 PFU, B ne ha 11.
@@ -577,7 +577,7 @@ sotto di 1 e non toglie niente. Poi i bianchi:
 |---|---|---|---|
 | A, che tiene | 7 + 22 + 2 + 2 + 4 = **37** | hobgoblin, 35 | niente |
 | B | 2 + 22 + 2 + 2 = **28** | guerrieri, 31 | sotto di 3: perde **1 PFU** |
-| B | 1 + 22 + 2 + 2 = **27** | orchi, 32 | sotto di 5: perde **1 PFU** |
+| B | 1 + 22 + 2 + 2 = **27** | orchi, 31 | sotto di 4: perde **1 PFU** |
 
 *Il conto.* L'orda non ha perso PFU, meno di 2: **seconda tacca**. Ai guerrieri ne
 restano 11. B scende a 9.
@@ -585,7 +585,7 @@ restano 11. B scende a 9.
 **Round 4.** La seconda urgenza richiede due eroi per un round. Vanno Yrsa e Dara,
 la ranger della Torre Ovest, e la risolvono. Al Cancello A e B colpiscono da
 soli: solo B va a segno, e i guerrieri perdono 1 PFU. Gli altri due bianchi, contro i guerrieri e gli hobgoblin, riescono. Quello di A contro
-gli orchi resta sotto di 4: A perde **1 PFU** e scende a 11. L'orda ha perso solo 1
+gli orchi resta sotto di 3: A perde **1 PFU** e scende a 11. L'orda ha perso solo 1
 PFU: sarebbe la terza tacca, ma il gruppo usa una **trappola** e la annulla: le
 tacche restano due.
 
@@ -621,7 +621,7 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 |---|---|---|---|---|
 | **Hobgoblin** | 13 | 23 | 10 | il grosso dell'orda |
 | **Guerrieri hobgoblin** | 9 | 21 | 11 | lenti, duri a morire |
-| **Orchi** | 10 | 17 | 8 | arrivano di corsa, a testa bassa |
+| **Orchi** | 9 | 17 | 8 | arrivano di corsa, a testa bassa |
 | **Lupi e goblin** | 10 | 20 | 10 | veloci, vengono dai fianchi |
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la

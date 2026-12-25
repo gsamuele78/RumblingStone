@@ -964,11 +964,22 @@ Questa regola è essenziale per rendere la minaccia dell'assedio concreta e per 
 > |---|---|---|---|---|
 > | hobgoblin | 13 | 23 | 10 | 35 |
 > | guerrieri hobgoblin | 9 | 21 | 11 | 31 |
-> | orchi | 10 | 17 | 8 | 32 |
+> | orchi | 9 | 17 | 8 | 31 |
 > | lupi e goblin (worg riders) | 10 | 20 | 10 | 32 |
 >
 > Le schede danno i valori di base: l'AU è l'attacco della creatura singola
 > (§4), e la ferocia non lo cambia.
+>
+> **Regola di casa: la AU del reparto discende dall'attacco della creatura.**
+> AU del reparto = attacco della creatura singola + scarto del reparto. Gli
+> scarti attuali sono: hobgoblin +5 sul veterano dell'orda (+8, scheda
+> `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`) = 13; orchi +4 sull'
+> orco (+5, §5 «Fanteria orchesca») = 9; guerrieri hobgoblin +3 sul guerriero 3
+> (+6, `hobgoblin-regular-warrior3-cr2`) = 9; lupi e goblin (worg riders) +5 sulla
+> lancia del goblin (+5) = 10. Il veterano dell'orda serve **solo** ai reparti
+> dell'assedio: la scheda del guerriero hobgoblin usata sulla griglia non cambia.
+> `[INFERRED — il DM conferma la regola di casa e gli scarti?; base: decisione
+> del coordinatore del 2026-12-25, reversibile dal DM]`
 
 ---
 ### **FANTERIA HOBGOBLIN (Standard)**
