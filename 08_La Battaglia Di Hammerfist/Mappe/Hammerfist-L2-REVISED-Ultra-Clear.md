@@ -312,7 +312,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; BH54 ; Borin Giuraferro (Ftr) ; BG
 @mark 9 ; AD69 ; Dara Occhiolesto (Rgr) ; DO
 @mark 10 ; AC69 ; Balestrieri Torre Ovest (GS 3)
-@mark 11 ; CM69 ; Torre Est: 10 balestrieri (GS 3); con gli 8 serventi, 18 segnalini
+@mark 11 ; CM69 ; Balestrieri Torre Est (GS 3): 10, con gli 8 serventi 18 segnalini
 @mark 12 ; AY66 ; Nala Cantapietre (Brd) ; NC
 @mark 13 ; BB69 ; Bastione G1: 30 veterani, 10 balestrieri, 8 serventi
 @mark 14 ; BP69 ; Bastione G2: 30 veterani, 10 balestrieri, 8 serventi
