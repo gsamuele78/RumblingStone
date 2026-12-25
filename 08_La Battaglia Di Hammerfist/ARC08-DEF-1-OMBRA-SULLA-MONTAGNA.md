@@ -208,8 +208,8 @@ e dove l'SRD direbbe altro c'è scritto.
 |---|---|---|---|---|---|
 | goblin cavalcatore di worg | 3 | 19 | 42 | +3 / +1 | quando ne cadono due, l'ultimo fugge al galoppo |
 | worg | 3 | 14 | 51 | +7 / +7, **fiuto** | col cavaliere a terra, scappa |
-| hobgoblin regolare | 9 (6 con tre pregen) | 19 | 23 | +2 / +3 | quando cade il sergente, chi può corre al campo |
-| il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | sotto i **25 pf** (31) fugge, e suona il corno se può |
+| hobgoblin regolare | 9 (6 con tre pregen) | 19 | 23 | +2 / +3 | quando il sergente è sotto la soglia o ne sono caduti quattro, **due corrono ai tornanti del sentiero** a chiamare la pattuglia; se cade il sergente, chi può corre al campo |
+| il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | sotto i **25 pf** (31), o con quattro scout morti, suona il corno se può; sotto la soglia di pf poi fugge |
 | Fauci di Palude | 1 | 36 | 337 | — | non scende: risponde una volta, poi se ne va |
 
 La CA 36 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 32 (A.5).
@@ -238,7 +238,7 @@ punto intero)», e «tutti e due insieme **10** circa». Il conto coi worg dà
 > - Il sergente è quello di A.4-bis (CA 23, 62 pf, fugge sotto **31**), e
 >   nella Scena 8 sale coi **due veterani** di A.4-bis, davanti a lui dal
 >   primo round. EL del duello da **6** a **9**.
-> - Scena 4, «Se si combatte»: la soglia di fuga è **31**; gli scout fanno
+> - Scena 4, «Se si combatte»: la soglia di fuga e del corno è **31**; gli scout fanno
 >   EL circa 10, pattuglia e scout insieme sempre circa 11.
 > - Scena 8, «Sfidare il sergente»: la soglia è **31**, si gioca la colonna
 >   «più dura» della tabella round per round, e il colpo che lo uccide deve
@@ -691,7 +691,7 @@ trovare da sé:
 **Se la pattuglia li vede**, i goblin non caricano. Il primo fischia, i
 worg si mettono di traverso sul sentiero e i goblin tirano con l'arco. Il
 capo, quello con la piuma rossa, porta un corno: se ha un round libero lo
-suona, ed è l'allarme. Se non può, gira il worg e scappa verso il campo. Corre a 60 m per round. Se Dara o chiunque lo ferma prima
+suona, ed è l'allarme. Se non può, gira il worg e scappa verso il campo. Sulla ghiaia in salita fa 15 m a round, dal crinale in poi 60. Se Dara o chiunque lo ferma prima
 che esca dal canyon, la pattuglia è sola.
 
 **Se la attaccano loro**: la pattuglia è **EL 9**, per quattro pregen
@@ -783,11 +783,74 @@ delle rocce K5-L7, o gira largo sul fianco per prenderli alle spalle: il
 fiancheggiamento è una scelta del giocatore, non una posizione di partenza.
 
 **Se si combatte**: EL 9 circa (10 col sergente della versione più dura,
-che si gioca se fra gli eroi c'è Borin o Yrsa: §0-bis). Il sergente non
-combatte fino in fondo: sotto i 25 pf (31 nella versione più dura) fugge verso il campo, e se ha
-un'azione suona il corno. Il
-corno è l'allarme. Se il sergente muore o è preso qui, nella Scena 8 il
-round 3 arriva **senza il suo +1** (`ARC08-19` §2).
+che si gioca se fra gli eroi c'è Borin o Yrsa: §0-bis). Al primo colpo chi
+dorme si sveglia, se il rumore gli arriva: nel suo turno si alza e prende la
+spada<!-- apparato --> (SRD, *Listen*: una battaglia è CD −10, +1 ogni 3 m; chi dorme tira a +3 −10, ed
+entro 21 m riesce sempre o quasi)<!-- /apparato -->. Se il sergente muore o è preso qui, nella
+Scena 8 il round 3 arriva **senza il suo +1** (`ARC08-19` §2).
+
+**Quando capiscono che va male** `[CANONE — DM 2026-12-25, i rinforzi del
+torrione]`. La soglia è una sola: il **sergente sotto i 25 pf** (31 nella
+versione più dura) **oppure quattro scout morti**. Da lì, nel loro primo
+turno, succedono due cose insieme.
+
+| Chi | Cosa fa | Come lo si ferma |
+|---|---|---|
+| **il sergente** | suona il corno: è l'allarme. Poi, se è sotto la soglia di pf, fugge verso il campo a 18 m per round | ucciderlo prima del suo turno; *silenzio* |
+| **due scout** | corrono ai tornanti, a chiamare la pattuglia: al 1° round sono all'imbocco, poi scendono di 6 m per round. Al **3° round** gridano, la pattuglia li sente e il capo con la piuma suona il suo corno | ucciderli (CA 19, 23 pf) o bloccare l'imbocco: ci sono tre round |
+
+- **Il *silenzio*** di Nala o di Harbek ferma il corno in due modi. Su un punto
+  vicino al fuoco non c'è TS, ma il sergente esce dal raggio di 6 m con un
+  movimento e suona nello stesso turno: serve qualcuno che gli sbarri la
+  strada. Addosso a lui lo segue ovunque, ma tira Volontà: +6 (+8) contro CD 16 se lo lancia Nala, 18 se lo lancia Harbek.
+- **Se la pattuglia è morta**, i due non trovano nessuno e il secondo corno non
+  suona. Chi dei due resta vivo torna al campo a piedi: «visti ma via».
+- **Se nessun corno suona**, al torrione non arriva nessuno in tempo: a piedi il
+  campo è a 17 round.
+
+<!-- apparato -->
+Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); SRD, *Difficult Terrain*: metà velocità, niente corsa né carica, quindi 6 m a round sulla ghiaia col doppio movimento. Dal fuoco (W26) alla riga 37 sono 16,5 m, un round.
+`[INFERRED — La pattuglia sente i due al terzo round?; base: SRD, Listen: un grido contato come una battaglia, CD −10 +1 ogni 3 m; a 90 m (card «pattuglia e scout») è 20, a 78 m, dopo due round di discesa, è 16, e il worg con +7 lo sente prendendo 10]`
+`[INFERRED — Lo scontro al torrione, senza corno e senza i due, non chiama la pattuglia?; base: scelta del DM del 25/12, che lega la pattuglia all'allarme; per l'SRD a 90 m il worg lo sentirebbe con 13 o più]`
+<!-- /apparato -->
+
+**Le due ondate** `[CANONE — DM 2026-12-25]`. Nel round in cui suona il primo
+corno, del sergente o del capo pattuglia, il DM mette un d10 sull'1 e lo avanza
+di uno a ogni round, dicendo il numero ad alta voce.
+
+| Dal corno | Chi arriva | Cosa fa |
+|---|---|---|
+| **round 6** | la **pattuglia**, se è viva (tre goblin sui worg, EL 9) | sale i tornanti e tappa l'imbocco: due worg affiancati, il capo dietro, i goblin che tirano. Vuole tenere lì gli eroi fino agli orchi. Caduti due goblin, l'ultimo fugge |
+| **round 10** | **cinquanta orchi**, dal lato est, quello del campo (EL 14) | corrono all'imbocco: dal round 11 attaccano. Si scappa: «Dopo l'allarme» |
+
+Se gli eroi hanno ucciso la pattuglia salendo, il round 6 è vuoto e i tornanti
+sono liberi: è lì che quella fatica li ripaga.
+
+<!-- apparato -->
+`[INFERRED — La pattuglia arriva al round 6?; base: 90 m fra pattuglia e scout (card del 2026-11-25); worg 15 m (A.2), 60 m di corsa solo in piano; in salita sulla ghiaia 15 m a round col doppio movimento (SRD, Difficult Terrain)]`
+`[INFERRED — Gli orchi partono dal bordo del campo, non dal centro?; base: orco in cotta di maglia (Bestiario, orco-regular-warrior4-cr3), 6 m, 24 m di corsa: in dieci round fa 240 m, e il campo è a 400 m dal torrione. Il decimo round è del DM]`
+EL 14: cinquanta GS 3 fanno 14,3 col conto di A.2.
+<!-- /apparato -->
+
+> **Read-aloud (Mercer lead) — il torrione, i due che corrono.** *Il sergente
+> guarda il sangue sulla ghiaia, poi i suoi, e grida due parole in goblin. Due
+> hobgoblin voltano le spalle e corrono verso i tornanti, con gli scudi che
+> sbattono sulla cotta di maglia. Il sergente, intanto, cerca con la mano il
+> corno d'osso che porta al collo. Che fate?*
+
+> **Read-aloud (Salvatore lead) — round 6, i worg all'imbocco (solo se la pattuglia è viva).** *Dai tornanti
+> viene un raspare di artigli sulla ghiaia, e il fiato grosso delle bestie in
+> salita. Poi spuntano i lupi, tre, la lingua di fuori, un goblin in sella a
+> ciascuno. I primi due si mettono di traverso fra la parete e il vuoto, e da lì
+> non si passa più. Dietro, all'orecchio dell'ultimo goblin, dondola una piuma
+> rossa. Che fate?*
+
+> **Read-aloud (Salvatore lead) — round 10, gli orchi sul crinale.** *Il rumore
+> arriva dalla roccia, prima ai piedi che alle orecchie: un battere sordo,
+> fitto, che non rallenta. Poi, dal fianco che guarda il campo, vengono su gli elmi, uno
+> accanto all'altro, e sotto gli elmi le zanne, e le lame ricurve tenute a due
+> mani. La prima fila è già sul crinale, e dietro continuano a salire. Che
+> fate?*
 
 **Il prigioniero.** Un hobgoblin, o il sergente, legato: Intimidire **CD 23**
 (Borin +17; scelta del modulo, ⚠️ non SRD: nell'SRD la prova è contrapposta
@@ -805,7 +868,7 @@ dorme mai». È la leva contro Gorthak (§7).
 | **Suona** | parla goblin e un comune duro; dà gli ordini in due parole |
 | **Sa** | da dove sale l'avanguardia e quando; che il Trifronte vuole il Cancello |
 | **Teme** | tornare dal generale senza aver visto niente |
-| **Combatte** | GS 6, CA 21, 50 pf. Sotto i 25 pf fugge e suona il corno. Nella versione più dura (§0-bis): GS 7, CA 23, 62 pf, fugge sotto i 31 (A.4-bis). È lo stesso sergente dell'avanguardia (Scena 8) |
+| **Combatte** | GS 6, CA 21, 50 pf. Sotto i 25 pf, o con quattro scout morti, suona il corno; sotto i 25 pf poi fugge. Nella versione più dura (§0-bis): GS 7, CA 23, 62 pf, fugge sotto i 31 (A.4-bis). È lo stesso sergente dell'avanguardia (Scena 8) |
 
 **Comparse**
 
@@ -911,13 +974,77 @@ scaveranno.
 | Come finisce 1A | Cosa costa |
 |---|---|
 | **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono | niente. Vale «Eliminazione silenziosa» (§7) |
-| **Visti ma via**: un goblin scappa sul worg, o il sergente suona il corno dopo che Dara ha contato | l'allarme arriva al campo in 3 round; niente «Eliminazione silenziosa»; nella Scena 8 i lupi arrivano con **fronte due dal round 1** |
-| **Scontro aperto**, nessuno fugge | nessun costo per l'assedio, ma dal torrione Dara ha 2 round invece di 5: una prova sola |
-| **Allarme, e niente vista**: il corno suona prima che Dara arrivi in cima | la riga «Ricognizione» di `ARC08-10` §5.1 è «fallito»: +50 rinforzi all'orda nel finale |
+| **Visti ma via**: un goblin scappa sul worg, uno scout o il sergente torna al campo, o un corno suona dopo che Dara ha contato | l'allarme arriva al campo: subito, se è un corno; in 7 round dal crinale, se è un goblin al galoppo (400 m a 60). Niente «Eliminazione silenziosa»; nella Scena 8 i lupi arrivano con **fronte due dal round 1** |
+| **Scontro aperto**, nessuno fugge e nessun corno suona | nessun costo per l'assedio, ma dal torrione Dara ha 2 round invece di 5: una prova sola |
+| **Allarme, e niente vista**: un corno suona prima che Dara arrivi in cima | la riga «Ricognizione» di `ARC08-10` §5.1 è «fallito»: +50 rinforzi all'orda nel finale |
 
-**Dopo l'allarme.** Chi resta sul crinale dopo il corno se la vede con il
-campo: in 10 round arrivano cinquanta orchi (MAPPA 1A-2). Non si combattono,
-si scappa: il canyon è stretto, e chi corre per primo arriva alle mura.
+**Dopo l'allarme.** I dieci round si contano dal **corno**, quello del
+sergente o quello del capo della pattuglia, anche se ha suonato lungo il
+sentiero. Se il corno non suona e al campo arriva un goblin, uno scout o il sergente, si
+contano da quando arriva. Gli orchi compaiono sul crinale dal lato est e
+corrono all'imbocco dei tornanti. Non si combattono: si scende.
+
+**Quando si parte.** Chi è sui tornanti alla fine del round 10 ha un round di
+vantaggio, e gli orchi vanno al suo stesso passo: è salvo senza tirare.
+
+| Da dove | Ci mette | Parte al più tardi al round |
+|---|---|---|
+| il fuoco degli scout | 1 round | **10** |
+| il piede del torrione | 2 round; 3 Borin e Harbek, in armatura pesante | **9**; **8** Borin e Harbek |
+| la cima del torrione (Dara) | 3 per scendere di fretta (Scalare CD 12 con −5), più 2 | **6** |
+
+**Chi è ancora sul crinale** quando arrivano. In campo aperto lo circondano in
+otto, e otto orchi tolgono a Nala o a Dara circa 50 pf a round, a Borin 20,
+a Yrsa 5. Lì vincere è quasi impossibile; sganciarsi si può, in tre passi:
+
+1. **Arrivare all'imbocco.** Con la *ritirata* (SRD, 12 m, round intero) il
+   primo quadretto non provoca. Dall'imbocco in giù gli orchi stanno in fila:
+   gliene arrivano addosso **due** per volta, e non corrono né caricano.
+2. **Una prova per tutta la discesa.** Ognuno tira **Destrezza contrapposta**
+   agli orchi (+1), a pari vince l'eroe `[SRD: Evasion and Pursuit]`. Borin,
+   Harbek e Yrsa hanno +1, Ragnhild +2, Dara e Nala +4. Dara e Yrsa, se non
+   aspettano nessuno, non tirano: sulla ghiaia fanno 12 m e 9 m, gli orchi 6. Chi
+   vince è via. Chi perde è preso: due orchi lo attaccano (+9, 2d4+6), e al
+   round dopo combatte o ritira la prova.
+3. **Chi resta indietro lo decide il tavolo.** Un eroe che si ferma sulla cengia
+   tiene gli orchi, e finché sta in piedi chi è più in basso passa senza tirare.
+
+**Scendere di corsa.** Chi vuole, al posto della Destrezza tira **Equilibrio CD
+10** (Borin, Harbek e Yrsa −5, Ragnhild +2, Nala +6). Se riesce è via. Se
+fallisce di poco è preso. Se fallisce **di 5 o più** cade dal lato del dirupo:
+**3d6**, atterra prono sul tornante di sotto, e la prova la rifà da lì. Il
+dirupo vale per tutti: con una spinta (SRD, *Bull Rush*) ci finisce anche un
+orco, e i nani hanno +4 a resistere.
+
+**Le strade che i giocatori possono trovare.** Il DM non le suggerisce; se
+qualcuno ci pensa, funzionano.
+
+- *Velocità* di Nala: 12 m a round anche sulla ghiaia, per otto round.
+  Nessuno è preso.
+- *Muro di pietra* di Harbek o di Ragnhild, fra la parete e il vuoto: chiude la
+  cengia dietro all'ultimo, e l'inseguimento finisce lì.
+- *Porta dimensionale* o *teletrasporto* di Ragnhild: lei e gli altri tre, se si
+  toccano, sono via in un'azione.
+- La cima del torrione non salva: ci si sta in due, e gli orchi ci salgono.
+
+**Dove si fermano.** Gli orchi inseguono fino in fondo ai tornanti; lì il corno
+del campo li richiama, e tornano indietro. Chi resta a terra lassù è perduto: vale «Un
+pregen muore» (§8). Se era il solo ad aver contato, il numero si perde con
+lui, e la ricognizione è «allarme, e niente vista».
+
+**Con tre eroi** gli orchi e i round restano questi: cambiano solo gli scout,
+che sono sei.
+
+<!-- apparato -->
+Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. Dara ignora il terreno difficile in montagna (Andatura Montana, `ARC08-01`), Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
+Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala Des +4, più 2 di sinergia da Acrobazia (5 gradi).
+Orco: Des 13, For 18; velocità 6 m (SRD: umanoide medio da 9 m, 6 m in armatura media).
+`[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo sulla ghiaia, 6 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio]`
+`[INFERRED — Equilibrio CD 10 per scendere di corsa, e caduta a −5?; base: SRD, Stairs: correre giù per scale ripide, CD 10, e fallire di 5 fa cadere]`
+`[INFERRED — La caduta è di 10 m e finisce sul tornante di sotto?; base: 1d6 ogni 3 m (SRD); l'altezza la decide la mappa dei tornanti, in lavorazione]`
+`[INFERRED — La cengia è larga due quadretti, e quindi ci stanno due orchi?; base: il box del sentiero, «larga quanto due nani»; il DM il 25/12 ha detto al massimo 3-4,5 m: se la mappa la fa di 4,5, gli orchi sono tre]`
+`[INFERRED — Gli orchi smettono di inseguire in fondo ai tornanti, richiamati dal campo?; base: il campo è a qualche miglio dalle mura (MAPPA L1), quindi il tiro delle mura non arriva fin lì]`
+<!-- /apparato -->
 
 **Sviluppi.** Al tramonto il Re vuole un numero. Si torna per il canyon:
 la pattuglia, se è viva e non li ha visti, è ancora lì, e il gruppo tira di
@@ -1791,7 +1918,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 | Se i pregen… | Risposta |
 |---|---|
 | **vogliono scendere al campo** dell'orda, di notte, a sabotare | il campo è a 400 m dal torrione, e ha novecento paia d'occhi. Il DM lo dice prima che scendano: è difficile, e se va male costa la ricognizione. Chi scende tira Nascondersi e Muoversi Silenziosamente contro l'Osservare e l'Ascoltare delle sentinelle del campo; basta che uno fallisca. Le sentinelle sono hobgoblin regolari come gli scout (A.3): Osservare +2 e Ascoltare +3, che prendendo 10 fanno CD 12 e CD 13. Se il DM le vuole combattenti di 4° con Allerta e i gradi massimi, sono +4 e CD 14, e lo dichiara prima che scendano. L'*invisibilità* dà il suo +20 a Nascondersi in movimento<!-- apparato --> `[INFERRED — Le sentinelle del campo sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`<!-- /apparato -->. <!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico --> Se riescono tutti, tornano non visti con una cosa in più: il box del gradino 30, la palude e il drago, che non dà leve, e la ricognizione resta com'era. Se uno fallisce, il campo dà l'allarme: la ricognizione diventa «visti ma via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del ritorno. Il gradino di Dara resta quello che ha tirato |
-| **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è il sergente, che fugge sotto i 25 pf (31 nella versione più dura) col corno. Se lo fermano prima che suoni, «scontro aperto»; se suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
+| **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è l'allarme: col sergente sotto i 25 pf (31 nella versione più dura) o quattro scout morti, lui suona il corno e due corrono ai tornanti (Scena 4, Fase 2). Se li fermano tutti e tre, «scontro aperto»; se un corno suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
 | **vogliono interrogare il sergente fuggito** | il sergente non si insegue oltre il pendio: le file degli hobgoblin si chiudono dietro di lui |

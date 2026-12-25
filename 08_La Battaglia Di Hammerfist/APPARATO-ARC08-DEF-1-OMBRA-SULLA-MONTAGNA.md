@@ -32,8 +32,12 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Forza | 10 |
 | SCENA 4 | Scalare | 12 |
 | SCENA 4 | Entro 9 m dal fuoco, Ascoltare | 15 |
+| SCENA 4 | +6 (+8) contro | 16 |
 | SCENA 4 | Intimidire | 23 |
 | SCENA 4 | descrive le tonache, tira Conoscenze (religione) | 23 |
+| SCENA 4 | al posto della Destrezza tira Equilibrio | 10 |
+| SCENA 4 | Equilibrio | 10 |
+| SCENA 4 | correre giù per scale ripide | 10 |
 | SCENA 5 | Diplomazia | 18 |
 | SCENA 5 | con Diplomazia | 18 |
 | SCENA 6 | prova | 10 |
@@ -74,6 +78,9 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il sentiero | Salvatore lead | 6 |
 | SCENA 4 | il sentiero, la pattuglia | Mercer lead | 5 |
 | SCENA 4 | il torrione | LotR lead | 6 |
+| SCENA 4 | il torrione, i due che corrono | Mercer lead | 5 |
+| SCENA 4 | round 6, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
+| SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
 | SCENA 4 | il campo, il primo sguardo | LotR lead | 5 |
 | SCENA 4 | il campo, il conto | Salvatore lead | 5 |
 | SCENA 4 | il campo, i comandi | Game of Thrones lead | 6 |

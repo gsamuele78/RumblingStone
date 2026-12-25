@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Simulatore: scontro al torrione (Scena 4, Fase 2 «Dopo l'allarme») e fuga dagli orchi.
+
+Regole come da ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md, Scena 4 Fase 2 (righe ~740-1045):
+- soglia di LOST: sergente sotto 25 pf, oppure 4 scout morti (fine round);
+- dal round successivo: il sergente suona il corno (se non e' silenziato) e,
+  sotto 25 pf, fugge; due guardie corrono ai tornanti (24 m a round, 6 sulla
+  ghiaia) e gridano al 3° round dopo la soglia: il grido e' il corno della pattuglia;
+- dal corno (round H): pattuglia (3 goblin su worg) al round H+6, se viva;
+  cinquanta orchi al crinale al round H+10 (il d10 sul tavolo, fisso);
+- orchi: 6 m a round, 24 in piano (corsa), 6 sulla ghiaia; danno 2d4+6;
+- primo colpo dei PG: i dormienti si svegliano tutti;
+- Equilibrio (scheda): Nala +6, Borin/Harbek −5 (Des +1, armatura −6, verificata
+  su Thorin Runaforte, la scheda con Des +1 e armatura −6), Yrsa −5 (NON verificata:
+  non c'e' la sua scheda in ABILITA-PREGEN.md), Dara +4 (Des +4, nessuna penalita');
+- «Quando si parte» (round dal corno, al piu' tardi): Dara 6 (cima), Borin e
+  Harbek 8 (piede, armatura pesante), Yrsa 9 (piede), Nala 10 (fuoco);
+  se la torre e' sgombra prima, si parte subito; se la pattuglia e' viva e
+  arrivata, sbarra l'imbocco e nessuno parte (CANONE del master: la pattuglia tappa
+  l'imbocco);
+- ritirata: una prova di Destrezza contrapposta a quella dell'orco (+1), a pari
+  vince l'eroe (Dex: Borin, Harbek, Yrsa +1; Dara, Nala +4); chi perde e' preso,
+  due orchi (2d4+6) a round; ritenta la prova ogni round, se riesce e' via;
+- ghiaia: i «bravi» passano senza prova (passo sicuro); i «male» scendono di
+  corsa e tirano Equilibrio CD 10 a ogni tratto di ghiaia: fallire di 5 o piu' =
+  caduta, 3d6, e si atterra sul tornante di sotto (la prova si rifa' da li');
+- chi e' ancora sulla torre quando arrivano gli orchi: circondato, perde per
+  round 50 (Nala, Dara), 20 (Borin, Harbek: INFERRED, il master non lo dice), 5 (Yrsa).
+
+Seme fisso (20261225).
+
+Assunzioni INFERRED da dichiarare al DM:
+- l'imbocco e' il punto 0 del sentiero di 150 m; i tornanti alternano 10 m di
+  pietra e 10 m di ghiaia a partire da quelli piani;
+- il sergente attacca con le sue due spade come da scheda (GS 6, CA 21, 50 pf);
+- Nala spende l'azione in Silenzio sul sergente: Volonta' d20+6 contro CD 16,
+  Silenzio riuscito se il sergente fallisce (il TS del master).
+"""
+import argparse
+import random
+
+SEME = 20261225
+PAT_ARRIVA = 6          # round dal corno: la pattuglia arriva (d10 sul tavolo)
+ORC_ARRIVA = 10         # round dal corno: gli orchi sul crinale
+CORRIDORI_GRIDO = 3     # round dopo la soglia: il grido dei corridori
+SOGLIA_SERG = 25        # pf del sergente: sotto, suona (se puo') e fugge
+LOST_SCOUT = 4          # scout morti per la soglia
+ORC_PIANO, ORC_GHIAIA = 24.0, 6.0
+ORC_ATK, ORC_MOD = 9, 6  # +9 con falcione, 2d4+6
+ORC_DEX = 1             # Destrezza contrapposta degli orchi
+SENT = 150.0            # lunghezza del sentiero, m
+CIRCONDATI = {"Nala": 50, "Dara": 50, "Borin": 20, "Harbek": 20, "Yrsa": 5}
+
+
+def dadi(rng, n, s):
+    return sum(rng.randint(1, s) for _ in range(n))
+
+
+def attacco(rng, bonus, ca, dado, mod, crit_min, mult):
+    """Un attacco SRD: 1 naturale manca, 20 colpisce; critico confermato con un secondo tiro."""
+    nat = rng.randint(1, 20)
+    if nat == 1:
+        return 0
+    if not (nat == 20 or nat + bonus >= ca):
+        return 0
+    n, s = dado
+    danno = dadi(rng, n, s) + mod
+    if nat >= crit_min and rng.randint(1, 20) + bonus >= ca:
+        danno *= mult
+    return danno
+
+
+def equilibrio(rng, eq):
+    """Equilibrio CD 10 su un tratto di ghiaia: 'ok', 'inciampo' (fallisce di 1-4) o 'caduta' (di 5+)."""
+    tiro = rng.randint(1, 20) + eq
+    if tiro <= 5:
+        return "caduta"
+    if tiro < 10:
+        return "inciampo"
+    return "ok"
+
+
+def _p(nome, pf, ca, ini, spd, equil, atks, pg=False, **extra):
+    d = dict(nome=nome, pf=pf, ca=ca, ini=ini, spd=spd, equil=equil, atks=atks, pg=pg,
+             vivo=True, fuori=False, morto=False, fuggito=False, dorme=False,
+             svegliato=False, sergente=False, corre=False, attivo=False, silenziato=False,
+             dex=0, ghiaia=spd, mult=4, parte=None, circ=0)
+    d.update(extra)
+    return d
+
+
+def gruppo_base():
+    """Nala, Harbek, Dara, Yrsa: i quattro giocatori (ipotesi di lavoro, da confermare)."""
+    return [
+        _p("Nala", 90, 20, 4, 6, 6, [(14, (1, 6), 3, 15, 2), (9, (1, 6), 3, 15, 2)],
+           pg=True, dex=4, ghiaia=6, mult=4, parte=10, silenzio=True),
+        _p("Harbek", 114, 22, 1, 6, -5, [(13, (1, 8), 5, 20, 2), (8, (1, 8), 5, 20, 2)],
+           pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20),
+        _p("Dara", 102, 20, 4, 6, 4, [(20, (1, 8), 6, 20, 3), (15, (1, 8), 6, 20, 3), (10, (1, 8), 6, 20, 3)],
+           pg=True, dex=4, ghiaia=12, mult=4, parte=6, circ=50),
+        _p("Yrsa", 114, 32, 1, 9, -5, [(19, (1, 10), 18, 20, 3), (14, (1, 10), 18, 20, 3), (9, (1, 10), 18, 20, 3)],
+           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5),
+    ]
+
+
+def gruppo_con_borin():
+    """Come sopra, ma Borin al posto di Harbek (la versione con il nano di DM)."""
+    g = gruppo_base()
+    g[1] = _p("Borin", 142, 26, 0, 6, -5, [(21, (1, 8), 9, 20, 3), (16, (1, 8), 9, 20, 3), (11, (1, 8), 9, 20, 3)],
+              pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20)
+    return g
+
+
+def scout(vedetta=False):
+    """Sergente (A.4) e nove hobgoblin: due di guardia, sette dormienti.
+    Con vedetta=True l'ultimo dormiente e' la vedetta in cima (variante C): gia' fra gli scout."""
+    lst = [_p("Sergente", 50, 21, 4, 6, 0, [(11, (1, 8), 6, 19, 2), (6, (1, 8), 6, 19, 2)], sergente=True, svegliato=True)]
+    for i in range(9):
+        guardia = i < 2
+        ved = vedetta and i == 8
+        lst.append(_p(f"Hob{i+1}", 23, 19, 1, 6, 0, [(6, (1, 8), 1, 19, 2)],
+                      svegliato=guardia or ved, dorme=not (guardia or ved), vedetta=ved))
+    return lst
+
+
+def pattuglia():
+    """Tre goblin su tre worg. Goblin: scimitarra +7 (1d4, 18-20). Worg: morso +9 (1d8+4)."""
+    lst = []
+    for i in range(3):
+        lst.append(_p(f"Goblin{i+1}", 42, 19, 4, 15, 0, [(7, (1, 4), 0, 18, 2)], svegliato=True))
+        lst.append(_p(f"Worg{i+1}", 51, 14, 2, 15, 0, [(9, (1, 8), 4, 20, 2)], svegliato=True))
+    return lst
+
+
+def _ghiaia(x):
+    return int(x // 10) % 2 == 1
+
+
+def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=ORC_PIANO, max_r=120, variante="A"):
+    """variante: A = il corno del sergente solo dopo la soglia (default, come il master);
+    B = il sergente suona al suo primo turno ingaggiato (fermabile solo uccidendolo prima o con silenzio);
+    C = come A, piu' la vedetta in cima (un dormiente, Hob9) che suona al round 1 ed e' fuori dalla mischia."""
+    """Una partita: torre, corno, pattuglia, partenze, fuga. Restituisce l'esito e i round."""
+    P = {p["nome"]: p for p in party}
+    sc = scout(vedetta=(variante == "C"))
+    pat = pattuglia() if patrol_viva else []
+    H = None                 # round del corno (allarme)
+    lost = None
+    corre_da = None
+    grido = None
+    allarme = None           # round del primo colpo dei PG
+    silenzio_usato = False
+    patrol_attiva_r = None
+    orc_r = None
+    morti_scout = 0
+    fuga = {}                # nome -> metri percorsi dall'imbocco
+    partenze = {}            # nome -> round di partenza
+    held = {}                # nome -> metri, chi tiene la presa sul sentiero
+    escaped, cadute = set(), set()
+    contatto = False
+    orc_x = None
+    orc_n, orc_hp = 50, 30
+    r = 0
+    while r < max_r:
+        r += 1
+        # 1) Il grido dei corridori: se il corno non e' suonato, la pattuglia lo sente
+        if corre_da is not None and grido is None and r == corre_da + CORRIDORI_GRIDO:
+            if any(y["vivo"] and y["corre"] for y in sc):
+                grido = r
+                if H is None and pat:
+                    H = r
+        # 2) Pattuglia e orchi, dal corno
+        if H is not None and pat and patrol_attiva_r is None and r == H + PAT_ARRIVA:
+            patrol_attiva_r = r
+            for p in pat:
+                p["attivo"] = True
+        if H is not None and orc_x is None and r == H + ORC_ARRIVA:
+            orc_x = 0.0
+            orc_r = r
+        pat_attiva = [p for p in pat if p["vivo"] and p["attivo"]]
+        attivi_torre = [y for y in sc if y["vivo"] and not y["fuggito"] and (y["sergente"] or y["svegliato"])]
+        attivi_torre += pat_attiva
+        torre = [p for p in party if p["vivo"] and not p["fuori"] and p["nome"] not in fuga]
+        torre_sgombra = not attivi_torre
+        # 3) Partenze: la tabella «Quando si parte», o subito se la torre e' sgombra
+        if H is not None and not pat_attiva:
+            for p in torre:
+                if r - H >= p["parte"] or torre_sgombra:
+                    fuga[p["nome"]] = 0.0
+                    partenze[p["nome"]] = r
+        torre = [p for p in torre if p["nome"] not in fuga]
+        # 4) Chi e' ancora sulla torre quando arrivano gli orchi
+        if orc_x is not None:
+            for p in torre:
+                contatto = True
+                p["pf"] -= CIRCONDATI.get(p["nome"], 20)
+                if p["pf"] <= -10:
+                    p["vivo"], p["morto"] = False, True
+                elif p["pf"] <= 0:
+                    p["fuori"] = True
+        # 5) Turni in iniziativa
+        ordine = torre + attivi_torre
+        ordine.sort(key=lambda x: -(rng.randint(1, 20) + x["ini"]))
+        for x in ordine:
+            if not x["vivo"] or x["fuggito"] or x["fuori"]:
+                continue
+            if x["pg"]:
+                if x["nome"] in fuga:
+                    continue
+                if x["nome"] == "Nala" and strategia == "bene" and silenzio and not silenzio_usato and H is None:
+                    s = next((y for y in sc if y["sergente"] and y["vivo"] and not y["fuggito"]), None)
+                    if s is not None:
+                        silenzio_usato = True
+                        if rng.randint(1, 20) + 6 < 16:   # Volonta' del sergente contro CD 16
+                            s["silenziato"] = True
+                        continue
+                if strategia == "bene":
+                    cand = [y for y in sc if y["vivo"] and not y["fuggito"] and (y["sergente"] or y["svegliato"])]
+                    cand += pat_attiva
+                    cand.sort(key=lambda y: (0 if y["sergente"] else 1 if y["corre"] else 2, y["pf"]))
+                else:
+                    cand = [y for y in sc if y["vivo"] and not y["fuggito"]] + pat_attiva
+                    cand = [rng.choice(cand)] if cand else []
+                if not cand:
+                    continue
+                t = cand[0]
+                if allarme is None:          # il primo colpo sveglia i dormienti
+                    allarme = r
+                    for y in sc:
+                        if y["dorme"]:
+                            y["dorme"] = False
+                            y["svegliato"] = True
+                dan = sum(attacco(rng, b, t["ca"], dado, mod, cm, mu) for (b, dado, mod, cm, mu) in x["atks"])
+                t["pf"] -= dan
+                if t["pf"] <= 0:
+                    t["vivo"] = False
+                    if t in sc and not t["sergente"]:
+                        morti_scout += 1
+            else:
+                if x.get("vedetta") and r == 1:
+                    if H is None:
+                        H = r             # la vedetta suona al primo round
+                    continue
+                if x["sergente"]:
+                    if (lost is not None or variante == "B") and H is None and not x["silenziato"]:
+                        H = r                 # il corno: l'allarme
+                    if x["pf"] < SOGLIA_SERG:
+                        x["fuggito"] = True   # sotto la soglia fugge verso il campo
+                        continue
+                if x["corre"] or not x["svegliato"]:
+                    continue                  # i corridori corrono, i dormienti dormono
+                vivi = [p for p in torre if p["vivo"] and not p["fuori"] and p["nome"] not in fuga]
+                if not vivi:
+                    continue
+                t = rng.choice(vivi)
+                dan = sum(attacco(rng, b, t["ca"], dado, mod, cm, mu) for (b, dado, mod, cm, mu) in x["atks"])
+                t["pf"] -= dan
+                if t["pf"] <= -10:
+                    t["vivo"], t["morto"] = False, True
+                elif t["pf"] <= 0:
+                    t["fuori"] = True
+        # 6) Fine round: la soglia di LOST, i corridori
+        if lost is None and (morti_scout >= LOST_SCOUT or any(y["sergente"] and y["pf"] < SOGLIA_SERG for y in sc)):
+            lost = r
+            guardie = [y for y in sc if y["vivo"] and not y["sergente"] and y["svegliato"] and not y["fuggito"]]
+            for y in guardie[:2]:
+                y["corre"] = True
+            corre_da = r
+        # 7) La fuga: gli orchi avanzano se nessuno tiene la presa
+        if orc_x is not None and orc_n > 0 and not held:
+            orc_x += ORC_GHIAIA if _ghiaia(orc_x) else orc_corsa
+        act = [n for n in fuga if n not in escaped and P[n]["vivo"] and not P[n]["fuori"]]
+        # contatto: solo il piu' indietro; a pari vince l'eroe
+        while orc_x is not None and orc_n > 0 and act:
+            rear = min(act, key=lambda n: fuga[n])
+            if orc_x < fuga[rear]:
+                break
+            contatto = True
+            vince = rng.randint(1, 20) + P[rear]["dex"] >= rng.randint(1, 20) + ORC_DEX
+            if rear in held:
+                if vince:
+                    held.pop(rear)
+                    escaped.add(rear)
+                    act.remove(rear)
+                    continue
+                break
+            if vince:
+                escaped.add(rear)
+                act.remove(rear)
+                continue
+            held[rear] = fuga[rear]
+            break
+        # chi tiene la presa: due orchi lo attaccano, lui colpisce gli orchi
+        for n in list(held):
+            p = P[n]
+            for _ in range(2):
+                if orc_n <= 0:
+                    break
+                p["pf"] -= attacco(rng, ORC_ATK, p["ca"], (2, 4), ORC_MOD, 18, 2)
+            if p["pf"] <= -10:
+                p["vivo"], p["morto"] = False, True
+                held.pop(n)
+            elif p["pf"] <= 0:
+                p["fuori"] = True
+                held.pop(n)
+            else:
+                orc_hp -= sum(attacco(rng, b, 16, dado, mod, cm, mu) for (b, dado, mod, cm, mu) in p["atks"])
+                if orc_hp <= 0:
+                    orc_n -= 1
+                    orc_hp = 30
+        # movimento di chi e' in fuga e non e' preso
+        for n in list(fuga):
+            p = P[n]
+            if n in escaped or n in held or not p["vivo"] or p["fuori"]:
+                continue
+            x = fuga[n]
+            if _ghiaia(x):
+                v = p["ghiaia"]
+                if strategia == "male":
+                    esito_eq = equilibrio(rng, p["equil"])
+                    if esito_eq == "caduta":
+                        cadute.add(n)
+                        p["pf"] -= dadi(rng, 3, 6)
+                        if p["pf"] <= -10:
+                            p["vivo"], p["morto"] = False, True
+                        elif p["pf"] <= 0:
+                            p["fuori"] = True
+                        fuga[n] = x + 10
+                        continue
+                    if esito_eq == "inciampo":
+                        v = 0
+            else:
+                v = p["spd"] * p["mult"]
+            fuga[n] = x + v
+            if fuga[n] >= SENT:
+                escaped.add(n)
+        # 8) Fine partita
+        vivi_torre = [p for p in party if p["vivo"] and not p["fuori"] and p["nome"] not in fuga]
+        fuga_aperta = [n for n in fuga if n not in escaped and P[n]["vivo"] and not P[n]["fuori"]]
+        if H is None and torre_sgombra:
+            break
+        if not vivi_torre and not fuga_aperta:
+            break
+    morti = sorted(n for n, p in P.items() if p["morto"])
+    nemici_vivi = any(y["vivo"] and not y["fuggito"] for y in sc) or any(p["vivo"] for p in pat)
+    if H is None:
+        if not any(p["vivo"] for p in party):
+            esito = "tutti persi"
+        elif nemici_vivi:
+            esito = "vittoria silenziosa (dormienti vivi)"
+        elif morti:
+            esito = "vittoria con morti"
+        else:
+            esito = "vittoria e partenza pulita"
+    elif not escaped:
+        esito = "tutti persi"
+    elif morti:
+        esito = "morti"
+    elif cadute or any(p["fuori"] for p in party):
+        esito = "fuga con caduti"
+    elif contatto:
+        esito = "fuga riuscita"
+    else:
+        esito = "vittoria e partenza pulita"
+    return dict(esito=esito, corno=H, lost=lost, pattuglia_r=patrol_attiva_r, orchi_r=orc_r,
+                allarme=allarme, partenze=partenze, escaped=sorted(escaped), cadute=sorted(cadute),
+                morti=morti, grido=grido)
+
+
+def scenario(seed, strategia, gruppo_fn, patrol_viva=True, silenzio=True, n=2000, orc_corsa=ORC_PIANO, variante="A"):
+    """Esegue n partite con il seme; accumula gli esiti."""
+    rng = random.Random(seed)
+    conta = {}
+    for _ in range(n):
+        res = partita(rng, strategia, gruppo_fn(), patrol_viva=patrol_viva, silenzio=silenzio, orc_corsa=orc_corsa, variante=variante)
+        conta[res["esito"]] = conta.get(res["esito"], 0) + 1
+    return conta
+
+
+def tabella(seed=SEME, n=2000, orc_corsa=ORC_PIANO, variante="A"):
+    righe = []
+    for nome, fn in [("base (Nala, Harbek, Dara, Yrsa)", gruppo_base), ("con Borin al posto di Harbek", gruppo_con_borin)]:
+        for strat in ["bene", "male"]:
+            for pat in [True, False]:
+                c = scenario(seed, strat, fn, patrol_viva=pat, silenzio=True, n=n, orc_corsa=orc_corsa, variante=variante)
+                righe.append((nome, strat, "viva" if pat else "uccisa", c))
+    return righe
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=2000)
+    ap.add_argument("--orc-corsa", type=float, default=ORC_PIANO)
+    ap.add_argument("--variante", choices=["A", "B", "C"], default="A")
+    a = ap.parse_args()
+    print(f"variante {a.variante}")
+    for nome, strat, pat, c in tabella(n=a.n, orc_corsa=a.orc_corsa, variante=a.variante):
+        tot = sum(c.values())
+        print(f"{nome} | {strat} | pattuglia {pat} | " + "; ".join(f"{k} {100*v/tot:.1f}%" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
