@@ -1139,6 +1139,8 @@ def parse_annotations(raw_lines: list[str]) -> dict:
                     {"a": ends[0], "b": ends[-1], "testo": parts[1] if len(parts) > 1 else ""})
         elif kind == "fuori-scala":
             ann["fuori_scala"] = True
+        elif kind == "stampa-pulita":      # opzione di stampa: scritte che si evitano, indicazioni su due colonne
+            ann["stampa_pulita"] = True
         elif kind == "fazioni":            # oro i nostri; il nemico nominato resta nero e rosso
             ann["fazioni"] = True
         elif kind == "nomi-interi":        # il segnalino dell'eroe porta il nome, non la sigla
@@ -6558,7 +6560,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
     if ann["fazioni"] and nostre:
         extra.append(("nostri", "Oro: i nostri"))
         if any(rows[rn][c] == "⚫" for c, rn in sigle):
-            extra.append(("capo-nemico", "Nero e rosso: il nemico che ha un nome (SE, il sergente)"))
+            se = not ann.get("stampa_pulita") or "SE" in sigle.values()
+            extra.append(("capo-nemico", "Nero e rosso: il nemico che ha un nome" + (" (SE, il sergente)" if se else "")))
     voci_cammino = [*voci_cammino, *extra]
     in_legenda -= {e for e in in_legenda if ann["nomi"].get(e.replace("\ufe0f", "")) == "-"}     # «@nome 🔵 ; -»: senza voce
     two_cols = width >= 940 and len(in_legenda) > 10
@@ -6597,10 +6600,16 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         n_corti = len(corti)
         two_cols = n_corti > 1
         legend_rows = math.ceil(n_corti / 2) if two_cols else n_corti
-        alto_v = 0
+        # «@stampa-pulita»: le indicazioni su due colonne anche in stampa
+        due_ind = bool(ann.get("stampa_pulita")) and ann_items > 4
+        ind_w = (leg_destra - leg_ox) / (2 if due_ind else 1)
+        alte = []
         for i, t in enumerate(_testi_indicazioni(ann)):
-            righe_ind[i] = _a_capo(t, (leg_destra - leg_ox - 24) / 5.5)
-            alto_v += 15 + 13 * (len(righe_ind[i]) - 1)
+            righe_ind[i] = _a_capo(t, (ind_w - (36 if due_ind else 24)) / 5.5)
+            alte.append(15 + 13 * (len(righe_ind[i]) - 1))
+        taglio_ind = next((i + 1 for i in range(len(alte)) if 2 * sum(alte[:i + 1]) >= sum(alte)),
+                          len(alte)) if due_ind else len(alte)
+        alto_v = max(sum(alte[:taglio_ind]), sum(alte[taglio_ind:]))
         ann_y = 30
         ly = (ann_y + 17 + alto_v + 14) if ann_items else 30
         righe_v = legend_rows + len(in_legenda) - n_corti + len(voci_cammino)
@@ -7204,6 +7213,11 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         for g in gruppi:
             corpo_g = CORPO_STAMPA_PT * u if stampa else 12.0
             margini = _margini_gruppo(g, torri, scalette)
+            if stampa and ann.get("stampa_pulita"):
+                # solo il contorno: i nomi si accavallano, li dà il richiamo numerato
+                contorno = _parti_gruppo(g, ox, oy, occupate, len(row_nums), corpo_g, margini)[0]
+                out.append(f'<g class="gruppo">{contorno}</g>')
+                continue
             if stampa:
                 out.append(_disegno_gruppo(g, ox, oy, occupate, len(row_nums), corpo_g, margini))
                 continue
