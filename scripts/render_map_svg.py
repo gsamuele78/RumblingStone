@@ -1055,7 +1055,7 @@ LATO_TAGLIA = {"grande": 2, "enorme": 3, "mastodontica": 4, "colossale": 6}
 
 
 def parse_annotations(raw_lines: list[str]) -> dict:
-    ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [], "senza_conto": [], "composizioni": [],
+    ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "frecce": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [], "senza_conto": [], "composizioni": [],
            "livelli": [], "sezione": [], "punta": [], "impronte": [], "partenze": [],
            "fosse": [], "tronchi": [], "legati": [], "fuori_scala": False, "fazioni": False, "nomi_interi": False,
            "scritte": [],
@@ -1269,6 +1269,13 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             if punti and targa and re.fullmatch(r"#[0-9a-fA-F]{6}", parts[2]):
                 ann["tratti"].append({"etichetta": parts[0], "punti": punti, "colore": parts[2],
                                       "targa": tuple(map(float, targa[0])), "text": "; ".join(parts[4:])})
+        elif kind == "freccia" and len(parts) >= 3:
+            # «@freccia testo ; col,riga col,riga ; #colore»: la direzione di un soffio, tratteggiata,
+            # di un colore suo: non si confonde con una linea di volo
+            punto = re.compile(r"(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)")
+            punti = [(float(c), float(r)) for c, r in punto.findall(parts[1])]
+            if len(punti) == 2 and re.fullmatch(r"#[0-9a-fA-F]{6}", parts[2]):
+                ann["frecce"].append({"punti": punti, "colore": parts[2]})
         elif kind == "soffio" and len(parts) >= 2:
             # «@soffio T23-U23 ; P14-R14 ; …»: la bocca (in mezzo alle due caselle) e i quadretti presi,
             # quando il cono è inclinato e la sagoma in pianta non è il quarto di cerchio
@@ -3088,6 +3095,22 @@ def _tratti_di_rotta(ann: dict, ox: float, oy: float, row_min: int, corpo: float
                       f'<text x="{_n(x)}" y="{_n(y + corpo * 0.354)}" font-size="{_n(corpo)}" font-weight="bold" '
                       f'text-anchor="middle" fill="#1a140a">{_esc(t["etichetta"])}</text></g>')
     return ['<g class="rotta">' + "".join(linee) + "</g>", *targhe] if linee else []
+
+
+def _frecce_soffio(ann: dict, ox: float, oy: float, row_min: int) -> list[str]:
+    """«@freccia»: la direzione di un soffio, tratteggiata e del suo colore, con la punta."""
+    out = []
+    for f in ann.get("frecce", []):
+        (x0, y0), (x1, y1) = [(ox + (p[0] - 0.5) * CELL, oy + (p[1] - row_min + 0.5) * CELL) for p in f["punti"]]
+        a = math.atan2(y1 - y0, x1 - x0)
+        ali = [(x1 - 14 * math.cos(a + q), y1 - 14 * math.sin(a + q)) for q in (-0.42, 0.42)]
+        d = f"M{_n(x0)} {_n(y0)}L{_n(x1)} {_n(y1)}"
+        out.append(f'<g class="freccia-soffio"><path d="{d}" fill="none" stroke="{PAPER}" stroke-width="6.5" '
+                   f'stroke-linecap="round"/><path d="{d}" fill="none" stroke="{f["colore"]}" stroke-width="3.2" '
+                   f'stroke-dasharray="9 5"/><polygon points="{_n(x1)},{_n(y1)} '
+                   + " ".join(f"{_n(x)},{_n(y)}" for x, y in ali)
+                   + f'" fill="{f["colore"]}" stroke="{PAPER}" stroke-width="1.2"/></g>')
+    return out
 
 
 def _disegno_alleato_grande(x: float, y: float, lato: int, sigla: str) -> str:
@@ -6927,6 +6950,10 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         nominate = {(c, rn - row_nums[0]) for c, rn in sigle}
         nominate |= {q for coord, lato in capi.items() for q in _ingombro((coord[0], coord[1] - row_nums[0]), lato)}
         out.extend(_schiere_svg(rows, ann, ox, oy, nominate))
+        # «@stampa-pulita»: la linea di rotta sta sotto i pezzi, così non copre una sigla
+        rotta_sotto = bool(stampa and ann.get("stampa_pulita") and ann["tratti"])
+        if rotta_sotto:
+            out.extend(_tratti_di_rotta(ann, ox, oy, row_nums[0], CORPO_STAMPA_PT * u)[:1])
         celle_torretta = set().union(set(), *(_area_zona(z, row_nums[0]) for z in ann["torrette"]))
         in_torretta: list = []
         ingrandite = ann.get("ingrandite", {}) if stampa and ann.get("stampa_pulita") else {}
@@ -7207,7 +7234,9 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         out.extend(_crepe(ann, row_nums, ox, oy))
         out.extend(_strisciate(rows, ann, ox, oy))
         pulita = stampa and bool(ann.get("stampa_pulita"))
-        out.extend(_tratti_di_rotta(ann, ox, oy, row_nums[0], CORPO_STAMPA_PT * u if pulita else 13))
+        tratti_svg = _tratti_di_rotta(ann, ox, oy, row_nums[0], CORPO_STAMPA_PT * u if pulita else 13)
+        out.extend(tratti_svg[1:] if rotta_sotto else tratti_svg)
+        out.extend(_frecce_soffio(ann, ox, oy, row_nums[0]))
         out.extend(_trappola(ann, row_nums, ox, oy, CORPO_STAMPA_PT * u if pulita else 16))
 
         # numbered callouts (badge at cell corner)
@@ -7341,12 +7370,17 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         if not stampa or bool(ann.get("stampa_pulita")):
             ostacoli = _ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo,
                                                   sigle_celle, assorbite, ox, oy)
-            if stampa:      # «@stampa-pulita»: un numero non copre nemmeno una scritta o un nome
+            if stampa:      # «@stampa-pulita»: un numero non copre nemmeno una scritta o un nome, né una tenda
                 ostacoli += [Ostacolo("simbolo", b) for b in _box_testi("\n".join(out + sigle_svg))]
                 ostacoli += [Ostacolo("simbolo", Box(float(a_), float(b_), float(a_) + float(c_), float(b_) + float(d_)))
                              for a_, b_, c_, d_ in re.findall(
                                  r'<rect class="targa-nome" x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)"',
-                                 "".join(sigle_svg))]
+                                 "".join(out + sigle_svg))]
+                for z in ann["tende"]:
+                    c0, c1 = sorted((z["a"][0], z["b"][0]))
+                    r0, r1 = sorted((z["a"][1] - row_nums[0], z["b"][1] - row_nums[0]))
+                    ostacoli.append(Ostacolo("simbolo", Box(ox + c0 * CELL, oy + r0 * CELL,
+                                                            ox + (c1 + 1) * CELL, oy + (r1 + 1) * CELL)))
             n_percorsi = len(tratti)
             for rampa in _scale(rows, row_nums, ann)[0]:
                 if rampa["sale"] and not rampa.get("piega"):

@@ -91,3 +91,26 @@ def test_la_legenda_in_stampa_mostra_la_sigla_che_sta_sul_segnalino():
     grid = _griglia("@stampa-pulita", "@mark 1 ; B04 ; Re di prova ; RT")
     legenda = render_pianta(grid, "prova.md", stampa=True, parte="legenda")
     assert ">RT</text>" in legenda
+
+
+def test_freccia_del_soffio_e_tratteggiata_e_di_altro_colore():
+    """La direzione del soffio è una freccia tratteggiata: non si confonde con una linea di volo."""
+    svg = _svg(_griglia("@stampa-pulita", "@freccia dal soffio ; 3.5,2.5 9.5,2.5 ; #5b1f7a"), "mappa")
+    assert "#5b1f7a" in svg and "stroke-dasharray" in svg
+    assert 'class="freccia-soffio"' in svg
+
+
+def test_la_rotta_passa_sotto_i_segnalini_in_stampa_pulita():
+    """Una linea di rotta non copre la sigla di un segnalino: sta sotto i pezzi."""
+    svg = _svg(_griglia("@stampa-pulita", "@tratto 1 · 60 m ; 1.5,2.5 8.5,2.5 ; #7b2cbf ; 9.5,4.5 ; prova",
+                        "@mark 1 ; C04 ; Re di prova ; RT"), "mappa")
+    assert svg.index('class="rotta"') < svg.index('class="pedina-nominata"')
+
+
+@pytest.mark.parametrize("disegna", [R.render_svg, render_pianta])
+def test_tende_e_targhe_sono_ostacoli_dei_richiami(disegna):
+    marche = [f"@mark {n} ; {chr(65 + n)}04 ; pezzo {n}" for n in range(1, 9)]
+    con, senza = {}, {}
+    disegna(_griglia("@stampa-pulita", "@tenda A2-B3", *marche), "prova.md", stampa=True, parte="mappa", registro=con)
+    disegna(_griglia("@stampa-pulita", *marche), "prova.md", stampa=True, parte="mappa", registro=senza)
+    assert len(con["ostacoli"]) > len(senza["ostacoli"])

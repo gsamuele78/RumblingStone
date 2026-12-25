@@ -821,8 +821,13 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         w(_testo(x + cz / 2, y + 0.3 * cz, testo, cz, "start", "#fdf6e0", "bold"))
     da_scansare: list = []
     if mobile:
-        if stampa:      # un numero non copre nemmeno una scritta
+        if stampa:      # un numero non copre nemmeno una scritta, né una tenda
             ostacoli_scritti = [R.Ostacolo("simbolo", b) for b in R._box_testi("\n".join(o))]
+            for z in ann["tende"]:
+                c0, c1 = sorted((z["a"][0], z["b"][0]))
+                r0, r1 = sorted((z["a"][1] - row_nums[0], z["b"][1] - row_nums[0]))
+                ostacoli_scritti.append(R.Ostacolo("simbolo", R.Box(ox + c0 * R.CELL, oy + r0 * R.CELL,
+                                                                    ox + (c1 + 1) * R.CELL, oy + (r1 + 1) * R.CELL)))
         else:
             ostacoli_scritti = []
         ostacoli = R._ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo, sigle_celle,
