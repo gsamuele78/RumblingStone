@@ -1,6 +1,6 @@
 # M7-B · Il cortile interno (copia dei giocatori)
 
-La pianta che si mette sul tavolo. La copia del DM, con le fosse degli argani e il re, sta in `ARC07-MAPPE-DEFINITIVO.md`.
+La pianta che si mette sul tavolo. La copia del DM sta in `ARC07-MAPPE-DEFINITIVO.md`.
 
 ## MAPPA M7-B GIOCATORI
 
