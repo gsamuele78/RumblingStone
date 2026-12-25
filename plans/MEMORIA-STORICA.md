@@ -7670,3 +7670,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il confronto con Gemini si fa figura per figura e allo zoom, con Gemini a sinistra. Le regole valgono per tutte le ambientali.
 - **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
 - **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
+
+### MS-0618 · 2026-12-25 · Quattro frasi votate, discesa da ovest, balista B1 in fossa e pregen morto
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc08 arc07 read-aloud frasi-votate porta-segreta fianco-ovest baliste B1 argani pregen-morto rianimare-morti re-thorek dana canone
+- **Origine:** scelte di Jfs del 25/12 su card; rilievi minori sulle baliste.
+- **Testo:** Le quattro frasi votate delle serate 1-2 (Consiglio, pattuglia, primo urto, porta di mithral) sono corrette: per scelta di Jfs di oggi sostituiscono la versione votata, e chiudono l'attesa di MS-0614. Dalla porta segreta del 372 si scende dal lato ovest e si arriva alla tenda del comando da nord-ovest: supera il canone del 22/10 sul lato; i disegni li fa il thread mappe. La B1 sta in fossa coperta nel cortile come le altre due e si raggiunge a piedi: superati i 12 m «dentro la montagna» del 9/12. Il pregen morto nell'assedio resta morto fino alla fine, anche con *rianimare morti*; il giocatore passa subito al capitano.
+- **Rilievi minori:** in scheda la riga «Gli argani», e l'aiuto dei PG agli argani; balestra per le guardie reali e incremento di 36 m del rampino, marcati INFERRED dove manca la fonte; Schivare vale contro il drago designato; il dominio dei Nani di Brynja dà «Tempra Possente» (prima «Grande Tempra») e Brynja sta in K14. Re Thorek è «avvelenato» invece di «morente»; in Q20 sta Dana e il balestriere passa in Q21. Aggiornate le righe citate da `test_sim.py` della battaglia campale.
+- **Decisioni:** le quattro qui sopra sono di Jfs.
+- **Questioni aperte:** la riga del pregen morto di `ARC08-19` è nella PR #1115. «Morente» resta nel box narrante di `ARC08-01` (r.1532). `ARC08-17` r.83 vende *rianimare morti* fra un'ondata e l'altra: riguarda i PG, non i pregen, e va chiesto a Jfs se vale la stessa regola. Se il re a pochi pf esce come esca resta a Jfs. Agli argani: 4 nani a fossa, 12 dagli 800 veterani, scelta del coordinatore del 25/12, reversibile. Le mappe con «fianco est» sono in mano al thread mappe.
