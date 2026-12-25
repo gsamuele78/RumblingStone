@@ -808,14 +808,18 @@ che cosa fa il generale a chi gli sta davanti. Non dite chi mandare (§10).
 **Morente e morto.** Da −1 a −9 pf l'eroe è morente: perde 1 pf a round, e ogni
 round ha una probabilità su dieci di stabilizzarsi da solo. Lo fermano una cura
 o Guarire **CD 15**. A −10 pf o meno è morto `[SRD: Injury and Death]`. Yrsa fa
-eccezione: non scende sotto −9 (`ARC08-DEF-2`, Scena 6).
+eccezione: non scende sotto −9, nemmeno col colpo di grazia (`ARC08-DEF-2`,
+Scena 6). Resta a terra e il giorno dopo rientra. Non dite ai giocatori che non
+può morire.
 
-**Due cose ancora da decidere.**
+**Soccorrere e rianimare.** Chi è accanto al morente lo stabilizza con
+un'azione standard: una cura, o Guarire **CD 15** `[SRD: Heal]`. Non c'è una
+regola a parte per portarlo via. Chi torna con *rianimare morti*, dopo
+l'assedio, perde un livello e ha tanti pf quanti sono i suoi Dadi Vita
+`[SRD: Raise Dead]`.
 
-- Un compagno può trascinare via il morente? Se sì, lascia il suo posto, e per
-  quel round il suo settore resta scoperto. Non è deciso. `[INFERRED — Un compagno può trascinare via il morente lasciando scoperto il suo settore per un round?; base: nessuna regola del libretto; le prove qui sotto contano ogni morente come salvato]`
-- Il capitano riceve un terzo reparto? L'eroe ne guidava due. Non è deciso:
-  per ora guida quelli rimasti. `[INFERRED — Il terzo reparto del capitano entra dall'alba dopo, e fino a sera si gioca coi reparti rimasti?; base: libretto §1, il rinforzo di una schiera comincia a combattere il giorno dopo]`
+**Una cosa ancora da decidere.** Il capitano riceve un terzo reparto? L'eroe ne
+guidava due: per ora guida quelli rimasti. `[INFERRED — Il terzo reparto del capitano entra dall'alba dopo, e fino a sera si gioca coi reparti rimasti?; base: libretto §1, il rinforzo di una schiera comincia a combattere il giorno dopo]`
 
 | Se è morto | Che cosa cambia fino alla fine dell'assedio (`ARC08-DEF-2`) |
 |---|---|
@@ -831,7 +835,9 @@ Le coppie provate sono Yrsa con Dara, con Harbek, con Nala o con Borin, e Yrsa
 non conta mai fra i morti. Il rischio più basso è con Yrsa e Dara contro
 Gorthak, poi Yrsa e Harbek contro Grimjaw. Harbek e Nala da soli rischiano molto
 di più: ne muore almeno uno in 87 duelli su cento con Gorthak e in 73 con
-Grimjaw. Sono 20.000 prove al computer, con Harbek che cura chi è sotto metà e
+Grimjaw. Se invece Harbek, Nala, Dara e Yrsa fanno un
+duello a testa, almeno un eroe muore in 17-88 assedi su cento, secondo le coppie.
+Sono 20.000 prove al computer, con Harbek che cura chi è sotto metà e
 lancia *colpo infuocato*, e Nala che canta al primo turno. Il conto semplifica
 due cose: chi muore contro Gorthak è di nuovo in piedi contro Grimjaw, e ogni
 morente si salva.
