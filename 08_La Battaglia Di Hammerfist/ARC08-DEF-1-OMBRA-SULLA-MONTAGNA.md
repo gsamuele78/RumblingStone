@@ -1591,12 +1591,12 @@ Furiosa (`ARC08-01`).
   round 2 uno dei due tira su di lei invece che sull'eroe in mischia.
 
 **Quanto restare.** Lo si può dire ai giocatori, se lo chiedono: nelle prove,
-con l'orda feroce (misura del 2026-10-21, non rifatta con i numeri nuovi), chi si ritira dopo il **round 2** porta a casa quattro
-trappole sicure e nessuna squadra persa. Dopo il **3**, in media cinque
-trappole, una volta su tre sei o più, e una squadra travolta ogni quattro
-serate. Dopo il **4**, lo stesso numero di trappole e quasi una squadra
-travolta ogni volta. Chi resta fino al **6** ne porta a casa due, e perde tre
-squadre su quattro («Libretto» §13).
+con l'orda terrificante, chi si ritira dopo il **round 2** porta a casa quattro
+trappole sicure e nessuna squadra persa. Dopo il **3**, in media quasi cinque
+trappole, una volta su quattro sei o più, e due squadre travolte ogni cinque
+serate. Dopo il **4**, in media quattro trappole e più di una squadra
+travolta a serata. Chi resta fino al **6** ne porta a casa una o due, e perde più di
+tre squadre su quattro («Libretto» §13).
 
 **Il conto alla ritirata.** Le mezze trappole delle squadre non travolte,
 divise per due, per difetto: quelle delle squadre travolte le ha disfatte
@@ -1627,7 +1627,7 @@ Ogni squadra travolta o a 0 PFU ha tolto 1 al morale.
   la ritirata alla fine del 4.
 - **Il tavolo va troppo liscio** (nessuna tacca ai round 1 e 2): l'orda resta
   **terrificante**, che è già la normale (`ARC08-19` §4); il sergente e il corno
-  restano le leve di round `[CANONE — DM 2026-11-04, P16, il morale]`.
+  restano le leve di round `[CANONE — DM 2026-11-04, P16, il morale]` `[CANONE — DM 2026-12-25, la ferocia normale dell'assedio]`.
 - **Il tavolo è in difficoltà** (due squadre con due tacche al round 2):
   l'orda **feroce** (−1 ad AU e DU) per il resto della scena, e il DM lo dice
   come un fatto del pendio: il sole basso negli occhi dei lupi.

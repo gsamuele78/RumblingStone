@@ -58,7 +58,7 @@ Come si raccontano, la prima volta:
 
 È la versione più dura, la stessa di `avanguardia.py`. La ferocia è quella
 dell'assedio: terrificante, se il DM non dice altro. I reparti hanno i numeri del
-libretto §11 (all'orda terrificante, la normale dal 2026-12-25: lupi e goblin AU 10,
+libretto §11 (all'orda terrificante, il grado di partenza dal 2026-12-25: lupi e goblin AU 10,
 DU 20, PFU 10; hobgoblin AU 13, DU 23, PFU 10).
 
 | Round | Carta | Cosa arriva |

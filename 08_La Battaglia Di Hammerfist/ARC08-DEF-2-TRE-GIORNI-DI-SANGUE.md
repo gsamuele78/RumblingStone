@@ -679,7 +679,7 @@ Torre Est sta sopra la rampa dove sale Grimjaw quando le tacche e i reparti
 sono pari (Scena 4, la carta del round 1).
 
 Il **bianco** si tira contro **22 + AU** del nemico: 35 gli hobgoblin, 31 i
-guerrieri, 32 gli orchi e i lupi, all'orda terrificante (la normale dal 2026-12-25). Con l'orda
+guerrieri, 32 gli orchi e i lupi, all'orda terrificante (il grado di partenza dal 2026-12-25). Con l'orda
 feroce −1, con la normale −2. Gli orchi nel round in cui arrivano fanno 33 (Carica
 selvaggia), e 33 anche sotto i 5 PFU (Furia). Il DM lo dice sempre ad alta
 voce.
@@ -1016,8 +1016,7 @@ libretto, 25 in più se qualcuno sfida Gorthak, 5 il sorvolo.
 
 **Come si gioca il giorno.** Cinque round di libretto, settore per settore.
 All'inizio di ogni round il DM pesca dal mazzo di ogni settore finché il
-fronte è pieno (§0-bis), poi gioca le carte. Con l'orda terrificante e senza carte,
-un settore regge da solo: sono le carte e i duelli a decidere la giornata.
+fronte è pieno (§0-bis), poi gioca le carte.
 
 | Round | Le carte del DM | Cosa si racconta |
 |---|---|---|
@@ -2525,7 +2524,7 @@ senza di lui e prende le tacche, come per chi scende a un duello
 
 Un pregen sepolto che nessuno scava resta fuori per tutto il Giorno 3, e
 risale con la colonna della ritirata, se i suoi lo trovano<!-- apparato -->
-`[INFERRED — Il pregen ancora giù all'alba manca al round 1 come chi scende a un duello, e quello sepolto resta fuori finché un reparto non lo scava, per un round?; base: domanda 14 (DM 2026-10-22), il settore lasciato prende le tacche; SRD, Cave-ins and Collapses (chi non è sepolto scava chi lo è); punto di taglio C (Scena 5), il gesto Combattere contro la DU 22; la durata del round del libretto non è in minuti, e lo scavo in un round è una scelta]`<!-- /apparato -->.
+`[INFERRED — Il pregen ancora giù all'alba manca al round 1 come chi scende a un duello, e quello sepolto resta fuori finché un reparto non lo scava, per un round?; base: domanda 14 (DM 2026-10-22), il settore lasciato prende le tacche; SRD, Cave-ins and Collapses (chi non è sepolto scava chi lo è); punto di taglio C (Scena 5), il gesto Combattere contro la DU 23; la durata del round del libretto non è in minuti, e lo scavo in un round è una scelta]`<!-- /apparato -->.
 
 Il round 2 di battaglia lo tirano i reparti da soli: al corno gli eroi
 corrono al cancello (Dara resta sulla Torre Ovest e tira da lì), e ogni
