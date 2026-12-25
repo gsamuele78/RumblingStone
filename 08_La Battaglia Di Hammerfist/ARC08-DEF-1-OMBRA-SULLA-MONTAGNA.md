@@ -1404,7 +1404,7 @@ le carte e sceglie su quale squadra cadono i lupi.
 
 | Round | Cosa arriva | Cosa fa l'orda | Il bianco |
 |---|---|---|---|
-| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia dei due lati e scendono di traverso sul pendio, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
+| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia dei due lati e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
 | **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 31 |
 | **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 32 i lupi, 35 gli hobgoblin |
 | **4** | niente di nuovo | gli hobgoblin chiudono gli scudi: con due reparti sul fronte hanno +1 DU | come al 3 |
@@ -1416,8 +1416,8 @@ All'arrivo dei lupi, nel round 1:
 > **Read-aloud (Mercer lead) — il pendio, i lupi.** *Il primo a sentirli è un
 > picconiere di Borin, che si raddrizza con la pala in mano. Un ululato corre
 > lungo il pendio, poi un secondo, più in basso. Dalla boscaglia, da tutti e
-> due i lati, escono lupi grandi come pony, coi goblin aggrappati al pelo, e scendono di traverso al
-> pendio, verso chi lavora chino. Che fate?*
+> due i lati, escono lupi grandi come pony, coi goblin aggrappati al pelo, e tagliano il pendio
+> di traverso, verso chi lavora chino. Che fate?*
 
 Al round 3:
 
