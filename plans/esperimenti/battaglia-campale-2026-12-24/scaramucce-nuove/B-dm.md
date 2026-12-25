@@ -11,7 +11,7 @@
 
 ## Prima di cominciare
 
-Servono, dall'ultima pagina dei giocatori, i due fogli delle coppie; i segnalini del ponte (due quadrati, quattro esagoni, un cerchio di Tagliaborse e quello dei Mazzieri);
+Servono, dall'ultima pagina dei giocatori, i due fogli delle coppie; i segnalini del ponte (due quadrati, quattro tondi col volto, un cerchio di Tagliaborse e quello dei Mazzieri);
 una moneta per il carro; la mappa stampata del guado. Il carro parte da **PARTENZA**, sulla riva vicina e fuori dall'acqua,
 non dalla casella 1. Quadrati e cerchi stanno nell'acqua, i cerchi dalla parte della riva lontana. Mettete i **Mazzieri** davanti ai Veterani e scrivete **10**; i **Tagliaborse** davanti ai
 Balestrieri e scrivete **11**. Leggete il riquadro, dite come si

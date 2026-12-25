@@ -13,7 +13,7 @@
 
 Servono i segnalini del ponte, tutti e nove, e la mappa stampata della scala: fondo,
 gradini 1, 2 e 3, cima. Mettete sul **fondo** un cerchio di **Tagliaborse** e scrivete **11** lì accanto. L'altro
-cerchio di Tagliaborse e i Mazzieri vanno nei posti d'attesa, sotto il fondo. I due quadrati vanno sui posti DAVANTI e DIETRO, sopra la scala. Leggete il riquadro, dite come si vince
+cerchio di Tagliaborse e i Mazzieri vanno nei posti d'attesa, a sinistra della scala. I due quadrati si prendono dalla riserva a sinistra della scala e vanno sui posti DAVANTI e DIETRO, sopra la scala. Leggete il riquadro, dite come si vince
 e come si perde, poi leggete l'esempio spostando i segnalini.
 
 ## I briganti
@@ -53,7 +53,7 @@ Se chiedono che cosa conviene, rispondete coi numeri e mai con un parere: la sce
 - **Il cerchio cade coi gesti**: i dadi rossi di quel round non hanno bersaglio. Il cerchio nuovo entra solo al round dopo.
 - **La cura**: Harbek tira il dado da quattro; contano solo i soldati che tornano in piedi davvero. Con un soldato a terra i briganti scendono di 1, anche se il dado fa 4.
 - **Tre soldati persi in un colpo**: i briganti salgono di 4, quindi sono in cima e la partita è persa.
-- **Cadono tutti e tre i cerchi**: vittoria immediata. **Un reparto finito** non può capitare: la cima arriva prima.
+- **Cadono tutti e tre i cerchi** (i due di Tagliaborse e i Mazzieri), anche in round diversi: vittoria immediata, anche prima del quarto round. **Un reparto finito** non può capitare: la cima arriva prima.
 
 ## Come finisce, e quanto è incerta
 

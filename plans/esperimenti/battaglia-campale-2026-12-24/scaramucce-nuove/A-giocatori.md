@@ -40,12 +40,12 @@ mappa del ponte non si usa.
 Mettete in mezzo al tavolo la **mappa stampata della scala**. La scala va dal **fondo**
 alla **cima**, e fra i due ci sono i gradini **1**, **2** e **3**. I segnalini cominciano così:
 
-- **I due reparti** tengono la cima della scala. Sulla mappa i loro posti sono in alto,
-  sopra la scala: **davanti** all'imbocco, **dietro** alle sue spalle. Chi va davanti lo scegliete voi, a ogni round.
-- **Gli esagoni degli eroi** sono ai lati della scala, già divisi per coppia, con «guida» e «gesto».
+- **I due reparti** tengono la cima della scala. Prendete i loro due quadrati dalla riserva a sinistra della scala e
+  metteteli sopra la scala: uno sul posto **DAVANTI** all'imbocco, l'altro sul posto **DIETRO** alle sue spalle. Chi va davanti lo scegliete voi, a ogni round.
+- **I tondi degli eroi** sono ai lati della scala, già divisi per coppia, con «guida» e «gesto». Guida e gesto si scambiano a ogni round.
 - **Il primo cerchio di Tagliaborse** sta sul **fondo**, prima del gradino 1.
-- **Il secondo cerchio di Tagliaborse e i Mazzieri** stanno nei **posti d'attesa**, sotto il
-  fondo.
+- **Il secondo cerchio di Tagliaborse e i Mazzieri** stanno nei **posti d'attesa**, a sinistra della
+  scala.
 
 La scala è stretta: **sale un cerchio di briganti per volta**, e tutti i vostri
 colpi vanno a quello. Gli altri stanno nei **posti d'attesa** e non si possono colpire. Quando un cerchio
@@ -122,7 +122,7 @@ Balestrieri, sono freschi e usano i loro numeri di sempre.
 
 - **Il cerchio cade a metà round.** Chi doveva ancora colpirlo non ha più nessuno
   davanti: quel colpo si perde. Il dado bianco non si tira.
-- **Cadono tutti e tre i cerchi.** Avete vinto subito.
+- **Cadono tutti e tre i cerchi** (i due di Tagliaborse e i Mazzieri), anche in round diversi. Avete vinto subito, anche prima del quarto round.
 - **Un reparto senza soldati** qui non può capitare: prima i briganti sono in cima.
 - **Un reparto perde 3 soldati in un colpo.** Con il cerchio in piedi sono quattro
   gradini in una volta: i briganti sono in cima, e avete perso.

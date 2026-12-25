@@ -47,7 +47,7 @@ fila: **PARTENZA** sulla riva vicina, fuori dall'acqua; da **1** a **8** nell'ac
   parte della riva lontana, c'è il cerchio dei **Mazzieri**.
 - **I Balestrieri** stanno nell'acqua, dall'altro lato. Davanti a loro, dalla parte
   della riva lontana, c'è il cerchio dei **Tagliaborse**.
-- **Gli esagoni degli eroi** stanno fra il quadrato della coppia e le caselle del carro: guida sopra, gesto sotto.
+- **I tondi degli eroi** (col volto) stanno sotto il quadrato della coppia: guida sopra, gesto sotto. Guida e gesto si scambiano a ogni round.
 
 **Si muove solo il carro**, sulle caselle. I
 quadrati e i cerchi restano dove sono: ogni reparto combatte col cerchio che ha di
