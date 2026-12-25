@@ -44,6 +44,9 @@ SEME = 20261225
 PAT_ARRIVA = 7          # round dal corno: la pattuglia arriva (d10 sul tavolo)
 ORC_ARRIVA = 10         # round dal corno: gli orchi sul crinale
 CORRIDORI_GRIDO = 2     # round dopo la soglia: il grido dei corridori (testo: «al 2° round gridano»)
+INCONTRO_ROUND = 3      # round di cengia prima dell'incontro con la pattuglia che sale (INFERRED)
+WORG_CONTATTO = 1       # Ascoltare del worg (+7) con 18 m di distanza (−6): +1
+MS_BONUS = {"Dara": 19, "Nala": 14, "Harbek": -5, "Borin": -5, "Yrsa": -5}   # Muoversi Silenziosamente, testo
 WORG_INI = 2            # iniziativa del worg (Des +2), pattuglia()
 BENE_LIKE = ("bene", "uniti")   # «bene» e «bene e uniti» giocano allo stesso modo, salvo l'attesa
 PASSO_TESTO = 12.0      # passo di discesa del testo: 12 m a round (220 m, 19 round)
@@ -245,7 +248,8 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
     held = {}                # nome -> metri, chi tiene la presa sul sentiero
     arrivo = {}              # nome -> round in cui arriva all'imbocco (solo strategia bene)
     diario = {}              # nome -> arrivo all'imbocco, se la pattuglia era viva, se e' passato
-    tie_fatti = set()        # PG gia' passati attraverso il pareggio con la pattuglia
+    tie_fatti = set()
+    visto = {}              # nome -> True se la pattuglia lo ha visto sulla cengia (si ferma)        # PG gia' passati attraverso il pareggio con la pattuglia
     escaped, cadute = set(), set()
     contatto = False
     orc_x = None
@@ -448,6 +452,16 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
         for n in list(fuga):
             p = P[n]
             if n in escaped or n in held or not p["vivo"] or p["fuori"]:
+                continue
+            # incontro con la pattuglia che sale (testo: «chi passa l'imbocco in tempo trova comunque la
+            # pattuglia piu' in basso»; INFERRED). Dopo 3 round di cengia (90 m a 15 m in salita, 12 m in
+            # discesa) il PG e' sulla pattuglia: Muoversi Silenziosamente (bonus del testo) contro Ascoltare
+            # del worg (+7, −1 ogni 3 m, 18 m di distanza = +1). Se fallisce, e' visto e si ferma finche'
+            # la pattuglia vive (ipotesi piu' semplice: niente combattimento sulla cengia).
+            pat_vive = any(q["vivo"] for q in pat)
+            if pat_vive and H is not None and n not in visto and r >= partenze.get(n, r) + INCONTRO_ROUND:
+                visto[n] = not (rng.randint(1, 20) + MS_BONUS.get(n, 0) > rng.randint(1, 20) + WORG_CONTATTO)
+            if pat_vive and visto.get(n):
                 continue
             x = fuga[n]
             if p["appeso"]:

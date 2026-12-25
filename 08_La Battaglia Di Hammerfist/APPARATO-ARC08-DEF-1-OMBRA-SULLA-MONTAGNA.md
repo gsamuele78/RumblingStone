@@ -25,11 +25,14 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
+| SCENA 4 | la | 12 |
 | SCENA 4 | Riflessi | 15 |
 | SCENA 4 | Riflessi, alternativa | 20 |
 | SCENA 4 | Scalare | 15 |
 | SCENA 4 | Scalare, alternativa | 5 |
 | SCENA 4 | Forza | 10 |
+| SCENA 4 | a | 5 |
+| SCENA 4 | Se la Forza | 10 |
 | SCENA 4 | Con Sopravvivenza | 15 |
 | SCENA 4 | tocca o la studia tira Volontà | 15 |
 | SCENA 4 | ⚠️), e si afferra con | 20 |
