@@ -7740,7 +7740,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0623 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1125
 - **ADR:** —
 - **Nodo:** R-264
 - **Temi:** arc08 pregen schede-eroi stampa tabella-numeri equipaggiamento velocità-quadretti punto-eroe talenti yrsa pathfinder verifica-copie lettori-simulati
