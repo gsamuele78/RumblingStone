@@ -856,7 +856,7 @@ ogni volta. Forza **CD 15** (⚠️), e chi fallisce di 5 o più è spinto oltre
 interno, o è in N4, F4 o S4, non tira. Se i worg risalgono alle spalle, si esce in
 cima prima di loro o si entra in F4 e li si lascia passare. Si esce in J01-K01, e si
 è al torrione.<!-- apparato -->
-`[INFERRED — Una raffica ogni 1d4+1 round, e chi si aggrappa alla parete nel round di preavviso non tira?; base: regole dei quattro fogli per CD e ritmo; il riparo è una proposta: il foglio è lungo 55 m, cioè tre o quattro raffiche al passo, e senza riparo Borin andrebbe di sotto in metà delle salite e Harbek in due su tre (18 e 26 su cento per raffica, col compagno che tiene)]`
+`[INFERRED — Una raffica ogni 1d4+1 round, e chi si aggrappa alla parete nel round di preavviso non tira?; base: regole dei quattro fogli per CD e ritmo; il riparo è una scelta del coordinatore, da confermare a Jfs: il foglio è lungo 55 m, cioè tre o quattro raffiche al passo, e senza riparo Borin andrebbe di sotto in metà delle salite e Harbek in due su tre (18 e 26 su cento per raffica, col compagno che tiene)]`
 `[INFERRED — I massi partono anche quando la pattuglia passa al passo, quindi a ogni giro, o solo se corre?; base: regole dei quattro fogli, «i worg che passano sopra», ⚠️ scelta nostra]`<!-- /apparato -->
 
 **Se la pattuglia li vede**, i goblin non caricano. Il primo fischia, i
