@@ -391,8 +391,6 @@ intero (§2-bis, passo 10), non il booklet da solo.
 - `python3 scripts/validate_booklets.py --stampa` è verde? Per una serata,
   `python3 scripts/dm.py corredo <SERATA>.corredo.json --stampa`.
 - Hai guardato le pagine con le mappe («Il controllo a vista»)?
-- Il testo di gioco nuovo o riscritto ha avuto la passata a due lettori
-  (`italiano-nativo.md` §8-bis)? Non è un cancello.
 - Toccato il tema o l'esportatore? Il caso in `scripts/tests/test_booklets.py`
   e i volumi confrontati prima e dopo.
 
