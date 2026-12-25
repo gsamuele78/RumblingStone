@@ -295,7 +295,7 @@ Il morale dà +1 a tutti e due i dadi e le mura danno +1 al bianco. Il totale è
 
 | Ordine | Effetto |
 |---|---|
-| **Tenere** | niente rosso; **+4** al bianco |
+| **Tenere** | niente rosso; **+4** al bianco (i veterani **+6**) |
 | **Colpire** | nessun modificatore |
 | **Caricare** | **+2** al rosso, **−2** al bianco |
 | **Scavare** (solo sul pendio, §13) | niente rosso; **−2** al bianco; il reparto prepara mezza trappola |
