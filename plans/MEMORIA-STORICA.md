@@ -7844,3 +7844,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Scelta del thread, su richiesta del coordinatore, da confermare al DM:** nicchia (+10, niente fiuto), fenditura (d6, con 5-6 un goblin viene a guardare) e appiglio (sicuro se i worg arrivano dall'alto, scoperto da sotto) nascondono; con le distanze dei fogli il fiuto del worg trovava chi stava in N e in A.
 - **Misura:** `ARC08-DEF-1` da 2081 a 2496 righe; `[INFERRED]` del file da 3 a 36; box del repo 628, residui 24; 17 test del simulatore; con la pattuglia viva nessun allarme 59,4% (bene), 59,8% (bene e uniti), 41,5% (male), almeno un morto 0,0%, 16,4%, 6,2% (20.000 partite, seme fisso).
 - **Questioni aperte:** due ritocchi facoltativi al box («aggrapparsi», «ciglio»), non confermati dal DM; altre domande marcate `[INFERRED]` nel master (inseguimento, corno e guardie in silenzio, chiamata della pattuglia, invisibili); TS del goblin in `ARC08-19` (+6/+5/+1 contro +7/+6/+2 di DEF-1), lasciati al thread del manuale; nessuna prova al tavolo.
+
+### MS-0630 · 2026-12-25 · Prove delle mappe: una seconda copia del renderer in sys.modules
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-379
+- **Temi:** test isolamento sys.modules xdist render_map_blender render_map_svg STILE
+- **Origine:** i quindici moduli di prova delle mappe, eseguiti insieme, davano 22 falliti (12 nomi), tutti in `test_simboli_mappe.py` sul tema «pianta».
+- **Testo:** L'ipotesi di partenza, `STILE` non ripristinato, è falsa: tutti i moduli che lo impostano lo rimettono. `render_map_blender._carica()` caricava `compile_map_json` e `render_map_svg` anche se già importati e li sostituiva in `sys.modules`. L'import pigro di `render_map_pianta` si agganciava alla copia nuova, con `STILE` «classico». Basta che pytest raccolga `test_render_map_blender.py` insieme a `test_simboli_mappe.py`. Ora `_carica` riusa il modulo caricato dallo stesso file.
+- **Misura:** su f4b12430 la coppia dà 22 falliti, anche in serie con i file nell'ordine del comando; dopo, 631 passati su sei corse con `-n auto`, una in serie e sei semi a ordine mescolato (serie e parallelo). Suite come in CI: 6564 passati e 65 saltati in parallelo, 290 passati in serie.
+- **Numero:** MS-0630.
