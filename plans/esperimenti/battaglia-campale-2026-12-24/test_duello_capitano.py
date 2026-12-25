@@ -14,9 +14,9 @@ def test_il_capitano_e_la_scheda_del_bestiario_in_ira():
     c = D.CAPITANO
     assert c["ca"] == int(re.search(r"^ca: (\d+)", SCHEDA, re.M)[1]) - 2
     assert c["pf"] == int(re.search(r"^pf: (\d+)", SCHEDA, re.M)[1]) + 20  # +4 Cos su 10 DV
-    a, b, dado, fisso = map(int, re.search(r"Spada lunga perfetta \(.*?\): \+(\d+)/\+(\d+), 1d(\d+)\+(\d+)", SCHEDA).groups())
+    a, b, dado, fisso, fuoco = map(int, re.search(r"Spada lunga \+1 infuocata \(.*?\): \+(\d+)/\+(\d+), 1d(\d+)\+(\d+)\+1d(\d+)", SCHEDA).groups())
     assert c["attacchi"] == (a + 2, b + 2)  # +4 For in ira: mod da +5 a +7
-    assert c["danni"] == math.floor(dado / 2 + 0.5 + fisso + 2)  # 1d8 in media, +2 For in ira (una mano), media arrotondata in giu'
+    assert c["danni"] == math.floor(dado / 2 + 0.5 + fisso + 2 + fuoco / 2 + 0.5)  # medie dei due dadi, +2 For in ira (una mano)
     rifl, vol = map(int, re.search(r"Rifl \+(\d+), Vol \+(\d+)", SCHEDA).groups())
     assert (c["rifl"], c["vol"]) == (rifl, vol + 2)
 
@@ -32,21 +32,21 @@ def test_in_due_si_vince_piu_che_da_soli():
 
 
 def test_movimento_e_attacchi():
-    att = (19, 14)
+    att = (20, 15)
     d = D.Duello(("Yrsa",), random.Random(1), gelo=False)
     assert d.verso(1, 0, 4, att) == (1, att)
     assert d.verso(2, 0, 4, att) == (1, att)
-    assert d.verso(5, 0, 4, att) == (1, (19,))
-    assert d.verso(9, 0, 4, att) == (1, (21,))
+    assert d.verso(5, 0, 4, att) == (1, (20,))
+    assert d.verso(9, 0, 4, att) == (1, (22,))
     assert d.verso(10, 0, 4, att) == (2, ())
 
 
 def test_il_canale_conta_due_e_ferma_la_carica():
-    att = (19, 14)
+    att = (20, 15)
     d = D.Duello(("Yrsa",), random.Random(1))
-    assert d.verso(9, 6, 4, att) == (7, (19,))  # 8 e il ghiaccio: tre quadretti
+    assert d.verso(9, 6, 4, att) == (7, (20,))  # 8 e il ghiaccio: tre quadretti
     assert d.verso(9, 2, 4, att) == (3, ())  # sette quadretti, ma niente carica
-    assert d.verso(8, 6, 4, att) == (7, (19,))  # il passo sul ghiaccio non c'e'
+    assert d.verso(8, 6, 4, att) == (7, (20,))  # il passo sul ghiaccio non c'e'
 
 
 def test_la_pedana_da_due_a_chi_sta_sopra():
@@ -64,7 +64,7 @@ def test_il_carico_una_volta_danni_fissi_e_un_attacco_solo():
     colpi = []
     d.colpisce = lambda b, ca: bool(colpi.append(b))
     d.turno_capitano()
-    assert colpi == [19] and not d.giu
+    assert colpi == [20] and not d.giu
 
 
 def test_ogni_eroe_da_solo_resta_in_una_fascia_con_ogni_piano_sensato():

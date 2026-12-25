@@ -215,8 +215,8 @@ il Mulino non prende tacche. Se **vincono gli eroi**, il capitano se ne va alla 
 | **Difesa** | 21; **25** contro le frecce, finché non si è mosso e sta dietro il carro |
 | **Iniziativa** | +1: il DM tira il d20 per lui, come per voi |
 | **Movimento** | 4 quadretti |
-| **Spada lunga e scudo** | +19, +14 con tutti gli attacchi; +19 dopo un movimento; +21 in carica |
-| **Danni** | 13 a ogni colpo |
+| **Spada lunga e scudo** | +20, +15 con tutti gli attacchi; +20 dopo un movimento; +22 in carica |
+| **Danni** | 18 a ogni colpo |
 
 **Le posizioni.** Il capitano parte sulla sua casella, dietro il carro; gli eroi sulle
 loro, a 14 quadretti da lui.
@@ -228,7 +228,7 @@ Il numero da confrontare con le soglie qui sotto è la **distanza di movimento**
 
 - È a 0 o 1 quadretti: fa il passo se serve, e tira tutti gli attacchi.
 - È a 2, 3 o 4: si muove e tira solo il primo.
-- È da 5 a 8: carica, un attacco a **+21**. Se di mezzo c'è il canale o il carro non può: corre di 8 quadretti,
+- È da 5 a 8: carica, un attacco a **+22**. Se di mezzo c'è il canale o il carro non può: corre di 8 quadretti,
   si ferma accanto all'eroe se ci arriva, e non attacca.
 - È più lontano: corre di 8 quadretti e non attacca.
 
@@ -260,7 +260,7 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 | **Il capitano sulla pedana** | per lui è un quadretto come gli altri: non conta due e non dà +2 |
 | **Carro e spigolo** | il carro è in colonna 15, righe 4 e 5: non ci si entra e non si taglia lo spigolo in diagonale. Vale per tutti |
 | **Carro e frecce** | la difesa **25** è il **+4** della copertura standard. Agli eroi il carro non dà copertura |
-| **Rialzarsi** | chi è a terra, eroe o capitano, nel suo turno si rialza, fa al più un passo e ha un attacco solo. L'eroe può lanciare un incantesimo al posto dell'attacco. Il capitano attacca a **+19**, e se non arriva accanto a nessuno si ferma |
+| **Rialzarsi** | chi è a terra, eroe o capitano, nel suo turno si rialza, fa al più un passo e ha un attacco solo. L'eroe può lanciare un incantesimo al posto dell'attacco. Il capitano attacca a **+20**, e se non arriva accanto a nessuno si ferma |
 | **Eroe a 0 punti ferita** | il suo reparto combatte lo stesso, con l'ordine scritto. Il dado rosso lo tira l'altro eroe del settore, il bianco il suo giocatore. Se nel settore nessuno è in piedi, il reparto tira solo il bianco |
 
 **Come finisce.**
@@ -282,7 +282,7 @@ e carico; il canale c'è sempre:
 |---|---|---|---|---|
 | **Yrsa** | 65% | **71%** | 9% | 62% |
 | **Harbek** | 75% | 33% | **82%** | 75% |
-| **Dara** | 71% | 15% | 71% | 75% |
+| **Dara** | 71% | 12% | 71% | 75% |
 | **Nala** | 64% | 64% | 64% | 64% |
 
 | In coppia | Vanno avanti | Col piano migliore |

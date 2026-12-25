@@ -163,17 +163,16 @@ Il duello, da soli, andando avanti: Yrsa 65, Harbek 75, Dara 71, Nala 64. Sulla 
 sono un canale gelato, una pedana e un carico appeso. La pedana porta Yrsa a 71; il carico
 porta Harbek a 82, lascia Dara a 71. Il canale
 costa 4 punti a Dara. In coppia da 88 a 100 andando avanti, da 93 a 100 col piano migliore.
-Usato dall'eroe sbagliato un elemento costa caro (Dara sulla pedana 15, Yrsa alla fune 9).
+Usato dall'eroe sbagliato un elemento costa caro (Dara sulla pedana 12, Yrsa alla fune 9).
 Con la soglia del libretto per la tacca (2) la battaglia si vince il 99% delle volte:
 nella prova è 4, sempre. Con la Sfida di Yrsa, o se il
 capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
 
-**Correzione del 25/12, arma del capitano.** Scorzanera porta spada lunga e scudo (scelta
-del DM sulla card «Come armiamo il capitano Scorzanera?»): difesa 21, attacco +19/+14, danni
-13 invece di 18. Con 13 danni, nelle prove simulate nessun eroe va più a terra nel duello;
-prima succedeva a Nala, andando avanti, nel 18% dei casi. Le percentuali di vittoria di chi
-va avanti e di chi ha il piano migliore restano quelle di prima. La card non diceva che il
-rischio spariva: il coordinatore lo riporta al DM.
+**Correzione del 25/12, arma del capitano.** Scorzanera aveva spadone e scudo insieme, non
+legale. Il DM ha scelto spada lunga e scudo e poi, sulla seconda card, la scheda completa:
+spada lunga +1 infuocata e due talenti in più, difesa 21, attacco +20/+15, danni 18. Le
+percentuali di vittoria degli eroi sono quelle di prima. Nel duello va a terra Nala, andando
+avanti, nel 20% dei casi; con la sola spada perfetta (13 danni) non andava a terra nessuno.
 
 Limiti: chi gioca «bene» guarda un round solo; il duello è su una linea, e gli eroi
 fanno sempre la mossa più ovvia; nella battaglia entra un eroe solo.
