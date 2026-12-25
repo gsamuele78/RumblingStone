@@ -1180,11 +1180,13 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
   - Resp: `autore-prosa-gioco` con `lettore-a-freddo` e `custode-canone` · Dip: R-264, R-365 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: tre giri di lettori simulati, punti oscuri 4/4/11, poi 3/3/3, poi 0/0/0; consegna ai giocatori prevista il 30/12 e non fatta.
+  - Avanzamento 25/12: la ferocia normale dell'assedio è **terrificante** (scelta del DM, «Si l orda e feroce e spietata non sono mammolette»): +1 ad AU e DU di ogni reparto dell'orda, già nei numeri stampati di ARC08-18 §10-11 e ARC08-19 §2 e §4, DEF-1 avanguardia e DEF-2 tabelle. Misura 25/12 (`plans/esperimenti/battaglia-campale-2026-12-24/README.md`): senza brecce G1-2 bene / caso 84,8 / 29,8 prima, 70,0 / 12,7 dopo. Il grado più duro non è definito: domanda aperta in ARC08-19 §11.
   - Chiusura: i lettori a freddo giocano senza punti oscuri, i giocatori lo hanno ricevuto e le loro critiche sull'italiano e sulle regole sono entrate.
   - Misura: `python3 scripts/validate_prosa.py --documenti "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"` e le risposte dei giocatori, non verificabili da comando.
   - Criteri:
     - [x] il libretto ha i cinque gradini · `grep -q "Gradino 5" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
     - [ ] i giocatori lo hanno letto e risposto · non verificabile: la consegna e le risposte stanno fuori dal repo
+    - [x] l'orda del libretto è terrificante, i numeri stampati sono quelli · `grep -q '| \*\*Hobgoblin\*\* | 13 | 23 | 10 |' "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
 
 - [ ] **R-368** Il booklet del DM della campale (ARC08-19 e ciò che gli sta intorno)
   - Padre: R-364 · Ramo: campagna · Milestone: continuo

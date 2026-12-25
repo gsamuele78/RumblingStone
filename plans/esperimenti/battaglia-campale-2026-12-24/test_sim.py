@@ -60,11 +60,12 @@ def test_ordini():
 
 def test_reparti_nanici_e_dell_orda():
     cita("18", 613, "| 11 | 22 | 12 |"); cita("18", 614, "| 10 | 21 | 11 |")
-    cita("18", 615, "| 9 | 18 | 9 |"); cita("18", 622, "| 12 | 22 | 10 |")
-    cita("18", 623, "| 8 | 20 | 11 |"); cita("18", 624, "| 9 | 16 | 8 |")
-    cita("18", 625, "| 9 | 19 | 10 |")
+    cita("18", 615, "| 9 | 18 | 9 |"); cita("18", 622, "| 13 | 23 | 10 |")
+    cita("18", 623, "| 9 | 21 | 11 |"); cita("18", 624, "| 10 | 17 | 8 |")
+    cita("18", 625, "| 10 | 20 | 10 |")
     assert sim.NANI["guardia"] == (11, 22, 12)
-    assert (sim.nemico("hob").au, sim.nemico("hob").du, sim.nemico("hob").pf) == (12, 22, 10)
+    assert (sim.nemico("hob", 3).au, sim.nemico("hob", 3).du, sim.nemico("hob", 3).pf) == (13, 23, 10)
+    assert (sim.nemico("hob").au, sim.nemico("hob").du) == (12, 22)  # feroce, ferocia 2 del simulatore
 
 
 def test_mazzo():
@@ -81,7 +82,7 @@ def test_bonus_eroi_dara_contro_orchi():
 
 
 def test_fronti_e_gorthak():
-    cita("18", 69, "| 3 |"); cita("18", 71, "| 2 |"); cita("19", 232, "sale di uno")
+    cita("18", 69, "| 3 |"); cita("18", 71, "| 2 |"); cita("19", 234, "sale di uno")
     b = battaglia()
     assert [b.fronte(b.sett[n]) for n in sim.SETTORI] == [3, 3, 2, 2]
     b.gorthak_in_campo = True
@@ -89,7 +90,7 @@ def test_fronti_e_gorthak():
 
 
 def test_breccia_del_cancello_giorni_2_e_3():
-    cita("19", 234, "il fronte del Cancello è 4"); cita("D2", 1620, "dall'alba il fronte del Cancello è 4")
+    cita("19", 236, "il fronte del Cancello è 4"); cita("D2", 1621, "dall'alba il fronte del Cancello è 4")
     b = battaglia(); b.g = 2
     assert b.fronte(b.sett["Cancello"]) == 4
     b.g = 1
@@ -99,7 +100,7 @@ def test_breccia_del_cancello_giorni_2_e_3():
 
 
 def test_macigni_due_a_d20_piu_9():
-    cita("19", 231, "d20 + 9")
+    cita("19", 233, "d20 + 9")
     b = battaglia(); b.d = Dadi(1, 17, 1, 16)   # reparto, dado, reparto, dado
     s = b.sett["Cancello"]
     b.macigni(s)
@@ -122,7 +123,7 @@ def test_formazione_tattica():
 
 
 def test_grimjaw_piu_uno():
-    cita("19", 235, "**+1** ad AU e DU")
+    cita("19", 237, "**+1** ad AU e DU")
     e = sim.nemico("hob")
     assert sim.au_di(e, [e], grimjaw=True) == 13 and sim.du_di(e, [e], grimjaw=True) == 23
 
@@ -262,7 +263,7 @@ def test_eroe_ferito():
 
 
 def test_grimjaw_entra_dove_ci_sono_piu_tacche():
-    cita("19", 270, "più tacche ieri")
+    cita("19", 272, "più tacche ieri")
     b = battaglia()
     b.tacche_ieri = {"Cancello": 0, "Mura": 2, "Torre Ovest": 0, "Torre Est": 0}
     assert b.settore_di_grimjaw() == "Mura"
@@ -278,7 +279,7 @@ def test_soffio_giorno_3_sulle_mura():
 
 
 def test_palla_di_fuoco():
-    cita("19", 233, "d20 + 5 contro 16")
+    cita("19", 235, "d20 + 5 contro 16")
     b = battaglia(); s = b.sett["Mura"]
     b.d = Dadi(1, 4, 11)       # reparto, d4, TS 11+5 = 16: dimezza
     b.palla(s)

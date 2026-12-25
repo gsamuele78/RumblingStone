@@ -7759,3 +7759,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Consegna al DM:** ha chiesto le sei schede nell'ordine dei blocchi nuovo, le ha ricevute il 25/12 alle 15:52 e finora non ha segnalato nulla. Non è un'approvazione: un rilievo che arriva dopo si corregge dopo.
 - **Rilievi lasciati aperti:** «RI 15» (scudo di Harbek) non è spiegata nella scheda. Le descrizioni dei talenti sono riscontrate sull'SRD solo in parte.
 - **Questioni aperte:** «in un round se ne spende al massimo uno» (Punto eroe) vale per eroe o per tavolo? PFU per tipo di reparto (Guardia 12, veterani 11, balestrieri 9): il thread della battaglia li conferma voluti nel libretto `ARC08-18`; `ARC08-02` dice 10 come regola generale, e che la differenza sia stata decisa come canone non è verificato. Nala ha il *Kit da Scasso Perfetto* ma nessun grado in Scassinare Serrature e Disattivare Congegni, che senza gradi non si tentano. Il libretto non dice che cosa guida Yrsa se Borin è giocato e tutti gli altri settori pure: la scheda non lo inventa. La velocità del cavallo di Yrsa non ha una fonte. Per il foglio di consegna: la colonna «Prima» è la versione su main fra il 18/12 e il 24/12 (commit `a9d9c8ab`), e il ramo `campaign-group-rumblingstone` ha per Dara e Nala 6 m dove «Prima» dice 9 m, per Yrsa 9 m dove dice 6 m: va chiesto quale copia hanno i giocatori.
+
+### MS-0626 · 2026-12-25 · ARC-08: la ferocia normale dell'assedio è terrificante
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 ferocia terrificante orda numeri-stampati sim-urgenze brecce misura
+- **Origine:** il DM ha scelto, il 25/12, che l'orda dell'assedio sia terrificante, cioè +1 ad AU e DU di ogni reparto nemico, e che sia la regola normale: i numeri stampati dei nemici sono già aumentati ovunque compaiono, e il DM non somma nulla al tavolo.
+- **Testo:** Nel simulatore la ferocia 3 è esattamente +1 ad AU e DU su tutti i reparti dell'orda (`sim.nemico`, `ferocia − 2`, PFU invariati): la scelta del DM coincide con il modello. Nuovi numeri: hobgoblin 13/23/10, guerrieri 9/21/11, orchi 10/17/8, lupi e goblin 10/20/10. Bianco contro 35, 31, 32, 32. Aggiornati ARC08-18 (gradini 1-2, §10 e §11, esempio di Harbek), ARC08-19 (§2, §4, tabella di riferimento con le misure, Grimjaw, tabella dei comandanti), ARC08-DEF-1 (tabelle e round dell'avanguardia) e ARC08-DEF-2 (tabella dei reparti, bianco, DU 23 della galleria). Scaramuccia e battaglia media (ARC08-05..09) non toccate.
+- **Decisioni:** la scala della ferocia resta com'era (normale −2, feroce −1, terrificante come nel libretto), ribasata: il libretto ora è terrificante. Le leve «troppo liscio» che alzavano l'orda a terrificante non hanno più un grado sopra: lasciato come domanda al DM in ARC08-19 §11 e DEF-2, senza regole nuove.
+- **Misura:** `misura_fer` (driver fuori dal repo) su `urgenze.py`, schema C2, politica «stato», 3 semi × 4.000. Ferocia 2 riproduce 84,7 / 29,9 contro il 84,8 / 29,8 registrato; ferocia 3 dà 70,0 / 12,7 (senza brecce G1-2). Breccia nel G3: 56,7 / 96,9. Il sim resta con `ferocia=2` come default.
+- **Limiti:** le percentuali di prova del 2026-10-21 sulla ferocia (in ARC08-19 §4 e nella prova dei round di DEF-1) non sono state rifatte con i numeri nuovi; ARC08-01, ARC08-02, ARC08-15, la guida agli scontri e la guida di massa di `08_…` citano ancora i numeri vecchi e restano da aggiornare.
+- **Numero:** MS-0626, provvisorio fino al coordinatore.
+

@@ -170,3 +170,34 @@ capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
 
 Limiti: chi gioca «bene» guarda un round solo; il duello è su una linea, e gli eroi
 fanno sempre la mossa più ovvia; nella battaglia entra un eroe solo.
+
+## Ferocia terrificante come regola normale (25/12)
+
+Il DM ha scelto che l'orda dell'assedio sia **terrificante** (ferocia 3 nel simulatore:
++1 ad AU e DU di ogni reparto dell'orda, PFU invariati; `sim.nemico`, `ferocia − 2`).
+Nei libretti i numeri stampati sono già quelli di terrificante: hobgoblin 13/23/10,
+guerrieri 9/21/11, orchi 10/17/8, lupi e goblin 10/20/10.
+
+Misure con `urgenze.Battaglia`, schema C2, politica «stato», squadra A, 3 semi × 4.000
+(`ferocia` è il solo parametro cambiato; driver fuori dal repo). «Bene» = gioco buono,
+«caso» = gioco a caso. «Breccia G3» = partite con almeno una breccia nel terzo giorno.
+
+| Ferocia | Senza brecce G1-2, bene / caso | Breccia G3, bene / caso | Un obiettivo fallito, bene / caso |
+|---|---|---|---|
+| 1 (normale, −2 sul libretto) | 93,7 / 50,4 | 17,2 / 70,8 | 0,0 / 12,6 |
+| 2 (feroce, −1) | 84,7 / 29,9 | 34,5 / 87,0 | 0,0 / 33,5 |
+| 3 (terrificante, nuova normale) | **70,0 / 12,7** | 56,7 / 96,9 | 0,4 / 66,7 |
+
+Confronto con prima: 84,8 / 29,8 (ferocia 2, la base precedente). La riga 2 riproduce
+quella base entro l'errore, quindi la misura è coerente. Dopo: **70,0 / 12,7**.
+
+Che cosa sono i due numeri: «senza brecce G1-2» è la quota di battaglie in cui il
+settore non cede nei giorni 1 e 2 (la soglia del gioco buono è 60-85; quella del gioco
+a caso è sotto 40). «Breccia G3» è la quota di battaglie in cui il terzo giorno apre una
+breccia. Il terzo giorno, e non i giorni 3-4, perché l'assedio dura tre giorni.
+
+Limiti: il simulatore resta con `ferocia=2` nel default di `sim.PARAMETRI` (cambiarlo
+spostava tutte le misure storiche di questa cartella). Le misure sono su
+`urgenze.py`, non sulla scaramuccia né sulla battaglia media (ARC08-05..09), che non
+sono state toccate. La riga «feroce» della tabella di ARC08-19 §4 usa questi numeri;
+le percentuali del 2026-10-21 sono state tolte da lì.

@@ -96,13 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | Battaglia campale ARC-08, dopo la lettura al volo: il libretto dice subito dove… | ✅ scelte del DM applicate (25/12), 96 test del simulatore verdi; almeno un eroe morto in 17-36 assedi su cento; a caso si resta sotto la soglia 40; aperti la d… |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-377: il controllo della legenda delle mappe (simboli e ruoli senza voce, voci… | 72 mappe su main: 3 falliscono e stanno in elenco, le altre passano; `verifica_mappe` 0 bloccanti |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-367: la ferocia normale dell'assedio è terrificante (+1 AU e DU a ogni repart… | `ARC08-18`, `ARC08-19`, `ARC08-DEF-1`, `ARC08-DEF-2`, `plans/esperimenti/battaglia-campale-2026-12-24` |
 | 2026-12-24 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Italiano delle serate 1 e 2 (frasi tradotte dall'inglese; le quattro votate al… | 🟡 la misura automatica del traduttese sui testi è del thread schede |
-| 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 623 voci, l'ultima MS-0623 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 624 voci, l'ultima MS-0626 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
