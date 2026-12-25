@@ -5209,7 +5209,7 @@ cortile, in fossa coperta, e si raggiungono a piedi: anche la B1 in D10
 | Cavo | durezza 15, 30 pf; rompere: Forza **CD 31** | mithral dell'SRD, 30 pf per pollice, con una catena spessa un pollice; CD 26 della catena dell'SRD, più 5 del trattamento alchemico, che è una scelta del DM e non è SRD |
 | Il drago rompe un cavo | Forza d20+11 contro CD 31: solo con il 20, 5% per cavo, un'azione standard | For 33 del Vecchio |
 | Il drago lo morde o lo frusta | morso 20 − 15 = 5 danni, coda 23 − 15 = 8; un cavo regge circa 4 code | durezza 15 |
-| Balista con rampino | contatto +10 contro **CA 13**: aggancia con 3, il 90%; gittata: incremento 36 m, come la balista pesante nanica di ARC-08 `[INFERRED — l'incremento di 36 m vale anche per la balista del 372?; base: ARC08-02, Balista Pesante Nanica, incremento 36 m, SRD]` | contatto del Vecchio in A.1-bis |
+| Balista con rampino | contatto +10 contro **CA 13**: aggancia con un tiro di 3 o più, il 90%; gittata: incremento 36 m, come la balista pesante nanica di ARC-08 `[INFERRED — l'incremento di 36 m vale anche per la balista del 372?; base: ARC08-02, Balista Pesante Nanica, incremento 36 m, SRD]` | contatto del Vecchio in A.1-bis |
 | Argano | 4 nani con FOR 16: d20+3, +4 dai tre che aiutano (tetto del DM) = **d20+7** contro la Forza del drago **d20+11**; a parità vince il drago: i nani vincono il **30%** | SRD, *Aiutare un altro*, +2 per aiutante; senza il tetto del DM, tre aiutanti danno +6: d20+9, il 38% |
 | Discesa | 6,5 m per argano vinto, tetto = 19,5 − 6,5 × vittorie; a terra con tre | quota del drago 19,5 m dalla lavagna; scala scelta dal DM `[CANONE — DM 2026-12-09, 18:08]` |
 | Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
@@ -5225,6 +5225,11 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
 - **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. L'ascia da guerra nanica +1 del
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: la scheda è quella di A.5, Guerriero 11]`<!-- /apparato -->
+- **Chi serve il congegno.** Quattro nani in ogni fossa, dodici in tutto, presi
+  dagli 800 veterani della guarnigione: i totali non cambiano. Al round 1 uno
+  tira la balista col rampino, un colpo solo, e gli altri tre stanno già
+  all'argano; dal round 2 lo manovrano tutti e quattro.
+  Le guardie reali restano in fila col re.<!-- apparato -->`[INFERRED — I serventi sono questi?; base: mappa degli argani M7-B, 4 nani per argano; scelta del coordinatore del 2026-12-25, reversibile]`<!-- /apparato -->
 - **Il grido degli argani** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`. «Drakh
   gorûn» è un comando in nanico: lo grida il re quando il drago picchia, ed è il
   segnale per gli argani, solo alla picchiata.
