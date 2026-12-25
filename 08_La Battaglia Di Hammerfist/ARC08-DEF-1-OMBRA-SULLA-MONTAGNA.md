@@ -1306,6 +1306,8 @@ qualcuno ci pensa, funzionano.
 del campo li richiama, e tornano indietro. Chi resta a terra lassù è perduto per l'assedio: vale «Un
 pregen muore» (§8). Se era il solo ad aver contato, il numero si perde con
 lui, e la ricognizione è «allarme, e niente vista».
+Il corpo si recupera ad assedio finito, quando il campo è dei nani.<!-- apparato -->
+`[INFERRED — Il corpo del pregen rimasto in cima si recupera ad assedio finito?; base: il DM ha deciso che torna solo allora; scelta del coordinatore, da confermare a Jfs]`<!-- /apparato -->
 
 **Con tre eroi** gli orchi e i round restano questi: cambiano solo gli scout,
 che sono sei.
