@@ -143,7 +143,7 @@ APPARATO = re.compile(r"<!-- apparato -->.*?<!-- /apparato -->", re.S)
 def _copia_del_dm(mp: Path, man: dict, cap: dict, src: str) -> list[str]:
     """Una mappa con «copia-dm» nel nome porta i segreti della scena: non entra
     in un manifest dei giocatori né in un capitolo da consegnare."""
-    if "copia-dm" not in Path(src).name.lower():
+    if not re.search(r"copia-(del-)?dm", Path(src).name, re.I):
         return []
     per_giocatori = "GIOCATOR" in mp.name.upper() or "GIOCATOR" in str(man.get("banner", "")).upper()
     if per_giocatori or cap.get("tag") == "player":

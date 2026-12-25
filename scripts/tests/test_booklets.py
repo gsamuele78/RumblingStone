@@ -786,6 +786,7 @@ class TestCopiaDelDM(unittest.TestCase):
 
     def test_nel_volume_dei_giocatori_e_un_errore(self):
         self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "m7b-copia-DM.svg"))
+        self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "map05_copia-del-dm-non-mostrare.svg"))
 
     def test_in_un_capitolo_da_consegnare_e_un_errore(self):
         self.assertTrue(self._errori("X-BOOKLET.manifest.json", "player", "m7b-copia-DM.svg"))

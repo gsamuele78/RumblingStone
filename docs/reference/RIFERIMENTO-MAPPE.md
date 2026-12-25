@@ -126,7 +126,7 @@ python3 scripts/dm.py maps texture
 
 # 3) le due mappe del confronto in PNG, da guardare accanto alla versione a glifi
 python3 scripts/export_map_png.py '07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/rendered-texture/M7-D-livello-1-1372_map01_m7-d-1372-il-corridoio-della-fucina-livello-1-gi.svg' -o /tmp/M7-D-oggetti.png
-python3 scripts/export_map_png.py '07_il Portale Della Forgia Eterna/Mappe/rendered-texture/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg' -o /tmp/ARC07-cortile-oggetti.png
+python3 scripts/export_map_png.py '07_il Portale Della Forgia Eterna/Mappe/rendered-texture/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg' -o /tmp/ARC07-cortile-oggetti.png
 
 # 4) se la prova va, tutti i modelli di Poly Haven, poi di nuovo il tema
 .venv/bin/python scripts/build_oggetti_cc0.py
