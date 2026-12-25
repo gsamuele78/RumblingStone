@@ -312,7 +312,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; BH54 ; Borin Giuraferro (Ftr) ; BG
 @mark 9 ; AD69 ; Dara Occhiolesto (Rgr) ; DO
 @mark 10 ; AC69 ; Balestrieri Torre Ovest (GS 3)
-@mark 11 ; CM69 ; Balestrieri Torre Est (GS 3)
+@mark 11 ; CM69 ; Torre Est: 10 balestrieri (GS 3); con gli 8 serventi, 18 segnalini
 @mark 12 ; AY66 ; Nala Cantapietre (Brd) ; NC
 @mark 13 ; BB69 ; Bastione G1: 30 veterani, 10 balestrieri, 8 serventi
 @mark 14 ; BP69 ; Bastione G2: 30 veterani, 10 balestrieri, 8 serventi
@@ -657,6 +657,8 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
 
+> Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dal mazzo nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi a fine giorno è nel mazzo non torna. Le caselle di quei reparti le sceglie il DM al momento.
+>
 > Gli stati sono esiti aperti (D13): il trigger è dei dadi e delle scelte
 > dei PG (quanto riescono a rallentare i danni strutturali), mai del
 > copione — i PF/giorno sopra sono il ritmo di riferimento del file, non

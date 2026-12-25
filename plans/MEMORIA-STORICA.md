@@ -7802,3 +7802,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti:** le percentuali di prova del 2026-10-21 sulla ferocia in ARC08-19 §4 non sono state rifatte dove valgono ancora; quelle dell'avanguardia in DEF-1 sì (`avanguardia.py 3 R`, 3.000 serate, seme 1372). Le note di ARC08-06 e ARC08-09 vanno ritoccate dopo il 6/1. ARC08-01, 02 e 03 tengono i valori di base delle schede (hobgoblin AU +6, DU 18), perché l'AU è l'attacco della creatura singola (DM 2026-11-09), con il rimando ai numeri dell'assedio (ARC08-18 §11).
 - **Risolto:** l'AU 13 degli hobgoblin torna con la scheda del veterano dell'orda, Warrior 5 con For 14 (il 4° DV dà +1 a una caratteristica, come nelle schede W4 e W6): spada +9, e lo scarto è +4, non +5. Il conto è ricostruito, non ricavato dalle vecchie schede di prima del 2026-11-09. Resta un'INFERRED sull'AU del reparto (regola di casa, reversibile dal DM). I numeri del libretto non sono stati toccati.
 - **Numero:** MS-0626, provvisorio fino al coordinatore.
+
+### MS-0627 · 2026-12-25 · R-346: i contratti delle mappe ARC-08 seguono il testo
+
+- **Data:** 2026-12-25
+- **PR:** #1129
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc08 mappe contratti json 1d 1a-2 1a-3 2a 3z borin dagmar balestrieri
+- **Origine:** lavoro del thread ARC-08 sui contratti JSON delle mappe, ramo `contratti-arc08`.
+- **Testo:** nella 1D le unità rosse hanno il nome del testo. Nella 1A-2 ci sono tre tende, due guardie che partono da T21 e Y25 (caselle proposte, il testo non le fissa) e i dormienti: 10 nemici con quattro pregen, 7 con tre. La 1A-3 ha in `note_dm` ciò che Dara vede dal torrione. La 3Z segue `ARC08-DEF-2`: Borin in S19 fra il Re e la bocca est, 20 balestrieri interni, Madre Dagmar in Q20 (il balestriere passa in Q21); i 30 orchi condizionali non sono pedine e la loro rotta non sta sul foglio comune. Nella casella di DEF-2 è tolto il confronto con la vecchia posizione Q15. La 2A dice Torre Est 10 balestrieri e 8 serventi, mette i serventi su due baliste e annota che la fanteria dell'orda entra dal mazzo nei settori.
+- **Decisioni:** la 2B resta com'è su main. La 2B 40×34 è stata mostrata: Jfs il 24/12 ha approvato solo la bozza, con la virata a nord da allargare (cmsg_019sykApdKEBBe8D8NJyiFEGJrmXewDLhDP5TNChG3G9zp); versione finale in attesa del sì. Per la 1D sono approvati i due schizzi, non le mappe vere (cmsg_019sykApdKEBBe8D8NJyiFEGXwmXigt4e6LLS42hVswwJj).
+- **Questioni aperte:** in `ARC08-04-MARCIA-MANO-ROSSA.md` §2 il titolo (riga 40) dice 900 unità e le righe della tabella (47-52) sommano 845; nessuna somma dà il 900, che è nel repo dal 2025-12-29: la scelta è del DM. La 2B è da pubblicare col lavoro 2B/1D.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/fortezza-json/`, `ARC08-DEF-2` (casella di Borin), nodo R-346.
