@@ -58,8 +58,11 @@ Modello semplice, 3.5 (Yrsa PF1e):
   (+18 ai danni, +4 a colpire agli alleati, -2 alla CA del bersaglio contro
   gli altri: Sfida Pressante) vale da quando Yrsa e' accanto al bersaglio;
 - Dara: CA 20 (senza Schivare: al suo posto Mountain Warrior); Tiro Rapido +18/+18/+13/+8 sulla scheda, +19/+19/+14/+9 dalla Torre (Mountain Warrior: +1 a colpire da posizione piu' alta), danni +2 dalla Torre (Colpo dall'Alto del Cragtop Archer) e -1 per incremento (Vista Lontana); il nemico prescelto (+2 contro i
-  giganti) e' contato a colpire e ai danni come sulla scheda di campagna;
-  l'SRD 3.5 lo da' solo ai danni, e c'e' uno scenario con quella lettura;
+  giganti; orchi +4, draghi niente: scelta del DM del 2026-12-25, prima era
+  giganti +4, orchi +6, draghi +2) e' contato a colpire e ai danni;
+  l'SRD 3.5 lo da' solo ai danni, e c'e' uno scenario con quella lettura.
+  Vale contro Gorthak, che e' un ettin (gigante); il sergente e i veterani
+  sono hobgoblin (umanoidi, goblinoidi), e contro di loro non c'e';
 - Ragnhild lancia dalla cinta. Se apre, i nani ritardano finche' non ha
   lanciato le due palle di fuoco (ritardata 13d6 CD 26, rapida 10d6 CD 22).
   Poi, coi nani in mischia, due raggi roventi e i dardi incantati (il primo
@@ -140,6 +143,7 @@ import statistics
 
 R = random.Random(7)
 EROI_PRIMI = False  # --eroi-primi: il limite dei primi quattro giri, per confronto
+PRESCELTO_GIGANTI = 2  # Dara, Nemico Prescelto contro i giganti (DM 2026-12-25; prima 4)
 PUNTO = None  # --punto-eroe: None, "bonus", "azione" o "movimento"
 
 
@@ -337,7 +341,7 @@ def duello(nemici_fn, eroi_nomi, giganti=False, round_max=8, ragn_apre=True, dar
                 boss.danno(25 if e["_dardi"] == 1 else d(5, 4) + 5)  # il primo massimizzato, LI 13
             return
         if e.get("arco"):
-            gb = 2 if giganti else 0
+            gb = PRESCELTO_GIGANTI if giganti else 0
             gc = 0 if dara_srd else gb  # SRD 3.5: il nemico prescelto solo ai danni
             frecce = (19, 19, 14, 9) + ((19,) if spende(e, "azione") else ())
             for bon in frecce:

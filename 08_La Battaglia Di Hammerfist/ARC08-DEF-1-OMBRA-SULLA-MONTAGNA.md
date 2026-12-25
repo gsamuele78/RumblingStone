@@ -1139,7 +1139,8 @@ sotto restano fuori.
   la categoria di Fauci (9 m per categoria d'età).
 - **Le baliste** non servono: i dardi non sono magici, e la RD 10/magia se
   li mangia tutti.
-- **Si può colpire.** Dara a 60 m è al secondo incremento (−1 con Vista Lontana), senza Nemico Prescelto (i draghi non sono fra i suoi nemici): tira a **+19** contro **CA 36**, e colpisce
+- **Si può colpire.** Dara a 60 m è al secondo incremento (−1 con Vista Lontana), e contro i
+  draghi non ha Nemico Prescelto `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`: tira a **+19** contro **CA 36**, e colpisce
   con 17 (col corredo, qui sotto «Il corredo»). *Colpo
   infuocato* di Harbek (66 m) lo raggiunge, e la RI 22 si supera con d20 +12.
 - **La risposta.** Se qualcuno lo colpisce, Fauci risponde **una volta**:
@@ -1945,7 +1946,7 @@ giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per gra
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
 | **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
-| **Dara** | 102 | 20 | +5 | **+20** (+24 contro gli orchi, +22 contro i giganti, +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
+| **Dara** | 102 | 20 | +5 | **+20** (+24 contro gli orchi, +22 contro i giganti `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`; +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
 | **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+16**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +3, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +2, Scalare +2, Equilibrio +4, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |

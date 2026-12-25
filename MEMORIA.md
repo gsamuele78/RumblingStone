@@ -86,12 +86,12 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In un ramo locale, non ancora su main. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; rilettura solo di lettori simulati (lettu… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | R-264, Nemico Prescelto di Dara | R-264, scelta di Jfs su card: Dara ha il Nemico Prescelto del ranger 8° (orchi +4, giganti +2, niente draghi); ricalcolati schede, guida, regolamento, segreti… |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, Dara Occhiolesto ha il Nemico Prescelto del ranger 8° dell'SRD (scelta d… | 🟡 In un ramo locale. Duelli risimulati: Dara da sola fa fuggire Gorthak 95 volte su cento in 3,8 round (erano 86 in 3,0); con Borin, Borin va a terra 81 volte… |
+| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12: Yrsa può morire come gli altri eroi e torna ad assedio… | 🟡 le schede dicono ancora +6/+4/+2; resta aperto chi tiene lo stendardo se Yrsa è morta |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-050: la v28 del Drappo (pipeline ibrida FLUX 3), approvata da Jfs, sostituisc… | 🟡 approvata con difetti noti, scritti nel nodo (scala di 4 teste su 9, cavalieri, barba, manica, velo, neo, incarnato, 864×1536); non ancora su main; il nodo r… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12 su card: corrette le quattro frasi votate delle serate… | ✅ i disegni del lato ovest sono entrati con la #1119 |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le baliste nascoste coi cavi, col re in campo, diventano la scena normale del d… | 🟡 non giocata coi numeri nuovi |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In un ramo locale, non ancora su main. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; rilettura solo di lettori simulati (lettu… |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-338: la mappa DM degli argani nel cortile del 372 segue la M7-B approvata (mu… | 🟡 Schizzo provvisorio, solo per il DM: lo sostituisce la mappa nello stile delle altre. Fosse, baliste e gru in posizione diversa dal testo da 3 gruppi a 0; ne… |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
 | 2026-12-24 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Italiano delle serate 1 e 2 (frasi tradotte dall'inglese; le quattro votate al… | 🟡 la misura automatica del traduttese sui testi è del thread schede |
@@ -102,7 +102,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 620 voci, l'ultima MS-0619 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 621 voci, l'ultima MS-0621 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
