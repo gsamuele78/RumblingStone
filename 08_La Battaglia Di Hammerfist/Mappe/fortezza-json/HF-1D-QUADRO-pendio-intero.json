@@ -1,0 +1,431 @@
+{
+ "schema_version": "1.0",
+ "title": "MAPPA 1D-QUADRO: Il pendio, perché si combatte qui",
+ "scale_m_per_square": 1.5,
+ "units_in": "squares",
+ "map_size": [
+  24,
+  16
+ ],
+ "base_terrain": "🟩",
+ "north": "N",
+ "regions": [
+  {
+   "terrain": "🔳",
+   "rect": [
+    0,
+    0,
+    2,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    4,
+    0,
+    20,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    0,
+    1,
+    24,
+    1
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    2,
+    2,
+    2,
+    1
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    3,
+    3,
+    2,
+    1
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    5,
+    4,
+    3,
+    1
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    8,
+    5,
+    2,
+    1
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    9,
+    6,
+    2,
+    1
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    10,
+    7,
+    1,
+    2
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    8,
+    1,
+    5
+   ],
+   "label": "Terra battuta / sentiero"
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    11,
+    14,
+    1,
+    2
+   ],
+   "label": "Terra battuta / sentiero"
+  }
+ ],
+ "structures": [
+  {
+   "type": "🌾",
+   "rect": [
+    1,
+    6,
+    1,
+    4
+   ]
+  },
+  {
+   "type": "🌾",
+   "rect": [
+    0,
+    7,
+    1,
+    3
+   ]
+  },
+  {
+   "type": "🌾",
+   "rect": [
+    22,
+    6,
+    1,
+    4
+   ]
+  },
+  {
+   "type": "🌾",
+   "rect": [
+    23,
+    7,
+    1,
+    3
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    2,
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    11,
+    5,
+    2,
+    2
+   ]
+  }
+ ],
+ "hazards": [
+  {
+   "type": "💀",
+   "at": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    5,
+    10
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    7,
+    6
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    9,
+    10
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    14,
+    10
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    16,
+    6
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    18,
+    10
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    20,
+    6
+   ]
+  }
+ ],
+ "units": [
+  {
+   "token": "⚫",
+   "at": [
+    11,
+    13
+   ],
+   "name": "Boss / comandante"
+  },
+  {
+   "token": "🔴",
+   "at": [
+    0,
+    6
+   ],
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔴",
+   "area": {
+    "rect": [
+     4,
+     13,
+     3,
+     1
+    ]
+   },
+   "quantity": 3,
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔴",
+   "area": {
+    "rect": [
+     8,
+     13,
+     3,
+     1
+    ]
+   },
+   "quantity": 3,
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔴",
+   "area": {
+    "rect": [
+     14,
+     13,
+     3,
+     1
+    ]
+   },
+   "quantity": 3,
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔴",
+   "area": {
+    "rect": [
+     18,
+     13,
+     3,
+     1
+    ]
+   },
+   "quantity": 3,
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔴",
+   "at": [
+    23,
+    6
+   ],
+   "name": "Nemico standard"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    5,
+    5
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    7,
+    9
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    16,
+    9
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    18,
+    5
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    3,
+    5
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    5,
+    9
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    7,
+    5
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    9,
+    9
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    14,
+    9
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    16,
+    5
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    18,
+    9
+   ],
+   "name": "Creatura evocata / bestia"
+  },
+  {
+   "token": "🟢",
+   "at": [
+    20,
+    5
+   ],
+   "name": "Creatura evocata / bestia"
+  }
+ ],
+ "nomi_in_legenda": {
+  "🏰": "La cinta, 12 m",
+  "🔳": "La cinta, 12 m, coi merli",
+  "🟫": "Sentiero",
+  "🟩": "Pendio, in discesa verso sud",
+  "🌲": "Pino",
+  "🪵": "Pino abbattuto, terreno difficile",
+  "💀": "Fossa a metà, coi pali",
+  "🌾": "Boscaglia: 20% di essere mancati",
+  "⚫": "Sergente hobgoblin",
+  "🪨": "Frana tenuta dalle corde",
+  "🔵": "Eroe con la sua squadra",
+  "🟢": "Guastatori, scavano",
+  "🔴": "Hobgoblin in file",
+  "🚪": "Cancello: la salvezza"
+ },
+ "notes": [
+  "Contratto della griglia «MAPPA 1D-QUADRO: Il pendio, perché si combatte qui» di Hammerfist-L1-REVISED-Ultra-Clear.md: griglia e contratto restano identici (scripts/tests/test_contratti_mappe.py)."
+ ]
+}

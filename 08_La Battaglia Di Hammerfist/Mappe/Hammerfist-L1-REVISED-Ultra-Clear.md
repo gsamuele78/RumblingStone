@@ -14,6 +14,7 @@
 2. **MAPPA 1A-1 REVISED** — Il Sentiero Nascosto (20×100, 1,5 m)
 3. **MAPPA 1A-3 REVISED** — Campo della Mano Rossa (60×60, 3 m/quadretto, strategica)
 4. **MAPPA 1D** — Il pendio sotto le mura, l'avanguardia (12×12, 1,5 m)
+5. **MAPPA 1D-QUADRO** — Il pendio intero: cantieri, arrivi e ritirata (24×16, fuori scala)
 
 ---
 
@@ -686,40 +687,162 @@ le mura; il pendio scende a sud, verso la valle e la cresta di Grimjaw, a
 400 m fuori mappa.
 
 ```
-MAPPA 1D: Il pendio sotto le mura
-12 col × 12 righe · 1,5 m
-COLONNE:  A B C D E F G H I J K L
-01 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰
-02 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-03 🌲 🟩 🟩 🪵 🪵 🪵 🪵 🪵 🟩 🟩 🟩 🌲
-04 🟩 💀 💀 🟩 🟩 🟩 🟩 🟩 🟩 💀 💀 🟩
-05 🟩 🔵 🟩 🟩 🪨 🪨 🪨 🟩 🟩 🔵 🟩 🟩
-06 🌲 🟩 🟩 🟩 🪨 🪨 🪨 🟩 🟩 🟩 🟩 🌲
-07 🟩 🟩 💀 💀 🟩 🟫 🟩 🟩 💀 💀 🟩 🟩
-08 🟩 🟩 🔵 🟩 🟩 🟫 🟩 🟩 🟩 🔵 🟩 🟩
-09 🌲 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🌲
-10 🟩 🟩 🌾 🌾 🟩 🟩 🟫 🟩 🌾 🌾 🟩 🟩
-11 🟩 🔴 🌾 🌾 🟩 ⚫ 🟫 🟩 🌾 🌾 🔴 🟩
-12 🌲 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟩 🟩 🟩 🌲
-LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa verso sud · 🪵 pino abbattuto, 7,5 m di tronco, terreno difficile · 💀 fossa a metà, 3 × 1,5 m: un cantiere · 🪨 la frana, legata con le corde: 4d6 su F7-G12, Riflessi CD 15 dimezza · 🌲 pino · 🌾 boscaglia, occultamento 20% · 🔵 gli eroi · 🔴 lupi e hobgoblin · ⚫ il sergente
+════════════════════════════════════════════════════════════════════════
+ MAPPA 1D: Il pendio sotto le mura
+════════════════════════════════════════════════════════════════════════
+COL →  A B C D E F G H I J K L
+01    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳
+02    🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫
+03    🌲🟩🟩🪵🪵🪵🪵🪵🟩🟩🟩🌲
+04    🟩💀💀🟩🟩🟩🟩🟩🟩💀💀🟩
+05    🟩🔵🟩🟩🪨🪨🪨🟩🟩🔵🟩🟩
+06    🌲🟩🟩🟩🪨🪨🪨🟩🟩🟩🟩🌲
+07    🟩🟩💀💀🟩🟫🟩🟩💀💀🟩🟩
+08    🟩🟩🔵🟩🟩🟫🟩🟩🟩🔵🟩🟩
+09    🌲🟩🟩🟩🟩🟫🟫🟩🟩🟩🟩🌲
+10    🟩🟩🌾🌾🟩🔴🔴🟩🌾🌾🟩🟩
+11    🟩🔴🌾🌾🟩⚫🟫🟩🌾🌾🔴🟩
+12    🌲🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🌲
+════════════════════════════════════════════════════════════════════════
+LEGENDA · 🔵 gli eroi con le squadre · 🔴 hobgoblin · ⚫ il sergente · 🪨 la frana legata
 @north N
-@mark 1 ; B5 ; Borin e la Guardia del Cancello
+@stile simboli
+@nome 🏰 ; La cinta, 12 m
+@nome 🔳 ; La cinta, 12 m, coi merli
+@nome 🟫 ; Sentiero
+@nome 🟩 ; Pendio, in discesa verso sud
+@nome 🌲 ; Pino
+@fazioni
+@nomi-interi
+@nome 🪵 ; Pino abbattuto, terreno difficile
+@nome 💀 ; Fossa a metà, coi pali
+@nome 🌾 ; Boscaglia: 20% di essere mancati
+@nome ⚫ ; Sergente hobgoblin
+@nome 🪨 ; Frana tenuta dalle corde
+@nome 🔵 ; Eroi con le squadre
+@nome 🔴 ; Hobgoblin
+@ruolo F10-G10 ; veterano
+@ruolo B11-B11 ; lupo
+@ruolo K11-K11 ; lupo
+@zone A1-L1 ; La cinta, merlatura a sud
+@fossa B4-C4 ; Fossa 1
+@fossa J4-K4 ; Fossa 2
+@fossa C7-D7 ; Fossa 3
+@fossa I7-J7 ; Fossa 4
+@tronco D3-H3 ; Pino abbattuto
+@legati E5-G6
+@impronta F7-G12 ; SASSI
+@partenza E8
+@mark 1 ; B5 ; Borin o Yrsa: la Guardia del Cancello, guidata da Borin o, se manca, da Yrsa
 @mark 2 ; J5 ; Dara e i balestrieri
 @mark 3 ; C8 ; Harbek e i veterani
 @mark 4 ; J8 ; Nala e i veterani
-@mark 5 ; F11 ; il sergente (dal round 3)
-@zone D3-H3 ; Pino abbattuto
-@zone B4-C4 ; Cantiere 1
-@zone J4-K4 ; Cantiere 2
-@zone C7-D7 ; Cantiere 3
-@zone I7-J7 ; Cantiere 4
-@zone E5-G6 ; Frana
-@zone C10-D11 ; Boscaglia
-@zone I10-J11 ; Boscaglia
-@path Verso la cresta (400 m a sud) ; F7 F9 G10 G12 ; #8a5a2b
+@mark 5 ; F11 ; Sergente, dal round 3. Sotto i 31 pf fugge, e cade se va a 0: il duello finisce, il nemico perde il suo +1 e l'eroe torna alla squadra ; SE
+@mark 6 ; E8 ; L'eroe che sfida lascia la sua squadra e parte da qui, e intanto la squadra non prende tacche
+@mark 7 ; G10 ; F10 e G10: veterani del sergente. Se fra gli eroi non ci sono né Borin né Yrsa, al loro posto due hobgoblin in F12 e H12, fermi finché non li attaccate, e il sergente fugge sotto 25 pf
+@mark 8 ; B11 ; B11 e K11: lupi col goblin in sella
+@mark 9 ; E6 ; Chi taglia le corde sta in E5-G6: a monte, al sicuro
+@mark 10 ; G8 ; I sassi colpiscono chiunque è in F7-G12, anche i vostri: 4d6, Riflessi CD 15 dimezza
+@tratto ▼ ; 5,6 5,7 6,8 6,9 ; #6b3f14 ; 5,6.8 ; dove scendono i massi
+@tratto dritta ; 5,8 5,10.6 ; #1f4e9c ; 4.4,9.7 ; prende un colpo da un veterano
+@tratto larga ; 4.8,8 3.6,9.2 3.6,10.4 5,11 ; #1f4e9c ; 2.6,9.2 ; costa un round
+@tratto ▲ ; 6.5,12.9 6,11.6 ; #8b1a1a ; 8.4,12.4 ; il sergente sale da sud
 @tipo tattica esterno
 @luogo Hammerfist, pendio sotto le mura
 @quota 595 m ; s.l.m., il piede della cinta
+@dislivello +75 m ; sulla piana, che comincia 300 m più a sud
+```
+
+
+## MAPPA 1D-QUADRO: IL PENDIO INTERO — PERCHÉ SI COMBATTE QUI
+
+**Dimensioni:** 24 colonne × 16 righe, fuori scala: le quattro squadre stanno
+lungo duecento metri di pendio.
+**Quando si usa:** prima della scaramuccia, per dire dove stanno i cantieri,
+da dove arrivano i nemici e da dove si rientra. Il duello si gioca sulla
+MAPPA 1D.
+
+```
+════════════════════════════════════════════════════════════════════════
+ MAPPA 1D-QUADRO: Il pendio, perché si combatte qui
+════════════════════════════════════════════════════════════════════════
+COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
+01    🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳
+02    🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫
+03    🟩🟩🟫🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+04    🟩🟩🟩🟫🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+05    🟩🟩🟩🟩🟩🟫🟫🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+06    🟩🟩🟩🟢🟩🔵🟩🟢🟫🟫🟩🪨🪨🟩🟩🟩🟢🟩🔵🟩🟢🟩🟩🟩
+07    🔴🌾🟩💀🟩🟩🟩💀🟩🟫🟫🪨🪨🟩🟩🟩💀🟩🟩🟩💀🟩🌾🔴
+08    🌾🌾🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🌾🌾
+09    🌾🌾🟩🟩🟩🟩🟩🟩🟩🟩🟫🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🌾🌾
+10    🌾🌾🟩🟩🟩🟢🟩🔵🟩🟢🟩🟫🟩🟩🟢🟩🔵🟩🟢🟩🟩🟩🌾🌾
+11    🟩🟩🟩🟩🟩💀🟩🟩🟩💀🟩🟫🟩🟩💀🟩🟩🟩💀🟩🟩🟩🟩🟩
+12    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+13    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+14    🟩🟩🟩🟩🔴🔴🔴🟩🔴🔴🔴⚫🟩🟩🔴🔴🔴🟩🔴🔴🔴🟩🟩🟩
+15    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+16    🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟫🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
+════════════════════════════════════════════════════════════════════════
+LEGENDA · 🔵 eroi · 🟢 guastatori · 🔴 hobgoblin · ⚫ sergente · 🐺 lupi · 🪨 frana
+@north N
+@deroga posa/nel-muro ; il cancello sta nella cinta coi merli, che è muro
+@stile simboli
+@nome 🏰 ; La cinta, 12 m
+@nome 🔳 ; La cinta, 12 m, coi merli
+@nome 🟫 ; Sentiero
+@nome 🟩 ; Pendio, in discesa verso sud
+@nome 🌲 ; Pino
+@fazioni
+@nomi-interi
+@nome 🪵 ; Pino abbattuto, terreno difficile
+@nome 💀 ; Fossa a metà, coi pali
+@nome 🌾 ; Boscaglia: 20% di essere mancati
+@nome ⚫ ; Sergente hobgoblin
+@nome 🪨 ; Frana tenuta dalle corde
+@fuori-scala
+@nome 🔵 ; Eroe con la sua squadra
+@nome 🟢 ; Guastatori, scavano
+@nome 🔴 ; Hobgoblin in file
+@nome 🚪 ; Cancello: la salvezza
+@ruolo E14-U14 ; hobgoblin
+@ruolo A7-A7 ; lupo
+@ruolo X7-X7 ; lupo
+@scritta N1 ; LE MURA
+@scritta G1 ; CANCELLO
+@legati L6-M7
+@impronta K08-M12 ; Qui passano i sassi
+@fossa D7-D7
+@fossa H7-H7
+@fossa F11-F11
+@fossa J11-J11
+@fossa O11-O11
+@fossa S11-S11
+@fossa Q7-Q7
+@fossa U7-U7
+@mark 1 ; C1 ; Di qui si rientra. Scavate più trappole che potete, poi rientrate prima di essere travolti
+@mark 2 ; F6 ; Borin o Yrsa: la Guardia del Cancello, guidata da Borin o, se manca, da Yrsa
+@mark 3 ; H10 ; Harbek e i veterani
+@mark 4 ; Q10 ; Nala e i veterani
+@mark 5 ; S6 ; Dara e i balestrieri
+@mark 6 ; A7 ; Round 1-2: lupi montati da goblin escono dalla boscaglia, dai due lati, e scendono di traverso
+@mark 7 ; G14 ; Dal round 3: hobgoblin in file, dal basso, e ogni fila distrutta è rimpiazzata
+@mark 8 ; L14 ; Dal round 3: il sergente, che si può sfidare a duello (mappa del duello) ; SE
+@mark 9 ; L6 ; Frana legata con le corde: tagliandole i sassi scendono nella fascia, le squadre ne sono fuori. Chi è nella fascia: 4d6, Riflessi CD 15 dimezza
+@mark 10 ; T3 ; Round 5: un corno dalla cresta, il nemico prende +1. Il comandante guarda da 400 m e non si raggiunge
+@mark 11 ; G12 ; Ogni round di scavo è mezza trappola, contate su tutto il gruppo. A casa con 6 o più trappole: pieno. Con 3-5: parziale. Con meno di 3: fallito
+@tratto 1-2 ; 1.4,7 4.4,6.4 ; #8b1a1a ; 1.8,5 ; lupi, round 1-2
+@tratto 1-2 ; 23.6,7 20.6,6.4 ; #8b1a1a ; 23.2,5 ; 
+@tratto 3 ; 6,13.4 6.6,11.6 ; #8b1a1a ; 6,12.6 ; hobgoblin, dal round 3
+@tratto 3 ; 10,13.4 10,11.6 ; #8b1a1a ; 10,12.6 ; 
+@tratto 3 ; 16,13.4 15.4,11.6 ; #8b1a1a ; 16,12.6 ; 
+@tratto 3 ; 20,13.4 19,11.6 ; #8b1a1a ; 20,12.6 ; 
+@tratto SE ; 12,13.4 12,12.2 ; #8b1a1a ; 13.6,13.2 ; 
+@tratto sassi ; 13,8 12.6,10 12.6,11.6 ; #6b3f14 ; 12.8,9.4 ; la frana tagliata
+@tratto RITIRATA ; 6,5.4 4.6,3.6 3.8,2.4 ; #1f4e9c ; 7,4 ; al cancello, decisa da tutti insieme
+@tratto RITIRATA ; 19,5.4 16,3.6 8,2.6 4.6,2 ; #1f4e9c ; 14,3 ; 
+@tipo tattica esterno
+@luogo Hammerfist, pendio sotto le mura
 @dislivello +75 m ; sulla piana, che comincia 300 m più a sud
 ```
 

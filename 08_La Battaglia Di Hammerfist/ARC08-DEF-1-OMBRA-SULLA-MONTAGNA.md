@@ -2011,7 +2011,7 @@ La griglia ASCII da cui è generata la pianta (si modifica la griglia, poi si ri
 MAPPA 1D: Il pendio sotto le mura
 12 col × 12 righe · 1,5 m
 COLONNE:  A B C D E F G H I J K L
-01 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰
+01 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳
 02 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 03 🌲 🟩 🟩 🪵 🪵 🪵 🪵 🪵 🟩 🟩 🟩 🌲
 04 🟩 💀 💀 🟩 🟩 🟩 🟩 🟩 🟩 💀 💀 🟩
@@ -2020,10 +2020,10 @@ COLONNE:  A B C D E F G H I J K L
 07 🟩 🟩 💀 💀 🟩 🟫 🟩 🟩 💀 💀 🟩 🟩
 08 🟩 🟩 🔵 🟩 🟩 🟫 🟩 🟩 🟩 🔵 🟩 🟩
 09 🌲 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🌲
-10 🟩 🟩 🌾 🌾 🟩 🟩 🟫 🟩 🌾 🌾 🟩 🟩
+10 🟩 🟩 🌾 🌾 🟩 🔴 🔴 🟩 🌾 🌾 🟩 🟩
 11 🟩 🔴 🌾 🌾 🟩 ⚫ 🟫 🟩 🌾 🌾 🔴 🟩
-12 🌲 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟩 🟩 🟩 🌲
-LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa verso sud · 🪵 pino abbattuto, 7,5 m di tronco, terreno difficile · 💀 fossa a metà, 3 × 1,5 m: un cantiere · 🪨 la frana, legata con le corde: 4d6 su F7-G12, Riflessi CD 15 dimezza · 🌲 pino · 🌾 boscaglia, occultamento 20% · 🔵 gli eroi · 🔴 lupi e hobgoblin · ⚫ il sergente
+12 🌲 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🌲
+LEGENDA · 🔳 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa verso sud · 🪵 pino abbattuto, 7,5 m di tronco, terreno difficile · 💀 fossa a metà, 3 × 1,5 m: un cantiere · 🪨 la frana, legata con le corde: 4d6 su F7-G12, Riflessi CD 15 dimezza · 🌲 pino · 🌾 boscaglia, occultamento 20% · 🔵 gli eroi · 🔴 lupi e hobgoblin · ⚫ il sergente
 @north N
 @mark 1 ; B5 ; Borin e la Guardia del Cancello
 @mark 2 ; J5 ; Dara e i balestrieri

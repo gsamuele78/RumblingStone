@@ -34,6 +34,10 @@ def scostamenti(grid: dict) -> list[str]:
     svg = R.render_svg(grid, "p.md")
     dorati = set(re.findall(r'class="pedina-nominata"[^>]*/>(?:(?!<g |<circle class).)*?<text[^>]*>(\w\w)</text>',
                             svg, re.DOTALL))
+    # con «@nomi-interi» il tondo dorato porta il nome al posto della sigla
+    for targa in re.findall(r'class="targa-nome"[^>]*fill="#f2d16b"[^>]*/>((?:<text [^>]*>[^<]*</text>)+)', svg):
+        nome_scritto = " ".join(re.findall(r">([^<]*)</text>", targa))
+        dorati |= {sigla for sigla, nome in NOMI.items() if re.search(nome, nome_scritto, re.IGNORECASE)}
     detti = [_CITAZIONE.sub("", t) for t in testi]
     esito = [f"{sigla} senza segnalino dorato: «{t}»" for sigla, nome in NOMI.items() if sigla not in dorati
              for t in detti[:len(ann["marks"])] if re.search(nome, t, re.IGNORECASE)]
