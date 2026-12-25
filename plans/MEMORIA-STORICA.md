@@ -7856,3 +7856,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** L'ipotesi di partenza, `STILE` non ripristinato, è falsa: tutti i moduli che lo impostano lo rimettono. `render_map_blender._carica()` caricava `compile_map_json` e `render_map_svg` anche se già importati e li sostituiva in `sys.modules`. L'import pigro di `render_map_pianta` si agganciava alla copia nuova, con `STILE` «classico». Basta che pytest raccolga `test_render_map_blender.py` insieme a `test_simboli_mappe.py`. Ora `_carica` riusa il modulo caricato dallo stesso file.
 - **Misura:** su f4b12430 la coppia dà 22 falliti, anche in serie con i file nell'ordine del comando; dopo, 631 passati su sei corse con `-n auto`, una in serie e sei semi a ordine mescolato (serie e parallelo). Suite come in CI: 6564 passati e 65 saltati in parallelo, 290 passati in serie.
 - **Numero:** MS-0630.
+
+### MS-0631 · 2026-12-25 · R-346: il segno dei balestrieri sulla 2A e la copia del DM della 3Z
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc08 mappe 2a 3z balestrieri torre-est segno ruolo richiamo copia-dm orchi round-4
+- **Origine:** la #1129 aveva rinominato il richiamo dei balestrieri della Torre Est; il ruolo si legge dal nome.
+- **Testo:** dieci pedine della 2A erano rimaste dischi senza balestra; il richiamo è ripristinato e `scripts/tests/test_segno_dei_gruppi.py` controlla che ogni schiera richiamata abbia il suo segno. La 3Z comune non ha la rotta degli orchi del round 4: scelta di Jfs su card («Nuova, freccia solo al DM»). La rotta sta in `ARC08-MAPPA-3Z-COPIA-DM.md`.
+- **Misura:** dieci pedine senza segno prima del ripristino; la prova nuova fissa il caso.
+- **Questioni aperte:** `ARC08-DEF-2` r.676 e r.2121 mettono veterani alla Torre Est, la 2A solo balestrieri: decide il DM. R-346 resta aperto.
+- **Numero:** MS-0631.
