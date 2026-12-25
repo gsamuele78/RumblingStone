@@ -3,6 +3,7 @@ ancora quello: se il libretto si sposta, il test lo dice.
 
     python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24/
 """
+import re
 from pathlib import Path
 
 import pytest
@@ -43,26 +44,26 @@ def settore(b, nome, nemici, tipo_au=None):
 
 
 def test_tabella_rosso():
-    cita("18", 284, "1 PFU"); cita("18", 285, "5-9"); cita("18", 286, "10 o più")
+    cita("18", 286, "1 PFU"); cita("18", 287, "5-9"); cita("18", 288, "10 o più")
     assert [sim.fasce_rosso(m) for m in (-1, 0, 4, 5, 9, 10)] == [0, 1, 1, 2, 2, 3]
 
 
 def test_tabella_bianco_contro_22_piu_au():
-    cita("18", 233, "22 + l'AU"); cita("18", 287, "di 1-5"); cita("18", 289, "11 o più")
+    cita("18", 235, "22 + l'AU"); cita("18", 289, "di 1-5"); cita("18", 291, "11 o più")
     assert [sim.fasce_bianco(k) for k in (0, 1, 5, 6, 10, 11)] == [0, 1, 1, 2, 2, 3]
 
 
 def test_ordini():
-    cita("18", 297, "**+4**"); cita("18", 299, "**−2** al bianco")
+    cita("18", 299, "**+4**"); cita("18", 301, "**−2** al bianco")
     assert sim.ORDINI["tenere"] == (None, 4)
     assert sim.ORDINI["caricare"] == (2, -2)
 
 
 def test_reparti_nanici_e_dell_orda():
-    cita("18", 613, "| 11 | 22 | 12 |"); cita("18", 614, "| 10 | 21 | 11 |")
-    cita("18", 615, "| 9 | 18 | 9 |"); cita("18", 622, "| 13 | 23 | 10 |")
-    cita("18", 623, "| 9 | 21 | 11 |"); cita("18", 624, "| 9 | 17 | 8 |")
-    cita("18", 625, "| 10 | 20 | 10 |")
+    cita("18", 615, "| 11 | 22 | 12 |"); cita("18", 616, "| 10 | 21 | 11 |")
+    cita("18", 617, "| 9 | 18 | 9 |"); cita("18", 624, "| 13 | 23 | 10 |")
+    cita("18", 625, "| 9 | 21 | 11 |"); cita("18", 626, "| 9 | 17 | 8 |")
+    cita("18", 627, "| 10 | 20 | 10 |")
     assert sim.NANI["guardia"] == (11, 22, 12)
     assert (sim.nemico("hob", 3).au, sim.nemico("hob", 3).du, sim.nemico("hob", 3).pf) == (13, 23, 10)
     assert (sim.nemico("hob").au, sim.nemico("hob").du) == (12, 22)  # feroce, ferocia 2 del simulatore
@@ -75,14 +76,14 @@ def test_mazzo():
 
 
 def test_bonus_eroi_dara_contro_orchi():
-    cita("18", 629, "Dara **+20** (+24 contro gli orchi")
+    cita("18", 631, "Dara **+20** (**+24** contro gli orchi")
     assert sim.bonus_eroe("Dara", "orchi") == 24
     assert sim.bonus_eroe("Dara", "hob") == 20
     assert sim.bonus_eroe("Borin", "orchi") == 21
 
 
 def test_fronti_e_gorthak():
-    cita("18", 69, "| 3 |"); cita("18", 71, "| 2 |"); cita("19", 234, "sale di uno")
+    cita("18", 71, "| 3 |"); cita("18", 73, "| 2 |"); cita("19", 234, "sale di uno")
     b = battaglia()
     assert [b.fronte(b.sett[n]) for n in sim.SETTORI] == [3, 3, 2, 2]
     b.gorthak_in_campo = True
@@ -136,13 +137,13 @@ def test_sbilanciare():
 
 
 def test_muro_di_scudi():
-    cita("18", 614, "**+6** al bianco")
+    cita("18", 616, "**+6** al bianco")
     b = battaglia(); s = b.sett["Mura"]
     assert b.bonus_bianco(s, s.reparti[0], "tenere", None) - b.bonus_bianco(s, s.reparti[0], "colpire", None) == 6
 
 
 def test_merlature_e_primo_giorno():
-    cita("18", 464, "dal secondo giorno")
+    cita("18", 466, "dal secondo giorno")
     b = battaglia()
     assert b.muro(b.sett["Cancello"]) == 1
     b.g = 2
@@ -152,14 +153,14 @@ def test_merlature_e_primo_giorno():
 
 
 def test_balestrieri_sulle_torri_e_balista():
-    cita("18", 466, "d20 + 10")
+    cita("18", 468, "d20 + 10")
     b = battaglia(); s = b.sett["Torre Ovest"]
     assert b.bonus_rosso(s, s.reparti[0], "colpire") == 2     # morale +1 e torre +1
     assert sim.BALISTA == 10
 
 
 def test_morale_al_massimo_due_sui_dadi():
-    cita("18", 416, "±2")
+    cita("18", 418, "±2")
     b = battaglia(); b.morale = 4
     assert b.mor_dadi() == 2
     b.morale = -5
@@ -167,7 +168,7 @@ def test_morale_al_massimo_due_sui_dadi():
 
 
 def test_morale_reparto_distrutto_e_breccia():
-    cita("18", 422, "**−1**"); cita("18", 423, "**−2**")
+    cita("18", 424, "**−1**"); cita("18", 425, "**−2**")
     b = battaglia(); s = b.sett["Mura"]
     b.cede(s)
     b.applica_morale()
@@ -175,7 +176,7 @@ def test_morale_reparto_distrutto_e_breccia():
 
 
 def test_terza_tacca_e_breccia():
-    cita("18", 442, "terza tacca")
+    cita("18", 444, "terza tacca")
     b = battaglia("niente", trappole=0); s = b.sett["Mura"]
     for _ in range(3):
         b.tacca(s)
@@ -183,7 +184,7 @@ def test_terza_tacca_e_breccia():
 
 
 def test_trappola_annulla_una_tacca_solo_giorni_1_e_2():
-    cita("18", 467, "annulla una tacca")
+    cita("18", 469, "annulla una tacca")
     b = battaglia("niente"); s = b.sett["Mura"]
     b.tacca(s)
     assert s.tacche == 0 and b.trappole == 3
@@ -192,21 +193,21 @@ def test_trappola_annulla_una_tacca_solo_giorni_1_e_2():
 
 
 def test_riserva_entra_nel_settore_che_cede():
-    cita("18", 92, "terzo reparto della schiera")
+    cita("18", 94, "terzo reparto della schiera")
     b = battaglia(); s = b.sett["Cancello"]
     b.cede(s)
     assert len(s.reparti) == 3
 
 
 def test_breccia_non_distrugge_i_reparti():
-    cita("18", 442, "terza tacca")
+    cita("18", 444, "terza tacca")
     b = battaglia(); s = b.sett["Cancello"]
     b.cede(s)
     assert s.reparti[0].pf == 12
 
 
 def test_notte():
-    cita("18", 479, "**recupera 1 PFU**")
+    cita("18", 481, "**recupera 1 PFU**")
     b = battaglia(); s = b.sett["Mura"]
     s.reparti[0].pf, s.reparti[1].pf = 5, 0
     b.notte()
@@ -214,7 +215,7 @@ def test_notte():
 
 
 def test_area_uno_d4_piu_uno_e_ts():
-    cita("18", 334, "**1d4+1 PFU**"); cita("18", 336, "d20 + 4")
+    cita("18", 336, "**1d4+1 PFU**"); cita("18", 338, "d20 + 4")
     b = battaglia(); s = settore(b, "Mura", ["hob"])
     b.d = Dadi(3, 1)           # d4=3, TS fallito
     assert b.area(s, cd=22) == 4
@@ -232,7 +233,7 @@ def test_nala_senza_danni():
 
 
 def test_cure():
-    cita("18", 338, "**1d4 PFU**"); cita("18", 340, "**1**")
+    cita("18", 340, "**1d4 PFU**"); cita("18", 342, "**1**")
     b = battaglia(); s = b.sett["Mura"]; s.reparti[0].pf = 3
     b.d = Dadi(4); b.cura(s, massa=True)
     assert s.reparti[0].pf == 7
@@ -241,7 +242,7 @@ def test_cure():
 
 
 def test_sfidare_solo_col_comandante_nel_settore():
-    cita("18", 346, "Sfidare")
+    cita("18", 348, "Sfidare")
     b = battaglia()
     assert "sfidare" not in b.gesti_legali(b.sett["Cancello"])
     b.gorthak_in_campo = True
@@ -255,7 +256,7 @@ def test_duello_valori_schede_corrette():
 
 
 def test_eroe_ferito():
-    cita("18", 369, "**3d6 danni**"); cita("18", 369, "**−2**")
+    cita("18", 371, "**3d6 danni**"); cita("18", 371, "**−2**")
     b = battaglia(); h = b.eroi["Nala"]
     b.d = Dadi(6, 6, 6)
     b.ferisci(h)
@@ -393,3 +394,35 @@ def test_eroe_del_settore_caduto_rinforza_un_altro():
     inflitti, tracce, prima = {"Cancello": 0}, [], b.decisioni
     b.rinforza(set(), inflitti, tracce)
     assert b.decisioni == prima + 1 and tracce[0][2].nome == nome
+
+
+ORDA_NEI_TESTI = {"hobgoblin": "hob", "guerrieri hobgoblin": "guer", "orchi": "orchi",
+                  "lupi e goblin": "lupi", "lupi e goblin (worg riders)": "lupi"}
+
+
+def test_numeri_dell_orda_terrificante_in_tutti_i_master():
+    """Dal 25/12 l'orda è terrificante (ferocia 3). Il 26 la tabella del bianco di DEF-1 §0-bis
+    era ancora ai numeri di prima: nessun controllo la leggeva."""
+    n = {t: sim.nemico(t, 3) for t in sim.ORDA}
+    visti = 0
+    for f in sorted(ARCO.glob("*.md")):
+        testo = f.read_text(encoding="utf-8")
+        # righe «| hobgoblin | AU | DU | PFU |»
+        for nome, au, du, pfu in re.findall(r"^\|\s*\**([a-z() ]+?)\**\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|", testo, re.M):
+            if nome in ORDA_NEI_TESTI:
+                e = n[ORDA_NEI_TESTI[nome]]; visti += 1
+                assert (int(au), int(du), int(pfu)) == (e.au, e.du, e.pf), f"{f.name}: {nome}"
+        # in prosa «guerrieri hobgoblin (AU 9, DU 21»
+        for nome, au, du in re.findall(r"\b(guerrieri(?:\s+hobgoblin)?|hobgoblin|orchi|lupi e goblin)\s*\(AU (\d+), DU (\d+)", testo):
+            e = n["guer" if nome.startswith("guerrieri") else ORDA_NEI_TESTI[nome]]; visti += 1
+            assert (int(au), int(du)) == (e.au, e.du), f"{f.name}: {nome}"
+    assert visti >= 8
+    # la tabella del bianco: 22 + AU, +1 col sergente, +1 col corno
+    righe = {"1-2": 0, "3-4, col sergente": 1, "3-4, senza il sergente": 0,
+             "5, col corno e col sergente": 2, "5, col corno senza il sergente": 1}
+    testo = (ARCO / "ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md").read_text(encoding="utf-8")
+    for riga, piu in righe.items():
+        celle = re.search(rf"^\| {re.escape(riga)} \|(.*)\|$", testo, re.M).group(1).split("|")
+        lupi, hob = (re.sub(r"[* ]", "", c) for c in celle)
+        assert int(lupi) == 22 + n["lupi"].au + piu, f"DEF-1, round {riga}, lupi"
+        assert hob == "—" or int(hob) == 22 + n["hob"].au + piu, f"DEF-1, round {riga}, hobgoblin"

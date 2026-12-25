@@ -23,7 +23,9 @@ nemici davanti a ciascuno, e li affrontano i reparti di quel settore (§2).
 **Come va a finire.** L'assedio dura tre giorni, e non lo vinci sterminando
 l'orda: si vince e si perde un pezzo alla volta. Alla fine il DM conta le
 brecce, i reparti ancora in piedi, i comandanti cacciati, il Re e la gente che avete protetto, e da quel conto dipende che cosa
-succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Se
+succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Dopo
+il terzo giorno la storia va avanti comunque: il conto decide quanti nani
+affronteranno quello che viene, e in che condizioni sarà il Re. Se
 cedono tutti i settori, per quel giorno è finita.
 
 **Che cosa serve al tavolo.** Per ogni giocatore:
@@ -294,7 +296,7 @@ Il morale dà +1 a tutti e due i dadi e le mura danno +1 al bianco. Il totale è
 
 | Ordine | Effetto |
 |---|---|
-| **Tenere** | niente rosso; **+4** al bianco |
+| **Tenere** | niente rosso; **+4** al bianco (i veterani **+6**) |
 | **Colpire** | nessun modificatore |
 | **Caricare** | **+2** al rosso, **−2** al bianco |
 | **Scavare** (solo sul pendio, §13) | niente rosso; **−2** al bianco; il reparto prepara mezza trappola |
@@ -506,16 +508,16 @@ round dopo.
 
 ---
 
-## 9. Un solo modo di giocare per tutti
+## 9. Un modo solo per tutti, con due eccezioni
 
 All'inizio della giornata scegliete insieme un modo solo per tutti, di norma il
 **B**: ognuno guida il suo eroe e due reparti. Nel **modo A** giocate gli eroi
 nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
-Fa eccezione solo chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre**
-reparti dello stesso tipo, senza scheda e senza gesto. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
-**+8** alle prove di gruppo. Chi preferisce può giocare **l'orda**: pesca i
+La prima eccezione è chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre**
+reparti dello stesso tipo, senza scheda e senza gesto. Chi ha perso l'eroe ne guida **due** al massimo. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
+**+8** alle prove di gruppo. La seconda è chi preferisce giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.
 
@@ -626,8 +628,11 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
 portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
-la ranger Dara **+20** (+24 contro gli orchi, +22 con *grazia del gatto*, +26
-con tutti e due), il guerriero Borin **+21**, la maga Ragnhild **+5**.
+la ranger Dara **+20** (**+24** contro gli orchi e **+22** contro i giganti,
+suoi nemici prescelti; con *grazia del gatto* +2 a ognuno di questi numeri, e un altro +1 a colpire
+i nemici entro 9 metri),
+il guerriero Borin **+21**, la maga Ragnhild **+5**.
+<!-- Dara: il bonus del Nemico Prescelto anche al tiro per colpire è la versione PF1e (ADR-0118); in 3.5 SRD vale solo su danni e prove. Il +1 entro 9 m è Tiro Ravvicinato. -->
 
 Il +1 dei nani contro orchi e goblinoidi vale nei combattimenti sulla mappa. Nel
 gesto Combattere non si aggiunge.
@@ -716,10 +721,11 @@ trappole. Si contano alla fine, e una mezza che avanza è persa. Intanto l'eroe
 fa il suo gesto come sempre: può combattere mentre i suoi scavano.
 
 **Un round di esempio.** Morale +1. I veterani di Harbek (DU 21) scavano, e
-davanti hanno un reparto di guerrieri hobgoblin (AU 9, DU 21). Harbek combatte:
-13 + 13 = **26** contro 21, supera di 5 e toglie **2 PFU**. Tanto basta: la
-squadra non prende tacche. Poi il bianco dei veterani: 7 + 21 + 1 − 2 = **27**
-contro 31, sotto di 4. La squadra perde **1 PFU** e ha preparato mezza trappola.
+davanti hanno un reparto di hobgoblin. Il DM dice i numeri: il rosso deve
+arrivare a 23, il bianco a 35. Harbek combatte:
+15 + 13 = **28** contro 23, supera di 5 e toglie **2 PFU**. Tanto basta: la
+squadra non prende tacche. Poi il bianco dei veterani: 10 + 21 + 1 − 2 = **30**
+contro 35, sotto di 5. La squadra perde **1 PFU** e ha preparato mezza trappola.
 
 **La ritirata è di tutto il gruppo.** Alla fine di ogni round decidete insieme
 se restare o correre alle mura a dare l'allarme. Se correte, il round dopo è
