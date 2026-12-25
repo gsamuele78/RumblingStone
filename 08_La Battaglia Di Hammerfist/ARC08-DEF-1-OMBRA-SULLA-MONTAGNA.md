@@ -1403,7 +1403,7 @@ le carte e sceglie su quale squadra cadono i lupi.
 
 | Round | Cosa arriva | Cosa fa l'orda | Il bianco |
 |---|---|---|---|
-| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia dei due lati e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
+| **1** | **i lupi cavalcati**: un reparto di lupi e goblin per squadra | escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava. Se la ricognizione è finita «visti ma via», i lupi sono **due per squadra** già dal round 1, e lo Sbilanciare vale una volta sola: −2, non −4 | 31 |
 | **2** | ancora i lupi: chi ne ha distrutto uno se ne trova un altro davanti | i lupi feriti restano, quelli nuovi puntano la squadra che ha più mezze trappole | 31 |
 | **3** | **la pattuglia avanzata**: gli hobgoblin, e il **sergente** | il fronte sale a due; il sergente dà **+1** ad AU e DU di tutta l'avanguardia. Da qui ogni reparto distrutto è sostituito da un reparto di hobgoblin, senza fine | 32 i lupi, 35 gli hobgoblin |
 | **4** | niente di nuovo | gli hobgoblin chiudono gli scudi: con due reparti sul fronte hanno +1 DU | come al 3 |
@@ -1583,12 +1583,10 @@ Furiosa (`ARC08-01`).
   della tabella.
 - **La frana** (E5-G6) è dei pregen: chi taglia le corde al round 1 la manda
   sul sentiero, F7-G12, mentre il sergente ci sale. I sassi colpiscono
-  chiunque stia in quella striscia, amici compresi: 4d6, Riflessi CD 15
-  dimezza (MAPPA 1D). I veterani del sergente non ne escono fuori gioco: hanno
+  chiunque stia in quella striscia, amici compresi: 4d6, e un tiro di Riflessi contro la frana, CD 15, dimezza (MAPPA 1D). I veterani del sergente non ne escono fuori gioco: hanno
   43 pf. Le squadre che scavano sono fuori dalla striscia, e chi taglia sta a
-  monte e non rischia. Si taglia quindi prima che l'eroe scenda sul sentiero,
-  oppure l'eroe rischia insieme al sergente. Prima che qualcuno tagli, il DM
-  dice dove cadono i sassi: al tavolo si vede a occhio.
+  monte e non rischia. La striscia è sempre la stessa: il DM la indica sulla mappa prima che
+  qualcuno tagli. Chi taglia quando l'eroe è già in F7-G12 colpisce anche lui.
 - **Dara** tira dalla riga 03, oltre il tronco. Nella versione più dura i veterani hanno l'arco (Bestiario), e al
   round 2 uno dei due tira su di lei invece che sull'eroe in mischia.
 

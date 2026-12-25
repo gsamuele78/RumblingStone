@@ -3187,15 +3187,18 @@ via, e quel lato cade al round tirato<!-- apparato -->
 ovest»: solo se l'ovest è vuoto]`. Il lato ovest è sguarnito se, all'inizio del
 round 4, nessun pregen tiene la scala ovest, il suo camminamento o la torretta, e
 nessuna *barriera di lame* o *muro di pietra* lo chiude. I nani ai posti non
-contano: guardano le rampe. Il DM controlla una volta sola, lì. Allora quattro hobgoblin (Appendice A.12: le cifre
+contano: guardano le rampe. Il DM controlla una volta sola, al round 4, contato
+dall'inizio della scena come quelli dell'orda. Allora altri quattro hobgoblin,
+che non sono i minatori della Scena 5, (Appendice A.12: le cifre
 del guastatore, CA 19, 26 pf) scendono coi rampini dal fianco della montagna e
-al round 4 sono sul camminamento ovest. Un pregen che li raggiunge li combatte
-sulla griglia. Se al round 6 nessuno è arrivato, i nani dell'arco ovest li
-devono buttare giù da soli: tira **2d4**, tanti nani cadono, una volta sola, e i
-quattro con loro. Questo prezzo si paga in più dell'1d4 a round della via
+al round 4 sono sul camminamento ovest. I due soldati di D24 e F24 li tengono
+impegnati fino al round 6. Un pregen che li raggiunge li combatte sulla griglia.
+Se al round 6 nessuno è arrivato, i nani li buttano giù da soli: tira **2d4**
+una volta sola, tanti nani dell'arco ovest cadono, e cadono anche i quattro
+hobgoblin. Questo prezzo si paga in più dell'1d4 a round della via
 vuota; gli orchi della torretta arrivano al loro round. Il DM non annuncia i
 quattro prima<!-- apparato -->
-`[INFERRED — La soglia e il prezzo dei quattro sono questi (lato vuoto al round 4; 2d4 nani al round 6, una volta sola)?; base: proposta del 22/12 (quattro hobgoblin, rampini, round 4); il prezzo unico evita che si sommi all'1d4 a round della via vuota]`<!-- /apparato -->.
+`[INFERRED — La soglia e il prezzo dei quattro sono questi (lato vuoto al round 4; i due soldati li tengono fino al round 6; 2d4 nani una volta sola, oltre all'1d4 a round della via vuota)?; base: proposta del 22/12 (quattro hobgoblin, rampini, round 4)]`<!-- /apparato -->.
 
 **Richiamarli, e quando.** Dalla torretta al cortile ci vogliono **4 o 5
 round**: porticina, camminamento, salita interna. Per entrare con gli ultimi
