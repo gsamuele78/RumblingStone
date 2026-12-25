@@ -144,7 +144,7 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| caduta massi | corsa, rumore forte o worg che passano | F14-H17 sul tratto | Riflessi CD 15 per scansarsi; fallita 3d6 e spinta |
+| caduta massi | corsa sul tratto o rumore forte; i worg al passo no | F14-H17 sul tratto | Riflessi CD 15 per scansarsi; fallita 3d6 e spinta |
 | pattuglia distratta | fragore dei massi | invariata | +5 a Muoversi Silenziosamente per un round |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.

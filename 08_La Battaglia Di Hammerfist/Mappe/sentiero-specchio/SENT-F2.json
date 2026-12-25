@@ -752,7 +752,7 @@
  "evoluzione": [
   {
    "stato": "caduta massi",
-   "trigger": "corsa, rumore forte o worg che passano",
+   "trigger": "corsa sul tratto o rumore forte; i worg al passo no",
    "griglia": "F14-H17 sul tratto",
    "effetto": "Riflessi CD 15 per scansarsi; fallita 3d6 e spinta"
   },
