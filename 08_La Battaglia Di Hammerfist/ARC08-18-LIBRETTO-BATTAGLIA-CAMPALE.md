@@ -14,7 +14,7 @@ una tacca; alla terza tacca dello stesso giorno cede: per quel giorno è
 perduto, e il morale di tutta la rocca scende (§7). Un reparto distrutto è
 perso per tutto l'assedio. Intanto,
 in altri punti della fortezza, può succedere qualcosa per cui serve un eroe.
-Non sempre ce ne sono abbastanza per tutto.
+Non sempre ce ne sono abbastanza per tutto. Questo è l'assedio, che comincia dalla seconda serata: la prima battaglia che giocate è più piccola, sul pendio (§13), e si impara coi gradini 1 e 2.
 
 **Dove sono i nemici.** Davanti a te, al tuo settore. I settori sono quattro:
 Cancello, Mura, Torre Ovest e Torre Est. All'inizio di ogni round il DM mette i
@@ -61,7 +61,7 @@ e, quando serve, pochi altri tiri.
 ### Chi difende cosa
 
 Si decide all'alba del primo giorno. Se non vi mettete d'accordo, vale questa
-tabella. Ragnhild, la maga, e Yrsa, la portastendardo, non hanno reparti loro:
+tabella, scritta per qualunque gruppo; il vostro caso è subito sotto. Ragnhild, la maga, e Yrsa, la portastendardo, non hanno reparti loro:
 prendono quelli di chi non è in gioco.
 
 | Settore | Reparti | Fronte | Li guida | Chi lo muove | Se nessuno lo gioca |
@@ -72,8 +72,8 @@ prendono quelli di chi non è in gioco.
 | **la Torre Est** | due di veterani | 2 | **Nala**, barda | un giocatore | Ragnhild o Yrsa, quella rimasta libera |
 
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa.
-Yrsa la muove un giocatore. Harbek, Dara e Nala stanno al loro posto, ognuno
-mosso dal suo giocatore. All'alba Nala è sul bastione G1, accanto al cancello: il suo settore resta la Torre Est. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
+Harbek guida le Mura, Dara la Torre Ovest, Nala la Torre Est. Ognuno dei quattro
+è mosso dal suo giocatore. All'alba Nala si trova sul bastione G1, accanto al cancello, ma in battaglia guida i veterani della Torre Est, non il Cancello. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
 muoverla; altrimenti lo tiene un capitano del re. Yrsa è già al Cancello: dove la
 tabella la indica come riserva, non vale.
 
@@ -231,7 +231,7 @@ poi i bianchi.
 - **Bianco, la difesa.** Tira un bianco per ogni reparto nemico **ancora in
   piedi**: d20 + la DU del tuo reparto che gli sta davanti. Il numero da
   raggiungere è **22 + l'AU** del nemico: contro gli hobgoblin, che hanno AU 12,
-  devi fare 34. Te lo dice sempre il DM. Se ti dà un numero più alto di 22 +
+  devi fare 34. L'AU e la DU di partenza sono al §11, e il conto puoi farlo da te. Il numero però lo dice sempre il DM, e vale il suo. Se è più alto di 22 +
   l'AU, non è un errore: quei nemici hanno una capacità che rende l'attacco più
   forte. Chi è caduto sotto i rossi non attacca più.
 
@@ -239,10 +239,10 @@ poi i bianchi.
 dei nemici li segna il DM, che dice a voce quanti ne restano. Poi le tacche (§7)
 e per ultimo il morale (§6). Il morale nuovo vale dal round dopo: fino al
 conto tutti hanno tirato con quello che c'era prima dei dadi, anche se nel
-settore accanto è appena caduto un reparto.
+settore accanto è appena caduto un reparto. C'è un'eccezione sola. Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri.
 
 **Chi affronta chi.** Lo decidi tu insieme agli ordini, prima dei dadi, e puoi
-cambiare a ogni round. Ogni reparto affronta un nemico diverso.
+cambiare a ogni round. Se i nemici sono tanti quanti i tuoi reparti, ogni reparto ne affronta uno diverso. Se il numero non è lo stesso, si fa così.
 
 - **I nemici sono più dei tuoi reparti.** Attaccano anche quelli in più. Per
   ognuno scegli quale reparto si difende: quel reparto tira un bianco in più.
@@ -361,7 +361,7 @@ prende tacche.
   duello.
 - **Il duello è perso** se l'eroe cade o si ritira. Il comandante resta dov'era,
   il morale non cambia, e dal round dopo lo si può sfidare di nuovo. Per quel
-  round il settore non prende tacche lo stesso.
+  round il settore non prende tacche lo stesso. Se la serata è in ritardo, il DM può dirvi che un comandante viene richiamato dai suoi dopo il quinto round di combattimento: vale come un duello perso.
 
 ### L'eroe ferito
 
@@ -530,7 +530,7 @@ re. A sera il DM tira 1d6: con **1-2** il settore ha ceduto, ed è una breccia.
 
 ## 10. Un giorno al Cancello
 
-È un esempio per imparare: al tavolo le urgenze arrivano in altri round e sono altre.
+È un esempio dell'assedio, non la prima battaglia da giocare (quella è sul pendio, §13): al tavolo le urgenze arrivano in altri round e sono altre.
 
 È il primo giorno. Yrsa, la portastendardo, guida due reparti di Guardia del
 Cancello, che chiamiamo A e B (AU 11, DU 22, PFU 12). Il morale è +1 e le mura
@@ -675,8 +675,8 @@ del re (§9) non si fa.
 | meno eroi del richiesto | succede quello che il DM aveva annunciato |
 | nessuno | succede quello che il DM aveva annunciato |
 
-Se l'urgenza va male, l'effetto arriva nel suo ultimo round, prima dei
-tiri. Se fa scendere il morale, quei tiri si fanno già col morale nuovo.
+Se l'urgenza va male, l'effetto arriva nel suo ultimo round, prima dei tiri.
+Se un'urgenza va male e fa scendere il morale, il morale cambia prima dei tiri e vale già per quei tiri.
 
 **Se l'urgenza è un comandante**, andarci non basta: bisogna affrontarlo, con le
 regole della sfida (§5). Può farlo anche un eroe di un altro settore. In quel
