@@ -7856,3 +7856,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** L'ipotesi di partenza, `STILE` non ripristinato, è falsa: tutti i moduli che lo impostano lo rimettono. `render_map_blender._carica()` caricava `compile_map_json` e `render_map_svg` anche se già importati e li sostituiva in `sys.modules`. L'import pigro di `render_map_pianta` si agganciava alla copia nuova, con `STILE` «classico». Basta che pytest raccolga `test_render_map_blender.py` insieme a `test_simboli_mappe.py`. Ora `_carica` riusa il modulo caricato dallo stesso file.
 - **Misura:** su f4b12430 la coppia dà 22 falliti, anche in serie con i file nell'ordine del comando; dopo, 631 passati su sei corse con `-n auto`, una in serie e sei semi a ordine mescolato (serie e parallelo). Suite come in CI: 6564 passati e 65 saltati in parallelo, 290 passati in serie.
 - **Numero:** MS-0630.
+
+### MS-0631 · 2026-12-25 · R-268: i pericoli nelle gallerie di Zeth
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-268
+- **Temi:** arc08 scena-5 gallerie zeth pericoli pozza fenditura scalinata soffitto-instabile playtest-simulato
+- **Origine:** due card del DM sullo schizzo delle gallerie: «Più pericoli e varietà», poi «Pericolo a est nello scontro».
+- **Testo:** nella Scena 5 di DEF-2 entrano la pozza sotto la Torre Est (terreno difficile, con un riquadro nuovo), la scalinata bagnata, la fenditura con la corda coi nodi, la strettoia, l'eco sullo Zeth-B e il soffitto instabile sotto la Torre Ovest; i rami nanici diventano scalinate. EL e ritirata del Re invariati.
+- **Decisioni:** il DM vuole vedere il testo prima che entri nel progetto; il ramo resta locale, senza PR.
+- **Misura:** prova al tavolo solo simulata: giocatori 5/10, DM 6/10, prima delle correzioni; il testo corretto non è stato rivotato.
+- **Questioni aperte:** spostare il soffitto instabile sopra l'ogre (consigliato) o lasciarlo come nello schizzo; la pozza resta fra i pregen e l'ogre (consigliato) o si sposta; riquadro della pozza senza voto; mappa da rifare; durata non misurata; numeri marcati `[INFERRED]` nel master.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`, nodo R-268.
