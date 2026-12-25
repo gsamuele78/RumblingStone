@@ -611,7 +611,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 1. **Round 1 — LA DIVERSIONE:** i 7 hobgoblin caricano urlando da NO (rotta gialla); l'anello nanico si sposta verso la minaccia visibile
 2. **Round 2 — LE LAME NEL BUIO:** gli 8 bugbear emergono simultanei da EST e OVEST (rotte rosse) e arrivano all'anello e colpiscono un veterano a testa; sui bersagli calano al **round 3**: **Attacco Mortale** (Tempra CD 16 o paralisi 1d6+2) + **Furtivo +4d6** quando fiancheggiano — a meno che Osservare CD 25 al round 1 non li abbia rivelati
 3. **Round 3-5 — LA MISCHIA NEL CERCHIO:** servono gli **ordini dei PG** (azione gratuita di comando o Ispirare Coraggio) o la formazione si sgretola
-4. **Round 4 (eventuale):** 30 orchi inseguitori dal SUD se i PG non li hanno rallentati (non in campo: il DM li porta in scena solo su questa condizione)
+4. **Round 4 (eventuale):** 30 orchi dal tunnel SUD, solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint, e solo quando la diversione è caduta (al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo); il round prima si sentono i passi di ferro (ARC08-DEF-2). Non in campo
 5. **Round 6+ — RISOLUZIONE:** con più di 4 bugbear caduti, i superstiti si dileguano (nuova prova di Nascondersi); gli hobgoblin combattono fino alla morte. Costo: 5-15 nani → `../ARC08-03-REGISTRO-PERDITE.md`
 
 ### 🌍 AMBIENTE
@@ -629,7 +629,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | A — Silenzio | — | com'è disegnata (bugbear invisibili) | tensione; prove di Osservare |
 | B — Diversione | round 1 | hobgoblin da NO | anello attirato a nord |
 | C — Imboscata | round 2 | bugbear da E+O sul Re e sui comandanti | Attacco Mortale + Furtivo |
-| D — Tenaglia | round 4, se inseguitori vivi | +30 orchi da SUD | tre fronti |
+| D — Tenaglia | round 4 o dopo, solo alla condizione del punto 4 | +30 orchi da SUD | tre fronti |
 | E — Esito | round 6+ | ✅ Re vivo, <10 caduti · ⚠ 10-15 caduti · ❌ Re morto | ❌ = leggere `../ARC08-10-ESITI-E-CONTINGENZE.md` PRIMA |
 
 ---
