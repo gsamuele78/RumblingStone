@@ -688,9 +688,9 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 07    🔳🔳🟫⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
 08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
 09    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   impronta del drago, 4,5 m
-10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D e U le gru, con le corde; C e V le scale
+10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   C e V le scale
 11    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
-12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   macerie: copertura +4 CA
+12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   D e U le gru, con le corde · macerie: copertura +4 CA
 13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
 14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
 15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🔳🔳

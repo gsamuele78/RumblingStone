@@ -1,26 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="840" viewBox="0 0 1470 840" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
-<defs><pattern id="pl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#b08a5a"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7a5a30" stroke-width="2"/></pattern><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8b1a1a"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="840" viewBox="0 0 1470 840" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><pattern id="pl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#b08a5a"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7a5a30" stroke-width="2"/></pattern><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8b1a1a"/></marker><marker id="arn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
 <rect width="1470" height="840" fill="#f4ecd8"/>
 <text x="60" y="34" font-size="22" font-weight="bold" fill="#2b2118">Cortile interno (M7-B), Hammerfist 372 DR: la trappola degli argani contro Skullcrusher</text>
-<text x="60" y="56" font-size="13" fill="#4a3b2a">24 colonne (A-X) per 18 righe, un quadretto = 1,5 m (5 piedi). Nord in alto. Bozza del nodo R-173: argani, baliste e re sono aggiunte [INFERRED], il cortile è quello del master DEF-4.</text>
+<text x="60" y="56" font-size="13" fill="#4a3b2a">24 colonne (A-X) per 18 righe, un quadretto = 1,5 m (5 piedi). Nord in alto. Solo per il DM. Posizioni del DEF-4, A.5: il DM le adatta alla mappa reale.</text>
 <rect x="60" y="90" width="960" height="720" fill="#d9c49a"/>
-<rect x="60" y="90" width="960" height="120" fill="#cfe0ea"/>
+<rect x="60" y="90" width="960" height="80" fill="#cfe0ea"/>
 <text x="100" y="135" font-size="13" fill="#46606e">zona aerea: il drago arriva da V1, circa 45 m di quota, e picchia</text>
 <rect x="580" y="250" width="120" height="40" fill="#ece3cf" opacity="1"/>
 <rect x="460" y="290" width="160" height="40" fill="#ece3cf" opacity="1"/>
 <rect x="500" y="330" width="80" height="80" fill="#ece3cf" opacity="1"/>
 <rect x="500" y="530" width="80" height="200" fill="#ece3cf" opacity="1"/>
 <rect x="540" y="730" width="40" height="40" fill="#ece3cf" opacity="1"/>
-<rect x="940" y="730" width="40" height="40" fill="#ece3cf" opacity="1"/>
-<rect x="100" y="250" width="40" height="80" fill="#2a2a2a" opacity="1"/>
+<rect x="60" y="170" width="960" height="80" fill="#6b6b70" />
+<rect x="60" y="730" width="960" height="80" fill="#6b6b70" />
+<rect x="60" y="250" width="80" height="480" fill="#6b6b70" />
+<rect x="940" y="250" width="80" height="480" fill="#6b6b70" />
+<rect x="620" y="170" width="80" height="80" fill="#ece3cf" />
+<rect x="500" y="730" width="80" height="80" fill="#ece3cf" />
+<line x1="60" y1="173" x2="620" y2="173" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="700" y1="173" x2="1020" y2="173" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="140" y1="247" x2="620" y2="247" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="700" y1="247" x2="940" y2="247" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="60" y1="807" x2="500" y2="807" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="580" y1="807" x2="1020" y2="807" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="140" y1="733" x2="500" y2="733" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="580" y1="733" x2="940" y2="733" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="63" y1="250" x2="63" y2="730" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="1017" y1="250" x2="1017" y2="730" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="137" y1="250" x2="137" y2="650" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<line x1="943" y1="330" x2="943" y2="730" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/>
+<rect x="140" y="370" width="40" height="320" fill="#efe7d3" stroke="#2b2118" stroke-width="2"/>
+<line x1="140" y1="378" x2="180" y2="378" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="386" x2="180" y2="386" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="394" x2="180" y2="394" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="402" x2="180" y2="402" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="410" x2="180" y2="410" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="418" x2="180" y2="418" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="426" x2="180" y2="426" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="434" x2="180" y2="434" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="442" x2="180" y2="442" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="450" x2="180" y2="450" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="458" x2="180" y2="458" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="466" x2="180" y2="466" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="474" x2="180" y2="474" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="482" x2="180" y2="482" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="490" x2="180" y2="490" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="498" x2="180" y2="498" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="506" x2="180" y2="506" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="514" x2="180" y2="514" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="522" x2="180" y2="522" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="530" x2="180" y2="530" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="538" x2="180" y2="538" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="546" x2="180" y2="546" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="554" x2="180" y2="554" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="562" x2="180" y2="562" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="570" x2="180" y2="570" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="578" x2="180" y2="578" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="586" x2="180" y2="586" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="594" x2="180" y2="594" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="602" x2="180" y2="602" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="610" x2="180" y2="610" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="618" x2="180" y2="618" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="626" x2="180" y2="626" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="634" x2="180" y2="634" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="642" x2="180" y2="642" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="650" x2="180" y2="650" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="658" x2="180" y2="658" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="666" x2="180" y2="666" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="674" x2="180" y2="674" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="140" y1="682" x2="180" y2="682" stroke="#6a5d48" stroke-width="1.5"/>
+<rect x="900" y="290" width="40" height="360" fill="#efe7d3" stroke="#2b2118" stroke-width="2"/>
+<line x1="900" y1="298" x2="940" y2="298" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="306" x2="940" y2="306" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="314" x2="940" y2="314" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="322" x2="940" y2="322" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="330" x2="940" y2="330" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="338" x2="940" y2="338" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="346" x2="940" y2="346" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="354" x2="940" y2="354" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="362" x2="940" y2="362" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="370" x2="940" y2="370" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="378" x2="940" y2="378" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="386" x2="940" y2="386" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="394" x2="940" y2="394" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="402" x2="940" y2="402" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="410" x2="940" y2="410" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="418" x2="940" y2="418" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="426" x2="940" y2="426" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="434" x2="940" y2="434" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="442" x2="940" y2="442" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="450" x2="940" y2="450" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="458" x2="940" y2="458" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="466" x2="940" y2="466" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="474" x2="940" y2="474" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="482" x2="940" y2="482" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="490" x2="940" y2="490" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="498" x2="940" y2="498" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="506" x2="940" y2="506" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="514" x2="940" y2="514" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="522" x2="940" y2="522" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="530" x2="940" y2="530" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="538" x2="940" y2="538" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="546" x2="940" y2="546" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="554" x2="940" y2="554" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="562" x2="940" y2="562" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="570" x2="940" y2="570" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="578" x2="940" y2="578" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="586" x2="940" y2="586" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="594" x2="940" y2="594" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="602" x2="940" y2="602" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="610" x2="940" y2="610" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="618" x2="940" y2="618" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="626" x2="940" y2="626" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="634" x2="940" y2="634" stroke="#6a5d48" stroke-width="1.5"/>
+<line x1="900" y1="642" x2="940" y2="642" stroke="#6a5d48" stroke-width="1.5"/>
 <rect x="220" y="250" width="40" height="40" fill="#2a2a2a" opacity="1"/>
-<rect x="60" y="210" width="560" height="40" fill="#6b6b70" opacity="1"/>
-<rect x="700" y="210" width="80" height="40" fill="#6b6b70" opacity="1"/>
-<rect x="860" y="210" width="160" height="40" fill="#6b6b70" opacity="1"/>
-<rect x="60" y="250" width="40" height="560" fill="#6b6b70" opacity="1"/>
-<rect x="980" y="250" width="40" height="520" fill="#6b6b70" opacity="1"/>
-<rect x="100" y="770" width="400" height="40" fill="#6b6b70" opacity="1"/>
-<rect x="580" y="770" width="360" height="40" fill="#6b6b70" opacity="1"/>
+<rect x="100" y="250" width="40" height="80" fill="#2a2a2a" opacity="1"/>
 <rect x="820" y="370" width="40" height="40" fill="#4a7fb0" opacity="1"/>
 <line x1="60" y1="90" x2="60" y2="810" stroke="#8c7b5c" stroke-width="0.6" opacity="0.7"/>
 <line x1="100" y1="90" x2="100" y2="810" stroke="#8c7b5c" stroke-width="0.6" opacity="0.7"/>
@@ -109,19 +204,18 @@
 <text x="50" y="714.0" font-size="12" text-anchor="end" fill="#2b2118">16</text>
 <text x="50" y="754.0" font-size="12" text-anchor="end" fill="#2b2118">17</text>
 <text x="50" y="794.0" font-size="12" text-anchor="end" fill="#2b2118">18</text>
-<rect x="148" y="342" width="24" height="16" fill="#333"/>
-<rect x="106" y="456" width="28" height="28" fill="#555" stroke="#111"/><text x="120.0" y="474.0" font-size="11" text-anchor="middle" fill="#fff">gru</text>
-<rect x="946" y="456" width="28" height="28" fill="#555" stroke="#111"/><text x="960.0" y="474.0" font-size="11" text-anchor="middle" fill="#fff">gru</text>
+<rect x="188" y="342" width="24" height="16" fill="#333"/><text x="218" y="354" font-size="10" fill="#2b2118">incudine</text><text x="840" y="394" font-size="10" text-anchor="middle" fill="#fff">pozzo</text>
+<rect x="186" y="536" width="28" height="28" fill="#555" stroke="#111"/><text x="200.0" y="554.0" font-size="11" text-anchor="middle" fill="#fff">gru</text>
+<rect x="866" y="536" width="28" height="28" fill="#555" stroke="#111"/><text x="880.0" y="554.0" font-size="11" text-anchor="middle" fill="#fff">gru</text>
 <rect x="143" y="253" width="74" height="34" fill="#b5532a"/>
 <text x="180" y="275" font-size="10" text-anchor="middle" fill="#fff">forgia</text>
 <circle cx="840.0" cy="230.0" r="9" fill="#c9a227" stroke="#333"/>
-<rect x="784" y="214" width="32" height="32" fill="#4a4a50" stroke="#111"/><text x="800.0" y="234.0" font-size="10" text-anchor="middle" fill="#fff">torre</text>
-<rect x="984" y="774" width="32" height="32" fill="#4a4a50" stroke="#111"/><text x="1000.0" y="794.0" font-size="10" text-anchor="middle" fill="#fff">torre</text>
+<circle cx="760" cy="230" r="56" fill="#4a4a50" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/><circle cx="760" cy="230" r="58" fill="none" stroke="#111" stroke-width="1.5"/><text x="760" y="235" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">torre</text>
+<circle cx="960" cy="750" r="56" fill="#4a4a50" stroke="#e9e2d0" stroke-width="5" stroke-dasharray="12 8"/><circle cx="960" cy="750" r="58" fill="none" stroke="#111" stroke-width="1.5"/><text x="960" y="755" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">torre</text>
 <rect x="504" y="254" width="72" height="32" fill="#9a9a8e" stroke="#444"/>
 <text x="540" y="275" font-size="10" text-anchor="middle">statua</text>
 <rect x="503" y="773" width="74" height="34" fill="#7a4a1c" stroke="#2b2118"/>
-<rect x="623" y="213" width="74" height="34" fill="#7a4a1c" stroke="#2b2118"/>
-<rect x="943" y="773" width="34" height="34" fill="#7a4a1c" stroke="#2b2118"/>
+<rect x="623" y="173" width="74" height="34" fill="#7a4a1c" stroke="#2b2118"/>
 <polygon points="226,322 234,300 250,304 254,322" fill="#8f8a80" stroke="#4d4a44"/>
 <polygon points="266,322 274,300 290,304 294,322" fill="#8f8a80" stroke="#4d4a44"/>
 <polygon points="226,562 234,540 250,544 254,562" fill="#8f8a80" stroke="#4d4a44"/>
@@ -131,25 +225,25 @@
 <polygon points="746,562 754,540 770,544 774,562" fill="#8f8a80" stroke="#4d4a44"/>
 <polygon points="786,562 794,540 810,544 814,562" fill="#8f8a80" stroke="#4d4a44"/>
 <rect x="460" y="410" width="120" height="120" fill="#1c1c22" opacity="0.28" stroke="#111" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="520.0" y="454" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">DRAGO</text><text x="520.0" y="469" font-size="10" text-anchor="middle" fill="#111">a terra, K-M 9-11</text>
-<rect x="140" y="410" width="120" height="120" fill="url(#pl)" stroke="#5a3b17" stroke-width="2"/>
-<line x1="200.0" y1="470.0" x2="120.0" y2="470.0" stroke="#222" stroke-width="3" stroke-dasharray="3 3"/>
+<text x="520.0" y="431" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">DRAGO</text><text x="520.0" y="446" font-size="10" text-anchor="middle" fill="#111">a terra, K-M 9-11</text>
+<rect x="180" y="410" width="120" height="120" fill="url(#pl)" stroke="#5a3b17" stroke-width="2"/>
+<line x1="200.0" y1="470.0" x2="200.0" y2="536.0" stroke="#222" stroke-width="3" stroke-dasharray="3 3"/>
 <line x1="200.0" y1="470.0" x2="480.0" y2="470.0" stroke="#8b1a1a" stroke-width="3" marker-end="url(#ar)"/>
 <rect x="187" y="457" width="26" height="26" fill="#3d2a14" stroke="#000"/><text x="200.0" y="474.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">B1</text>
-<circle cx="160.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="160.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<circle cx="240.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="240.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<circle cx="160.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="160.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<circle cx="240.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="240.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<text x="140" y="404" font-size="12" font-weight="bold" fill="#5a1a1a">ARGANO 1  (10,5 m dal drago)</text>
-<rect x="820" y="410" width="120" height="120" fill="url(#pl)" stroke="#5a3b17" stroke-width="2"/>
-<line x1="880.0" y1="470.0" x2="960.0" y2="470.0" stroke="#222" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="200.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="200.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<circle cx="280.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="280.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<circle cx="200.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="200.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<circle cx="280.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="280.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<text x="180" y="404" font-size="12" font-weight="bold" fill="#5a1a1a">ARGANO 1  (10,5 m dal drago)</text>
+<rect x="780" y="410" width="120" height="120" fill="url(#pl)" stroke="#5a3b17" stroke-width="2"/>
+<line x1="880.0" y1="470.0" x2="880.0" y2="536.0" stroke="#222" stroke-width="3" stroke-dasharray="3 3"/>
 <line x1="880.0" y1="470.0" x2="560.0" y2="470.0" stroke="#8b1a1a" stroke-width="3" marker-end="url(#ar)"/>
 <rect x="867" y="457" width="26" height="26" fill="#3d2a14" stroke="#000"/><text x="880.0" y="474.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">B2</text>
-<circle cx="840.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="840.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<circle cx="920.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="920.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<circle cx="840.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="840.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<circle cx="920.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="920.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<text x="820" y="404" font-size="12" font-weight="bold" fill="#5a1a1a">ARGANO 2  (12 m dal drago)</text>
+<circle cx="800.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="800.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<circle cx="880.0" cy="430.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="880.0" y="434.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<circle cx="800.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="800.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<circle cx="880.0" cy="510.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="880.0" y="514.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
+<text x="896" y="362" text-anchor="end" font-size="12" font-weight="bold" fill="#5a1a1a">ARGANO 2  (12 m dal drago)</text>
 <rect x="580" y="610" width="120" height="120" fill="url(#pl)" stroke="#5a3b17" stroke-width="2"/>
 <line x1="640.0" y1="670.0" x2="560.0" y2="670.0" stroke="#222" stroke-width="3" stroke-dasharray="3 3"/>
 <line x1="640.0" y1="670.0" x2="520.0" y2="510.0" stroke="#8b1a1a" stroke-width="3" marker-end="url(#ar)"/>
@@ -158,7 +252,7 @@
 <circle cx="680.0" cy="630.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="680.0" y="634.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
 <circle cx="600.0" cy="710.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="600.0" y="714.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
 <circle cx="680.0" cy="710.0" r="12" fill="#c0762d" stroke="#2b2118" stroke-width="1.5"/><text x="680.0" y="714.0" font-size="11" font-weight="bold" text-anchor="middle">N</text>
-<text x="590" y="744" font-size="12" font-weight="bold" fill="#5a1a1a">ARGANO 3  (circa 8 m dal drago)</text>
+<text x="708" y="664" font-size="12" font-weight="bold" fill="#5a1a1a">ARGANO 3</text><text x="708" y="679" font-size="12" font-weight="bold" fill="#5a1a1a">(circa 8 m dal drago)</text>
 <circle cx="520.0" cy="590.0" r="15" fill="#d4a017" stroke="#000" stroke-width="2"/><text x="520.0" y="594.0" font-size="11" font-weight="bold" text-anchor="middle">RE</text>
 <circle cx="520.0" cy="750.0" r="15" fill="none" stroke="#d4a017" stroke-width="2" stroke-dasharray="4 3"/><text x="520.0" y="754.0" font-size="9" text-anchor="middle">via L17</text>
 <line x1="520.0" y1="735.0" x2="520.0" y2="606.0" stroke="#d4a017" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
@@ -175,9 +269,15 @@
 <polygon points="360.0,218.0 371.0,239.0 349.0,239.0" fill="#d9a441" stroke="#000"/>
 <polygon points="400.0,218.0 411.0,239.0 389.0,239.0" fill="#d9a441" stroke="#000"/>
 <polygon points="440.0,218.0 451.0,239.0 429.0,239.0" fill="#d9a441" stroke="#000"/>
-<polygon points="720.0,218.0 731.0,239.0 709.0,239.0" fill="#d9a441" stroke="#000"/>
-<polygon points="760.0,218.0 771.0,239.0 749.0,239.0" fill="#d9a441" stroke="#000"/>
-<text x="300" y="206" font-size="11" fill="#fff">balestrieri sul camminamento nord (+10,5 m)</text>
+<polygon points="880.0,218.0 891.0,239.0 869.0,239.0" fill="#d9a441" stroke="#000"/>
+<polygon points="920.0,218.0 931.0,239.0 909.0,239.0" fill="#d9a441" stroke="#000"/>
+<text x="340" y="200" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">camminamento nord, +10,5 m: i balestrieri</text>
+<path d="M160 385 V670 H122" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arn)"/>
+<path d="M920 635 V310 H958" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arn)"/>
+<rect x="106" y="456" width="28" height="28" fill="#111" stroke="#fff"/><text x="120" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">S</text>
+<text x="88" y="590" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(-90 88 590)">camminamento ovest, +10,5 m</text>
+<text x="992" y="480" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(-90 992 480)">camminamento est, +10,5 m</text>
+<text x="300" y="776" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">camminamento sud, +10,5 m</text>
 <rect x="1050" y="90" width="345" height="720" fill="#faf5e6" stroke="#8c7b5c"/>
 <text x="1060" y="114" font-size="14" font-weight="bold">LEGENDA</text>
 <circle cx="1070" cy="134" r="9" fill="#c0762d" stroke="#000"/>
@@ -198,20 +298,31 @@
 <text x="1088" y="320" font-size="11">PG1-PG4 posti d'attacco al drago a terra</text>
 <polygon points="1070,332 1080,350 1060,350" fill="#d9a441" stroke="#000"/>
 <text x="1088" y="346" font-size="11">balestrieri sulle mura</text>
-<rect x="1061" y="359" width="18" height="18" fill="#1c1c22" stroke="#000"/>
+<rect x="1061" y="359" width="18" height="18" fill="#a39272" stroke="#000" stroke-dasharray="4 2"/>
 <text x="1088" y="372" font-size="11">impronta del drago, 3x3 = 4,5 m</text>
 <text x="1060" y="404" font-size="12" font-weight="bold">COME SI PIAZZA</text>
-<text x="1060" y="421" font-size="11" font-weight="normal">Argano 1: B1 in D10, fossa C-E 9-11,</text>
-<text x="1060" y="438" font-size="11" font-weight="normal">  catena alla gru B10. Cavo verso K10.</text>
-<text x="1060" y="455" font-size="11" font-weight="normal">Argano 2: B2 in U10, fossa T-V 9-11,</text>
-<text x="1060" y="472" font-size="11" font-weight="normal">  catena alla gru W10. Cavo verso M10.</text>
+<text x="1060" y="421" font-size="11" font-weight="normal">Argano 1: B1 in D10, fossa D-F 9-11,</text>
+<text x="1060" y="438" font-size="11" font-weight="normal">  catena alla gru D12. Cavo verso K10.</text>
+<text x="1060" y="455" font-size="11" font-weight="normal">Argano 2: B2 in U10, fossa S-U 9-11,</text>
+<text x="1060" y="472" font-size="11" font-weight="normal">  catena alla gru U12. Cavo verso M10.</text>
 <text x="1060" y="489" font-size="11" font-weight="normal">Argano 3: B3 in O15, fossa N-P 14-16,</text>
 <text x="1060" y="506" font-size="11" font-weight="normal">  catena all'anello del selciato (M15).</text>
 <text x="1060" y="523" font-size="11" font-weight="normal">  Cavo verso L11.</text>
 <text x="1060" y="540" font-size="11" font-weight="normal">Il re in L13: il drago atterra in K-M 9-11</text>
 <text x="1060" y="557" font-size="11" font-weight="normal">  e lo ha a due quadretti.</text>
-<text x="1060" y="574" font-size="11" font-weight="normal">Discesa (proposta): 3 m per argano vinto,</text>
-<text x="1060" y="591" font-size="11" font-weight="normal">  quota = 6 m - 3 m x vittorie.</text>
-<text x="1060" y="608" font-size="11" font-weight="normal">Fosse ed ancoraggi: [INFERRED], non nel</text>
-<text x="1060" y="625" font-size="11" font-weight="normal">  master DEF-4. Da confermare su card.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2Y2I4YTU0My0xNzEwLTQxMDctYTQ1OS04NzZiN2EzZWJhN2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEYcchKCdwMq2iH5sQYPZVAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplZWRlNmExZS0yMGQ2LTRhZDUtYTFhNi05YjdiNjJmOTViZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo7thw2OpHBm8k2oHDc+oazgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZ8WyFKeKSiFCXPz9HBEpVBH+9mfwe1d7ZsaxfUVlylGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMAR0q7F8loGe9cm12q+ePAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKZK0MHl6aJ/stuhrm7LWcR2HMZasyZxq1jXOpoL0b3kZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVXIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZjYjhhNTQzLTE3MTAtNDEwNy1hNDU5LTg3NmI3YTNlYmE3Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEzYTQ2YWI1LWI0ZGUtNGQ5My04YTJkLTM4N2NlOTMyMjQ5NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBnxbIUp4pKIUJc/P0cESlUEf72Z/B7V3tmxrF9RWXKUaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggiOwwx2pyVOwC1pEmS/VTg65vMykaxnigd7Soe5lVyOqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggh0GQjk9oaAWfX9r11laYxKQNzgUCziNmwCdYxuv79d90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGbQHn9Widdp6pmHV6GHOYvqFVuStI5mYJEYTGPkZ5wew2MVQSux6I2E0C2wQOEBIzswYPwEm3IpBoHHZjFTJCU=</c2pa:manifest></metadata></svg>
+<text x="1060" y="574" font-size="11" font-weight="normal">Tetto dei cavi: 19,5 m, meno 6,5 m per</text>
+<text x="1060" y="591" font-size="11" font-weight="normal">  argano vinto (13 / 6,5 / a terra).</text>
+<text x="1060" y="608" font-size="11" font-weight="normal">Fosse, baliste e argani sono coperti:</text>
+<text x="1060" y="625" font-size="11" font-weight="normal">  non mostrare la mappa ai giocatori.</text>
+<rect x="1061" y="642" width="18" height="18" fill="#6b6b70" stroke="#000"/>
+<text x="1088" y="655" font-size="11">camminamento sulle mura, +10,5 m, largo 3 m</text>
+<rect x="1061" y="668" width="18" height="18" fill="#efe7d3" stroke="#000"/><line x1="1061" y1="674" x2="1079" y2="674" stroke="#6a5d48"/><line x1="1061" y1="680" x2="1079" y2="680" stroke="#6a5d48"/>
+<text x="1088" y="681" font-size="11">scale a +10,5 m: la freccia sale (6 m: ovest</text>
+<text x="1088" y="695" font-size="11">1 round, est 2 / 9 m: 1 round)</text>
+<rect x="1061" y="708" width="18" height="18" fill="#111" /><text x="1070" y="722" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">S</text>
+<text x="1088" y="721" font-size="11">porta segreta in B10: si passa sotto la scala</text>
+<circle cx="1070" cy="743" r="9" fill="#4a4a50" stroke="#000"/>
+<text x="1088" y="747" font-size="11">torri: nord (campane in T4) e sud-est</text>
+<circle cx="1070" cy="769" r="7" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="1088" y="773" font-size="11">dove partono i PG (D, G, Q, T 16)</text>
+</svg>
