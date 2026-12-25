@@ -4254,7 +4254,7 @@ successo in più o in meno, si applica allo stesso modo.
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
-# M7-B · Il cortile del duello
+## M7-B · Il cortile del duello
 
 La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo. È la copia del DM: al tavolo va la copia dei giocatori.
 
