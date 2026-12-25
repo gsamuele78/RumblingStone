@@ -228,7 +228,7 @@ dell'orda sono al §1.
 
 | Giorno | Carta | Effetto |
 |---|---|---|
-| 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (con il +1 del primo giorno e il morale; le merlature delle Mura non contano), e usa la tabella del rosso |
+| 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (la DU ha il morale e, il primo giorno, il +1 delle mura intatte; le merlature delle Mura non contano). Il 9 è già tutto: +8 il masso, +1 il morale dei giganti (`ARC08-DEF-2`, Scena 2). I giocatori non tirano il bianco; si usa la tabella del rosso |
 | 1-2 | **Gorthak al cancello** | comandante: il Cancello può **Sfidare**. Finché c'è, il fronte del Cancello sale di uno |
 | 1-2 | **La palla di fuoco** | 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 contro 16, se riesce dimezza |
 | 2 | **La breccia del cancello** | non occupa un round: dall'inizio del giorno il fronte del Cancello sale di uno. Con Gorthak sale di due |
@@ -421,12 +421,11 @@ I quattro passi sono quelli del libretto, §2. Qui c'è la vostra parte.
 |---|---|---|
 | **1 · L'orda avanza** | togliete i reparti distrutti; pescate dal mazzo di ogni settore finché il fronte è pieno; giocate la carta del round (§8); annunciate l'urgenza | il box, se c'è; poi, settore per settore, chi è arrivato; poi la carta e il suo effetto; per ultima l'urgenza |
 | **2 · Gli ordini** | aspettate. Date un tempo: due minuti bastano, urgenza compresa | *«Un ordine per reparto, un gesto per l'eroe, chi affronta chi. Quando avete scritto tutti, si tira.»* |
-| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round; e il morale nuovo vale già per questi tiri; poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 22. Bianchi contro 34.»* Un numero per ogni nemico, sempre ad alta voce |
+| **3 · I tiri** | prima fate cadere l'effetto di un'urgenza andata male che scade in questo round; e il morale nuovo vale già per questi tiri; poi dite i numeri. Di vostro tirate i tiri salvezza dei nemici, d20 + 4 | *«Rossi contro 22. Bianchi contro 34.»* Un numero per ogni nemico, sempre ad alta voce. Si tira un bianco per ogni nemico in piedi: se sono più dei reparti, un reparto ne tira due (libretto §2) |
 | **il duello, se c'è** | si gioca sulla mappa quando tutti hanno tirato (§10) | |
 | **4 · Il conto** | segnate i PFU dei nemici; tacche; morale | quanti PFU restano a ogni nemico, quante tacche ha ogni settore, il morale nuovo e perché è cambiato |
 
-**L'ordine del conto.** PFU, tacche, trappole, brecce, morale. Una schiera che
-ha tolto meno di **2 PFU** prende una tacca, e il gruppo può annullarla subito
+**L'ordine del conto.** PFU, tacche, trappole, brecce, morale. Una schiera che, con l'eroe e la balista, ha tolto meno di **2 PFU** prende una tacca, e il gruppo può annullarla subito
 con una trappola, il primo e il secondo giorno. Un reparto vostro distrutto toglie 1 di morale. Alla terza il settore cede: morale −2, il gruppo sceglie un reparto della riserva, morale +2. Quel reparto
 comincia a combattere il giorno dopo.
 
@@ -479,13 +478,13 @@ giocatori lasciano fare.
 
 ### Giorno 1 (Scene 1 e 2)
 
-Prima del round 1: il box dell'alba, le leve, i gradini 3, 4 e 5 del libretto,
+Prima del round 1: il box dell'alba, le leve, le regole di urgenze, sfida e notte (libretto §12, §5 e §8),
 chi difende cosa. Mura intatte: +1 al bianco per tutti, lo sommano i giocatori.
 
 | Round | Che cosa giocate | Che cosa leggete o dite | Se nessuno interviene |
 |---|---|---|---|
 | **1** | nessuna carta. Valgono le leve del round 1 | il box «il primo urto» | solo i dadi dei settori |
-| **2** | **I giganti**: due macigni per settore, d20 + 9 contro la DU di un reparto (+1 delle mura, più il morale), e la tabella del rosso. Saltano se la ricognizione è stata «pulita» | il box «i giganti» | le perdite dei macigni |
+| **2** | **I giganti**: due macigni per settore, d20 + 9 contro la DU di un reparto (con il morale e, il primo giorno, il +1 delle mura), e la tabella del rosso. I giocatori non tirano il bianco. Saltano se la ricognizione è stata «pulita» | il box «i giganti» | le perdite dei macigni |
 | **3** | **Gorthak al cancello**, e **urgenza 1** (§9) | il box di Gorthak, poi la frase dell'urgenza | al round 4 morale −2, e un reparto del Cancello perde 2d4 PFU |
 | **4** | **La palla di fuoco** sul settore con più reparti in piedi: 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 e con 16 dimezza. Poi **il sorvolo** (§5) | il box «il cielo sopra le torri» | un reparto di balestrieri perde 1d4 PFU |
 | **5** | **urgenza 2** (§9) | la frase dell'urgenza; è l'ultimo round: dopo il conto l'orda si ritira | un reparto della Torre Ovest perde 1d4 PFU |
@@ -679,7 +678,8 @@ Le prove non contano gli incantesimi di Harbek e Nala, che al tavolo aiutano.
 4. **Si gioca con le regole normali**, per tutti i round di combattimento che
    servono. Se siete in ritardo, il duello di Gorthak si ferma al quinto round
    di combattimento: la
-   testa centrale lo richiama, e non è una vittoria.
+   testa centrale lo richiama, senza la fuga e senza il +2 (`ARC08-DEF-2`,
+   «Scalare lo scontro»): vale la riga «perso» qui sotto.
 5. **Al conto** segnate l'esito.
 
 | Esito | Morale | La carta | Che cosa succede dopo |
@@ -780,6 +780,37 @@ così. Si controlla dopo.
 
 Non toccate mai, nemmeno per rimediare, i dadi già tirati e il numero dei PFU
 di un reparto nanico. I giocatori li hanno sul foglio.
+
+---
+
+### Se un eroe muore
+
+Questa è una proposta: finché il DM non la approva vale la riga della tabella
+qui sopra. `[INFERRED — Durante l'assedio nessuno rianima (i diamanti si spendono solo dopo), oppure c'è un solo diamante per tutti e tre i giorni?; base: plans/esperimenti/battaglia-campale-2026-12-24/morti.txt]`
+
+1. **Il pericolo si vede prima.** Prima che i giocatori scelgano chi va,
+   mostrate che cosa fa il generale a chi gli sta davanti. Non dite chi mandare.
+2. **Chi cade è morente** (da -1 a -9 pf). Un compagno può lasciare il suo
+   posto per trascinarlo via, e per quel round il suo settore resta scoperto. Se
+   non va nessuno, muore. A -10 o meno muore sul colpo.
+3. **Chi perde l'eroe prende subito Borin o Ragnhild.**
+4. **Il morto resta morto** per il resto dell'assedio e nelle serate dopo.
+
+| Se è morto | Che cosa cambia dopo (`ARC08-DEF-2`) |
+|---|---|
+| **Borin** | nessuno spinge il Re fuori dal cono del soffio (Scena 6) |
+| **Dara** | sul drago tirano solo le baliste, Harbek e Ragnhild (Scena 6) |
+| **Harbek** | la *protezione dall'energia* c'è solo se Dana l'ha messa (Scena 6); il Re va stabilizzato da qualcun altro (`ARC08-10` §5.3) |
+| **Nala** | il drago non perde il round dietro all'illusione (Scena 6); la statua va aperta con un'altra prova (§0-bis) |
+| **Ragnhild** | i 50 danni al drago non arrivano quasi mai (Scena 6) |
+| **Yrsa** | accanto al Re e nei tunnel lo stendardo lo porta un altro nano, senza i suoi poteri |
+
+**Quanto succede**, nei duelli coi due generali, con Yrsa e Dara oppure con
+Borin e Yrsa (20.000 prove): senza rianimazione muore almeno un eroe in 3
+assedi su 10, due o più in meno di 1 su 10. Con un diamante resta un morto in
+meno di 1 assedio su 10. Se con Yrsa vanno Harbek o Nala, senza rianimazione
+si sale a quasi 6 su 10. Sono conti al computer, senza gli incantesimi di
+Harbek e Nala.
 
 ---
 

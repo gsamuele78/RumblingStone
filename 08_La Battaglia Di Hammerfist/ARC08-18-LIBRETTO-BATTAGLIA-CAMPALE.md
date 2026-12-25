@@ -10,10 +10,20 @@ tiri i dadi per tutti e tre.
 
 **Come funziona.** Difendi un pezzo della fortezza, il tuo **settore**. Se in un
 round la tua schiera non infligge abbastanza perdite all'orda, il settore prende
-una tacca; alla terza tacca dello stesso giorno cede, e della breccia fa le
-spese tutta la rocca. Un reparto distrutto è perso per tutto l'assedio. Intanto,
+una tacca; alla terza tacca dello stesso giorno cede: per quel giorno è
+perduto, e il morale di tutta la rocca scende (§7). Un reparto distrutto è
+perso per tutto l'assedio. Intanto,
 in altri punti della fortezza, può succedere qualcosa per cui serve un eroe.
 Non sempre ce ne sono abbastanza per tutto.
+
+**Dove sono i nemici.** Davanti a te, al tuo settore. I settori sono quattro:
+Cancello, Mura, Torre Ovest e Torre Est. All'inizio di ogni round il DM mette i
+nemici davanti a ciascuno, e li affrontano i reparti di quel settore (§2).
+
+**Come va a finire.** L'assedio dura tre giorni, e non lo vinci sterminando
+l'orda: si vince e si perde un pezzo alla volta. Alla fine il DM conta le
+brecce, i reparti ancora in piedi, i comandanti cacciati e chi avete protetto,
+e da quel conto dipende che cosa succede dopo.
 
 **Che cosa serve al tavolo.** Per ogni giocatore:
 
