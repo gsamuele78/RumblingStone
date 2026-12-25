@@ -7648,7 +7648,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0616 · 2026-12-25 · R-346: la M7-B vera, in due copie
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1119
 - **ADR:** ADR-0201
 - **Nodo:** R-346
 - **Temi:** arc07 hammerfist 372 M7-B mappa-DM giocatori postierla porta-segreta argani D44
