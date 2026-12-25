@@ -510,8 +510,8 @@ All'inizio della giornata scegliete insieme un modo solo per tutti, di norma il
 nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
-Solo chi non vuole un eroe già pronto gioca **il capitano** (modo C): **tre**
-reparti dello stesso tipo, senza scheda e senza gesto, nel settore dell'eroe che sostituisce; quell'eroe lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
+Fa eccezione solo chi non vuole un eroe già pronto, che gioca **il capitano** (modo C): **tre**
+reparti dello stesso tipo, senza scheda e senza gesto. Sta nel settore dell'eroe che avrebbe guidato, coi reparti di quel tipo; quell'eroe, se è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
 **+8** alle prove di gruppo. Chi preferisce può giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.
