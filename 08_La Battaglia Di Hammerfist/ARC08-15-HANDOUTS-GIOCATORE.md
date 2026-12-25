@@ -90,7 +90,7 @@
 | Schivare (Difensore Nanico) | +1 |
 | **Totale** | **26** |
 
-Contro gli altri avversari la CA è 24: le due schivare (+1 e +1) valgono contro un avversario scelto. La sprovvista è 26 per la Schivare Prodigiosa (Campione Nanico 2°, il Difensore Nanico dell'SRD): tieni il bonus di Destrezza e la schivare anche colto alla sprovvista.
+Contro gli altri avversari la CA è 25: il +1 del talento Schivare vale solo contro l'avversario che scegli, quello del Difensore Nanico contro tutti. La sprovvista è 26 per la Schivare Prodigiosa (Campione Nanico 2°, il Difensore Nanico dell'SRD): tieni il bonus di Destrezza e la schivare anche colto alla sprovvista.
 
 <!-- tabella: intera -->
 <!-- colonne: 2.4 3 -->
