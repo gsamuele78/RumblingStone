@@ -123,126 +123,63 @@
   {
    "terrain": "🟨",
    "rect": [
-    9,
-    2,
-    1,
-    1
-   ]
-  },
-  {
-   "terrain": "🟨",
-   "rect": [
-    9,
+    8,
     3,
-    1,
+    2,
     1
    ]
   },
   {
    "terrain": "🟨",
    "rect": [
-    9,
+    8,
     4,
-    1,
+    2,
     1
    ]
   },
   {
    "terrain": "🟨",
    "rect": [
-    9,
+    8,
     5,
-    1,
+    2,
     1
    ]
   },
   {
    "terrain": "🟨",
    "rect": [
-    9,
-    6,
-    1,
-    1
-   ]
-  },
-  {
-   "terrain": "🟨",
-   "rect": [
-    9,
-    7,
-    1,
-    1
-   ]
-  },
-  {
-   "terrain": "🟨",
-   "rect": [
-    9,
     8,
-    1,
+    6,
+    2,
     1
    ]
   },
   {
    "terrain": "🟨",
    "rect": [
-    9,
-    9,
-    1,
+    8,
+    7,
+    2,
     1
    ]
   },
   {
    "terrain": "🟨",
    "rect": [
-    9,
-    10,
-    1,
+    8,
+    8,
+    2,
     1
    ]
   },
   {
    "terrain": "🟨",
    "rect": [
+    8,
     9,
-    11,
-    1,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    6,
-    3,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    6,
-    4,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    6,
-    5,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    6,
-    6,
-    3,
+    2,
     1
    ]
   },
@@ -258,15 +195,6 @@
   {
    "terrain": "⬜",
    "rect": [
-    6,
-    7,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
     17,
     7,
     2,
@@ -276,27 +204,9 @@
   {
    "terrain": "⬜",
    "rect": [
-    6,
-    8,
-    3,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
     17,
     8,
     2,
-    1
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    6,
-    9,
-    3,
     1
    ]
   },
@@ -469,7 +379,7 @@
    "rect": [
     8,
     9,
-    3,
+    2,
     1
    ]
   },
@@ -478,7 +388,7 @@
    "rect": [
     8,
     10,
-    3,
+    2,
     1
    ]
   },
@@ -591,23 +501,16 @@
    ]
   },
   {
-   "type": "🪜",
-   "at": [
-    8,
-    8
-   ]
-  },
-  {
    "type": "🪵",
    "at": [
-    6,
+    8,
     3
    ]
   },
   {
    "type": "🪵",
    "at": [
-    7,
+    9,
     3
    ]
   },
@@ -653,10 +556,14 @@
    "faction": "Nemici",
    "name": "Ogre",
    "token": "🟣",
-   "at": [
-    12,
-    11
-   ],
+   "area": {
+    "rect": [
+     12,
+     11,
+     2,
+     2
+    ]
+   },
    "quantity": 1,
    "cr": "INFERRED"
   },
@@ -668,11 +575,21 @@
     15,
     11
    ],
-   "quantity": 2
+   "quantity": 1
   },
   {
    "faction": "Nemici",
-   "name": "Sergente (nicchia, lume schermato)",
+   "name": "Hobgoblin guastatore",
+   "token": "🔴",
+   "at": [
+    16,
+    12
+   ],
+   "quantity": 1
+  },
+  {
+   "faction": "Nemici",
+   "name": "Sergente",
    "token": "⚫",
    "at": [
     18,
@@ -683,22 +600,15 @@
  ],
  "sale": [
   {
-   "at": [
-    8,
-    8
-   ],
-   "verso": "N"
-  },
-  {
    "rect": [
     8,
     9,
-    3,
+    2,
     2
    ],
-   "verso": "S",
-   "quota_da": "−9 m",
-   "quota_a": "−13 m"
+   "verso": "N",
+   "quota_da": "-9 m",
+   "quota_a": "-13 m"
   },
   {
    "rect": [
@@ -708,8 +618,8 @@
     4
    ],
    "verso": "S",
-   "quota_da": "−13 m",
-   "quota_a": "−17 m"
+   "quota_da": "-13 m",
+   "quota_a": "-17 m"
   },
   {
    "rect": [
@@ -719,8 +629,8 @@
     2
    ],
    "verso": "E",
-   "quota_da": "−17 m",
-   "quota_a": "−17 m"
+   "quota_da": "-17 m",
+   "quota_a": "-17 m"
   },
   {
    "rect": [
@@ -730,21 +640,21 @@
     6
    ],
    "verso": "S",
-   "quota_da": "−17 m",
-   "quota_a": "−21 m"
+   "quota_da": "-17 m",
+   "quota_a": "-21 m"
   }
  ],
  "tattiche": [
-  "Pozza 2×3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio o Acrobazia +5 per correre o caricare (CD 10).",
+  "Pozza 2x3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio o Acrobazia +5 per correre o caricare (CD 10).",
   "Il sergente sta nella nicchia (17-18, 6-10) col lume schermato, e tiene sotto tiro galleria e gradini.",
-  "La camera Est è più alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 15 in discesa; fallito di 5 o più: proni."
+  "La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 15 in discesa; fallito di 5 o piu': proni."
  ],
  "evoluzione": [
   {
    "stato": "A (iniziale)",
-   "trigger": "—",
-   "griglia": "com'è disegnata",
-   "effetto": "—"
+   "trigger": "-",
+   "griglia": "com'e' disegnata",
+   "effetto": "-"
   },
   {
    "stato": "Acqua sui gradini",
@@ -754,15 +664,24 @@
   }
  ],
  "note_dm": [
-  "Quote e misure non scritte nel testo: INFERRED, da verificare con il DM. La pozza è la scelta del DM, resa in 💧 sul pavimento della galleria."
+  "Quote e misure non scritte nel testo: INFERRED, da verificare con il DM. La pozza e' la scelta del DM."
  ],
  "luogo": "Sotto la Torre Est, camera e nicchia del sergente",
- "quota": "−9 m ; camera Est, INFERRED",
- "dislivello": "−21 m ; Zeth-A sotto la torre, INFERRED",
+ "quota": "-9 m ; camera Est, INFERRED",
+ "dislivello": "-21 m ; Zeth-A sotto la torre, INFERRED",
  "nomi_in_legenda": {
   "🪵": "Puntello di legno vecchio",
   "🟨": "Scavo di stanotte, roccia chiara",
-  "💧": "Pozza d'acqua 2×3 sul pavimento",
-  "🪜": "Scala bagnata (gradini: Equilibrio CD 15 in discesa)"
- }
+  "💧": "Pozza d'acqua 2x3 sul pavimento",
+  "🪜": "Scala bagnata: Equilibrio CD 15 in discesa"
+ },
+ "taglie": [
+  {
+   "at": [
+    12,
+    11
+   ],
+   "taglia": "grande"
+  }
+ ]
 }

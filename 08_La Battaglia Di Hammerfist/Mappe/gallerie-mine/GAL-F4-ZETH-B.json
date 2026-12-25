@@ -105,15 +105,6 @@
   {
    "terrain": "🟤",
    "rect": [
-    36,
-    11,
-    2,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
     11,
     12,
     6,
@@ -134,7 +125,7 @@
    "rect": [
     32,
     12,
-    7,
+    6,
     1
    ]
   },
@@ -152,7 +143,7 @@
    "rect": [
     35,
     13,
-    4,
+    3,
     1
    ]
   },
@@ -162,15 +153,6 @@
     16,
     14,
     3,
-    1
-   ]
-  },
-  {
-   "terrain": "🟤",
-   "rect": [
-    36,
-    14,
-    2,
     1
    ]
   },
@@ -191,15 +173,6 @@
     4,
     1
    ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    0,
-    12,
-    4,
-    1
-   ]
   }
  ],
  "structures": [
@@ -207,21 +180,14 @@
    "type": "⬛",
    "at": [
     3,
-    10
-   ]
-  },
-  {
-   "type": "⬛",
-   "at": [
-    3,
-    12
+    11
    ]
   },
   {
    "type": "🚪",
    "at": [
     3,
-    11
+    10
    ]
   },
   {
@@ -313,37 +279,37 @@
     3
    ],
    "verso": "O",
-   "quota_da": "−36 m",
-   "quota_a": "−37,5 m"
+   "quota_da": "-36 m",
+   "quota_a": "-37,5 m"
   }
  ],
  "tattiche": [
   "Le due sentinelle stanno a 18 m dalla parete con la runa: il limite della scurovisione. L'eco porta i suoni: +2 di circostanza ad Ascoltare per le sentinelle.",
-  "Il pozzo centrale è un quadretto che sale allo Zeth-A: si passa spremendosi."
+  "Il pozzo centrale e' un quadretto che sale allo Zeth-A: si passa spremendosi."
  ],
  "evoluzione": [
   {
    "stato": "A (iniziale)",
-   "trigger": "—",
-   "griglia": "com'è disegnata",
-   "effetto": "—"
+   "trigger": "-",
+   "griglia": "com'e' disegnata",
+   "effetto": "-"
   },
   {
    "stato": "Runa aperta",
    "trigger": "runa attivata dalla parete",
-   "griglia": "quadretto della porta (3,11) aperto",
+   "griglia": "quadretto della porta (3,10) aperto",
    "effetto": "passaggio verso la M7-E"
   }
  ],
  "note_dm": [
-  "Zeth-B è la galleria antica intera, senza crolli. Le rune sono sulla parete e non compaiono in griglia."
+  "Zeth-B e' la galleria antica intera, senza crolli. Le rune sono sulla parete e non compaiono in griglia."
  ],
  "luogo": "Zeth-B, galleria antica verso la giunzione M7-E",
- "quota": "−36 m ; livello −2 della M7-S, INFERRED",
+ "quota": "-36 m ; livello -2 della M7-S, INFERRED",
  "dislivello": "+1,5 m ; la galleria sale verso est",
  "nomi_in_legenda": {
   "🚪": "Parete con la runa (si apre solo con la runa)",
-  "🪜": "Pozzo centrale: scala che sale allo Zeth-A"
+  "🪜": "Pozzo coi gradini"
  },
  "deroghe": [
   {

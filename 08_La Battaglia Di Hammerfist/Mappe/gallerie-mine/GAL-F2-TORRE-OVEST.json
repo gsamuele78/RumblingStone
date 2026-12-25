@@ -438,13 +438,6 @@
   {
    "type": "🪵",
    "at": [
-    14,
-    5
-   ]
-  },
-  {
-   "type": "🪵",
-   "at": [
     28,
     4
    ]
@@ -502,7 +495,7 @@
    ],
    "label": "soffitto instabile",
    "codice": "crollo-ovest",
-   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla. Il tratto e' la zona di scivolamento"
+   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
   },
   {
    "type": "💀",
@@ -512,7 +505,7 @@
    ],
    "label": "soffitto instabile",
    "codice": "crollo-ovest",
-   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla. Il tratto e' la zona di scivolamento"
+   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
   },
   {
    "type": "💀",
@@ -522,7 +515,7 @@
    ],
    "label": "soffitto instabile",
    "codice": "crollo-ovest",
-   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla. Il tratto e' la zona di scivolamento"
+   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
   },
   {
    "type": "💀",
@@ -532,7 +525,7 @@
    ],
    "label": "soffitto instabile",
    "codice": "crollo-ovest",
-   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla. Il tratto e' la zona di scivolamento"
+   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
   },
   {
    "type": "💀",
@@ -542,7 +535,7 @@
    ],
    "label": "soffitto instabile",
    "codice": "crollo-ovest",
-   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla. Il tratto e' la zona di scivolamento"
+   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
   },
   {
    "type": "💀",
@@ -552,18 +545,22 @@
    ],
    "label": "soffitto instabile",
    "codice": "crollo-ovest",
-   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla. Il tratto e' la zona di scivolamento"
+   "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
   }
  ],
  "units": [
   {
    "faction": "Nemici",
-   "name": "Ogre (riempie la galleria, a 7 quadretti dai puntelli)",
+   "name": "Ogre",
    "token": "🟣",
-   "at": [
-    21,
-    4
-   ],
+   "area": {
+    "rect": [
+     21,
+     4,
+     2,
+     2
+    ]
+   },
    "quantity": 1,
    "cr": "INFERRED"
   },
@@ -575,17 +572,30 @@
     18,
     4
    ],
-   "quantity": 3
+   "quantity": 1
+  },
+  {
+   "faction": "Nemici",
+   "name": "Hobgoblin guastatore",
+   "token": "🔴",
+   "at": [
+    17,
+    5
+   ],
+   "quantity": 1
+  },
+  {
+   "faction": "Nemici",
+   "name": "Hobgoblin guastatore",
+   "token": "🔴",
+   "at": [
+    16,
+    4
+   ],
+   "quantity": 1
   }
  ],
  "sale": [
-  {
-   "at": [
-    27,
-    4
-   ],
-   "verso": "N"
-  },
   {
    "rect": [
     10,
@@ -594,8 +604,8 @@
     6
    ],
    "verso": "S",
-   "quota_da": "−9 m",
-   "quota_a": "−13 m"
+   "quota_da": "-9 m",
+   "quota_a": "-13 m"
   },
   {
    "rect": [
@@ -605,8 +615,8 @@
     2
    ],
    "verso": "O",
-   "quota_da": "−13 m",
-   "quota_a": "−17 m"
+   "quota_da": "-13 m",
+   "quota_a": "-17 m"
   },
   {
    "rect": [
@@ -616,20 +626,27 @@
     7
    ],
    "verso": "S",
-   "quota_da": "−17 m",
-   "quota_a": "−21 m"
+   "quota_da": "-17 m",
+   "quota_a": "-21 m"
+  },
+  {
+   "at": [
+    27,
+    4
+   ],
+   "verso": "N"
   }
  ],
  "tattiche": [
   "Galleria del gruppo: soffitto instabile nel tratto 13-15; il crollo piccolo non seppellisce ma taglia la galleria.",
-  "L'ogre a sette quadretti dai puntelli; gli hobgoblin guastatori cercano di abbattere il puntello vecchio."
+  "L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori cercano di abbattere il puntello vecchio."
  ],
  "evoluzione": [
   {
    "stato": "A (iniziale)",
-   "trigger": "—",
-   "griglia": "com'è disegnata",
-   "effetto": "—"
+   "trigger": "-",
+   "griglia": "com'e' disegnata",
+   "effetto": "-"
   },
   {
    "stato": "Puntello abbattuto",
@@ -639,14 +656,23 @@
   }
  ],
  "note_dm": [
-  "Tre scalinate, quote INFERRED: −9, −13, −17, −21 m. Il gomito taglia la vista: l'arco non passa l'angolo."
+  "Tre scalinate, quote INFERRED: -9, -13, -17, -21 m. Il gomito taglia la vista: l'arco non passa l'angolo."
  ],
  "luogo": "Sotto la Torre Ovest, camera e ramo dei nani",
- "quota": "−9 m ; camera Ovest, INFERRED",
- "dislivello": "−21 m ; Zeth-A sotto la torre, INFERRED",
+ "quota": "-9 m ; camera Ovest, INFERRED",
+ "dislivello": "-21 m ; Zeth-A sotto la torre, INFERRED",
  "nomi_in_legenda": {
   "🪵": "Puntello di legno vecchio",
-  "🪜": "Scala a gradini (la freccia indica la salita)",
+  "🪜": "Scala a gradini, quota in metri",
   "💀": "Soffitto instabile: zona di crollo"
- }
+ },
+ "taglie": [
+  {
+   "at": [
+    21,
+    4
+   ],
+   "taglia": "grande"
+  }
+ ]
 }
