@@ -191,7 +191,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | resistere alla spinta di un worg | Forza contrapposta, worg +3 (+5 in carica); i nani +4 | Scena 4, Fase 1 |
 | scansare i massi | Riflessi **CD 15**, o 3d6 e oltre il ciglio | Scena 4, foglio 2 |
 | passare il ponte di corsa | Equilibrio **CD 12**; di 4 o meno si resta fermi, di 5 o più si scivola; al passo niente | Scena 4, foglio 3 |
-| reggere la raffica | Forza **CD 15**; chi fallisce di 5 o più è spinto oltre il ciglio (Riflessi **CD 20** per afferrarsi). Chi si aggrappa alla parete al preavviso non tira (⚠️); chi fallisce di 4 o meno resta fermo quel round | Scena 4, foglio 4 |
+| reggere la raffica | Forza **CD 15**; chi fallisce di 5 o più è spinto oltre il ciglio (Riflessi **CD 20** per afferrarsi). Chi si aggrappa alla parete al preavviso non tira (⚠️ regola di casa RC-003); chi fallisce di 4 o meno resta fermo quel round | Scena 4, foglio 4 |
 | salire il torrione | Scalare **CD 12**, sei round | Scena 4, Fase 2 |
 | avvicinarsi agli scout | Nascondersi e Muoversi Silenziosamente contrapposti (+2/+3; il sergente +1/+1) | Scena 4, Fase 2 |
 | capire gli ordini dell'orda (Nala) | Ascoltare **CD 15**, entro 9 m | Scena 4, Fase 2 |
@@ -886,7 +886,7 @@ la pattuglia quando è a metà sceglie: correre e tirare, o farsi vedere.
 > pietre. Poi le cicale smettono, tutte insieme, e la raffica strappa dal bordo
 > una manciata di ghiaia e se la porta via.*
 
-Una **raffica ogni 1d4+1 round** (⚠️). Un round prima le cicale tacciono: il DM lo dice
+Una **raffica ogni 1d4+1 round** (⚠️, regola di casa RC-003). Un round prima le cicale tacciono: il DM lo dice
 ogni volta. Forza **CD 15**; chi fallisce di 5 o più è spinto oltre il ciglio
 (Riflessi **CD 20** per afferrarsi). Chi si aggrappa alla parete al preavviso non tira
 (⚠️). Aggrapparsi è un'azione di movimento, tiene fino al turno dopo, e finché ci si tiene
