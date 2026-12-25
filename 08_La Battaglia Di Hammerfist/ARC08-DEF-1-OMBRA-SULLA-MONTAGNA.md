@@ -1481,7 +1481,7 @@ dell'arco di Dara (330 m). Guarda, e ricorda chi ha visto.
 - **Un incantesimo di 3° o più**: *colpo infuocato* toglie 1d4+1 PFU a un
   reparto, TS d20 + 4 per dimezzare. *Preghiera* e il canto di Nala danno +1
   ai dadi della squadra fino a sera. *Grazia del gatto* non è un gesto: Dara
-  la lancia in più, e per quattro round combatte a **+21**.
+  la lancia in più, e per cinque round combatte a **+22** (+26 contro gli orchi).
 
 #### Sfidare il sergente, round per round
 

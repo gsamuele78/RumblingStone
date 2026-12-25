@@ -1142,7 +1142,7 @@ I conti qui sotto stanno in questi slot e non oltre.
 | ***Pelle di Pietra*** (6°, dominio) | tocco, dura 120 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 120 danni. Serve polvere di diamante da 250 mo | — |
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
 | ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9** (contro orchi **+15/+10**), danni **2d6+7**, CA 23, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | Combattere +14 nel round di battaglia in cui lo lanci, insieme al gesto |
-| ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | — |
+| ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | solo ad assedio finito |
 | ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
 | ***Muro di Pietra*** (5°, dominio) | fino a 66 m, permanente | 12 riquadri da 1,5 m di pietra spessa 7,5 cm (o il doppio della superficie, spessa la metà): chiude una breccia | — |
 | ***Cura Ferite Critiche*** (4°) | tocco | cura **4d8+12** (in media 30) | — |
@@ -1298,9 +1298,9 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 <!-- colonne: 1.6 4 -->
 | Gesto | Cosa fai |
 |---|---|
-| **Combattere** | d20 **+21**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Combattere** | d20 **+21**, con il martello. Si tira contro la DU di un reparto del tuo settore; colonna del rosso. Il +1 dei nani qui non vale |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa. Puoi anche unirti al duello di un eroe di un altro settore al posto del gesto, e il settore che lasci può prendere tacche |
 
 <!-- colonne: 1.6 4 -->
 | Potere | Nella battaglia |
@@ -1333,7 +1333,7 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 | **Combattere** | d20 **+20** (**+24** contro un reparto d'orchi), con l'arco; contro hobgoblin e goblin resta +20. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Contro la Torre Est non puoi. Il +1 dei nani qui non vale |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera; la balista no). Non due round di fila |
 | **Comando Balestrieri** | azione standard, entro 18 m: +4 al colpire di un'unità di tiratori per un round. Nella battaglia a reparti non dà il +4: vale come Comandare |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa. Puoi anche unirti al duello di un eroe di un altro settore al posto del gesto, tirando dalla torre senza scendere, e il settore che lasci può prendere tacche |
 
 <!-- colonne: 1.6 4 -->
 | Potere | Nella battaglia |
@@ -1361,10 +1361,10 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 <!-- colonne: 1.6 4 -->
 | Gesto | Cosa fai |
 |---|---|
-| **Combattere** | d20 **+13**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Combattere** | d20 **+13**, con il martello. Si tira contro la DU di un reparto del tuo settore; colonna del rosso. Il +1 dei nani qui non vale |
 | **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa. Puoi anche unirti al duello di un eroe di un altro settore al posto del gesto, e il settore che lasci può prendere tacche |
 
 <!-- colonne: 1.6 4 -->
 | Potere | Nella battaglia |
@@ -1392,10 +1392,10 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 <!-- colonne: 1.6 4 -->
 | Gesto | Cosa fai |
 |---|---|
-| **Combattere** | d20 **+14**, con lo stocco. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Combattere** | d20 **+14**, con lo stocco. Si tira contro la DU di un reparto del tuo settore; colonna del rosso. Il +1 dei nani qui non vale |
 | **Canto** (gesto Incantesimo) | +1 ai dadi dei tuoi reparti fino a sera (vedi carta). Un reparto ne ha uno solo: il secondo aiuto non si somma, nemmeno da un altro eroe dello stesso settore (§5) |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa. Puoi anche unirti al duello di un eroe di un altro settore al posto del gesto, e il settore che lasci può prendere tacche |
 
 <!-- colonne: 1.6 4 -->
 | Potere | Nella battaglia |
@@ -1425,7 +1425,7 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 | **Combattere** | d20 **+5**, con il bastone. Si tira contro la DU di un reparto nemico del settore che ti assegna il libretto (vedi Reparti); colonna del rosso. Il +1 dei nani qui non vale |
 | **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa. Puoi anche unirti al duello di un eroe di un altro settore al posto del gesto, e il settore che lasci può prendere tacche |
 
 <!-- colonne: 1.6 4 -->
 | Potere | Nella battaglia |
@@ -1452,9 +1452,9 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 <!-- colonne: 1.6 4 -->
 | Gesto | Cosa fai |
 |---|---|
-| **Combattere** | d20 **+23**, con l'ascia. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Combattere** | d20 **+23**, con l'ascia. Si tira contro la DU di un reparto del tuo settore; colonna del rosso. Il +1 dei nani qui non vale |
 | **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila. Lo stendardo è già dentro questo gesto |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa, con la Sfida della carta |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa. Puoi anche unirti al duello di un eroe di un altro settore al posto del gesto, e il settore che lasci può prendere tacche, con la Sfida della carta |
 
 <!-- colonne: 1.6 4 -->
 | Potere | Nella battaglia |
@@ -1570,7 +1570,7 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 > (`ARC08-18`).
 
 > Dara: la scheda originale non elenca gli incantesimi. Un ranger di 8° con
-> Saggezza 14 ne ha due di 1° e uno di 2° al giorno, al 4° livello
+> Saggezza 14 ne ha due di 1° e uno di 2° al giorno, al 5° livello
 > d'incantatore, scelti dalla lista del ranger dell'SRD 3.5: due per
 > l'avvistamento e uno per l'arco, la versione più forte di una cecchina.
 
