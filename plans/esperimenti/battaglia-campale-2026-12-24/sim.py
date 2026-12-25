@@ -17,7 +17,7 @@ TORRI = ("Torre Ovest", "Torre Est")
 FRONTE = {"Cancello": 3, "Mura": 3, "Torre Ovest": 2, "Torre Est": 2}
 REPARTO_DI = {"Cancello": "guardia", "Mura": "veterani", "Torre Ovest": "balestrieri", "Torre Est": "veterani"}
 NANI = {"guardia": (11, 22, 12), "veterani": (10, 21, 11), "balestrieri": (9, 18, 9)}
-ORDA = {"hob": (12, 22, 10), "guer": (8, 20, 11), "orchi": (9, 16, 8), "lupi": (9, 19, 10)}  # ferocia 2
+ORDA = {"hob": (12, 22, 10), "guer": (8, 20, 11), "orchi": (8, 16, 8), "lupi": (9, 19, 10)}  # ferocia 2; orchi AU 9 a ferocia 3 (25/12, regola di casa ARC08-02 §5)
 ORDINI = {"tenere": (None, 4), "colpire": (0, 0), "caricare": (2, -2),
           "spezzare": (None, 0), "copertura": (None, 0)}
 BALISTA = 10
