@@ -657,7 +657,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
 
-> Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dalla riserva fuori griglia nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi è nel mazzo a fine giorno resta lì. Le caselle di quei reparti le sceglie il DM al momento.
+> Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dal mazzo nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi a fine giorno è nel mazzo non torna. Le caselle di quei reparti le sceglie il DM al momento.
 >
 > Gli stati sono esiti aperti (D13): il trigger è dei dadi e delle scelte
 > dei PG (quanto riescono a rallentare i danni strutturali), mai del

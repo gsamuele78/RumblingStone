@@ -4501,7 +4501,7 @@
         135.0,
         105.0
       ],
-      "name": "Serventi Torre Est (8), balista CN73",
+      "name": "Serventi Torre Est (8), balista CL73",
       "faction": "Nani",
       "cr": "GS 3"
     },
@@ -4521,7 +4521,7 @@
         133.5,
         103.5
       ],
-      "name": "Serventi Torre Est (8), balista CN73",
+      "name": "Serventi Torre Est (8), balista CL73",
       "faction": "Nani",
       "cr": "GS 3"
     },
@@ -4531,7 +4531,7 @@
         135.0,
         103.5
       ],
-      "name": "Serventi Torre Est (8), balista CN73",
+      "name": "Serventi Torre Est (8), balista CL73",
       "faction": "Nani",
       "cr": "GS 3"
     },
@@ -4541,7 +4541,7 @@
         136.5,
         103.5
       ],
-      "name": "Serventi Torre Est (8), balista CN73",
+      "name": "Serventi Torre Est (8), balista CL73",
       "faction": "Nani",
       "cr": "GS 3"
     },
@@ -4695,6 +4695,6 @@
     }
   ],
   "note_dm": [
-    "Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dalla riserva fuori griglia nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi è nel mazzo a fine giorno resta lì. Le caselle di quei reparti le sceglie il DM al momento."
+    "Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dal mazzo nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi a fine giorno è nel mazzo non torna. Le caselle di quei reparti le sceglie il DM al momento."
   ]
 }
