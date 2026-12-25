@@ -288,7 +288,7 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| raffica | 1d4+1 round dalla precedente | ciglio del foglio | Forza CD 15; fallita di 5 o più oltre il ciglio, Riflessi CD 20 |
+| raffica | 1d4+1 round dalla precedente | ciglio del foglio | Forza CD 15; fallita di 5 o più oltre il ciglio, Riflessi CD 20 (regola di casa RC-003) |
 | pattuglia in vista | fiuto entro 4,5 m o 18 m | invariata | allarme e corno del capo al primo turno libero |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
