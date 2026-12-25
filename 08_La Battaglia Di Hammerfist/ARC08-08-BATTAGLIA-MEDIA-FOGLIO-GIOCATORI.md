@@ -141,7 +141,8 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 - Sono **meno di 4**: i mercenari guadagnano terreno, e quel settore prende **una tacca**. Annerite una delle sue tre
   caselle sulla mappa.
 
-Il numero è sempre 4, anche quando l'altro settore è caduto e gli eroi sono tutti lì.
+Il numero è sempre 4, anche quando l'altro settore è caduto e gli eroi sono tutti lì. È una regola di
+stasera: nell'assedio di Hammerfist la soglia è 2.
 
 Alla **terza tacca** il settore cade. Cade anche se tutti e due i suoi reparti
 restano senza soldati. I reparti che ci sono ancora si ritirano e non giocano più, e i suoi cerchi escono dal gioco. Gli
@@ -241,7 +242,8 @@ capitano non è un cerchio: in battaglia non lo si colpisce, lo si affronta solo
   l'altro eroe del settore, il bianco il suo giocatore. Se nel settore nessuno è in piedi, il
   reparto tira solo il bianco.
 - **Se lo vincete**, il capitano lascia il campo alla fine di quel round: fino ad allora il suo +1 resta. Il morale sale di 2, dal round dopo. Un eroe
-  fuori combattimento torna con i suoi dal round dopo, e il danno del duello finisce lì.
+  fuori combattimento torna con i suoi dal round dopo, e il danno del duello finisce lì. Anche questa vale
+  solo stasera: nell'assedio chi cade esce per tutto il giorno.
 - **Se lo perdete**, il capitano resta in campo fino alla fine della battaglia. Gli eroi tornano al
   loro posto, e quello che hanno subìto nel duello finisce lì.
 
