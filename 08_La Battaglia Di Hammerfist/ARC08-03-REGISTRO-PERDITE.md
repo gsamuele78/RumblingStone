@@ -9,7 +9,7 @@
 > tracciamento** del sistema canonico AU/DU/PFU.
 > **Stato**: canonico (materiale di modulo<!-- apparato -->; canone di trama in
 > `campaign/state.md`, non ancora giocato — vedi piano ARC-08 A0<!-- /apparato -->).
-> **Ultima revisione**: 2026-07-02.
+> <!-- storico -->**Ultima revisione**: 2026-07-02.<!-- /storico -->
 
 > **↩ Echi del rituale P3B (T9 — propagazione ramo del rifiuto)**: se al
 > tavolo il rituale di resurrezione di Hella è stato giocato con un **dono

@@ -299,7 +299,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 
 **NORD - CUORE MONTAGNA:**
 - Montagna solida impenetrabile
-- Bastione Nord B1-B2 (terrazza a +120 m, 20 m sopra il cortile interno; B2 è la torre nord della fortezza del 372)
+- Bastione Nord B1-B2 (terrazza a +120 m, 20 m sopra il cortile interno; B2 è una costruzione del 1372: la torre nord della fortezza del 372 è inglobata nel muro nord)
 - Scala interna alla cittadella, dietro il portale dell'atrio
 
 **CENTRO - CORTILE INTERNO:**
