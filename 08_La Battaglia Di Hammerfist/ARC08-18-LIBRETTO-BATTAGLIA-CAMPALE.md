@@ -22,8 +22,9 @@ nemici davanti a ciascuno, e li affrontano i reparti di quel settore (§2).
 
 **Come va a finire.** L'assedio dura tre giorni, e non lo vinci sterminando
 l'orda: si vince e si perde un pezzo alla volta. Alla fine il DM conta le
-brecce, i reparti ancora in piedi, i comandanti cacciati e chi avete protetto,
-e da quel conto dipende che cosa succede dopo.
+brecce, i reparti ancora in piedi, i comandanti cacciati, il Re e la gente che avete protetto, e da quel conto dipende che cosa
+succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Se
+cedono tutti i settori, per quel giorno è finita.
 
 **Che cosa serve al tavolo.** Per ogni giocatore:
 
@@ -73,7 +74,8 @@ prendono quelli di chi non è in gioco.
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa.
 Yrsa la muove un giocatore. Harbek, Dara e Nala stanno al loro posto, ognuno
 mosso dal suo giocatore. Borin e Ragnhild li muove il DM. Dove la tabella manda un settore a Ragnhild, succede solo se un giocatore accetta di
-muoverla; altrimenti lo tiene un capitano del re.
+muoverla; altrimenti lo tiene un capitano del re. Yrsa è già al Cancello: dove la
+tabella la indica come riserva, non vale.
 
 Finché non comincia il primo round potete scambiarvi i reparti; quelli di Dara
 no, se la muove il DM.

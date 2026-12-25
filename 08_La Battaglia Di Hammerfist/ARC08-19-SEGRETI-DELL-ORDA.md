@@ -231,7 +231,7 @@ dell'orda sono al §1.
 | 1-2 | **I giganti** | round 2: **due macigni per settore** (otto giganti, quattro settori). Per ognuno il DM tira d20 + 9 contro la DU di un reparto del settore, anche lo stesso (la DU ha il morale e, il primo giorno, il +1 delle mura intatte; le merlature delle Mura non contano). Il 9 è già tutto: +8 il masso, +1 il morale dei giganti (`ARC08-DEF-2`, Scena 2). I giocatori non tirano il bianco; si usa la tabella del rosso |
 | 1-2 | **Gorthak al cancello** | comandante: il Cancello può **Sfidare**. Finché c'è, il fronte del Cancello sale di uno |
 | 1-2 | **La palla di fuoco** | 1d4+1 PFU a un reparto; il giocatore tira d20 + 5 contro 16, se riesce dimezza |
-| 2 | **La breccia del cancello** | non occupa un round: dall'inizio del giorno il fronte del Cancello sale di uno. Con Gorthak sale di due |
+| 2 | **La breccia del cancello** | non occupa un round: dall'inizio del giorno il fronte del Cancello è 4, e 5 finché c'è Gorthak |
 | 2-3 | **Grimjaw e la guardia nera** | comandante: si può **Sfidare**. Finché c'è, i reparti dell'orda nel suo settore hanno **+1** ad AU e DU (§5) |
 | 3 | **Il soffio** | round 2: ogni reparto sulle Mura perde 1d4 PFU (§5, il drago) |
 | 3 | **La ritirata** | non occupa un round: il terzo giorno ha quattro round, poi tutti verso il Cuore della Montagna |
