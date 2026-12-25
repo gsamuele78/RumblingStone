@@ -721,10 +721,11 @@ trappole. Si contano alla fine, e una mezza che avanza è persa. Intanto l'eroe
 fa il suo gesto come sempre: può combattere mentre i suoi scavano.
 
 **Un round di esempio.** Morale +1. I veterani di Harbek (DU 21) scavano, e
-davanti hanno un reparto di guerrieri hobgoblin (AU 9, DU 21). Harbek combatte:
-13 + 13 = **26** contro 21, supera di 5 e toglie **2 PFU**. Tanto basta: la
-squadra non prende tacche. Poi il bianco dei veterani: 7 + 21 + 1 − 2 = **27**
-contro 31, sotto di 4. La squadra perde **1 PFU** e ha preparato mezza trappola.
+davanti hanno un reparto di hobgoblin. Il DM dice i numeri: il rosso deve
+arrivare a 23, il bianco a 35. Harbek combatte:
+15 + 13 = **28** contro 23, supera di 5 e toglie **2 PFU**. Tanto basta: la
+squadra non prende tacche. Poi il bianco dei veterani: 10 + 21 + 1 − 2 = **30**
+contro 35, sotto di 5. La squadra perde **1 PFU** e ha preparato mezza trappola.
 
 **La ritirata è di tutto il gruppo.** Alla fine di ogni round decidete insieme
 se restare o correre alle mura a dare l'allarme. Se correte, il round dopo è
