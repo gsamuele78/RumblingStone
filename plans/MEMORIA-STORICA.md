@@ -7645,7 +7645,33 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
 - **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.
 
-### MS-0616 · 2026-12-25 · Quattro frasi votate, discesa da ovest, balista B1 in fossa e pregen morto
+### MS-0616 · 2026-12-25 · R-346: la M7-B vera, in due copie
+
+- **Data:** 2026-12-25
+- **PR:** #1119
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc07 hammerfist 372 M7-B mappa-DM giocatori postierla porta-segreta argani D44
+- **Origine:** Jfs ha approvato il 24/12 la copia del DM e la copia dei giocatori; via del coordinatore a prepararla dopo la #1109.
+- **Testo:** la griglia approvata entra in ARC07-MAPPE-DEFINITIVO e in DEF-4; la copia dei giocatori, senza fosse, baliste, wyvern, Brynja e postierla (il re è in L17, la posizione di partenza), sta in `Mappe/ARC07-MAPPA-M7B-GIOCATORI.md`. Lo schizzo `mappa-argani-m7b` è ora la resa della copia del DM. La postierla è la porta segreta in B10 in tutti i testi di M7-B. Jfs, su card il 25/12, ha scelto la discesa dal fianco ovest: M7-A, M7-R e lo schema a caratteri mostrano la via a ovest del campo, con arrivo alla tenda da nord-ovest.
+- **Decisioni:** il controllo dei manifest riconosce anche «copia-del-dm»; le frecce di cavi, catene ed esca hanno `@deroga freccia/bloccata`, perché arrivano di proposito su un segnalino.
+- **Misura:** `validate_maps` verde, `verifica_mappe` 0 bloccanti, `validate_booklets` 29 manifest ok.
+- **Questioni aperte:** la prosa di DEF-4 che dice ancora «fianco est» per la discesa (la cambia il thread dell'ARC-08). `Hammerfist-L3-REVISED-Ultra-Clear.md:197` chiama «postierla» il lato sud del cortile del 372: è una mappa del 1372 approvata, la decide il thread dell'ARC-08.
+
+### MS-0617 · 2026-12-25 · R-050: il Drappo v28, e le regole per le immagini ambientali
+
+- **Data:** 2026-12-25
+- **PR:** #1120
+- **ADR:** ADR-0019, ADR-0132
+- **Nodo:** R-050
+- **Temi:** drappo tarsilia flux klein pipeline-ibrida ritagli gemini provenienza iptc ambienti
+- **Origine:** Jfs, 25/12 06:55: approva la v28 e chiede di tenere regole e correzioni per le altre immagini ambientali.
+- **Testo:** La v28 è composta da un frame v25 della nostra catena più nove ritagli di volto rigenerati con FLUX 3 Image Klein e ritoccati su CPU. Sostituisce nel ramo il master Gemini, che resta nella storia git. Script e parametri in `plans/esperimenti/r050-drappo-ibrida/`; richieste di Jfs, tecniche riuscite e fallite e lista di controllo in GUIDA-IMMAGINI §8. `provenienza_immagini.py` accetta un marcatore in `PROVENIENZA.txt` quando il manifesto non dà un termine IPTC.
+- **Decisioni:** il confronto con Gemini si fa figura per figura e allo zoom, con Gemini a sinistra. Le regole valgono per tutte le ambientali.
+- **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
+- **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
+
+### MS-0618 · 2026-12-25 · Quattro frasi votate, discesa da ovest, balista B1 in fossa e pregen morto
 
 - **Data:** 2026-12-25
 - **PR:** —

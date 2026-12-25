@@ -7244,8 +7244,8 @@ salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
 volano o saltano»; la fonte è lo
 specchietto.
 La mappa degli argani su M7-B è
-: è del DM, e resta fuori
-dall'atlante perché mostra le fosse.
+: è la copia del DM di M7-B,
+e ai giocatori si dà la copia senza le fosse.
 
 **Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
 attuale». Ogni card ha la sua marca nel punto indicato.
@@ -7524,11 +7524,11 @@ La pattuglia si riassume in tre righe: Durin vede la Corona e cade in ginocchio
 
 ### Le mappe
 
-![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg)
+![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg)
 
 <!-- nuova-pagina -->
 
-![M7-B — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m_legenda.svg)
+![M7-B — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i_legenda.svg)
 
 <!-- nuova-pagina -->
 
@@ -7606,8 +7606,8 @@ Il re esce come esca (A.5) e va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
 D-F 9-11 (B1 in D10, ancorato alla gru D12), S-U 9-11 (B2 in U10, ancorato
 alla gru U12), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
-resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
-ancora: la pianta con gli argani è
+resta sul lato est, sopra la cisterna. La griglia qui sopra li segna, e la
+stessa pianta disegnata è
 : è del DM.
 
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud si guarda
