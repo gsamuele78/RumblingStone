@@ -7772,3 +7772,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** si correggono gli script, senza spegnere gli avvisi.
 - **Misura:** sei avvisi con la 0.12 su ef8dd52c (SC2337 quattro, SC2336 due), 0 dopo; 0.9.0 esce 0; `test_prove_4050*.py` 58 passati; con produttori finti a uscita lunga le righe vecchie davano NO anche col testo presente.
 - **Questioni aperte:** la CI resta sulla 0.9.0 e non vede SC2336 e SC2337: possono rientrare.
+
+### MS-0625 · 2026-12-25 · R-346: la salita a Hammerfist in quattro fogli
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe sentiero salita fogli icone caduta strapiombo leggibilità
+- **Origine:** commenti di Jfs sulle mappe del 25/12: il sentiero incassato con il dirupo da un lato, poi simboli migliori, poi il sì alle mappe più leggibili.
+- **Testo:** quattro fogli 20×25 da 1,5 m sostituiscono la MAPPA 1A-1 a canyon, che passa in `_ARCHIVIO/`; immagini per giocatori e DM in `Mappe/salita-stampa/`, contratti in `sentiero-specchio/`. Il generatore entra nel repo (`scripts/genera_fogli_salita.py` e `.js`, con i suoi test) e stampa il credito CC BY 3.0 in fondo a tutti gli otto fogli. La raffica nel contratto SENT-F4 è allineata a quella dei fogli, e la scheda 1A-1 dell'Atlante è riscritta sui quattro fogli. Il +3 del worg alla spinta (+5 in carica) sta sul foglio 1 del DM, nel contratto SENT-F1 e nella tabella di `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`. Sul foglio 2 i massi non cadono al passo dei worg, come nel testo di gioco della salita. Nella 1A-2 il dirupo è di 60 m e 20d6.
+- **Decisioni:** icone solo dove si capiscono senza legenda; spiazzo e appiglio solo sigla; ponte e massi solo disegno.
+- **Misura:** lettori simulati, senza legenda: simboli di prima 1,5 su 11; serie mista sulla mappa, 6 lettori: nicchia, fenditura, caduta, salita, raffica e pattuglia 6 su 6; massi e ponte 2 su 6; spiazzo e appiglio 0 su 6, anche dopo un ridisegno. `verifica_mappe.py` sui fogli e sulla L1: 7 mappe, 0 bloccanti, 20 avvisi.
+- **Raffica:** scelta del coordinatore del 2026-12-25: il foglio resta, la regola è di casa (RC-003 in `campaign/REGOLE-CUSTOM.md`, con le due fonti), da confermare col DM.
+- **Questioni aperte:** la Scena 4 di `ARC08-DEF-1` descrive ancora il vecchio canyon, e la chiude il thread del torrione. Sui fogli la pattuglia parte dalla cima, con gli scout molto più vicini dei 90 m di canone. Il renderer disegna la salita a scaletta: le immagini approvate vengono dallo script, provvisorio, che non legge i contratti.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/salita-stampa/` (con `ATTRIBUZIONE.md`), `scripts/genera_fogli_salita.py`, nodo R-346.
