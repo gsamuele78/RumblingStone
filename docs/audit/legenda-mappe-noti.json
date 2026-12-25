@@ -14,6 +14,30 @@
    ]
   },
   {
+   "file": "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
+   "mappa": 1,
+   "titolo": "COPIA DEL DM, NON MOSTRARE AI GIOCATORI · CORTILE INTERNO — ",
+   "impronta": "6f08e144c776",
+   "codici": [
+    "legenda/voce-orfana"
+   ],
+   "perche": [
+    "la LEGENDA del master ha una voce per ⚔ (impronta d'atterraggio del dra), che sulla griglia non c'è"
+   ]
+  },
+  {
+   "file": "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPA-M7B-GIOCATORI.md",
+   "mappa": 1,
+   "titolo": "CORTILE INTERNO — 36 m × 27 m (24 col × 18 righe · 1,5 m) · ",
+   "impronta": "a6b64dee0668",
+   "codici": [
+    "legenda/voce-orfana"
+   ],
+   "perche": [
+    "la LEGENDA del master ha una voce per ⚔ (impronta d'atterraggio del dra), che sulla griglia non c'è"
+   ]
+  },
+  {
    "file": "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md",
    "mappa": 3,
    "titolo": "CAMERA CENTRALE — sfera Ø 60 m · ZERO-G ovunque TRANNE l'ALT",
@@ -23,6 +47,18 @@
    ],
    "perche": [
     "la LEGENDA del master ha una voce per 🔮 (Artemis), che sulla griglia non c'è"
+   ]
+  },
+  {
+   "file": "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md",
+   "mappa": 5,
+   "titolo": "COPIA DEL DM, NON MOSTRARE AI GIOCATORI · CORTILE INTERNO — ",
+   "impronta": "6f08e144c776",
+   "codici": [
+    "legenda/voce-orfana"
+   ],
+   "perche": [
+    "la LEGENDA del master ha una voce per ⚔ (impronta d'atterraggio del dra), che sulla griglia non c'è"
    ]
   },
   {
