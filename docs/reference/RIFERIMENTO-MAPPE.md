@@ -572,6 +572,23 @@ righello (`M6`, `A9-C21`); i campi si separano con «;». `@sale` è in §5.7.
 | `@acido <cella>-<cella> ; testo` | strisciata di un soffio a terra |
 | `@tratto <etichetta> ; <punti> ; #colore ; <targa> ; testo` | tratto di rotta numerato |
 | `@tavola <nome> ; <da-a> ; <testo>` | una tavola (§5.9) |
+| `@punta <da> ; <a> [; sigla]` | balista nella casella `<da>`, ingrandita e girata verso `<a>`, con la sigla sopra |
+| `@impronta <area> ; <testo>` | riquadro tratteggiato dove una creatura atterrerà; il testo va a capo prima di «cade» |
+| `@partenza <casella>` | cerchio tratteggiato vuoto: da lì parte chi poi si sposta |
+| `@fossa <area> [; nome]` | fossa a metà, coi pali |
+| `@tronco <area> [; nome]` | un albero abbattuto, disegnato intero (in legenda «Pino abbattuto: terreno difficile») |
+| `@legati <area> [; nome]` | massi tenuti dalle corde, la frana pronta |
+| `@scritta <casella> ; <testo>` | un nome grande in un riquadro scuro, sopra il disegno |
+| `@fuori-scala` | schema: niente coordinate né barra di scala, e la scritta «SCHEMA FUORI SCALA» |
+| `@fazioni` | i nominati nostri in oro e il nemico nominato nero con l'orlo rosso, con le due voci in legenda |
+| `@nomi-interi` | il segnalino dell'eroe porta il nome per intero e non la sigla; «Borin o Yrsa» va su due righe |
+| `@nome <glifo> ; -` | toglie dalla legenda la voce di quel glifo |
+
+Le voci `@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`,
+`@scritta`, `@fuori-scala` e `@fazioni` le disegnano i temi pergamena e texture,
+non il tema pianta. La legenda lascia fuori un glifo se tutte le sue caselle
+stanno sotto `@fossa`, `@tronco` o `@legati`. `@nomi-interi` riconosce solo i
+nomi elencati in `_EROE_RE` di `render_map_svg.py`.
 
 Il contratto JSON scrive `north`, `sale`, `taglia`, `sigla` e `capo`. Non ha un
 campo per `@stile` né per `@tavola`: ricompilando un master dal suo JSON quelle
