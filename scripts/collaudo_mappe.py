@@ -82,6 +82,7 @@ CLASSE.update({
     "zone/separate": "A",
     "ingombro/grande": "A",
     "disegno/mancante": "A",
+    "pedine/scala": "E",
     "posa/coperta": "A",
     "posa/sul-pavimento": "A",
     "posa/recinto": "A",
@@ -357,6 +358,7 @@ class Collaudo:
             self._senza_disegno()
             self._coperture()
             self._frecce()
+            self._pedine()
 
         if not self.d["tipo"]:
             self.rileva("tipo/mancante", None,
@@ -472,6 +474,33 @@ class Collaudo:
                           for y in range(min(y0, y1), max(y0, y1) + 1)}
         return celle
 
+    def _pedine(self):
+        """Con «@pedine N» il reparto di un «@mark» che comincia col numero ha
+        ceil(numero / N) pedine attaccate fra loro (🔴 🟡 🔵)."""
+        G = self.G
+        ann = R.parse_annotations(G.g["annotations"])
+        if not ann["pedine"]:
+            return
+        for m in ann["marks"]:
+            quanti = re.match(r"(\d+) ", m["text"])
+            if not quanti or m["coord"][1] not in G.righe:
+                continue
+            inizio = (m["coord"][0], G.righe.index(m["coord"][1]))
+            tipo = G.at(*inizio)
+            if tipo not in ("🔴", "🟡", "🔵"):
+                continue
+            viste, coda = {inizio}, [inizio]
+            while coda:
+                x, y = coda.pop()
+                for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if q not in viste and 0 <= q[1] < len(G.righe) and q[0] >= 0 and G.at(*q) == tipo:
+                        viste.add(q)
+                        coda.append(q)
+            attese = -(-int(quanti[1]) // ann["pedine"])
+            if len(viste) != attese:
+                self.rileva("pedine/scala", inizio,
+                            f"«{m['text'][:40]}»: {len(viste)} pedine, con 1 a {ann['pedine']} sono {attese}")
+
     def _frecce(self):
         """Ogni «@path» passa per caselle dove si cammina (porte aperte, anche
         segrete), senza tagliare l'angolo di un muro, e le ultime due caselle non
@@ -479,6 +508,11 @@ class Collaudo:
         G = self.G
         ann = R.parse_annotations(G.g["annotations"])
         nominati = {m["coord"] for m in ann["marks"] if m.get("sigla") or m.get("capo")}
+        # tende e dirupi stanno solo nelle direttive: la griglia sotto può essere libera
+        coperte = {(c, rn): nome for chiave, nome in (("tende", "una tenda"), ("dirupi", "il dirupo"))
+                   for z in ann[chiave]
+                   for c in range(min(z["a"][0], z["b"][0]), max(z["a"][0], z["b"][0]) + 1)
+                   for rn in range(min(z["a"][1], z["b"][1]), max(z["a"][1], z["b"][1]) + 1)}
         for path in ann["paths"]:
             if any(r not in G.righe for _, r in path["coords"]):
                 continue
@@ -492,6 +526,8 @@ class Collaudo:
 
             def guasto():
                 for i, (x, y) in enumerate(xy):
+                    if celle[i] in coperte:
+                        return (x, y), f"attraversa {coperte[celle[i]]}"
                     if (x, y) not in mosso and blocca(G.at(x, y)):
                         return (x, y), f"attraversa «{G.at(x, y)}»"
                     if i:

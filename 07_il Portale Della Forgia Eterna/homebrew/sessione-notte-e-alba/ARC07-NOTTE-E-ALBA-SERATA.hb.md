@@ -203,7 +203,7 @@ Benedizioni ci sono ancora.
 - ***Fluttuare*** **una volta sola**, a ⅓ dei pf: è la prima paura. Se Balvar è morto, a metà dei pf.
   ***Oscurità*** **una volta sola**, per coprire la fuga verso le paludi.
 - **Dal round 2, due wyvern** (Appendice A.6) su chi tiene la corda e su chi
-  vola. Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
+  vola (gli argani no: stanno in fosse coperte e la wyvern non li vede). Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
   EL 14 con l'Adulto.
 - **La Catena**: la runa sotto la scaglia si colpisce contro **CA 47** (in pratica il 20 naturale) (41), e il
   primo colpo a segno la spezza: il drago se ne va (Scena 11).
@@ -705,7 +705,7 @@ guardia (GP1-GP4 agli angoli); la **tenda del comando** (Zog'tar) al centro;
 notte = furtività CD 20; ogni fuoco è luce fioca a 3 m. La mappa è la M7-A, in Appendice D.
 Il campo sta sulla **piana**, 100 m sotto le mura: le tende stanno fra 500 m
 e 1 km dalle mura, e dalla fortezza ci si scende per la strada a tornanti o,
-come i PG, per il fianco est.
+come i PG, per il fianco ovest.
 
 **Com'è fatto il campo.** Ha due facce. Fuori stanno i clan degli orchi, una
 quindicina di bande: ripari di pelle bassi e storti, a gruppi attorno al fuoco
@@ -2635,13 +2635,15 @@ Il campo è largo circa **2 km**, e la tenda del
 generale sta al centro: dalla postierla sono circa **1 km**, cioè **cinque
 blocchi** da 200 m.
 
-**La discesa**. La postierla è a +100 m, il campo
-sulla piana. Il primo blocco è il fianco est della montagna: 100 m di
+**La discesa**. La postierla è nel muro ovest, a +100 m, il campo
+sulla piana. Il primo blocco è il fianco ovest della montagna: 100 m di
 dislivello su un pendio ripido, per il sentiero degli esploratori, e al piede
 gira l'anello dei lupi.
 - **Prima di scendere, la vista.** Dalla postierla il campo si guarda
   dall'alto: è qui che si tira l'Osservare **CD 18** della scheda sensoriale
   (§2) per capire quale tenda è del generale, se Durin non l'ha già detto.
+- **Al piede** si costeggia il lato ovest del campo, lontano dall'assalto, e
+  alla tenda del comando si arriva da nord-ovest.
 - **Scalare non serve**: il fianco è un pendio ripido (DMG, Colline), non una
   parete. La prova del primo blocco resta Muoversi Silenziosamente **CD 20**,
   e la CD copre già i sassi del sentiero. Chi corre giù, inseguito, tira
@@ -2919,8 +2921,8 @@ usa due cose diverse, e tutte e due si possono fare:
   Funziona come *individuazione del magico* (SRD): un cono di 18 m, con la
   concentrazione, per 13 minuti, e il telo non lo ferma. Chi entra nei 18 m è
   letto, invisibile o no, e allora Balvar dice in nanico antico, piano, attraverso la pelle
-  della tenda: *«Non la soglia. Il telo a sinistra.»* È il telo del fianco
-  sinistro per chi arriva da nord, cioè il fianco est, non quello sopra il
+  della tenda: *«Non la soglia. Il telo a sinistra.»* È il telo est, a sinistra
+  di chi guarda la tenda da nord, non quello sopra il
   seggio che porta il glifo. Il consiglio non gli
   costa niente, e d'ora in poi i PG gli devono qualcosa.
 
@@ -3115,7 +3117,7 @@ sorpresa.
 Scena 6, e qui basta il riassunto. La soglia porta *epurare invisibilità*,
 che scatta se la varca un nano e non fa rumore. Il telo sopra il seggio
 porta un *glifo di interdizione* legato ai nani, 5d8 sonori con Riflessi
-CD 18, e il boato è l'allarme. Il telo est, a sinistra per chi arriva da
+CD 18, e il boato è l'allarme. Il telo est, a sinistra di chi guarda da
 nord, non ha niente. Grask è fuori, a due quadretti dal seggio: sveglio
 finché l'ultima tacca segnata è la 4ª, addormentato dalla 5ª. Lo stato si
 fissa all'atterraggio, e la tacca della trattativa non lo cambia.
@@ -3756,7 +3758,7 @@ suonato, la CD sale di **+4** e il drago è in aria (Scena 6). Chi torna in volo
 segue «Il ritorno» della variante dall'alto. Vatore (Scena 9) si incontra a
 metà strada.
 
-**L'ultimo blocco è la salita**. Il fianco est
+**L'ultimo blocco è la salita**. Il fianco ovest
 si risale all'alba: 100 m di dislivello, e su un pendio ripido ogni quadretto
 in salita ne costa due (DMG, Colline). Il blocco dura il doppio, una ventina di
 minuti a passo furtivo, ma la tacca resta quella del ritorno. Scalare non
@@ -4254,15 +4256,15 @@ successo in più o in meno, si applica allo stesso modo.
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
-# M7-B · Il cortile del duello
+## M7-B · Il cortile del duello
 
-La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo.
+La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo. È la copia del DM: al tavolo va la copia dei giocatori.
 
-![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg)
+![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg)
 
 <!-- nuova-pagina -->
 
-![M7-B — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m_legenda.svg)
+![M7-B — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i_legenda.svg)
 
 
 \page
@@ -4296,8 +4298,8 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 > della Scena 11 in base a quanti scambi i PG hanno «vinto» (0-1 = fuggito, 2 = ferito
 > grave, 3 = ucciso). Uno scambio è vinto se metà del gruppo supera la prova.
 > Registra comunque le ferite per B4: N = scambi vinti. **[COMBATTIMENTO
-> COMPLETO]** = la regia round-per-round della Scena 11, su M7-B. Se il re
-> esce come esca, con gli argani, la tattica è in A.5.
+> COMPLETO]** = la regia round-per-round della Scena 11, su M7-B. Il re
+> esce come esca, con gli argani: la tattica è in A.5.
 
 <!-- nuova-pagina -->
 
@@ -4314,13 +4316,13 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 |---|---|
 | **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
 | **Dove** | Il cortile |
-| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. Re Thorek è nel cortile; in campo come esca vale A.5 |
+| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. Re Thorek è nel cortile; come esca: argani, A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
 | **Si comincia** | Dopo il barile il drago guarda in alto: chi lo aspetta in volo non ha la sorpresa. Dalle mura arrivano: −2 alla prima iniziativa se hanno tenuto la breccia; duello fuori dalle mura, senza fucina né campane, se hanno sabotato gli arieti |
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
 | **Dal round 2** | Una passata a round; fra un turno e l'altro resta a 19,5 m. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
 | **Chi sceglie** | La lista «Chi sceglie, se più cose lo chiamano», qui sotto; il re in campo, se lo ha sfidato, viene prima (A.5). Se nessuno lo chiama: balestre o campane, poi il re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
-| **Le corde** | Solo senza il re in campo. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
+| **Le corde** | Ripiego, se il re non scende. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
 | **Quote, cortile** | Mura **10,5 m**, camminamento **3 m**; caduta **3d6**, muro sud **10d6**. La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
@@ -4425,13 +4427,14 @@ DI LACRIME.»*
 
 #### Ordine di scena col re — round, innesco, chi agisce
 
-Vale solo se il DM porta il re in campo.
-Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
+È la scena normale: il re scende in campo. Se il DM
+lo tiene dentro, si gioca la Scena 11 senza di lui, con le corde delle gru dal
+ciglio del cortile.
 
 - **Dove sta il re.** All'inizio è nel cortile in L17, davanti alla porta
   principale che gli arieti battono, alle spalle dei PG.
   Se è in campo avanza da L17 a L13, davanti al punto dove il drago atterra
-  (K-M 9-11), e chiama il drago per nome. Brynja gli sta 3 m dietro.
+  (K-M 9-11), e chiama il drago per nome. Brynja gli sta a un passo, in K14.
 - **Quando avanza: al corno**. Il re avanza
   da L17 a L13 quando il corno suona, come nella tabella di A.5, e il
   «round 1» della tabella qui sotto è il round dell'avanzata. La sera della
@@ -4441,17 +4444,18 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
   da prima dell'alba, e avanzano con lui: il segnale è il re che avanza. Nel
   round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
   mette mai sulla linea del soffio. I balestrieri restano sul camminamento nord.
-- **Quale aggancio vale.** Con il re in campo vale il congegno degli argani di
-  A.5: agganciato, il drago resta sotto i 6 m finché i cavi tengono. Senza il
-  re valgono le corde del cortile, che lo tengono a terra un round.
-  I due congegni non si sommano.
+- **Quale aggancio vale.** La scena normale è il congegno degli argani di A.5,
+  col re in campo. Agganciato, il drago resta sotto
+  il tetto dei cavi: 13 m con un argano vinto, 6,5 m con due, a terra con tre.
+  Se il re non scende, valgono le corde delle gru dal ciglio del cortile, che lo
+  tengono a terra un round. I due congegni non si sommano.
 
 | Round | Innesco | Chi agisce |
 |---|---|---|
 | Prima dell'alba | — | Brynja lancia sul re *libertà di movimento* e la protezione dall'acido; la guardia è in fila ai lati del re; i cavi sono stesi, gli argani nelle fosse coperte |
 | Al corno | il re avanza (scelta del DM, sopra) | il re va da L17 a L13 e chiama il drago; Brynja lancia *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto*; il drago arriva |
-| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco |
-| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
+| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco su «quando i cavi lo portano a terra» |
+| 2 | i rampini hanno agganciato | gli argani tirano; se il drago tocca terra il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
 | 3 | il drago è basso | il re fa l'attacco completo se il drago è a terra; il drago prova a rompere un cavo |
 | 4 e dopo | il re è sotto i 60 pf | il re arretra dietro la guardia; a 112 pf la prima paura («Soglia») |
 
@@ -4615,7 +4619,7 @@ quello che cambia davvero.
   2. chi ha detto la Catena ad alta voce;
   3. chi colpisce l'orda o gli arieti dall'alto, perché gli toglie il tesoro
      davanti a tutti;
-  4. chi tiene la corda dell'ala;
+  4. chi tiene la corda dell'ala (gli argani non entrano nella lista: sono in fosse coperte e il drago non li vede, A.5);
   5. chi lo ha ferito di più.
 
   Se in un round non lo chiama nessuno di questi: chi tira con le balestre o
@@ -4648,13 +4652,15 @@ quello che cambia davvero.
   (Scena 10). Il Rubino lo ricorda come il
   giorno in cui il re è caduto.
   ⚠ Ora il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di
-  Brynja, e due morsi non lo fermano. Fino alla scelta del DM vale il canone
-  com'è scritto qui sopra; la card è in A.5, «Le card aperte di A.5», n. 14.
-- **La sfida del re**. Se il DM porta il re in
-  campo, il re esce come esca: posizioni, momento, guardie e round stanno in
+  Brynja, e due morsi non lo fermano. Vale la soglia a colpi di A.5
+  («G2-08 vale come regola di scena»).
+- **La sfida del re**. Il re esce come esca: è la
+  scena normale; se il DM lo tiene dentro, valgono
+  le corde delle gru. Con il re in campo posizioni, momento, guardie e round stanno in
   «Ordine di scena col re». Le tre baliste con gli argani aspettano nelle
   fosse coperte del cortile (M7-B, A.5). Quando il drago picchia sul re, i
-  rampini lo agganciano e i cavi lo tengono sotto i 6 m: niente più passate.
+  rampini lo agganciano e i cavi gli mettono un tetto: 19,5 m, meno 6,5 m per
+  ogni argano vinto. Lì sotto si muove e soffia ancora, ma non sale oltre.
   La scheda del re, quella di Brynja, il congegno e i numeri round per round
   sono in A.5. Che cosa possono i PG che volano o saltano: «PG che volano o
   saltano», più sotto. I due box qui sotto sono la versione 3, scelta dal DM.
@@ -4689,10 +4695,13 @@ quello che cambia davvero.
   parlare è un'azione gratuita `[SRD: Action Types]`.
 - **Azione preparata: segnale e attacco.** Il grido è il segnale: chi aveva
   preparato un'azione sul grido (guardie, baliste, argani) agisce adesso. Il re
-  colpisce con l'attacco preparato «quando picchia» (**+27** contro il drago, A.5).
+  colpisce con l'attacco preparato quando i cavi lo portano a terra (**+27** contro
+  il drago, A.5): prima fa il passo di 1,5 m in L12. In volo il drago morde da
+  4,5 m e l'ascia non ci arriva (Scena 11, «Preparare un'azione»). Se il drago
+  resta alto, l'azione è persa.
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
-- **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
-  questa scena, ed è provvisorio (A.5, card 13). La prima volta che il re lo
+- **Il grido è in una lingua inventata.** «Drakh gorûn» è un comando in nanico
+  inventato per questa scena. La prima volta che il re lo
   grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
   vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*.
@@ -4767,7 +4776,7 @@ duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 | Dove sono i PG | Dove cala | Come combatte |
 |---|---|---|
 | **Nel cortile, col re** | il cortile, M7-B | come scritto qui sopra |
-| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (10,5 m di dislivello, 13,5 m di scala). Da lì vale M7-B |
+| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal ciglio del cortile), o scendere nel cortile (10,5 m di dislivello, 13,5 m di scala). Da lì vale M7-B |
 | **Fuori dalle mura** | la spianata davanti alla porta | come «Se il duello comincia fuori dalle mura», più sopra |
 | **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
@@ -4830,7 +4839,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 | Nel cortile c'è | Se qualcuno lo usa |
 |---|---|
-| **Le corde delle gru sul ciglio del cortile**, tese e bagnate | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve |
+| **Le corde delle gru sul ciglio del cortile** (se il re non scende), tese e bagnate | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve |
 | **La fucina originale**, accesa da stanotte | ci si può spingere dentro qualcosa. Il drago è **immune all'acido, non al calore della forgia**: 4d6 e — più utile — il fumo gli toglie l'olfatto per 1d4 round |
 | **La cisterna sotto il pozzo** | l'acido colpisce l'acqua e **ribolle**: nuvola che oscura, −4 agli attacchi di tutti. Danneggia i PG quanto lui. È una **scelta**, non un trucco |
 | **Le campane della torre nord** | il suono nell'aria fredda copre il battito d'ali: con le campane suonate il drago **perde il round di sorpresa** della picchiata: Ascoltare CD 20 per sentirlo arrivare (e chi le suona si fa **bersagliare**) |
@@ -4873,11 +4882,11 @@ Per tutti, tre cose SRD:
 - **Preparare un'azione, sul momento giusto.** Il morso ha portata 4,5 m: in
   volo Skullcrusher morde da lì e risale, e non entra mai nel metro e mezzo di
   un nano. Un'azione preparata su *«quando scende»* non scatta. Scatta su
-  *«quando le corde lo inchiodano»*: nel round a terra chi l'ha preparata
+  *«quando le corde lo inchiodano»* (col re in campo, su *«quando i cavi lo portano a terra»*): nel round a terra chi l'ha preparata
   colpisce per primo, poi è attacco completo. È il round di Thorik e di Tordek,
   e il colpo preparato di Tordek può essere il suo Pugno Stordente.
 - **Le corde delle gru** (la tabella qui sopra).
-  Valgono solo senza il re in campo; con il re vale il congegno degli argani
+  Sono il ripiego se il re non scende; col re vale il congegno degli argani
   («Ordine di scena col re», «Quale aggancio vale»). Si fa **tutto
   nello stesso momento**, con azioni preparate sullo stesso innesco: *«quando
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
@@ -4896,6 +4905,7 @@ Per tutti, tre cose SRD:
   Così Thorik e Tordek hanno sempre un'azione mentre il drago è in quota:
   preparano la corda. Se il gancio manca, l'azione preparata va persa, come
   dice l'SRD. È il momento in cui il drago smette di essere in cielo per tutti.
+- **Col re in campo, gli argani.** Le corde delle gru non si usano: le gru reggono solo i cavi degli argani, e il congegno è quello di A.5. Thorik e Tordek possono prendere a un argano il posto del nano che tira: la prova di Forza usa il loro modificatore invece del +3, e i tre che aiutano restano (tetto del DM, +4). Oppure preparano il colpo sul grilletto *«quando i cavi lo portano a terra»* e lo portano appena il drago tocca terra. Gli argani stanno in fosse coperte nel cortile: ci si arriva a piedi.
 - **Le balestre delle mura.** Sul camminamento ci sono le balestre pesanti dei
   difensori: 1d10, incremento 36 m, un
   round intero per ricaricarle. Contro la sua RD 10/magia un dardo normale non
@@ -5764,7 +5774,7 @@ Dalla torre nord, il punto più alto della fortezza, si vede tutta la notte che 
 
 
 - **La torre nord**, a +120 m sulla piana.
-- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco est della montagna, che è la via degli eroi nella notte.
+- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco ovest della montagna, che è la via degli eroi nella notte.
 - **Le mura**, sul ciglio del gradone. Sul fronte sud la cima è 30,5 m sopra la spianata, e le scale non ci arrivano. Sul tratto est il fianco della montagna arriva al piede delle mura, ed è lì che salgono le scale d'assedio.
 - **La spianata degli arieti**, a +80 m. Gli arieti si montano lì, e da lì una rampa che sale di venti metri, addossata al gradone, arriva fino alla porta.
 - **Il pendio sotto la spianata.** Dalla piana alla spianata sono ottanta metri di salita ripida, che la strada vince a tornanti larghi sei metri, due carri affiancati. Il pendio è lo stesso del 1372.
@@ -5942,6 +5952,7 @@ Sono scelte che il DM non ha ancora confermato: nel testo del volume stanno scri
 
 - Quanto sono lunghe le scale d'assedio? (vedi «ZONA 3 — Le Mura all'Alba»)
 - Quanto arriva Aegis Fang scagliata? (vedi «Tattiche di Skullcrusher — regia round per round»)
+- L'attacco preparato del re scatta quando il drago è a terra, non sulla picchiata? (vedi «Tattiche di Skullcrusher — regia round per round»)
 - Il grido di ripiego è «Agli argani!»? (vedi «Tattiche di Skullcrusher — regia round per round»)
 - Il terremoto tocca un drago in volo? (vedi «PG che volano o saltano — quota, raggio, cosa non possono fare»)
 

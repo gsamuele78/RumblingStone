@@ -378,7 +378,7 @@ partono così quando il flashback non si gioca:
 
 L'eroe rifiutato lo muove il DM sullo sfondo, con le tre righe di tattica di `ARC08-01-GUIDA-DM.md` («Se un giocatore non vuole guidare un eroe»). Il giocatore non guarda: sceglie fra i due posti del libretto (`ARC08-18` §9, «Chi non vuole un pregen»), il **capitano** (modo C, tre reparti suoi e nessuna scheda d'eroe; nella ricognizione due esploratori di scorta, prove di gruppo a +8) o **l'orda**, col DM accanto.
 
-**Dara gioca sempre** `[CANONE — DM 2026-11-30]`: se nessun giocatore la prende, la muove il DM come guida del gruppo di ricognizione, e dove andare lo decidono i giocatori; nell'assedio la sua torre non resta mai senza di lei (`ARC08-DEF-1`, Scena 8, «Sei eroi, quattro giocatori»; `ARC08-DEF-2`, §0-bis).
+**Dara: meglio se la gioca qualcuno** `[CANONE — DM 2026-11-30]`: se nessun giocatore la prende, la muove il DM come guida del gruppo di ricognizione, e dove andare lo decidono i giocatori; nell'assedio la sua torre non resta mai senza di lei (`ARC08-DEF-1`, Scena 8, «Sei eroi, quattro giocatori»; `ARC08-DEF-2`, §0-bis).
 
 <!-- storico -->
 *Fino al 2026-12-15 questa riga finiva con «il giocatore guarda o guida
@@ -404,7 +404,7 @@ un'unità di nani», e non diceva che Dara gioca sempre.*
 | **Fauci ucciso** (ramo alternativo D10) | −1 drago a Rethmar; nessuna nemesi (ma l'uovo resta) | Day 42 Rethmar | `campaign/state.md` §2.3 |
 | **Runa dei Custodi Eterni** (Cerimonia Atto 3) | Status sociale presso i nani del Vale (§6.2) | Ogni interazione coi nani in ARC-09/10 | `Cerimonia-delle-100-Asce.md` §2; questa §6.2 |
 | **150 lance di Re Thorek** (D4) | Rinforzo condizionale a Rethmar | Day 42, se gli hook politici riescono | `state.md` §2.5; `Bestiario/png/Khorn/Khorn.md`; HOOKS-Thorik |
-| **Eroi di Hammerfist pregen** (D14, se sopravvivono) | Borin campione / Dara staffette / Harbek culto / Nala a Dauth / Ragnhild incide la Runa / Yrsa porta lo stendardo alla Cerimonia `[CANONE — DM 2026-11-15]` | Sparsi in ARC-09 (Ragnhild e Yrsa restano a Hammerfist) | schede `Bestiario/png/Borin_Giuraferro.md`, `Bestiario/png/Dara_Occhiolesto.md`, `Bestiario/png/Harbek_Runaforte.md`, `Bestiario/png/Nala_Cantapietre.md`, `Bestiario/png/Ragnhild_Mantoferro.md`, `Bestiario/png/Yrsa_Portastendardo.md` |
+| **Eroi di Hammerfist pregen** (D14, se sopravvivono; chi muore nell'assedio torna ad assedio finito `[CANONE — DM 2026-12-25]`) | Borin campione / Dara staffette / Harbek culto / Nala a Dauth / Ragnhild incide la Runa / Yrsa porta lo stendardo alla Cerimonia `[CANONE — DM 2026-11-15]` | Sparsi in ARC-09 (Ragnhild e Yrsa restano a Hammerfist) | schede `Bestiario/png/Borin_Giuraferro.md`, `Bestiario/png/Dara_Occhiolesto.md`, `Bestiario/png/Harbek_Runaforte.md`, `Bestiario/png/Nala_Cantapietre.md`, `Bestiario/png/Ragnhild_Mantoferro.md`, `Bestiario/png/Yrsa_Portastendardo.md` |
 | **Raid drow al tempio di Hammerfist** (Sonjak, `state.md` §3) | Prefigura la Fase 0 (Notte dei Drow) di Rethmar | Day 40, Fase 0 Rethmar | `state.md` §3; ARC-09 FASE0 |
 | **Lunapiena resta di presidio** (D13) | Hammerfist difesa, ma NON rinforza Rethmar | Statico | `Bestiario/png/Capitano_Lunapiena.md`; ARMATE-SYNC §7 |
 

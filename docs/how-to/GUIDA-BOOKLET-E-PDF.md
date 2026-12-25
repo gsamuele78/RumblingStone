@@ -340,6 +340,7 @@ nella solita cartella `pdf/` con i permessi del tuo utente.
 - [ ] `python3 scripts/validate_modules.py` verde se hai toccato un master
 - [ ] `python3 scripts/misura_standard_tavolo.py --manifest <booklet DM>`: chi si incontra ha scheda, riquadro e mappa nel capitolo
 - [ ] `python3 scripts/misura_distanza_pagine.py --volume --manifest <booklet DM>`: le misure S1-S5 contro le soglie degli AP di riferimento (ADR-0122; avvisano, non bloccano)
+- [ ] Testo di gioco nuovo o riscritto: fatta la **passata a due lettori** (piano di ripresa, R-363; non è un cancello)
 - [ ] Letto il booklet da DM, scena per scena: i validatori verdi non bastano (serata del 2026-11-02)
 
 ---

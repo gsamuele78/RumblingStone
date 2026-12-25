@@ -71,6 +71,8 @@ def disegna(nord: float, c: float, griglia: tuple[float, float, float, float], y
              "destra": (fianchi[1] + fianco / 2, oy + gh / 2, 90)}
     for punto, lato in zip(("NORD", "SUD"), lati(nord)):
         x, y, giro = posti[lato]
+        if lato == "alto":      # su un foglio stretto la scritta si scosta dalla rosa e dalle sue lettere
+            x = min(x, cx - r - c - 2.4 * t)
         ruota = f' transform="rotate({giro} {n(x)} {n(y)})"' if giro else ""
         g.append(f'<text class="punto-cardinale" data-lato="{lato}" data-punto="{punto}" x="{n(x)}" y="{n(y)}" '
                  f'font-size="{n(t)}" font-weight="bold" letter-spacing="{n(t * 0.18)}" text-anchor="middle" '

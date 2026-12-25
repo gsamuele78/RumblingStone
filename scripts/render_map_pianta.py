@@ -164,6 +164,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     scala = grid.get("scale_m") or 1.5
     ann = R.parse_annotations(grid.get("annotations", []) or [])
     ann["scala"] = grid.get("scale_m")
+    coni = R._coni(rows, row_nums, nc, ann)     # «@soffio» e «@zone Cono …»
+    ann["cartigli_stretti"] = grid.get("cartigli_stretti", ())
     base = R._resolve_bases(rows, nc)
     seme = sum(ord(ch) for ch in grid["title"]) % 997 / 10
     rng = random.Random(int(seme * 10))
@@ -275,49 +277,60 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     u = max(width, foglio) / R.LARGHEZZA_STAMPA_PT
     cz = R.CORPO_STAMPA_PT * u
     sfalsa = nc > 26
+    voci_base = voci
     voci_st: list[tuple[str, str, list[str]]] = []
     pagine: list[dict] = []
     if stampa and parte.startswith("legenda"):
         k_leg = R.CORPO_STAMPA_PT * u / 9.5
         larga_v = width / k_leg
-        # luoghi, zone e percorsi su una colonna; su due, poi su tre (e tre
-        # anche la legenda) se la pagina (21 cm) non basta a 7,4 pt
-        for col_v, col_l in ((1, 2), (2, 2), (3, 3)):
+
+        def capo(testo: str, spazio: float, corpo: float = 11) -> list[str]:
+            # a capo sugli avanzi del font, non contando i caratteri: le colonne si riempiono
+            return R._a_capo_px(testo, spazio, corpo, "ebgaramond-400.woff2")
+
+        def voci(col_v: int, col_l: int):
+            mezza, larga_c = (larga_v - 28) / col_l, (larga_v - 28) / col_v
             # la voce intera, a capo nella colonna: la parentesi porta la regola
             # (copertura, blocca la vista) e in stampa non si taglia
-            mezza = (larga_v - 28) / col_l
-            car_l = int((mezza - 30) / 5.5)
-            voci_leg = [(e, _a_capo(_nome_voce(e, simboli, locale, nomi), car_l)) for e in leg]
-            voci_leg += [(chiave, _a_capo(t, car_l)) for chiave, t in voci]
-            alti = [19 + 13 * (len(t) - 1) for _, t in voci_leg]
-            posti_l, alto_l = _in_colonne(alti, col_l)
-            h_leg = 26 + alto_l + 10
-            larga_c = (larga_v - 28) / col_v
-            car_v = (larga_c - 24 - (10 if col_v > 1 else 0)) / 5.5
-            voci_st = [("mark", str(m["n"]), _a_capo(
-                f"{R.col_label(m['coord'][0])}{m['coord'][1]} — {m['text']}", car_v)) for m in ann["marks"]]
-            voci_st += [("zona", "" if R._solo_simbolo(z) else R._lettera_zona(iz, z), _a_capo(R._testi_indicazioni(
-                {"marks": [], "paths": [], "zones": [z]})[0], car_v)) for iz, z in enumerate(ann["zones"])]
-            voci_st += [("path", pa["color"], _a_capo(R._testi_indicazioni(
-                {"marks": [], "paths": [pa], "zones": []})[0], car_v)) for pa in ann["paths"]]
+            voci_leg = [(e, capo(_nome_voce(e, simboli, locale, nomi), mezza - 34, 10.5)) for e in leg]
+            voci_leg += [(chiave, capo(t, mezza - 37, 10.5)) for chiave, t in voci_disegni]
+            spazio = larga_c - 24 - (10 if col_v > 1 else 0)
+            voci_st = [("mark", str(m["n"]), capo(
+                f"{R.col_label(m['coord'][0])}{m['coord'][1]} — {m['text']}", spazio)) for m in ann["marks"]]
+            voci_st += [("zona", "" if R._solo_simbolo(z) else R._lettera_zona(iz, z), capo(R._testi_indicazioni(
+                {"marks": [], "paths": [], "zones": [z]})[0], spazio)) for iz, z in enumerate(ann["zones"])]
+            for k in coni:      # il cono non ha lettera: la sua voce porta il colore
+                iz = next(i for i, z in enumerate(ann["zones"]) if z is k["zona"])
+                voci_st[len(ann["marks"]) + iz] = ("cono", "", capo(k["zona"]["intero"], spazio))
+            voci_st += [("tratto", t["colore"], capo(f"{t['etichetta']} — {t['text']}", spazio))
+                        for t in ann["tratti"] if t["text"]]
+            voci_st += [("path", pa["color"], capo(R._testi_indicazioni(
+                {"marks": [], "paths": [pa], "zones": []})[0], spazio)) for pa in ann["paths"]]
+            return voci_st, voci_leg
+
+        voci_disegni = voci_base
+        alto_max = width * 590 / R.LARGHEZZA_STAMPA_PT      # il tetto delle figure nel booklet (21 cm)
+        # una pagina, con meno colonne possibile
+        for col_v, col_l in ((1, 2), (2, 2), (3, 3)):
+            voci_st, voci_leg = voci(col_v, col_l)
+            posti_l, alto_l = _in_colonne([19 + 13 * (len(t) - 1) for _, t in voci_leg], col_l)
             posti_v, alto_st = _in_colonne([15 + 13 * (len(t) - 1) for _, _, t in voci_st], col_v)
-            alto_v = 30 + 26 + alto_st
-            y_leg_v = alto_v + 16 if voci_st else 22
-            height = round((y_leg_v + h_leg) * k_leg)
-            if height <= width * 590 / R.LARGHEZZA_STAMPA_PT:
+            y_leg_v = 30 + 26 + alto_st + 16 if voci_st else 22
+            height = round((y_leg_v + 26 + alto_l + 10) * k_leg)
+            if height <= alto_max:
                 pagine = [{"st": [(i, *p) for i, p in enumerate(posti_v)], "y_leg": y_leg_v, "alto": height / k_leg,
                            "leg": [(i, *p) for i, p in enumerate(posti_l)]}]
+                larga_c, mezza = (larga_v - 28) / col_v, (larga_v - 28) / col_l
                 break
         if not pagine:
-            # non entra in una pagina neanche a tre colonne: due colonne e più fogli
-            larga_c, mezza = (larga_v - 28) / 2, (larga_v - 28) / 2
-            car_v, car_l = (larga_c - 34) / 5.5, int((mezza - 30) / 5.5)
-            voci_leg = [(e, _a_capo(_nome_voce(e, simboli, locale, nomi), car_l)) for e in leg]
-            voci_leg += [(chiave, _a_capo(t, car_l)) for chiave, t in voci]
-            voci_st = [(tipo, segno, _a_capo(" ".join(righe), car_v)) for tipo, segno, righe in voci_st]
-            pagine = legenda_pagine.impagina([15 + 13 * (len(t) - 1) for _, _, t in voci_st],
-                                             [19 + 13 * (len(t) - 1) for _, t in voci_leg], 2, 2,
-                                             width * 590 / R.LARGHEZZA_STAMPA_PT / k_leg)
+            # non entra in una pagina: più fogli, a due colonne o a tre se ne risparmiano uno
+            for col in (2, 3):
+                st_, leg_ = voci(col, col)
+                fogli = legenda_pagine.impagina([15 + 13 * (len(t) - 1) for _, _, t in st_],
+                                                [19 + 13 * (len(t) - 1) for _, t in leg_], col, col, alto_max / k_leg)
+                if not pagine or len(fogli) < len(pagine):
+                    pagine, voci_st, voci_leg = fogli, st_, leg_
+                    larga_c = mezza = (larga_v - 28) / col
     elif stampa:
         # una mappa alta la pagina la stringerebbe in altezza (21 cm, 595 pt) e
         # le scritte tornerebbero sotto i 7 pt: allora si allarga il foglio
@@ -422,6 +435,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                     w(f'<rect x="{_n(x)}" y="{_n(yy - 12)}" width="16" height="14" rx="2" fill="none" '
                   f'stroke="{C["marker"]}" stroke-width="1.4" stroke-dasharray="4 3"/>')
                     w(_testo(x + 8, yy - 1.5, segno, 9.5, "middle", C["marker"], style="italic"))
+            elif tipo == "cono":
+                w(f'<rect x="{_n(x)}" y="{_n(yy - 12)}" width="16" height="14" fill="#7bbf3a" opacity="0.5" '
+                  f'stroke="#1f3d0c" stroke-width="1.6"/>')
             else:
                 w(f'<line x1="{_n(x)}" y1="{_n(yy - 4)}" x2="{_n(x + 16)}" y2="{_n(yy - 4)}" stroke="{segno}" '
                   f'stroke-width="2" stroke-dasharray="6 3"/>')
@@ -626,6 +642,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     corpi_svg, assorbite, _, torri = R._corpi_continui(rows, row_nums, nc, ann, ox, oy)
     o.extend(R._senza_quote_piccole(corpi_svg, cz) if stampa else corpi_svg)
     o.extend(R._approdi(rows, row_nums, ann, cammini, ox, oy))
+    o.extend(R._crepe(ann, row_nums, ox, oy))
     tonde_svg, tonde_prese = R._torri_tonde_svg(rows, row_nums, ann, torri, ox, oy)
     o.extend(tonde_svg)
     assorbite = assorbite | tonde_prese
@@ -638,6 +655,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     nelle_forze = R._nelle_forze(ann, row_nums[0])
     occupate_f = {(c, rn - row_nums[0]) for c, rn in sigle}
     occupate_f |= {q for coord, lato in capi.items() for q in R._ingombro((coord[0], coord[1] - row_nums[0]), lato)}
+    o.extend(R._tende_e_dirupi(ann, row_nums, ox, oy))
+    for k in coni:              # sotto le pedine
+        o.append(R._disegno_cono(k, ox, oy, (ox, oy, gw, gh)).replace(' mask="url(#m_pedine)"', ""))
     for s_ in R._schiere_svg(rows, ann, ox, oy, occupate_f):
         o.append(s_)
     for r, rn in enumerate(row_nums):
@@ -650,7 +670,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             cx, cy = x + CELL / 2, y + CELL / 2
             if e in luci:
                 aloni.append((cx, cy, luci[e][0]))
-            if e == "🎯":
+            if e == "🎯" or (e in R._CON_SEGNO and (c, r) in bersagli):
                 dx, dy = R._rientro(c, r, torri)
                 x, y, cx, cy = x + dx, y + dy, cx + dx, cy + dy
                 if nome_b := bersagli.get((c, r)):
@@ -698,6 +718,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         w(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(CELL * min(3.0, max(1.2, q / 3)))}" fill="url(#pt-luce)"/>')
 
 
+    o.extend(R._strisciate(rows, ann, ox, oy))    # «@acido»: sopra tetti e muri, sotto le scritte
+
     # ---- zone, percorsi e luoghi numerati
     r0 = row_nums[0]
     scritte: list = []      # a schermo le scritte si posano tutte insieme, alla fine
@@ -708,7 +730,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     for iz, z in enumerate(ann["zones"]):
         (ax, ay), (bx, by) = z["a"], z["b"]
         x0, y0 = ox + min(ax, bx) * CELL, oy + (min(ay, by) - r0) * CELL
-        if R._solo_simbolo(z):      # balista e chiocciola: parla il disegno
+        if R._solo_simbolo(z) or any(k["zona"] is z for k in coni):    # parla il disegno
             continue
         sul_piano = any(k["zona"] is z for k in cammini)
         if not sul_piano:           # il piano è già il suo contorno
@@ -738,6 +760,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         (x1, y1), (x2, y2) = pts[-2], pts[-1]
         w(R._arrowhead(x1, y1, x2, y2, p["color"]))
     o.extend(sopra)
+    o.extend(R._tratti_di_rotta(ann, ox, oy, r0, cz if stampa else 13))
     quote = R._quote_scale(rows, row_nums, ann, ox, oy)
     if not stampa:      # in stampa starebbero sotto i 7 pt: la quota sta nel testo della zona
         scritte += [R._scritta_mobile("quota", re.search(r'data-quota="([^"]*)"', q).group(1),
@@ -758,6 +781,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             scritte.append(R._scritta_mobile("richiamo", str(m["n"]), pezzo,
                                              R.Box(bx - 9, by - 9, bx + 9, by + 9),
                                              R.Box(cx - CELL / 2, cy - CELL / 2, cx + CELL / 2, cy + CELL / 2)))
+    da_scansare: list = []
     if not stampa:
         ostacoli = R._ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo, sigle_celle,
                                                 assorbite, ox, oy)
@@ -773,7 +797,16 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                               else (((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)))
         pose = R.posa(scritte, ostacoli, frecce, R.Box(ox, oy, ox + gw, oy + gh))
         o.extend(R._emetti_scritte(scritte, pose))
+        da_scansare = [o_.box for o_ in ostacoli] + [p_.box for p_ in pose]
     w("</g>")
+
+    def cartigli(corpo: float) -> None:
+        """I cartigli di composizione, per ultimi: scansano tutto ciò che c'è già."""
+        if ann["composizioni"]:
+            scale_ = [R.Box(ox + c0 * CELL, oy + r0 * CELL, ox + (c0 + w_) * CELL, oy + (r0 + h_) * CELL)
+                      for c0, r0, w_, h_ in (R._rettangolo(k["celle"]) for k in R._scale(rows, row_nums, ann)[0])]
+            o.extend(pezzo for _, pezzo in R._cartigli(
+                rows, ann, ox, oy, corpo, da_scansare + scale_ + R._box_testi("\n".join(o)), source_name))
 
     # ---- cornice, coordinate, rosa, scala
     w(f'<rect x="{_n(ox)}" y="{oy}" width="{gw}" height="{gh}" fill="none" stroke="{C["inchiostro"]}" '
@@ -800,6 +833,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                  cz if stampa else 9.5, "middle"))
     w(_testo(ox + n_seg * seg + 14, y_sb, "metri", cz if stampa else 10.5, style="italic"))
     if stampa:
+        cartigli(cz)
         w("</svg>")
         # niente filtri (render_map_svg, LARGHEZZA_STAMPA_PT)
         disegno = "\n".join(re.sub(r' filter="url\(#[\w-]+\)"', "", r) for r in o)
@@ -839,6 +873,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         for j, riga in enumerate(righe):
             w(_testo(MARGIN + 27, yy + j * 13, riga, 10.5))
         yy += 19 + 13 * (len(righe) - 1)
+    if parte == "mappa":
+        cartigli(R._CORPO_CARTIGLIO)
     w("</svg>")
     disegno = "\n".join(o)
     if parte != "mappa":

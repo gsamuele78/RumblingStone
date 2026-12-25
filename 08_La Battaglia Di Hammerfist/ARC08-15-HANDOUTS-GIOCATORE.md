@@ -67,9 +67,9 @@
 - **Attacco a distanza** +20/+15/+10 — *Arco Lungo Composito +3* (1d8+6, ×3)
 - **Mischia** +17/+12/+7 — *Ascia da Mano +2* (1d6+5), l'altra mano libera; con due asce, senza il talento per combattere con due armi: principale +13/+8/+3 (1d6+5), secondaria +9 (1d6+3)
 - **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10
-- **Abilità**: Osservare **+18**, Ascoltare **+18** (tutte e due +24 contro
+- **Abilità**: Osservare **+18**, Ascoltare **+18** (tutte e due +22 contro
   gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi
-  Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle
+  Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle
   tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**,
   Percepire Intenzioni +2, Diplomazia +0, Intimidire +0
 - **Lingue**: Comune, Nanico, Gigante
@@ -78,7 +78,7 @@
   le CD per contare l'orda dal crinale salgono di 10.
 - **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Mountain Warrior, Tiro Lontano, Tiro Rapido, Tiro Multiplo
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-- **Battaglia campale**: Combattere **+20**, **+26** contro un reparto d'orchi. Settore: la Torre Ovest. Reparti: due di balestrieri (AU 9, DU 18, PFU 9 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici.
+- **Battaglia campale**: Combattere **+20**, **+24** contro un reparto d'orchi. Settore: la Torre Ovest. Reparti: due di balestrieri (AU 9, DU 18, PFU 9 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici.
 
 ### HANDOUT 3 — HARBEK RUNAFORTE, *Custode dell'Ultima Runa*
 *Nano Chierico 9° / Sacerdote delle Rune 3° — GS 12*
@@ -124,7 +124,7 @@
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
-- **Battaglia campale**: Combattere **+14**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
+- **Battaglia campale**: Combattere **+14**; il suo canto vale di più, e come funziona lo dice la carta dei poteri. Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: a ogni round fai un tiro in più, oltre al gesto. Tira d20 + 10 contro la DU di un reparto nemico del tuo settore, e leggi l'esito nella colonna del rosso della tabella unica.
 
 ### HANDOUT 4a — RAGNHILD MANTOFERRO, *la Mano che Scrive il Fuoco*
 *Nana Maga Invocatrice 10° / Maestra del Sapere 3° — GS 13*
@@ -179,11 +179,14 @@
 > Le distanze sono già convertite sotto, al livello d'incantatore della scheda.
 > **Il gesto Incantesimo** del libretto vale solo per incantesimi di 3° livello
 > o più, o per un uso di musica bardica. Gli incantesimi di 1° e 2° si
-> lanciano in più, senza costare il gesto, e nella battaglia campale valgono
-> solo dove l'ultima colonna lo dice. Un effetto su di te che dura 10 round o
-> più vale per il round di battaglia in cui lo lanci, insieme al gesto
-> Combattere; uno più corto non vale. Gli aiuti che durano tutto il giorno non
-> si sommano fra loro: un reparto ne ha uno solo.
+> lanciano in più, senza costare il gesto. Nella battaglia campale valgono
+> solo dove l'ultima colonna lo dice.
+> **Le durate in round** di queste carte sono in round di combattimento, da
+> sei secondi: dieci fanno un round di battaglia. Un effetto solo su di te che
+> dura 10 round o più vale per il round di battaglia in cui lo lanci, e nello
+> stesso round puoi scegliere il gesto Combattere. Se dura meno, non vale.
+> **Gli aiuti che durano tutto il giorno** non si sommano fra loro: un reparto
+> ne ha uno solo.
 > **Danni a un reparto nemico**: il DM tira il tiro salvezza del reparto, d20+4
 > contro la CD dell'incantesimo; se riesce, i PFU si dimezzano (per difetto).
 
@@ -204,7 +207,7 @@
 
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +20 di base.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +5 sul +20 di base.
 
 <!-- colonne: 1.4 1.2 3.5 1.1 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
@@ -214,14 +217,14 @@
 | **Frecce +2** (20) | sempre | il bonus non si somma a quello dell'arco +3: vale il più alto, +3 | no |
 | **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** | no |
 | **Tiro Multiplo** | azione standard, solo entro 9 m | tre frecce con un tiro solo a **+15** (+21 entro 9 m, −6 per tre frecce), ognuna 1d8+7 | no |
-| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +26, +27 col +1 dei nani; nel gesto Combattere resta +26; 1d8+12), giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
+| **Nemico Prescelto** | contro orchi, giganti | orchi **+4** al colpire e ai danni (arco +24, +25 col +1 dei nani; nel gesto Combattere resta +24; 1d8+10), giganti +2 (+22, 1d8+8) | Combattere **+24** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | no |
 | **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare per l'occultamento; la copertura conta ancora | no |
 | **Capacità dell'Esploratrice dei Picchi** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | no |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | no: è per l'avvistamento |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | no |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+26 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
@@ -229,7 +232,7 @@ Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantat
 
 ### Carta di Harbek — il chierico di 12° livello
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
+> **Contro orchi e goblinoidi** aggiungi **+1** ai tiri d'arma di questa carta quando combatti sulla mappa, duelli compresi. Nella battaglia a reparti non lo aggiungi: per il gesto **Combattere** usa il numero dell'ultima colonna, così com'è.
 
 Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
 8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di
