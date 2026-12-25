@@ -737,9 +737,9 @@ LEGENDA · 🔵 gli eroi con le squadre · 🔴 hobgoblin · ⚫ il sergente · 
 @mark 2 ; J5 ; Dara e i balestrieri
 @mark 3 ; C8 ; Harbek e i veterani
 @mark 4 ; J8 ; Nala e i veterani
-@mark 5 ; F11 ; Sergente, dal round 3. Sotto i 31 pf fugge, e cade se va a 0: il duello finisce, il nemico perde il suo +1 e l'eroe torna alla squadra ; SE
+@mark 5 ; F11 ; Sergente, dal round 3. Fugge sotto i 31 pf (sotto i 25 se fra gli eroi non ci sono né Borin né Yrsa) e cade a 0: il duello finisce, il nemico perde il suo +1 e l'eroe torna alla squadra ; SE
 @mark 6 ; E8 ; L'eroe che sfida lascia la sua squadra e parte da qui, e intanto la squadra non prende tacche
-@mark 7 ; G10 ; F10 e G10: veterani del sergente. Se fra gli eroi non ci sono né Borin né Yrsa, al loro posto due hobgoblin in F12 e H12, fermi finché non li attaccate, e il sergente fugge sotto 25 pf
+@mark 7 ; G10 ; F10 e G10: veterani del sergente. Se fra gli eroi non ci sono né Borin né Yrsa, al loro posto due hobgoblin in F12 e H12, fermi finché non li attaccate
 @mark 8 ; C11 ; C11 e J11: lupi col goblin in sella, fuori dalla boscaglia al round 1
 @mark 9 ; E6 ; Chi taglia le corde sta in E5-G6: a monte, al sicuro
 @mark 10 ; G8 ; I sassi colpiscono chiunque è in F7-G12, anche i vostri: 4d6, Riflessi CD 15 dimezza
