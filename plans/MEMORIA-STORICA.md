@@ -7710,7 +7710,34 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** Dara da sola dalla torre, Gorthak fugge 95 volte su cento in 3,8 round (prima 86 in 3,0); Borin con Dara a terra 81 (prima 65).
 - **Questioni aperte:** `ERRATA-ARC08-35-Verification` riporta ancora +6, come registro di una verifica passata.
 
-### MS-0621 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
+### MS-0621 · 2026-12-25 · Battaglia campale ARC-08: punti della lettura al volo, morte degli eroi (Yrsa compresa) e misure rifatte
+
+- **Data:** 2026-12-25
+- **PR:** #1115
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc-08 battaglia campale libretto booklet-dm morti diamante macigni lettura-al-volo pregen capitano yrsa dara sorvolo misure difficolta
+- **Origine:** Jfs, 24/12: tutto comprensibile al volo per giocatori e DM; il duello col generale per i pregen dev'essere difficile e può scapparci un morto. Scelte del DM del 25/12 su morte degli eroi, Yrsa e Dara.
+- **Testo:** in `ARC08-18` la prima pagina dice dove sono i nemici e come va a finire, e chiarisce breccia, Guardia, balestrieri, capitano del modo C, morale delle urgenze, chi guida il Cancello, ordine delle battaglie, numero da battere, Mura senza Harbek, serata del pendio, Dara nel duello e durata del duello. In `ARC08-19` i macigni hanno un tiro solo dalla fonte (d20+9), Gorthak in ritardo conta come riga «perso», troll e carta di Grimjaw sono chiariti per il DM, e il §12 «Se un eroe muore» è la regola, con il motivo scritto solo per il DM.
+- **Decisioni:** del DM, 25/12: un eroe pregen morto torna in vita solo ad assedio finito (i diamanti di Harbek e Dana si usano dopo la battaglia) e il giocatore continua col capitano; Yrsa può morire come gli altri eroi, e la card del 25/11 «Yrsa non scende sotto −9» è superata, nel testo del booklet resta come storico; il Nemico Prescelto di Dara contro gli orchi vale +4, quindi il bonus in assedio è +24. Del coordinatore, reversibili: i settori restano (Nala guida la Torre Est) e il bastione G1 è solo dove si trova all'alba; il capitano non riceve un terzo reparto. Nessuna regola nuova.
+- **Misura:** `morti.py`, 20.000 prove, seme 1372: almeno un eroe morto in 17-36 assedi su cento secondo le coppie, due o più in 2-9; un duello a testa 21-89 (`morti_coppie.py`, tutte le 36 coppie 10-98). Prima, con Yrsa salva, 2-32. I file delle misure arrivati con la #1107 erano di prima della scelta del DM «il sorvolo colpisce un solo reparto di balestrieri» e sono rigenerati. Sulle regole adottate (urgenze, schema C2, politica «stato», 3 semi × 4.000), senza brecce nei giorni 1-2, bene/a caso: da 69,7/19,2 (sorvolo su tutti) a 84,8/29,8. Il gioco buono sta al bordo alto della fascia 60-85; il gioco a caso resta sotto la soglia 40, come prima. 96 test del simulatore verdi. INFERRED aperti 130, baseline da 129 a 130.
+- **Questioni aperte:** la leva della difficoltà, da decidere col DM: con l'orda Terrificante (ferocia 3) 69,8/12,6, misurata e non applicata; il livello perso con *rianimare morti*: `ARC08-DEF-2` dice «se il DM vuole», `ARC08-19` segue l'SRD, e la card del 25/12 decide solo quando l'eroe torna (domanda al DM); la conferma che il capitano resta senza terzo reparto; il richiamo anticipato del comandante resta nel foglio del DM in attesa della scelta; la scheda di Dana non elenca *rianimare morti*; l'esito dell'assedio non è simulato con la morte; manca la prova al tavolo.
+- **Rimandi:** nodi R-367 e R-368; PR #1107 e #1115; `plans/esperimenti/battaglia-campale-2026-12-24/` (`morti.py`, `morti_coppie.py`, `misure.txt`, README).
+
+### MS-0622 · 2026-12-25 · R-377: la legenda delle mappe ha un controllo
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-377
+- **Temi:** mappe legenda qualita_mappe verifica_mappe direttive arc08
+- **Origine:** definizione del coordinatore del 25/12 (non di Jfs).
+- **Testo:** `qualita_mappe.py` aggiunge `legenda/senza-voce`, `legenda/voce-orfana`, `direttive/senza-pedina` e allarga `direttive/fuori-griglia` a tutte le direttive lette dal renderer e ai testi di `@mark` e `@zone`. Le mappe che fallivano stanno in `docs/audit/legenda-mappe-noti.json`, con un'impronta di griglia, direttive e LEGENDA: se cambiano, tornano a bloccare.
+- **Decisioni:** elenco per impronta invece di correggere le tre mappe, come chiesto dal coordinatore; il controllo sta sui dati del renderer e non sui pixel dell'SVG.
+- **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
+- **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
+
+### MS-0623 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
 
 - **Data:** 2026-12-25
 - **PR:** —
@@ -7721,7 +7748,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Nelle sei schede di `ARC08-15` sono tabelle i numeri, gli Attacchi (con la colonna contro orchi e goblinoidi già calcolata), la CA voce per voce, Lingue, Battaglia campale, Talenti, Tratti nanici, sigle, equipaggiamento (che rimanda a CA e Attacchi invece di ripetere il numero), Punto eroe e, per Yrsa, «Se vieni da D&D 3.5». Velocità in metri e quadretti. La riga del settore di Ragnhild segue la tabella «Manca» di `ARC08-DEF-1`. L'esportatore impara `<!-- tabella: numeri -->` e `<!-- tabella: intera -->` (la tabella e il suo titolo non si spezzano); le tabelle pesate hanno 3 pt d'aria. `verifica_copie_pregen.py` legge i riquadri e la tabella «Attacchi» (mai la colonna contro orchi) e non scambia le note per la scheda.
 - **Decisioni:** il passaggio a tabelle tiene i numeri di main. Cambia solo Dara: su card del 25/12 il DM ha scelto «+4, come da regole», cioè il Nemico Prescelto del ranger 8° dell'SRD: orchi +4, giganti +2, draghi niente (prima +6, +4, +2), a colpire e ai danni. Ricalcolati `ARC08-01`, `-02`, `-15`, `-18`, `DEF-1`, `DEF-2`, la scheda del Bestiario, `ABILITA-PREGEN` e i duelli simulati. I ritratti segnaposto e le voci di manifest che li mettono nei volumi restano locali, per i PDF di consegna, come in #1106. «Che cosa è cambiato» non sta più nei PDF dei giocatori: è un PDF a parte per eroe, fuori dal repo.
 - **Lettura:** lettori simulati (agenti, non persone). Primo giro, tre lettori: voti del giocatore 5-6, del DM 4-6. Secondo giro, tre lettori nuovi: 5-6 e 4-5, con errori poi corretti (Attacco Poderoso di Borin, Resistenza Fisica resa come Tempra Possente, note interne, rimandi a un riquadro che non c'è, contraddizione sul canto di Nala, critici mancanti). Un controllo intermedio: 5-8. Poi dalle carte dei poteri sono uscite le righe che ripetevano la scheda (Dara: Arco, Tiro Preciso, Frecce +2; Nala: Mobilità, Pugnali, Spia Maestra, coi dati in Attacchi e Abilità), «no» è diventato «—» nella colonna della battaglia, la frase sul +1 contro orchi è stata riscritta, talenti e colonne corretti. Lettura finale, un giro sulla versione definitiva: giocatori 6 (abituato alla 3.5) e 6 (altri giochi), DM 7 (3.5) e 6 (PF1e).
-- **Numero:** MS-0621 è provvisorio, lo dà il coordinatore al via.
+- **Numero:** MS-0623, dato dal coordinatore al via.
 - **Dopo la lettura finale:** i Reparti di Borin e Yrsa seguono il libretto `ARC08-18` (sono gli stessi due reparti di Guardia del Cancello: li guida Borin, o Yrsa se nessuno lo gioca); l'Attacco Poderoso di Yrsa è scritto fisso a −4 e +8; Dara ha i numeri contro orchi, anche entro 9 m, e le carte li hanno già; le tabelle della CA di Borin e Yrsa non si spezzano più. Un lettore simulato ha controllato solo queste correzioni: due note di Dara ambigue, corrette.
 - **Orchi e goblinoidi (25/12):** la colonna unica delle schede a tabelle dava ai goblinoidi anche il +4 del Nemico Prescelto, che vale solo sugli orchi. Nella scheda di Dara le colonne sono due; tolto «Nemico Prescelto goblinoidi +4» dalla L3. Gli altri eroi hanno solo il +1 dei nani.
 - **Misura:** `verifica_copie_pregen` 7 personaggi coincidenti; `test_verifica_copie_pregen.py` e `test_booklets.py` 100 passati; `misura_stampa --check` entro i tetti. PDF di consegna, con i ritratti: 13 pagine gli eroi del DM, 7 ogni volumetto (Borin 5), 45 le schede insieme. `parole_ripetute`, in prova, sale in cinque booklet su sei.

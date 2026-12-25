@@ -31,34 +31,37 @@ python3 misure.py 4000 sensibilita >> misure.txt
 
 | Criterio (soglia) | A | B | C |
 |---|---|---|---|
-| 1 · novità in 11 round su 14: media, e battaglie che ci arrivano (bene) | 10,1; 13% | 10,1; 10% | 10,1; 13% |
-| 2 · gesto più usato, bene (≤60%) | Borin Comandare 72, Nala Comandare 71, Dara Combattere 48, Harbek 31 | Yrsa 69, Dara 52, Harbek 31, Ragnhild 58 | Borin 69, Dara 48, Yrsa 65, Ragnhild 51 |
-| 3 · danno che pesa G1/G2/G3 (10-40%), breccia o reparto perso | 20 / 48 / 31 | 16 / 38 / 26 | 18 / 44 / 48 |
-| 3 bis · solo breccia G1/G2/G3 | 2 / 25 / 20 | 1 / 18 / 15 | 2 / 19 / 22 |
-| 4 · senza brecce G1-2: bene (60-85) / caso (≥40) | 73 / 19 | 81 / 23 | 80 / 22 |
-| 5 · bene meno caso (≥15) | 54 | 58 | 57 |
-| 6 · d20 / decisioni a battaglia (si riferisce) | 272 / 154 | 271 / 153 | 270 / 152 |
-| 9 · pregen decisivo nel giorno, minimo (≥80%) | Borin 37 (G3), Dara 82, Harbek 24, Nala 17 | Yrsa 48, Dara 81, Harbek 36, Ragnhild 100 | Borin 48, Dara 85, Yrsa 39, Ragnhild 100 |
-| 10 · bene meno niente, senza brecce (≥30); reparti vivi alla fine, bene / niente | 69; 6,9 / 0,9 | 77; 7,1 / 0,9 | 76; 6,6 / 0,9 |
-| 11 · almeno un obiettivo fallito, bene (20-50%) / caso | 0,2 / 75 | 0,0 / 56 | 0,0 / 58 |
+| 1 · novità in 11 round su 14: media, e battaglie che ci arrivano (bene) | 10,1; 9% | 10,1; 6% | 10,1; 9% |
+| 2 · gesto più usato, bene (≤60%) | Borin Comandare 72, Nala Comandare 71, Dara Combattere 49, Harbek 32 | Yrsa 69, Dara 53, Harbek 31, Ragnhild 58 | Borin 69, Dara 49, Yrsa 65, Ragnhild 51 |
+| 3 · danno che pesa G1/G2/G3 (10-40%), breccia o reparto perso | 11 / 33 / 26 | 9 / 24 / 22 | 10 / 31 / 45 |
+| 3 bis · solo breccia G1/G2/G3 | 0 / 12 / 16 | 0 / 8 / 11 | 0 / 8 / 18 |
+| 4 · senza brecce G1-2: bene (60-85) / caso (≥40) | 88 / 31 | 92 / 36 | 91 / 36 |
+| 5 · bene meno caso (≥15) | 56 | 56 | 56 |
+| 6 · d20 / decisioni a battaglia (si riferisce) | 275 / 157 | 273 / 156 | 272 / 154 |
+| 9 · pregen decisivo nel giorno, minimo (≥80%) | Borin 36 (G3), Dara 85, Harbek 23, Nala 17 | Yrsa 49, Dara 80, Harbek 37, Ragnhild 100 | Borin 48, Dara 84, Yrsa 39, Ragnhild 100 |
+| 10 · bene meno niente, senza brecce (≥30); reparti vivi alla fine, bene / niente | 81; 7,2 / 1,3 | 85; 7,4 / 1,3 | 84; 7,0 / 1,3 |
+| 11 · almeno un obiettivo fallito, bene (20-50%) / caso | 0,0 / 61 | 0,0 / 36 | 0,0 / 35 |
 
-Semplice, squadra A: senza brecce 42%, breccia G3 95%.
+Semplice, squadra A: senza brecce 56%, breccia G3 91%.
 
 **Comandanti.** Con la squadra A Grimjaw non esce mai: le tabelle di DEF-2 non
 danno a Borin, Dara, Harbek e Nala nessuna riga con cui lo si cacci senza Yrsa
 o Ragnhild. «Comandanti logorati» resta al massimo parziale.
 
-## Sensibilità (squadra A, senza brecce G1-2 bene; base 72,7, caso 19,2)
+## Sensibilità (squadra A, senza brecce G1-2 bene; base 87,5, caso 31,2)
+
+Queste righe e la tabella sopra sono **senza urgenze**. Fino al 2026-12-25 i file
+erano di prima della scelta del DM «il sorvolo colpisce un solo reparto di
+balestrieri»: la base era 72,7 e 19,2.
 
 | Parametro (INFERRED salvo ferocia e trappole) | bene | caso |
 |---|---|---|
-| ferocia 1 / 3 | 85,1 / 55,9 | 37,6 / 7,1 |
-| sorvolo su un solo reparto | 87,5 | 31,2 |
-| i due del DM entrano nei duelli | 80,7 | 22,8 |
-| morale di partenza 0 / +2 | 65,0 / 78,7 | 8,4 / 29,8 |
-| trappole 0 / 6 | 67,5 / 72,7 | 9,7 / 22,3 |
-| Dara mai sui vicini / su tutti | 73,8 / 72,0 | 25,1 / 19,0 |
-| nessuna riserva | 72,7 (un obiettivo fallito 2,1) | 19,2 |
+| ferocia 1 / 3 | 94,4 / 74,1 | 53,2 / 13,0 |
+| i due del DM entrano nei duelli | 92,6 | 35,6 |
+| morale di partenza 0 / +2 | 82,0 / 90,5 | 15,4 / 44,0 |
+| trappole 0 / 6 | 82,0 / 87,5 | 15,5 / 35,9 |
+| Dara mai sui vicini / su tutti | 88,0 / 87,0 | 36,7 / 30,9 |
+| nessuna riserva | 87,5 (un obiettivo fallito 0,4) | 31,2 |
 
 Meno di 2 punti: macigni sul più debole, probabilità di ferire il drago, paura,
 fronte del Cancello solo se ha ceduto, carta di Grimjaw il Giorno 3, Re a terra,
@@ -110,12 +113,27 @@ simulatore non usa CA né Attacco Poderoso nei settori; le tabelle dei duelli
 `GORTHAK` e `GRIMJAW` precedono però queste schede e vanno ricalcolate quando
 saranno su main. Riguarda le squadre B e C, non la squadra A.
 
+## Sulle regole adottate (urgenze, schema C2)
+
+Politica «stato», 3 semi × 4.000, senza brecce nei giorni 1-2 (bene / a caso).
+
+| | Sorvolo su tutti (prima) | Sorvolo su un reparto (adottato) |
+|---|---|---|
+| senza brecce G1-2 | 69,7 / 19,2 | 84,8 / 29,8 |
+| danno che pesa G1/G2/G3, bene | 21 / 50 / 48 | 12 / 36 / 46 |
+
+Contro le soglie di `07-SOGLIE`: il gioco buono sta nella fascia 60-85, al bordo
+alto. Il gioco a caso resta sotto 40, come prima. Leve misurate e **non
+applicate** (bene / a caso): ferocia 3 69,8 / 12,6; nessuna trappola 73,3 / 12,6;
+morale di partenza 0 80,9 / 24,9.
+
 ## Duello col comandante nelle urgenze (24/12, sera)
 
 `duello_urg="vero"` (default): per Gorthak e Grimjaw l'invio non basta, il duello si
 vince con le probabilità delle tabelle di DEF-2 (in due vale la riga migliore fra
 quelle dei mandati: ipotesi). `"invio"` rifà le misure precedenti. 12 semi × 500,
-schema C2, politica «stato», scelte buone; danno serio nei giorni 1/2/3, per cento:
+schema C2, politica «stato», scelte buone, misurato prima della scelta sul
+sorvolo; danno serio nei giorni 1/2/3, per cento:
 
 | Variante | invio | vero |
 |---|---|---|
