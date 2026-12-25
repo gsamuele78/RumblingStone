@@ -141,6 +141,10 @@ import statistics
 R = random.Random(7)
 EROI_PRIMI = False  # --eroi-primi: il limite dei primi quattro giri, per confronto
 PUNTO = None  # --punto-eroe: None, "bonus", "azione" o "movimento"
+# aggancio per chi misura con cure e incantesimi (battaglia-campale-2026-12-24/morti.py):
+# AIUTO(e, eroi, nemici, boss) all'inizio del turno di un eroe in piedi; True = turno speso.
+# None (sempre, qui) non tira dadi e non cambia niente.
+AIUTO = None
 
 
 def d(n, f):
@@ -308,6 +312,8 @@ def duello(nemici_fn, eroi_nomi, giganti=False, round_max=8, ragn_apre=True, dar
     def turno_eroe(e, rnd):
         vivi = [n for n in nemici if not n.giu and n.entra <= rnd]
         if not vivi:
+            return
+        if AIUTO and e["pfcur"] > 0 and AIUTO(e, eroi, vivi, boss):
             return
         guardie = scorte_vive(rnd) if getattr(boss, "guardato", False) else []
         cop = 4 if guardie else 0  # la guardia da' copertura a chi sta dietro

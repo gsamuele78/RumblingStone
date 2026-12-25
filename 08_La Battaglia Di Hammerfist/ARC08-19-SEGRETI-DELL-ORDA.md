@@ -805,12 +805,13 @@ qui sopra. `[INFERRED — Durante l'assedio nessuno rianima (i diamanti si spend
 | **Ragnhild** | i 50 danni al drago non arrivano quasi mai (Scena 6) |
 | **Yrsa** | accanto al Re e nei tunnel lo stendardo lo porta un altro nano, senza i suoi poteri |
 
-**Quanto succede**, nei duelli coi due generali, con Yrsa e Dara oppure con
-Borin e Yrsa (20.000 prove): senza rianimazione muore almeno un eroe in 3
-assedi su 10, due o più in meno di 1 su 10. Con un diamante resta un morto in
-meno di 1 assedio su 10. Se con Yrsa vanno Harbek o Nala, senza rianimazione
-si sale a quasi 6 su 10. Sono conti al computer, senza gli incantesimi di
-Harbek e Nala.
+**Quanto succede**, nei due duelli, quando va Yrsa con Dara, Harbek o Nala, o
+con Borin: senza rianimazione muore almeno un eroe da 2 a 4 assedi su 10;
+con un diamante resta un morto in meno di 1 assedio su 10. Le cure di Harbek
+contano molto: chi lo porta al duello rischia la metà. Due eroi senza Yrsa né
+Borin rischiano molto di più. Sono 20.000 prove al computer, con Harbek che
+cura chi è sotto metà e lancia *colpo infuocato*, e Nala che canta al primo
+turno.
 
 ---
 

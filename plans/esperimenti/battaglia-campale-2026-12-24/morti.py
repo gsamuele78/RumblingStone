@@ -24,6 +24,58 @@ def _ricordato(nome):
 
 s.eroe = _ricordato
 
+# Tattica con cure e incantesimi (numeri dalle schede, ARC08-02 §3):
+# - Harbek: se un compagno vivo (piu' di -10 pf) e' sotto meta', lo cura: una volta
+#   *guarigione* (120 pf), poi fino a 4 *cura ferite critiche* (4d8+12, anche dalla
+#   conversione spontanea del chierico, SRD); lancia in difensiva (Concentrazione +20
+#   contro 15 + livello). Se nessuno ha bisogno, fino a 2 *colpo infuocato*
+#   (12d6, Riflessi CD 21) sul generale; poi combatte.
+# - Nala: al primo turno Ispirare Coraggio col Canto di Guerra Nanico (+3 a colpire
+#   e ai danni a tutti, per tutto il duello); poi combatte. Nessuna cura: la scheda
+#   non ne elenca fra gli incantesimi chiave.
+TATTICA = True
+
+
+def _bonus(e, n):
+    e["melee"] = [(b + n, dadi, f + n, mn, ml) for b, dadi, f, mn, ml in e["melee"]] if "melee" in e else None
+    if e["melee"] is None:
+        del e["melee"]
+
+
+def aiuto(e, eroi, vivi, boss):
+    if not TATTICA:
+        return False
+    if e["nome"] == "Nala" and not e.get("_canta"):
+        e["_canta"] = True
+        for x in eroi:
+            if "melee" in x:
+                _bonus(x, 3)
+        return True
+    if e["nome"] != "Harbek":
+        return False
+    feriti = [x for x in eroi if -10 < x["pfcur"] <= x["pf"] / 2]
+    if feriti:
+        x = min(feriti, key=lambda y: y["pfcur"])
+        livello = 6 if not e.get("_guarigione") else 4
+        if livello == 6 or e.get("_critiche", 0) < 4:
+            if livello == 6:
+                e["_guarigione"] = True
+                cura = 120
+            else:
+                e["_critiche"] = e.get("_critiche", 0) + 1
+                cura = s.d(4, 8) + 12
+            if s.R.randint(1, 20) + 20 >= 15 + livello:
+                x["pfcur"] = min(x["pf"], x["pfcur"] + cura)
+            return True
+    if e.get("_colpo", 0) < 2 and not boss.giu:
+        e["_colpo"] = e.get("_colpo", 0) + 1
+        boss.danno(s.riflessi(s.d(12, 6), boss.rifl, 21, getattr(boss, "eludere", False)))
+        return True
+    return False
+
+
+s.AIUTO = aiuto
+
 SQUADRE = (["Yrsa", "Harbek"], ["Yrsa", "Nala"], ["Borin", "Yrsa"], ["Yrsa", "Dara"],
            ["Harbek", "Nala"], ["Borin", "Harbek"])
 
@@ -58,8 +110,10 @@ def assedio(prima, seconda, prove, seme=1372):
     Semplificazione: chi muore contro Gorthak e' di nuovo in piedi contro Grimjaw."""
     s.R.seed(seme)
     g, gr = s.gorthak(), s.grimjaw()
-    morti = [duello(g, prima)[0] + duello(gr, seconda)[0] for _ in range(prove)]
-    out = {}
+    coppie = [(duello(g, prima), duello(gr, seconda)) for _ in range(prove)]
+    morti = [a[0] + b[0] for a, b in coppie]
+    vinti = round(100 * sum(a[2] is not None and b[2] is not None for a, b in coppie) / prove, 1)
+    out = {"tutti e due i generali battuti o in fuga %": vinti}
     for diamanti in (0, 1, 2):
         d = [max(0, m - diamanti) for m in morti]
         out[diamanti] = (round(100 * sum(x >= 1 for x in d) / prove, 1),
@@ -69,7 +123,9 @@ def assedio(prima, seconda, prove, seme=1372):
 
 
 if __name__ == "__main__":
-    prove = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
+    prove = next((int(a) for a in sys.argv[1:] if a.isdigit()), 20000)
+    TATTICA = "--senza" not in sys.argv
+    print("con cure e incantesimi" if TATTICA else "senza cure ne' incantesimi", "-", prove, "prove, seme 1372")
     for titolo, fn in (("Gorthak", s.gorthak()), ("Grimjaw", s.grimjaw())):
         for nomi in SQUADRE:
             print(titolo, "+".join(nomi), misura(fn, nomi, prove))
