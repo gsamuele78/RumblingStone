@@ -1,0 +1,768 @@
+{
+ "schema_version": "1.0",
+ "title": "GALLERIE 3 DI 4: sotto la Torre Est, scalinata bagnata",
+ "scale_m_per_square": 1.5,
+ "units_in": "squares",
+ "map_size": [
+  40,
+  30
+ ],
+ "base_terrain": "⛰",
+ "tipo": "tattica",
+ "ambiente": "caverna",
+ "north": "N",
+ "regions": [
+  {
+   "terrain": "🟤",
+   "rect": [
+    0,
+    21,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    0,
+    22,
+    4,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    11,
+    22,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    1,
+    23,
+    17,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    26,
+    23,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    4,
+    24,
+    7,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    16,
+    24,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    22,
+    24,
+    9,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    34,
+    24,
+    5,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    18,
+    25,
+    20,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    20,
+    26,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🟤",
+   "rect": [
+    31,
+    26,
+    4,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    6,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    7,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    8,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    9,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    10,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🟨",
+   "rect": [
+    9,
+    11,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    3,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    5,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    6,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    17,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    7,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    17,
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    8,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    17,
+    8,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    6,
+    9,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    17,
+    9,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    17,
+    10,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    8,
+    11,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    8,
+    12,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    13,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    14,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    16,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    17,
+    15,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    18,
+    15,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    25,
+    19,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    25,
+    20,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    25,
+    21,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    25,
+    22,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    25,
+    23,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    25,
+    24,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "💧",
+   "rect": [
+    9,
+    11,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "💧",
+   "rect": [
+    9,
+    12,
+    3,
+    1
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "type": "🪜",
+   "rect": [
+    8,
+    9,
+    3,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    8,
+    10,
+    3,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    12,
+    13,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    12,
+    14,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    12,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    12,
+    16,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    17,
+    17,
+    6,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    17,
+    18,
+    6,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    25,
+    19,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    25,
+    20,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    25,
+    21,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    25,
+    22,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    25,
+    23,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    25,
+    24,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    8,
+    8
+   ]
+  },
+  {
+   "type": "🪵",
+   "at": [
+    6,
+    3
+   ]
+  },
+  {
+   "type": "🪵",
+   "at": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    6,
+    23,
+    3,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    6,
+    24,
+    3,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    31,
+    24,
+    3,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    31,
+    25,
+    3,
+    1
+   ]
+  }
+ ],
+ "units": [
+  {
+   "faction": "Nemici",
+   "name": "Ogre",
+   "token": "🟣",
+   "at": [
+    12,
+    11
+   ],
+   "quantity": 1,
+   "cr": "INFERRED"
+  },
+  {
+   "faction": "Nemici",
+   "name": "Hobgoblin guastatore",
+   "token": "🔴",
+   "at": [
+    15,
+    11
+   ],
+   "quantity": 2
+  },
+  {
+   "faction": "Nemici",
+   "name": "Sergente (nicchia, lume schermato)",
+   "token": "⚫",
+   "at": [
+    18,
+    7
+   ],
+   "quantity": 1
+  }
+ ],
+ "sale": [
+  {
+   "at": [
+    8,
+    8
+   ],
+   "verso": "N"
+  },
+  {
+   "rect": [
+    8,
+    9,
+    3,
+    2
+   ],
+   "verso": "S",
+   "quota_da": "−9 m",
+   "quota_a": "−13 m"
+  },
+  {
+   "rect": [
+    12,
+    13,
+    2,
+    4
+   ],
+   "verso": "S",
+   "quota_da": "−13 m",
+   "quota_a": "−17 m"
+  },
+  {
+   "rect": [
+    17,
+    17,
+    6,
+    2
+   ],
+   "verso": "E",
+   "quota_da": "−17 m",
+   "quota_a": "−17 m"
+  },
+  {
+   "rect": [
+    25,
+    19,
+    2,
+    6
+   ],
+   "verso": "S",
+   "quota_da": "−17 m",
+   "quota_a": "−21 m"
+  }
+ ],
+ "tattiche": [
+  "Pozza 2×3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio o Acrobazia +5 per correre o caricare (CD 10).",
+  "Il sergente sta nella nicchia (17-18, 6-10) col lume schermato, e tiene sotto tiro galleria e gradini.",
+  "La camera Est è più alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 15 in discesa; fallito di 5 o più: proni."
+ ],
+ "evoluzione": [
+  {
+   "stato": "A (iniziale)",
+   "trigger": "—",
+   "griglia": "com'è disegnata",
+   "effetto": "—"
+  },
+  {
+   "stato": "Acqua sui gradini",
+   "trigger": "primo che scende o corre sulla scalinata di mezzo",
+   "griglia": "gradini 17-22 bagnati (in legenda)",
+   "effetto": "Equilibrio CD 15"
+  }
+ ],
+ "note_dm": [
+  "Quote e misure non scritte nel testo: INFERRED, da verificare con il DM. La pozza è la scelta del DM, resa in 💧 sul pavimento della galleria."
+ ],
+ "luogo": "Sotto la Torre Est, camera e nicchia del sergente",
+ "quota": "−9 m ; camera Est, INFERRED",
+ "dislivello": "−21 m ; Zeth-A sotto la torre, INFERRED",
+ "nomi_in_legenda": {
+  "🪵": "Puntello di legno vecchio",
+  "🟨": "Scavo di stanotte, roccia chiara",
+  "💧": "Pozza d'acqua 2×3 sul pavimento",
+  "🪜": "Scala bagnata (gradini: Equilibrio CD 15 in discesa)"
+ }
+}
