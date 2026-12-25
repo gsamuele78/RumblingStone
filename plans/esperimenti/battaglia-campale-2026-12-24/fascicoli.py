@@ -224,8 +224,8 @@ def media_master():
     for da, a in (("cinque copie di `ARC08-08`, senza le ultime tre pagine: quattro ai giocatori, una per voi", "cinque copie delle pagine 1-4 del fascicolo dei giocatori (le regole e il duello): quattro ai giocatori, una per voi. Della pagina 5 (il promemoria), due copie: una per settore"),
                   ("una copia sola delle ultime tre: il duello, il foglio del Mulino, quello del Granaio", "due copie delle pagine 6 e 7, i fogli del Mulino e del Granaio, su fogli separati: una a giocatore"),
                   ("l'ultima pagina di `ARC08-07`, la parte sul mulino e il granaio: si compila alla fine", "questo fascicolo, solo per voi: l'ultima pagina si compila alla fine"),
-                  ("la mappa della battaglia e quella del duello, un A4 ciascuna", "le pagine 8 e 9, solo fronte e in orizzontale: la mappa della battaglia e quella del duello"),
-                  ("i segnalini da ritagliare:", "la pagina 10, solo fronte, i segnalini da ritagliare:"),
+                  ("la mappa della battaglia e quella del duello, un A4 ciascuna", "i due fogli delle mappe, solo fronte e in orizzontale: la battaglia e il duello"),
+                  ("i segnalini da ritagliare:", "il foglio dei segnalini, solo fronte, da ritagliare:"),
                   ("Poi compilate insieme la seconda parte di `ARC08-07`", "Poi compilate insieme la pagina «Dopo la battaglia»"),
                   ("`ARC08-08`", "il fascicolo dei giocatori"), ("in il fascicolo", "nel fascicolo"), ("di il fascicolo", "del fascicolo")):
         t, n = re.subn(r"\s+".join(map(re.escape, da.split())), a, t)

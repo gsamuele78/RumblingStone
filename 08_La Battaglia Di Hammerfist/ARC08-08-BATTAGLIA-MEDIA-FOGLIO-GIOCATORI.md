@@ -155,7 +155,7 @@ eroi passano nell'altro settore dal round dopo: lì possono solo Combattere o Co
 1. **Il DM parla.** Annerisce sulla mappa la casella del round, mette i cerchi nuovi nei posti vuoti e dice difesa e assalto di
    ogni cerchio. Se è successo qualcosa, ve lo racconta adesso.
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Se c'è un'urgenza, per prima cosa chi ci va.
-3. **Dite e scrivete.** Ognuno scrive sul foglio l'ordine e il gesto. Poi non si cambia più.
+3. **Dite e scrivete.** Prima di tirare, ognuno scrive sul foglio ordine, gesto e cerchio scelto. Poi non si cambia più.
 4. **I gesti.** Comincia il Mulino, poi il Granaio. Chi canta o comanda lo dice per primo.
    Chi colpisce tira il suo dado rosso.
 5. **I dadi rossi.** Uno per reparto, lo tira il suo eroe, contro il cerchio di fronte. Chi ha già
@@ -342,7 +342,7 @@ capitano tira anche lui. Si gioca dal più alto al più basso, sempre nello stes
 3. **Muovete** l'esagono, contando i quadretti. Ghiaccio e pedana contano due, anche di corsa; il carro
    blocca, spigolo compreso.
 4. **Tirate** un dado da venti per ogni attacco e sommate il numero dell'attacco e i bonus. Se
-   arrivate alla difesa, avete colpito. Qui il **20 colpisce sempre** e l'**1 manca sempre**.
+   arrivate alla difesa, avete colpito. Qui il **20 colpisce sempre** e l'**1 manca sempre**, anche per il capitano.
 5. **Dite i danni** scritti nella vostra colonna, per ogni colpo a segno, senza tirarli. I punti
    ferita del capitano li tiene il DM: a 0 è abbattuto.
 
@@ -350,13 +350,13 @@ capitano tira anche lui. Si gioca dal più alto al più basso, sempre nello stes
 |---|---|---|
 | **Tutti gli attacchi** | un quadretto al massimo | tutti quelli scritti, uno dopo l'altro |
 | **Movimento e un attacco** | fino al vostro movimento | solo il primo |
-| **Carica** (non con l'arco) | fino al doppio, in linea retta | solo il primo, con +2 |
+| **Carica** (non con l'arco) | almeno due quadretti, fino al doppio, in linea retta | solo il primo, con +2 |
 | **Corsa** | fino al doppio | niente |
 | **Incantesimo** | fino al vostro movimento | niente: fate l'incantesimo |
 | **Mollare la fune** | niente | solo il primo attacco |
 
 Con ascia, martello e stocco si colpisce chi è in un quadretto accanto, anche in diagonale.
-Allontanarsi dal capitano non costa niente.
+Allontanarsi dal capitano non costa niente. Potete anche restare fermi e non fare nulla. Per la distanza di frecce e incantesimi ogni quadretto conta uno, anche sul ghiaccio e sulla pedana.
 
 **Il turno del capitano.** Lo muove il DM, e vi dice contro chi va, se attacca una volta,
 due o nessuna, e che numero sommare. Gli attacchi di un turno sono contro lo stesso eroe.
@@ -372,7 +372,7 @@ a 0 **punti ferita**, cioè a quanti danni regge, è fuori combattimento fino al
   contro chi sta sotto.
 - **Il carico appeso** sono quattro sacchi in una rete larga due quadretti e lunga quattro, tenuti su da una fune legata a un palo.
   Chi è accanto al palo, come lo siete alla partenza, può mollarla **una volta** in tutto
-  il duello. Solo in quel momento chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a
+  il duello. Per mollarla rinunciate al movimento: poi fate solo il primo attacco, niente incantesimi. Solo in quel momento chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a
   terra: chi l'attacca ha **+4**. Nel suo turno si rialza, con un passo e un attacco o un incantesimo.
 - **Il carro** ferma anche la carica. Finché il capitano non si è mosso ci sta dietro, e colpirlo con l'arco è più difficile: la sua difesa sale di 4, a **25**.
 

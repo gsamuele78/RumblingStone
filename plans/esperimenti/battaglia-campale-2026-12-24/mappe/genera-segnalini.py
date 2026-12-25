@@ -296,7 +296,7 @@ def ponte(c):
     global PASSO_R
     PASSO_R = 42.0
     intestazione(c, 'La scaramuccia al ponte del Salice · segnalini da ritagliare',
-                 'Stampare al 100%. Quadrati e cerchi da 30 mm, i tondi degli eroi da 20 mm; il carro da 17 mm (mappa B). Ritagliare lungo le linee tratteggiate.',
+                 'Stampare al 100%. Quadrati e cerchi da 30 mm, i tondi degli eroi da 20 mm; il carro da 17 mm (per un'altra scaramuccia). Ritagliare lungo le linee tratteggiate.',
                  ['Nani: quadrato a bordo doppio (Veterani, Balestrieri). Briganti: cerchio tratteggiato (Tagliaborse, Mazzieri). Eroi: tondo da 20 mm.',
                   'Figure: scudo = Veterani, balestra = Balestrieri, mazza = Mazzieri, coltello = Tagliaborse, stendardo = Yrsa, simbolo = Harbek, arco = Dara, liuto = Nala.'])
     sotto = {
@@ -304,7 +304,7 @@ def ponte(c):
         (2, 0): 'briganti · 1 di 2', (3, 0): 'briganti · 2 di 2',
         (0, 1): 'briganti · 1 di 1', (1, 1): 'eroe · tondo 20 mm',
         (2, 1): 'eroe · tondo 20 mm', (3, 1): 'eroe · tondo 20 mm',
-        (0, 2): 'eroe · tondo 20 mm', (1, 2): 'mappa B · tondo 17 mm',
+        (0, 2): 'eroe · tondo 20 mm', (1, 2): 'non serve al ponte · tondo 17 mm',
     }
     for (col, riga), t in sotto.items():
         _, cy, top = centro(col, riga)
