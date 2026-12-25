@@ -262,7 +262,7 @@ mattino +21/+16/+11, 2d6+10 l'una), e la sua entrata nella Scena 2. Quelli di Fa
 recenti, scelti dal DM il 2026-12-23.
 
 Nessuno di loro è un reparto: non ha AU, DU e PFU e non occupa un posto sul
-fronte: quando la sua carta dice che il fronte sale di uno, il posto in più va a un reparto del mazzo. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Combattere e baliste non lo colpiscono (§12). Così si gioca stasera, finché il DM non risponde alla domanda
+fronte. Quando la sua carta dice che il fronte sale di uno, il posto in più va a un reparto del mazzo. Contro un comandante c'è solo il gesto **Sfidare**: reparti, gesto Combattere e baliste non lo colpiscono (§12). Così si gioca stasera, finché il DM non risponde alla domanda
 `[INFERRED — Un comandante si può colpire anche coi rossi dei reparti e col gesto Combattere, e con che DU?; base: libretto §5, che dà solo Sfidare; ARC08-DEF-2 non dà a nessuno di loro AU, DU e PFU]`.
 
 ### Grimjaw
@@ -638,7 +638,7 @@ duello è lo stesso.
 
 | Comandante | Quando c'è | Come lo si affronta |
 |---|---|---|
-| **Gorthak**, 202 pf | Giorno 1, dal round 3 al 5 (l'urgenza del §9 copre i round 3 e 4; se va male o nessuno risponde, resta); Giorno 2, dal round 3 al 5, se ha più di 101 pf | il Giorno 1 è un'urgenza; dopo, col gesto dal Cancello |
+| **Gorthak**, 202 pf | Giorno 1, dal round 3 al 5 (l'urgenza del §9 copre i round 3 e 4; se va male o nessuno risponde, Gorthak resta); Giorno 2, dal round 3 al 5, se ha più di 101 pf | il Giorno 1 è un'urgenza; dopo, col gesto dal Cancello |
 | **Grimjaw**, 122 pf | Giorno 2, round 1 e 2; Giorno 3, round 1 | il Giorno 2 col gesto dal suo settore; il Giorno 3 è un'urgenza |
 
 ### Prima che partano, ditelo in chiaro
@@ -708,7 +708,7 @@ dei reparti fino a domani, anche se qualcuno lo cura.
    massimo. I distrutti non tornano. Gli eroi recuperano punti ferita e
    incantesimi. Le trappole non usate il Giorno 1 valgono ancora il Giorno 2.
 5. **Il cancello**: ha 200 pf. Ogni giorno ne perde 80, o 40 se Gorthak è stato
-   cacciato o abbattuto; ogni notte ne riprende 20. Il Giorno 3 cade comunque, quanti che siano i pf rimasti.
+   cacciato o abbattuto; ogni notte ne riprende 20. Il Giorno 3 cade comunque, qualunque sia il numero di pf rimasti.
 6. **I pf di Gorthak, di Grimjaw e del Re**, se hanno combattuto.
 7. **La scena della notte**: `ARC08-DEF-2`, Scena 3 dopo il Giorno 1, Scena 5
    dopo il Giorno 2. Nella seconda c'è la mina, e chi scende non dorme.
@@ -787,7 +787,7 @@ di un reparto nanico. I giocatori li hanno sul foglio.
 ### Se un eroe muore
 
 **La regola.** Un eroe morto torna in vita solo ad assedio finito: i diamanti di
-Harbek e di Madre Superiora Dana si usano dopo la battaglia. Chi perde l'eroe continua da subito
+Harbek e della Madre Superiora Dana si usano dopo la battaglia. Chi perde l'eroe continua da subito
 col capitano (libretto §9, modo C), nello stesso settore
 `[CANONE — DM 2026-12-25, card sull'eroe morto nell'assedio]`. Il capitano non ha
 gesto e non va alle urgenze (libretto §12): da lì in poi contate un eroe in meno.

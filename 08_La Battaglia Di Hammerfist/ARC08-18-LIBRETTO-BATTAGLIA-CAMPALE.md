@@ -516,7 +516,7 @@ senza tiri.
 
 La prima eccezione è chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre**
 reparti dello stesso tipo, senza scheda e senza gesto. Chi ha perso l'eroe ne guida **due** al massimo. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
-**+8** alle prove di gruppo. La seconda è l'orda: chi preferisce può giocare **l'orda**: pesca i
+**+8** alle prove di gruppo. La seconda è chi preferisce giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.
 
@@ -627,8 +627,8 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
 portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
-la ranger Dara **+20** (contro i suoi nemici prescelti **+24** agli orchi e
-**+22** ai giganti; con *grazia del gatto* +2 a ognuno di questi numeri),
+la ranger Dara **+20** (**+24** contro gli orchi e **+22** contro i giganti,
+suoi nemici prescelti; con *grazia del gatto* +2 a ognuno di questi numeri),
 il guerriero Borin **+21**, la maga Ragnhild **+5**.
 
 Il +1 dei nani contro orchi e goblinoidi vale nei combattimenti sulla mappa. Nel
