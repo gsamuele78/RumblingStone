@@ -361,6 +361,10 @@ sono quelle del manuale o delle schede.
 | murare la camera di mina con un reparto | Artigianato (pietra) **CD 20**, una notte | Scena 5 |
 | spezzare un puntello della mina | Forza **CD 20** (durezza 5, 60 pf): la torre cede stanotte | Scena 5 |
 | il crollo della torre, nella camera di mina | Riflessi **CD 15** dimezza 8d6; accanto alla camera, Riflessi **CD 15** annulla 3d6 | Scena 5 |
+| la fenditura dello Zeth-A: saltarla; caderci; risalire | Saltare **CD 5** con la rincorsa, **CD 10** da fermo; 2d6; Scalare **CD 15**, con una corda a nodi **CD 5** | Scena 5 |
+| correre o caricare giù per la scalinata bagnata, sotto la Torre Est | Equilibrio **CD 12**; a passo normale nessuna prova | Scena 5 |
+| la pozza sotto la Torre Est | nessuna prova: ogni quadretto ne costa due, niente corsa né carica; Acrobazia, CD +2 | Scena 5 |
+| il puntello vecchio sotto la Torre Ovest: abbatterlo; la volta che cade | Forza **CD 20**; Riflessi **CD 15** annulla 3d6 | Scena 5 |
 | dissolvere l'*armatura magica* di Fauci | *dissolvi magie* mirato, d20 + livello (massimo +10) contro **CD 18** | Scene 2 e 6 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -2032,21 +2036,50 @@ decidere dentro la notte non conta.
   | Da | A | Come |
   |---|---|---|
   | la cantina della torre | la camera di mina | la scala murata, diritta: si sbuca fra i puntelli, col gruppo pochi passi fuori |
-  | la camera | lo Zeth-A | il ramo nanico, in discesa, allargato dai guastatori |
-  | il punto sotto la torre, sullo Zeth-A | il pozzo centrale | il ramo antico, crollato a tratti: i calcinacci sono terreno difficile |
+  | la camera | lo Zeth-A | il ramo nanico, allargato dai guastatori: tre scalinate in discesa, con un gomito fra l'una e l'altra; sotto la Torre Est quella di mezzo è bagnata |
+  | il punto sotto la torre, sullo Zeth-A | il pozzo centrale | il ramo antico, crollato a tratti: i calcinacci sono terreno difficile; dalla Torre Ovest si salta anche la fenditura |
   | lo Zeth-A | lo Zeth-B | il pozzo centrale, stretto, coi gradini nella pietra |
   | lo Zeth-B, verso ovest | la giunzione con la M7-E, cioè il punto debole | la galleria principale, davanti alle sentinelle, fino alla parete con la runa; di là, solo aprendo la parete |
-  | lo Zeth-A, verso ovest | la frattura | il ramo antico fino in fondo |
+  | lo Zeth-A, verso ovest | la frattura | il ramo antico fino in fondo, poi la strettoia; chi viene dal pozzo o dalla Torre Est salta prima la fenditura |
 
 - **La galleria.** Le gallerie, i rami e le camere sono larghi **due
   quadretti** (3 m); il pozzo centrale e la scala delle cantine **un
   quadretto** (1,5 m). Dappertutto l'altezza è di due quadretti (3 m), e non
   c'è luce<!-- apparato -->
   `[INFERRED — Le gallerie di Zeth sono alte 3 m, e le larghezze restano queste?; base: scelta del regolista: è il minimo perché un ogre di 9-10 piedi (SRD) stia in piedi; le larghezze sono quelle delle griglie vecchie, mappa in arrivo (R-268)]`<!-- /apparato -->.
+  I due rami nanici sono scalinate: tre per ramo, ognuna di 4 m di
+  dislivello. Quelle asciutte non rallentano nessuno `[SRD: Stairs]`<!-- apparato -->
+  `[INFERRED — Le scalinate asciutte si percorrono a velocità normale, in salita e in discesa?; base: SRD, Stairs: sotto i 45° i gradini non toccano il movimento; la lunghezza delle scalinate aspetta la mappa (R-268), lo schizzo approvato il 2026-12-25 le dà lunghe più del doppio dell'altezza]`<!-- /apparato -->.
   Nelle gallerie due pregen stanno fianco a fianco; l'ogre, Grande, occupa
   tutta la larghezza e non si spreme, ma nessuno gli passa accanto. Nei pozzi
   si spreme: −4 a colpire e alla CA, e ogni passo gli conta come due quadretti
   `[SRD: Squeezing]`.
+- **I pericoli.** Chi scende dalla cantina, combatte e risale ne trova uno
+  solo, nella galleria del gruppo: il soffitto instabile sotto la Torre
+  Ovest, la pozza sotto la Est (sotto, «Nella galleria»). Gli altri li trova
+  chi va più giù della camera, e chi scappa. Le misure e il posto sono una
+  scelta del DM `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`;
+  le CD vengono dall'SRD, salvo dove c'è scritto «di casa»:
+  - **la fenditura** taglia lo Zeth-A da parete a parete, fra il punto sotto
+    la Torre Ovest e il pozzo centrale. È larga 1,5 m e fonda 6 m. Saltare
+    **CD 5** con la rincorsa, 6 m in linea retta; **CD 10** da fermo. Chi
+    fallisce di meno di 5 si aggrappa al bordo con Riflessi **CD 15**, e si
+    tira su con Scalare **CD 15**; gli altri cadono, **2d6**. Dal fondo si
+    risale puntandosi sulle due pareti, Scalare **CD 15**, o **CD 5** con una
+    corda a nodi tesa dal bordo `[SRD: Jump, Falling, Climb]`. Dara (Scalare
+    +18) esce senza tirare; chi porta l'armatura pesante aspetti la corda;
+  - **la strettoia** è un tratto della frattura largo un quadretto: si passa
+    in fila, uno alla volta, e l'ogre si spreme come nei pozzi (qui sopra);
+  - **la scalinata bagnata** è quella di mezzo del ramo Est, dove cola
+    l'acqua del fossato. In salita ogni quadretto ne costa due. Chi scende di
+    corsa o in carica tira Equilibrio **CD 12** al primo gradino bagnato: se
+    fallisce si ferma dopo 1d2 × 1,5 m, se fallisce di 5 o più lì cade prono.
+    A passo normale non si tira `[SRD: Steep Slope, Balance]`.
+    ⚠ **Non SRD**: l'acqua è di casa, e di casa è contare la scalinata come un
+    pendio ripido, CD 10, più 2 per il bagnato;
+  - **l'eco** sta sullo Zeth-B, dove la galleria è intera e vuota: le due
+    sentinelle hanno +2 di circostanza ad Ascoltare, cioè **+4**.
+    ⚠ **Non SRD**: regola di casa.
 - **La ritirata del Re non si tocca.** La via della Scena 7 (il tunnel della
   statua, la M7-E, la M7-F, la 3Y, la 3Z, il Cuore) è intera: i crolli stanno
   solo sui rami verso le torri.
@@ -2084,8 +2117,8 @@ decidere dentro la notte non conta.
 - **Le sentinelle.** Due hobgoblin guastatori stanno sullo Zeth-B, nella galleria
   principale, fra il pozzo centrale e la giunzione con la M7-E: è da lì che
   possono arrivare i nani, e da lì vedono il punto debole, al limite della
-  scurovisione. Non scavano, e non hanno il −5 di chi scava. Numeri in
-  Appendice A.12.
+  scurovisione. Non scavano, e non hanno il −5 di chi scava; l'eco dà
+  loro +2 ad Ascoltare («I pericoli», sopra). Numeri in Appendice A.12.
 - **La squadra.** Due gruppi, uno per torre, e il loro sergente con quello
   della Torre Est. Scavano nella galleria pochi passi fuori dalla camera di
   mina della loro torre. Il sergente è un hobgoblin guerriero di 5°, e
@@ -2264,6 +2297,26 @@ picconi in mano.
   riempie tutta la sezione. Chi vola non passa sopra di lui né di fianco;
   sopra un pregen Medio sì, ma il soffitto è a un passo. Ragnhild col
   *volare* non scavalca l'ogre.
+- **La pozza, sotto la Torre Est.** Nel gomito della galleria, fra la camera
+  e l'ogre, l'acqua del fossato copre il pavimento da parete a parete per tre
+  quadretti di lunghezza, sei in tutto. È terreno difficile per i pregen e per
+  l'ogre: ogni quadretto ne costa due, non si corre, non si carica e non si fa
+  il passo di 1,5 m; Acrobazia ha +2 alla CD. Non si tira per restare in piedi
+  `[SRD: Difficult Terrain; Marsh, shallow bog]`
+  `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`.
+  ⚠ **Non SRD**: che il fossato perda fin quaggiù è di casa.
+  Un nano con 6 m di velocità la attraversa con due azioni di movimento, e
+  l'ogre, che ha 3 m di portata, lo raggiunge mentre è ancora in acqua. Per
+  questo l'ogre aspetta sul bordo, e col Colpo Terrificante ci ributta dentro
+  chi ne è uscito. Se dalla camera lo bersagliano da lontano, la attraversa lui
+  e lo svantaggio passa dalla sua parte. Ci passa anche l'hobgoblin mandato ai
+  puntelli.
+
+> **Read-aloud (Salvatore lead) — la pozza della Torre Est.** *Un filo d'acqua cola
+> dalla volta, e l'odore è quello del fossato: fango, erba marcia. Dove la
+> galleria fa gomito l'acqua va da una parete all'altra, velata di polvere di
+> pietra, e in mezzo gira un truciolo chiaro. Il fondo non si vede.*
+
 - **Come combattono.** L'ogre tiene la galleria davanti agli altri: entra in
   ira al primo nano che vede, e col Colpo Terrificante scaraventa all'indietro
   il primo della fila, che cade prono: chi lo segue lo scavalca o gli passa
@@ -2289,10 +2342,23 @@ picconi in mano.
   di scivolamento: 3d6, e niente con Riflessi **CD 15**
   `[SRD: Cave-ins and Collapses]`<!-- apparato -->
   `[INFERRED — La torre cede alla fine del round, con le zone del crollo dell'SRD?; base: SRD, Cave-ins and Collapses, con le sue due zone; il round di margine è una scelta, perché chi spezza il puntello sta nella camera]`<!-- /apparato -->.
+- **Il soffitto instabile, sotto la Torre Ovest.** Alle spalle del gruppo,
+  verso le scalinate, la volta è crepata per tre quadretti di lunghezza, e la
+  regge un puntello vecchio, annerito. Si vede senza prova. Non è uno dei due
+  della camera: se cade questo la torre resta in piedi, e la mina va avanti.
+  Si abbatte con Forza **CD 20**, come gli altri, e la volta viene giù subito,
+  anche addosso a chi l'ha abbattuto: **3d6**, e niente con Riflessi **CD 15**.
+  Nessuno resta sepolto e la galleria non si chiude; i quadretti del crollo
+  diventano calcinacci, terreno difficile `[SRD: Cave-ins and Collapses]`
+  `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`.
+  ⚠ **Non SRD**: il crollo con la sola zona di scivolamento è di casa<!-- apparato -->
+  `[INFERRED — Il soffitto instabile copre tre quadretti di lunghezza, sta alle spalle del gruppo e si riconosce senza prova?; base: lo schizzo del 2026-12-25, foglio della Torre Ovest, che il DM ha visto prima della card; griglia da fare, R-268; un pericolo che il tavolo può usare va mostrato]`<!-- /apparato -->.
+  Serve a tutti: rallenta chi insegue, o prende gli hobgoblin che scappano.
 - **Quando smettono.** Se cade metà del gruppo, gli hobgoblin lasciano
   picconi e puntelli e scappano verso la frattura. L'ogre resta
-  finché ha qualcuno davanti. Il sergente fugge sotto metà dei suoi pf, come
-  i comandanti del «Libretto» §5.
+  finché ha qualcuno davanti. Chi scappa dalla Torre Est corre giù per la
+  scalinata bagnata e salta la fenditura, con le stesse prove dei pregen. Il
+  sergente fugge sotto metà dei suoi pf, come i comandanti del «Libretto» §5.
 - **Chi sente.** Il gruppo dell'altra torre no: i due gruppi stanno sotto
   due torri lontane (la distanza è nel primo punto dei Dati per il DM), e
   chi scava ha il suo rumore in testa: −5, e −1 ogni 3 m di distanza
@@ -2308,6 +2374,9 @@ picconi in mano.
   «spezzano o bruciano i puntelli», e la torre cede stanotte
   `[SRD: Fireball]`<!-- apparato -->
   `[INFERRED — Un puntello acceso dalla palla di fuoco fa cedere la torre come quelli bruciati all'alba?; base: la palla di fuoco incendia i combustibili (SRD), e la mina cede quando «all'alba li brucia», sotto]`<!-- /apparato -->.
+  Sotto la Torre Ovest il puntello vecchio è a ridosso del gruppo: la palla
+  di fuoco accende quello, e cade la volta, non la torre<!-- apparato -->
+  `[INFERRED — La palla di fuoco sul gruppo della Torre Ovest fa cadere anche il soffitto instabile?; base: la stessa regola dei puntelli della camera, qui sopra; nello schizzo del 2026-12-25 il puntello vecchio sta a meno di 6 m dal gruppo]`<!-- /apparato -->.
 - **Scalare lo scontro.**
 
   | Pregen | Quali gruppi | Hobgoblin per gruppo | EL (A.12) |
@@ -2326,8 +2395,9 @@ picconi in mano.
 
 Si risale da dove si è scesi: dalla camera, per la scala della cantina. Chi
 è andato più giù rifà la sua strada all'indietro, fino allo Zeth-A e al ramo
-della sua camera, e ci vuole il tempo della discesa. All'alba bisogna essere
-ai settori; chi all'alba è ancora giù segue la Scena 6, «Pregen ancora giù
+della sua camera, e ci vuole il tempo della discesa: verso la Torre Ovest
+salta di nuovo la fenditura, verso la Est risale la scalinata bagnata. All'alba
+bisogna essere ai settori; chi all'alba è ancora giù segue la Scena 6, «Pregen ancora giù
 all'alba».
 
 L'altra strada porta al Cuore, ed è una sola: giù fino allo Zeth-B per il pozzo
@@ -3816,7 +3886,7 @@ schede, e dove le schede non li danno restano alle schede.
 |---|---|---|---|---|---|---|
 | **ogre Frantumapietra** | 1 per torre | ogre barbaro di 6°<!-- apparato -->, `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`<!-- /apparato --> | 9 | 18 (16 in ira) | 80 (100 in ira) | randello enorme +15/+10 (2d8+10), in ira +17/+12 (2d8+13); Colpo Terrificante; scurovisione 18 m; Ascoltare +8; Grande: riempie la galleria da due quadretti senza spremersi, si spreme nei pozzi da uno (−4 a colpire e alla CA, SRD) |
 | **hobgoblin guastatore** | 3 alla Ovest, 2 alla Est: il terzo della Est l'ha ustionato la runa, ed è fuori (Scena 5, «La runa»); con cinque o sei pregen, Scena 5, «Scalare lo scontro» | hobgoblin combattente di 4°<!-- apparato -->, `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md`<!-- /apparato --> | 3 | 19 | 26 | spada lunga +7 (1d8+2), arco +5; scavano coi picconi; scurovisione 18 m (SRD, hobgoblin); Ascoltare +2, Osservare +2, Percepire Intenzioni −1 |
-| **guastatore di guardia allo Zeth-B** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava. Due insieme: EL 5 |
+| **guastatore di guardia allo Zeth-B** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava; l'eco gli dà +2 di circostanza ad Ascoltare, cioè +4 (Scena 5, «I pericoli»). Due insieme: EL 5 |
 | **hobgoblin sergente** | 1, sotto la Torre Est | hobgoblin guerriero di 5°<!-- apparato -->, `Bestiario/mostri/hobgoblin-sergente-cr5.md`<!-- /apparato --> | 5 | 21 | 37 | spada lunga +9 (1d8+4); Ascoltare +3, Osservare +3, Percepire Intenzioni +0; fugge sotto metà dei pf. Guerriero di 5°: non è il sergente di A.4 in `ARC08-DEF-1` (bladebearer, guerriero di 6°, GS 6) |
 
 Il guastatore è un hobgoblin combattente di 4° (26 pf): non è il regolare di
@@ -3839,8 +3909,9 @@ Intenzioni contro il Raggirare di Nala).
 e le camere sono larghi due quadretti (3 m), il pozzo centrale e la scala
 delle cantine uno (1,5 m); l'altezza è 3 m dappertutto<!-- apparato --> (INFERRED, Scena 5)<!-- /apparato -->. L'ogre
 è Grande: nelle gallerie occupa tutta la larghezza e non si spreme, nei pozzi
-si spreme, ogni passo conta due quadretti, e −4 a colpire e alla CA (SRD,
-*Squeezing*). Gli hobgoblin sono Medi e non si spremono mai, e il sergente non
+e nella strettoia della frattura si spreme, ogni passo conta due quadretti, e
+−4 a colpire e alla CA (SRD, *Squeezing*). La pozza rallenta anche lui (Scena
+5, «Nella galleria»). Gli hobgoblin sono Medi e non si spremono mai, e il sergente non
 ha bisogno di regole particolari.
 
 **EL** (DMG 3.5, la formula di A.4 in `ARC08-DEF-1`): il gruppo della Torre
