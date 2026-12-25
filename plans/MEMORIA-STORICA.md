@@ -7636,6 +7636,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 ### MS-0615 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
 
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
+- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
+- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
+- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.
+
 ### MS-0616 · 2026-12-25 · R-346: la M7-B vera, in due copie
 
 - **Data:** 2026-12-25
@@ -7662,25 +7671,19 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
 - **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
 
+### MS-0618 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
 - **Nodo:** R-264
 - **Temi:** arc08 pregen schede-eroi stampa tabella-numeri equipaggiamento velocità-quadretti punto-eroe talenti yrsa pathfinder verifica-copie lettori-simulati
 - **Origine:** il DM ha approvato il formato il 25/12 e ha chiesto velocità (anche in quadretti), equipaggiamento e il confronto con le schede consegnate. Alle 07:52 dello stesso giorno ha chiesto ogni elenco in tabella, senza ripetizioni, anche se la scheda si allunga di una pagina, con la rilettura di lettori DM e giocatori.
 - **Testo:** Nelle sei schede di `ARC08-15` sono tabelle i numeri, gli Attacchi (con la colonna contro orchi e goblinoidi già calcolata), la CA voce per voce, Lingue, Battaglia campale, Talenti, Tratti nanici, sigle, equipaggiamento (che rimanda a CA e Attacchi invece di ripetere il numero), Punto eroe e, per Yrsa, «Se vieni da D&D 3.5». Velocità in metri e quadretti. La riga del settore di Ragnhild segue la tabella «Manca» di `ARC08-DEF-1`. L'esportatore impara `<!-- tabella: numeri -->` e `<!-- tabella: intera -->` (la tabella e il suo titolo non si spezzano); le tabelle pesate hanno 3 pt d'aria. `verifica_copie_pregen.py` legge i riquadri e la tabella «Attacchi» (mai la colonna contro orchi) e non scambia le note per la scheda.
 - **Decisioni:** i numeri delle schede restano quelli di main. Il foglio «Che cosa è cambiato», i ritratti segnaposto e le voci di manifest che li mettono nei volumi restano locali, per i PDF di consegna, come in #1106.
 - **Lettura:** lettori simulati (agenti, non persone). Primo giro, tre lettori: voti del giocatore 5-6, del DM 4-6. Secondo giro, tre lettori nuovi: 5-6 e 4-5, con errori poi corretti (Attacco Poderoso di Borin, Resistenza Fisica resa come Tempra Possente, note interne, rimandi a un riquadro che non c'è, contraddizione sul canto di Nala, critici mancanti). Un controllo intermedio: 5-8. Poi dalle carte dei poteri sono uscite le righe che ripetevano la scheda (Dara: Arco, Tiro Preciso, Frecce +2; Nala: Mobilità, Pugnali, Spia Maestra, coi dati in Attacchi e Abilità), «no» è diventato «—» nella colonna della battaglia, la frase sul +1 contro orchi è stata riscritta, talenti e colonne corretti. Lettura finale, un giro sulla versione definitiva: giocatori 6 (abituato alla 3.5) e 6 (altri giochi), DM 7 (3.5) e 6 (PF1e).
-- **Numero:** MS-0615 è provvisorio, lo dà il coordinatore al via (lo usa anche la #1118).
+- **Numero:** MS-0618 è provvisorio, lo dà il coordinatore al via.
 - **Dopo la lettura finale:** i Reparti di Borin e Yrsa seguono il libretto `ARC08-18` (sono gli stessi due reparti di Guardia del Cancello: li guida Borin, o Yrsa se nessuno lo gioca); l'Attacco Poderoso di Yrsa è scritto fisso a −4 e +8; Dara ha i numeri contro orchi, anche entro 9 m, e le carte li hanno già; le tabelle della CA di Borin e Yrsa non si spezzano più. Un lettore simulato ha controllato solo queste correzioni: due note di Dara ambigue, corrette.
 - **Misura:** `verifica_copie_pregen` 7 personaggi coincidenti; `test_verifica_copie_pregen.py` e `test_booklets.py` 100 passati; `misura_stampa --check` entro i tetti. Coi manifest del repo: 11 pagine gli eroi del DM, 5 ogni volumetto, 31 le schede insieme. Nei PDF di consegna, con ritratti e foglio «Che cosa è cambiato»: 14, 6 e 31. `parole_ripetute`, in prova, sale in cinque booklet su sei.
 - **Rilievi lasciati aperti:** «RI 15» (scudo di Harbek) non è spiegata nella scheda. Le descrizioni dei talenti sono riscontrate sull'SRD solo in parte.
 - **Questioni aperte:** «in un round se ne spende al massimo uno» (Punto eroe) vale per eroe o per tavolo? Il Nemico Prescelto +6 di Dara contro gli orchi non torna: il ranger 8 dell'SRD dà +4 e +2 su due nemici. La guida del DM (`ARC08-01`, r.883) lo attribuisce all'Esploratrice dei Picchi, ma a r.889 il Cragtop Archer, che è quella classe, non dà Nemico Prescelto. La variante col +4 è preparata nella cartella di progetto e non è applicata. PFU per tipo di reparto (Guardia 12, veterani 11, balestrieri 9): il thread della battaglia li conferma voluti nel libretto `ARC08-18`; `ARC08-02` dice 10 come regola generale, e che la differenza sia stata decisa come canone non è verificato. Nala ha il *Kit da Scasso Perfetto* ma nessun grado in Scassinare Serrature e Disattivare Congegni, che senza gradi non si tentano. Il libretto non dice che cosa guida Yrsa se Borin è giocato e tutti gli altri settori pure: la scheda non lo inventa. La velocità del cavallo di Yrsa non ha una fonte. Per il foglio di consegna: la colonna «Prima» è la versione su main fra il 18/12 e il 24/12 (commit `a9d9c8ab`), e il ramo `campaign-group-rumblingstone` ha per Dara e Nala 6 m dove «Prima» dice 9 m, per Yrsa 9 m dove dice 6 m: va chiesto quale copia hanno i giocatori.
-
-### MS-0618 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
-
-- **Data:** 2026-12-25
-- **PR:** —
-- **ADR:** —
-- **Nodo:** R-267
-- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
-- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
-- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
-- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.

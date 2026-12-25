@@ -217,23 +217,23 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
-| Osservare (+24 contro gli orchi) | **+18** | Scalare | **+18** |
-| Ascoltare (+24 contro gli orchi) | **+18** | Conoscenze (natura) | **+18** |
+| Osservare (+22 contro gli orchi) | **+18** | Scalare | **+18** |
+| Ascoltare (+22 contro gli orchi) | **+18** | Conoscenze (natura) | **+18** |
 | Nascondersi (con il *mantello elfico*) | **+24** | Percepire Intenzioni | +2 |
 | Muoversi Silenziosamente | **+19** | Diplomazia | +0 |
-| Sopravvivenza (+17 base; +19 all'aperto con la sinergia di Conoscenze (natura) +2; +25 sulle tracce degli orchi all'aperto, +6 del Nemico Prescelto) | **+17** | Intimidire | +0 |
+| Sopravvivenza (+17 base; +19 all'aperto con la sinergia di Conoscenze (natura) +2; +23 sulle tracce degli orchi all'aperto, +4 del Nemico Prescelto) | **+17** | Intimidire | +0 |
 
 #### Attacchi
 
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1, e col Nemico Prescelto) | Note |
 |---|---|---|---|---|---|
-| *Arco Lungo Composito +3* | +20/+15/+10 | 1d8+6 | ×3 | +27/+22/+17, 1d8+12 | Incremento di gittata 49,5 m, −1 per ogni incremento in più. Le *frecce +2* non si sommano: vale il +3 dell'arco |
-| Arco entro 9 m | +21/+16/+11 | 1d8+7 | ×3 | +28/+23/+18, 1d8+13 | — |
-| Arco, gesto Combattere | +20 | — | — | +26 | contro un reparto d'orchi |
-| *Ascia da Mano +2*, una sola | +17/+12/+7 | 1d6+5 | ×3 | +24/+19/+14, 1d6+11 | Con l'altra mano libera |
-| Due asce, principale | +13/+8/+3 | 1d6+5 | ×3 | +20/+15/+10, 1d6+11 | — |
-| Due asce, secondaria | +9 | 1d6+3 | ×3 | +16, 1d6+9 | — |
+| *Arco Lungo Composito +3* | +20/+15/+10 | 1d8+6 | ×3 | +25/+20/+15, 1d8+10 | Incremento di gittata 49,5 m, −1 per ogni incremento in più. Le *frecce +2* non si sommano: vale il +3 dell'arco |
+| Arco entro 9 m | +21/+16/+11 | 1d8+7 | ×3 | +26/+21/+16, 1d8+11 | — |
+| Arco, gesto Combattere | +20 | — | — | +24 | contro un reparto d'orchi |
+| *Ascia da Mano +2*, una sola | +17/+12/+7 | 1d6+5 | ×3 | +22/+17/+12, 1d6+9 | Con l'altra mano libera |
+| Due asce, principale | +13/+8/+3 | 1d6+5 | ×3 | +18/+13/+8, 1d6+9 | — |
+| Due asce, secondaria | +9 | 1d6+3 | ×3 | +14, 1d6+7 | — |
 
 La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1 e il Nemico Prescelto: non aggiungerli di nuovo. Nel gesto Combattere il +1 non vale.
 
@@ -970,16 +970,16 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 1.4 1.2 3.0 1.6 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
-| **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** (contro orchi **+25/+25/+20/+15**) | — |
-| **Tiro Multiplo** | azione standard, solo entro 9 m | tre frecce con un tiro solo a **+15**, cioè il +21 entro 9 m meno 6 per le tre frecce; ognuna 1d8+7. Contro orchi: **+22**, ognuna 1d8+13 | — |
-| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (vedi Attacchi, colonna Contro orchi); giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
+| **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** (contro orchi **+23/+23/+18/+13**) | — |
+| **Tiro Multiplo** | azione standard, solo entro 9 m | tre frecce con un tiro solo a **+15**, cioè il +21 entro 9 m meno 6 per le tre frecce; ognuna 1d8+7. Contro orchi: **+20**, ognuna 1d8+11 | — |
+| **Nemico Prescelto** | contro orchi, giganti | orchi **+4** al colpire e ai danni (vedi Attacchi, colonna Contro orchi); giganti +2 (+22, 1d8+8) | Combattere **+24** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | — |
 | **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare per l'occultamento; la copertura conta ancora | — |
 | **Capacità dell'Esploratrice dei Picchi** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | — |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | — (è per l'avvistamento) |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | — |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12** (contro orchi **+29/+24/+19**), Tiro Rapido +20/+20/+15/+10 (contro orchi +27/+27/+22/+17), CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12** (contro orchi **+27/+22/+17**), Tiro Rapido +20/+20/+15/+10 (contro orchi +25/+25/+20/+15), CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+26 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
