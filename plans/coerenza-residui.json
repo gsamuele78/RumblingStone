@@ -8,7 +8,7 @@
     },
     {
       "chiave": "incantesimi",
-      "attributo": "giorno",
+      "attributo": "giorno March Clock",
       "ragione": "Falso positivo: «Incantesimi» è il titolo di un blocco delle schede (ARC08-15), non un'entità, e «al giorno 3» sono gli usi quotidiani, non il giorno del March Clock. Si toglie quando il rilevatore distingue «al giorno»"
     }
   ]
