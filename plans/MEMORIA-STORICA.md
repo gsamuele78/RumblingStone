@@ -7593,3 +7593,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** spostare le scritture e togliere il modulo dall'elenco di quelli in serie di `conftest.py`.
 - **Misura:** file scritti nel repo da quelle prove da 7 a 0; con un ADR finto in `plans/adr/` `test_misura_documentazione` fallisce (riprodotto prima della correzione).
 - **Questioni aperte:** la prova di guardia copre `Path.write_text` delle prove di `validate_docs`, non le altre suite.
+
+### MS-0612 · 2026-12-25 · R-338: la mappa degli argani segue la M7-B approvata
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-338
+- **Temi:** arc-07 hammerfist 372 cortile M7-B argani baliste-nascoste gru mappa-DM
+- **Origine:** via del coordinatore del 25/12; Jfs il 24/12 ha approvato la mappa del cortile e lo schizzo con gli argani, e ha chiesto che lo schizzo diventi una mappa vera.
+- **Testo:** `mappa-argani-m7b.svg` e `.png` disegnavano fosse, baliste e gru dove il cortile vecchio le aveva. Ora le fosse sono in D-F 9-11, S-U 9-11 e N-P 14-16, le baliste in D10, U10 e O15, le gru in D12 e U12 sul ciglio, come nel DEF-4; mura larghe due quadretti, scale C8-C15 e V6-V14, torri tonde e porta segreta in B10 come nella M7-B approvata. Il tetto del drago ai cavi è scritto: 13 m con un argano, 6,5 m con due, a terra con tre.
+- **Decisioni:** la mappa è solo per il DM, perché svela fosse e baliste, e resta fuori dall'atlante. È uno schizzo provvisorio (`PROVENIENZA.txt`): lo sostituisce la mappa nello stile delle altre.
+- **Misura:** `collaudo_mappe` 7 mappe, 0 errori; `validate_maps` verde senza rigenerare SVG; 51 prove su contratti e sovrapposizione 372/1372. Una prima versione passava gli stessi controlli e contraddiceva la vista approvata: se n'è accorto solo il confronto delle immagini.
+- **Questioni aperte:** il testo della griglia mette ancora la postierla in W18 (PR delle mappe che segue); il DEF-4 dice ancora che l'immagine disegna gli argani in C-E e T-V (PR delle baliste nascoste); la leggibilità al tavolo la dice Jfs dopo una serata.
