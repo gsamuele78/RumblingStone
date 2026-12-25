@@ -117,7 +117,7 @@ quadrati non si spostano mai.
 
 **Quando entrano i Mazzieri.** Appena cade un cerchio di Tagliaborse, il suo posto
 resta vuoto fino alla fine del round; all'inizio del round dopo il DM ci mette i
-Mazzieri. Succede una volta sola: quando cade il secondo cerchio, il suo posto resta vuoto. 
+Mazzieri. Succede una volta sola: quando cade l'altro cerchio di Tagliaborse, il suo posto resta vuoto. 
 
 Un cerchio cade quando non ha più briganti. Fino a quel momento attacca con gli
 stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come se fossero al completo.

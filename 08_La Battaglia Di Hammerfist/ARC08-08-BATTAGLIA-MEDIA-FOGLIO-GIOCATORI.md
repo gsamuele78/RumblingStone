@@ -237,7 +237,7 @@ capitano non è un cerchio: in battaglia non lo si colpisce, lo si affronta solo
   parlate (passo 2),
   con **uno o due eroi**, di qualunque settore. La sfida è il gesto di quel round; l'ordine
   al suo reparto chi va lo dà lo stesso.
-- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**, chiunque lo sfidi.
+- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**, chiunque sfidi il capitano.
 - **Se un eroe finisce fuori combattimento**, in quel round il rosso del suo reparto lo tira
   l'altro eroe del settore, il bianco il suo giocatore. Se nel settore nessuno è in piedi, il
   reparto tira solo il bianco.
