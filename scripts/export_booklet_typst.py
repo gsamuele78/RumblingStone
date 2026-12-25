@@ -1428,6 +1428,12 @@ def alleggerisci(md: str, citate: frozenset[str] = frozenset()) -> str:
     return "\n".join(righe)
 
 
+def togli_foglio_in_coda(testo: str) -> str:
+    """In fondo al volume `foglio-nuovo` non ha un «dopo»: lasciato lì aggiunge
+    una pagina bianca con la sola testatina."""
+    return re.sub(r'(\n#pagebreak\(weak: true, to: "odd"\)\s*)+\Z', "", testo.rstrip() + "\n").rstrip() + "\n"
+
+
 def segno_di_stacco(righe: list[str], i: int) -> str:
     """Il rombo solo se dopo lo stacco viene del testo: un titolo separa già,
     e alla fine del capitolo non c'è niente da separare."""
@@ -1766,7 +1772,7 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
     if aperte:
         parti.append(f'#capitolo-aperto("{TITOLO_SCELTE}", none)')
         parti.append(md_to_typ(aperte, base))
-    testo = "\n".join(parti)
+    testo = togli_foglio_in_coda("\n".join(parti))
     # L'indice analitico e' opt-in dal manifest: non tutti i volumi lo vogliono
     # (un teaser di due pagine con un indice analitico e' una presa in giro).
     if man.get("indice_analitico"):

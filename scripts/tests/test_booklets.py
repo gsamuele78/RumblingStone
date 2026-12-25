@@ -26,7 +26,7 @@ from build_booklet_html import colophon_html  # noqa: E402
 from export_booklet_typst import (  # noqa: E402
     CELLE_COLONNA, VOCI_COLOPHON, crediti_typ, dimensioni, e_griglia_mappa, e_mappa, inline,
     intestazione,
-    larghezza_visiva, md_to_typ,
+    larghezza_visiva, md_to_typ, togli_foglio_in_coda,
 )
 from build_booklet_html import VOCI_COLOPHON as VOCI_HTML  # noqa: E402
 from validate_booklets import carica_schema, controlla_manifest, manifest_del_repo  # noqa: E402
@@ -167,6 +167,10 @@ class TestDirettiveDiPagina(unittest.TestCase):
         # stampando fronte e retro, il blocco dopo non condivide il foglio
         typ = md_to_typ("Una riga.\n<!-- foglio-nuovo -->\nUn'altra.")
         self.assertIn('#pagebreak(weak: true, to: "odd")', typ.split("\n"))
+
+    def test_foglio_nuovo_in_fondo_al_volume_non_aggiunge_una_pagina_bianca(self):
+        testo = 'a\n#pagebreak(weak: true, to: "odd")\nb\n#pagebreak(weak: true, to: "odd")\n\n'
+        self.assertEqual('a\n#pagebreak(weak: true, to: "odd")\nb\n', togli_foglio_in_coda(testo))
 
 
 class TestMappeCheNonEntranoInColonna(unittest.TestCase):

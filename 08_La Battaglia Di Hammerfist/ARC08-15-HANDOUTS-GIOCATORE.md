@@ -126,9 +126,7 @@ Borin non usa armi a distanza.
 
 ##### Attacchi speciali
 
-Attacco Poderoso, Colpo Devastante, Postura Difensiva e Presenza Comandante sono nella sua carta dei poteri, con i numeri già calcolati.
-
-**Gli altri poteri**: sono nella «Carta di Borin», subito dopo la scheda.
+Attacco Poderoso, Colpo Devastante, Postura Difensiva e Presenza Comandante sono nella «Carta di Borin», subito dopo la scheda, con i numeri già calcolati.
 
 #### Statistiche
 
@@ -194,6 +192,7 @@ Le capacità di Borin sono nella sua carta dei poteri: Attacco Poderoso, Colpo D
 
 Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi. Un eroe mosso dal DM non lo spende.
 
+<!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
@@ -391,6 +390,7 @@ Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, L
 
 Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi.
 
+<!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
@@ -483,9 +483,7 @@ Nessuna arma a distanza nella scheda.
 
 ##### Incantesimi
 
-Gli incantesimi di Harbek, per livello e per giorno, sono nella sua carta dei poteri, con i numeri già calcolati. Quelli migliori sono gesti a sé nella battaglia campale.
-
-**Incantesimi e altri poteri**: sono nella «Carta di Harbek», subito dopo la scheda.
+Gli incantesimi di Harbek, per livello e per giorno, sono nella «Carta di Harbek», subito dopo la scheda, con i numeri già calcolati. Quelli migliori sono gesti a sé nella battaglia campale.
 
 #### Statistiche
 
@@ -554,6 +552,7 @@ Gli incantesimi e le capacità di chierico sono nella carta dei poteri.
 
 Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi.
 
+<!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
@@ -653,9 +652,7 @@ La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Ne
 
 ##### Incantesimi
 
-Nala conosce e lancia gli incantesimi della sua carta dei poteri, con i numeri già calcolati.
-
-**Incantesimi e canto**: sono nella «Carta di Nala», subito dopo la scheda.
+Nala conosce e lancia gli incantesimi della «Carta di Nala», subito dopo la scheda, con i numeri già calcolati.
 
 #### Statistiche
 
@@ -719,6 +716,7 @@ Nala conosce e lancia gli incantesimi della sua carta dei poteri, con i numeri g
 
 Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi.
 
+<!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
@@ -803,9 +801,7 @@ Nessuna arma a distanza nella scheda: i tuoi attacchi sono gli incantesimi, nell
 
 ##### Attacchi speciali
 
-Gli incantesimi d'attacco (dardi, palle di fuoco, raggi, catene di fulmini) sono nella carta, con i danni già calcolati, e il *Bastone del Fuoco* è nell'equipaggiamento.
-
-**Incantesimi**: sono nella «Carta di Ragnhild», subito dopo la scheda.
+Gli incantesimi d'attacco (dardi, palle di fuoco, raggi, catene di fulmini) sono nella «Carta di Ragnhild», subito dopo la scheda, con i danni già calcolati, e il *Bastone del Fuoco* è nell'equipaggiamento.
 
 #### Statistiche
 
@@ -881,6 +877,7 @@ Gli incantesimi, la Perla del Potere, le pergamene e il Bastone del Fuoco sono n
 
 Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi. Un eroe mosso dal DM non lo spende.
 
+<!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
@@ -970,9 +967,7 @@ Nessuna arma a distanza nella scheda.
 
 ##### Attacchi speciali
 
-Attacco Poderoso, Sfida e le capacità del cavaliere (Stendardo, Tattico, Strategia, Aiutare gli Alleati, Carica) sono nella sua carta dei poteri, con i numeri già calcolati.
-
-**Sfida, Stendardo e gli altri poteri**: sono nella «Carta di Yrsa», subito dopo la scheda.
+Attacco Poderoso, Sfida e le capacità del cavaliere (Stendardo, Tattico, Strategia, Aiutare gli Alleati, Carica) sono nella «Carta di Yrsa», subito dopo la scheda, con i numeri già calcolati.
 
 #### Statistiche
 
@@ -1063,6 +1058,7 @@ Sfida, Stendardo, Tattico, Strategia, Aiutare gli Alleati e Carica del Cavaliere
 
 Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in uno di questi modi. Vale per tutti gli eroi dell’assedio.
 
+<!-- tabella: intera -->
 <!-- colonne: 1.3 4 -->
 | Modo | Cosa fa |
 |---|---|
