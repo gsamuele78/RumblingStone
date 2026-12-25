@@ -64,7 +64,7 @@
 | §10 | Avanzamento | Budget PX (zero) e tesoro |
 | §11 | Handout & Asset | cosa dare, cosa mostrare, cosa suonare |
 | App. A | Statistiche | la pattuglia, gli scout, il sergente, Fauci in una riga, i pregen |
-| App. B | Mappe | 1D Il pendio (nuova); 1A-1, 1A-2, 1A-3 <!-- apparato -->in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`<!-- /apparato --> |
+| App. B | Mappe | 1D Il pendio (nuova); 1A-1 (quattro fogli), 1A-2, 1A-3 <!-- apparato -->in `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`<!-- /apparato --> |
 
 ---
 
@@ -121,7 +121,7 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 - **Quattro d20 rossi e quattro bianchi**; il **foglio dei reparti**
   («Libretto» §14), una riga a testa; il **tracciatore dell'avanguardia**
   (`ARC08-19` §2), a matita.
-- Le mappe **1A-1**, **1A-2** e **1A-3** (`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`)
+- Le mappe **1A-1** (quattro fogli, uno per tratto di salita), **1A-2** e **1A-3** (`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md`)
   e la mappa **1D** del pendio (Appendice B e lo stesso file).
 - L'**Appendice A** di questo master, da tenere aperta: è tutto quello che
   si tira stasera.
@@ -185,7 +185,13 @@ e dove l'SRD direbbe altro c'è scritto.
 | Cosa | Prova | Dove |
 |---|---|---|
 | leggere il vento e il giro della pattuglia | Sopravvivenza **CD 15** | Scena 4, Fase 1 |
-| passare la pattuglia | Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare e Ascoltare dei goblin (+3/+1) e dei worg (+7/+7) | Scena 4, Fase 1 |
+| passare la pattuglia | Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare e Ascoltare dei goblin (+3/+1) e dei worg (+7/+7), −1 ogni 3 m; serve un riparo | Scena 4, Fase 1 |
+| afferrarsi al ciglio | Riflessi **CD 15** se si scivola, **CD 20** se spinti o colpiti (⚠️ regola di casa) | Scena 4, Fase 1 |
+| risalire, da appesi | Scalare **CD 15** a round; **CD 5** se un compagno tiene (Forza CD 10, ⚠️) | Scena 4, Fase 1 |
+| resistere alla spinta di un worg | Forza contrapposta, worg +3; i nani +4 | Scena 4, Fase 1 |
+| scansare i massi | Riflessi **CD 15**, o 3d6 e oltre il ciglio | Scena 4, foglio 2 |
+| passare il ponte di corsa | Equilibrio **CD 12**; al passo niente | Scena 4, foglio 3 |
+| reggere la raffica | Forza **CD 15** (⚠️); di 5 o più si va oltre il ciglio | Scena 4, foglio 4 |
 | salire il torrione | Scalare **CD 12**, sei round | Scena 4, Fase 2 |
 | avvicinarsi agli scout | Nascondersi e Muoversi Silenziosamente contrapposti (+2/+3; il sergente +1/+1) | Scena 4, Fase 2 |
 | capire gli ordini dell'orda (Nala) | Ascoltare **CD 15**, entro 9 m | Scena 4, Fase 2 |
@@ -594,7 +600,7 @@ poi ripete l'ordine. Se qualcuno propone di non andare, il Re lo guarda e
 basta: si parte.
 
 **Sviluppi.** I quattro escono dal Cancello prima che il sole sia alto, e
-prendono il canyon verso il crinale (Scena 4).
+prendono il sentiero verso il crinale (Scena 4).
 
 ### SCENA 4 — 1A · La ricognizione
 
@@ -615,119 +621,106 @@ contrapposte le tira il DM, o il giocatore dell'orda se c'è.
 - **L'ora.** È mattina presto, la luce è piena. La scurovisione di goblin e
   hobgoblin non conta; quella dei nani nemmeno.
 - **Il fiuto dei worg.** Un worg sente chi gli passa entro **9 m**, visibile o
-  no. Se il vento porta l'odore dal gruppo verso i worg, il raggio sale a
-  **18 m**; se lo porta dai worg verso il gruppo, scende a **4,5 m** (SRD). Il
-  sentiero passa a **6 m** dalla pattuglia: si passa con il vento in faccia,
-  cioè **sottovento** ai worg, e lo si sa con Sopravvivenza **CD 15**
-  (Dara +17). *Passare senza tracce* toglie le orme e l'odore che resta sul
-  sentiero, ma non nasconde chi passa a 6 m da un worg.
+  no; a **18 m** se il vento gli porta l'odore, a **4,5 m** se glielo porta via
+  `[SRD: Scent]`. Stamattina il **vento viene da nord**, dalla cima, e soffia in
+  giù: un worg più in alto del gruppo fiuta a **4,5 m**; uno più in basso, perché è
+  già passato o perché risale, a **18 m**. *Passare senza tracce* toglie le orme e l'odore che resta
+  sul sentiero, ma non nasconde chi è dentro il raggio.
   **Quando il fiuto scatta**, il worg sa che c'è qualcuno e da che parte, non
-  in che quadretto: chi passa non è visto, ma la pattuglia si ferma, il worg
-  annusa (il box qui sotto), e per un round goblin e worg tirano Osservare e
-  Ascoltare con **+5**. Chi è invisibile non è trovato, ma la pattuglia resta
-  lì un altro giro (scelta del modulo, ⚠️ non SRD: l'SRD dice solo che il
-  fiuto rivela presenza e direzione).
+  in che quadretto: chi è nascosto non è visto, ma la pattuglia si ferma, il worg
+  annusa (il box «la pattuglia»), e per un round goblin e worg tirano Osservare e
+  Ascoltare con **+5**. Chi è invisibile non è trovato: la pattuglia cerca per un
+  round e riparte. Scatta una volta per incrocio (scelta del modulo, ⚠️ non SRD:
+  l'SRD dice solo che il fiuto rivela presenza e direzione).
 - **Il silenzio.** *Silenzio* (Harbek, Nala) copre chi ci sta dentro: chi
   è nel raggio non fa rumore, e non sente niente. Nala non origlia da lì
   dentro.
 - **Il volo.** Borin, Dara, Harbek, Nala e Yrsa non volano, e non hanno un
-  incantesimo per farlo: il torrione si scala (Fase 2), il canyon si risale
-  a piedi. Ragnhild sì: ha *volare* fra quelli di 3° (`ARC08-01`), su di sé o
-  su un altro a tocco, uno per incantesimo. Chi vola sopra il canyon è allo
-  scoperto, e la pattuglia lo vede senza tirare; in cima al torrione, invece,
+  incantesimo per farlo: il torrione si scala (Fase 2), il sentiero si
+  risale a piedi. Ragnhild sì: ha *volare* fra quelli di 3° (`ARC08-01`), su di sé o
+  su un altro a tocco, uno per incantesimo. Chi sale in volo lungo il
+  vuoto non ha niente dietro cui stare, e la pattuglia lo vede senza tirare; in cima al torrione, invece,
   ci arriva senza la scalata e senza il rumore. Per chi non vola valgono le
   prove qui sotto.
 
-#### Fase 1 — Il sentiero (MAPPA 1A-1)
+#### Fase 1 — Il sentiero (MAPPA 1A-1, quattro fogli)
 
-> 🗺️ <!-- apparato -->`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → <!-- /apparato -->MAPPA 1A-1 REVISED: 20 ×
-> 100 quadretti da 1,5 m. I pregen partono dalla riga 99, la pattuglia fa
-> avanti e indietro sul sentiero fra le righe 50 e 95, un giro ogni cinque
-> minuti. Le rocce 1-7 sono i ripari.
+> 🗺️ <!-- apparato -->`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → <!-- /apparato -->MAPPA 1A-1, quattro
+> fogli da 20 × 25 quadretti da 1,5 m, dal basso (foglio 1) alla cima (foglio
+> 4). I pregen partono in fondo al foglio 1, la pattuglia in cima al foglio 4.
 
-> **Read-aloud (Salvatore lead) — il sentiero.** *Il canyon sale verso nord
-> fra due pareti che si stringono, e il sentiero è una cengia di ghiaia larga
-> quanto due nani. Le rocce cadute nei secoli fanno da riparo, grosse come
-> carri; fra l'una e l'altra c'è solo terra aperta. La rugiada non si è ancora
-> asciugata sulla ghiaia, e ogni passo la fa scricchiolare sotto gli stivali. Più in alto,
-> dove il canyon gira, l'aria porta odore di pelo bagnato e di carne vecchia.*
+> **Read-aloud (Salvatore lead) — il sentiero.** *Qui il sole non è ancora
+> arrivato, e la pietra è fredda come di notte. Il sentiero è un gradino scavato
+> nel fianco della montagna: due nani affiancati ci stanno, ma uno dei due
+> cammina sul bordo. A destra la parete è così vicina che gli scudi ci
+> strusciano contro. A sinistra non c'è un muretto, non c'è un cespuglio a cui
+> attaccarsi. Il vento scende dalla cima e si infila fra la spalla e la roccia,
+> come se volesse passare lui. La ghiaia scappa sotto gli stivali: chi inciampa
+> a destra si sbuccia le mani, chi inciampa a sinistra non lo racconta. In un
+> posto così si cammina guardando per terra, e per terra, nella polvere, ci sono
+> orme di lupo larghe come una mano aperta. Scendono e risalgono, e le ultime
+> hanno ancora il bordo netto.*
 
-**La finestra.** Con Sopravvivenza CD 15, Dara legge il vento e il giro della
-pattuglia: il gruppo passa quando i worg sono in fondo al giro, a più di
-30 m, e sottovento. Allora le prove contrapposte si tirano con la distanza:
-**−10** all'Osservare e all'Ascoltare della pattuglia. Senza la finestra si
-passa a 6 m, senza penalità, e dentro il fiuto.
+**In che ordine si gioca.**
 
-**Le prove.** Ognuno tira Nascondersi contro l'Osservare migliore della
-pattuglia (il worg, +7) e Muoversi Silenziosamente contro l'Ascoltare (il
-worg, +7). Il DM tira una volta per tutta la pattuglia. Nascondersi chiede un
-riparo: fra una roccia e l'altra c'è terra aperta, e chi la attraversa allo
-scoperto non tira, è visto se la pattuglia guarda da quella parte.
+1. **Il sentiero**: il box qui sopra, il terreno e il ciglio.
+2. **La finestra**: Dara legge il giro, e il gruppo sa quando arrivano.
+3. **I ripari**: dove aspettano, e chi ci sta.
+4. **La pattuglia**: il primo incrocio, verso la cima del foglio 1.
+5. **I massi**, foglio 2; **il ponte**, foglio 3; **la raffica**, foglio 4.
+6. **Il secondo incrocio**, da sotto, fra il foglio 3 e la cima.
+7. **Se li vedono**, in qualunque momento: «Se la pattuglia li vede».
 
-| Pregen | Nascondersi / Muoversi Silenziosamente |
+**Il terreno** `[CANONE — DM 2026-12-25, i quattro fogli del sentiero]`. Una
+strada sola: una cengia larga **3 m**, due quadretti, che sale verso nord per
+220 m, da quota 0 a **+60 m**, 15 m a foglio. A **est**, a destra di chi sale, c'è
+la parete; a **ovest**, a sinistra, il vuoto. Fuori dalla cengia non c'è un
+posto dove andare. In salita ogni quadretto ne costa due `[SRD: Steep Slope]`: chi ha
+velocità 6 m percorre 3 m di strada con un movimento, 6 m con due; in discesa 6 e 12.
+
+**Il ciglio** `[CANONE — DM 2026-12-25]`. Chi mette il piede fuori dal selciato è
+nel vuoto. Vale per chi scivola, per chi è spinto e per chi è colpito dai massi.
+Prima di precipitare c'è un tiro per prendersi al bordo.
+
+| Cosa | Prova |
 |---|---|
-| Borin | −5 / −5 |
-| Dara | +24 / +19 |
-| Harbek | −5 / −5 |
-| Nala | +14 / +14 |
-| Ragnhild | +2 / +2 (Des 14, nessun grado sulla scheda) |
-| Yrsa | −5 (Furtività di PF1e, una prova sola: Des +1, armatura completa +3 −5 e scudo pesante +2 −1, perché sono magici e quindi perfetti; nessun grado sulla scheda) |
+| **afferrarsi al bordo** | Riflessi **CD 15**; **CD 20** se spinto o colpito. Borin e Harbek +5, Yrsa +8, Ragnhild +9, Dara +11, Nala +14; un orco +2 |
+| **risalire**, da appeso | Scalare **CD 15**, una prova a round; **CD 5** se un compagno sul ciglio lo tiene e lo tira (Forza CD 10); se fallisce di 5 o più, precipita. Borin e Ragnhild −1, Harbek −3, Yrsa +1, Nala +2, Dara +18 |
+| **mancata la presa** | precipita fino alla piana: **1d6 ogni 3 m** di quota del ciglio, al massimo 20d6 (SRD) |
 
-Borin, Harbek, Ragnhild e Yrsa non passano tirando. Passano così, e il gruppo lo deve
-trovare da sé:
+Chi riesce resta appeso: non attacca, e perde la Destrezza alla CA (⚠️).
 
-- *Silenzio* sul gruppo: Muoversi Silenziosamente non serve più, resta
-  Nascondersi. Lo lancia Harbek, che ci sta dentro.
-- *Invisibilità*: Nala la lancia a tocco, uno per incantesimo, fino a
-  quattro al giorno fra i suoi incantesimi di 2°. Nascondersi non serve più,
-  resta il fiuto.
-- La finestra di Dara: −10 a tutta la pattuglia, e il fiuto fuori raggio.
-- Un diversivo: un'*immagine silenziosa* di Nala più in basso nel canyon, o
-  un sasso lanciato. La pattuglia va a vedere; chi la tocca o la studia
-  tira Volontà, CD 15 `[SRD: Silent Image]`: per la durata dell'incantesimo il sentiero è
-  libero.
-- Il capitano, se c'è: i suoi due esploratori tirano a +8, come gruppo.
+<!-- quota-caduta: la sola tabella delle quote -->
+La quota è quella del ciglio, perché il fondo del vuoto è la **piana, quota 0**
+`[CANONE — DM 2026-12-25, il fondo del vuoto]`.
 
-**Se la pattuglia li vede**, i goblin non caricano. Il primo fischia, i
-worg si mettono di traverso sul sentiero e i goblin tirano con l'arco. Il
-capo, quello con la piuma rossa, porta un corno: se ha un round libero lo
-suona, ed è l'allarme. Se non può, gira il worg e scappa verso il campo. Sulla ghiaia in salita fa 15 m a round, dal crinale in poi 60. Se Dara o chiunque lo ferma prima
-che esca dal canyon, la pattuglia è sola.
+| Dove cede il piede | Quota del ciglio | Danni |
+|---|---|---|
+| foglio 1 | da terra a +15 m: 3, 6, 12 m | 1d6, 2d6, 4d6; 5d6 in cima |
+| foglio 2 | da +15 a +30 m: 18, 21 m (i massi), 30 m | 6d6, 7d6, 10d6 |
+| foglio 3 | da +30 a +45 m: 33, 36 m (il ponte, da tutti e due i lati), 39, 42 m | 11d6, 12d6, 13d6, 14d6 |
+| foglio 4, e il crinale del torrione | da +45 a +60 m: 48, 54, 60 m | 16d6, 18d6, 20d6 |
 
-**Se la attaccano loro**: la pattuglia è **EL 9**, per quattro pregen
-uno scontro di tre round. Non si alza: serve all'allarme, e può morire in un
-round (la ragione è al §0-bis).
+**Chi è caduto** è alla base, prono, ferito e da solo, e da lì alla
+cengia non si risale. Per ricongiungersi segue il fondo verso sud fino al piede
+del sentiero e arriva alla rocca un'ora dopo gli altri; se è caduto
+salendo, può ripartire da lì, dal foglio 1; se la pattuglia è viva
+scende a cercarlo, e il suo worg lo fiuta a 9 m. Se era il solo ad aver
+contato, il numero arriva solo quando arriva lui.<!-- apparato -->
+`[INFERRED — Dove finisce chi precipita, quanto ci mette e chi trova?; base: il DM ha detto che è lì la conseguenza; la piana sotto il ciglio non è su nessuna mappa; fiuto 9 m dalle regole dei quattro fogli]`<!-- /apparato -->
 
-- **La tattica della pattuglia.** Il capo con la piuma resta in coda, a 18
-  m, e il suo primo round è il corno; gli altri due worg si mettono di
-  traverso sul sentiero fra lui e i pregen, e i goblin tirano dalla sella.
-  Contro Yrsa, che non si nasconde, girano largo: nessuno la carica.
-- **Ragnhild.** La stessa palla non prende tutti: il capo è fuori dai 6 m
-  del raggio. Ragnhild divide: la *ritardata* (13d6) sul gruppo, la
-  *rapida* (10d6, 35 in media) sul capo, che ha 42 pf. Se il capo resta in
-  piedi, al suo turno suona il corno.
-- **Chi sente.** Il fuoco *esplode con un rombo basso* `[SRD: Fireball]`,
-  e gli scout sono sotto il torrione, oltre la curva del canyon. Si tira
-  Ascoltare degli scout, una volta per tutti, contro **CD −10, +1 ogni 3 m**
-  di distanza `[SRD: Listen]`, cioè i suoni di una battaglia. Le mappe non
-  danno la distanza: fra la pattuglia e gli scout ci sono **90 m**
-  `[CANONE — DM 2026-11-25, card «pattuglia e scout»]`, e lì l'Ascoltare
-  degli scout va contro CD 20; con +3 (A.3) sentono con 17 o più, una volta
-  su cinque. Il tiro unico è una scelta del modulo<!-- apparato -->, che il DM ha tenuto
-  sulla stessa card<!-- /apparato -->, ⚠️ non SRD: nell'SRD ognuno tira il suo Ascoltare. Coi tiri uno per uno
-  ascoltano in tre, le due guardie di ronda (+3) e il sergente al fuoco
-  (+1), perché chi dorme tira a −10 e non arriva a 20: almeno uno sente
-  quattro volte su dieci (42 su cento: le guardie sentono con 17 o più, il
-  sergente con 19 o più, e 1 − 0,8 × 0,8 × 0,9 fa 0,42). Col sergente
-  Avanzato, che ha Ascoltare +3 (A.4-bis), sono 49 su cento (1 − 0,8 × 0,8 ×
-  0,8).
-- **A racconto**, se si è in ritardo: un tiro d'attacco a testa, e il DM
-  dice chi cade.
+**La pattuglia.** Tre goblin sui worg scendono dalla cima fino in fondo al foglio 1,
+girano e risalgono: circa 74 round, sette minuti e mezzo. Vanno al passo di
+pattuglia, 9 m di strada a round in discesa e 4,5 in salita, perché i worg annusano
+ogni gomito (scelta del modulo, ⚠️: potrebbero andare più forte). La strada è una,
+quindi il gruppo li incrocia due volte.
 
-Il pericolo è il goblin che scappa, e i corpi: una pattuglia che non rientra
-viene cercata. Se i corpi non si nascondono (in un canalone, sotto le rocce:
-Forza CD 10, un minuto a corpo), la ricognizione finisce al massimo «visti ma
-via».
+- **Il primo incrocio** cade verso la cima del foglio 1: arrivano dall'alto, col
+  vento in faccia al gruppo, e fiutano a 4,5 m.
+- **Il secondo** cade fra il foglio 3 e la cima: risalgono alle spalle, il vento
+  porta loro l'odore, e il fiuto scatta da 18 m.
+- Aspettarli in fondo non serve: è lì che si voltano.<!-- apparato -->
+`[INFERRED — Gli incroci cadono sul foglio 1 e fra il foglio 3 e la cima?; base: worg al passo, 9 m a round in discesa e 4,5 in salita; gruppo a 3 m a round in salita; 220 m: si incrociano al round 18, a 55 m dal fondo, e il secondo incrocio cade a 220 m se il gruppo non si ferma mai, prima se si ferma]`<!-- /apparato -->
 
 Il primo a vederli, se li vede:
 
@@ -737,12 +730,186 @@ Il primo a vederli, se li vede:
 > annusa l'aria due volte, e il goblin che lo cavalca smette di parlare.
 > Che fate?*
 
+Al secondo incrocio il box vale con una parola cambiata: i lupi **risalgono** la
+cengia, e arrivano da sotto.
+
+**La finestra.** Con Sopravvivenza **CD 15** Dara (+17) legge il vento, le orme e il
+giro: il DM dice in che gomito è la pattuglia, da che parte va, e quale riparo c'è
+prima dell'incrocio. Il gruppo sceglie dove aspettarla. Senza, la vede quando
+spunta dal gomito sopra, a circa 18 m: due round.<!-- apparato -->
+`[INFERRED — Senza la prova di Dara il gruppo ha due round per nascondersi?; base: due gomiti di seguito stanno a circa 18 m di strada, e i worg scendono a 9 m a round]`<!-- /apparato -->
+
+**Le prove.** Ognuno tira Nascondersi contro l'Osservare migliore della
+pattuglia (il worg, +7) e, se si muove, Muoversi Silenziosamente contro
+l'Ascoltare (il worg, +7), tutti e due **−1 ogni 3 m** di distanza. Il DM tira una
+volta per tutta la pattuglia. Nascondersi chiede un riparo: sulla cengia aperta
+chi è guardato è visto.
+
+| Pregen | Nascondersi / Muoversi Silenziosamente |
+|---|---|
+| Borin | −5 / −5 |
+| Dara | +24 / +19 |
+| Harbek | −5 / −5 |
+| Nala | +14 / +14 |
+| Ragnhild | +2 / +2 (Des 14, nessun grado sulla scheda) |
+| Yrsa | −5 (Furtività di PF1e, una prova sola)<!-- apparato --> (Des +1, armatura completa +3 −5 e scudo pesante +2 −1, perché sono magici e quindi perfetti; nessun grado sulla scheda)<!-- /apparato --> |
+
+<!-- apparato -->
+Base dei ripari: due d20 contrapposti, a pari vince la pattuglia. Contro +11 (nicchia): Dara 93 su cento, Nala 62, Ragnhild 14, Borin, Harbek e Yrsa meno di 2. Contro +4 (spiazzo): Dara quasi 100, Nala 86; contro +6 Nala 80. Il −1 ogni 3 m è l'SRD (*Spot*, *Listen*); il +5 del fiuto e il +2 dell'invisibile sono scelte del modulo.
+<!-- /apparato -->
+
+**I ripari**, uno per tipo su ogni foglio.
+
+| Riparo | Dove, salendo | Come si usa |
+|---|---|---|
+| **N**, la nicchia nella parete, a 3 m dal passaggio | N1 L16 · N2 L19 · N3 J19 · N4 K17 | la copertura permette di tirare Nascondersi. L'Osservare del worg è **+6** (+7, −1 per i 3 m); lì il fiuto scatta, e la pattuglia ha il suo **+5**: si tira contro **+11**. Dara passa quasi sempre, Nala tre volte su cinque, Ragnhild di rado, gli altri quasi mai |
+| **F**, la fenditura: larga 1,5 m, profonda cinque quadretti, uno a quadretto | F1 O10 · F2 O13 · F3 N08 · F4 O11 | **chiunque, senza tirare**: dal fondo nessuno vede. Quando il fiuto scatta, il DM tira 1d6. Con **1-3** la pattuglia aspetta un round e riparte; con **4-6** un goblin smonta e viene a guardare, e da lì vale «Se la attaccano loro» (⚠️) |
+| **S**, lo spiazzo col masso, a 9 m dal passaggio | S1 L21 · S2 O07 · S3 L04 · S4 Q05 | Nascondersi contro Osservare **+4** (+7, −3 per i 9 m), finché i worg sono più in alto; **+6** se dietro il masso c'è anche un invisibile (⚠️). Passati i worg, il fiuto scatta e la pattuglia ha il suo **+5** |
+| **A**, l'appiglio sotto il ciglio | A1 F06 · A2 F04 · A3 G23 · A4 M23 | ci si cala, appesi: nessuno li vede se non si sporge (⚠️), e il fiuto resta. Per risalire, «Il ciglio» |
+
+**Borin, Harbek, Ragnhild e Yrsa non passano tirando.** Passano in uno di
+questi modi, e devono essere i giocatori a pensarci:
+
+- **La fenditura**, tutti insieme: il solo rischio è il d6.
+- ***Invisibilità***: Nala la lancia a tocco, uno per incantesimo, fino a quattro
+  al giorno fra i suoi incantesimi di 2°, e dura otto minuti, un giro della
+  pattuglia. Chi sta **fermo** ad almeno 7,5 m dal passaggio (in S o in F) non tira.
+  Chi **si muove** tira Muoversi Silenziosamente contro Ascoltare +7, −1 ogni 3 m.
+  Oltre i 18 m il fiuto non arriva mai. Più vicino può scattare, e la pattuglia ha
+  il suo +5; chi perde è sentito, non visto: la pattuglia cerca per un round e
+  riparte, e se lo sente una seconda volta il capo suona il corno. Attraverso i
+  worg non si passa nemmeno invisibili: occupano la cengia.<!-- apparato -->
+  `[INFERRED — L'invisibile che si muove a meno di 18 m, se è sentito due volte, fa suonare il corno?; base: SRD, Invisibility: l'invisibile si sente ancora, e non si attraversa il quadretto di un nemico; il round di ricerca è quello del fiuto, ⚠️]`<!-- /apparato -->
+- ***Silenzio*** sul gruppo: Muoversi Silenziosamente non serve più, resta
+  Nascondersi. Lo lancia Harbek, che ci sta dentro.
+- **Un diversivo**: un'*immagine silenziosa* di Nala più in basso sul sentiero, o
+  un sasso lanciato. La pattuglia va a vedere; chi la tocca o la studia
+  tira Volontà, CD 15 `[SRD: Silent Image]`: per la durata dell'incantesimo il sentiero è
+  libero.
+- **Il capitano**, se c'è: i suoi due esploratori tirano a +8, come gruppo.
+
+**Se fra i quattro ci sono Ragnhild o Yrsa**, la loro via di base è la fenditura:
+non chiede Nascondersi, e metà delle volte non c'è scontro. Con Nala nel
+gruppo c'è anche l'*invisibilità* a tocco, fermi in S o in F. Ragnhild non può
+lanciarla da sé, perché l'Illusione le è proibita; ha però *volare*, su di sé e su
+Yrsa: ferme in aria sotto il ciglio valgono come nella fenditura, col d6.<!-- apparato -->
+`[INFERRED — Ragnhild e Yrsa passano la pattuglia dalla fenditura, col d6 del fiuto come solo prezzo, o invisibili per mano di Nala?; base: Nascondersi +2 e −5, 14% e 2% dalla nicchia; nella fenditura la copertura è totale (SRD, Cover) e il fiuto dà presenza e direzione, non il quadretto (SRD, Scent); il d6 è dei quattro fogli, ⚠️ non SRD]`
+`[INFERRED — Ferme in volo sotto il ciglio, Ragnhild e Yrsa valgono come nella fenditura?; base: stessa logica della copertura totale, e volare di Ragnhild dura 13 minuti]`<!-- /apparato -->
+
+**Foglio per foglio.** Ogni foglio ha un pericolo suo: si legge
+il box, si dice dov'è il riparo, si tira quando scatta l'innesco.
+
+*Foglio 1, da +0 a +15 m: la pattuglia.* Si sale da S1, N1, F1, A1. Se il gruppo è
+scoperto, i goblin sbarrano la cengia e tirano, e il **worg adiacente spinge**: Forza
+contrapposta (worg +3, nani +4 per la stabilità), senza carica `[SRD: Bull Rush]`.
+Va oltre il ciglio solo chi è sul **quadretto esterno** (⚠️), e si afferra con CD 20.
+Vale dovunque lo scontro si apra, e anche contro di loro: il worg resiste con +7,
+perché ha quattro zampe, e al bordo tira Riflessi +7.
+
+*Foglio 2, da +15 a +30 m: i massi.*
+
+> **Read-aloud (Salvatore lead) — il sentiero, i massi.** *Qui la montagna viene
+> giù a pezzi. Un canale di ghiaia grigia taglia la parete, a destra, e si
+> rovescia sul sentiero proprio dove il gomito sporge di più. Fra i sassi ce n'è
+> uno grosso come una botte, coperto di lichene da tutte le parti meno una: lì
+> la pietra è bianca e pulita, perché si è spaccata da poco. Una lucertola
+> attraversa il mucchio, e basta quella: una scaglia si stacca, rotola fino al
+> ciglio e va di sotto. Il rumore non arriva.*
+
+Il gomito a ovest, F14-H17, sta sotto un ghiaione. Al passo e in silenzio non si
+tira. Vengono giù con una **corsa**, un **rumore forte** o i **worg** che ci passano
+sopra (⚠️); un round prima la ghiaia scorre, e chi fa Ascoltare **CD 15** lo sente.
+Chi è sul tratto tira Riflessi **CD 15**: se fallisce prende **3d6** ed è spinto oltre
+il ciglio (CD 20). Dopo, il tratto costa il doppio e resta aperto. Il fragore fa
+voltare la pattuglia per un round, **+5** a Muoversi Silenziosamente (⚠️): chi fa cadere
+i massi apposta, da fuori del tratto, guadagna quel round. Prima dei massi c'è
+N2; dopo, F2, S2, A2.
+
+*Foglio 3, da +30 a +45 m: il ponte.*
+
+> **Read-aloud (Tolkien lead) — il sentiero, il ponte.** *Un canalone spacca la
+> montagna, e il sentiero lo passa su una lingua di pietra nuda, senza sponde,
+> lisciata nel mezzo da tutti quelli che l'hanno attraversata. All'imbocco
+> qualcuno ha inciso nella roccia una fila di tacche, come fa chi tiene un
+> conto. A un certo punto ha smesso. Da sotto sale un fresco di cantina. Da un
+> capo all'altro non c'è un sasso dietro cui mettersi, e c'è il vuoto
+> da una parte e dall'altra.*
+
+Una lingua di roccia larga 3 m e lunga 6 (K12-M15), il tratto più scoperto. Al passo
+non si tira; **di corsa** serve Equilibrio **CD 12**, e se si fallisce di 5 o più si scivola (CD 15
+per afferrarsi). Prima del ponte ci sono A3 e N3, dopo F3 e S3. Chi vede spuntare
+la pattuglia quando è a metà sceglie: correre e tirare, o farsi vedere.
+
+*Foglio 4, da +45 a +60 m: il vento.*
+
+> **Read-aloud (Salvatore lead) — il sentiero, il vento.** *Il vento arriva a
+> raffiche, da nord, dritto in faccia. Fra l'una e l'altra torna l'estate, col
+> sole e le cicale, che cantano anche quassù. L'erba del ciglio è cresciuta
+> piegata, tutta dalla stessa parte, e resta così pure quando l'aria è ferma. In
+> cima alla salita c'è il torrione, mozzato a metà, e ormai se ne contano le
+> pietre. Poi le cicale smettono, tutte insieme, e la raffica strappa dal bordo
+> una manciata di ghiaia e se la porta via.*
+
+Una **raffica ogni 1d4+1 round** (⚠️). Un round prima le cicale tacciono: il DM lo dice
+ogni volta. Forza **CD 15** (⚠️), e chi fallisce di 5 o più è spinto oltre il ciglio
+(CD 20). Chi usa il round di preavviso per aggrapparsi alla parete, sul quadretto
+interno, o è in N4, F4 o S4, non tira. Se i worg risalgono alle spalle, si esce in
+cima prima di loro o si entra in F4 e li si lascia passare. Si esce in J01-K01, e si
+è al torrione.<!-- apparato -->
+`[INFERRED — Una raffica ogni 1d4+1 round, e chi si aggrappa alla parete nel round di preavviso non tira?; base: regole dei quattro fogli per CD e ritmo; il riparo è una proposta: il foglio è lungo 55 m, cioè tre o quattro raffiche al passo, e senza riparo Borin andrebbe di sotto in metà delle salite e Harbek in due su tre (18 e 26 su cento per raffica, col compagno che tiene)]`
+`[INFERRED — I massi partono anche quando la pattuglia passa al passo, quindi a ogni giro, o solo se corre?; base: regole dei quattro fogli, «i worg che passano sopra», ⚠️ scelta nostra]`<!-- /apparato -->
+
+**Se la pattuglia li vede**, i goblin non caricano. Il primo fischia, i
+worg si mettono di traverso sul sentiero e i goblin tirano con l'arco. Il
+capo, quello con la piuma rossa, porta un corno: se ha un round libero lo
+suona, ed è l'allarme. Se non può, gira il worg e scappa verso il campo: in salita percorre
+15 m per round, e dal crinale in poi, al galoppo, 60. Se Dara o qualcun altro lo ferma
+prima della cima, nessuno viene avvisato.
+
+**Al secondo incrocio** la pattuglia arriva da sotto e il gruppo le sbarra la strada
+del campo. Il corno resta la prima scelta del capo; se non può suonarlo, scappa in
+giù, 30 m per round, e per tornare al campo deve girare dalla piana. Vale «visti ma
+via», ma al torrione non arriva nessuno.<!-- apparato -->
+`[INFERRED — Al secondo incrocio il capo fugge verso il basso, e l'avviso arriva al campo troppo tardi per mandare gli orchi al torrione?; base: la cengia è larga due quadretti e il gruppo sta fra lui e la cima; worg 15 m, doppio movimento in discesa; la strada dal piede del sentiero al campo non è su nessuna mappa]`<!-- /apparato -->
+
+**Se la attaccano loro**: la pattuglia è **EL 9**, per quattro pregen
+uno scontro di tre round. Non si alza: serve all'allarme, e può morire in un
+round (la ragione è al §0-bis).
+
+- **La tattica della pattuglia.** Il capo con la piuma resta in coda, un gomito
+  più indietro, a circa 18 m: la cengia piega sul vuoto, e di lì vede il gruppo.
+  Il suo primo round è il corno. Gli altri due worg si mettono affiancati di
+  traverso sulla cengia fra lui e i pregen, spingono chi è sul quadretto esterno,
+  e i goblin tirano dalla sella.
+  Contro Yrsa, che non si nasconde, girano largo: nessuno la carica.
+- **Ragnhild.** Una sola *palla di fuoco* non li prende tutti: il capo è fuori dai 6 m
+  del raggio. Le conviene lanciarne due: la *ritardata* (13d6) sul grosso della
+  pattuglia, la *rapida* (10d6, 35 in media) sul capo, che ha 42 pf. Se il capo resta in
+  piedi, al suo turno suona il corno.
+- **Chi sente.** Il fuoco *esplode con un rombo basso* `[SRD: Fireball]`,
+  e gli scout sono sotto il torrione, oltre l'ultima curva, fuori dai quattro fogli. Si tira
+  Ascoltare degli scout, una volta per tutti: **+3 contro CD 20**, cioè sentono con
+  17 o più. La CD è quella di una battaglia, −10, +1 ogni 3 m `[SRD: Listen]`, a
+  **90 m** `[CANONE — DM 2026-11-25, card «pattuglia e scout»]`. I 90 m valgono su
+  qualunque foglio sia lo scontro (⚠️ semplificazione), e il tiro unico è una
+  scelta del modulo (⚠️ non SRD: nell'SRD ognuno tira il suo).<!-- apparato -->
+  Il conto: col tiro unico (+3, A.3) sentono una volta su cinque; il DM l'ha tenuto sulla stessa card. Coi tiri uno per uno ascoltano in tre, le due guardie di ronda (+3) e il sergente al fuoco (+1), perché chi dorme tira a −10 e non arriva a 20: almeno uno sente 42 volte su cento (le guardie con 17 o più, il sergente con 19 o più: 1 − 0,8 × 0,8 × 0,9 = 0,42). Col sergente Avanzato, che ha Ascoltare +3 (A.4-bis), 49 su cento (1 − 0,8 × 0,8 × 0,8).<!-- /apparato -->
+- **A racconto**, se si è in ritardo: un tiro d'attacco a testa, e il DM
+  dice chi cade.
+
+Il pericolo è il goblin che scappa, e i corpi: una pattuglia che non rientra
+viene cercata. Se i corpi non spariscono (giù dal ciglio, o in fondo a una
+fenditura: Forza CD 10, un minuto a corpo), la ricognizione finisce al massimo «visti ma
+via».
+
 #### Fase 2 — Il torrione (MAPPA 1A-2)
 
 > 🗺️ <!-- apparato -->`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` → <!-- /apparato -->MAPPA 1A-2 REVISED: 40 ×
 > 40 quadretti da 1,5 m. Il torrione occupa le colonne N-Q, righe 10-13, alto
 > 18 m. Gli scout sono a sud-est: il sergente sveglio al fuoco, due guardie
-> che girano, sette che dormono in tre tende. I pregen arrivano dalla riga 37.
+> che girano, sette che dormono in tre tende. I pregen escono dal
+> foglio 4 e arrivano dalla riga 37, con la parete finita e il dirupo sempre a
+> ovest, a sinistra: chi va oltre quel bordo cade per 60 m (20d6, «Il ciglio»).
 
 > **Read-aloud (LotR lead) — il torrione.** *Il torrione è un dente di pietra
 > spezzato a mezza altezza, più vecchio di qualunque nome che gli si dia. La
@@ -816,7 +983,7 @@ turno, succedono due cose insieme.
   campo è a 17 round.
 
 <!-- apparato -->
-Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); il sentiero sale di 15 m a foglio, pendenza 40%: SRD, *Steep Slope*, in salita ogni quadretto ne costa due, in discesa niente; quindi in discesa 12 m a round col doppio movimento, in salita 6. La ghiaia non toglie velocità (SRD, *Scree*). Dal fuoco (W26) alla riga 37 sono 16,5 m, un round.
+Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); SRD, *Steep Slope*: in salita ogni quadretto ne costa due, in discesa uno. Le cifre dei round sono **strada percorsa**, col doppio movimento: chi ha velocità 6 m fa 12 m in discesa e 6 in salita, il worg (15 m) 30 e 15. La ghiaia non toglie velocità (SRD, *Scree*). Dal fuoco (W26) alla riga 37 sono 16,5 m, un round.
 `[INFERRED — La pattuglia sente i due al secondo round?; base: SRD, Listen: un grido contato come una battaglia, CD −10 +1 ogni 3 m; a 90 m (card «pattuglia e scout») è 20, a 78 m, dopo un round di discesa, è 16, e il worg con +7 lo sente prendendo 10; dal foglio 4, a 55 m o meno, è 8 o 9]`
 `[INFERRED — La pattuglia può stare sul foglio 4 nonostante i 90 m fissi della card, una volta su quattro?; base: gira su tutti e quattro i fogli (regole del terreno, 25/12); il d4 conta un foglio per faccia]`
 `[INFERRED — Lo scontro al torrione, senza corno e senza i due, non chiama la pattuglia, nemmeno se è in cima?; base: scelta del DM del 25/12, che lega la pattuglia all'allarme; per l'SRD a 90 m il worg lo sentirebbe con 13 o più, dal foglio 4 di sicuro]`
@@ -1022,34 +1189,12 @@ a Yrsa 5. Lì vincere è quasi impossibile; sganciarsi si può, in tre passi:
 **Scendere di corsa.** Chi vuole, al posto della Destrezza tira **Equilibrio CD
 10** (Borin, Harbek e Yrsa −5, Ragnhild +2, Dara +4, Nala +6). Se riesce è via. Se
 fallisce di poco inciampa, ed è preso. Se fallisce **di 5 o più** scivola oltre il
-ciglio. Chi passa di corsa anche il ponte del foglio 3 lì tira di nuovo, CD 12;
-al passo, niente.
+ciglio. Chi corre anche sul foglio 2 fa partire i massi (Riflessi CD 15),
+e chi corre sul ponte del foglio 3 lì tira di nuovo, CD 12; al passo non si tira. In
+fuga la raffica del foglio 4 non si tira: la prova è una sola.
 
-**Oltre il ciglio** `[CANONE — DM 2026-12-25]`. Vale per chi scivola, per chi è spinto e
-per chi è colpito dai massi, orchi compresi.
-
-| Cosa | Prova |
-|---|---|
-| **afferrarsi al bordo** | Riflessi **CD 15**; **CD 20** se spinto o colpito. Borin e Harbek +5, Yrsa +8, Ragnhild +9, Dara +11, Nala +14; un orco +2 |
-| **risalire**, da appeso | Scalare **CD 15**, una prova a round; **CD 5** se un compagno sul ciglio lo tiene e lo tira (Forza CD 10); se fallisce di 5 o più, precipita. Borin e Ragnhild −1, Harbek −3, Yrsa +1, Nala +2, Dara +18 |
-| **mancata la presa** | precipita: **1d6 ogni 3 m** di quota del ciglio, al massimo 20d6 |
-
-<!-- quota-caduta: la sola tabella delle quote; se la card del DM sul fondo cambia, si cambia qui -->
-| Dove cede il piede | Quota del ciglio | Danni |
-|---|---|---|
-| foglio 4 | da +60 a +45 m | da 20d6 a 15d6 |
-| foglio 3 (sotto il ponte: 12d6) | da +45 a +30 m | da 15d6 a 10d6 |
-| foglio 2 | da +30 a +15 m | da 10d6 a 5d6 |
-| foglio 1 | da +15 m a terra | 5d6 o meno |
-
-Chi sopravvive alla caduta è alla base, fuori dall'inseguimento.
-
-**Chi è caduto** è sul fondo della gola, prono, ferito e da solo, e da lì alla
-cengia non si risale. Per ricongiungersi segue il fondo verso sud fino al piede
-del sentiero e arriva alla rocca un'ora dopo gli altri; se la pattuglia è viva
-scende a cercarlo, e il suo worg lo fiuta a 9 m. Se era il solo ad aver
-contato, il numero arriva solo quando arriva lui.<!-- apparato -->
-`[INFERRED — Dove finisce chi precipita, quanto ci mette e chi trova?; base: il DM ha detto che è lì la conseguenza; il fondo della gola non è su nessuna mappa; fiuto 9 m dalle regole dei quattro fogli]`<!-- /apparato -->
+**Chi va oltre il ciglio** tira come nella Fase 1, «Il ciglio», orchi compresi (Riflessi
++2). Chi sopravvive alla caduta è alla base, fuori dall'inseguimento.
 
 Chi si butta di corsa dall'imbocco tira sul foglio 4: è il punto più alto. Con una
 spinta (SRD, *Bull Rush*) si può mandare di sotto chi sta sul quadretto esterno;
@@ -1079,6 +1224,7 @@ lui, e la ricognizione è «allarme, e niente vista».
 che sono sei.
 
 <!-- apparato -->
+`[INFERRED — In fuga dal torrione la raffica del foglio 4 non si tira?; base: la prova di discesa è una sola (qui sotto), e in 12 m a round il foglio 4 si passa in cinque round, una o due raffiche]`
 Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
 Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala Des +4, più 2 di sinergia da Acrobazia (5 gradi); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
 Terreno e presa: regole dei quattro fogli, approvate dal DM il 25/12 (sentiero 54 + 60 + 51 + 55 m, 15 m di salita a foglio). Riflessi dalle schede di `ARC08-01`. Scalare: Borin e Dara da A.6; gli altri For meno la penalità d'armatura (Harbek +3 −6, Yrsa +7 −6, Nala +2, Ragnhild −1). La presa al bordo è una regola di casa, ⚠️ non SRD: per l'SRD (*Climb*) riafferrarsi cadendo è CD della parete +20.
@@ -1086,14 +1232,17 @@ Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo 
 Orco: Des 13, For 18; velocità 6 m (SRD: umanoide medio da 9 m, 6 m in armatura media).
 `[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo in discesa, 12 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio]`
 `[INFERRED — Equilibrio CD 10 per scendere di corsa, senza aggiungere la ghiaia, una prova sola, e oltre il ciglio fallendo di 5?; base: SRD, Steep Slope: correre in discesa CD 10 sul primo quadretto, inciampo se si fallisce, prono se di 5 o più; Scree su pendenza ripida aggiungerebbe 5; oltre il ciglio invece che prono è la regola del DM]`
-`[INFERRED — La caduta arriva fino alla base, e chi sopravvive è fuori dall'inseguimento?; base: regole dei quattro fogli, «vuoto a est fino alla base»; il fondo aspetta una card del DM]`
+La caduta arriva fino alla piana, quota 0, e la quota è quella del ciglio `[CANONE — DM 2026-12-25, il fondo del vuoto]`; il torrione sta a +60 (piana 520 m sul mare, base del torrione 580).
+`[INFERRED — Chi sopravvive alla caduta è fuori dall'inseguimento?; base: è alla base, e gli orchi stanno sulla cengia]`
 `[INFERRED — La frana del foglio 2 ferma l'inseguimento per chi è già passato?; base: regole dei quattro fogli: parte con un forte rumore, CD 15, 3d6, e il tratto dopo costa il doppio]`
 `[INFERRED — Gli orchi smettono di inseguire in fondo ai tornanti, richiamati dal campo?; base: il campo è a qualche miglio dalle mura (MAPPA L1), quindi il tiro delle mura non arriva fin lì]`
 <!-- /apparato -->
 
-**Sviluppi.** Al tramonto il Re vuole un numero. Si torna per il canyon:
-la pattuglia, se è viva e non li ha visti, è ancora lì, e il gruppo tira di
-nuovo, con la finestra se Dara la legge. Poi il Consiglio (Scena 5).
+**Sviluppi.** Al tramonto il Re vuole un numero. Si torna per gli
+stessi quattro fogli, in discesa: la pattuglia, se è viva e non li ha visti, fa
+ancora il suo giro, e il gruppo la passa di nuovo, coi ripari e la finestra della
+Fase 1. Adesso il vento è alle spalle: chi incontrano più in basso li fiuta a
+18 m. Poi il Consiglio (Scena 5).
 
 ---
 
@@ -2158,7 +2307,8 @@ Osservare è un'abilità di classe della Spia Maestra.
 
 Le mappe della ricognizione sono già in griglia, e non si ricopiano:
 
-- **MAPPA 1A-1** — Il Sentiero Nascosto, 20 × 100 a 1,5 m;
+- **MAPPA 1A-1** — Il Sentiero Nascosto, quattro fogli da 20 × 25 a 1,5 m, da +0 a
+  +60 m: parete a est, vuoto a ovest;
 - **MAPPA 1A-2** — Il Torrione di Vedetta, 40 × 40 a 1,5 m;
 - **MAPPA 1A-3** — Il campo della Mano Rossa, vista strategica, 60 × 60 a 3 m;
 
