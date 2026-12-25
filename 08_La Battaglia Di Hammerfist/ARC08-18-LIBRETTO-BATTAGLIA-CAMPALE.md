@@ -23,7 +23,8 @@ nemici davanti a ciascuno, e li affrontano i reparti di quel settore (§2).
 **Come va a finire.** L'assedio dura tre giorni, e non lo vinci sterminando
 l'orda: si vince e si perde un pezzo alla volta. Alla fine il DM conta le
 brecce, i reparti ancora in piedi, i comandanti cacciati, il Re e la gente che avete protetto, e da quel conto dipende che cosa
-succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Se
+succede dopo. Non c'è un punteggio da raggiungere: più salvate, meglio va. Dopo
+il terzo giorno la storia va avanti comunque, e il conto dice in che condizioni. Se
 cedono tutti i settori, per quel giorno è finita.
 
 **Che cosa serve al tavolo.** Per ogni giocatore:
@@ -506,7 +507,7 @@ round dopo.
 
 ---
 
-## 9. Un solo modo di giocare per tutti
+## 9. Un modo solo per tutti, con due eccezioni
 
 All'inizio della giornata scegliete insieme un modo solo per tutti, di norma il
 **B**: ognuno guida il suo eroe e due reparti. Nel **modo A** giocate gli eroi
@@ -514,7 +515,7 @@ nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
 Fa eccezione solo chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre**
-reparti dello stesso tipo, senza scheda e senza gesto. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
+reparti dello stesso tipo, senza scheda e senza gesto. Chi ha perso l'eroe ne guida **due** al massimo. Il capitano sta nel settore dell'eroe che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, lo tiene il DM nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con
 **+8** alle prove di gruppo. Chi preferisce può giocare **l'orda**: pesca i
 nemici dal mazzo, decide dove colpiscono e dà voce ai loro capi, ma i limiti
 li fissa il DM.
@@ -626,7 +627,7 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
 portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
-la ranger Dara **+20** (+24 contro gli orchi, +22 con *grazia del gatto*, +26
+la ranger Dara **+20** (+24 contro gli orchi, che sono i suoi nemici prescelti, +22 con *grazia del gatto*, +26
 con tutti e due), il guerriero Borin **+21**, la maga Ragnhild **+5**.
 
 Il +1 dei nani contro orchi e goblinoidi vale nei combattimenti sulla mappa. Nel
