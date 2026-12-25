@@ -7759,3 +7759,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Consegna al DM:** ha chiesto le sei schede nell'ordine dei blocchi nuovo, le ha ricevute il 25/12 alle 15:52 e finora non ha segnalato nulla. Non è un'approvazione: un rilievo che arriva dopo si corregge dopo.
 - **Rilievi lasciati aperti:** «RI 15» (scudo di Harbek) non è spiegata nella scheda. Le descrizioni dei talenti sono riscontrate sull'SRD solo in parte.
 - **Questioni aperte:** «in un round se ne spende al massimo uno» (Punto eroe) vale per eroe o per tavolo? PFU per tipo di reparto (Guardia 12, veterani 11, balestrieri 9): il thread della battaglia li conferma voluti nel libretto `ARC08-18`; `ARC08-02` dice 10 come regola generale, e che la differenza sia stata decisa come canone non è verificato. Nala ha il *Kit da Scasso Perfetto* ma nessun grado in Scassinare Serrature e Disattivare Congegni, che senza gradi non si tentano. Il libretto non dice che cosa guida Yrsa se Borin è giocato e tutti gli altri settori pure: la scheda non lo inventa. La velocità del cavallo di Yrsa non ha una fonte. Per il foglio di consegna: la colonna «Prima» è la versione su main fra il 18/12 e il 24/12 (commit `a9d9c8ab`), e il ramo `campaign-group-rumblingstone` ha per Dara e Nala 6 m dove «Prima» dice 9 m, per Yrsa 9 m dove dice 6 m: va chiesto quale copia hanno i giocatori.
+
+### MS-0624 · 2026-12-25 · R-378: gli avvisi che shellcheck 0.12 dà e la CI no
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-378
+- **Temi:** shellcheck ci shell pipefail sigpipe prove-4050 distrobox webp
+- **Origine:** la shellcheck installata in locale è la 0.12.0, la CI usa la 0.9.0 e passa.
+- **Testo:** con `pipefail`, `grep -q` chiude il tubo alla prima corrispondenza e il produttore può morire di SIGPIPE: il test risulta falso anche se il testo c'è. Quattro test ora mettono l'uscita in una variabile, e il fallimento del comando conta come prima; in `prosa.sh` due `cp -r` sono `cp -R`, la forma POSIX.
+- **Decisioni:** si correggono gli script, senza spegnere gli avvisi.
+- **Misura:** sei avvisi con la 0.12 su ef8dd52c (SC2337 quattro, SC2336 due), 0 dopo; 0.9.0 esce 0; `test_prove_4050*.py` 58 passati; con produttori finti a uscita lunga le righe vecchie davano NO anche col testo presente.
+- **Questioni aperte:** la CI resta sulla 0.9.0 e non vede SC2336 e SC2337: possono rientrare.
