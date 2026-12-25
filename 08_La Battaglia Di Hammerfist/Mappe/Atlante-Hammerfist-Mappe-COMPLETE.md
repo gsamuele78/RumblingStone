@@ -30,9 +30,9 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 
 | # | Mappa | Generazioni 00_ (a/b/c) | Lotto-N | Tattico dedicato (griglia ultra-clear) | Master |
 |---|---|---|---|---|---|
-| 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (quattro fogli) | **questo file** (narrativo) + L1-REVISED (griglia) |
-| 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (griglia) |
-| 3 | 1A-3 Campo della Mano Rossa | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q) | **questo file** (narrativo) + L1-REVISED (griglia) |
+| 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (quattro fogli) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 3 | 1A-3 Campo della Mano Rossa | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 4 | MAPPA 1 Disposizione Generale G1 | a✅ b✅ c✅ (DEPRECATED) | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 1 REVISED (regia, 3 m/q) | **questo file** (narrativo) + L2-REVISED (griglia) |
 | 5 | MAPPA 2A/2B/2C Fortezza (top-down/frontale/laterale) | a/b/c avevano un'unica "MAPPA 2 Unificata" (DEPRECATED) — qui riorganizzata in 3 viste | Lotto-2 ✅ (2A/2B/2C, DEPRECATED) | `Hammerfist-L2-REVISED-Ultra-Clear.md` (griglia 2A; 2B = VISTA 4, 2C = VISTA 3) | **questo file** (narrativo) + L2-REVISED (griglia 2A + viste) |
 | 6 | MAPPA 2 Schieramento Difensivo Truppe | — | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2 REVISED (tabella su coordinate 2A) | **questo file** (narrativo) + L2-REVISED (coordinate) |
@@ -104,8 +104,8 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 
 **Tipo:** Infiltrazione (salita)  
 **Scala:** 1 quadrato = 1,5 metri; quattro fogli da 20 × 25 quadretti (30 m × 37,5 m)  
-**Quota:** cengia di 3 m di larghezza, lunga circa 220 m; da 0 a +60 m sulla piana, +15 m per foglio `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
-**Livello Sfida:** pattuglia di 3 goblin cavalcatori su 3 worg (goblin GS 5, worg 6 DV; EL 8)
+**Quota:** cengia di 3 m di larghezza, lunga circa 220 m; da 0 a +60 m sulla piana (520 → 580 m s.l.m.), +15 m per foglio `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
+**Livello Sfida:** pattuglia di 3 goblin cavalcatori su 3 worg (goblin GS 5, worg 6 DV; EL 9)
 
 **Descrizione Scenario:**
 La salita è una cengia larga 3 m: a est la parete, a ovest il vuoto fino alla piana. I pregen partono in fondo al foglio 1 e salgono fino al Torrione, in cima al foglio 4. La pattuglia parte dalla cima del foglio 4 e scende. Il dettaglio di ogni foglio sta nel master DEF-1.
