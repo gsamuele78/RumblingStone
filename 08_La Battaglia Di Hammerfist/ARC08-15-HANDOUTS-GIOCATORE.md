@@ -91,7 +91,8 @@
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
 |---|---|---|---|---|---|
-| *Martello da Guerra degli Avi +2* | +21/+16/+11 | 1d8+9 | ×3 | +22/+17/+12 | Combattere +21 (vedi Battaglia campale). Attacco Poderoso: vedi carta |
+| *Martello da Guerra degli Avi +2* | +21/+16/+11 | 1d8+9 | ×3 | +22/+17/+12 | Attacco Poderoso: vedi carta |
+| Martello, gesto Combattere | +21 | — | — | — | vedi Battaglia campale |
 
 La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
 
@@ -227,10 +228,16 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1, e col Nemico Prescelto) | Note |
 |---|---|---|---|---|---|
-| *Arco Lungo Composito +3* | +20/+15/+10 | 1d8+6 | ×3 | +27/+22/+17, 1d8+12 | Combattere +20 (vedi Battaglia campale), +26 contro un reparto d'orchi. Entro 9 m: +21/+16/+11, 1d8+7; contro orchi entro 9 m: +28/+23/+18, 1d8+13. Incremento di gittata 49,5 m, −1 per ogni incremento in più. Le *frecce +2* non si sommano: vale il +3 dell'arco |
-| *Ascia da Mano +2* | +17/+12/+7 | 1d6+5 | ×3 | +24/+19/+14, 1d6+11 | Con l'altra mano libera. Con due asce, senza il talento per combattere con due armi: principale +13/+8/+3 (1d6+5), −4 rispetto a +17; secondaria +9 (1d6+3), −8 (penalità SRD per l'arma secondaria leggera senza il talento); contro orchi: principale +20/+15/+10 (1d6+11), secondaria +16 (1d6+9) |
+| *Arco Lungo Composito +3* | +20/+15/+10 | 1d8+6 | ×3 | +27/+22/+17, 1d8+12 | Incremento di gittata 49,5 m, −1 per ogni incremento in più. Le *frecce +2* non si sommano: vale il +3 dell'arco |
+| Arco entro 9 m | +21/+16/+11 | 1d8+7 | ×3 | +28/+23/+18, 1d8+13 | — |
+| Arco, gesto Combattere | +20 | — | — | +26 | contro un reparto d'orchi |
+| *Ascia da Mano +2*, una sola | +17/+12/+7 | 1d6+5 | ×3 | +24/+19/+14, 1d6+11 | Con l'altra mano libera |
+| Due asce, principale | +13/+8/+3 | 1d6+5 | ×3 | +20/+15/+10, 1d6+11 | — |
+| Due asce, secondaria | +9 | 1d6+3 | ×3 | +16, 1d6+9 | — |
 
-La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1 e il Nemico Prescelto: non aggiungerli di nuovo. Nel gesto Combattere non vale.
+La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1 e il Nemico Prescelto: non aggiungerli di nuovo. Nel gesto Combattere il +1 non vale.
+
+Per le due asce non hai il talento: le righe hanno già −4 alla principale e −8 alla secondaria.
 
 #### Classe Armatura
 
@@ -368,7 +375,9 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
 |---|---|---|---|---|---|
-| *Martello da Guerra Sacro +2* | +13/+8 | 1d8+5 | ×3 | +14/+9 | Competenza nel martello da guerra come Runecaster. Combattere +13 (vedi Battaglia campale). Gli incantesimi di contatto (*ferire*, le cure su un non morto) si tirano a +11 (vedi carta) |
+| *Martello da Guerra Sacro +2* | +13/+8 | 1d8+5 | ×3 | +14/+9 | Competenza nel martello da guerra come Runecaster |
+| Martello, gesto Combattere | +13 | — | — | — | vedi Battaglia campale |
+| Incantesimi di contatto | +11 | vedi carta | — | — | *ferire*, le cure su un non morto |
 
 La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
 
@@ -434,13 +443,15 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 | Oggetto | Cosa dà | Quantità |
 |---|---|---|
 | *Armatura a Bande +2* | vedi CA | 1 |
-| *Scudo Pesante Runico +1* (RI 15) | vedi CA | 1 |
+| *Scudo Pesante Runico +1* (RI 15) | vedi CA; RI 15 (sotto la tabella) | 1 |
 | *Martello da Guerra Sacro +2* | vedi Attacchi | 1 |
 | *Amuleto della Salute +2* | vedi Caratteristiche (Cos 20) | 1 |
 | *Simbolo Sacro di Mithral* | focus divino | 1 |
 | *Anello di platino* (50 mo ciascuno) | per *scudo su altri* (vedi carta) | 2 |
 | *Polvere di diamante* (250 mo) | per *pelle di pietra* (vedi carta) | 2 |
 | *Diamante* (5.000 mo) | per *rianimare morti* (vedi carta) | 1 |
+
+**RI 15** (resistenza agli incantesimi dello scudo): chi ti lancia un incantesimo, anche un alleato che ti cura, tira d20 + il suo livello da incantatore e con meno di 15 non ti tocca. I tuoi incantesimi passano sempre, soffi e capacità soprannaturali non la incontrano. Con un'azione standard la abbassi fino al tuo turno successivo (*SRD 3.5*, Resistenza agli incantesimi).
 
 #### Punto eroe
 
@@ -505,8 +516,11 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
 |---|---|---|---|---|---|
-| *Stocco Affilato +1* | +14/+9 | 1d6+3 | 15-20/×2 | +15/+10 | Combattere +14 (vedi Battaglia campale). Attacco Furtivo +1d6 (bersagli colti alla sprovvista o fiancheggiati) |
-| *Pugnali da Lancio +1* (8) | +14 | 1d4+3 | 19-20/×2 | +15 | Azione standard; gittata 3 m per incremento. Con l'Attacco Furtivo +1d6 (vedi carta) |
+| *Stocco Affilato +1* | +14/+9 | 1d6+3 | 15-20/×2 | +15/+10 | — |
+| Stocco, Attacco Furtivo | +14/+9 | 1d6+3 +1d6 | 15-20/×2 | +15/+10 | bersagli colti alla sprovvista o fiancheggiati |
+| Stocco, gesto Combattere | +14 | — | — | — | vedi Battaglia campale |
+| *Pugnali da Lancio +1* (8) | +14 | 1d4+3 | 19-20/×2 | +15 | Azione standard; gittata 3 m per incremento |
+| Pugnale, Attacco Furtivo | +14 | 1d4+3 +1d6 | 19-20/×2 | +15 | vedi carta |
 
 La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
 
@@ -640,7 +654,8 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
 |---|---|---|---|---|---|
-| *Bastone ferrato* (non magico) | +5/+0 | 1d6−1 | ×2 | +6/+1 | Combattere +5 (vedi Battaglia campale) |
+| *Bastone ferrato* (non magico) | +5/+0 | 1d6−1 | ×2 | +6/+1 | — |
+| Bastone, gesto Combattere | +5 | — | — | — | vedi Battaglia campale |
 
 La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
 
@@ -762,7 +777,7 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 |---|---|---|---|---|---|
 | **114** | **32** | **13** | **31** | **+5** | **9 m · 6 q.** |
 
-*q. = quadretti: uno vale 1,5 m. Velocità 9 m con gli *Stivali dell'Andatura e del Balzo* (vedi Equipaggiamento); senza, 6 m (4 q.).*
+*q. = quadretti: uno vale 1,5 m.* Velocità 9 m con gli *Stivali dell'Andatura e del Balzo* (vedi Equipaggiamento); senza, 6 m (4 q.).
 
 <!-- colonne: 1 1 1 1 2.2 -->
 <!-- tabella: numeri -->
@@ -790,7 +805,9 @@ Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di t
 <!-- colonne: 2 1.2 1.2 1 1.6 2.6 -->
 | Arma | Tiro | Danni | Critico | Contro orchi e goblinoidi (già calcolato col +1) | Note |
 |---|---|---|---|---|---|
-| *Ascia da Guerra Nanica +3* | +23/+18/+13 | 1d10+10 | ×3 | +24/+19/+14 | Combattere +23 (vedi Battaglia campale). Attacco base +12. Attacco Poderoso: vedi carta |
+| *Ascia da Guerra Nanica +3* | +23/+18/+13 | 1d10+10 | ×3 | +24/+19/+14 | Attacco base +12 |
+| Ascia, Attacco Poderoso | +19/+14/+9 | 1d10+18 | ×3 | +20/+15/+10 | vedi carta |
+| Ascia, gesto Combattere | +23 | — | — | — | vedi Battaglia campale |
 
 La colonna Contro orchi e i valori contro orchi delle carte hanno già il +1: non aggiungerlo di nuovo. Nel gesto Combattere non vale.
 
