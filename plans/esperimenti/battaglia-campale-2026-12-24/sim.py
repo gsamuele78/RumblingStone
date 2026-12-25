@@ -48,7 +48,7 @@ GRIMJAW = {("Borin",): (0, 0, 100), ("Yrsa",): (16, 5, 82), ("Borin", "Yrsa"): (
 PARAMETRI = {
     "ordine_ripetuto": "si",    # leva soglia 2 (INFERRED): no = «comandare» non due round di fila
     "aiuto_bonus": 1,           # leva soglia 9 (INFERRED): il +1 di Harbek e Nala al reparto
-    "ferocia": 2,               # 2 = feroce, il default di ARC08-19 §4
+    "ferocia": 2,               # 2 = feroce, base delle misure del README; in gioco dal 25/12 vale 3 (terrificante)
     "trappole": 4,              # quante ne porta l'avanguardia
     "morale": 1,                # quello lasciato dalla Sessione 1; +1 se non giocata
     "macigni": "caso",          # su quale reparto: caso | debole

@@ -1152,12 +1152,13 @@ Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasfere
 
 ### **COMPOSIZIONE E STRUTTURA TATTICA**
 
-L'esercito è organizzato in quattro linee d'assalto principali, con supporto aereo e sui fianchi.
+L'esercito è organizzato in quattro linee d'assalto principali, con un parco d'assedio, il supporto aereo e il supporto sui fianchi.
 
 *   **1ª LINEA - ONDATA D'URTO (450 unità):** Fanteria Hobgoblin e Orchesca per assorbire le difese iniziali.
 *   **2ª LINEA - FORZA D'URTO (233 unità):** Unità più resistenti, sergenti e comandanti di campo per sfondare le brecce.
-*   **3ª LINEA - SUPPORTO E ARTIGLIERIA (45 unità):** Giganti per il bombardamento e maghi per il controllo del campo.
+*   **3ª LINEA - SUPPORTO E ARTIGLIERIA (55 unità):** 8 Giganti delle Colline e 2 Ettin per il bombardamento; 20 War Adepts, 15 Doom Hand Warpriests e 10 Shamani Draconici per il controllo del campo `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]`.
 *   **4ª LINEA - COMANDO E RISERVA (66 unità):** Il comando centrale, protetto e pronto a sfruttare le debolezze nemiche.
+*   **PARCO D'ASSEDIO E GENIO (45 unità):** 16 orchi serventi delle catapulte, 16 hobgoblin guastatori, 2 ogre Frantumapietra, 2 troll dell'ariete e 9 goblin carrettieri `[CANONE — DM 2026-12-25, delegata: il parco d'assedio]`; statistiche in `ARC08-04` §2.
 *   **SUPPORTO AEREO (1 unità):** Fauci di Palude e il suo cavaliere per terrorizzare e colpire punti strategici.
 *   **FIANCHI (50 unità):** Cavalcature veloci per aggirare le difese.
 ---
@@ -1169,6 +1170,7 @@ L'esercito è organizzato in quattro linee d'assalto principali, con supporto ae
 *   **Élite:** Cavaliere Hobgoblin (GS 11), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5).
 *   **Supporto Magico:** Doom Hand Warpriests (GS 8, **Tattica:** potenziano le prime linee e usano *Dissolvi Magie*), War Adepts (GS 6, **Tattica:** aprono con *Palla di Fuoco* sulle unità compatte), Shamani Draconici (GS 5, **Tattica:** forniscono resistenza al fuoco e buff).
 *   **Artiglieria:** Giganti delle Colline (GS 7, **Tattica:** bombardano le mura da lontano), Ettin Standard (GS 6).
+*   **Parco d'assedio e genio (45):** orchi serventi, hobgoblin guastatori, ogre Frantumapietra, troll dell'ariete e goblin carrettieri (numeri e schede in `ARC08-04` §2).
 *   **Cavalleria:** Goblin Worg Riders (GS 3, **Tattica:** aggirano i fianchi per colpire arcieri e maghi).
 *   **Fanteria Pesante:** Hobgoblin Guerrieri (GS 2, **Tattica:** la spina dorsale dell'esercito, avanzano dopo la prima ondata).
 *   **Fanteria Leggera:** Hobgoblin Standard (GS 1/2), Fanteria Orchesca (GS 1, **Tattica:** carne da cannone per assorbire le prime perdite).
@@ -2709,8 +2711,9 @@ CERIMONIA DELLE ASCE - TRAMONTO
 ### **ESERCITO DELLA MANO ROSSA (900 unità)**
 *   **Comandanti:** Fauci di Palude (GS 16), Generale Grimjaw (GS 15), Gorthak il Trifronte (GS 12)
 *   **Élite:** Cavaliere Hobgoblin (GS 11), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5)
-*   **Supporto Magico:** Doom Hand Warpriests (GS 8), War Adepts (GS 6), Shamani Draconici (GS 5)
-*   **Artiglieria:** Giganti delle Colline (GS 7), Ettin Standard (GS 6)
+*   **Supporto Magico:** 15 Doom Hand Warpriests (GS 8), 20 War Adepts (GS 6), 10 Shamani Draconici (GS 5) `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]`
+*   **Artiglieria:** 8 Giganti delle Colline (GS 7), 2 Ettin Standard (GS 6)
+*   **Parco d'assedio e genio (45):** orchi serventi, hobgoblin guastatori, ogre Frantumapietra, troll dell'ariete, goblin carrettieri (`ARC08-04` §2)
 *   **Cavalleria:** Goblin Worg Riders (GS 3)
 *   **Fanteria Pesante:** Hobgoblin Warrior 3 (GS 2)
 *   **Fanteria Leggera:** Hobgoblin Standard (GS 1/2), Fanteria Orchesca (GS 1)
