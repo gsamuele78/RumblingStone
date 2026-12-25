@@ -438,8 +438,11 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             tipo, segno, righe = voci_st[kk]
             x, yy = 14 + colonna * larga_c, 56 + sopra_
             if tipo == "mark":
-                w(f'<circle cx="{_n(x + 8)}" cy="{_n(yy - 4)}" r="8" fill="{C["marker"]}"/>')
-                w(_testo(x + 8, yy - 0.5, segno, 9.5, "middle", C["marker_t"], "bold"))
+                if len(segno) > 3:      # sul segnalino c'è il nome intero: in legenda il pallino oro
+                    w(f'<circle cx="{_n(x + 8)}" cy="{_n(yy - 4)}" r="8" fill="#f2d06b" stroke="{C["inchiostro"]}"/>')
+                else:
+                    w(f'<circle cx="{_n(x + 8)}" cy="{_n(yy - 4)}" r="8" fill="{C["marker"]}"/>')
+                    w(_testo(x + 8, yy - 0.5, segno, 9.5, "middle", C["marker_t"], "bold"))
             elif tipo == "zona":
                 if segno:
                     w(f'<rect x="{_n(x)}" y="{_n(yy - 12)}" width="16" height="14" rx="2" fill="none" '
@@ -783,7 +786,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         w(R._arrowhead(x1, y1, x2, y2, p["color"]))
     o.extend(sopra)
     if stampa and ann.get("stampa_pulita"):     # dove arriva il congegno, e da dove si parte
-        solo = {**ann, "legati": [], "scritte": [], "punta": []}
+        solo = {**ann, "legati": [], "scritte": [], "punta": [], "fosse": [], "tronchi": []}
         o.extend(R._trappola(solo, row_nums, ox, oy, corpo_impronta=cz))
     tratti_svg = R._tratti_di_rotta(ann, ox, oy, r0, cz if stampa else 13)
     o.extend(tratti_svg[1:] if rotta_sotto else tratti_svg)

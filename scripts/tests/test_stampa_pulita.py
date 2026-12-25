@@ -127,3 +127,9 @@ def test_la_rotta_passa_sotto_i_segnalini_nella_stampa_pianta():
     svg = render_pianta(_griglia("@stampa-pulita", "@tratto 1 · 60 m ; 1.5,2.5 8.5,2.5 ; #7b2cbf ; 9.5,4.5 ; prova",
                                  "@mark 1 ; C04 ; Re di prova ; RT"), "prova.md", stampa=True, parte="mappa")
     assert svg.index('class="rotta"') < svg.index('class="pedina-nominata"')
+
+
+def test_un_nome_intero_non_finisce_dentro_il_pallino_della_legenda():
+    grid = _griglia("@stampa-pulita", "@nomi-interi", "@mark 1 ; B04 ; Harbek e i veterani")
+    legenda = render_pianta(grid, "prova.md", stampa=True, parte="legenda")
+    assert ">Harbek</text>" not in legenda and ">HARBEK</text>" not in legenda and 'fill="#f2d06b"' in legenda
