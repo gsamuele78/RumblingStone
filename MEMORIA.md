@@ -87,7 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-338: la mappa DM degli argani nel cortile del 372 segue la M7-B approvata (mu… | 🟡 Schizzo provvisorio, solo per il DM: lo sostituisce la mappa nello stile delle altre. Fosse, baliste e gru in posizione diversa dal testo da 3 gruppi a 0; ne… |
-| 2026-12-24 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Italiano delle serate 1 e 2 (frasi tradotte dall'inglese, anche quelle votate,… | 🟡 la misura automatica del traduttese sui testi è del thread schede |
+| 2026-12-24 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Italiano delle serate 1 e 2 (frasi tradotte dall'inglese; le quattro votate al… | 🟡 la misura automatica del traduttese sui testi è del thread schede |
 | 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |

@@ -1011,7 +1011,7 @@ libretto, 25 in più se qualcuno sfida Gorthak, 5 il sorvolo.
 > dalla strada, a testa bassa, con le scale sulle spalle e il sangue di ieri
 > ancora nero sugli scudi. Dietro, il tamburo degli hobgoblin batte il passo.
 > Dalle merlature i quadrelli partono con un sibilo secco, e una fila cade;
-> quella dietro ci passa sopra. Sulla strada i giganti si chinano a raccogliere
+> quella dopo le passa sopra. Sulla strada i giganti si chinano a raccogliere
 > pietre. Che fate?*
 
 **Come si gioca il giorno.** Cinque round di libretto, settore per settore.
@@ -3537,8 +3537,8 @@ ordini dei pregen.*
 
 > **Read-aloud (Tolkien lead) — la porta di mithral.** *Il tunnel finisce
 > contro una porta che non ha maniglie. È di un metallo pallido che alla
-> luce delle torce resta bianco, e sulla porta sono incisi re che nessuno,
-> fra i vivi, ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
+> luce delle torce resta bianco, e sulla porta sono incisi re che nessuno
+> dei vivi ha mai conosciuto, uno sopra l'altro, fino in cima. Quando il
 > primo dei portatori ci appoggia la mano, la porta si apre verso l'interno
 > senza fare rumore. Dentro, molto più in basso, si sente l'acqua.*
 
