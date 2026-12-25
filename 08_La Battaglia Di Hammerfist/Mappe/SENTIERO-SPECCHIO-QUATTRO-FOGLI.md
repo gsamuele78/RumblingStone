@@ -73,7 +73,7 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | pattuglia in vista | fiuto entro 9 m o gruppo visto | invariata | allarme: i goblin sbarrano la cengia e tirano con l arco |
-| spinta del worg | worg adiacente | A1 o F1 | Forza contrapposta, +3; esce chi è sul quadretto esterno |
+| spinta del worg | worg adiacente | A1 o F1 | Forza contrapposta, +3 (in carica +5); esce chi è sul quadretto esterno |
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 

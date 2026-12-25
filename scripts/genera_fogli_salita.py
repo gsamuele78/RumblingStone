@@ -392,7 +392,7 @@ def foglio_m(n, dm):
         L.append(f'<g transform="translate({x+26},{y})">{dis}</g>' + ''.join(
             f'<text x="{x+66}" y="{y+1+17*a+(5 if "|" not in t else -1)}" font-size="15" fill="{INK}">{r}</text>' for a, r in enumerate(t.split('|'))))
     if dm:
-        pericolo = {1: 'Il worg spinge: Forza contrapposta, chi è sul bordo esce.',
+        pericolo = {1: 'Il worg spinge: Forza contrapposta, +3 (in carica +5); chi è sul bordo esce.',
                     2: 'Massi: Riflessi 15; se fallite, 3d6 e spinti (presa 20).',
                     3: 'Ponte di corsa: Equilibrio 12, di 5 o più si scivola.',
                     4: 'Raffica: Forza 15; di 5 o più, oltre il ciglio: Riflessi 20.'}[n]

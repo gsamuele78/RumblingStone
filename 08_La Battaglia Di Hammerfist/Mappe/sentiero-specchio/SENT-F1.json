@@ -676,7 +676,7 @@
    "stato": "spinta del worg",
    "trigger": "worg adiacente",
    "griglia": "A1 o F1",
-   "effetto": "Forza contrapposta, +3; esce chi è sul quadretto esterno"
+   "effetto": "Forza contrapposta, +3 (in carica +5); esce chi è sul quadretto esterno"
   }
  ]
 }
