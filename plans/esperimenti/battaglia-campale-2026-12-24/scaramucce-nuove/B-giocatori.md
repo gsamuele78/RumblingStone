@@ -11,6 +11,20 @@ Harbek, Dara e Nala), stessi due reparti di nani, stessi dadi, stessi numeri. Te
 delle coppie invece sono nuovi: stanno nell'ultima pagina di questo. Se al ponte non avete giocato, leggete prima quello, fino
 all'esempio «Un round intero, coi dadi». Qui trovate solo le cose che cambiano.
 
+**Dal ponte, quello che serve a ogni round.** Il **dado rosso** colpisce: aggiungete il
+numero del vostro ordine o del vostro eroe; se arrivate alla difesa dei briganti ne cade
+**1**, se la superate di 5 ne cadono **2**, di 10 **3**. Il **dado bianco** difende: se
+arrivate al loro assalto non perdete nessuno; sotto di 1-5 perdete **1** soldato, di
+6-10 **2**, di 11 o più **3**, e chi guida è **ferito**: nel round dopo toglie 2 a
+Combattere. Un cerchio di briganti o un reparto attacca con gli stessi numeri finché ne
+resta anche uno solo.
+
+| Ordine | Veterani | Balestrieri |
+|---|---|---|
+| **Colpire** | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+19** |
+| **Caricare** | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+17** |
+| **Tenere** | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
+
 ## La situazione
 
 **Da leggere ad alta voce.** <!-- Read-aloud (LotR) -->
