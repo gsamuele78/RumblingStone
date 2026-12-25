@@ -123,7 +123,7 @@ def du_di(e, campo, grimjaw=False, slancio=True):
 
 def bonus_eroe(eroe, bersaglio):
     if eroe == "Dara" and bersaglio == "orchi":
-        return 26
+        return 24  # arco: Nemico Prescelto +4 (DM, 2026-12-25)
     return EROI[eroe][0]
 
 

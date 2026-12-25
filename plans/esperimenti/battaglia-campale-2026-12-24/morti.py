@@ -4,8 +4,8 @@
 Riusa il duello di scontri-epici-pregen-2026-11-25 (punti ferita veri, colpi
 d'opportunita', critici) e legge i punti ferita a fine duello. Regola SRD 3.5,
 «Injury and Death»: a -10 o meno si e' morti; fra -1 e -9 morenti.
-Eccezione di canone: Yrsa non scende sotto -9 (ARC08-DEF-2, card del DM del
-2026-11-25), quindi non conta mai fra i morti.
+Anche Yrsa muore come gli altri (DM, 2026-12-25: supera la card del 25/11,
+per cui non scendeva sotto -9).
 
     python3 morti.py [PROVE]
 """
@@ -82,7 +82,7 @@ SQUADRE = (["Yrsa", "Harbek"], ["Yrsa", "Nala"], ["Borin", "Yrsa"], ["Yrsa", "Da
            ["Harbek", "Nala"], ["Borin", "Harbek"])
 
 
-YRSA_MUORE = False
+YRSA_MUORE = True
 
 
 def duello(fn, nomi):

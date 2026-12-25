@@ -807,10 +807,12 @@ che cosa fa il generale a chi gli sta davanti. Non dite chi mandare (§10).
 
 **Morente e morto.** Da −1 a −9 pf l'eroe è morente: perde 1 pf a round, e ogni
 round ha una probabilità su dieci di stabilizzarsi da solo. Lo fermano una cura
-o Guarire **CD 15**. A −10 pf o meno è morto `[SRD: Injury and Death]`. Yrsa fa
-eccezione: non scende sotto −9, nemmeno col colpo di grazia (`ARC08-DEF-2`,
-Scena 6). Resta a terra e il giorno dopo rientra. Non dite ai giocatori che non
-può morire. `[INFERRED — La regola del 25/11 «Yrsa non scende sotto −9» vale per tutto l'assedio, o nei duelli coi generali può morire anche lei?; base: ARC08-DEF-2 Scena 6 dice «per tutta la serata»; estensione provvisoria]`
+o Guarire **CD 15**. A −10 pf o meno è morto `[SRD: Injury and Death]`. Vale
+per tutti, Yrsa compresa. `[CANONE — DM 2026-12-25]`
+
+<!-- storico -->
+Fino al 2026-12-25 Yrsa non scendeva sotto −9 (card del 25/11): restava a terra e il giorno dopo rientrava.
+<!-- /storico -->
 
 **Soccorrere e rianimare.** Chi è accanto al morente lo stabilizza con
 un'azione standard: una cura, o Guarire **CD 15** `[SRD: Heal]`. Non c'è una
@@ -828,15 +830,16 @@ restavano all'eroe, al massimo due. `[INFERRED — Confermate che il capitano re
 | **Harbek** | la *protezione dall'energia* c'è solo se Dana l'ha messa (Scena 6); il Re va stabilizzato da qualcun altro (`ARC08-10` §5.3) |
 | **Nala** | il drago non perde il round dietro all'illusione (Scena 6); la statua va aperta con un'altra prova (§0-bis) |
 | **Ragnhild** | i 50 danni al drago non arrivano quasi mai (Scena 6) |
+| **Yrsa** | accanto al Re non c'è lo stendardo, che dà +3 ai TS contro la paura (Scena 6) |
 
 **Quanto succede.** Contando i due duelli, almeno un eroe muore sul colpo in
-2-32 assedi su cento, a seconda di chi va; ne muoiono due o più in 0-3 su cento.
-Le coppie provate sono Yrsa con Dara, con Harbek, con Nala o con Borin, e Yrsa
-non conta mai fra i morti. Il rischio più basso è con Yrsa e Dara contro
-Gorthak, poi Yrsa e Harbek contro Grimjaw. Harbek e Nala da soli rischiano molto
-di più: ne muore almeno uno in 87 duelli su cento con Gorthak e in 73 con
-Grimjaw. Se invece Harbek, Nala, Dara e Yrsa fanno un
-duello a testa, almeno un eroe muore in 17-88 assedi su cento, secondo le coppie.
+17-36 assedi su cento, a seconda di chi va; ne muoiono due o più in 2-9 su
+cento. Le coppie provate sono Yrsa con Dara, con Harbek, con Nala o con Borin.
+Il rischio più basso è con Yrsa e Harbek: 4 duelli su cento contro Gorthak e 7
+contro Grimjaw. Harbek e Nala da soli rischiano molto di più: ne muore almeno
+uno in 87 duelli su cento con Gorthak e in 73 con Grimjaw. Se invece Harbek,
+Nala, Dara e Yrsa fanno un duello a testa, almeno un eroe muore in 21-89 assedi
+su cento, secondo le coppie.
 Sono 20.000 prove al computer, con Harbek che cura chi è sotto metà e
 lancia *colpo infuocato*, e Nala che canta al primo turno. Il conto semplifica
 due cose: chi muore contro Gorthak è di nuovo in piedi contro Grimjaw, e ogni

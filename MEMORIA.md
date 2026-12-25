@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | Battaglia campale ARC-08, dopo la lettura al volo: il libretto dice subito dove… | ✅ regola sulla morte decisa (DM, 25/12); aperti il morente da trascinare, il terzo reparto del capitano e il livello perso |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | Battaglia campale ARC-08, dopo la lettura al volo: il libretto dice subito dove… | ✅ scelte del DM applicate (25/12), 96 test del simulatore verdi; almeno un eroe morto in 17-36 assedi su cento; a caso si resta sotto la soglia 40; aperti la d… |
 | 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
 | 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
@@ -102,7 +102,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 611 voci, l'ultima MS-0611 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 611 voci, l'ultima MS-0621 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
