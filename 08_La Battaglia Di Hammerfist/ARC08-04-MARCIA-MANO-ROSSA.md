@@ -55,13 +55,11 @@ Riuso della struttura tattica già definita in `ARC08-01-GUIDA-DM.md`
 **Statistiche del parco d'assedio e genio**
 
 - Orchi serventi, 4 per catapulta: `Bestiario/mostri/orco-regular-warrior4-cr3.md`.
-  `[INFERRED — Quante catapulte ha l'orda, e quanti serventi per ciascuna?; base: 4 serventi a macchina per 4 catapulte; nessuna fonte del repo dà il numero]`
 - Hobgoblin guastatori: `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md`.
 - Ogre Frantumapietra: `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`.
 - Troll dell'ariete `[CANONE — DM 2026-11-05, P16, i troll dell'ariete]`:
   scheda in `ARC08-DEF-2`, Appendice A.2.
 - Goblin carrettieri: `Bestiario/mostri/goblin-warrior1-cr05.md`.
-  `[INFERRED — Chi porta i carri dell'orda, e in quanti?; base: 9 goblin sono il resto che chiude il conto a 900]`
 
 **Marcia**: la colonna avanza compatta, con i Worg Riders dei fianchi
 in avanscoperta (sono loro che la pattuglia di ricognizione del
