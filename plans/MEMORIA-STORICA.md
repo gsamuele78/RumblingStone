@@ -7553,3 +7553,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** rilievo del lettore a freddo: senza la nota, scelte non confermate dal DM stampano come fatti (in `ARC07-DEF-4`, per esempio i numeri del re e del congegno, la posizione degli argani sulla mappa). La frase «Equipaggiamento e talenti sono INFERRED» delle guardie reali è testo e resta. La nota su «Drakh gorûn» (A.5) dice «card aperta», ma la tabella delle domande la dà chiusa il 05/12: da togliere o aggiornare nel sorgente.
 - **Seguito (24/12):** il coordinatore non ha accettato che una scelta mai confermata sembrasse un fatto: i volumi con almeno un capitolo `tag: dm` chiudono con «Scelte ancora da confermare», una riga per domanda con la scena (13 nel volume d'arco). Il rosso di `test_misura_documentazione` nella suite intera è una corsa fra prove che succede anche su main: `test_validate_docs` scrive ADR finti in `plans/adr/` mentre l'altra conta gli ADR del README.
 
+### MS-0609 · 2026-12-24 · R-363: italiano non traduttese, nessuno standard
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-363
+- **Temi:** italiano traduttese calchi lettori a freddo giudici ciechi booklet campale serate misura prosa
+- **Origine:** Jfs, 24/12: i giocatori criticano l'italiano che sa di inglese tradotto; va misurato e ridotto, e il metodo diventa standard per i booklet solo se la misura migliora davvero.
+- **Testo:** quattro lettori a freddo specializzati (lessico, ordine, pronomi, voce) e tre giudici ciechi. Provati prima i lettori generici (45-55% dei calchi messi apposta) e un classificatore su testi dell'Ottocento (inutile sugli archi), scartati.
+- **Decisioni:** bocciata la regola a un lettore, non valutabile quella a due: sui read-aloud delle serate (184 frasi, 2873 parole) due lettori ne segnano 17, meno delle 20 coppie per i giudici, e il numero non si abbassa. Nessuno standard, nessun altro tentativo: resta un aiuto alla rilettura, e le frasi segnate da due lettori si correggono comunque (Jfs voleva lo standard solo se la misura migliorava davvero). La passata di correzione si fa comunque su ogni testo di gioco nuovo o riscritto, prima della stampa (Jfs, 24/12 alle 23:36): `italiano-nativo.md` §8 e `GUIDA-BOOKLET-E-PDF.md` §9, senza cancello.
+- **Misura:** «basta un lettore» sul libretto congelato: densità -27% e -18%, giudici 15/14/15 e 12/14/13 su 20, non passa. Prova su 199 frasi: un lettore 87% dei calchi e 62% di quelli veri, due lettori 78% e 34% (10 su 29). Lo stesso testo «prima» ha dato 17,1 e 5,9 per 1.000 in giri diversi.
+- **Questioni aperte:** il costo in token per booklet non è misurato. Istruzioni dei lettori, elenco e risultati stanno in `/mnt/project-files/italiano-2026-12-24/controllo/serate/`, fuori dal repo.
