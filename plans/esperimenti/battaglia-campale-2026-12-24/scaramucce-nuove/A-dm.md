@@ -13,7 +13,7 @@
 
 Servono i segnalini del ponte, tutti e nove, e la mappa stampata della scala: fondo,
 gradini 1, 2 e 3, cima. Mettete sul **fondo** un cerchio di **Tagliaborse** e scrivete **11** lì accanto. L'altro
-cerchio di Tagliaborse e i Mazzieri vanno nei posti d'attesa, a sinistra della scala. I due quadrati si prendono dalla riserva a sinistra della scala e vanno sui posti DAVANTI e DIETRO, sopra la scala. Leggete il riquadro, dite come si vince
+cerchio di Tagliaborse e i Mazzieri vanno nei posti d'attesa, nella fascia sotto la scala. I due quadrati vanno sui posti DAVANTI e DIETRO, sopra la scala. Leggete il riquadro, dite come si vince
 e come si perde, poi leggete l'esempio spostando i segnalini.
 
 ## I briganti
