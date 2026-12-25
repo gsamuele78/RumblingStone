@@ -636,7 +636,7 @@ DM»]`:
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
 | **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 5 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
-Dara gioca sempre, e non è mai del DM. Le prove simulate non contano l'eroe
+Dara gioca sempre: se nessun giocatore la prende, la muove il DM alla Torre Ovest (`ARC08-DEF-1`, Scena 8). Le prove simulate non contano l'eroe
 del DM.
 
 **Il gesto da leggenda: un punto eroe a testa** `[CANONE — DM 2026-11-25,
@@ -1258,8 +1258,8 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
    gesto per il round di battaglia. Il morale non si muove: la rocca il drago
    l'ha già visto (`ARC08-DEF-1`, Scena 7).
 2. **Il soffio in linea** sulla Torre Ovest: 16d4 acido, Riflessi **CD 29**
-   dimezza. Lo tirano Dara e chiunque sia sulla torre. I balestrieri della
-   torre perdono **1d4 PFU**, senza tiro, come la carta del soffio del Giorno 3.
+   dimezza. Lo tirano Dara e chiunque sia sulla torre. Un solo reparto di
+   balestrieri perde **1d4 PFU**, senza tiro `[CANONE — DM 2026-12-24, card sul sorvolo: un reparto solo]`.
 3. **Se ne va.** Al round dopo sale in quota e torna verso la palude: il
    Giorno 1 non atterra.
 

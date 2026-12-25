@@ -23,7 +23,6 @@ SCRIVONO_NEL_REPO = {
     "test_archivi_non_indicizzati.py",  # scripts/monster_catalog.yaml
     "test_norme_editoriali.py",         # skills/REGISTRO-NORME-EDITORIALI.md
     "test_orchestrazione_skill.py",     # skills/ORCHESTRAZIONE.md
-    "test_validate_docs.py",            # ADR finti in plans/adr/, fixtures/_tmp_*
     "test_migliora_prosa.py",           # pipeline/cieco/_testi-provvisori.md
     "test_misura_stampa.py",            # scripts/tests/_tmp_appendice.*, _tmp_misura_stampa/
     "test_pdfua.py",                    # il PDF delle schede del Drappo, cartelle tmp* in radice
