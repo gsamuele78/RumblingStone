@@ -121,6 +121,8 @@ Contatto (13) e sprovvista (26) sono nel riquadro dei numeri. La sprovvista è 2
 
 #### Battaglia campale
 
+Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
+
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
@@ -128,8 +130,6 @@ Contatto (13) e sprovvista (26) sono nel riquadro dei numeri. La sprovvista è 2
 | Settore | Il Cancello |
 | Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (se nessuno ti gioca li guida Yrsa, e tu combatti sulla mappa senza reparti) |
 | Nemici il Giorno 1 | fino a 3 reparti |
-
-Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Talenti
 
@@ -150,7 +150,7 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Tratti nanici
 
-<!-- colonne: 1.6 2.6 1.2 1.4 -->
+<!-- colonne: 1.8 2.2 2.1 1.6 -->
 | Tratto | Cosa dà | Quando | Già contato? |
 |---|---|---|---|
 | Scurovisione | 18 m | sempre | non è un numero |
@@ -261,15 +261,16 @@ Contatto (14) e sprovvista (16) sono nel riquadro dei numeri.
 
 #### Battaglia campale
 
+Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
+
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
 | Combattere | **+20**, **+26** contro un reparto d'orchi |
 | Settore | La Torre Ovest |
-| Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno |
+| Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno; sulle torri +1 al rosso e al bianco |
 | Nemici il Giorno 1 | fino a 2 reparti |
-
-Gesti, reparti e sigle: vedi il libretto della battaglia.
+| Balista | sulla torre, finché non cede, ogni round e senza gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
 
 #### Talenti
 
@@ -287,7 +288,7 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Tratti nanici
 
-<!-- colonne: 1.6 2.6 1.2 1.4 -->
+<!-- colonne: 1.8 2.2 2.1 1.6 -->
 | Tratto | Cosa dà | Quando | Già contato? |
 |---|---|---|---|
 | Scurovisione | 18 m | sempre | non è un numero |
@@ -403,6 +404,8 @@ Contatto (11) e sprovvista (21) sono nel riquadro dei numeri.
 
 #### Battaglia campale
 
+Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
+
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
@@ -411,8 +414,6 @@ Contatto (11) e sprovvista (21) sono nel riquadro dei numeri.
 | Settore | Le Mura |
 | Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
 | Nemici il Giorno 1 | fino a 3 reparti |
-
-Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Talenti
 
@@ -427,7 +428,7 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Tratti nanici
 
-<!-- colonne: 1.6 2.6 1.2 1.4 -->
+<!-- colonne: 1.8 2.2 2.1 1.6 -->
 | Tratto | Cosa dà | Quando | Già contato? |
 |---|---|---|---|
 | Scurovisione | 18 m | sempre | non è un numero |
@@ -548,6 +549,8 @@ Contatto (15) e sprovvista (15) sono nel riquadro dei numeri.
 
 #### Battaglia campale
 
+Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
+
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
@@ -556,9 +559,7 @@ Contatto (15) e sprovvista (15) sono nel riquadro dei numeri.
 | Settore | La Torre Est |
 | Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
 | Nemici il Giorno 1 | fino a 2 reparti |
-| Balista | sulla torre: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso (libretto della battaglia) |
-
-Gesti, reparti e sigle: vedi il libretto della battaglia.
+| Balista | sulla torre, finché non cede, ogni round e senza gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
 
 #### Talenti
 
@@ -573,7 +574,7 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Tratti nanici
 
-<!-- colonne: 1.6 2.6 1.2 1.4 -->
+<!-- colonne: 1.8 2.2 2.1 1.6 -->
 | Tratto | Cosa dà | Quando | Già contato? |
 |---|---|---|---|
 | Scurovisione | 18 m | sempre | non è un numero |
@@ -683,6 +684,8 @@ Contatto (14) e sprovvista (16) sono nel riquadro dei numeri.
 
 #### Battaglia campale
 
+Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
+
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
@@ -693,8 +696,6 @@ Contatto (14) e sprovvista (16) sono nel riquadro dei numeri.
 | Se manca Harbek | tieni le Mura |
 | Se manca Nala, ma non Harbek | tieni la Torre Est, salvo che la prenda Yrsa |
 | Se manca Borin e non c'è Yrsa | tieni il Cancello |
-
-Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Talenti
 
@@ -713,7 +714,7 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Tratti nanici
 
-<!-- colonne: 1.6 2.6 1.2 1.4 -->
+<!-- colonne: 1.8 2.2 2.1 1.6 -->
 | Tratto | Cosa dà | Quando | Già contato? |
 |---|---|---|---|
 | Scurovisione | 18 m | sempre | non è un numero |
@@ -836,6 +837,8 @@ Contatto (13) e sprovvista (31) sono nel riquadro dei numeri.
 
 #### Battaglia campale
 
+Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.
+
 <!-- colonne: 1.3 4 -->
 | Voce | Valore |
 |---|---|
@@ -843,8 +846,6 @@ Contatto (13) e sprovvista (31) sono nel riquadro dei numeri.
 | Settore | Il Cancello |
 | Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (sono quelli di Borin: li guidi tu se nessuno lo gioca) |
 | Nemici il Giorno 1 | fino a 3 reparti |
-
-Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Talenti
 
@@ -864,7 +865,7 @@ Gesti, reparti e sigle: vedi il libretto della battaglia.
 
 #### Tratti nanici
 
-<!-- colonne: 1.6 2.6 1.2 1.4 -->
+<!-- colonne: 1.8 2.2 2.1 1.6 -->
 | Tratto | Cosa dà | Quando | Già contato? |
 |---|---|---|---|
 | Scurovisione | 18 m | sempre | non è un numero |
