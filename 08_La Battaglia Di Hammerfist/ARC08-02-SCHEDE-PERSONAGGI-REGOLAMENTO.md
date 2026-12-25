@@ -714,7 +714,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Abilità:** Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1*, *Mantello Elfico*, cannocchiale.
-**Incantesimi da ranger** (LI 4°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
+**Incantesimi da ranger** (LI 5°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
 
 **ABILITÀ PRINCIPALI:**
 *   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+4)**, **Giganti (+2)** (a colpire e ai danni).

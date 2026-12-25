@@ -454,12 +454,13 @@ _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 # Due direttive d'impaginazione, scritte come commenti perché la catena HTML le
 # ignori: `<!-- pagina: una-colonna -->` … `<!-- /pagina -->` mette quello che
 # sta in mezzo su pagine A4 a una colonna (appendici, statistiche, mappe), e
-# `<!-- nuova-pagina -->` va a capo pagina. Ogni altro commento si butta.
+# `<!-- nuova-pagina -->` va a capo pagina, `<!-- foglio-nuovo -->` va alla
+# prossima pagina dispari (stampa fronte e retro). Ogni altro commento si butta.
 _COMMENTO = re.compile(r"<!--.*?-->", re.S)
 #: il salto di pagina scritto in HTML: in stampa è un salto, non testo
 _SALTO_HTML = re.compile(
     r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera))\s*-->")
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|foglio-nuovo|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -700,6 +701,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 out.append("#indice-mappe()")
             elif d.group(1) == "nuova-pagina":
                 out.append("#pagebreak(weak: true)")
+            elif d.group(1) == "foglio-nuovo":
+                # fronte e retro: quel che segue comincia un foglio di carta suo
+                out.append('#pagebreak(weak: true, to: "odd")')
             elif d.group(1) == "/pagina":
                 if aperte:
                     out.append("]")

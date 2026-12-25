@@ -128,6 +128,8 @@ Borin non usa armi a distanza.
 
 Attacco Poderoso, Colpo Devastante, Postura Difensiva e Presenza Comandante sono nella sua carta dei poteri, con i numeri già calcolati.
 
+**Gli altri poteri**: sono nella «Carta di Borin», subito dopo la scheda.
+
 #### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
@@ -142,6 +144,7 @@ Attacco Poderoso, Colpo Devastante, Postura Difensiva e Presenza Comandante sono
 |---|---|
 | **+13** | **+18** |
 
+<!-- tabella: intera -->
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
@@ -202,36 +205,6 @@ Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-
-<!-- nuova-pagina -->
-
-#### Battaglia campale · Borin
-
-*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
-
-<!-- colonne: 1.6 4 -->
-| Il tuo posto | |
-|---|---|
-| Settore | Il Cancello |
-| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno. Se nessuno ti gioca li guida Yrsa, e tu combatti sulla mappa senza reparti |
-| Capacità | **Spezzare la carica**: una volta al giorno, al posto dell'ordine, un reparto d'orchi davanti a te perde 1d4 PFU, senza tiro. Il reparto non tira il rosso quel round |
-| Nemici il Giorno 1 | fino a 3 reparti |
-
-A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
-
-<!-- colonne: 1.6 4 -->
-| Gesto | Cosa fai |
-|---|---|
-| **Combattere** | d20 **+21**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
-| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
-
-<!-- colonne: 1.6 4 -->
-| Potere | Nella battaglia |
-|---|---|
-| ***Postura Difensiva*** | il suo Combattere vale **+22** nel round di battaglia in cui la usi |
-| **Presenza Comandante** | è già dentro il gesto Comandare |
-| **Punto eroe** | sul gesto Combattere: **+8** al d20 prima di tirare, **+4** dopo, oppure ripeti il tiro. Al massimo uno per round. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -326,14 +299,16 @@ Tiro Rapido entro 9 m e *Grazia del Gatto* hanno le loro righe in tabella: entro
 | ***Frecce Ricercanti*** (5) | annullano la probabilità di mancare per l'occultamento (buio, nebbia, immagini); la copertura conta ancora |
 | *Frecce +2* (20) | non si sommano all'arco: vale il suo +3 |
 
-##### Incantesimi (livello dell'incantatore 4°)
+##### Incantesimi (livello dell'incantatore 5°)
+
+La «Carta di Dara», subito dopo la scheda, li riassume per il tavolo.
 
 <!-- colonne: 2 1 3.4 -->
 | Incantesimo | Al giorno | Cosa fa |
 |---|---|---|
-| ***Passare senza Tracce*** (1°) | 2 di 1° in tutto | per l'avvistamento. Tocchi fino a 4 creature, tu compresa: per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento |
-| ***Intralciare*** (1°) | (vedi sopra) | per l'avvistamento. Fino a 168 m, piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti |
-| ***Grazia del Gatto*** (2°) | 1 | su di te, 4 minuti (nella battaglia campale vale quattro round): **+4 Destrezza** (tabella sotto) |
+| ***Passare senza Tracce*** (1°) | 2 di 1° in tutto | per l'avvistamento. Tocchi fino a 4 creature, tu compresa: per 5 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento |
+| ***Intralciare*** (1°) | (vedi sopra) | per l'avvistamento. Fino a 180 m, piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 5 minuti |
+| ***Grazia del Gatto*** (2°) | 1 | su di te, 5 minuti (nella battaglia campale vale cinque round): **+4 Destrezza** (tabella sotto) |
 
 <!-- tabella: intera -->
 <!-- colonne: 2 1.4 1.5 1.5 -->
@@ -372,6 +347,7 @@ Tiro Rapido entro 9 m e *Grazia del Gatto* hanno le loro righe in tabella: entro
 | Tiro Rapido | vedi A distanza |
 | Tiro Multiplo | vedi A distanza |
 
+<!-- tabella: intera -->
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
@@ -427,37 +403,6 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
 Nella battaglia campale il punto si spende come dice il foglio della battaglia.
-
-<!-- nuova-pagina -->
-
-#### Battaglia campale · Dara
-
-*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Le regole sono nel libretto della battaglia.*
-
-<!-- colonne: 1.6 4 -->
-| Il tuo posto | |
-|---|---|
-| Settore | La Torre Ovest |
-| Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno; sulle torri +1 al rosso e al bianco |
-| Capacità | **Fuoco di copertura**: al posto dell'ordine, dà **+2** al bianco di un altro reparto del settore per quel round. Il reparto non tira il rosso quel round |
-| Nemici il Giorno 1 | fino a 2 reparti |
-| Balista | finché la torre non cede, a ogni round, anche se sei via e senza spendere il gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
-
-A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
-
-<!-- colonne: 1.6 4 -->
-| Gesto | Cosa fai |
-|---|---|
-| **Combattere** | d20 **+20** (**+24** contro un reparto d'orchi), con l'arco; contro hobgoblin e goblin resta +20. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Contro la Torre Est non puoi. Il +1 dei nani qui non vale |
-| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera; la balista no). Non due round di fila |
-| **Comando Balestrieri** | azione standard, entro 18 m: +4 al colpire di un'unità di tiratori per un round. Nella battaglia a reparti non dà il +4: vale come Comandare |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
-
-<!-- colonne: 1.6 4 -->
-| Potere | Nella battaglia |
-|---|---|
-| ***Grazia del Gatto*** | dura quattro round di battaglia, e lanciarla non costa il gesto: Combattere **+22** (**+26** contro un reparto d'orchi) |
-| **Punto eroe** | sul gesto Combattere: **+8** al d20 prima di tirare, **+4** dopo, oppure ripeti il tiro. Al massimo uno per round. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -540,6 +485,8 @@ Nessuna arma a distanza nella scheda.
 
 Gli incantesimi di Harbek, per livello e per giorno, sono nella sua carta dei poteri, con i numeri già calcolati. Quelli migliori sono gesti a sé nella battaglia campale.
 
+**Incantesimi e altri poteri**: sono nella «Carta di Harbek», subito dopo la scheda.
+
 #### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
@@ -554,6 +501,7 @@ Gli incantesimi di Harbek, per livello e per giorno, sono nella sua carta dei po
 |---|---|
 | **+8** | **+11** |
 
+<!-- tabella: intera -->
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
@@ -617,35 +565,6 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-
-<!-- nuova-pagina -->
-
-#### Battaglia campale · Harbek
-
-*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
-
-<!-- colonne: 1.6 4 -->
-| Il tuo posto | |
-|---|---|
-| Settore | Le Mura |
-| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
-| Capacità | **Muro di scudi**: con l'ordine Tenere hanno **+6** al bianco invece di +4 |
-| Nemici il Giorno 1 | fino a 3 reparti |
-
-A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
-
-<!-- colonne: 1.6 4 -->
-| Gesto | Cosa fai |
-|---|---|
-| **Combattere** | d20 **+13**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
-| **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
-| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
-
-<!-- colonne: 1.6 4 -->
-| Potere | Nella battaglia |
-|---|---|
-| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -736,6 +655,8 @@ La colonna Contro orchi e goblinoidi ha già il +1: non aggiungerlo di nuovo. Ne
 
 Nala conosce e lancia gli incantesimi della sua carta dei poteri, con i numeri già calcolati.
 
+**Incantesimi e canto**: sono nella «Carta di Nala», subito dopo la scheda.
+
 #### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
@@ -750,6 +671,7 @@ Nala conosce e lancia gli incantesimi della sua carta dei poteri, con i numeri g
 |---|---|
 | **+9** | **+11** |
 
+<!-- tabella: intera -->
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
@@ -808,37 +730,6 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-
-<!-- nuova-pagina -->
-
-#### Battaglia campale · Nala
-
-*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
-
-<!-- colonne: 1.6 4 -->
-| Il tuo posto | |
-|---|---|
-| Settore | La Torre Est |
-| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
-| Capacità | **Muro di scudi**: con l'ordine Tenere hanno **+6** al bianco invece di +4 |
-| Nemici il Giorno 1 | fino a 2 reparti |
-| Balista | finché la torre non cede, a ogni round, anche se sei via e senza spendere il gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
-
-A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
-
-<!-- colonne: 1.6 4 -->
-| Gesto | Cosa fai |
-|---|---|
-| **Combattere** | d20 **+14**, con lo stocco. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
-| **Canto** (gesto Incantesimo) | +1 ai dadi dei tuoi reparti fino a sera (vedi carta). Un reparto ne ha uno solo: il secondo aiuto non si somma, nemmeno da un altro eroe dello stesso settore (§5) |
-| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
-
-<!-- colonne: 1.6 4 -->
-| Potere | Nella battaglia |
-|---|---|
-| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
-| ***L'inganno*** | nell'avanguardia, un gesto: vedi carta |
 
 <!-- nuova-pagina -->
 
@@ -914,6 +805,8 @@ Nessuna arma a distanza nella scheda: i tuoi attacchi sono gli incantesimi, nell
 
 Gli incantesimi d'attacco (dardi, palle di fuoco, raggi, catene di fulmini) sono nella carta, con i danni già calcolati, e il *Bastone del Fuoco* è nell'equipaggiamento.
 
+**Incantesimi**: sono nella «Carta di Ragnhild», subito dopo la scheda.
+
 #### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
@@ -928,6 +821,7 @@ Gli incantesimi d'attacco (dardi, palle di fuoco, raggi, catene di fulmini) sono
 |---|---|
 | **+6** | **+5** |
 
+<!-- tabella: intera -->
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
@@ -998,34 +892,6 @@ Se lo muove un giocatore, ne hai uno per tutto l’assedio e puoi spenderlo dall
 | **Ispirazione** | chiedi al DM un indizio |
 | **Speciale** | tenta una cosa quasi impossibile, a giudizio del DM |
 
-
-<!-- nuova-pagina -->
-
-#### Battaglia campale · Ragnhild
-
-*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
-
-<!-- colonne: 1.6 4 -->
-| Il tuo posto | |
-|---|---|
-| Settore | nessuno tuo: vedi Reparti |
-| Reparti | nessuno tuo. Se la tabella «Manca» (libretto, §1) ti manda in un settore, prendi i suoi reparti: le Mura se nessuno gioca Harbek; la Torre Est se nessuno gioca Nala, a meno che la prenda Yrsa; il Cancello se nessuno gioca né Borin né Yrsa. Se nessuno li muove, li tiene un capitano del re (§1) |
-| Capacità | quella dei reparti che prendi: Muro di scudi (veterani) o Spezzare la carica (Guardia del Cancello), vedi le schede di Harbek, Nala e Yrsa |
-
-A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
-
-<!-- colonne: 1.6 4 -->
-| Gesto | Cosa fai |
-|---|---|
-| **Combattere** | d20 **+5**, con il bastone. Si tira contro la DU di un reparto nemico del settore che ti assegna il libretto (vedi Reparti); colonna del rosso. Il +1 dei nani qui non vale |
-| **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
-| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
-
-<!-- colonne: 1.6 4 -->
-| Potere | Nella battaglia |
-|---|---|
-| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
 
 <!-- nuova-pagina -->
 
@@ -1106,6 +972,8 @@ Nessuna arma a distanza nella scheda.
 
 Attacco Poderoso, Sfida e le capacità del cavaliere (Stendardo, Tattico, Strategia, Aiutare gli Alleati, Carica) sono nella sua carta dei poteri, con i numeri già calcolati.
 
+**Sfida, Stendardo e gli altri poteri**: sono nella «Carta di Yrsa», subito dopo la scheda.
+
 #### Statistiche
 
 <!-- colonne: 1 1 1.3 1.3 1 1 -->
@@ -1120,6 +988,7 @@ Attacco Poderoso, Sfida e le capacità del cavaliere (Stendardo, Tattico, Strate
 |---|
 | **+12** |
 
+<!-- tabella: intera -->
 <!-- colonne: 2.2 1 2.2 1 -->
 | Abilità | Tiro | Abilità | Tiro |
 |---|---|---|---|
@@ -1127,7 +996,7 @@ Attacco Poderoso, Sfida e le capacità del cavaliere (Stendardo, Tattico, Strate
 | Intimidire | **+17** | Sopravvivenza | +1 |
 | Percezione (Ascoltare, Osservare) | **+16** | Nascondersi | −5 |
 | Cavalcare | +16 | Muoversi Silenziosamente | −5 |
-| Scalare | +1 | | |
+| Scalare | +1 | Acrobazia (Equilibrio: per la salita) | −5 |
 
 <!-- colonne: 1.6 3 1.6 -->
 | Talento | Cosa fa | Già nei numeri? |
@@ -1208,39 +1077,6 @@ Ne hai uno per tutto l’assedio e puoi spenderlo dall’alba del Giorno 1, in u
 
 <!-- nuova-pagina -->
 
-#### Battaglia campale · Yrsa
-
-*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
-
-<!-- colonne: 1.6 4 -->
-| Il tuo posto | |
-|---|---|
-| Settore | Il Cancello |
-| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (sono quelli di Borin: li guidi tu se nessuno lo gioca) |
-| Capacità | **Spezzare la carica**: una volta al giorno, al posto dell'ordine, un reparto d'orchi davanti a te perde 1d4 PFU, senza tiro. Il reparto non tira il rosso quel round |
-| Nemici il Giorno 1 | fino a 3 reparti |
-
-A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
-
-<!-- colonne: 1.6 4 -->
-| Gesto | Cosa fai |
-|---|---|
-| **Combattere** | d20 **+23**, con l'ascia. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
-| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila. Lo stendardo è già dentro questo gesto |
-| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa, con la Sfida della carta |
-
-<!-- colonne: 1.6 4 -->
-| Potere | Nella battaglia |
-|---|---|
-| ***Sfida*** | sì, nel duello del gesto Sfidare |
-| ***Tattico*** | — (dura meno di un round di battaglia) |
-| ***Strategia*** | — (dura meno di un round di battaglia) |
-| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
-
----
-
-<!-- nuova-pagina -->
-
 ---
 
 ## HANDOUT 1-4b bis — Le carte dei poteri
@@ -1272,6 +1108,8 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 | **Postura Difensiva** | 2 volte al giorno (dal 3° livello di Campione Nanico), azione gratuita nel tuo turno; dura 10 round di combattimento (3 + il modificatore di Costituzione, +7 con Cos 24 in postura) | **+2 For, +4 Cos** (+2 pf per livello, **+26 pf** mentre dura), **+2 a tutti i TS**, **+4 CA** di schivare; non ti muovi dal punto che difendi. Con la Postura: attacco **+22/+17/+12** (contro orchi **+23/+18/+13**), danni **1d8+10**, CA **30**, pf **168**, Tempra **+19**, Riflessi **+7**, Volontà **+10**. Alla fine sei senza fiato: −2 For fino a fine scontro, e i 26 pf in più si perdono | Combattere **+22** nel round di battaglia in cui la usi |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
+<!-- foglio-nuovo -->
+
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
 > I valori contro orchi contengono già il +1 e il Nemico Prescelto, quelli contro goblinoidi solo il +1 (vedi Attacchi).
@@ -1286,11 +1124,13 @@ A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al
 | **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare per l'occultamento; la copertura conta ancora | — |
 | **Capacità dell'Esploratrice dei Picchi** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | — |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round, fuori dalla battaglia a reparti | nella battaglia a reparti non dà il +4: vale come Comandare |
-| ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | — (è per l'avvistamento) |
-| ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | — |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12** (contro orchi **+27/+22/+17**, goblinoidi **+23/+18/+13**), Tiro Rapido +20/+20/+15/+10 (contro orchi +25/+25/+20/+15, goblinoidi +21/+21/+16/+11), CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+26 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 5 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | — (è per l'avvistamento) |
+| ***Intralciare*** (1°) | una volta al giorno, fino a 180 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 5 minuti | — |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 5 minuti | **+4 Destrezza**: arco **+22/+17/+12** (contro orchi **+27/+22/+17**, goblinoidi **+23/+18/+13**), Tiro Rapido +20/+20/+15/+10 (contro orchi +25/+25/+20/+15, goblinoidi +21/+21/+16/+11), CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+26 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
+
+<!-- foglio-nuovo -->
 
 ### Carta di Harbek — il chierico di 12° livello
 
@@ -1340,6 +1180,8 @@ I conti qui sotto stanno in questi slot e non oltre.
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+11 (livello di chierico 9, Car +2) | — |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | — |
 
+<!-- foglio-nuovo -->
+
 ### Carta di Nala — il canto e la lama
 
 Nala conosce gli incantesimi sotto: **3 di 3°, 4 di 2°, 4 di 1°**, fra quelli che conosce. Al giorno ne lancia **2 di 3°, 4 di 2°, 4 di 1°**, scegliendo al momento. CD **14 + livello** dell'incantesimo.
@@ -1367,6 +1209,8 @@ Nala conosce gli incantesimi sotto: **3 di 3°, 4 di 2°, 4 di 1°**, fra quelli
 | **Controcanto** | un uso di musica | tu e gli alleati entro 9 m, contro un effetto sonoro o che dipende dal linguaggio, potete usare la tua prova di Intrattenere (d20 + 16) al posto del TS, se è più alta | — |
 | **Ispirare Competenza** | un uso di musica | un alleato entro 9 m che ti vede e ti sente ha **+2** a un'abilità a scelta finché canti, al massimo 2 minuti; non su di te | — |
 | **L'inganno** (libretto della battaglia) | nell'avanguardia, un gesto | *immagine silenziosa* o *affascinare* sul reparto nemico davanti alla tua squadra: se fallisce il TS, per quel round non tira il bianco | sì, solo nell'avanguardia |
+
+<!-- foglio-nuovo -->
 
 ### Carta di Ragnhild — la maga invocatrice di 13° livello
 
@@ -1425,6 +1269,8 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | **Perla del Potere** | una volta al giorno | ti ridà un incantesimo di 3° già lanciato | — |
 | **Pergamene** (2) e **pozioni** (3) | — | 2 *palle di fuoco ritardate*: **13d6** di fuoco, TS Riflessi CD 20 (la CD della pergamena, non la tua); 3 *cure ferite moderate*, **2d8+3** | — |
 
+<!-- foglio-nuovo -->
+
 ### Carta di Yrsa — lo stendardo e l'ascia
 
 <!-- colonne: 1.4 1.2 3.0 1.6 -->
@@ -1437,6 +1283,200 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m, te compresa, dai, a scelta, **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | — (dura meno di un round di battaglia) |
 | **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | — |
 | **Carica del Cavaliere, Carica Possente** | solo in sella | sulle mura non si usano | — |
+
+<!-- foglio-nuovo -->
+
+---
+
+## HANDOUT 1-4b ter — La battaglia campale, un foglio a eroe
+
+### Battaglia campale · Borin
+
+
+*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | Il Cancello |
+| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno. Se nessuno ti gioca li guida Yrsa, e tu combatti sulla mappa senza reparti |
+| Capacità | **Spezzare la carica**: una volta al giorno, al posto dell'ordine, un reparto d'orchi davanti a te perde 1d4 PFU, senza tiro. Il reparto non tira il rosso quel round |
+| Nemici il Giorno 1 | fino a 3 reparti |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+21**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| ***Postura Difensiva*** | il suo Combattere vale **+22** nel round di battaglia in cui la usi |
+| **Presenza Comandante** | è già dentro il gesto Comandare |
+| **Punto eroe** | sul gesto Combattere: **+8** al d20 prima di tirare, **+4** dopo, oppure ripeti il tiro. Al massimo uno per round. Gli eroi mossi dal DM non spendono il punto. |
+
+<!-- foglio-nuovo -->
+
+### Battaglia campale · Dara
+
+
+*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Le regole sono nel libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | La Torre Ovest |
+| Reparti | due di balestrieri: AU 9, DU 18, PFU 9 l'uno; sulle torri +1 al rosso e al bianco |
+| Capacità | **Fuoco di copertura**: al posto dell'ordine, dà **+2** al bianco di un altro reparto del settore per quel round. Il reparto non tira il rosso quel round |
+| Nemici il Giorno 1 | fino a 2 reparti |
+| Balista | finché la torre non cede, a ogni round, anche se sei via e senza spendere il gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+20** (**+24** contro un reparto d'orchi), con l'arco; contro hobgoblin e goblin resta +20. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Contro la Torre Est non puoi. Il +1 dei nani qui non vale |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera; la balista no). Non due round di fila |
+| **Comando Balestrieri** | azione standard, entro 18 m: +4 al colpire di un'unità di tiratori per un round. Nella battaglia a reparti non dà il +4: vale come Comandare |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| ***Grazia del Gatto*** | dura cinque round di battaglia, e lanciarla non costa il gesto: Combattere **+22** (**+26** contro un reparto d'orchi) |
+| **Punto eroe** | sul gesto Combattere: **+8** al d20 prima di tirare, **+4** dopo, oppure ripeti il tiro. Al massimo uno per round. Gli eroi mossi dal DM non spendono il punto. |
+
+<!-- foglio-nuovo -->
+
+### Battaglia campale · Harbek
+
+
+*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | Le Mura |
+| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
+| Capacità | **Muro di scudi**: con l'ordine Tenere hanno **+6** al bianco invece di +4 |
+| Nemici il Giorno 1 | fino a 3 reparti |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+13**, con il martello. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
+
+<!-- foglio-nuovo -->
+
+### Battaglia campale · Nala
+
+
+*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | La Torre Est |
+| Reparti | due di veterani: AU 10, DU 21, PFU 11 l'uno |
+| Capacità | **Muro di scudi**: con l'ordine Tenere hanno **+6** al bianco invece di +4 |
+| Nemici il Giorno 1 | fino a 2 reparti |
+| Balista | finché la torre non cede, a ogni round, anche se sei via e senza spendere il gesto: d20 + 10 contro la DU di un reparto del settore (colonna del rosso) |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+14**, con lo stocco. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Canto** (gesto Incantesimo) | +1 ai dadi dei tuoi reparti fino a sera (vedi carta). Un reparto ne ha uno solo: il secondo aiuto non si somma, nemmeno da un altro eroe dello stesso settore (§5) |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
+| ***L'inganno*** | nell'avanguardia, un gesto: vedi carta |
+
+<!-- foglio-nuovo -->
+
+### Battaglia campale · Ragnhild
+
+
+*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | nessuno tuo: vedi Reparti |
+| Reparti | nessuno tuo. Se la tabella «Manca» (libretto, §1) ti manda in un settore, prendi i suoi reparti: le Mura se nessuno gioca Harbek; la Torre Est se nessuno gioca Nala, a meno che la prenda Yrsa; il Cancello se nessuno gioca né Borin né Yrsa. Se nessuno li muove, li tiene un capitano del re (§1) |
+| Capacità | quella dei reparti che prendi: Muro di scudi (veterani) o Spezzare la carica (Guardia del Cancello), vedi le schede di Harbek, Nala e Yrsa |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+5**, con il bastone. Si tira contro la DU di un reparto nemico del settore che ti assegna il libretto (vedi Reparti); colonna del rosso. Il +1 dei nani qui non vale |
+| **Incantesimo** | i tuoi incantesimi migliori sono gesti a sé (vedi carta) |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro; oppure per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
+
+<!-- foglio-nuovo -->
+
+### Battaglia campale · Yrsa
+
+
+*Questo foglio si stacca. AU è l'attacco del reparto, DU la sua difesa, PFU i suoi punti ferita: ogni PFU è un soldato, e a zero il reparto è distrutto. Il rosso è il d20 che attacca, il bianco quello che difende: il reparto tira d20 + AU contro la DU del nemico (rosso), poi d20 + la sua DU contro 22 + l'AU del nemico (bianco). La colonna del rosso è nella tabella unica del libretto (§3). Un round di battaglia vale dieci round di combattimento. Numeri per l'assedio: la battaglia di prova del mulino e del granaio ha il suo fascicolo, e lì non si usano. Gesti, reparti e sigle: libretto della battaglia.*
+
+<!-- colonne: 1.6 4 -->
+| Il tuo posto | |
+|---|---|
+| Settore | Il Cancello |
+| Reparti | due di Guardia del Cancello: AU 11, DU 22, PFU 12 l'uno (sono quelli di Borin: li guidi tu se nessuno lo gioca) |
+| Capacità | **Spezzare la carica**: una volta al giorno, al posto dell'ordine, un reparto d'orchi davanti a te perde 1d4 PFU, senza tiro. Il reparto non tira il rosso quel round |
+| Nemici il Giorno 1 | fino a 3 reparti |
+
+A ogni round fai **un** gesto. Se rispondi a un'urgenza, fai quella e rinunci al gesto.
+
+<!-- colonne: 1.6 4 -->
+| Gesto | Cosa fai |
+|---|---|
+| **Combattere** | d20 **+23**, con l'ascia. Si tira contro la DU di un reparto del tuo settore, del Cancello o delle Mura; colonna del rosso. Il +1 dei nani qui non vale |
+| **Comandare** | non colpisci: i tuoi reparti hanno +2 a tutti i dadi per quel round (anche un terzo reparto della tua schiera). Non due round di fila. Lo stendardo è già dentro questo gesto |
+| **Sfidare** | solo se c'è un comandante nemico nel tuo settore o il DM lo annuncia: duello sulla mappa, con la Sfida della carta |
+
+<!-- colonne: 1.6 4 -->
+| Potere | Nella battaglia |
+|---|---|
+| ***Sfida*** | sì, nel duello del gesto Sfidare |
+| ***Tattico*** | — (dura meno di un round di battaglia) |
+| ***Strategia*** | — (dura meno di un round di battaglia) |
+| **Punto eroe** | sul d20 del gesto Combattere: **+8** prima di tirare, **+4** dopo, oppure ripeti il tiro. Spenderlo non costa un'azione, e in un round se ne spende al massimo uno. Gli eroi mossi dal DM non spendono il punto. |
+
+---
+
+<!-- foglio-nuovo -->
 
 ## HANDOUT 5 — La Runa di Pietra dei Custodi Eterni
 

@@ -163,6 +163,11 @@ class TestDirettiveDiPagina(unittest.TestCase):
         typ = md_to_typ("Una riga.\n<!-- nuova-pagina -->\nUn'altra.")
         self.assertIn("#pagebreak(weak: true)", typ.split("\n"))
 
+    def test_foglio_nuovo_apre_su_pagina_dispari(self):
+        # stampando fronte e retro, il blocco dopo non condivide il foglio
+        typ = md_to_typ("Una riga.\n<!-- foglio-nuovo -->\nUn'altra.")
+        self.assertIn('#pagebreak(weak: true, to: "odd")', typ.split("\n"))
+
 
 class TestMappeCheNonEntranoInColonna(unittest.TestCase):
     """Una mappa o sta in colonna o va su una pagina A4 (richiesta DM 2026-09-25).
