@@ -36,8 +36,16 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Intimidire | 23 |
 | SCENA 4 | descrive le tonache, tira Conoscenze (religione) | 23 |
 | SCENA 4 | al posto della Destrezza tira Equilibrio | 10 |
+| SCENA 4 | foglio 3 lì tira di nuovo | 12 |
+| SCENA 4 | Riflessi | 15 |
+| SCENA 4 | Riflessi, alternativa | 20 |
+| SCENA 4 | Riflessi, alternativa, alternativa | 5 |
+| SCENA 4 | Scalare | 15 |
+| SCENA 4 | che ci sono sopra tirano Riflessi | 15 |
+| SCENA 4 | da 50 o più, Tempra | 15 |
 | SCENA 4 | Equilibrio | 10 |
-| SCENA 4 | correre giù per scale ripide | 10 |
+| SCENA 4 | correre in discesa | 10 |
+| SCENA 4 | parte con un forte rumore | 15 |
 | SCENA 5 | Diplomazia | 18 |
 | SCENA 5 | con Diplomazia | 18 |
 | SCENA 6 | prova | 10 |

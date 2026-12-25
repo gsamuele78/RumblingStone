@@ -797,21 +797,29 @@ turno, succedono due cose insieme.
 | Chi | Cosa fa | Come lo si ferma |
 |---|---|---|
 | **il sergente** | suona il corno: è l'allarme. Poi, se è sotto la soglia di pf, fugge verso il campo a 18 m per round | ucciderlo prima del suo turno; *silenzio* |
-| **due scout** | corrono ai tornanti, a chiamare la pattuglia: al 1° round sono all'imbocco, poi scendono di 6 m per round. Al **3° round** gridano, la pattuglia li sente e il capo con la piuma suona il suo corno | ucciderli (CA 19, 23 pf) o bloccare l'imbocco: ci sono tre round |
+| **due scout** | corrono ai tornanti, a chiamare la pattuglia: al 1° round sono all'imbocco, in cima al foglio 4, e poi scendono di 12 m per round. Al **2° round** gridano, la pattuglia li sente e il capo con la piuma suona il suo corno. Se la pattuglia è già in cima, basta il 1° round (qui sotto) | ucciderli (CA 19, 23 pf) o bloccare l'imbocco: ci sono due round, uno solo se la pattuglia è in cima |
 
 - **Il *silenzio*** di Nala o di Harbek ferma il corno in due modi. Su un punto
   vicino al fuoco non c'è TS, ma il sergente esce dal raggio di 6 m con un
   movimento e suona nello stesso turno: serve qualcuno che gli sbarri la
   strada. Addosso a lui lo segue ovunque, ma tira Volontà: +6 (+8) contro CD 16 se lo lancia Nala, 18 se lo lancia Harbek.
+- **Dov'è la pattuglia.** Di norma è a **90 m** dagli scout, a metà del
+  foglio 3. Ma gira su e giù per la cengia, e può essere già **in cima, sul
+  foglio 4**. Il DM guarda dove l'ha lasciata nella Fase 1; se non lo sa tira
+  1d4, e con 4 è in cima. Allora i due non scendono: gridano dall'imbocco al 1°
+  round, il capo suona nello stesso round, e i worg arrivano prima (le due
+  ondate, qui sotto). Lo scontro da solo, senza chi la chiama, non la muove
+  (scelta del modulo, ⚠️ non SRD).
 - **Se la pattuglia è morta**, i due non trovano nessuno e il secondo corno non
   suona. Chi dei due resta vivo torna al campo a piedi: «visti ma via».
 - **Se nessun corno suona**, al torrione non arriva nessuno in tempo: a piedi il
   campo è a 17 round.
 
 <!-- apparato -->
-Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); SRD, *Difficult Terrain*: metà velocità, niente corsa né carica, quindi 6 m a round sulla ghiaia col doppio movimento. Dal fuoco (W26) alla riga 37 sono 16,5 m, un round.
-`[INFERRED — La pattuglia sente i due al terzo round?; base: SRD, Listen: un grido contato come una battaglia, CD −10 +1 ogni 3 m; a 90 m (card «pattuglia e scout») è 20, a 78 m, dopo due round di discesa, è 16, e il worg con +7 lo sente prendendo 10]`
-`[INFERRED — Lo scontro al torrione, senza corno e senza i due, non chiama la pattuglia?; base: scelta del DM del 25/12, che lega la pattuglia all'allarme; per l'SRD a 90 m il worg lo sentirebbe con 13 o più]`
+Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); il sentiero sale di 15 m a foglio, pendenza 40%: SRD, *Steep Slope*, in salita ogni quadretto ne costa due, in discesa niente; quindi in discesa 12 m a round col doppio movimento, in salita 6. La ghiaia non toglie velocità (SRD, *Scree*). Dal fuoco (W26) alla riga 37 sono 16,5 m, un round.
+`[INFERRED — La pattuglia sente i due al secondo round?; base: SRD, Listen: un grido contato come una battaglia, CD −10 +1 ogni 3 m; a 90 m (card «pattuglia e scout») è 20, a 78 m, dopo un round di discesa, è 16, e il worg con +7 lo sente prendendo 10; dal foglio 4, a 55 m o meno, è 8 o 9]`
+`[INFERRED — La pattuglia può stare sul foglio 4 nonostante i 90 m fissi della card, una volta su quattro?; base: gira su tutti e quattro i fogli (regole del terreno, 25/12); il d4 conta un foglio per faccia]`
+`[INFERRED — Lo scontro al torrione, senza corno e senza i due, non chiama la pattuglia, nemmeno se è in cima?; base: scelta del DM del 25/12, che lega la pattuglia all'allarme; per l'SRD a 90 m il worg lo sentirebbe con 13 o più, dal foglio 4 di sicuro]`
 <!-- /apparato -->
 
 **Le due ondate** `[CANONE — DM 2026-12-25]`. Nel round in cui suona il primo
@@ -820,14 +828,14 @@ di uno a ogni round, dicendo il numero ad alta voce.
 
 | Dal corno | Chi arriva | Cosa fa |
 |---|---|---|
-| **round 6** | la **pattuglia**, se è viva (tre goblin sui worg, EL 9) | sale i tornanti e tappa l'imbocco: due worg affiancati, il capo dietro, i goblin che tirano. Vuole tenere lì gli eroi fino agli orchi. Caduti due goblin, l'ultimo fugge |
+| **round 6**; se è in cima, **un round ogni 15 m** (da 1 a 4) | la **pattuglia**, se è viva (tre goblin sui worg, EL 9) | sale la cengia e tappa l'imbocco: due worg affiancati, il capo dietro, i goblin che tirano. Vuole tenere lì gli eroi fino agli orchi. Caduti due goblin, l'ultimo fugge |
 | **round 10** | **cinquanta orchi**, dal lato est, quello del campo (EL 14) | corrono all'imbocco: dal round 11 attaccano. Si scappa: «Dopo l'allarme» |
 
 Se gli eroi hanno ucciso la pattuglia salendo, il round 6 è vuoto e i tornanti
 sono liberi: è lì che quella fatica li ripaga.
 
 <!-- apparato -->
-`[INFERRED — La pattuglia arriva al round 6?; base: 90 m fra pattuglia e scout (card del 2026-11-25); worg 15 m (A.2), 60 m di corsa solo in piano; in salita sulla ghiaia 15 m a round col doppio movimento (SRD, Difficult Terrain)]`
+`[INFERRED — La pattuglia arriva al round 6?; base: 90 m fra pattuglia e scout (card del 2026-11-25); worg 15 m (A.2), 60 m di corsa solo in piano; in salita 15 m a round col doppio movimento (SRD, Steep Slope); il foglio 4 è lungo 55 m, cioè quattro round al massimo]`
 `[INFERRED — Gli orchi partono dal bordo del campo, non dal centro?; base: orco in cotta di maglia (Bestiario, orco-regular-warrior4-cr3), 6 m, 24 m di corsa: in dieci round fa 240 m, e il campo è a 400 m dal torrione. Il decimo round è del DM]`
 EL 14: cinquanta GS 3 fanno 14,3 col conto di A.2.
 <!-- /apparato -->
@@ -984,8 +992,10 @@ sentiero. Se il corno non suona e al campo arriva un goblin, uno scout o il serg
 contano da quando arriva. Gli orchi compaiono sul crinale dal lato est e
 corrono all'imbocco dei tornanti. Non si combattono: si scende.
 
-**Quando si parte.** Chi è sui tornanti alla fine del round 10 ha un round di
-vantaggio, e gli orchi vanno al suo stesso passo: è salvo senza tirare.
+**Quando si parte.** L'imbocco è la cima del foglio 4. Da lì alla base ci sono
+220 m di cengia larga 3 m, quattro fogli: al passo di 12 m per round, 19 round.
+Chi è sulla cengia alla fine del round 10 ha un round di vantaggio, e gli orchi
+vanno al suo stesso passo: è salvo senza tirare.
 
 | Da dove | Ci mette | Parte al più tardi al round |
 |---|---|---|
@@ -999,32 +1009,58 @@ a Yrsa 5. Lì vincere è quasi impossibile; sganciarsi si può, in tre passi:
 
 1. **Arrivare all'imbocco.** Con la *ritirata* (SRD, 12 m, round intero) il
    primo quadretto non provoca. Dall'imbocco in giù gli orchi stanno in fila:
-   gliene arrivano addosso **due** per volta, e non corrono né caricano.
+   gliene arrivano addosso **due** per volta, e non corrono né caricano: con
+   Equilibrio −4 finirebbero di sotto.
 2. **Una prova per tutta la discesa.** Ognuno tira **Destrezza contrapposta**
    agli orchi (+1), a pari vince l'eroe `[SRD: Evasion and Pursuit]`. Borin,
-   Harbek e Yrsa hanno +1, Ragnhild +2, Dara e Nala +4. Dara e Yrsa, se non
-   aspettano nessuno, non tirano: sulla ghiaia fanno 12 m e 9 m, gli orchi 6. Chi
-   vince è via. Chi perde è preso: due orchi lo attaccano (+9, 2d4+6), e al
+   Harbek e Yrsa hanno +1, Ragnhild +2, Dara e Nala +4. Yrsa, se non aspetta
+   nessuno, non tira: fa 18 m per round, gli orchi 12. Chi vince è via. Chi perde è preso: due orchi lo attaccano (+9, 2d4+6), e al
    round dopo combatte o ritira la prova.
 3. **Chi resta indietro lo decide il tavolo.** Un eroe che si ferma sulla cengia
    tiene gli orchi, e finché sta in piedi chi è più in basso passa senza tirare.
 
 **Scendere di corsa.** Chi vuole, al posto della Destrezza tira **Equilibrio CD
-10** (Borin, Harbek e Yrsa −5, Ragnhild +2, Nala +6). Se riesce è via. Se
-fallisce di poco è preso. Se fallisce **di 5 o più** cade dal lato del dirupo:
-**3d6**, atterra prono sul tornante di sotto, e la prova la rifà da lì. Il
-dirupo vale per tutti: con una spinta (SRD, *Bull Rush*) ci finisce anche un
-orco, e i nani hanno +4 a resistere.
+10** (Borin, Harbek e Yrsa −5, Ragnhild +2, Dara +4, Nala +6). Se riesce è via. Se
+fallisce di poco inciampa, ed è preso. Se fallisce **di 5 o più** scivola oltre il
+ciglio. Chi passa di corsa anche il ponte del foglio 3 lì tira di nuovo, CD 12;
+al passo, niente.
+
+**Oltre il ciglio** `[CANONE — DM 2026-12-25]`. Vale per chi scivola, per chi è spinto e
+per chi è colpito dai massi, orchi compresi.
+
+| Cosa | Prova |
+|---|---|
+| **afferrarsi al bordo** | Riflessi **CD 15**; **CD 20** se spinto o colpito; **CD 5** se un compagno sul ciglio lo tiene (Forza CD 10). Borin e Harbek +5, Yrsa +8, Ragnhild +9, Dara +11, Nala +14; un orco +2 |
+| **risalire**, da appeso | Scalare **CD 15**, una prova a round; se fallisce di 5 o più, precipita. Borin e Ragnhild −1, Harbek −3, Yrsa +1, Nala +2, Dara +18 |
+| **mancata la presa** | precipita: **1d6 ogni 3 m** di quota del ciglio, al massimo 20d6 |
+
+<!-- quota-caduta: la sola tabella delle quote; se la card del DM sul fondo cambia, si cambia qui -->
+| Dove cede il piede | Quota del ciglio | Danni |
+|---|---|---|
+| foglio 4 | da +60 a +45 m | da 20d6 a 15d6 |
+| foglio 3 (sotto il ponte: 12d6) | da +45 a +30 m | da 15d6 a 10d6 |
+| foglio 2 | da +30 a +15 m | da 10d6 a 5d6 |
+| foglio 1 | da +15 m a terra | 5d6 o meno |
+
+Chi sopravvive alla caduta è alla base, fuori dall'inseguimento.
+
+Chi si butta di corsa dall'imbocco tira sul foglio 4: è il punto più alto. Con una
+spinta (SRD, *Bull Rush*) si può mandare di sotto chi sta sul quadretto esterno;
+i nani hanno +4 a resistere.
 
 **Le strade che i giocatori possono trovare.** Il DM non le suggerisce; se
 qualcuno ci pensa, funzionano.
 
-- *Velocità* di Nala: 12 m a round anche sulla ghiaia, per otto round.
+- *Velocità* di Nala: 24 m a round senza correre, per otto round.
   Nessuno è preso.
 - *Muro di pietra* di Harbek o di Ragnhild, fra la parete e il vuoto: chiude la
   cengia dietro all'ultimo, e l'inseguimento finisce lì.
 - *Porta dimensionale* o *teletrasporto* di Ragnhild: lei e gli altri tre, se si
   toccano, sono via in un'azione.
+- **La frana del foglio 2**: chi è già sotto il tratto dei massi può farla partire
+  con un forte rumore. Gli orchi che ci sono sopra tirano Riflessi CD 15 o
+  prendono 3d6 e vanno oltre il ciglio, e dopo il tratto costa il doppio:
+  chi è più in basso è via.
 - La cima del torrione non salva: ci si sta in due, e gli orchi ci salgono.
 
 **Dove si fermano.** Gli orchi inseguono fino in fondo ai tornanti; lì il corno
@@ -1036,13 +1072,15 @@ lui, e la ricognizione è «allarme, e niente vista».
 che sono sei.
 
 <!-- apparato -->
-Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. Dara ignora il terreno difficile in montagna (Andatura Montana, `ARC08-01`), Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
-Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala Des +4, più 2 di sinergia da Acrobazia (5 gradi).
+Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round su 18 m, e Dara a +13 non può fallire. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
+Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−6 Borin e Harbek; Yrsa −6, Scena 4 Fase 1); Nala Des +4, più 2 di sinergia da Acrobazia (5 gradi); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
+Terreno e presa: regole dei quattro fogli, approvate dal DM il 25/12 (sentiero 54 + 60 + 51 + 55 m, 15 m di salita a foglio). Riflessi dalle schede di `ARC08-01`. Scalare: Borin e Dara da A.6; gli altri For meno la penalità d'armatura (Harbek +3 −6, Yrsa +7 −6, Nala +2, Ragnhild −1). La presa al bordo è una regola di casa, ⚠️ non SRD: per l'SRD (*Climb*) riafferrarsi cadendo è CD della parete +20.
+Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo nelle regole della casa): una caduta non è un attacco, e qui non si applica.
 Orco: Des 13, For 18; velocità 6 m (SRD: umanoide medio da 9 m, 6 m in armatura media).
-`[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo sulla ghiaia, 6 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio]`
-`[INFERRED — Equilibrio CD 10 per scendere di corsa, e caduta a −5?; base: SRD, Stairs: correre giù per scale ripide, CD 10, e fallire di 5 fa cadere]`
-`[INFERRED — La caduta è di 10 m e finisce sul tornante di sotto?; base: 1d6 ogni 3 m (SRD); l'altezza la decide la mappa dei tornanti, in lavorazione]`
-`[INFERRED — La cengia è larga due quadretti, e quindi ci stanno due orchi?; base: il box del sentiero, «larga quanto due nani»; il DM il 25/12 ha detto al massimo 3-4,5 m: se la mappa la fa di 4,5, gli orchi sono tre]`
+`[INFERRED — Chi parte con un round di vantaggio è salvo senza tirare, e la prova vale per tutta la discesa?; base: stesso passo in discesa, 12 m a round; l'SRD (Movement, «Evasion and Pursuit») risolve l'inseguimento a pari velocità con una prova sola di Destrezza contrapposta, e non parla di vantaggio]`
+`[INFERRED — Equilibrio CD 10 per scendere di corsa, senza aggiungere la ghiaia, una prova sola, e oltre il ciglio fallendo di 5?; base: SRD, Steep Slope: correre in discesa CD 10 sul primo quadretto, inciampo se si fallisce, prono se di 5 o più; Scree su pendenza ripida aggiungerebbe 5; oltre il ciglio invece che prono è la regola del DM]`
+`[INFERRED — La caduta arriva fino alla base, e chi sopravvive è fuori dall'inseguimento?; base: regole dei quattro fogli, «vuoto a est fino alla base»; il fondo aspetta una card del DM]`
+`[INFERRED — La frana del foglio 2 ferma l'inseguimento per chi è già passato?; base: regole dei quattro fogli: parte con un forte rumore, CD 15, 3d6, e il tratto dopo costa il doppio]`
 `[INFERRED — Gli orchi smettono di inseguire in fondo ai tornanti, richiamati dal campo?; base: il campo è a qualche miglio dalle mura (MAPPA L1), quindi il tiro delle mura non arriva fin lì]`
 <!-- /apparato -->
 

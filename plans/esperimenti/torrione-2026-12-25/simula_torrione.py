@@ -37,6 +37,7 @@ Assunzioni INFERRED da dichiarare al DM:
   Silenzio riuscito se il sergente fallisce (il TS del master).
 """
 import argparse
+import math
 import random
 
 SEME = 20261225
@@ -48,7 +49,10 @@ LOST_SCOUT = 4          # scout morti per la soglia
 ORC_PIANO, ORC_GHIAIA = 24.0, 6.0
 ORC_ATK, ORC_MOD = 9, 6  # +9 con falcione, 2d4+6
 ORC_DEX = 1             # Destrezza contrapposta degli orchi
-SENT = 150.0            # lunghezza del sentiero, m
+CENGIA_M = 220.0        # lunghezza della cengia, m (4 fogli: 54+60+51+55; REGOLE-4-FOGLI, DM 25/12)
+QUOTA_CIMA_M = 60.0     # quota del ciglio in cima; il fondo e' 0 (tutto il dislivello della cengia)
+SENT = CENGIA_M
+RIFL_CD, SCAL_CD = 15, 15   # TS Riflessi per non cadere (20 se spinto), Scalare per risalire
 CIRCONDATI = {"Nala": 50, "Dara": 50, "Borin": 20, "Harbek": 20, "Yrsa": 5}
 
 
@@ -80,8 +84,9 @@ def equilibrio(rng, eq):
     return "ok"
 
 
-def _p(nome, pf, ca, ini, spd, equil, atks, pg=False, **extra):
+def _p(nome, pf, ca, ini, spd, equil, atks, pg=False, riflessi=0, scalare=0, **extra):
     d = dict(nome=nome, pf=pf, ca=ca, ini=ini, spd=spd, equil=equil, atks=atks, pg=pg,
+             riflessi=riflessi, scalare=scalare, appeso=False,
              vivo=True, fuori=False, morto=False, fuggito=False, dorme=False,
              svegliato=False, sergente=False, corre=False, attivo=False, silenziato=False,
              dex=0, ghiaia=spd, mult=4, parte=None, circ=0)
@@ -93,13 +98,13 @@ def gruppo_base():
     """Nala, Harbek, Dara, Yrsa: i quattro giocatori (ipotesi di lavoro, da confermare)."""
     return [
         _p("Nala", 90, 20, 4, 6, 6, [(14, (1, 6), 3, 15, 2), (9, (1, 6), 3, 15, 2)],
-           pg=True, dex=4, ghiaia=6, mult=4, parte=10, silenzio=True),
+           pg=True, dex=4, ghiaia=6, mult=4, parte=10, silenzio=True, riflessi=14, scalare=2),
         _p("Harbek", 114, 22, 1, 6, -5, [(13, (1, 8), 5, 20, 2), (8, (1, 8), 5, 20, 2)],
-           pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20),
+           pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20, riflessi=5, scalare=-3),
         _p("Dara", 102, 20, 4, 6, 4, [(20, (1, 8), 6, 20, 3), (15, (1, 8), 6, 20, 3), (10, (1, 8), 6, 20, 3)],
-           pg=True, dex=4, ghiaia=12, mult=4, parte=6, circ=50),
+           pg=True, dex=4, ghiaia=12, mult=4, parte=6, circ=50, riflessi=11, scalare=18),
         _p("Yrsa", 114, 32, 1, 9, -5, [(19, (1, 10), 18, 20, 3), (14, (1, 10), 18, 20, 3), (9, (1, 10), 18, 20, 3)],
-           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5),
+           pg=True, dex=1, ghiaia=9, mult=3, parte=9, circ=5, riflessi=5, scalare=-1),
     ]
 
 
@@ -107,7 +112,7 @@ def gruppo_con_borin():
     """Come sopra, ma Borin al posto di Harbek (la versione con il nano di DM)."""
     g = gruppo_base()
     g[1] = _p("Borin", 142, 26, 0, 6, -5, [(21, (1, 8), 9, 20, 3), (16, (1, 8), 9, 20, 3), (11, (1, 8), 9, 20, 3)],
-              pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20)
+              pg=True, dex=1, ghiaia=6, mult=3, parte=8, circ=20, riflessi=5, scalare=-1)
     return g
 
 
@@ -134,6 +139,24 @@ def pattuglia():
 
 def _ghiaia(x):
     return int(x // 10) % 2 == 1
+
+
+def _precipita(rng, p, x):
+    """Cade fino alla base: 1d6 ogni 3 m di quota del ciglio, max 20d6 (SRD Falling, 10 piedi)."""
+    h = QUOTA_CIMA_M * (1 - min(x, CENGIA_M) / CENGIA_M)
+    p["pf"] -= dadi(rng, min(20, math.ceil(h / 3)), 6)
+    p["fuori"] = True
+    if p["pf"] <= -10:
+        p["vivo"], p["morto"] = False, True
+
+
+def _scivola(rng, p, x, n, cadute):
+    """Equilibrio fallito di 5+: TS Riflessi per afferrarsi al ciglio; se fallisce, cade alla base."""
+    cadute.add(n)
+    if rng.randint(1, 20) + p["riflessi"] >= RIFL_CD:
+        p["appeso"] = True
+    else:
+        _precipita(rng, p, x)
 
 
 def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=ORC_PIANO, max_r=120, variante="A"):
@@ -314,20 +337,21 @@ def partita(rng, strategia, party, patrol_viva=True, silenzio=True, orc_corsa=OR
             if n in escaped or n in held or not p["vivo"] or p["fuori"]:
                 continue
             x = fuga[n]
+            if p["appeso"]:
+                tiro = rng.randint(1, 20) + p["scalare"]
+                if tiro >= SCAL_CD:
+                    p["appeso"] = False          # risale sul sentiero, nessun passo questo round
+                elif tiro <= SCAL_CD - 6:        # fallisce di 5 o piu'
+                    _precipita(rng, p, x)
+                continue
             if _ghiaia(x):
                 v = p["ghiaia"]
                 if strategia == "male":
-                    esito_eq = equilibrio(rng, p["equil"])
-                    if esito_eq == "caduta":
-                        cadute.add(n)
-                        p["pf"] -= dadi(rng, 3, 6)
-                        if p["pf"] <= -10:
-                            p["vivo"], p["morto"] = False, True
-                        elif p["pf"] <= 0:
-                            p["fuori"] = True
-                        fuga[n] = x + 10
+                    e = equilibrio(rng, p["equil"])
+                    if e == "caduta":
+                        _scivola(rng, p, x, n, cadute)
                         continue
-                    if esito_eq == "inciampo":
+                    if e == "inciampo":
                         v = 0
             else:
                 v = p["spd"] * p["mult"]
@@ -397,3 +421,86 @@ if __name__ == "__main__":
     for nome, strat, pat, c in tabella(n=a.n, orc_corsa=a.orc_corsa, variante=a.variante):
         tot = sum(c.values())
         print(f"{nome} | {strat} | pattuglia {pat} | " + "; ".join(f"{k} {100*v/tot:.1f}%" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
+
+
+def discesa_sola(rng, p, corsa, n=20000):
+    """Un eroe solo sulla cengia, da solo contro gli orchi (horn al round 0, orchi al ORC_ARRIVA).
+    corsa=True: scende di corsa e tira Equilibrio sui tratti di ghiaia (il «male»).
+    corsa=False: cammina, nessuna prova di Equilibrio (il «bene»). La contesa con gli orchi
+    e' una Destrezza contrapposta, una volta, poi ogni round se e' presa (come partita)."""
+    conta = {"via": 0, "precipita": 0, "morte_caduta": 0, "morte_orchi": 0, "preso_vivo": 0}
+    for _ in range(n):
+        q = dict(p, pf=p["pf"], vivo=True, morto=False, fuori=False, appeso=False)
+        start = q["parte"]
+        x, orc, contesa, presa, cad = 0.0, None, False, False, set()
+        esito = None
+        for t in range(1, 200):
+            if t >= ORC_ARRIVA and orc is None:
+                orc = 0.0
+            if orc is not None and not presa:
+                orc += ORC_GHIAIA if _ghiaia(orc) else ORC_PIANO
+            if t < start:
+                continue
+            if orc is not None and orc >= x and not contesa:
+                contesa = True
+                if rng.randint(1, 20) + q["dex"] >= rng.randint(1, 20) + ORC_DEX:
+                    esito = "via"
+                    break
+                presa = True
+            if presa:
+                if rng.randint(1, 20) + q["dex"] >= rng.randint(1, 20) + ORC_DEX:
+                    esito = "via"
+                    break
+                for _ in range(2):
+                    q["pf"] -= attacco(rng, ORC_ATK, q["ca"], (2, 4), ORC_MOD, 18, 2)
+                if q["pf"] <= -10:
+                    esito = "morte_orchi"
+                    break
+                continue
+            if q["appeso"]:
+                tiro = rng.randint(1, 20) + q["scalare"]
+                if tiro >= SCAL_CD:
+                    q["appeso"] = False
+                elif tiro <= SCAL_CD - 6:
+                    _precipita(rng, q, x)
+                    esito = "precipita"
+                    break
+                continue
+            if _ghiaia(x):
+                v = q["ghiaia"]
+                if corsa:
+                    e = equilibrio(rng, q["equil"])
+                    if e == "caduta":
+                        cad.add(1)
+                        if rng.randint(1, 20) + q["riflessi"] >= RIFL_CD:
+                            q["appeso"] = True
+                        else:
+                            _precipita(rng, q, x)
+                            esito = "precipita"
+                            break
+                        continue
+                    if e == "inciampo":
+                        v = 0
+            else:
+                v = q["spd"] * q["mult"]
+            x += v
+            if x >= SENT:
+                esito = "via"
+                break
+        if esito is None:
+            esito = "via" if not presa else "preso_vivo"
+        if esito == "morte_orchi":
+            conta["morte_orchi"] += 1
+        elif esito == "precipita":
+            conta["precipita"] += 1
+            if q["morto"]:
+                conta["morte_caduta"] += 1
+        elif esito == "preso_vivo":
+            conta["preso_vivo"] += 1
+        else:
+            conta["via"] += 1
+    return {k: round(100 * v / n, 2) for k, v in conta.items()}
+
+
+if __name__ == "__main__" and False:
+    pass
