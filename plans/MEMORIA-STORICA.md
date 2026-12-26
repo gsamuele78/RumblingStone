@@ -7830,7 +7830,58 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessuna prova al tavolo. I file generati sotto `homebrew/` e `build/` non sono stati letti.
 - **Rimandi:** MS-0626, `plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py`, nodo R-367.
 
-### MS-0629 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
+### MS-0629 · 2026-12-25 · R-267: la salita sui quattro fogli e i rinforzi del torrione
+
+- **Data:** 2026-12-25
+- **PR:** #1131
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 scena-4 torrione corno pattuglia orchi salita quattro-fogli ripari fiuto raffica caduta simulatore pregen
+- **Origine:** serata coi pregenerati: la ricognizione, lo scontro al torrione e la fuga.
+- **Testo:** la Fase 1 della Scena 4 usa i quattro fogli del sentiero, con caduta fino alla piana (quota 0). Fase 2: due hobgoblin corrono ai tornanti, il corno chiama la pattuglia sui worg, che è all'imbocco al round 7; al round 10 salgono cinquanta orchi (EL 14) e si scappa. Simulatore in `plans/esperimenti/torrione-2026-12-25/`.
+- **Confermate dal DM il 25/12:** per il corno basta una delle due condizioni (metà dei pf, o le due guardie di ronda a terra); un pregen morto in ricognizione torna ad assedio finito (già nella #1115). Il fondo del vuoto è la piana. Il box d'inizio salita è la versione B (chat, 25/12, confronto alla cieca). La composizione dei 55 mancanti dell'orda è delegata al progetto: 3ª linea a 55 con giganti ed ettin, parco d'assedio e genio 45, totale 900.
+- **Scelte del coordinatore, da confermare al DM:** pattuglia all'imbocco al round 7; raffica senza tiro per chi si aggrappa al preavviso (RC-003), fermo chi fallisce di 4 o meno; una prova sola in fuga, senza raffica, e salvo chi ha un round di vantaggio; chi cade e sopravvive è fuori dall'inseguimento e arriva un'ora dopo; massi una volta sola e non sotto i worg al passo; chi vola sotto il ciglio vale come nell'appiglio; al ciglio uno tiene e uno solo aiuta; sul ponte CD 12 anche di corsa; l'Andatura Montana non toglie il costo della salita; il goblin nella fenditura agisce dal round dopo; un ululato risponde al corno o al grido; il corpo del pregen rimasto in cima si recupera ad assedio finito; chi porta l'armatura pesante (Borin, Harbek, Yrsa) può salire il torrione ma fa rumore.
+- **Scelta del thread, su richiesta del coordinatore, da confermare al DM:** nicchia (+10, niente fiuto), fenditura (d6, con 5-6 un goblin viene a guardare) e appiglio (sicuro se i worg arrivano dall'alto, scoperto da sotto) nascondono; con le distanze dei fogli il fiuto del worg trovava chi stava in N e in A.
+- **Misura:** `ARC08-DEF-1` da 2081 a 2496 righe; `[INFERRED]` del file da 3 a 36; box del repo 628, residui 24; 17 test del simulatore; con la pattuglia viva nessun allarme 59,4% (bene), 59,8% (bene e uniti), 41,5% (male), almeno un morto 0,0%, 16,4%, 6,2% (20.000 partite, seme fisso).
+- **Questioni aperte:** due ritocchi facoltativi al box («aggrapparsi», «ciglio»), non confermati dal DM; altre domande marcate `[INFERRED]` nel master (inseguimento, corno e guardie in silenzio, chiamata della pattuglia, invisibili); TS del goblin in `ARC08-19` (+6/+5/+1 contro +7/+6/+2 di DEF-1), lasciati al thread del manuale; nessuna prova al tavolo.
+
+### MS-0630 · 2026-12-25 · Prove delle mappe: una seconda copia del renderer in sys.modules
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-379
+- **Temi:** test isolamento sys.modules xdist render_map_blender render_map_svg STILE
+- **Origine:** i quindici moduli di prova delle mappe, eseguiti insieme, davano 22 falliti (12 nomi), tutti in `test_simboli_mappe.py` sul tema «pianta».
+- **Testo:** L'ipotesi di partenza, `STILE` non ripristinato, è falsa: tutti i moduli che lo impostano lo rimettono. `render_map_blender._carica()` caricava `compile_map_json` e `render_map_svg` anche se già importati e li sostituiva in `sys.modules`. L'import pigro di `render_map_pianta` si agganciava alla copia nuova, con `STILE` «classico». Basta che pytest raccolga `test_render_map_blender.py` insieme a `test_simboli_mappe.py`. Ora `_carica` riusa il modulo caricato dallo stesso file.
+- **Misura:** su f4b12430 la coppia dà 22 falliti, anche in serie con i file nell'ordine del comando; dopo, 631 passati su sei corse con `-n auto`, una in serie e sei semi a ordine mescolato (serie e parallelo). Suite come in CI: 6564 passati e 65 saltati in parallelo, 290 passati in serie.
+- **Numero:** MS-0630.
+
+### MS-0631 · 2026-12-25 · R-346: il segno dei balestrieri sulla 2A e la copia del DM della 3Z
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc08 mappe 2a 3z balestrieri torre-est segno ruolo richiamo copia-dm orchi round-4
+- **Origine:** la #1129 aveva rinominato il richiamo dei balestrieri della Torre Est; il ruolo si legge dal nome.
+- **Testo:** dieci pedine della 2A erano rimaste dischi senza balestra; il richiamo è ripristinato e `scripts/tests/test_segno_dei_gruppi.py` controlla che ogni schiera richiamata abbia il suo segno. La 3Z comune non ha la rotta degli orchi del round 4: scelta di Jfs su card («Nuova, freccia solo al DM»). La rotta sta in `ARC08-MAPPA-3Z-COPIA-DM.md`.
+- **Misura:** dieci pedine senza segno prima del ripristino; la prova nuova fissa il caso.
+- **Questioni aperte:** `ARC08-DEF-2` r.676 e r.2121 mettono veterani alla Torre Est, la 2A solo balestrieri: decide il DM. R-346 resta aperto.
+- **Numero:** MS-0631.
+
+### MS-0632 · 2026-12-25 · ARC-08: la nota del DM su Schivare segue le schede
+
+- **Data:** 2026-12-25
+- **PR:** #1134
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc08 pregen schede-eroi schivare borin nala nota-dm
+- **Origine:** ricontrollo delle schede su main dopo che il DM le ha approvate il 25/12.
+- **Testo:** la nota del DM in fondo ad `ARC08-15` diceva che il +1 del talento Schivare è sommato per intero e che la semplificazione non cambia i totali. Le schede ormai danno anche il valore contro gli altri avversari (Borin 25, contatto 12; Nala 19, contatto 14): la nota lo dice.
+- **Misura:** `test_booklets` e `verifica_copie_pregen` verdi; il testo dei PDF dei giocatori non cambia.
+
+### MS-0633 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
 
 - **Data:** 2026-12-25
 - **PR:** —
@@ -7840,5 +7891,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** Jfs, 25/12: booklet di giocatori e DM, mappe in un booklet a parte con altre mappe di scaramuccia, verificate con lettori simulati di D&D 3.5, PF1e e altri giochi.
 - **Testo:** Le mappe stanno in un booklet di 8 pagine generato da `plans/esperimenti/battaglia-campale-2026-12-24/mappe/`. Le scaramucce A (scala) e B (guado) hanno i fogli e un simulatore. Il libretto della media ha la pagina «Conduci il round»; dalla prova generale (un DM e quattro giocatori simulati, sei round e duello) sono entrati sette chiarimenti. Per il 6/1 le pagine eroe coi soli numeri della serata sostituiscono le schede e stanno fuori dal repo. La scheda di Scorzanera (`Bestiario/mostri/teschio-nero-commander-cr10.md`) è corretta e completata: spada lunga +1 infuocata e scudo, +20/+15, 18 danni in ira, CA 21. Le sette regole di prova di `ARC08-09` hanno una riga ciascuna nei resoconti (`ARC08-07`).
 - **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva. Di Jfs, su due card del 25/12: spada lunga e scudo al posto dello spadone (non legale con lo scudo), poi scheda completa con Arma Focalizzata Superiore e Riflessi in Combattimento. Del coordinatore: le sette marche restano regole di prova.
-- **Misura:** 99 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita (fatta coi numeri di prima). Con la scheda completa: eroi soli vincono 64-75 su 100 come prima, Nala va a terra 20 su 100; con 13 danni nessuno andava a terra.
+- **Misura:** 100 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita (fatta coi numeri di prima). Con la scheda completa: eroi soli vincono 64-75 su 100 come prima, Nala va a terra 20 su 100; con 13 danni nessuno andava a terra.
 - **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.

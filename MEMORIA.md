@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede degli eroi dell'ARC-08: la nota del DM su Schivare in `ARC08-15`… | ✅ Una riga, non stampata nei PDF dei giocatori |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-378: shellcheck 0.12 dava sei avvisi che la 0.9.0 della CI non dà; quattro… | 🟡 0.9.0 e 0.12 escono 0; non ancora su main |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In PR. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; PDF di consegna di 13 pagine (eroi del DM), 7 a giocatore (Borin 5), 45 l… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | R-264, Nemico Prescelto di Dara | R-264, scelta di Jfs su card: Dara ha il Nemico Prescelto del ranger 8° (orchi +4, giganti +2, niente draghi); ricalcolati schede, guida, regolamento, segreti… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | Battaglia campale ARC-08, dopo la lettura al volo: il libretto dice subito dove… | ✅ scelte del DM applicate (25/12), 96 test del simulatore verdi; almeno un eroe morto in 17-36 assedi su cento; a caso si resta sotto la soglia 40; aperti la d… |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-377: il controllo della legenda delle mappe (simboli e ruoli senza voce, voci… | 72 mappe su main: 3 falliscono e stanno in elenco, le altre passano; `verifica_mappe` 0 bloccanti |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-367: la ferocia normale dell'assedio è terrificante (+1 AU e DU a ogni repart… | `ARC08-01`, `ARC08-02`, `ARC08-18`, `ARC08-19`, `ARC08-DEF-1`, `ARC08-DEF-2`, `plans/esperimenti/battaglia-campale-2026-12-24` |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 629 voci, l'ultima MS-0629 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 633 voci, l'ultima MS-0633 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
