@@ -7999,3 +7999,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** sul riallineo vero (ramo di gruppo 12786b09, main fa2b7e9b) S7 esce 1 con una riga prima ed esce 0 dopo. Prove di `sincronia_giocato.py`: 3 rosse prima, poi 31 passate; 3 prove nuove di `memoria.py`, rosse prima.
 - **Questioni aperte:** il file delle 30 voci è nel riallineo, non ancora su origin; il ramo di gruppo deve includere questa correzione e rigenerare `MEMORIA.md` perché la riga compaia.
 - **Numero:** MS-0638, provvisorio.
+
+### MS-0642 · 2026-12-26 · R-225: la portata di Tordek del 13/12 arriva su main
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** tordek portata reach bracieri salto fiammeggiante 1,5 3 4,5 fauci drago mura booklet arc-07 arc-08
+- **Origine:** scelta di Jfs del 13/12, registrata in coda dai thread `chiarire-il-salto-della-fiamma-di-tordek` (file di coda, r.366-382) e `rendere-giocabile-arc08-livello-ap` (file di coda, r.656), che il 26/12 ha trovato che su main non era arrivata (ARC08-01 e ARC08-02 avevano ancora 3 m e 4,5 m).
+- **Testo:** La portata di Tordek è quella SRD (*Reach*): 1,5 m da Medio, 3 m da Grande, e nessuna arma con portata. Vale anche nel Salto Fiammeggiante e supera i 3 m e 4,5 m del 1/12. File toccati: `05b` e `05c` di Tordek (tabelle e testo con entrambe le taglie; in `05c` le mura sono a 10,5 m), «Sopra il salto» di ARC08-01 e ARC08-02 (il colpo arriva a 13,5 m o 15 m, il drago sta a 30 m dal suolo, l'attacco resta dopo l'atterraggio), la tabella e la frase sulle mura di ARC07-DEF-4, le righe 97, 100 e 105 di `plans/esperimenti/tattica-re-r173-2026-12-05/SPECCHIETTO-ARTEFATTI-E-SALTO.md`, cinque booklet ARC-07 rigenerati.
+- **Decisioni:** portata 1,5 m e 3 m (Jfs, 13/12), al posto dei 3 m e 4,5 m del 1/12.
+- **Misura:** il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio; nessuna tattica cambia.
+- **Questioni aperte:** la riga 96 dello specchietto di R-173 ha ancora l'obliquo «a metà», superato dai tre quarti del 16/12, e non è stata toccata. I gradi di Saltare di Tordek al 14° non sono attestati. Sul ramo di gruppo la portata è già giusta in `05b`, `05c` e `05d`, ma ARC07-DEF-4 e `05c` hanno ancora le mura vecchie: li riallinea un altro thread.

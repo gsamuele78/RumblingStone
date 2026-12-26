@@ -94,15 +94,15 @@ Il salto non si calcola più qui: la fonte unica è la **#664** (thread R-172). 
 
 - Punti di salto: **6-8** (non più 4-7). Nel caso della serata servono **7 punti**.
 - Salto obliquo: **3 m in avanti per punto**, altezza **pari alla metà** dello spostamento in avanti (1,5 m per punto, la metà del salto orizzontale).
-- Con 7 punti: 21 m in avanti, 10,5 m in alto. Con l'arma da Medio (3 m sopra i piedi) l'arma arriva a 13,5 m; con 6 punti 12 m, con 8 punti 15 m. L'attacco però si fa dopo l'atterraggio, non in cima al salto, e dopo il salto non c'è danno da caduta (Jfs, 5/12).
+- Con 7 punti: 21 m in avanti, 10,5 m in alto. Il colpo arriva alla portata sopra i piedi (SRD, *Reach*): da Medio (1,5 m) 12 m, con 6 punti 10,5 m e con 8 punti 13,5 m; da Grande (3 m) 13,5 m, 12 m e 15 m. L'attacco però si fa dopo l'atterraggio, non in cima al salto, e dopo il salto non c'è danno da caduta (Jfs, 5/12).
 - CD dell'anello di fuoco all'atterraggio: **20** (non 18). I Riflessi CD 18 degli altri poteri dei Bracieri restano com'erano.
 - Resta vero che a 19,5 m il drago è fuori portata; vale solo quando è basso.
-- ⚠ Livello di Tordek: la #664 lo conta al 12° con 7 punti, `state.md` r.94 lo dà Guerriero 4 / Monaco 9 (13 livelli). È una card per Jfs; le conclusioni non cambiano (13,5 m o 15 m, comunque sotto i 19,5 m).
+- ⚠ Livello di Tordek: la #664 lo conta al 12° con 7 punti, `state.md` r.94 lo dà Guerriero 4 / Monaco 9 (13 livelli). È una card per Jfs; le conclusioni non cambiano (da Medio 12 m o 13,5 m, da Grande 13,5 m o 15 m, comunque sotto i 19,5 m).
 
 
 ## Cosa non si può fare
 
-1. **Raggiungere il drago in quota con il salto di Tordek.** Il salto porta l'arma a 13,5 m (7 punti, 15 m con 8 punti), e l'attacco si fa solo dopo l'atterraggio. Il drago a 19,5 m è fuori. Il modulo deve dire questo ai giocatori.
+1. **Raggiungere il drago in quota con il salto di Tordek.** Il salto porta il colpo a 12 m da Medio e a 13,5 m da Grande con 7 punti (13,5 m e 15 m con 8 punti), e l'attacco si fa solo dopo l'atterraggio. Il drago a 19,5 m è fuori. Il modulo deve dire questo ai giocatori.
 2. **Far cadere il drago che vola con Pugno Frana o con il Tremore.** Il prono e il Tremore colpiscono solo le creature a terra.
 3. **Usare l'Ombra di Mask contro il drago.** Il drago vede gli invisibili con *vedere invisibilità*.
 4. **Usare il Passo d'Ombra all'alba.** Serve penombra o buio.
