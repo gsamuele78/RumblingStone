@@ -227,8 +227,9 @@ The Red Hand of Doom arc uses **two independent** clocks:
 1. **March Clock** (Day 1 → Day 42): AP-deterministic waypoint ledger
    (`00_Red Hand Of Doom/Armate-SINCRONIZZAZIONE-CAMPAGNA.md` §2). Ticks
    +1 per in-world day. Governs **when** the Horde arrives and with which
-   numbers (baseline ~10.000 → ~5.800–7.400 at Rethmar depending on PG
-   interference).
+   numbers: ~10.000 at the start, 8.390 on arrival at Rethmar (Day 42),
+   then from ~7.590 to ~9.790 across the five siege scenarios, depending on
+   PG interference (`Armate-CALCOLI-ESERCITI-DINAMICI.md` §6).
 2. **Ritual Clock** Azarr Kul (`/18`, `state.md` §2): governs **whether**
    the Avatar of Tiamat manifests in Fase 3 of the Rethmar battle.
 

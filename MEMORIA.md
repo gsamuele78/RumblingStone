@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-380: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-151: cronologia di ADR-0164 nei file dell'ARC-09, Azarr Kul in Fase 3 al Day… | 🟡 Il nodo resta aperto finché il controllo delle voci non gira da main dal 4 gennaio 2027; aperti il convoglio da Dauth, il +190 e l'EL delle scene a livello 13 |
 | 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede degli eroi dell'ARC-08: la nota del DM su Schivare in `ARC08-15`… | ✅ Una riga, non stampata nei PDF dei giocatori |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12 su card: corrette le quattro frasi votate delle serate… | ✅ i disegni del lato ovest sono entrati con la #1119 |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le baliste nascoste coi cavi, col re in campo, diventano la scena normale del d… | 🟡 non giocata coi numeri nuovi |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-338: la mappa DM degli argani nel cortile del 372 segue la M7-B approvata (mu… | 🟡 Schizzo provvisorio, solo per il DM: lo sostituisce la mappa nello stile delle altre. Fosse, baliste e gru in posizione diversa dal testo da 3 gruppi a 0; ne… |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 635 voci, l'ultima MS-0635 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 636 voci, l'ultima MS-0637 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
