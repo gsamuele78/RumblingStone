@@ -239,7 +239,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 - **Trigger**: l'esito della quest Ghostlord (Ghostlord-TESTO, D7) decide **da che parte** arrivano i non-morti.
 - **Read-aloud**: *Un ululato che non appartiene a nessuna gola viva. Dalla nebbia emergono leoni di luce spettrale — e per un istante, chi ha combattuto a Hammerfist riconosce quegli occhi. Sono anime. La domanda è: contro chi corrono, stanotte?*
 - **Mappa**: fianco della città/cimitero **18×12** (1,5 m/q); lapidi (copertura), nebbia (occultamento), terreno consacrato/sconsacrato (rilevante per non-morti).
-- **Nemici / alleati (EL 15 se ostile)**: **Ramo ostile** (Ghostlord nemico): 4-6 `ghost-lion-spettrale-cr8` + non-morti minori → +2.400 ondata (state.md §2.3), i PG devono contenerla. **Ramo neutrale**: 1-2 leoni isolati (colore). **Ramo alleato/redento**: i leoni colpiscono la **retroguardia Red Hand** → i PG possono dirigerli (Diplomazia/Natura) contro un'altra minaccia.
+- **Nemici / alleati (EL 15 se ostile)**: **Ramo ostile** (Ghostlord nemico): 4-6 `ghost-lion-spettrale-cr8` + non-morti minori → +1.000 ondata (state.md §2.3), i PG devono contenerla. **Ramo neutrale**: 1-2 leoni isolati (colore). **Ramo alleato/redento**: i leoni colpiscono la **retroguardia Red Hand** → i PG possono dirigerli (Diplomazia/Natura) contro un'altra minaccia.
 - **Posta**: contenere l'ondata (ostile) o **sfruttare** l'alleanza (redento → +600 pro-difensori, riduce un'altra carta).
 - **Esiti (ramo ostile)**: **Vittoria** (ondata contenuta) → +1 Fronte. **Parziale** → +0, un settore logorato. **Sconfitta** → −2 Fronte, non-morti in città.
 - **Esiti (ramo alleato)**: **Vittoria** (leoni ben diretti) → +2 Fronte, −1 carta nemica successiva. 

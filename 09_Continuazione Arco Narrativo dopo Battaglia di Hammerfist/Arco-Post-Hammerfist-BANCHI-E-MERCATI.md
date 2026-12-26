@@ -88,7 +88,7 @@ elenca.
 | 4 | il campo di Sonjak | campi drow, solo da ospiti | — | 5.000 | 7° (Sonjak) | 15.000 mo in gemme e monete di Talar | nessuno, per voi |
 | 5 | i recinti di loxo e centauri | campi della Mano Rossa, di notte | baratto | niente monete | 3° (lo sciamano) | quello che sanno | nessuno |
 | 6 | Rethmar | Giorni 30-41 | 4.000 | 25.000 | 7° | 40.000 mo la gilda, 30.000 Varis | Sertieren il Saggio |
-| 7 | Channathgate | Giorni 27-36 | 12.000 | 85.000 | 9° (8° e 9° solo come favore di contrada) | la Piuma d'Oro: 250.000 mo | le Guglie |
+| 7 | Channathgate | Giorni 34-38 | 12.000 | 85.000 | 9° (8° e 9° solo come favore di contrada) | la Piuma d'Oro: 250.000 mo | le Guglie |
 | 8 | la galleria di Sal | sulla strada del deserto, o in piazza a Rethmar | — | compra solo quello che gli interessa | — | ha tutto il denaro che gli serve | lui, e mente |
 | 9 | il Collezionista | dove decide lui | — | nessuno | 9° | nessuna | lui, e dice il vero |
 
@@ -671,7 +671,7 @@ cassa della gilda tiene.
 | *Resurrezione* | 10.910 mo | il Tempio ha **un** diamante da 10.000 mo `[CANONE — DM 2026-10-07, D42]` |
 
 ⚠️ Il chierico lo dice a chi compra: ogni incantesimo di 5° o più lanciato prima
-del Giorno 42 è uno slot che il Tempio non avrà nella Fase 0, quando i drow
+del Giorno 40 è uno slot che il Tempio non avrà nella Fase 0, quando i drow
 entrano nelle cripte.
 
 ### La bottega di Varis «Seta-Argento»
@@ -693,7 +693,7 @@ perché non è stato usato.
 
 ---
 
-## §7 · Channathgate · proprio tutto *(Giorni 27-36)*
+## §7 · Channathgate · proprio tutto *(Giorni 34-38)*
 
 La città più popolosa del vale, ricca, aperta (solo l'arg ha mura), non
 ancora attaccata, e piena di gilde. Qui si trova quello che altrove manca, e qui
@@ -1027,7 +1027,7 @@ quando.
 | Un oggetto maledetto comprato alla Torre o ai campi drow | si rivela nel momento sbagliato | quando il DM sceglie, di solito a Rethmar |
 | Un amuleto della localizzazione inevitabile al collo di un PG | Sonjak sa sempre dov'è quel PG | Fase 0 di Rethmar: i drow entrano dove lui dorme |
 | Monete di Talar spese a Rethmar | un profugo di Talar le riconosce | il primo acquisto a Rethmar |
-| Un'informazione su Rethmar venduta ai drow per liberare uno schiavo | un vantaggio dei PG in meno nella Fase 0 | Rethmar, Giorno 42 |
+| Un'informazione su Rethmar venduta ai drow per liberare uno schiavo | un vantaggio dei PG in meno nella Fase 0 | Rethmar, Giorno 40 |
 | Un prigioniero venduto ai drow | un anello nella catena del Collezionista | Fase 4 di Rethmar: la statua ha la sua faccia |
 | Armi passate ai recinti | la rivolta dei centauri, o la loro carica contro i PG | Rethmar, Fase 1 |
 | Un affare con la Rete Nera | un credito che la Rete riscuote | ARC-09, quando fa più male |

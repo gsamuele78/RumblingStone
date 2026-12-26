@@ -49,7 +49,7 @@ Cruscotto sintetico. Aggiornato a fine sessione. Vedi sezioni successive per det
 | 09 P1C Rituale Hella | ⬜ | **preparato in anticipo** | Day 25-30 | 13 | — |
 | 09 P2 Lhesper (Saarvith + Regiarix) | ⬜ | **preparato in anticipo** | Day 25-32 | 13 | -1 drago se fatto |
 | 09 P2A Torre Invisibile (Zalkatar) | ⬜ | **preparato in anticipo** | Day 28-35 | 13 | -1 drago se fatto |
-| 09 P2B Torneo di Dauth (Tordek) | ⬜ | **preparato in anticipo** | Day 25-34 | 13 | +300 mercenari nani |
+| 09 P2B Torneo di Dauth (Tordek) | ⬜ | **preparato in anticipo** | Day 25-34 (Torneo Day 30-32) | 13 | +300 mercenari nani |
 | 09 P2C Salvatore Mercante | ⬜ | **preparato in anticipo** | Day 28-36 | 13 | Sal clock 0/6 |
 | 09 P3 Starsong Hill (Tiri-Kitor) | ⬜ | **preparato in anticipo** | Day 30-35 | 13-14 | +cavalleria civette |
 | 09 P3 Ghostlord | ⬜ | **preparato in anticipo** | Day 25-32 | 13-14 | 3 branch: ostile/neutralizzato/alleato |
@@ -165,7 +165,7 @@ B1 (not yet written), not in this tracker.
 
 | Condition | Effect on Horde |
 |---|---|
-| Ghostlord **NOT neutralized** (default hostile) | +2,400 undead wave at Phase 2 |
+| Ghostlord **NOT neutralized** (default hostile) | +1,000 undead wave at Phase 2 |
 | Ghostlord **neutralized by PG** | Only +400 undead (pre-deployed detachment) |
 | Ghostlord **redento/alleato** (rare branch) | +600 "good" undead among DEFENDERS instead |
 | Xal'thor allies with Red Hand | +400 Illithid thralls |

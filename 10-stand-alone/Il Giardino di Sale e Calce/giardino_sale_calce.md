@@ -17,7 +17,7 @@
 }}
 
 {{note
-**Se la giochi durante l'assedio (ADR-0164).** La Cisterna si gioca al Giorno 44, come fronte del Giorno 2 dell'assedio, in parallelo ai ritualisti della Fase 2 (CARTA 12 dell'arco). Mentre la squadra dei PG è sotto la piazza, l'altare campale resta senza di loro: il gruppo rinuncia ad andare oltre le linee, e il rito avanza. Il rito riuscito porta l'Avatar a piena potenza in Fase 3 (−2 Fronte, come da esito Sconfitta). Il Giorno 44 è anche il giorno in cui la Fase 2 finisce; la Notte dei Drow (Fase 0) è già passata al Giorno 40, quindi le righe che la citano passano alla Fase 3 (Giorno 45) con lo stesso peso.
+**Se la giochi durante l'assedio (ADR-0164).** La Cisterna si gioca al Giorno 44, come fronte del Giorno 2 dell'assedio, in parallelo ai ritualisti della Fase 2 (CARTA 12 dell'arco). Mentre la squadra dei PG è sotto la piazza, l'altare campale resta senza di loro: chi scende rinuncia ad andare oltre le linee, e il rito avanza. Il rito riuscito porta l'Avatar a piena potenza in Fase 3 (−2 Fronte, come da esito Sconfitta). Il Giorno 44 è anche il giorno in cui la Fase 2 finisce; la Notte dei Drow (Fase 0) è già passata al Giorno 40, quindi le righe che la citano passano alla Fase 3 (Giorno 45) con lo stesso peso.
 
 Le righe della tabella delle conseguenze qui sotto che non compaiono in questa tabella valgono come scritte. Le righe qui sotto sostituiscono quelle della tabella per l'uso durante l'assedio. Ogni conversione pesa quanto l'originale: stessi numeri, spostati su Fase 2 o 3. [INFERRED — Confermi tu che queste conversioni pesano quanto l'originale?; base: ADR-0164 punto 5, STRUTTURA §5 (Fase 2), CARTA 12 dell'EVENT-DECK]
 
@@ -31,7 +31,7 @@ Le righe della tabella delle conseguenze qui sotto che non compaiono in questa t
 | 11 | difensori invariati. Attaccanti: se fallisce, la cisterna è la testa di ponte della Fase 3 sotto il Mercato del Ponte |
 | 13 | attaccanti: in Fase 3 i ragni escono dai pozzi di luce: un assassinio automatico su un comandante |
 | 14 | attaccanti: se Karkator è fuggito, il suo rituale con Sonjak si gioca in Fase 3 e non in Fase 2: è la stessa carta evento in più, GS 16 |
-| 15 | difensori: ogni giorno nella cisterna è un giorno di Fase 2 senza i PG sulle mura: il rito di Carta 12 avanza |
+| 15 | difensori: la Fase 2 si combatte senza i PG sulle mura: il rito di Carta 12 avanza |
 | 16 | difensori: il Collezionista lascia stare per una fase il Conte Valerius o un altro fronte che scegli tu. Attaccanti: il clock del Collezionista sale di 1; Sonjak non lo sa, e la Fase 3 non cambia |
 
 **Se a fine Fase 2 (Giorno 44) il Cuore è ancora acceso** valgono la riga del Morale «cisterne avvelenate non risolte» (−1), il Fronte −1 e la riga 9 di questa tabella.

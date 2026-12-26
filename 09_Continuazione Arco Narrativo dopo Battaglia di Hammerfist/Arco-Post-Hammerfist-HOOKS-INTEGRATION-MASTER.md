@@ -45,9 +45,10 @@ Day 23-28 (anywhere on the road)
         └─ All PG  → Ghostlord refugee caravan (Ren Casadipietra + 30)
                      heading for Talar (which is already sacked)
 
-Day 28-32  Tournament Days 1-3 at Dauth (P2B arc).
+Day 30-32  Tournament Days 1-3 at Dauth (P2B arc).
 Day 32     Vanguard Karruk siege of Dauth (parallel to Day 3 Tournament).
-Day 33-35  Hella ritual / Artemis Tower fight.
+Day 25-30  Hella ritual, Sacred Forest (P1).
+Day 33-35  Last days to chase the Tower (mobile after Day 30).
 Day 36+    Convergence on Rethmar.
 Day 34-38  Palio at Channathgate (P2D, optional, whole party).
 Day 40     Phase 0 of Rethmar (Night of the Drow).
@@ -111,9 +112,9 @@ Giorno 28  Arrivo a Dauth (per chi ci va al Torneo) — preliminari.
 Giorno 30  Cerimonia apertura Torneo (Day 1).
 Giorno 31  Day 2 Torneo.
 Giorno 32  Day 3 Torneo + assedio Vanguard a Dauth.
-Giorno 33-35  Hella completa rituale Sacred Forest;
-              Artemis affronta Zalkatar nella Torre Invisibile
-              (se entro Flamerule = ~Day 30, altrimenti Torre cammina).
+Giorno 33-35  Artemis insegue la Torre Invisibile di Zalkatar, che dopo
+              il Day 30 cammina. Il rito di Hella nel Sacred Forest è
+              già chiuso (Day 25-30).
 Giorno 34-38 PALIO DI CHANNATHGATE (P2D, opzionale, DOPO il Torneo, a
            gruppo unito): attivita di citta sulla Dawn Way ~35 mi E di
            Rethmar. Corsa + Consiglio; la Seduta 2 (Giorno 33) si tiene
