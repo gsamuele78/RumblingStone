@@ -16,7 +16,7 @@ ___
 {{banner ⚠️ SOLO DM}}
 
 {{footnote
-  Generato il 2026-12-10 · Flamerule, 1372 DR (piena estate — Valle di Channath; Giorno di Marcia 19 = 19 Flamerule) · 19 Flamerule (Giorno 19 della Marcia) · fonte: campaign/state.md · Red Hand of Doom, Faerûn 1372 DR
+  Generato il 2026-12-26 · Flamerule, 1372 DR (piena estate — Valle di Channath; Giorno di Marcia 19 = 19 Flamerule) · 19 Flamerule (Giorno 19 della Marcia) · fonte: campaign/state.md · Red Hand of Doom, Faerûn 1372 DR
 }}
 
 \page
@@ -108,14 +108,15 @@ Two independent clocks drive Arc 09:
 | 33–35 | Elsir Crossroads / Channath Crocevia | ⏳ Pending |
 | 35-37 | **Sonjak halt** — aberrazioni experiments + supply convoy wait | ⏳ Pending |
 | 40 | Notte dei Drow / advance scout phase (Fase 0 begins) | ⏳ Pending |
-| **42** | **Horde arrives at Rethmar and encamps** | 🎯 **Rethmar assault begins** |
+| **42** | **Horde arrives at Rethmar and encamps** | ⏳ Pending |
+| **43–45** | **Siege of Rethmar**: Day 43 Phase 1, Day 44 Phase 2 (with the Cistern front), Day 45 Phases 3-4 (ADR-0164) | 🎯 **Rethmar assault begins** |
 <!-- /gen:state:waypoints -->
 
 <!-- gen:state:march_clock -->
 <!-- GENERATO da scripts/render_state.py a partire da campaign/state.yaml — non modificare a mano (ADR-0050) -->
 
 **Current March Day:** **19**
-**Days remaining to Rethmar:** **23** (PG-quest window = Arc 09, Days 20-41)
+**Days remaining to Rethmar:** **23** (PG-quest window = Arc 09, Days 20-42)
 <!-- /gen:state:march_clock -->
 
 🔵 **Il Giorno 19 è il punto di sincronia previsto, non un giorno già

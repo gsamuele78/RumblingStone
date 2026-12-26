@@ -67,11 +67,11 @@
 | **Abithriax** (Red young adult) | Skull Gorge guardian → Rethmar Fase 1 | AP canon | Vivo |
 | **Regiarix** (Black young adult) | Lhesper/Saarvith, P2 Arco-09 | AP canon | **A rischio PG** (P2-LHESPER-FASE4) |
 | **Ozyrrandion** (Green adult, CR 14) | Torre Invisibile / Wyrmlord Tower | AP canon | **A rischio PG** (P2A-Torre-Zalkatar) |
-| **Tyrgarun** (Black adult, hell-themed reserve) | Riserva aerea Rethmar | AP upscaled | Vivo |
+| **Tyrgarun** (Blue very old, GS 19: DM 2026-05-05) | Riserva aerea Rethmar | AP upscaled | Vivo |
 | **Fauci di Palude** (Black Vecchio) | Vanguard Hammerfist | Canon campagna | **Ramo condizionale D10, non deciso** (default: fugge sotto i 112 PF, un terzo dei 337 [CANONE — DM 2026-12-01], assente da Rethmar; alternativa: ucciso ad Hammerfist) |
 
 **Note**: Abithriax, Regiarix, Ozyrrandion, Tyrgarun sono i 4 dragoni
-AP originali (Regiarix young + 3 adults). Fauci di Palude è la 5ª
+AP originali (Regiarix e Abithriax young adult, Ozyrrandion adult, Tyrgarun very old). Fauci di Palude è la 5ª
 presenza canonica già introdotta nella campagna a Hammerfist.
 
 ### 2.3 Razorfiend — Draconic Spawn (8 totali)
@@ -87,7 +87,7 @@ guardie dei Wyrmlord upscaled.
 | White Razorfiend | 1 | Azarr Kul guard (Rethmar Fase 3) |
 | Green Razorfiend | 2 | Azarr Kul avatar support (Rethmar Fase 3) |
 
-### 2.4 Forze Alleate / Mercenari (2.530)
+### 2.4 Forze Alleate / Mercenari (2.910)
 
 | Contingente | Numero | Stato / Note |
 |---|---|---|
@@ -243,9 +243,9 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 | **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~8.790 | 2.200 | **4.0:1** | Sconfitta quasi certa |
 | **Medio** (2-3 quest + sabotaggi parziali) | ~8.140 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
 | **Ottimale** (tutte quest + Lhesper + Tower) | ~7.990 | 3.220 | **2.5:1** | Vittoria con perdite |
-| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~7.590 | 3.820 | **2.0:1** |
+| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~7.590 | 3.820 | **2.0:1** | Vittoria decisiva |
 
-Derivazione (ADR-0118): base 8.390 = orda all'arrivo del Day 42 nel ledger di SINCRONIZZAZIONE §3, poi i trigger di §4: Worst +1.000 +400; Baseline +400 (Ghostlord neutralizzato); Medio +400 −200 −150 −300; Ottimale +400 −200 −150 −150 −300; Leggendario −200 −150 −150 −300 (Ghostlord redento, nessun additivo). Vittoria decisiva |
+Derivazione (ADR-0118): base 8.390 = orda all'arrivo del Day 42 nel ledger di SINCRONIZZAZIONE §3, poi i trigger di §4: Worst +1.000 +400; Baseline +400 (Ghostlord neutralizzato); Medio +400 −200 −150 −300; Ottimale +400 −200 −150 −150 −300; Leggendario −200 −150 −150 −300 (Ghostlord redento, nessun additivo).
 
 **Baseline narrativo**: Hammerfist = 900/300 = **3:1**, vinta con
 sacrifici (210 nani caduti su 300). Rethmar deve essere percepita come
@@ -263,7 +263,7 @@ ledger AP Day 1→42).
 fine della Battaglia di Hammerfist. Questo è il **punto di sincronia
 canonica** per tutta l'Arco-09.
 
-**Days 20-41**: window PG per Arc-09 (Hella, Tordek, Artemis, Thorik
+**Days 20-42**: window PG per Arc-09 (Hella, Tordek, Artemis, Thorik
 quest + Lhesper + Tower + eventuale Ghostlord).
 
 **Day 35-37 — Sosta di Sonjak (aberrazioni + catena rifornimenti):**

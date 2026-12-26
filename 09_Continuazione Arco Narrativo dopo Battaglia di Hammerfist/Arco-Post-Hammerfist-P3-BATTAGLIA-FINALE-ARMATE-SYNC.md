@@ -157,7 +157,7 @@ Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 
 ## 6. Interazione con gli Hook Arc-09
 
-Ogni hook completato **prima del Day 40** modula i numeri di §3. Riferimento: `Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md`.
+Ogni hook completato **entro il Day 42** modula i numeri di §3. Riferimento: `Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md`.
 
 | Hook | Deadline March Clock | Effetto numerico |
 |---|---|---|
