@@ -7934,3 +7934,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prove dei plugin, prima 5 rosse, poi 70 passate; `dm.py integrazioni --check` esce 0 con 6 plugin.
 - **Questioni aperte:** `integrazioni --check`, `abilita` e `disabilita` non controllano le firme. `dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e nessun comando li chiama: collegarli sarà un nodo nuovo quando servirà.
 - **Numero:** MS-0636, provvisorio.
+
+### MS-0637 · 2026-12-26 · R-308: cosa la piattaforma GitHub copre dell'orchestrazione
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0161, ADR-0192
+- **Nodo:** R-308
+- **Temi:** orchestrazione github sub-issues dependencies auto-merge merge-queue projects sveglia instradamento piano_ripresa mapie
+- **Origine:** richiesta di Jfs del 21/12 sul confronto fra soluzioni custom e standard della community.
+- **Testo:** il rapporto `docs/audit/orchestrazione-standard.md` confronta cinque script con GitHub e con le librerie in uso. GitHub copre in parte le dipendenze e la gerarchia dei nodi (issue dependencies, sub-issues) e l'unione automatica delle PR; la merge queue non è disponibile per un account personale. Per ADR-0161 una vista remota può solo rispecchiare il piano. Nessuna sostituzione è proposta senza misura.
+- **Misura:** 266 definizioni di primo livello (111, 94, 45, 9, 7), con una riga ciascuna in appendice, per 7.284 righe di codice contro le circa 8.500 scritte nel nodo; 30 blocchi, 19 con una fonte che risponde e 11 «nessuna trovata» con le pagine vicine.
+- **Questioni aperte:** per gli 11 blocchi «nessuna trovata» non ci sono query registrate; nessuna misura eseguita.
+- **Numero:** MS-0637, provvisorio.

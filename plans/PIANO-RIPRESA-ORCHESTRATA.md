@@ -321,8 +321,9 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
   - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
+  - Stato 2026-12-26: il rapporto è in `docs/audit/orchestrazione-standard.md`. Le 266 definizioni di primo livello sono nominate tutte, con una riga ciascuna in appendice e la fonte del loro blocco; per 11 blocchi su 30 la riga dice «nessuna trovata» e cita le pagine vicine lette, senza query registrate. Nessuna sostituzione proposta. Il nodo resta aperto finché non è su main. MS-0637.
   - Criteri:
-    - [ ] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
+    - [x] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
 
 - [ ] **R-309** Plugin: configurazione e adesione alla prassi della community (pluggy, hookspec, controllo delle firme, test di contratto)
   - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: scelta di Jfs del 21/12 sulla card dei plugin («Ok procedi»: tenere l'elenco e adottare il resto della prassi); richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community

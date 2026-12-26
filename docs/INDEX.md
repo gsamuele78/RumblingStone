@@ -183,6 +183,7 @@ documentazione, e restano fuori dalle quattro forme.
 | [`docs/audit/AUDIT-DERIVAZIONE-IP-CAMPAGNA.md`](audit/AUDIT-DERIVAZIONE-IP-CAMPAGNA.md) | Quanto il testo di campagna **nomina** cose di altri, per arco e per 1.000 parole — misura, non parere legale |
 | [`docs/audit/ricerca-tavolo-del-dm.md`](audit/ricerca-tavolo-del-dm.md) | Il tavolo del DM (mappa, token, quota, iniziativa, dadi, audio): strumenti della community misurati e nodi R-274..R-281 |
 | [`docs/audit/AUDIT-LEVEL-DESIGN-E-INQUADRATURA.md`](audit/AUDIT-LEVEL-DESIGN-E-INQUADRATURA.md) | Scarto fra il toolkit mappe/immagini e il livello di level design richiesto (2026-07-26, dalla PR #72, misure non rifatte) — fonte citata da ADR-0040 e ADR-0048 |
+| [`docs/audit/orchestrazione-standard.md`](audit/orchestrazione-standard.md) | Cosa GitHub e gli strumenti diffusi coprono di piano, sveglia e instradamento (R-308, 2026-12-26) |
 | [`docs/audit/AUDIT-README-STANDARD.md`](audit/AUDIT-README-STANDARD.md) | Il README contro GitHub Docs, standard-readme, Diátaxis e quattro progetti grandi: fonti lette, misure, proposta (2026-12-09, R-082) |
 
 ## 4. Governance & decisioni (ADR)
