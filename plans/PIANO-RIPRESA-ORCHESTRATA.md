@@ -2649,6 +2649,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
   Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
   Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
+  Aperto (2026-12-25): ripristinate le balestre della Torre Est sulla 2A e aggiunta la copia del DM della 3Z (MS-0631). `ARC08-DEF-2` mette veterani alla Torre Est, la 2A solo balestrieri: decide il DM.
 
 - [ ] **R-377** La legenda delle mappe corrisponde al disegno, e un controllo lo pretende
   - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: definizione del coordinatore del 25/12, per le mappe di ARC-08 · Budget: 20 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
@@ -2666,6 +2667,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] a. il comando della CI esce 0 con shellcheck 0.9.0 e 0.12 · `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`
     - [x] b. le prove degli script della 4050 passano · `python3 -m pytest -q scripts/tests/test_prove_4050*.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-379** Importare `render_map_blender` non sostituisce il renderer già caricato, e le prove delle mappe passano in qualunque ordine
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-25 · Fonte: 22 prove rosse (12 nomi) su main f4b12430 eseguendo insieme i quindici moduli delle mappe, MS-0627 · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: `_carica()` di `render_map_blender.py` riusa un modulo già importato dallo stesso file. Prima ne metteva in `sys.modules` una seconda copia: `render_map_pianta`, importato più tardi, leggeva `STILE` da quella, mentre le prove lo impostavano sulla prima.
+  - Misura: `python3 -m pytest -q scripts/tests/test_simboli_mappe.py scripts/tests/test_render_map_blender.py`; il 25/12 su f4b12430 le due insieme davano 22 falliti, dopo la correzione 0.
+  - Criteri:
+    - [x] a. il driver non sostituisce i moduli già importati · `python3 -m pytest -q scripts/tests/test_render_map_blender.py -k non_sostituisce`
+    - [x] b. i quindici moduli delle mappe passano in parallelo · `python3 -m pytest -q -n auto scripts/tests/test_{resa_mappe,simboli_mappe,stile_per_mappa,contratti_mappe,collaudo_mappe,composizione_mappe,mappe_muri_e_copertura,verifica_mappe,genera_fogli_salita,export_map_png,confronta_mappe,qualita_mappe,misura_mappe_schede,render_map_blender,memoria_storica}.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
