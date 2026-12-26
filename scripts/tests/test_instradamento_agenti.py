@@ -15,6 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import instradamento_agenti as ia  # noqa: E402
+import scala_modelli as sm  # noqa: E402
 import vincolo_skill as vs  # noqa: E402
 
 AGENTI = {p.stem for p in (ia.ROOT / ".claude" / "agents").glob("*.md")}
@@ -313,9 +314,12 @@ class _BaseCancello(unittest.TestCase):
 
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
-        p = mock.patch.object(ia, "REGISTRO", self.tmp / "reg.jsonl")
-        p.start()
-        self.addCleanup(p.stop)
+        for p in (mock.patch.object(ia, "REGISTRO", self.tmp / "reg.jsonl"),
+                  # le tracce delle chiamate (R-381): mai quelle vere del container
+                  mock.patch.dict(os.environ, {"SCALA_MODELLI_REGISTRO": str(self.tmp / "scala.jsonl")}),
+                  mock.patch.object(sm, "REGISTRO_LOCALE", self.tmp / "scala-locale.jsonl")):
+            p.start()
+            self.addCleanup(p.stop)
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp)
@@ -679,6 +683,119 @@ class TestTrascrizioneAssente(_BaseCancello):
             self.assertEqual(ia.main(["--deroga", "motivo lungo abbastanza"]), 0)
         r = [json.loads(x) for x in ia.REGISTRO.read_text().splitlines()]
         self.assertEqual(r[-1]["sessione"], "s9")
+
+
+class TestTrascrizioneSenzaChiamate(_BaseCancello):
+    """R-381: il cancello non riceve una trascrizione (sessione servita da `claude mcp
+    serve`): resta la traccia che l'hook di `scala_modelli.py` scrive al momento della
+    chiamata. Con una trascrizione leggibile le tracce non valgono."""
+
+    CATENA = ("integratore-dm", "regolista", "autore-documenti")
+
+    def _chiama(self, *agenti: str, sessione: str = "s1") -> None:
+        for nome in agenti:  # l'hook vero, come lo lancia Claude Code prima di Agent
+            ev = json.dumps({"tool_name": "Agent", "session_id": sessione,
+                             "tool_input": {"subagent_type": nome, "prompt": "x"}})
+            with mock.patch.object(sys, "stdin", io.StringIO(ev)):
+                self.assertEqual(sm.main(["--hook"]), 0)
+
+    def _spingi(self, trascrizione: str = "") -> "tuple[int, str]":
+        """Un push senza trascrizione leggibile: percorso vuoto, o inesistente."""
+        ev = {"tool_name": "Bash", "tool_input": {"command": "git push -u origin ramo"},
+              "session_id": "s1", "transcript_path": trascrizione}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            codice = ia.hook_cancello(json.dumps(ev))
+        return codice, err.getvalue()
+
+    def _blocco_di(self, err: str) -> str:
+        return err.split("manca la chiamata Agent di")[1].split(". Chiamali")[0]
+
+    def test_senza_percorso_di_trascrizione_la_catena_chiamata_passa(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        self.assertEqual(self._spingi()[0], 0)
+
+    def test_trascrizione_leggibile_senza_agent_le_tracce_non_valgono(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        codice, err = self._push([])  # leggibile, con «Nodo:», nessuna chiamata Agent
+        self.assertEqual(codice, 2)
+        for nome in self.CATENA:
+            self.assertIn(nome, self._blocco_di(err))
+
+    def test_trascrizione_leggibile_di_sola_pr_link_le_tracce_non_valgono(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        t = self.tmp / "stub.jsonl"
+        t.write_text(json.dumps({"type": "pr-link", "sessionId": "s1", "prNumber": 1}) + "\n",
+                     encoding="utf-8")
+        self.assertEqual(self._spingi(str(t))[0], 2)
+
+    def test_trascrizione_leggibile_parziale_non_si_completa_con_le_tracce(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        codice, err = self._push([_uso_agente("integratore-dm"), _uso_agente("autore-documenti")])
+        self.assertEqual(codice, 2)
+        self.assertEqual(self._blocco_di(err).strip(), "regolista")
+
+    def test_trascrizione_senza_chiamate_e_nessuna_traccia_blocca(self) -> None:
+        self._istruzioni()
+        codice, err = self._spingi()
+        self.assertEqual(codice, 2)
+        for nome in self.CATENA:
+            self.assertIn(nome, self._blocco_di(err))
+
+    def test_trascrizione_senza_chiamate_e_catena_incompleta_blocca(self) -> None:
+        self._istruzioni()
+        self._chiama("integratore-dm", "autore-documenti")
+        codice, err = self._spingi()
+        self.assertEqual(codice, 2)
+        self.assertEqual(self._blocco_di(err).strip(), "regolista")
+
+    def test_trascrizione_senza_chiamate_e_tracce_di_un_altra_sessione_blocca(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA, sessione="altra")
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_e_tracce_senza_sessione_blocca(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA, sessione=None)
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_e_registro_delle_tracce_rotto_blocca(self) -> None:
+        self._istruzioni()
+        (self.tmp / "scala.jsonl").write_text('{"sessione": "s1", "agente"\nnon json\n[1]\n'
+                                             '{"sessione": "s1", "agente": null}\n',
+                                             encoding="utf-8")
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_un_registro_che_l_hook_non_scrive_non_vale(self) -> None:
+        self._istruzioni()
+        (self.tmp / "scala-locale.jsonl").write_text("".join(
+            json.dumps({"ora": "2999-01-01T00:00:00+00:00", "sessione": "s1", "agente": a}) + "\n"
+            for a in self.CATENA), encoding="utf-8")
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_le_tracce_prima_della_catena_non_valgono(self) -> None:
+        # in una sessione lunga le chiamate di un lavoro finito non coprono la catena nuova
+        (self.tmp / "scala.jsonl").write_text("".join(
+            json.dumps({"ora": "2020-01-01T00:00:00+00:00", "sessione": "s1", "agente": a}) + "\n"
+            for a in self.CATENA), encoding="utf-8")
+        self._istruzioni()
+        self.assertEqual(self._spingi()[0], 2)
+        self._chiama(*self.CATENA)
+        self.assertEqual(self._spingi()[0], 0)
+
+    def test_trascrizione_persa_le_tracce_non_valgono_da_nodo(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        ev = {"tool_name": "Bash", "tool_input": {"command": "git push"}, "session_id": "s1",
+              "transcript_path": str(self.tmp / "non-c-e.jsonl")}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(ia.hook_cancello(json.dumps(ev)), 2)
+        self.assertIn("Nodo", err.getvalue())
 
 
 class TestCancelloCanone(unittest.TestCase):

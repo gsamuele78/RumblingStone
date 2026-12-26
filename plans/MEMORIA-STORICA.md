@@ -8012,3 +8012,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** portata 1,5 m e 3 m (Jfs, 13/12), al posto dei 3 m e 4,5 m del 1/12.
 - **Misura:** il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio; nessuna tattica cambia. La riga 96 dello specchietto passa dall'obliquo «a metà» del 5/12 ai tre quarti del 16/12 (MS-0461): con 7 punti 15 m avanti e 7,5 m su, non 21 m e 10,5 m. La serata del 14/12 si è giocata con la regola di allora, e l'esito (drago fuori portata) non cambia.
 - **Questioni aperte:** I gradi di Saltare di Tordek al 14° non sono attestati. Sul ramo di gruppo la portata è già giusta in `05b`, `05c` e `05d`, ma ARC07-DEF-4 e `05c` hanno ancora le mura vecchie: li riallinea un altro thread.
+
+### MS-0643 · 2026-12-26 · R-381: il cancello della catena senza trascrizione
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-381
+- **Temi:** cancello catena agenti trascrizione hook scala_modelli registro deroga claude mcp serve
+- **Origine:** difetto visto sulle PR #1136 e successive; numero del nodo dato dal coordinatore il 26/12.
+- **Testo:** quando la trascrizione non si legge, `instradamento_agenti.py` conta le chiamate che l'hook di `scala_modelli.py` scrive nel registro, per la stessa sessione e dopo l'ultima «Catena:». La causa è dedotta: in una sessione `claude mcp serve` non c'è su disco una sua trascrizione, e l'input dell'hook non è visibile.
+- **Decisioni:** una prima versione univa sempre tracce e trascrizione; `piattaforma` l'ha bocciata perché allargava il cancello.
+- **Misura:** con lo script di main 3 prove rosse; dopo, 153 passate.
+- **Questioni aperte:** contano le chiamate negate o mai partite; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
+- **Numero:** MS-0643.

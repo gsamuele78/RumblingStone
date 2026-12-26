@@ -27,6 +27,11 @@ repo (ADR-0140):
   trascrizione non c'è più, il cancello li ritrova lì filtrando per ``session_id``
   (R-187). Se mancano trascrizione e registro blocca, come prima. Limite: il
   registro è locale al container.
+  Solo se la trascrizione manca (``transcript_path`` vuoto, assente o
+  illeggibile: sessione servita da ``claude mcp serve``) si contano anche le
+  chiamate che l'hook PreToolUse su Agent (``scala_modelli.py``) ha scritto nel
+  suo registro per la stessa sessione, dopo l'ultima «Catena:» registrata
+  (R-381). Con una trascrizione leggibile quelle tracce non valgono.
 
 Il blocco vale solo per una catena **scritta**: un riconoscimento per parole
 che sbaglia non ferma mai il lavoro.
@@ -83,6 +88,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_metriche as em  # noqa: E402
 import instradamento_skill as isk  # noqa: E402
 import catena_agenti as ca  # noqa: E402
+import scala_modelli as sm  # noqa: E402
 from dmcore import gh  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -573,6 +579,29 @@ def _trascrizione_persa(ev: dict) -> bool:
     return False
 
 
+def _chiamate_tracciate(sessione: "str | None") -> "set[str]":
+    """Gli agenti che l'hook PreToolUse su Agent (``scala_modelli.py``) ha scritto per questa
+    sessione nel suo registro (``registro_predefinito``), per quando la trascrizione non c'è
+    (R-381). Vale solo la riga con lo stesso ``session_id`` e, se il registro del cancello ha
+    una «Catena:» della sessione, scritta dopo l'ultima: in una sessione lunga le chiamate di
+    un lavoro finito non coprono la catena nuova. La riga si scrive prima che la chiamata
+    parta: dice che l'agente è stato chiesto, non che è partito o che ha finito. Se l'hook
+    ripiega sul registro locale perché il condiviso non si scrive, qui non si vede e il
+    cancello blocca."""
+    if not sessione:
+        return set()
+    catene = [str(d.get("ts")) for d in _eventi_della_sessione(sessione)
+              if d.get("evento") == "catena"]
+    da = sm._quando(catene[-1]) if catene else None
+
+    def dopo(riga: dict) -> bool:
+        quando = sm._quando(riga.get("ora"))
+        return da is None or (quando is not None and quando >= da)
+
+    return {d["agente"] for d in sm._jsonl(sm.registro_predefinito())
+            if d.get("sessione") == sessione and isinstance(d.get("agente"), str) and dopo(d)}
+
+
 def storia_sessione(trascrizione: "str | None",
                     sessione: "str | None" = None) -> "tuple[set[str], list[str]]":
     """Tutti gli agenti chiamati nella sessione e le deroghe scritte, con il motivo.
@@ -580,11 +609,14 @@ def storia_sessione(trascrizione: "str | None",
     La trascrizione è la fonte; ogni volta che si legge, la storia (e se c'è la riga
     «Nodo:») entra nel registro come evento «storia». Se la trascrizione sparisce o è
     solo la parte dopo un riavvio, la storia si unisce a quella del registro per
-    sessione (R-187). Senza l'uno né l'altra: insiemi vuoti, il cancello blocca."""
+    sessione (R-187). Solo quando la trascrizione non si legge affatto si aggiungono le
+    tracce scritte al momento della chiamata (R-381): una trascrizione leggibile che non
+    riporta un agente non si corregge con le tracce. Senza nessuna fonte: insiemi vuoti, il
+    cancello blocca."""
     letta = _storia_dal_trascritto(trascrizione)
     prima_a, prima_d = _storia_dal_registro(sessione)
     if letta is None:
-        return prima_a, prima_d
+        return prima_a | _chiamate_tracciate(sessione), prima_d
     agenti, deroghe = letta
     deroghe = [d.strip() for d in deroghe]
     nodo = nodo_dalla_trascrizione(trascrizione)
