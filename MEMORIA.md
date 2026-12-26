@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-380: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-382: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-151: cronologia di ADR-0164 nei file dell'ARC-09, Azarr Kul in Fase 3 al Day… | 🟡 Il nodo resta aperto finché il controllo delle voci non gira da main dal 4 gennaio 2027; aperti il convoglio da Dauth, il +190 e l'EL delle scene a livello 13 |
 | 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede degli eroi dell'ARC-08: la nota del DM su Schivare in `ARC08-15`… | ✅ Una riga, non stampata nei PDF dei giocatori |
