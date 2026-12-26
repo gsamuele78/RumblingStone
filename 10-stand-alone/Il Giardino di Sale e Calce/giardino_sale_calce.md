@@ -30,7 +30,7 @@ Le righe della tabella delle conseguenze qui sotto che non compaiono in questa t
 | 10 | difensori: «Drow sabotaggio» +1 (una strada in meno per la Fase 3). Attaccanti: la prima ondata drow della Fase 3 perde un'ondata |
 | 11 | difensori invariati. Attaccanti: se fallisce, la cisterna è la testa di ponte della Fase 3 sotto il Mercato del Ponte |
 | 13 | attaccanti: in Fase 3 i ragni escono dai pozzi di luce: un assassinio automatico su un comandante |
-| 14 | attaccanti: se Karkator è fuggito, il suo rituale con Sonjak si gioca in Fase 3 e non in Fase 2: è la stessa carta evento in più, GS 16 |
+| 14 | attaccanti: se Karkator è fuggito, il suo rituale con Sonjak si gioca in Fase 3 e non in Fase 2: è la stessa carta evento in più, con lo stesso grado di sfida |
 | 15 | difensori: la Fase 2 si combatte senza i PG sulle mura: il rito di Carta 12 avanza |
 | 16 | difensori: il Collezionista lascia stare per una fase il Conte Valerius o un altro fronte che scegli tu. Attaccanti: il clock del Collezionista sale di 1; Sonjak non lo sa, e la Fase 3 non cambia |
 
