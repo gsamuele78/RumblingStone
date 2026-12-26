@@ -7938,7 +7938,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0637 · 2026-12-26 · R-382: scontri dell'arco 09 da tarare al 13° e forze dell'orda in campaign-coherence
 
 - **Data:** 2026-12-26
-- **PR:** —
+- **PR:** #1139
 - **ADR:** ADR-0164, ADR-0118
 - **Nodo:** R-382
 - **Temi:** arc-09 rituale hella nimon's gap grado di sfida livello 13 orda rethmar armate calcoli coerenza
