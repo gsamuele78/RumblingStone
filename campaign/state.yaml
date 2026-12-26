@@ -129,7 +129,7 @@ archi:
 - arco: 09 P2B Torneo di Dauth (Tordek)
   tempo: preparato
   stato: '**preparato in anticipo**'
-  march_clock: Day 25-34
+  march_clock: Day 25-34 (Torneo Day 30-32)
   pg_livello: '13'
   note: +300 mercenari nani
 - arco: 09 P2C Salvatore Mercante
@@ -613,7 +613,7 @@ scenari_rethmar:
 march_clock:
   giorno_corrente: 19
   giorno_arrivo: 42
-  finestra: PG-quest window = Arc 09, Days 20-41
+  finestra: PG-quest window = Arc 09, Days 20-42
   waypoints:
   - giorno: '1'
     waypoint: Horde leaves Fane of Tiamat (Shaar)
@@ -644,6 +644,9 @@ march_clock:
     stato: ⏳ Pending
   - giorno: '**42**'
     waypoint: '**Horde arrives at Rethmar and encamps**'
+    stato: ⏳ Pending
+  - giorno: '**43–45**'
+    waypoint: '**Siege of Rethmar**: Day 43 Phase 1, Day 44 Phase 2 (with the Cistern front), Day 45 Phases 3-4 (ADR-0164)'
     stato: 🎯 **Rethmar assault begins**
 
 # ---------------------------------------------------------------------------
