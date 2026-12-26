@@ -17,43 +17,16 @@
       "rect": [
         10,
         4,
-        6,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        17,
-        4,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        19,
-        4,
-        2,
+        10,
         1
       ]
     },
     {
       "terrain": "🟨",
       "rect": [
-        24,
+        20,
         4,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "🟨",
-      "rect": [
-        29,
-        4,
-        1,
+        10,
         1
       ]
     },
@@ -62,34 +35,34 @@
       "rect": [
         10,
         5,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        20,
+        5,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
         7,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        18,
-        5,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "🟨",
-      "rect": [
-        24,
-        5,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "🟨",
-      "rect": [
-        29,
-        5,
-        1,
+        2,
         1
       ]
     },
@@ -97,7 +70,43 @@
       "terrain": "⬜",
       "rect": [
         10,
-        6,
+        8,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        9,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        10,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        11,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        12,
         2,
         1
       ]
@@ -107,16 +116,7 @@
       "rect": [
         10,
         13,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        17,
-        13,
-        2,
+        9,
         1
       ]
     },
@@ -125,16 +125,7 @@
       "rect": [
         10,
         14,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        17,
-        14,
-        2,
+        9,
         1
       ]
     },
@@ -148,64 +139,136 @@
       ]
     },
     {
-      "terrain": "🟤",
+      "terrain": "⬜",
       "rect": [
-        33,
+        17,
+        16,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        17,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        18,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        19,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        20,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
         21,
-        1,
+        2,
         1
       ]
     },
     {
       "terrain": "🟤",
       "rect": [
-        30,
+        28,
+        21,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        16,
         22,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        26,
+        22,
+        12,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
         4,
+        23,
+        5,
         1
       ]
     },
     {
       "terrain": "🟤",
       "rect": [
-        37,
-        22,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
+        14,
+        23,
         9,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        24,
+        23,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        34,
         23,
         4,
         1
       ]
     },
     {
-      "terrain": "⬜",
+      "terrain": "🟤",
       "rect": [
-        17,
-        23,
         2,
+        24,
+        14,
         1
       ]
     },
     {
       "terrain": "🟤",
       "rect": [
-        19,
-        23,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        27,
-        23,
+        20,
+        24,
         7,
         1
       ]
@@ -213,26 +276,26 @@
     {
       "terrain": "🟤",
       "rect": [
-        37,
+        0,
+        25,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        8,
+        25,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
         23,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        10,
-        24,
-        7,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        17,
-        24,
+        25,
         2,
         1
       ]
@@ -240,75 +303,14 @@
     {
       "terrain": "🟤",
       "rect": [
-        19,
-        24,
+        0,
+        26,
         2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        25,
-        24,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        30,
-        24,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        36,
-        24,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        13,
-        25,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        22,
-        25,
-        7,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        39,
-        25,
-        1,
         1
       ]
     }
   ],
   "structures": [
-    {
-      "type": "🪵",
-      "at": [
-        23,
-        4
-      ]
-    },
     {
       "type": "🪜",
       "at": [
@@ -331,57 +333,19 @@
       ]
     },
     {
+      "type": "🪵",
+      "at": [
+        22,
+        5
+      ]
+    },
+    {
       "type": "🪜",
       "rect": [
         10,
         7,
         2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        10,
-        8,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        10,
-        9,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        10,
-        10,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        10,
-        11,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        10,
-        12,
-        2,
-        1
+        6
       ]
     },
     {
@@ -390,16 +354,7 @@
         12,
         13,
         5,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        12,
-        14,
-        5,
-        1
+        2
       ]
     },
     {
@@ -408,108 +363,48 @@
         17,
         16,
         2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        17,
-        17,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        17,
-        18,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        17,
-        19,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        17,
-        20,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        17,
-        21,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        17,
-        22,
-        2,
-        1
+        6
       ]
     },
     {
       "type": "🪨",
       "rect": [
-        34,
-        22,
-        3,
-        1
-      ]
-    },
-    {
-      "type": "🪨",
-      "rect": [
-        21,
-        23,
-        3,
-        1
-      ]
-    },
-    {
-      "type": "🪨",
-      "rect": [
-        34,
-        23,
-        3,
-        1
-      ]
-    },
-    {
-      "type": "🪨",
-      "rect": [
-        21,
+        4,
         24,
         3,
         1
       ]
     },
     {
-      "type": "🪜",
-      "at": [
-        29,
-        24
+      "type": "🪨",
+      "rect": [
+        27,
+        22,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        27,
+        23,
+        2,
+        1
       ]
     }
   ],
   "hazards": [
+    {
+      "type": "🕳",
+      "at": [
+        23,
+        24
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
     {
       "type": "🕳",
       "at": [
@@ -531,14 +426,46 @@
       "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
     },
     {
-      "type": "💀",
+      "type": "🕳",
       "at": [
         23,
-        5
+        25
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        24,
+        25
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "💀",
+      "rect": [
+        20,
+        4,
+        2,
+        2
       ],
       "label": "soffitto instabile",
       "codice": "crollo-ovest",
-      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su V-X 5-6, Riflessi CD 15 annulla"
+      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla"
+    },
+    {
+      "type": "💀",
+      "at": [
+        22,
+        4
+      ],
+      "label": "soffitto instabile",
+      "codice": "crollo-ovest",
+      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla"
     }
   ],
   "units": [
@@ -548,7 +475,7 @@
       "token": "🟣",
       "area": {
         "rect": [
-          21,
+          20,
           4,
           2,
           2
@@ -616,7 +543,7 @@
         17,
         16,
         2,
-        7
+        6
       ],
       "verso": "N",
       "quota_da": "-21 m",
@@ -628,18 +555,11 @@
         4
       ],
       "verso": "N"
-    },
-    {
-      "at": [
-        29,
-        24
-      ],
-      "verso": "S"
     }
   ],
   "tattiche": [
-    "Galleria del gruppo: soffitto instabile nel tratto 13-15; il crollo piccolo non seppellisce ma taglia la galleria.",
-    "L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori cercano di abbattere il puntello vecchio."
+    "Galleria del gruppo: soffitto instabile sopra l'ogre (U5-W6); il crollo non seppellisce ma taglia la galleria.",
+    "L'ogre, grande, occupa la camera (U5-V6) a sette quadretti dai puntelli; i tre hobgoblin guastatori cercano di abbattere il puntello marcio (W6)."
   ],
   "evoluzione": [
     {
@@ -651,7 +571,7 @@
     {
       "stato": "Puntello abbattuto",
       "trigger": "Forza CD 20 riuscita",
-      "griglia": "tratto 13-15 segnato come crollo",
+      "griglia": "zona U5-W6 segnata come crollo",
       "effetto": "Riflessi CD 15 o 3d6"
     }
   ],
@@ -671,10 +591,16 @@
   "taglie": [
     {
       "at": [
-        21,
+        20,
         4
       ],
       "taglia": "grande"
+    }
+  ],
+  "deroghe": [
+    {
+      "codice": "zone/separate",
+      "motivo": "la fenditura 1,5 m taglia la galleria di Zeth di proposito: il passaggio e' un salto (disegno approvato, foglio 2)"
     }
   ]
 }

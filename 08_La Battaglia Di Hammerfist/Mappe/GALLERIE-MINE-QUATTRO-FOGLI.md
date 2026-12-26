@@ -1,12 +1,22 @@
 # GALLERIE DELLA MINA DI ARC-08: QUATTRO FOGLI
 
-> **Stato**: master delle mappe vere, nello stile delle mappe approvate. Fonte: schizzo DM in `/mnt/project-files/simboli-mappe/gallerie-schizzo/`. Scala 1,5 m a quadretto. Ogni foglio è generato dal suo contratto JSON in `gallerie-mine/` (`compile_map_json.py`): non modificare la griglia a mano.
+> **Stato**: master delle mappe vere, allineato al disegno approvato `simboli-mappe/gallerie-v2/disegno.py` (griglia cella per cella). Ogni foglio è generato dal suo contratto JSON in `gallerie-mine/` (`compile_map_json.py`): non modificare la griglia a mano, rigenerala dal JSON. Scala 1,5 m a quadretto. Quote e misure che il testo non dà restano INFERRED. Il testo di DEF-2 non è toccato.
 > Quote e misure che il testo non dà restano INFERRED. Il testo di DEF-2 non è toccato.
 
 
 
 
 
+
+---
+
+---
+
+---
+
+---
+
+---
 
 ---
 
@@ -22,25 +32,17 @@
 ```
 GALLERIE 1 DI 4: Zeth-A in pianta, frattura e fenditura
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF AG AH AI AJ AK AL AM AN AO AP AQ AR AS AT AU AV
-01 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+01 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 02 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-03 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 ⛰ ⛰ ⛰ 🟫 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🟤 ⛰ ⛰ 🟤 🟤 ⛰
-06 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🕳 🟤 🟤 🟤 🟤 🪜 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰
-07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🕳 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰
+03 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 ⛰ ⛰ ⛰ 🟫 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 ⛰ ⛰ ⛰ ⛰ 🟫 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🟤 🟤 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ 🪨 🪨 🟤 ⛰ ⛰ ⛰ 🟤 🟤 ⬜ 🟤 🟤 🟤 🟤 ⛰ ⛰ 🟤 ⛰ ⛰
+06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ 🟤 🟤 🟤 🪨 🪨 🪨 🕳 ⛰ 🟤 🟤 🟤 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
+07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🕳 🕳 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
-@stile simboli
-@scritta F2 ; STRETTOIA
-@scritta A6 ; FRATTURA
-@scritta O2 ; TORRE OVEST: FOGLIO 2
-@scritta Y2 ; ZETH-A: VECCHIA, 372
-@scritta AO2 ; TORRE EST: FOGLIO 3
-@scritta R8 ; FENDITURA
-@scritta Y8 ; GIÙ: FOGLIO 4
 @tipo tattica caverna
 @luogo Zeth-A, galleria antica sotto Hammerfist
 @quota −21 m ; quota della galleria, INFERRED
@@ -58,6 +60,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|
 | 🕳 fenditura 1,5 m | T6 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
 | 🕳 fenditura 1,5 m | T7 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
+| 🕳 fenditura 1,5 m | U7 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -95,8 +98,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 ⬜ 🔴 ⬜ ⬜ 🟣 🟣 🪵 🟨 🟨 🟨 🪜 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 ⬜ ⬜ ⬜ 🟣 🟣 💀 🟨 🟨 🟨 🟨 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 ⬜ 🔴 ⬜ 🟣 🟣 💀 🟨 🟨 🟨 🟨 🪜 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 ⬜ ⬜ 🟣 🟣 🪵 🟨 🟨 🟨 🟨 🟨 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -112,53 +115,50 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 19 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 20 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 21 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-22 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-23 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 ⛰ ⛰
-24 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🕳 ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤
-25 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⬜ ⬜ 🟤 🟤 🪨 🪨 🪨 🕳 🟤 🟤 🟤 🟤 🪜 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤
-26 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤
-27 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+22 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
+24 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ 🕳 🟤 🟤 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰
+25 ⛰ ⛰ 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🕳 🕳 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+26 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🕳 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+27 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 28 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 29 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 30 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
-@stile simboli
-@ruolo V5-W6 ; gigante
-@ruolo S5-S5 ; hobgoblin
-@ruolo R6-R6 ; hobgoblin
-@ruolo Q5-Q5 ; hobgoblin
-@scritta K3 ; TORRE OVEST: CAMERA
-@scritta N11 ; RAMO NUOVO DEI NANI
-@scritta E29 ; ZETH-A VECCHIA: FOGLIO 1
 @tipo tattica caverna
-@nome 🕳 ; Fenditura 1,5 m, fonda 6 m
-@nome 🟨 ; Scavo di stanotte, roccia chiara
 @luogo Sotto la Torre Ovest, camera e ramo dei nani
 @quota -9 m ; camera Ovest, INFERRED
 @dislivello -21 m ; Zeth-A sotto la torre, INFERRED
+@deroga zone/separate ; la fenditura 1,5 m taglia la galleria di Zeth di proposito: il passaggio e' un salto (disegno approvato, foglio 2)
 @nome 🪵 ; Puntello di legno vecchio
 @nome 🪜 ; Scala a gradini, quota in metri
 @nome 💀 ; Soffitto instabile: zona di crollo
-@taglia V5 ; grande
+@nome 🟨 ; Scavo di stanotte, roccia chiara
+@nome 🕳 ; Fenditura 1,5 m, fonda 6 m
+@taglia U5 ; grande
 @sale K8-L13 ; N ; -13 m ; -9 m
 @sale M14-Q15 ; O ; -17 m ; -13 m
-@sale R17-S23 ; N ; -21 m ; -17 m
+@sale R17-S22 ; N ; -21 m ; -17 m
 @sale AB5 ; N
-@sale AD25 ; S
-@mark 1 ; W6 ; Ogre (INFERRED)
+@mark 1 ; V6 ; Ogre (INFERRED)
 @mark 2 ; S5 ; Hobgoblin guastatore
 @mark 3 ; R6 ; Hobgoblin guastatore
 @mark 4 ; Q5 ; Hobgoblin guastatore
-@mark 5 ; X5 ; Puntello marcio: cade la volta, non la torre
-@mark 6 ; AC5 ; Puntello della mina (ne basta uno)
+@zone U5-V6 ; soffitto instabile ; crollo-ovest
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
 
 | Elemento | Dove (coord.) | Effetto meccanico 3.5 |
 |---|---|---|
-| 💀 soffitto instabile | V-X 5-6 | Puntello marcio in X5: si strappa con un'azione di movimento, senza prova; crollo 3d6, Riflessi CD 15 annulla; poi calcinacci |
+| 🕳 fenditura 1,5 m | X25 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
+| 🕳 fenditura 1,5 m | Y24 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
+| 🕳 fenditura 1,5 m | Y25 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
+| 🕳 fenditura 1,5 m | X26 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
+| 🕳 fenditura 1,5 m | Y26 | Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15 |
+| 💀 soffitto instabile | U5–V6 | Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla |
+| 💀 soffitto instabile | W5 | Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -166,13 +166,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 | Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
 |---|---|---|---|---|---|
-| Nemici | Ogre | 🟣 | 1 | INFERRED | V5–W6 |
+| Nemici | Ogre | 🟣 | 1 | INFERRED | U5–V6 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | S5 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | R6 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Q5 |
 
-- Soffitto instabile sopra l'ogre e sul quadretto davanti (V-X): il crollo piccolo non seppellisce; lascia calcinacci (terreno difficile) e la via resta aperta.
-- L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori stanno dietro di lui, verso le scalinate; la camera è alle spalle dei pregen.
+- Galleria del gruppo: soffitto instabile sopra l'ogre (U5-W6); il crollo non seppellisce ma taglia la galleria.
+- L'ogre, grande, occupa la camera (U5-V6) a sette quadretti dai puntelli; i tre hobgoblin guastatori cercano di abbattere il puntello marcio (W6).
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
@@ -180,7 +180,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Puntello marcio strappato | un PG usa un'azione di movimento | tratto V-X segnato come crollo | Riflessi CD 15 o 3d6 |
+| Puntello abbattuto | Forza CD 20 riuscita | zona U5-W6 segnata come crollo | Riflessi CD 15 o 3d6 |
 
 > Tre scalinate, quote INFERRED: -9, -13, -17, -21 m. Il gomito taglia la vista: l'arco non passa l'angolo.
 
@@ -204,14 +204,14 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 01 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🪵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪵 🪵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-10 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-11 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⚫ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+10 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⚫ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+11 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 12 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 💧 💧 💧 ⬜ 🟣 🟣 ⬜ 🔴 ⬜ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 💧 💧 💧 ⬜ 🟣 🟣 ⬜ ⬜ 🔴 ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -222,26 +222,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 19 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 20 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 21 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-22 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-23 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-24 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-25 ⛰ 🟤 🟤 🪨 🪨 🪨 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🟤 🪜 🪜 🟤 🟤 🟤 ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-26 ⛰ 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 🟤 🪜 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-27 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+22 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+24 ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ 🪨 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+25 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ 🟤 🟤 🪜 🪜 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰
+26 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ 🟤 🟤 🟤 🪨 🪨 🪨 🟤 🟤 🟤 🟤 ⛰ ⛰
+27 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰
 28 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 29 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 30 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
-@stile simboli
-@ruolo M12-N13 ; gigante
-@ruolo P12-P12 ; hobgoblin
-@ruolo Q13-Q13 ; hobgoblin
-@ruolo R11-R11 ; veterano
-@scritta N4 ; TORRE EST: CAMERA
-@scritta R16 ; RAMO NUOVO DEI NANI
-@scritta T21 ; SCALA DI MEZZO BAGNATA
-@scritta E29 ; ZETH-A VECCHIA: FOGLIO 1
 @tipo tattica caverna
 @luogo Sotto la Torre Est, camera e nicchia del sergente
 @quota -7,5 m ; camera Est, 1,5 m sopra la galleria, INFERRED
@@ -251,8 +242,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @nome 💧 ; Pozza d'acqua 2x3 sul pavimento
 @nome 🪜 ; Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 12 in discesa)
 @taglia M12 ; grande
-@sale I5 ; N
-@sale L26 ; S
+@sale I9 ; N
 @sale I10-J11 ; N ; -9 m ; -7,5 m
 @sale M14-N17 ; N ; -13 m ; -9 m
 @sale R18-W19 ; O ; -17 m ; -13 m
@@ -260,12 +250,15 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 1 ; N13 ; Ogre (INFERRED)
 @mark 2 ; P12 ; Hobgoblin guastatore
 @mark 3 ; Q13 ; Hobgoblin guastatore
-@mark 4 ; R11 ; Sergente
+@mark 4 ; S10 ; Sergente
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
 
-Buio: nessuna luce oltre a quella che il gruppo porta.
+| Elemento | Dove (coord.) | Effetto meccanico 3.5 |
+|---|---|---|
+| Luce | … | [luce/oscurità, scurovisione a X m] |
+| Terreno | … | [difficile ×2, copertura +4 CA, occultamento 20%…] |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -276,11 +269,11 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 | Nemici | Ogre | 🟣 | 1 | INFERRED | M12–N13 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | P12 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Q13 |
-| Nemici | Sergente | ⚫ | 1 | — | R11 |
+| Nemici | Sergente | ⚫ | 1 | — | S10 |
 
-- Pozza 2x3 fra l'ogre e la camera, al ginocchio di un nano: terreno difficile (2 quadretti per quadretto, niente corsa né carica; Acrobazia +2 alla CD). L'ogre sta all'asciutto, un quadretto oltre il bordo.
-- Il sergente sta nella nicchia (R-S, 7-11) col lume schermato, e tiene sotto tiro la galleria e la testa della scala.
-- La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: in discesa correndo o caricando, Equilibrio CD 12; fallito di 5 o piu': proni.
+- Pozza 2x3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio CD 12 per correre o caricare.
+- Il sergente sta nella nicchia (17-18, 6-12) col lume schermato, e tiene sotto tiro galleria e gradini.
+- La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 12 in discesa; fallito di 5 o piu': proni.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
@@ -288,7 +281,7 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Acqua sui gradini | primo che scende o corre sulla scalinata di mezzo | gradini R18-W19 bagnati | Equilibrio CD 12 |
+| Acqua sui gradini | primo che scende o corre sulla scalinata di mezzo | gradini 17-22 bagnati (in legenda) | Equilibrio CD 15 |
 
 > Quote e misure non scritte nel testo: INFERRED, da verificare con il DM. La pozza e' la scelta del DM.
 
@@ -317,30 +310,24 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-10 ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🪜 🪜 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-11 ⬜ ⬜ ⬜ 🚪 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🪜 🪜 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 ⬜ ⬜ ⬜ ⬛ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔴 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🪜 🪜 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
-13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🔴 🟤 🟤 ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
-14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🪜 ⛰ ⛰
-15 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+10 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🪜 🪜 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+11 ⬜ ⬜ ⬜ 🚪 🟤 🪨 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🪜 🪜 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+12 ⬜ ⬜ ⬜ ⬛ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🟤 🔴 ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ 🪜 🪜 ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
+13 ⬜ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🔴 🟤 ⛰ ⛰ ⛰ 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
+14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🪜 ⛰ ⛰
+15 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟤 ⛰ ⛰ ⛰
 16 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 
 @north N
-@stile simboli
-@ruolo O12-O12 ; hobgoblin
-@ruolo O13-O13 ; hobgoblin
-@scritta E3 ; ZETH-B: VECCHIA, 372
-@scritta E9 ; PARETE DELLA RUNA
-@scritta AH16 ; POZZO SU: FOGLIO 1
-@nome ⬛ ; Parete di roccia lavorata, accanto alla porta della runa
 @tipo tattica caverna
 @luogo Zeth-B, galleria antica verso la giunzione M7-E
 @quota -36 m ; livello -2 della M7-S, INFERRED
 @dislivello +1,5 m ; la galleria sale verso est
-@deroga zone/separate ; la parete con la runa separa la galleria dalla M7-E di proposito: si apre a colpi (durezza 8, 90 pf), con scolpire pietra o con disintegrazione; la runa è già scattata
+@deroga zone/separate ; la parete con la runa separa la galleria dalla M7-E di proposito: si apre solo con la runa
 @nome 🚪 ; Punto debole di Zeth, muro di 30 cm (durezza 8, 90 pf, a colpi o con scolpire pietra o disintegrazione)
 @nome 🪜 ; Gradini (+1,5 m) e, a est, il pozzo
+@nome ⬛ ; Parete di roccia lavorata, accanto alla porta della runa
 @sale AL14 ; N
 @sale Z10-AA12 ; E ; -37,5 m ; -36 m
 @mark 1 ; O12 ; Sentinella hobgoblin (INFERRED)
@@ -349,7 +336,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
 
-Buio: nessuna luce oltre a quella che il gruppo porta.
+| Elemento | Dove (coord.) | Effetto meccanico 3.5 |
+|---|---|---|
+| Luce | … | [luce/oscurità, scurovisione a X m] |
+| Terreno | … | [difficile ×2, copertura +4 CA, occultamento 20%…] |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 

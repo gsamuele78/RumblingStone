@@ -16,8 +16,26 @@
       "terrain": "🟨",
       "rect": [
         8,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        8,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        8,
         5,
-        1,
+        2,
         1
       ]
     },
@@ -76,6 +94,15 @@
       ]
     },
     {
+      "terrain": "🟨",
+      "rect": [
+        8,
+        9,
+        2,
+        1
+      ]
+    },
+    {
       "terrain": "⬜",
       "rect": [
         17,
@@ -85,309 +112,7 @@
       ]
     },
     {
-      "terrain": "⬜",
-      "rect": [
-        18,
-        10,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "💧",
-      "rect": [
-        8,
-        11,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        11,
-        11,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        14,
-        11,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        16,
-        11,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "💧",
-      "rect": [
-        8,
-        12,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        11,
-        12,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        14,
-        12,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        17,
-        12,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        17,
-        5,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        23,
-        17,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        12,
-        18,
-        5,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        23,
-        18,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        15,
-        22,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        12,
-        23,
-        4,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        19,
-        23,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        24,
-        23,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        1,
-        24,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        9,
-        24,
-        7,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        19,
-        24,
-        6,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        27,
-        24,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        32,
-        24,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        1,
-        25,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        6,
-        25,
-        5,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        12,
-        25,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        18,
-        25,
-        8,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        27,
-        25,
-        7,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        4,
-        26,
-        7,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        21,
-        26,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟤",
-      "rect": [
-        30,
-        26,
-        2,
-        1
-      ]
-    }
-  ],
-  "structures": [
-    {
-      "type": "🪜",
-      "at": [
-        8,
-        4
-      ]
-    },
-    {
-      "type": "🪵",
-      "at": [
-        9,
-        4
-      ]
-    },
-    {
-      "type": "🪵",
-      "at": [
-        9,
-        5
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
-        8,
-        9,
-        2,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
+      "terrain": "🟨",
       "rect": [
         8,
         10,
@@ -396,7 +121,34 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
+      "rect": [
+        17,
+        10,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        8,
+        11,
+        11,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        8,
+        12,
+        11,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
       "rect": [
         12,
         13,
@@ -405,7 +157,7 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
         12,
         14,
@@ -414,7 +166,7 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
         12,
         15,
@@ -423,7 +175,7 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
         12,
         16,
@@ -432,25 +184,25 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
+        12,
         17,
-        17,
-        6,
+        15,
         1
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
-        17,
+        12,
         18,
-        6,
+        15,
         1
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
         25,
         19,
@@ -459,7 +211,7 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "⬜",
       "rect": [
         25,
         20,
@@ -468,7 +220,16 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "🟤",
+      "rect": [
+        0,
+        21,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
       "rect": [
         25,
         21,
@@ -477,7 +238,25 @@
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "🟤",
+      "rect": [
+        0,
+        22,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        10,
+        22,
+        7,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
       "rect": [
         25,
         22,
@@ -486,64 +265,215 @@
       ]
     },
     {
-      "type": "🪨",
+      "terrain": "🟤",
+      "rect": [
+        1,
+        23,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        8,
+        23,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        25,
+        23,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        26,
+        23,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        3,
+        24,
+        8,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
       "rect": [
         16,
+        24,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
         23,
+        24,
+        8,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        35,
+        24,
         3,
         1
       ]
     },
     {
-      "type": "🪜",
+      "terrain": "🟤",
       "rect": [
+        6,
         25,
-        23,
         2,
         1
       ]
     },
     {
-      "type": "🪨",
+      "terrain": "🟤",
       "rect": [
-        3,
-        24,
-        3,
-        1
-      ]
-    },
-    {
-      "type": "🪨",
-      "rect": [
-        16,
-        24,
-        3,
-        1
-      ]
-    },
-    {
-      "type": "🪜",
-      "rect": [
+        18,
         25,
-        24,
-        2,
+        8,
         1
       ]
     },
     {
-      "type": "🪨",
+      "terrain": "🟤",
       "rect": [
-        3,
+        28,
         25,
-        3,
+        10,
         1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        20,
+        26,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        31,
+        26,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "💧",
+      "rect": [
+        8,
+        11,
+        3,
+        2
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "type": "🪵",
+      "at": [
+        8,
+        3
+      ]
+    },
+    {
+      "type": "🪵",
+      "at": [
+        9,
+        3
       ]
     },
     {
       "type": "🪜",
       "at": [
-        11,
-        25
+        8,
+        8
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        8,
+        9,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        12,
+        13,
+        2,
+        4
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        17,
+        17,
+        6,
+        2
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        25,
+        19,
+        2,
+        6
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        8,
+        23,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        6,
+        24,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        31,
+        25,
+        3,
+        1
       ]
     }
   ],
@@ -589,8 +519,8 @@
       "token": "⚫",
       "quantity": 1,
       "at": [
-        17,
-        10
+        18,
+        9
       ]
     }
   ],
@@ -598,16 +528,9 @@
     {
       "at": [
         8,
-        4
+        8
       ],
       "verso": "N"
-    },
-    {
-      "at": [
-        11,
-        25
-      ],
-      "verso": "S"
     },
     {
       "rect": [
@@ -655,9 +578,9 @@
     }
   ],
   "tattiche": [
-    "Pozza 2x3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio o Acrobazia +5 per correre o caricare (CD 10).",
-    "Il sergente sta nella nicchia (17-18, 6-10) col lume schermato, e tiene sotto tiro galleria e gradini.",
-    "La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 15 in discesa; fallito di 5 o piu': proni."
+    "Pozza 2x3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio CD 12 per correre o caricare.",
+    "Il sergente sta nella nicchia (17-18, 6-12) col lume schermato, e tiene sotto tiro galleria e gradini.",
+    "La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 12 in discesa; fallito di 5 o piu': proni."
   ],
   "evoluzione": [
     {
