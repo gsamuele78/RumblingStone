@@ -7906,3 +7906,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** pacchetti e impronte: 33 e 798, 85 e 1610, 28 e 454; installazione con `--require-hashes` riuscita su linux-x64, anche senza rete con le wheel scaricate.
 - **Questioni aperte:** Jfs deve leggere il confronto e scegliere (lock sì o no, cosa fare di `completo`). Non provati: installazione su linux-arm64, macOS e Windows, lock di `completo`, Dependabot su un file con impronte, `requirements.txt` sotto `converters/`.
 - **Numero:** MS-0634, provvisorio.
+
+### MS-0635 · 2026-12-26 · R-309: nomi e firme degli hook dei plugin si controllano con pluggy
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181
+- **Nodo:** R-309
+- **Temi:** plugin pluggy hookspec hook firme doctor contratto integrazioni entry-point mappa_dipinta
+- **Origine:** scelta di Jfs del 21/12: tenere l'elenco di `integrazioni.toml` e adottare il resto della prassi della community.
+- **Testo:** in produzione il controllo delle firme di pluggy non girava, perché `gestore()` è chiamato solo dai test. Ora `dm.py doctor` (controllo `NOME.hook`) e il test di contratto bocciano un hook `dm_*` con un nome che la specifica non ha o con un argomento senza default in più, senza chiamare l'hook; `gestore()` fa anche `check_pending`. Il contratto chiede un controllo del verificatore per ogni voce di `strumenti`, e il doctor di «immagini» controlla `mappa_dipinta`. ADR-0181 ha la nota che rimanda ad ADR-0193.
+- **Misura:** prove dei plugin, prima 5 rosse, poi 70 passate; `dm.py integrazioni --check` esce 0 con 6 plugin.
+- **Questioni aperte:** `integrazioni --check`, `abilita` e `disabilita` non controllano le firme. `dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e nessun comando li chiama: collegarli sarà un nodo nuovo quando servirà.
+- **Numero:** MS-0635, provvisorio.

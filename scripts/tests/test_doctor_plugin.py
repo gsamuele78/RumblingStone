@@ -140,6 +140,37 @@ class TestGuastoOstile(unittest.TestCase):
         self.assertEqual(set(dp.raccogli(t)), chiavi)
 
 
+class TestContrattoDegliHook(unittest.TestCase):
+    """R-309: nomi e firme degli hook si controllano con pluggy, non solo chiamando `dm_verifica`."""
+
+    OK = ("def dm_verifica():\n"
+          "    return [{'controllo': 'esempio.x', 'stato': 'ok', 'motivo': '', 'luogo': ''}]\n")
+
+    def _errore_hook(self, codice: str) -> str:
+        r = dp.raccogli(_radice(codice))
+        self.assertFalse(r["ok"], codice)
+        controlli = {c["controllo"]: c for c in r["plugin"]["esempio"]["controlli"]}
+        self.assertEqual(controlli["esempio.hook"]["stato"], "errore")
+        return controlli["esempio.hook"]["motivo"]
+
+    def test_guasto_un_nome_di_hook_sbagliato_e_un_errore(self):
+        self.assertIn("dm_verfica", self._errore_hook("def dm_verfica():\n    return []\n"))
+
+    def test_guasto_un_nome_sbagliato_accanto_a_uno_giusto_e_un_errore(self):
+        self.assertIn("dm_su_sessione_chiusaa",
+                      self._errore_hook(self.OK + "def dm_su_sessione_chiusaa(esito):\n    pass\n"))
+
+    def test_guasto_un_argomento_fuori_specifica_e_un_errore_anche_su_un_hook_non_chiamato(self):
+        for hook in ("dm_su_sessione_chiusa(esito, extra)", "dm_su_spegnimento(extra)"):
+            with self.subTest(hook=hook):
+                self.assertIn("extra", self._errore_hook(self.OK + f"def {hook}:\n    pass\n"))
+
+
+    def test_guasto_il_gestore_boccia_il_nome_sbagliato(self):
+        with self.assertRaisesRegex(ig.pluggy.PluginValidationError, "dm_verfica"):
+            ig.gestore(_radice("def dm_verfica():\n    return []\n"))
+
+
 class TestJson(unittest.TestCase):
     def test_json_ha_la_forma_del_contratto(self):
         r = dp.raccogli(_radice("def dm_verifica():\n    return []\n"))
