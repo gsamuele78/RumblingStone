@@ -102,6 +102,10 @@ def difetti_di_contratto(radice: Path, nome: str, voce: dict) -> list[str]:
     controlli = dp.verifica_plugin(radice, nome, voce)
     if not controlli:
         out.append(f"{nome}: il verificatore non dice niente")
+    visti = {c.get("controllo") for c in controlli}
+    for t in dati.get("strumenti", []):
+        if f"{nome}.{t}" not in visti:
+            out.append(f"{nome}: il verificatore non controlla il tool «{t}» di «strumenti»")
     for c in controlli:
         if set(c) != CHIAVI_CONTROLLO:
             out.append(f"{nome}: controllo con chiavi {sorted(c)}")

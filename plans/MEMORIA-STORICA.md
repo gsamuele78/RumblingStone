@@ -7922,6 +7922,19 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `sincronizzatore-giocato` nessun rosso, col ramo di gruppo allineato sulle date; `custode-canone` 8 rossi, tutti corretti; l'ottavo, in `skills/rumblingstone-campaign/references/campaign-coherence.md` (righe 227 e 242), riletto e chiuso. Le voci della coda con formato incompleto erano 20 e sono state sistemate: il controllo esce 0.
 - **Questioni aperte:** dopo il merge il ramo di gruppo va riallineato da main. Le conversioni della Cisterna in assedio sono INFERRED. Le righe 3 e 17 della tabella del Giardino muovono i clock di Sonjak e di Sal, che al Day 44 sono forse già esauriti. In `P1C-Rituale-COMPLETO-SCALE`, «TIMER UPDATE», il rito è al Day 21 e Nimon's Gap cade al 26 invece che al 20. Il Giardino finisce coi PG al 13°, `state.yaml` porta 14. Convoglio da Dauth Day 33 o 36, scelta di Jfs. Il +190 di loxo e centauri aspetta la card del 26/12, e l'orda resta 8.390. L'EL delle scene passate a livello 13 è da riesaminare; il livello 11-12 resta anche in `P1C-Rituale-COMPLETO-SCALE-fight`, nei file del Torneo di Dauth e nel Sabotaggio dei campi drow.
 
+### MS-0636 · 2026-12-26 · R-309: nomi e firme degli hook dei plugin si controllano con pluggy
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181
+- **Nodo:** R-309
+- **Temi:** plugin pluggy hookspec hook firme doctor contratto integrazioni entry-point mappa_dipinta
+- **Origine:** scelta di Jfs del 21/12: tenere l'elenco di `integrazioni.toml` e adottare il resto della prassi della community.
+- **Testo:** in produzione il controllo delle firme di pluggy non girava, perché `gestore()` è chiamato solo dai test. Ora `dm.py doctor` (controllo `NOME.hook`) e il test di contratto bocciano un hook `dm_*` con un nome che la specifica non ha o con un argomento senza default in più, senza chiamare l'hook; `gestore()` fa anche `check_pending`. Il contratto chiede un controllo del verificatore per ogni voce di `strumenti`, e il doctor di «immagini» controlla `mappa_dipinta`. ADR-0181 ha la nota che rimanda ad ADR-0193.
+- **Misura:** prove dei plugin, prima 5 rosse, poi 70 passate; `dm.py integrazioni --check` esce 0 con 6 plugin.
+- **Questioni aperte:** `integrazioni --check`, `abilita` e `disabilita` non controllano le firme. `dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e nessun comando li chiama: collegarli sarà un nodo nuovo quando servirà.
+- **Numero:** MS-0636, provvisorio.
+
 ### MS-0637 · 2026-12-26 · R-382: scontri dell'arco 09 da tarare al 13° e forze dell'orda in campaign-coherence
 
 - **Data:** 2026-12-26

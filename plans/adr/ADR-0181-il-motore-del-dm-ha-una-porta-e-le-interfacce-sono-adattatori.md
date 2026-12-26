@@ -104,3 +104,7 @@ Il costo del piano è visibile: sette nodi nuovi (R-235..R-241) in coda al progr
 **Realizzazione.** R-235 porta e contratto, poi in parallelo R-236 (integrazioni) e R-237 (API); R-238 interfaccia locale; R-239 selettore del motore; R-240 modulo di Foundry; R-241 collaudo al tavolo con entrambe le interfacce. Il dettaglio e i criteri sono nel piano master.
 
 **Validazione.** Per nodo: banco di invarianza (uscite uguali prima e dopo sui 179 tool), cancello del contratto in CI, prove di sicurezza (il tool che scrive canone è rifiutato dall'API in sola lettura, un modulo non in elenco non si carica), scenari dell'interfaccia con risposte registrate, e il collaudo di R-241 cronometrato contro i circa 10 minuti del Playbook (§2) e i 15 del piano del ciclo (rischi), con una sessione senza Foundry e una con.
+
+## Nota del 2026-12-26 (R-309): come si scoprono i plugin
+
+La scelta di Jfs del 21/12 è in [ADR-0193](ADR-0193-dm-py-e-un-nucleo-piccolo-con-plugin-accesi-da-un-file.md): si tiene l'elenco di `integrazioni.toml`, e gli entry point restano un'evoluzione futura, in cui partono solo i plugin nominati nell'elenco. La decisione qui sopra resta com'è; sulla scoperta dei plugin e su pluggy vale ADR-0193.

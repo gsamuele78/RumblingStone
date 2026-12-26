@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 MANIFEST = Path(__file__).resolve().parents[2] / "scripts" / "tools.manifest.json"
-STRUMENTI = ("comfyui_batch", "gpu_orchestra", "kaggle_attesa")
+STRUMENTI = ("comfyui_batch", "gpu_orchestra", "kaggle_attesa", "mappa_dipinta")
 
 
 def dm_verifica():
