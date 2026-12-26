@@ -685,7 +685,7 @@ contrapposte le tira il DM, o il giocatore dell'orda se c'è.
 
 **Il terreno** `[CANONE — DM 2026-12-25, i quattro fogli del sentiero]`. Una
 strada sola: una cengia larga **3 m**, due quadretti, che sale verso nord a
-tornanti per circa 190 m, da quota 0 a **+60 m**, 15 m a foglio. A **est** c'è la
+tornanti per circa 187,5 m, da quota 0 a **+60 m**, 15 m a foglio. A **est** c'è la
 parete, a **ovest** il vuoto. Sotto i tratti dritti, 3-5 m più in basso, sporge una
 **cengia di roccia**; sotto le curve a ovest e sotto il ponte c'è il vuoto. Fuori dalla
 cengia non c'è un posto dove andare. In salita ogni quadretto ne costa due `[SRD: Steep Slope]`: chi ha
@@ -746,7 +746,7 @@ contato, il numero arriva solo quando arriva lui.<!-- apparato -->
 `[INFERRED — Dove finisce chi precipita, quanto ci mette e chi trova?; base: il DM ha detto che è lì la conseguenza; la piana sotto il ciglio non è su nessuna mappa; fiuto 9 m dalle regole dei quattro fogli; scelta del coordinatore, da confermare a Jfs]`<!-- /apparato -->
 
 **La pattuglia.** Tre goblin sui worg scendono dalla cima fino in fondo al foglio 1,
-girano e risalgono: circa 64 round, sei minuti e mezzo. Vanno al passo di
+girano e risalgono: 63 round, poco più di sei minuti. Vanno al passo di
 pattuglia, 9 m di strada a round in discesa e 4,5 in salita, perché i worg annusano
 ogni gomito (scelta del modulo, ⚠️: potrebbero andare più forte). La strada è una,
 quindi il gruppo li incrocia due volte. Al passo ci vanno finché cercano: dal primo corno o dal grido
@@ -1463,7 +1463,7 @@ contano da quando arriva. Gli orchi compaiono sul crinale dal lato est e
 corrono all'imbocco dei tornanti. Non si combattono: si scende.
 
 **Quando si parte.** L'imbocco è la cima del foglio 4. Da lì alla base ci sono
-circa 190 m di cengia larga 3 m, quattro fogli: al passo di 12 m per round, 16 round.
+circa 187,5 m di cengia larga 3 m, quattro fogli: al passo di 12 m per round, 16 round.
 Chi è sulla cengia alla fine del round 10 ha un round di vantaggio, e gli orchi
 vanno al suo stesso passo: è salvo senza tirare. Questo vale se la pattuglia è morta, o
 se il corno è suonato in Fase 1. Se è viva e sale da 90 m, tappa l'imbocco al round 7:

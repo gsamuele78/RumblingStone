@@ -104,7 +104,7 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 
 **Tipo:** Infiltrazione (salita)  
 **Scala:** 1 quadrato = 1,5 metri; quattro fogli da 20 × 25 quadretti (30 m × 37,5 m)  
-**Quota:** cengia di 3 m di larghezza, a tornanti, lunga circa 190 m; da 0 a +60 m sulla piana (520 → 580 m s.l.m.), +15 m per foglio `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
+**Quota:** cengia di 3 m di larghezza, a tornanti, lunga circa 187,5 m; da 0 a +60 m sulla piana (520 → 580 m s.l.m.), +15 m per foglio `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
 **Livello Sfida:** pattuglia di 3 goblin cavalcatori su 3 worg (goblin GS 5, worg 6 DV; EL 9)
 
 **Descrizione Scenario:**
