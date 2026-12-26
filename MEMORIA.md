@@ -97,12 +97,12 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
 | 2026-12-26 | … | R-309: nomi e firme degli hook dei plugin controllati da `dm.py doctor` e dal t… | Prove dei plugin: da 5 rosse a 70 passate; `integrazioni --check` esce 0 con 6 plugin. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme |
 | 2026-12-26 | … | R-383: il riallineo del ramo di gruppo non dà più il falso rosso di S7 sulla da… | 🟡 Sul riallineo vero S7 passa da esito 1 a 0; il nodo resta aperto finché la correzione non è su main |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede degli eroi dell'ARC-08: la nota del DM su Schivare in `ARC08-15`… | ✅ Una riga, non stampata nei PDF dei giocatori |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-268: i pericoli nelle gallerie di Zeth (Scena 5 di ARC08-DEF-2): pozza sotto… | 🟡 testo e riquadro approvati dal DM il 26/12; voto dei lettori nel giro finale, griglia delle gallerie in lavorazione, durata non misurata, nessuna prova al ta… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 644 voci, l'ultima MS-0644 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 645 voci, l'ultima MS-0645 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

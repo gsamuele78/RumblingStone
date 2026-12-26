@@ -50,6 +50,16 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Volontà, alternativa | 22 |
 | SCENA 4 | allora tirano Volontà | 15 |
 | SCENA 4 | terremoto sulla roccia | 22 |
+| SCENA 5 | Saltare | 5 |
+| SCENA 5 | di 6 m in linea retta | 10 |
+| SCENA 5 | di meno di 5 tira Riflessi | 15 |
+| SCENA 5 | appeso si tira su con Scalare | 15 |
+| SCENA 5 | tesa dal bordo, porta Scalare a | 5 |
+| SCENA 5 | una corda coi nodi è | 5 |
+| SCENA 5 | corsa o in carica tira Equilibrio | 12 |
+| SCENA 5 | corsa o in carica tira Equilibrio, alternativa | 10 |
+| SCENA 5 | La scalinata bagnata chiede Equilibrio | 12 |
+| SCENA 5 | SRD, Steep Slope | 10 |
 | SCENA 5 | la prova di Forza è | 35 |
 | SCENA 5 | chi non è nano, 4d8, Riflessi | 14 |
 | SCENA 5 | Cercare e Disattivare Congegni | 28 |
@@ -64,6 +74,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | spezza con una prova di Forza | 20 |
 | SCENA 5 | 8d6 danni, Riflessi | 15 |
 | SCENA 5 | 3d6, e niente con Riflessi | 15 |
+| SCENA 5 | prende 3d6, e niente con Riflessi | 15 |
+| SCENA 5 | senza prova, chi fallisce il Riflessi | 15 |
 | SCENA 5 | tempo del ritorno, tira Sapienza Magica | 15 |
 | SCENA 5 | +25, Harbek +16) o Decifrare Scritture | 20 |
 | SCENA 5 | lì si sa con Conoscenze (storia) | 18 |
@@ -112,6 +124,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il cortile esterno, la riserva | Casa di Davide lead | 6 |
 | SCENA 5 | la Porta Interna, di notte | Casa di Davide lead | 7 |
 | SCENA 5 | le gallerie di Zeth | Tolkien lead, Salvatore support | 8 |
+| SCENA 5 | la pozza della Torre Est | Salvatore lead | 4 |
 | SCENA 6 | la Porta Interna, il Re scende | Casa di Davide lead | 7 |
 | SCENA 6 | il cancello, il terzo giorno | Salvatore lead | 6 |
 | SCENA 6 | il cielo, il corno | Tolkien lead | 8 |

@@ -8040,3 +8040,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prima, una deroga valeva per tutta la sessione; dopo, seconda PR fermata e 136 prove passate nel file del cancello.
 - **Questioni aperte:** registro locale scrivibile quando la trascrizione non si legge; PR via curl, script o alias non viste; sottoagenti fuori dal controllo della catena.
 - **Numero:** MS-0644.
+
+### MS-0645 · 2026-12-26 · R-268: i pericoli nelle gallerie di Zeth
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-268
+- **Temi:** arc08 scena-5 gallerie zeth pericoli pozza fenditura scalinata soffitto-instabile playtest-simulato
+- **Origine:** due card del DM sullo schizzo delle gallerie: «Più pericoli e varietà», poi «Pericolo a est nello scontro».
+- **Testo:** nella Scena 5 di DEF-2 entrano la pozza sotto la Torre Est (terreno difficile, con un riquadro nuovo), la scalinata bagnata, la fenditura con la corda coi nodi, la strettoia, l'eco sullo Zeth-B e il soffitto instabile sotto la Torre Ovest; i rami nanici diventano scalinate. EL e ritirata del Re invariati.
+- **Decisioni:** il DM ha voluto vedere il testo prima che entrasse nel progetto e il 26/12 ha risposto «Sì, va bene» a testo e riquadro della pozza; il voto dei lettori si rifà nel giro finale. Sempre il 26/12 ha scelto le mappe senza texture per le gallerie. Scelte del coordinatore, reversibili e marcate `[INFERRED]`: il soffitto instabile sta sopra l'ogre e il puntello marcio si strappa con un'azione di movimento, senza prova; la pozza resta fra i pregen e l'ogre, che aspetta un quadretto oltre il bordo.
+- **Misura:** prova al tavolo solo simulata: giocatori 5/10 e DM 6/10 sul testo iniziale, poi 6/10 e 7/10 prima delle ultime correzioni; i giocatori restano sotto 7 perché lo scontro dura circa 2 round e la pozza pesa solo sui nani in armatura.
+- **Questioni aperte:** le ultime correzioni non hanno un voto; riquadro della pozza senza voto dei lettori (giro finale); griglia delle gallerie in lavorazione nel thread delle mappe; durata non misurata; numeri marcati `[INFERRED]` nel master.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`, nodo R-268.
