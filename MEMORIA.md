@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-26 | … | R-308: ricerca su cosa GitHub o strumenti diffusi coprono di piano, sveglia, in… | 🟡 266 funzioni, una riga ciascuna con la fonte del blocco; 11 blocchi su 30 «nessuna trovata» senza query registrate; nessuna sostituzione proposta, nessuno sc… |
 | 2026-12-26 | … | Visto di R-309 dopo il merge della PR #1138 | ✅ R-309 chiuso; nessun altro nodo toccato |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-304, mutazioni con `mutmut` 3.10.0 (canale unstable, fuori CI) su formule e p… | 🟡 358 mutanti, sopravvissuti da 131 a 21; il nodo resta aperto: Jfs legge il rapporto, e R-302 si chiude prima |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-382: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In PR. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; PDF di consegna di 13 pagine (eroi del DM), 7 a giocatore (Borin 5), 45 l… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | R-264, Nemico Prescelto di Dara | R-264, scelta di Jfs su card: Dara ha il Nemico Prescelto del ranger 8° (orchi +4, giganti +2, niente draghi); ricalcolati schede, guida, regolamento, segreti… |
 | 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12: Yrsa può morire come gli altri eroi e torna ad assedio… | 🟡 le schede dicono ancora +6/+4/+2; resta aperto chi tiene lo stendardo se Yrsa è morta |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-050: la v28 del Drappo (pipeline ibrida FLUX 3), approvata da Jfs, sostituisc… | 🟡 approvata con difetti noti, scritti nel nodo (scala di 4 teste su 9, cavalieri, barba, manica, velo, neo, incarnato, 864×1536); non ancora su main; il nodo r… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 639 voci, l'ultima MS-0639 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 640 voci, l'ultima MS-0640 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

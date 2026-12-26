@@ -7956,7 +7956,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-304
 - **Temi:** mutmut mutazioni formule parser manifest yaml prove canale-unstable
 - **Origine:** richiesta di Jfs del 21/12 di sostituire le soluzioni nostre con standard della community.
-- **Testo:** `mutmut==3.10.0` sta in `requirements-dev.txt` e in `binari.CANALI` (unstable): la CI lo scarica e non lo esegue. Si lancia con `mutmut-giro.sh`, che lavora su una copia in `/tmp` con `scripts/` rinominata `src/` e senza i `@cache` di `formule.py`. Il buco più serio: un `or` diventato `and` lasciava passare una funzione vietata in una formula con le prove verdi. La dipendenza da R-302 è solo formale per il lavoro fatto, ma il nodo non si chiude prima di lui.
+- **Testo:** `mutmut==3.10.0` sta in `requirements-dev.txt` e in `binari.CANALI` (unstable): la CI ne esegue solo un giro piccolo, `BERSAGLIO=config`, nel job non bloccante «Script e test eseguiti davvero». Si lancia con `mutmut-giro.sh`, che lavora su una copia in `/tmp` con `scripts/` rinominata `src/` e senza i `@cache` di `formule.py`. Il buco più serio: un `or` diventato `and` lasciava passare una funzione vietata in una formula con le prove verdi. La dipendenza da R-302 è solo formale per il lavoro fatto, ma il nodo non si chiude prima di lui.
 - **Misura:** quattro file, 358 mutanti, sopravvissuti 131 prima e 21 dopo, 22 prove nuove; suite intera 6879 passate e 65 saltate; nessun difetto trovato nel codice.
 - **Questioni aperte:** Jfs deve leggere il rapporto. Le costanti di modulo non sono mutate; di `tools_manifest.py` si misurano solo le funzioni di R-302.
 - **Numero:** MS-0638.
@@ -7973,3 +7973,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `stato_compito.py calcola R-309` dà 1/1 criteri.
 - **Questioni aperte:** `dm_registra` e `dm_su_sessione_chiusa` restano dichiarati e non chiamati.
 
+### MS-0640 · 2026-12-26 · R-308: cosa la piattaforma GitHub copre dell'orchestrazione
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0161, ADR-0192
+- **Nodo:** R-308
+- **Temi:** orchestrazione github sub-issues dependencies auto-merge merge-queue projects sveglia instradamento piano_ripresa mapie
+- **Origine:** richiesta di Jfs del 21/12 sul confronto fra soluzioni custom e standard della community.
+- **Testo:** il rapporto `docs/audit/orchestrazione-standard.md` confronta cinque script con GitHub e con le librerie in uso. GitHub copre in parte le dipendenze e la gerarchia dei nodi (issue dependencies, sub-issues) e l'unione automatica delle PR; la merge queue non è disponibile per un account personale. Per ADR-0161 una vista remota può solo rispecchiare il piano. Nessuna sostituzione è proposta senza misura.
+- **Misura:** 266 definizioni di primo livello (111, 94, 45, 9, 7), con una riga ciascuna in appendice, per 7.284 righe di codice contro le circa 8.500 scritte nel nodo; 30 blocchi, 19 con una fonte che risponde e 11 «nessuna trovata» con le pagine vicine.
+- **Questioni aperte:** per gli 11 blocchi «nessuna trovata» non ci sono query registrate; nessuna misura eseguita.
+- **Numero:** MS-0640.
