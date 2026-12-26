@@ -1975,8 +1975,7 @@ La notte del «Libretto» §8, come ieri. Il cancello ha 60 pf, o quelli che i
 dadi hanno lasciato, più i 20 delle riparazioni: 80 all'alba, col
 ritmo di riferimento. Domani cade comunque, ma non al primo colpo: l'ariete ci mette circa
 cinque round, e il cancello è a terra quando comincia il round 1 di battaglia
-(Scena 6) `[CANONE — DM 2026-10-22]`, ma nel corso
-della giornata e non al primo colpo
+(Scena 6) `[CANONE — DM 2026-10-22]`
 `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 Se un pregen va dal Re, il Re gli dice una cosa sola, e poi lo rimanda:
