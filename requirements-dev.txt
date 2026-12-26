@@ -129,3 +129,9 @@ ruff==0.17.7
 # canale stable dal 2026-11-25 (P4, D8): il passo pytest del job principale li usa. In
 # locale la suite passa da 219 s a 67 s su 4 core. MIT.
 pytest-xdist==3.8.0
+
+# R-304: mutanti su `dmcore/formule.py` e sui parser di R-301 e R-302. Canale
+# UNSTABLE (ADR-0099): nessun passo di CI lo esegue, si lancia a mano con
+# plans/esperimenti/standard-vs-custom-2026-12-21/mutmut-giro.sh. BSD-3-Clause;
+# porta libcst (MIT), textual (MIT), setproctitle (BSD-3) e coverage (Apache-2.0).
+mutmut==3.10.0
