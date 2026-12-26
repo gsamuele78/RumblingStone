@@ -95,8 +95,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪵 🟣 🟣 🔴 🟨 🔴 🟨 🪜 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 🟣 🟣 🟨 🔴 🟨 🟨 🟨 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 ⬜ 🔴 ⬜ ⬜ 🟣 🟣 🪵 🟨 🟨 🟨 🪜 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 ⬜ ⬜ ⬜ 🟣 🟣 💀 🟨 🟨 🟨 🟨 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -125,9 +125,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @north N
 @stile simboli
 @ruolo V5-W6 ; gigante
-@ruolo X5-X5 ; hobgoblin
-@ruolo Y6-Y6 ; hobgoblin
-@ruolo Z5-Z5 ; hobgoblin
+@ruolo S5-S5 ; hobgoblin
+@ruolo R6-R6 ; hobgoblin
+@ruolo Q5-Q5 ; hobgoblin
 @scritta K3 ; TORRE OVEST: CAMERA
 @scritta N11 ; RAMO NUOVO DEI NANI
 @scritta E29 ; ZETH-A VECCHIA: FOGLIO 1
@@ -147,10 +147,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @sale AB5 ; N
 @sale AD25 ; S
 @mark 1 ; W6 ; Ogre (INFERRED)
-@mark 2 ; X5 ; Hobgoblin guastatore
-@mark 3 ; Y6 ; Hobgoblin guastatore
-@mark 4 ; Z5 ; Hobgoblin guastatore
-@mark 5 ; U5 ; Puntello marcio: cade la volta, non la torre
+@mark 2 ; S5 ; Hobgoblin guastatore
+@mark 3 ; R6 ; Hobgoblin guastatore
+@mark 4 ; Q5 ; Hobgoblin guastatore
+@mark 5 ; X5 ; Puntello marcio: cade la volta, non la torre
 @mark 6 ; AC5 ; Puntello della mina (ne basta uno)
 ```
 
@@ -158,7 +158,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 | Elemento | Dove (coord.) | Effetto meccanico 3.5 |
 |---|---|---|
-| 💀 soffitto instabile | U-W 5-6 | Puntello marcio in U5: si strappa con un'azione di movimento, senza prova; crollo 3d6, Riflessi CD 15 annulla; poi calcinacci |
+| 💀 soffitto instabile | V-X 5-6 | Puntello marcio in X5: si strappa con un'azione di movimento, senza prova; crollo 3d6, Riflessi CD 15 annulla; poi calcinacci |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -167,12 +167,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
 |---|---|---|---|---|---|
 | Nemici | Ogre | 🟣 | 1 | INFERRED | V5–W6 |
-| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | X5 |
-| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Y6 |
-| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Z5 |
+| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | S5 |
+| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | R6 |
+| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Q5 |
 
-- Soffitto instabile sopra l'ogre e sul quadretto davanti (U-W): il crollo piccolo non seppellisce; lascia calcinacci (terreno difficile) e la via resta aperta.
-- L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori stanno dietro di lui, verso la camera.
+- Soffitto instabile sopra l'ogre e sul quadretto davanti (V-X): il crollo piccolo non seppellisce; lascia calcinacci (terreno difficile) e la via resta aperta.
+- L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori stanno dietro di lui, verso le scalinate; la camera è alle spalle dei pregen.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
@@ -180,7 +180,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Puntello marcio strappato | un PG usa un'azione di movimento | tratto U-W segnato come crollo | Riflessi CD 15 o 3d6 |
+| Puntello marcio strappato | un PG usa un'azione di movimento | tratto V-X segnato come crollo | Riflessi CD 15 o 3d6 |
 
 > Tre scalinate, quote INFERRED: -9, -13, -17, -21 m. Il gomito taglia la vista: l'arco non passa l'angolo.
 

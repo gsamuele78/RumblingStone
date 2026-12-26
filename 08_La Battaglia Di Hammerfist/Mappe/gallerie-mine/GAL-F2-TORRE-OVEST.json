@@ -17,7 +17,25 @@
       "rect": [
         10,
         4,
-        10,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        19,
+        4,
+        2,
         1
       ]
     },
@@ -26,16 +44,7 @@
       "rect": [
         24,
         4,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟨",
-      "rect": [
-        26,
-        4,
-        1,
+        3,
         1
       ]
     },
@@ -53,25 +62,25 @@
       "rect": [
         10,
         5,
-        10,
+        7,
         1
       ]
     },
     {
-      "terrain": "🟨",
+      "terrain": "⬜",
       "rect": [
-        23,
-        5,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "🟨",
-      "rect": [
-        25,
+        18,
         5,
         3,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        24,
+        5,
+        4,
         1
       ]
     },
@@ -296,7 +305,7 @@
     {
       "type": "🪵",
       "at": [
-        20,
+        23,
         4
       ]
     },
@@ -524,12 +533,12 @@
     {
       "type": "💀",
       "at": [
-        20,
+        23,
         5
       ],
       "label": "soffitto instabile",
       "codice": "crollo-ovest",
-      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla"
+      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su V-X 5-6, Riflessi CD 15 annulla"
     }
   ],
   "units": [
@@ -553,7 +562,7 @@
       "name": "Hobgoblin guastatore",
       "token": "🔴",
       "at": [
-        23,
+        18,
         4
       ],
       "quantity": 1
@@ -563,7 +572,7 @@
       "name": "Hobgoblin guastatore",
       "token": "🔴",
       "at": [
-        24,
+        17,
         5
       ],
       "quantity": 1
@@ -573,7 +582,7 @@
       "name": "Hobgoblin guastatore",
       "token": "🔴",
       "at": [
-        25,
+        16,
         4
       ],
       "quantity": 1
