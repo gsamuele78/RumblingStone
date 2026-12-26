@@ -60,7 +60,7 @@ def _normalizza(nome: str, grezzo: Any) -> list[dict]:
 
 
 def verifica_plugin(radice: Path, nome: str, voce: dict) -> list[dict]:
-    """I controlli di un plugin: contratto di `plugin.toml`, caricamento e hook `dm_verifica`."""
+    """I controlli di un plugin: contratto di `plugin.toml`, caricamento, nomi e firme degli hook, `dm_verifica`."""
     cart_rel = voce.get("cartella", "")
     if not ig.acceso(voce):
         return [_c(f"{nome}.acceso", "saltato", "il plugin è spento in integrazioni.toml: nessun controllo", ig.FILE)]
@@ -80,6 +80,9 @@ def verifica_plugin(radice: Path, nome: str, voce: dict) -> list[dict]:
             mod = ig.carica_modulo(radice, nome, voce)
         except (ig.ErroreCaricamento, SystemExit) as e:
             return out + [_c(f"{nome}.caricamento", "errore", _uscita(e), f"{cart_rel}/{pm.FILE}")]
+        difetto = ig.difetto_degli_hook(nome, mod)
+        if difetto:
+            out.append(_c(f"{nome}.hook", "errore", difetto, cart_rel))
         f = getattr(mod, "dm_verifica", None)
         if not callable(f):
             return out + _normalizza(nome, None) + _rumore(nome, muto)
