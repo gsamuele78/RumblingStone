@@ -10701,7 +10701,7 @@
           "type": "boolean"
          },
          "deroga": {
-          "description": "Via d'uscita dal cancello, con un motivo di almeno 15 caratteri.",
+          "description": "Via d'uscita dal cancello della catena, con un motivo di almeno 15 caratteri: con --nodo, per un ramo e una PR, 24 ore.",
           "type": "string"
          },
          "eval": {
@@ -10711,6 +10711,10 @@
          "json": {
           "description": "Con --eval: l'uscita in JSON, identica byte per byte fra due esecuzioni.",
           "type": "boolean"
+         },
+         "nodo": {
+          "description": "Con --deroga: il nodo R-nnn per cui vale.",
+          "type": "string"
          },
          "oro": {
           "description": "Il set d'oro da usare.",
@@ -10836,7 +10840,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "Gli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; agenti chiamati e deroghe, se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
+    "summary": "Gli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo legata a un nodo, un ramo e una PR (R-384); agenti chiamati e riga «Nodo:», se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
     "tags": [
      "nucleo"
     ],

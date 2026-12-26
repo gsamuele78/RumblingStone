@@ -2713,6 +2713,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. la memoria ha la riga delle voci del gruppo quando il file c'è · `python3 -m pytest -q scripts/tests/test_memoria.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-384** La deroga del cancello della catena vale per un nodo, un ramo e una PR
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-381 · Dal: 2026-12-26 · Fonte: questione aperta di R-381 (MS-0643) · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: `--deroga "motivo" --nodo R-nnn` lega la deroga al nodo, al ramo e al commit; la prima PR la consuma e dopo passano i soli push di correzione di quella PR. La regola intera e i limiti sono in ADR-0146, nota del 26/12.
+  - Misura: `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k prima_pr_passa`; su a937821b (R-381) una deroga valeva per tutta la sessione, anche per catene successive, dopo la seconda PR è fermata.
+  - Criteri:
+    - [x] a. la prima PR passa e la seconda è bloccata · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k prima_pr_passa`
+    - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.

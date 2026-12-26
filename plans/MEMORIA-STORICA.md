@@ -8026,3 +8026,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** con lo script di main falliscono 3 dei 12 test nuovi (gli altri 9 non distinguono le due versioni); dopo, 115 test del cancello con 118 sottotest e 38 di `scala_modelli` passati.
 - **Questioni aperte:** contano le chiamate negate o mai partite, perché il registro non ha un esito; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
 - **Numero:** MS-0643.
+
+### MS-0644 · 2026-12-26 · R-384: la deroga del cancello vale per una PR
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-384
+- **Temi:** cancello catena agenti deroga nodo ramo PR registro trascrizione gh api
+- **Origine:** questione aperta di MS-0643.
+- **Testo:** la deroga si scrive con `--deroga "motivo" --nodo R-nnn` e si lega a nodo, ramo, commit e sessione; la prima PR la consuma. Regola e limiti in ADR-0146.
+- **Decisioni:** il consumo si segna al tentativo, quindi una creazione fallita chiede una deroga nuova; la deroga non salta più il controllo «Nodo:».
+- **Misura:** prima, una deroga valeva per tutta la sessione; dopo, seconda PR fermata e 136 prove passate nel file del cancello.
+- **Questioni aperte:** registro locale scrivibile quando la trascrizione non si legge; PR via curl, script o alias non viste; sottoagenti fuori dal controllo della catena.
+- **Numero:** MS-0644.
