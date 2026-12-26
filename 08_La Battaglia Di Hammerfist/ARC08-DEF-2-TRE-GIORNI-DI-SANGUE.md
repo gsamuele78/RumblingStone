@@ -2077,7 +2077,9 @@ decidere dentro la notte non conta.
   `[INFERRED — Le gallerie di Zeth sono alte 3 m, e le larghezze restano queste?; base: scelta del regolista: è il minimo perché un ogre di 9-10 piedi (SRD) stia in piedi; le larghezze sono quelle delle griglie vecchie, mappa in arrivo (R-268)]`<!-- /apparato -->.
   I due rami nanici sono scalinate: tre per ramo, ognuna di 4 m di
   dislivello. Quelle asciutte non rallentano nessuno `[SRD: Stairs]`<!-- apparato -->
-  `[INFERRED — Le scalinate asciutte si percorrono a velocità normale, in salita e in discesa?; base: SRD, Stairs: sotto i 45° i gradini non toccano il movimento; la lunghezza delle scalinate aspetta la mappa (R-268), lo schizzo del 2026-12-25 le dà lunghe più del doppio dell'altezza]`<!-- /apparato -->.
+  Calcolo: nello schizzo ogni scalinata è lunga più del doppio del suo
+  dislivello, quindi sta sotto i 45°, e sotto i 45° i gradini non toccano il
+  movimento `[SRD: Stairs]`.<!-- /apparato -->.
   Nelle gallerie due pregen stanno fianco a fianco; l'ogre, Grande, occupa
   tutta la larghezza e non si spreme, ma nessuno gli passa accanto. Nei pozzi
   si spreme: −4 a colpire e alla CA, e ogni passo gli conta come due quadretti
