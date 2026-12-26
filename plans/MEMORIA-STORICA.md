@@ -7869,3 +7869,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** dieci pedine senza segno prima del ripristino; la prova nuova fissa il caso.
 - **Questioni aperte:** `ARC08-DEF-2` r.676 e r.2121 mettono veterani alla Torre Est, la 2A solo balestrieri: decide il DM. R-346 resta aperto.
 - **Numero:** MS-0631.
+
+### MS-0632 · 2026-12-25 · ARC-08: la nota del DM su Schivare segue le schede
+
+- **Data:** 2026-12-25
+- **PR:** #1134
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc08 pregen schede-eroi schivare borin nala nota-dm
+- **Origine:** ricontrollo delle schede su main dopo che il DM le ha approvate il 25/12.
+- **Testo:** la nota del DM in fondo ad `ARC08-15` diceva che il +1 del talento Schivare è sommato per intero e che la semplificazione non cambia i totali. Le schede ormai danno anche il valore contro gli altri avversari (Borin 25, contatto 12; Nala 19, contatto 14): la nota lo dice.
+- **Misura:** `test_booklets` e `verifica_copie_pregen` verdi; il testo dei PDF dei giocatori non cambia.
