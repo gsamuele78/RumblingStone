@@ -285,9 +285,10 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`: il file esiste ed è letto da Jfs.
+  - Dipendenza da R-302: solo formale per il lavoro fatto. Le mutazioni girano sul parser del manifest com'è su `main` (`tools_manifest.validate`); a R-302 resta aperta solo la promozione di `jsonschema` a stable, che cambia la voce in `binari.CANALI` e non quel codice. Il nodo non si chiude comunque prima di R-302.
   - Criteri:
-    - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
-    - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
+    - [x] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
+    - [x] il canale di `mutmut` è nel registro (`binari.CANALI`) ed è fissato fra le dipendenze di sviluppo · `grep -q '"mutmut": ("' scripts/binari.py && grep -q '^mutmut==' requirements-dev.txt`
 
 - [ ] **R-305** Server MCP con l'SDK ufficiale accanto a quello a mano: banco di prova in CI, canale testing, poi stable al posto del server a mano
   - Padre: R-300 · Canale: testing · Resp: `piattaforma` → `integratore-dm` → `review:code-reviewer` → `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12, 14:01 e 14:03Z (card …WJ8e… chiusa su «misurare prima il bundle»); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 60 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community

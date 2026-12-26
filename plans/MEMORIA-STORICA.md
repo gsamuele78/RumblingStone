@@ -7906,3 +7906,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** pacchetti e impronte: 33 e 798, 85 e 1610, 28 e 454; installazione con `--require-hashes` riuscita su linux-x64, anche senza rete con le wheel scaricate.
 - **Questioni aperte:** Jfs deve leggere il confronto e scegliere (lock sì o no, cosa fare di `completo`). Non provati: installazione su linux-arm64, macOS e Windows, lock di `completo`, Dependabot su un file con impronte, `requirements.txt` sotto `converters/`.
 - **Numero:** MS-0634, provvisorio.
+
+### MS-0635 · 2026-12-26 · R-304: mutazioni con mutmut su formule e parser
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-304
+- **Temi:** mutmut mutazioni formule parser manifest yaml prove canale-unstable
+- **Origine:** richiesta di Jfs del 21/12 di sostituire le soluzioni nostre con standard della community.
+- **Testo:** `mutmut==3.10.0` sta in `requirements-dev.txt` e in `binari.CANALI` (unstable): la CI lo scarica e non lo esegue. Si lancia con `mutmut-giro.sh`, che lavora su una copia in `/tmp` con `scripts/` rinominata `src/` e senza i `@cache` di `formule.py`. Il buco più serio: un `or` diventato `and` lasciava passare una funzione vietata in una formula con le prove verdi. La dipendenza da R-302 è solo formale per il lavoro fatto, ma il nodo non si chiude prima di lui.
+- **Misura:** quattro file, 358 mutanti, sopravvissuti 131 prima e 21 dopo, 22 prove nuove; suite intera 6879 passate e 65 saltate; nessun difetto trovato nel codice.
+- **Questioni aperte:** Jfs deve leggere il rapporto. Le costanti di modulo non sono mutate; di `tools_manifest.py` si misurano solo le funzioni di R-302.
+- **Numero:** MS-0635, provvisorio.

@@ -57,6 +57,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | `compileall` | stdlib | — | solo errori di sintassi | **uscito** dalla CI il 2026-11-08: ruff E9 lo copre (P3) |
 | ruff | 0.16.9 | sì (`requirements-dev.txt`) | 0,08 s; 3 bug veri in `converters/`, 0 in `scripts/`; 81 run su `main`, 0 falsi allarmi | **stable** dal 2026-11-08 (P3) |
 | pytest-xdist | 3.8.0 | sì | suite 219 s → 67 s su 4 core; su `main` 168 run su 168 con le stesse prove del passo in serie dal 2026-11-08; mediana degli ultimi 10 run 1.127 s in serie, 477 s nei due giri | **stable** dal 2026-11-25 nel passo pytest del job principale (P4, D8) |
+| mutmut | 3.10.0 | sì (`requirements-dev.txt`) | R-304: 358 mutanti su formule e parser, sopravvissuti da 131 a 21 con 22 prove nuove; un giro circa 2 min su 4 core ([rapporto](esperimenti/standard-vs-custom-2026-12-21/mutmut.md)). BSD-3-Clause | **unstable**: si lancia a mano, nessun passo di CI |
 | uv | 0.11.32 | sì (in `ci.yml`) | installazione 33 s → 4 s a freddo; in CI 24 s → 6 s, stessi pacchetti di pip 81 run su 81 | **stable** per installare in CI dal 2026-11-08 (P5); il lock di A3 resta da fare |
 | mypy | 2.3.1 | — | 328 rilievi, 0 bug nel campione di 41 | **unstable**, non si adotta |
 | pyright | — | — | non misurato | unstable |

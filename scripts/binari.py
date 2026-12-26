@@ -284,6 +284,15 @@ LIBRERIE = (
         ripiego="nessuno: `misura_resa.py` esce con 2 e la CI lo installa. Le mappe "
                 "si disegnano e si renderizzano senza.",
     ),
+    # R-304: canale unstable (ADR-0099), fissata in requirements-dev.txt.
+    Libreria(
+        nome="mutmut", modulo="mutmut",
+        a_cosa_serve="il conto dei mutanti su `formule.py` e sui parser YAML e del "
+                     "manifest (`mutmut-giro.sh`)",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="nessuno: è una misura a mano, fuori CI; il repo gira uguale.",
+    ),
     # R-288 (ADR-0186): fissata in requirements-dev.txt (canale testing, ADR-0099).
     Libreria(
         nome="opencv-python-headless", modulo="cv2",
@@ -572,6 +581,7 @@ CANALI = {
     "typst": ("stable", None, "edizione da stampa, fissata (ADR-0116)"),
     "pdfimpose": ("stable", "2026-12-06", "libretto imposto, ==2.10.0, passo bloccante di validate dal 2026-11-19 (ADR-0116)"),
     "pytest": ("stable", None, "corridore dei test"),
+    "mutmut": ("unstable", None, "mutanti su formule e parser (R-304), a mano, ==3.10.0, nessun passo CI"),
     "pre-commit": ("unstable", None, "§2: «non si adotta» (A4: hook senza dipendenze); e' ancora in requirements-dev"),
     "pip-audit": ("testing", "2026-09-24", "non bloccante, non e' mai salito"),
     "pymupdf": ("stable", None, "misura dei PDF stampati"),
