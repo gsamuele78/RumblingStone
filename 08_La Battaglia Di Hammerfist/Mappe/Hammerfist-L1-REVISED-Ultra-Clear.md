@@ -119,7 +119,7 @@ VISTA DAL BASSO (PG Guardano Verso Torre) ↑
         │││││││││      🗼    🗼
         │││││││││      🗼    🗼  ← Piano 1 (+6m)
         │││││││││      🗼🗼🗼🗼  ← Ground Floor
-        │││││││││      Base 6m × 6m
+        │││││││││      Base rotonda, 6 m di diametro
         │││││││││      Colonne 14-17, Righe 10-13
         │││││││││
 ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️  ═══════════════════════  🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
@@ -143,11 +143,11 @@ SCALATA TORRE (6 Rounds)
 
 +18m ┌────────┐  Round 6: DARA ARRIVA TOP! 🔵
      │  TOP   │  │ Vista: 400m est campo nemico
-     │  3×3m  │  │ Osservare CD 20/25/30
+     │ per due│  │ Osservare CD 20/25/30
      └────────┘  │
                  │
 +12m  ╔══════╗   Round 4: Piano 2 (70% mancante)
-      ║      ║   │ Pericoloso! Equilibrio CD 15
+      ║      ║   │ Pericoloso! Equilibrio CD 10
       ║  50% ║   │
       ╚══════╝   │
                  │
@@ -158,13 +158,13 @@ SCALATA TORRE (6 Rounds)
                  │
 0m    ████████   Round Start: Ground
       ████████   │ Dara inizia scalare
-      ████████   │ Scalare CD 12 (scale precarie)
-      BASE 6×6   │
+      ████████   │ Scalare CD 12 (fuori, fino a +12)
+      ROTONDA 6m │
       Col 14-17  ▼
       Row 10-13  
 
 ALTEZZA TOTALE: 18m (12 quadrati verticali)
-TEMPO SCALATA: 6 rounds @ Scalare CD 12
+TEMPO SCALATA: 6 round, 4 fuori (Scalare CD 12) e 2 dentro (Equilibrio CD 10)
 ```
 
 ---
@@ -172,7 +172,7 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 ### 📍 POSIZIONI PRECISE CON COORDINATE:
 
 **TORRIONE ANTICO 🗼:**
-- Base Ground: Colonne 14-17, Righe 10-13 (6m × 6m = 4×4 quadrati)
+- Base Ground: Colonne 14-17, Righe 10-13 (rotonda, 6 m di diametro)
 - Centro Torre: Colonna 15, Riga 11 (coordinate precise)
 - Top Platform: Colonna 15, Riga 11 (+18m altezza)
 
@@ -228,13 +228,13 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 > coincidessero, vale il master.
 
 **FASE 1 - AVVICINAMENTO (Righe 37 → 30):**
-1. Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare +2 e Ascoltare +3 delle guardie (il sergente +1/+1; chi dorme Ascoltare a −10). Il fuoco toglie 5 a Nascondersi entro 12 m.
-2. Borin e Harbek non salgono: restano al riparo delle rocce o girano largo sul fianco, per scelta del giocatore.
+1. Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare +2 e Ascoltare +3 delle guardie (il sergente +1/+1; chi dorme Ascoltare a −10) per chi va verso il fuoco. Il fuoco toglie 5 a Nascondersi entro 12 m. Per arrivare alla torre valgono le tre vie del master («L'avvicinamento»).
+2. Borin e Harbek possono salire, uno alla volta sul piano rotto; se restano giù stanno al riparo delle rocce o girano largo sul fianco, per scelta del giocatore.
 3. Nala, entro 9 m dal fuoco, capisce il sergente con Ascoltare CD 15.
 
 **FASE 2 - SCALATA TORRE (Dara):**
-1. Dara: Muove da Col 21 Riga 20 → Col 14 Riga 10 (base torre)
-2. Scalare CD 12, 6 round (Dara prende 10 e sale); in cima la merlatura dà copertura quasi totale verso la valle.
+1. Dara: Arriva da sud, dalla cima del foglio 4 (Col 21 Riga 37) → Col 13 Riga 12 (M12, la parete ovest, il lato che il campo non vede)
+2. Fuori Scalare CD 12, 4 round fino a +12 (Dara prende 10 e sale); dentro Equilibrio CD 10, 2 round fino a +18; in cima la merlatura dà copertura quasi totale verso la valle.
 3. Il timing sulle guardie è sotto (HAZARD PATROL PATTERN).
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
@@ -290,7 +290,7 @@ Round 81-100: Col 25, Row 25 (ricomincia)
 
 **Timing Dara Scalata:**
 - Inizia quando ENTRAMBE guardie lato OPPOSTO (Round 21-40 ideal)
-- 6 rounds scalata = finisce Round 27-46
+- 6 round di salita (4 fuori, 2 dentro) = finisce Round 27-46
 - Risk basso se timing corretto!
 
 ---
@@ -301,7 +301,7 @@ Round 81-100: Col 25, Row 25 (ricomincia)
 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
-| Torrione antico 🗼 | col 14-17, righe 10-13; cima +18 m | **Scalare CD 12** (6 round di salita); in cima copertura quasi totale verso la valle; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
+| Torrione antico 🗼 | col 14-17, righe 10-13; cima +18 m | rotondo, 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale verso la valle; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
 | Dirupo Ovest ⛰️ | col 01-10, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
 | Rocce copertura 🟫 | col 11-12, righe 05-07 | **+4 CA** (copertura parziale); riparo per Nascondersi, contrapposto all'Osservare delle guardie |
 | Fuoco centrale 🔥 | col 22-24, righe 25-26 | luce intensa 6 m / fioca 12 m → **−5 a Nascondersi entro 12 m** |
@@ -324,8 +324,8 @@ Round 81-100: Col 25, Row 25 (ricomincia)
 
 | Stato | Trigger | Cosa cambia | Effetto |
 |---|---|---|---|
-| A — Avvicinamento (righe 37→30) | prove contrapposte | i PG si posizionano; Borin e Harbek restano giù | nessun allarme |
-| B — Scalata + osservazione | timing pattuglie | Dara sale (6 round), cinque round di Osservare | gradino 20 / 25 / 30 |
+| A — Avvicinamento (righe 37→30) | prove contrapposte | i PG si posizionano; chi non sale resta al riparo | nessun allarme |
+| B — Scalata + osservazione | timing pattuglie | Dara sale (6 round: 4 fuori, 2 dentro), cinque round di Osservare | gradino 20 / 25 / 30 |
 | C — Pulito | nessuno li vede, o i corpi spariscono | ritiro giù per la cengia | «Eliminazione silenziosa» |
 | C' — Scontro | i PG ingaggiano | il sergente fugge sotto i 25 pf | se suona dopo il conto «visti ma via», prima «allarme, e niente vista» |
 

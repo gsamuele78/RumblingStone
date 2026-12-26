@@ -135,7 +135,7 @@ La salita è una cengia larga 3 m: a est la parete, a ovest il vuoto fino alla p
 Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosceso. Dara Occhiolesto deve salire in cima per ottenere linea di vista pulita sul campo nemico 400m distante. Sotto, nello spiazzo, 10 soldati Hobgoblin (1 Sergente + 9 Guerrieri) sono accampati attorno a fuoco, ignari presenza PG.
 
 **Elementi Tattici Chiave:**
-- **Torrione:** 18m altezza, scale interne precarie (Scalare CD 12), copertura quasi totale 95%
+- **Torrione:** 18m altezza, rotondo, 6 m di diametro; fuori Scalare CD 12 (4 round, fino a +12), dentro Equilibrio CD 10 (2 round, fino a +18); in cima copertura quasi totale 95%
 - **Dirupo:** 40m caduta verticale (20d6 danni se fallimento)
 - **Hobgoblin:** Distratti (guardano NORD), Osservare +5, Ascoltare +3
 - **Posizioni PG:**
