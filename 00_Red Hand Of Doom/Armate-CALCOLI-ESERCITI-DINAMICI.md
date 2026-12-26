@@ -152,7 +152,7 @@ Approssimato a **~10.000** come target narrativo.
 | Zalkatar | 13 | ×1 | `09_.../P2A-Torre-PARTE4-STATBLOCCHI-Zalkatar.md` | Torre Invisibile P2A (PG deviabile) |
 | Wyrmlord Karruk | 13 | ×1 | `Bestiario/villain/Wyrmlord_Karruk/wyrmlord-karruk-cr13.md` | Rethmar Fase 1 assault leader |
 | Ondata Giganti — mass wave | 15 (EL) | ×2 ondate | `Bestiario/mostri/ondata-giganti-fanteria-cr15.md` | Rethmar Fase 1 (prima ondata) + Fase 3 (rinforzo) — assorbe gli 80 Hill Giant §2.1 + ogre/ettin supporto |
-| Azarr Kul (finale) | 15 | ×1 | `09_.../P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` | Rethmar Fase 3 (arrivo Day 40+2) |
+| Azarr Kul (finale) | 15 | ×1 | `09_.../P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` | Rethmar Fase 3 (Day 45, terzo giorno d'assedio) |
 | Avatar di Tiamat (climax) | 17 | ×1 | `Bestiario/villain/Avatar_Tiamat/avatar-tiamat-cr17.md` | **Conditional**: evocato solo se Ritual Clock ≥18 (Fase 3-4 climax) |
 | Il Collezionista (Rakshasa) | 18 | ×1 | `Bestiario/villain/Il_Collezionista_Rakshasa/Il_Collezionista_Rakshasa.md` (pointer) | **Conditional** shadow branch (non encounter ordinario) |
 | Xal'thor allied thralls (Illithid psion/guerrieri) | 6-8 | ~30-50 | (da `Bestiario/zarim-*` + MM) | **Conditional** se Xal'thor allea Mano Rossa (+400 unità §4) |
