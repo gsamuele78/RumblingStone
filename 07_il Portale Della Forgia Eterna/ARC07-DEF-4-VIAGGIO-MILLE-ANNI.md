@@ -3918,12 +3918,12 @@ non ce ne sono di nuovi.
 |---|---|---|
 | **Artemis** | Ali d'Ombra: vola 18 m a round, manovrabilità buona; il blast arriva al drago sempre `[CANONE — DM 2026-10-19, giro 4 n. 6]` | il Passo d'Ombra all'alba, che vuole penombra o buio; l'Ombra di Mask, perché il drago ha *vedere invisibilità* |
 | **Hella** | il Rovo arriva a 18 m, contatto a distanza | colpire il drago a 19,5 m da terra: deve salirgli vicino |
-| **Tordek** | Salto Fiammeggiante, 3 al giorno, 6-8 punti: 3 m avanti e 1,5 m in alto per punto; con 7 punti 21 m avanti e 10,5 m in alto, l'arma a 13,5 m (15 m con 8). Attacca dopo l'atterraggio, senza danno da caduta; l'anello di fuoco fa 2d6 entro 3 m, Riflessi CD 20 (PR #664) | raggiungere il drago a 19,5 m; Pugno Frana e Tremore sul drago in volo, perché valgono a terra; la Cintura, che qui rifiuta di attivarsi |
+| **Tordek** | Salto Fiammeggiante, 3 al giorno, 6-8 punti: 3 m avanti e 1,5 m in alto per punto; con 7 punti 21 m avanti e 10,5 m in alto, il colpo arriva a 12 m (13,5 m con 8) da Medio e a 13,5 m (15 m con 8) da Grande. Attacca dopo l'atterraggio, senza danno da caduta; l'anello di fuoco fa 2d6 entro 3 m, Riflessi CD 20 (PR #664) | colpire il drago in volo, perché il colpo viene dopo l'atterraggio; Pugno Frana e Tremore sul drago in volo, perché valgono a terra; la Cintura, che qui rifiuta di attivarsi |
 | **Thorik** | non vola; Aegis Fang scagliata: «Momento Aegis Fang» | Consapevolezza della Pietra e Volontà Adamantina in volo, legate a terra o pietra; il Giudizio della Montagna sul drago in volo <!-- apparato -->`[INFERRED — Il terremoto tocca un drago in volo?; base: SRD, Earthquake, che colpisce il suolo]`<!-- /apparato --> |
 | **Chi vola con *volare*** | 18 m a round, 12 m in armatura media o pesante | — |
 
 Tordek è al 13° livello (Guerriero 4, Monaco 9) `[CANONE — DM 2026-12-12, 07:39]`.
-Con questo livello l'arma resta sotto i 19,5 m.
+Con questo livello, partendo dal cortile, il colpo resta sotto i 19,5 m. Dalle mura il salto può portarlo alla quota del drago, ma il colpo parte dopo l'atterraggio.
 
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
