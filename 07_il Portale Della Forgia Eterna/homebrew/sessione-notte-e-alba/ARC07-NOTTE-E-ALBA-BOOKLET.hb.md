@@ -348,8 +348,9 @@ della pergamena (cap. IV).
 
 **Scena 9, Vatore** (cap. VI Scena 9). Dieci minuti, al ritorno. L'Anello di
 Artemis lo sente prima di chiunque: dagli lo spotlight. Se tornano in volo e
-non scendono, Vatore è sulle mura all'alba, nel caos della Scena 10 («Se
-tornano in volo»).
+non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura
+all'alba, nel caos della Scena 10, o alla ripresa se l'assedio è già cominciato
+(«Se tornano in volo»).
 
 **Gli scontri che possono capitare per strada**, tutti con la loro tattica nel
 master: la pattuglia dei tre fallimenti e la squadra dei lupi (Scena 6), lo
@@ -5097,7 +5098,7 @@ si gioca su M7-B.
 **In tre righe**
 - **Succede**: al ritorno, fra le tende, i PG incrociano Vatore, il ladro che diventerà Sal; dieci minuti.
 - **Chi vuole cosa**: Vatore vuole potere e che il conto lo paghino altri, e ha paura di quattro persone che non dovrebbero esistere.
-- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo senza scendere, lo si ritrova sulle mura all'alba.
+- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, lo si ritrova sulle mura all'alba.
 
 **Scheda d'entrata — Vatore, il ladro che diventerà Sal**
 
@@ -5209,6 +5210,11 @@ stringe un fagotto, e l'Anello di Artemis diventa gelido. Se scendono, la
 scena comincia da dove atterrano; se no, Vatore è sulle mura all'alba, nel
 caos della Scena 10: compare dopo il primo box, e lì il suo urlo non costa
 successi, perché l'assalto è già cominciato.
+Vale anche per chi è sceso alla tenda, è rientrato in volo e non l'ha
+incontrato. Se il primo box dell'assedio è già passato, Vatore compare alla
+ripresa, anche a duello cominciato: un passaggio breve, dove si trovano i PG.
+Lassù il box comincia da *«Contro i merli c'è un
+uomo che non è della guarnigione»* e prosegue com'è.
 
 **Se passano invisibili.** Vatore non li vede: nessuno dei suoi sensi li
 coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
@@ -5440,6 +5446,9 @@ successo in più o in meno, si applica allo stesso modo.
 - **Succede**: Skullcrusher il Nero cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena.
 - **Chi vuole cosa**: il drago vuole vincere davanti all'orda, perché per lui il potere è quello che gli altri hanno visto; Re Thorek I è nel cortile con i PG.
 - **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
+
+**Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
+cominciato: Scena 9, «Se tornano in volo».
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno

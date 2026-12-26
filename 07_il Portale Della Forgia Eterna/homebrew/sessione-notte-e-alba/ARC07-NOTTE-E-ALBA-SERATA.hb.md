@@ -483,8 +483,9 @@ della pergamena (cap. VI).
 
 **Scena 9, Vatore** (cap. VII Scena 9). Dieci minuti, al ritorno. L'Anello di
 Artemis lo sente prima di chiunque: dagli lo spotlight. Se tornano in volo e
-non scendono, Vatore è sulle mura all'alba, nel caos della Scena 10 («Se
-tornano in volo»).
+non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura
+all'alba, nel caos della Scena 10, o alla ripresa se l'assedio è già cominciato
+(«Se tornano in volo»).
 
 **Gli scontri che possono capitare per strada**, tutti con la loro tattica nel
 master: la pattuglia dei tre fallimenti e la squadra dei lupi (Scena 6), lo
@@ -3853,7 +3854,7 @@ si gioca su M7-B.
 | **Lo feriscono** | Il primo colpo a segno lo ferisce: urla, e alla fine del suo turno il Cronolito lo porta via. Un incantesimo ostile senza danno vale come un colpo. Chi lo teneva resta col mantello in mano |
 | **Provano a ucciderlo** | Non muore: il Cronolito lo salva a 1 pf |
 | **Se va male** | L'urlo di Vatore è un allarme: campo pre-allertato, un successo in meno sulle mura, e la ronda arriva in 1d4+2 round |
-| **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo senza scendere, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
+| **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
 | **Tesoro** | Il Sigillo di Ossidiana, solo se lo derubano: artefatto minore di Shar, che contrasta l'Anello di Artemis |
 | **Come finisce** | Vatore se ne va comunque: lasciato andare, derubato o ferito |
 | **Dove guardare** | «Le risposte del party», con l'eco su Sal riga per riga; «Chi può derubarlo»; «Se lo divinano: Vatore, il Sigillo, Zeth» |
@@ -3970,6 +3971,11 @@ stringe un fagotto, e l'Anello di Artemis diventa gelido. Se scendono, la
 scena comincia da dove atterrano; se no, Vatore è sulle mura all'alba, nel
 caos della Scena 10: compare dopo il primo box, e lì il suo urlo non costa
 successi, perché l'assalto è già cominciato.
+Vale anche per chi è sceso alla tenda, è rientrato in volo e non l'ha
+incontrato. Se il primo box dell'assedio è già passato, Vatore compare alla
+ripresa, anche a duello cominciato: un passaggio breve, dove si trovano i PG.
+Lassù il box comincia da *«Contro i merli c'è un
+uomo che non è della guarnigione»* e prosegue com'è.
 
 **Se passano invisibili.** Vatore non li vede: nessuno dei suoi sensi li
 coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
@@ -4058,7 +4064,7 @@ L'alba arriva dal crinale, grigia, e con lei arriva l'orda. Gli arieti salgono d
 |---|---|
 | **Succede** | Il primo ariete arriva alle mura, e il gruppo sceglie una via su tre per tenerle |
 | **Dove** | Le mura |
-| **Chi c'è** | Hrodgar, il capitano delle mura; Hald, il nipote di Balvar; Re Thorek I. Zog'tar e le sue guardie, solo se è vivo all'alba e i successi sono 0 o 1 (EL 16). Vatore, se i PG sono tornati in volo senza scendere |
+| **Chi c'è** | Hrodgar, il capitano delle mura; Hald, il nipote di Balvar; Re Thorek I. Zog'tar e le sue guardie, solo se è vivo all'alba e i successi sono 0 o 1 (EL 16). Vatore, se i PG sono tornati in volo e non l'hanno incontrato |
 | **Chi vuole cosa** | L'orda vuole la breccia prima che il sole superi il crinale. Re Thorek e Hrodgar vogliono tenere il camminamento est |
 | **Si comincia** | Una prova collettiva: il gruppo sceglie **una** via e tutti tirano quella. Il costo si paga anche riuscendo |
 | **Tenere la breccia** | Forza **CD 18**, o un attacco contro **CA 28**. Costo: −2 al primo tiro d'iniziativa del duello |
@@ -4334,6 +4340,9 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 | **Dove guardare** | Le schede di Skullcrusher Vecchio e delle wyvern; la mappa M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
 
 <!-- /scheda-da-tavolo -->
+
+**Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
+cominciato: Scena 9, «Se tornano in volo».
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno

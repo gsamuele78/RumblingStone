@@ -2945,7 +2945,7 @@ si gioca su M7-B `[CANONE — DM 2026-10-07, Q29-bis]`.
 **In tre righe**
 - **Succede**: al ritorno, fra le tende, i PG incrociano Vatore, il ladro che diventerà Sal; dieci minuti.
 - **Chi vuole cosa**: Vatore vuole potere e che il conto lo paghino altri, e ha paura di quattro persone che non dovrebbero esistere.
-- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo senza scendere, lo si ritrova sulle mura all'alba.
+- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, lo si ritrova sulle mura all'alba.
 <!-- /senza-scheda -->
 
 <!-- scheda-da-tavolo -->
@@ -2963,7 +2963,7 @@ si gioca su M7-B `[CANONE — DM 2026-10-07, Q29-bis]`.
 | **Lo feriscono** | Il primo colpo a segno lo ferisce: urla, e alla fine del suo turno il Cronolito lo porta via. Un incantesimo ostile senza danno vale come un colpo. Chi lo teneva resta col mantello in mano |
 | **Provano a ucciderlo** | Non muore: il Cronolito lo salva a 1 pf |
 | **Se va male** | L'urlo di Vatore è un allarme: campo pre-allertato, un successo in meno sulle mura, e la ronda arriva in 1d4+2 round |
-| **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo senza scendere, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
+| **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
 | **Tesoro** | Il Sigillo di Ossidiana, solo se lo derubano: artefatto minore di Shar, che contrasta l'Anello di Artemis |
 | **Come finisce** | Vatore se ne va comunque: lasciato andare, derubato o ferito |
 | **Dove guardare** | «Le risposte del party», con l'eco su Sal riga per riga; «Chi può derubarlo»; «Se lo divinano: Vatore, il Sigillo, Zeth» |
@@ -3081,6 +3081,11 @@ stringe un fagotto, e l'Anello di Artemis diventa gelido. Se scendono, la
 scena comincia da dove atterrano; se no, Vatore è sulle mura all'alba, nel
 caos della Scena 10: compare dopo il primo box, e lì il suo urlo non costa
 successi, perché l'assalto è già cominciato `[CANONE — DM 2026-10-19, giro 4 n. 11]`.
+Vale anche per chi è sceso alla tenda, è rientrato in volo e non l'ha
+incontrato. Se il primo box dell'assedio è già passato, Vatore compare alla
+ripresa, anche a duello cominciato: un passaggio breve, dove si trovano i PG
+`[CANONE — DM 2026-12-26]`. Lassù il box comincia da *«Contro i merli c'è un
+uomo che non è della guarnigione»* e prosegue com'è.
 
 **Se passano invisibili.** Vatore non li vede: nessuno dei suoi sensi li
 coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
@@ -3144,7 +3149,7 @@ L'artefatto che stringe al petto è in **Appendice B**.
 | Scena 10 · EL 16 se Zog'tar sale | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
 | **Succede** | Il primo ariete arriva alle mura, e il gruppo sceglie una via su tre per tenerle |
-| **Chi c'è** | Hrodgar, il capitano delle mura; Hald, il nipote di Balvar; Re Thorek I. Zog'tar e le sue guardie, solo se è vivo all'alba e i successi sono 0 o 1 (EL 16). Vatore, se i PG sono tornati in volo senza scendere |
+| **Chi c'è** | Hrodgar, il capitano delle mura; Hald, il nipote di Balvar; Re Thorek I. Zog'tar e le sue guardie, solo se è vivo all'alba e i successi sono 0 o 1 (EL 16). Vatore, se i PG sono tornati in volo e non l'hanno incontrato `[CANONE — DM 2026-12-26]` |
 | **Chi vuole cosa** | L'orda vuole la breccia prima che il sole superi il crinale. Re Thorek e Hrodgar vogliono tenere il camminamento est |
 | **Si comincia** | Una prova collettiva: il gruppo sceglie **una** via e tutti tirano quella. Il costo si paga anche riuscendo |
 | **Tenere la breccia** | Forza **CD 18**, o un attacco contro **CA 28**. Costo: −2 al primo tiro d'iniziativa del duello |
@@ -3377,6 +3382,9 @@ successo in più o in meno, si applica allo stesso modo.
 | **Dove guardare** | Le schede di Skullcrusher Vecchio e delle wyvern; la mappa M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
 
 <!-- /scheda-da-tavolo -->
+
+**Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
+cominciato: Scena 9, «Se tornano in volo» `[CANONE — DM 2026-12-26]`.
 
 **Dopo il barile** `[CANONE — DM 2026-10-26, B21; 2026-10-29, B10]`. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
