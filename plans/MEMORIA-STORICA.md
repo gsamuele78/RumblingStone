@@ -8031,7 +8031,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** contano le chiamate negate o mai partite; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
 - **Numero:** MS-0643, provvisorio.
 
-### MS-0644 · 2026-12-26 · R-384: la deroga del cancello vale per una PR (numero provvisorio)
+### MS-0644 · 2026-12-26 · R-384: la deroga del cancello vale per una PR
 
 - **Data:** 2026-12-26
 - **PR:** —
@@ -8043,4 +8043,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il consumo si segna al tentativo, quindi una creazione fallita chiede una deroga nuova; la deroga non salta più il controllo «Nodo:».
 - **Misura:** prima, una deroga valeva per tutta la sessione; dopo, seconda PR fermata e 136 prove passate nel file del cancello.
 - **Questioni aperte:** registro locale scrivibile quando la trascrizione non si legge; PR via curl, script o alias non viste; sottoagenti fuori dal controllo della catena.
-- **Numero:** MS-0644, provvisorio.
+- **Numero:** MS-0644.
