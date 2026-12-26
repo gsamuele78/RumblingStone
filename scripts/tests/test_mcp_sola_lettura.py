@@ -789,9 +789,9 @@ SENZA_PERCORSO = {
     "vista": ["stato_scena"], "motori": ["gpu_orchestra"], "motore": ["gpu_orchestra"],
     # intervalli, date, soglie
     "ora": ["contatore_token", "sveglia_coordinatore", "sincronia_giocato"], "oggi": ["raccogli_casi_agenti", "piano_corse", "piano_ripresa"],
-    "since": ["state_sync"], "dal": ["memoria_coda"], "data": ["ciclo_prosa", "prove_skill"], "taglio": ["scala_modelli"],
+    "since": ["state_sync"], "dal": ["memoria_coda"], "complete-dal": ["memoria_coda"], "data": ["ciclo_prosa", "prove_skill"], "taglio": ["scala_modelli"],
     "pagine": ["misura_fregio", "misura_carattere"], "ritaglio": ["misura_resa"], "VERSIONE": ["release_plan"],
-    "evento": ["piano_corse"], "nodo": ["stato_compito"],
+    "evento": ["piano_corse"], "nodo": ["stato_compito", "instradamento_agenti"],
     # testo che finisce dentro un file, non nel suo nome
     "motivo": ["comfyui_batch", "stato_compito"], "autore": ["comfyui_batch"], "checkpoint": ["comfyui_batch"],
     "modello": ["banco_prosa_locale", "prove_skill"], "nota": ["prove_skill"], "deroga": ["instradamento_agenti"],

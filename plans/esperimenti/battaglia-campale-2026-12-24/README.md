@@ -71,7 +71,7 @@ Comandare 51.
 
 ## Parametri INFERRED (nome in `sim.PARAMETRI`)
 
-- `sorvolo`: ogni reparto di balestrieri perde 1d4 (domanda aperta in `ARC08-19`).
+- `sorvolo`: un solo reparto di balestrieri della Torre Ovest perde 1d4 (`ARC08-19` §5, Giorno 1 round 4, card del DM 2026-12-24: non è più una domanda aperta); «tutti» è la leva misurata a confronto.
 - `breccia_cancello`: il fronte +1 dei giorni 2-3 è la carta «sempre» di DEF-2
   r.1588. Con `solo_se_ceduto` cambia di 0,1 punti.
 - `dm_eroi`: i due del DM stanno in retrovia.
@@ -161,12 +161,18 @@ gioca il duello coi quadretti e viene da
 
 Il duello, da soli, andando avanti: Yrsa 65, Harbek 75, Dara 71, Nala 64. Sulla mappa ci
 sono un canale gelato, una pedana e un carico appeso. La pedana porta Yrsa a 71; il carico
-porta Harbek a 82, lascia Dara a 71 e toglie a Nala il rischio di finire a terra. Il canale
+porta Harbek a 82, lascia Dara a 71. Il canale
 costa 4 punti a Dara. In coppia da 88 a 100 andando avanti, da 93 a 100 col piano migliore.
 Usato dall'eroe sbagliato un elemento costa caro (Dara sulla pedana 12, Yrsa alla fune 9).
 Con la soglia del libretto per la tacca (2) la battaglia si vince il 99% delle volte:
 nella prova è 4, sempre. Con la Sfida di Yrsa, o se il
 capitano fugge sotto metà dei punti ferita, il duello è vinto quasi sempre.
+
+**Correzione del 25/12, arma del capitano.** Scorzanera aveva spadone e scudo insieme, non
+legale. Il DM ha scelto spada lunga e scudo e poi, sulla seconda card, la scheda completa:
+spada lunga +1 infuocata e due talenti in più, difesa 21, attacco +20/+15, danni 18. Le
+percentuali di vittoria degli eroi sono quelle di prima. Nel duello va a terra Nala, andando
+avanti, nel 20% dei casi; con la sola spada perfetta (13 danni) non andava a terra nessuno.
 
 Limiti: chi gioca «bene» guarda un round solo; il duello è su una linea, e gli eroi
 fanno sempre la mossa più ovvia; nella battaglia entra un eroe solo.
@@ -206,3 +212,40 @@ spostava tutte le misure storiche di questa cartella). Le misure sono su
 `urgenze.py`, non sulla scaramuccia né sulla battaglia media (ARC08-05..09), che non
 sono state toccate. La riga «feroce» della tabella di ARC08-19 §4 usa questi numeri;
 le percentuali del 2026-10-21 sono state tolte da lì.
+
+## Due scaramucce corte, in bozza (25/12)
+
+In `scaramucce-nuove/` ci sono A «La scala nella roccia» e B «Il carro al guado»,
+ognuna con il foglio dei giocatori e quello del DM. Sono bozze fuori dal canone e
+nessuna è stata provata al tavolo.
+
+```
+python3 scaramucce-nuove/sim.py            # regole dei fogli
+python3 scaramucce-nuove/sim.py --facile   # le varianti più facili dei fogli del DM
+```
+
+Vittorie su 100 (`[GENERATO]`, 20.000 partite per riga):
+
+| | gioca bene | metà scelte buone | a caso |
+|---|---|---|---|
+| A | 76 | 49 | 25 |
+| A facile (cima al quinto gradino) | 96 | 76 | 49 |
+| B | 74 | 45 | 11 |
+| B facile (8 caselle) | 91 | 61 | 24 |
+
+I generatori delle mappe sono in `mappe/` (sezione qui sotto). Il verbale dei
+lettori simulati (`LETTORI-2026-12-25.md`) sta fuori dal repo, in
+`/mnt/project-files/battaglia-campale/booklet-mappe/scaramucce-AB/`.
+
+## Scaramucce A e B, libretti della media e mappe (25/12)
+
+- `scaramucce-nuove/`: i fogli delle scaramucce A (scala) e B (guado) e il loro `sim.py`.
+- `mappe/`: i generatori del booklet delle mappe (ponte, mulino e granaio, duello, A, B, segnalini).
+  Si lanciano in quest'ordine e scrivono in `mappe/uscita/`, fuori da git; `RS_MAPPE_USCITA` cambia cartella.
+  Serve `reportlab`, che non è fra le dipendenze del repo (ADR-0037): senza, `test_mappe.py` si salta.
+
+```
+cd mappe && for f in genera-ponte genera-mulino-granaio genera-duello genera-segnalini \
+  genera-A-scala-nella-roccia genera-B-carro-al-guado monta; do python3 $f.py; done
+```
+

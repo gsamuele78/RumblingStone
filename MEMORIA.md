@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-378: shellcheck 0.12 dava sei avvisi che la 0.9.0 della CI non dà; quattro… | 🟡 0.9.0 e 0.12 escono 0; non ancora su main |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede dei sei eroi dell'ARC-08: ogni elenco in tabella (numeri, attacch… | 🟡 In PR. Il passaggio a tabelle tiene i numeri di main; copie dei pregen coincidenti; PDF di consegna di 13 pagine (eroi del DM), 7 a giocatore (Borin 5), 45 l… |
-| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | R-264, Nemico Prescelto di Dara | R-264, scelta di Jfs su card: Dara ha il Nemico Prescelto del ranger 8° (orchi +4, giganti +2, niente draghi); ricalcolati schede, guida, regolamento, segreti… |
-| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12: Yrsa può morire come gli altri eroi e torna ad assedio… | 🟡 le schede dicono ancora +6/+4/+2; resta aperto chi tiene lo stendardo se Yrsa è morta |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-050: la v28 del Drappo (pipeline ibrida FLUX 3), approvata da Jfs, sostituisc… | 🟡 approvata con difetti noti, scritti nel nodo (scala di 4 teste su 9, cavalieri, barba, manica, velo, neo, incarnato, 864×1536); non ancora su main; il nodo r… |
-| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Scelte di Jfs del 25/12 su card: corrette le quattro frasi votate delle serate… | ✅ i disegni del lato ovest sono entrati con la #1119 |
-| 2026-12-25 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le baliste nascoste coi cavi, col re in campo, diventano la scena normale del d… | 🟡 non giocata coi numeri nuovi |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-338: la mappa DM degli argani nel cortile del 372 segue la M7-B approvata (mu… | 🟡 Schizzo provvisorio, solo per il DM: lo sostituisce la mappa nello stile delle altre. Fosse, baliste e gru in posizione diversa dal testo da 3 gruppi a 0; ne… |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-346: la M7-B vera al posto dello schizzo degli argani, in copia del DM e copi… | La copia del DM non può entrare in un manifest dei giocatori; dalla postierla si scende dal fianco ovest (scelta del DM del 25/12), e M7-A e M7-R lo disegnano |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | Battaglia campale ARC-08, dopo la lettura al volo: il libretto dice subito dove… | ✅ scelte del DM applicate (25/12), 96 test del simulatore verdi; almeno un eroe morto in 17-36 assedi su cento; a caso si resta sotto la soglia 40; aperti la d… |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-377: il controllo della legenda delle mappe (simboli e ruoli senza voce, voci… | 72 mappe su main: 3 falliscono e stanno in elenco, le altre passano; `verifica_mappe` 0 bloccanti |
-| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-367: la ferocia normale dell'assedio è terrificante (+1 AU e DU a ogni repart… | `ARC08-01`, `ARC08-02`, `ARC08-18`, `ARC08-19`, `ARC08-DEF-1`, `ARC08-DEF-2`, `plans/esperimenti/battaglia-campale-2026-12-24` |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
+| 2026-12-26 | … | R-308: ricerca su cosa GitHub o strumenti diffusi coprono di piano, sveglia, in… | 🟡 266 funzioni, una riga ciascuna con la fonte del blocco; 11 blocchi su 30 «nessuna trovata» senza query registrate; nessuna sostituzione proposta, nessuno sc… |
+| 2026-12-26 | … | Visto di R-309 dopo il merge della PR #1138 | ✅ R-309 chiuso; nessun altro nodo toccato |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-304, mutazioni con `mutmut` 3.10.0 (canale unstable, fuori CI) su formule e p… | 🟡 358 mutanti, sopravvissuti da 131 a 21; il nodo resta aperto: Jfs legge il rapporto, e R-302 si chiude prima |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-382: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-151: cronologia di ADR-0164 nei file dell'ARC-09, Azarr Kul in Fase 3 al Day… | 🟡 Il nodo resta aperto finché il controllo delle voci non gira da main dal 4 gennaio 2027; aperti il convoglio da Dauth, il +190 e l'EL delle scene a livello 13 |
+| 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
+| 2026-12-26 | … | R-309: nomi e firme degli hook dei plugin controllati da `dm.py doctor` e dal t… | Prove dei plugin: da 5 rosse a 70 passate; `integrazioni --check` esce 0 con 6 plugin. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme |
+| 2026-12-26 | … | R-383: il riallineo del ramo di gruppo non dà più il falso rosso di S7 sulla da… | 🟡 Sul riallineo vero S7 passa da esito 1 a 0; il nodo resta aperto finché la correzione non è su main |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-268: i pericoli nelle gallerie di Zeth (Scena 5 di ARC08-DEF-2): pozza sotto… | 🟡 testo e riquadro approvati dal DM il 26/12; voto dei lettori nel giro finale, griglia delle gallerie in lavorazione, durata non misurata, nessuna prova al ta… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 631 voci, l'ultima MS-0631 del 2026-12-25 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 645 voci, l'ultima MS-0645 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

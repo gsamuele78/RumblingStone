@@ -13,12 +13,12 @@ Harbek   (senza canale, pedana e carico: 75)
 
 Dara   (senza canale, pedana e carico: 75)
   avanti              71  4.0   0
-  pedana              12  4.0  33
+  pedana              12  4.0  40
   carico              71  4.0   0
 
 Nala   (senza canale, pedana e carico: 64)
-  avanti              64  2.7  18
-  pedana              64  3.0  28
+  avanti              64  2.7  20
+  pedana              64  3.0  30
   carico              64  2.7   0
 
 Yrsa+Harbek   (senza canale, pedana e carico: 100)
@@ -40,7 +40,7 @@ Yrsa+Dara   (senza canale, pedana e carico: 100)
   pedana / pedana    100  3.5   0
   pedana / carico    100  2.9   0
   carico / avanti    100  3.2   0
-  carico / pedana     12  4.0  33
+  carico / pedana     12  4.0  40
   carico / carico    100  3.1   0
 
 Yrsa+Nala   (senza canale, pedana e carico: 89)
@@ -50,8 +50,8 @@ Yrsa+Nala   (senza canale, pedana e carico: 89)
   pedana / avanti     93  2.7   0
   pedana / pedana     90  3.2   0
   pedana / carico     90  2.7   0
-  carico / avanti     70  2.7  11
-  carico / pedana     64  3.0  28
+  carico / avanti     70  2.7  12
+  carico / pedana     64  3.0  30
   carico / carico     73  2.7   0
 
 Harbek+Dara   (senza canale, pedana e carico: 100)
@@ -62,39 +62,38 @@ Harbek+Dara   (senza canale, pedana e carico: 100)
   pedana / pedana     98  3.5   0
   pedana / carico    100  3.1   0
   carico / avanti    100  2.3   0
-  carico / pedana     98  2.6   2
+  carico / pedana     97  2.6   2
   carico / carico    100  2.3   0
 
 Harbek+Nala   (senza canale, pedana e carico: 90)
-  avanti / avanti     90  2.7   4
+  avanti / avanti     90  2.7   5
   avanti / pedana     87  3.0   7
   avanti / carico     99  2.6   0
   pedana / avanti     80  2.7   0
   pedana / pedana     76  3.2   0
   pedana / carico     76  2.7   0
-  carico / avanti     76  2.6  11
-  carico / pedana     64  3.0  29
+  carico / avanti     76  2.6  12
+  carico / pedana     64  3.0  30
   carico / carico     96  2.5   0
 
 Dara+Nala   (senza canale, pedana e carico: 95)
-  avanti / avanti     92  2.7   9
-  avanti / pedana     89  3.0  16
+  avanti / avanti     92  2.7  10
+  avanti / pedana     89  3.0  17
   avanti / carico    100  2.6   0
   pedana / avanti     78  2.7   0
-  pedana / pedana     72  3.0  15
-  pedana / carico     68  2.7  12
-  carico / avanti     93  2.7   5
-  carico / pedana     89  3.0  16
+  pedana / pedana     71  3.0  16
+  pedana / carico     68  2.7  14
+  carico / avanti     93  2.7   6
+  carico / pedana     89  3.0  17
   carico / carico     93  2.7   0
 
 tre giri, piano avanti: Yrsa 0 Harbek 24 Dara 4 Nala 64
 
-cinque giri, piano avanti: Yrsa 98 Harbek 90 Dara 94 Nala 64
+cinque giri, piano avanti: Yrsa 98 Harbek 89 Dara 94 Nala 64
 
 con la Sfida di Yrsa, piano avanti: Yrsa 100 Harbek 75 Dara 71 Nala 64
 
 fugge a meta' pf, come nel libretto, piano avanti: Yrsa 100 Harbek 100 Dara 100 Nala 64
-
 # python3 battaglia_media.py
 scelte buone: 
   100% {'vinte': 88, 'meta': 12, 'perse': 0, 'duello': 69, 'reparto_perso': 4, 'soldati': 15.9} 

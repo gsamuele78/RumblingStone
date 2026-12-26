@@ -70,6 +70,10 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 - `verifica_scheda.py` giudica i dadi di eldritch blast e le invocazioni conosciute del Warlock (R-176, seconda parte del lotto 9): devono essere quelli della tabella al livello scritto, senza tolleranza; i dati vengono da due fonti che concordano. Una scheda con un talento o una classe di prestigio che cambiano il conto resta fra i non verificabili. Lo Swordsage ha una fonte sola, quindi ogni livello scritto è un non verificabile dichiarato e non si giudica. Misura su `Bestiario 0*/` (152 schede): violazioni 3 → 9 (le 6 nuove sono di Artemis, nei master di ARC07), non verificabili 338 → 377 (39 sono del Warlock e dello Swordsage); su `Bestiario` solo, il cancello in CI: 0 violazioni, 223 non verificabili, nessuna voce nuova. Nei master `07_…` e `09_…` la regola ha trovato 6 violazioni, tutte di Artemis (Warlock 13: 7d6 contro 6d6 e 7 invocazioni contro 8). I dadi sono stati corretti dopo la scelta di Jfs (6d6, dono a 5d6); resta la riga delle invocazioni. Il PF1e non ha la capacità.
 
 ### Cambiato
+
+- La deroga del cancello della catena nei thread di Claude Code si scrive
+  `--deroga "motivo" --nodo R-nnn` e vale per un nodo, un ramo e una PR, per 24
+  ore; prima valeva per tutta la sessione (R-384).
 -- ARC-08, ricognizione: la salita si gioca sui quattro fogli del sentiero e la
   caduta arriva fino alla piana. Al torrione i rinforzi arrivano in due ondate:
   la pattuglia al round 7, cinquanta orchi al round 10. Il sergente suona il
