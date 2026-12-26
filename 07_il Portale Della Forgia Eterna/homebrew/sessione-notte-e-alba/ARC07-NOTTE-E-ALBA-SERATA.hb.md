@@ -4936,7 +4936,7 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
 3. **FUGGITO** (i PG scelgono la sopravvivenza / non lo intaccano): quasi illeso,
    ma **ha visto l'ascia di Thorik**: Fauci riconoscerà quella, non il gruppo.
    → Fauci **+2 iniziativa** ma morale
-   fragile (fugge sotto 75 pf invece di 50) (B4).
+   fragile (fugge sotto 137 pf invece di 112) (B4).
 **Le soglie**: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
 morto si sposta tutta la soglia a **metà** pf, circa 168 col Vecchio e 149 con
