@@ -262,14 +262,15 @@ trascrizione. L'input dell'hook non è visibile: che `transcript_path` arrivi vu
 o inesistente è una deduzione. Il cancello dava mancanti anche gli agenti
 chiamati. Ora, solo quando la trascrizione non si legge, conta le chiamate che
 l'hook di `scala_modelli.py` scrive nel registro (`registro_predefinito`), per la
-stessa sessione e dopo l'ultima «Catena:» registrata. Con una trascrizione
+stessa sessione e dopo l'ultima «Catena:» registrata; se nel registro non c'è
+nessuna «Catena:» della sessione, vale tutta la sessione. Con una trascrizione
 leggibile nulla cambia: una prima versione univa sempre le due fonti, ed è stata
 scartata perché allargava il cancello.
 
 Limiti:
 
 - contano anche le chiamate negate o mai partite, perché la riga si scrive prima
-  della chiamata;
+  della chiamata e il registro non ha un esito;
 - il registro condiviso è scrivibile da altri thread;
 - le riprese di un agente con `SendMessage` non lasciano traccia.
 

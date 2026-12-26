@@ -8021,8 +8021,8 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-381
 - **Temi:** cancello catena agenti trascrizione hook scala_modelli registro deroga claude mcp serve
 - **Origine:** difetto visto sulle PR #1136 e successive; numero del nodo dato dal coordinatore il 26/12.
-- **Testo:** quando la trascrizione non si legge, `instradamento_agenti.py` conta le chiamate che l'hook di `scala_modelli.py` scrive nel registro, per la stessa sessione e dopo l'ultima «Catena:». La causa è dedotta: in una sessione `claude mcp serve` non c'è su disco una sua trascrizione, e l'input dell'hook non è visibile.
+- **Testo:** quando la trascrizione non si legge, `instradamento_agenti.py` conta le chiamate che l'hook di `scala_modelli.py` scrive nel registro, per la stessa sessione e dopo l'ultima «Catena:» (senza nessuna «Catena:» nel registro, vale tutta la sessione). Le tracce valgono solo con trascrizione illeggibile. La causa è dedotta: in una sessione `claude mcp serve` non c'è su disco una sua trascrizione, e l'input dell'hook non è visibile.
 - **Decisioni:** una prima versione univa sempre tracce e trascrizione; `piattaforma` l'ha bocciata perché allargava il cancello.
-- **Misura:** con lo script di main 3 prove rosse; dopo, 153 passate.
-- **Questioni aperte:** contano le chiamate negate o mai partite; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
+- **Misura:** con lo script di main falliscono 3 dei 12 test nuovi (gli altri 9 non distinguono le due versioni); dopo, 115 test del cancello con 118 sottotest e 38 di `scala_modelli` passati.
+- **Questioni aperte:** contano le chiamate negate o mai partite, perché il registro non ha un esito; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
 - **Numero:** MS-0643.
