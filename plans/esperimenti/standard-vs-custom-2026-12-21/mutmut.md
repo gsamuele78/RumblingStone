@@ -16,7 +16,8 @@ Il buco più serio era nel controllo delle formule: con un guasto di una parola
 controllo senza segnalazioni, e le prove restavano verdi. Ora c'è una prova.
 
 Nessun difetto trovato nel codice com'è oggi: sono cambiate solo le prove.
-`mutmut` non entra in CI.
+La CI esegue solo un giro piccolo, su `dmcore/config.py`, per sapere che lo
+script parte ancora; non mette soglie e non blocca.
 
 ## Come rifarlo
 

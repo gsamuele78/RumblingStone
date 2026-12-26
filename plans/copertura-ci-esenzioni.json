@@ -12,12 +12,6 @@
  "esenzioni": [
   {
    "file": [
-    "plans/esperimenti/standard-vs-custom-2026-12-21/mutmut-giro.sh"
-   ],
-   "ragione": "Rifà a mano la misura di R-304: copia il repo in /tmp e lancia mutmut su quattro file, un minuto o due di calcolo; è il comando di rifacimento di una misura datata (conti in mutmut.md), non parte della piattaforma. Eseguito il 26/12/2026."
-  },
-  {
-   "file": [
     "plans/esperimenti/promozioni-2026-12-23/scarica_log.sh"
    ],
    "ragione": "Scarica con gh circa 250 MB di log delle corse su main: vuole rete e token, ed è il comando di rifacimento di una misura datata, non parte della piattaforma."
