@@ -93,8 +93,8 @@ I numeri del salto sono nella sezione seguente. Qui gli altri poteri.
 Il salto non si calcola più qui: la fonte unica è la **#664** (thread R-172). Questo specchietto la rimanda e non ripete le tabelle, per non avere due versioni. Allineamento di questo file alla #664, scelta di Jfs:
 
 - Punti di salto: **6-8** (non più 4-7). Nel caso della serata servono **7 punti**.
-- Salto obliquo: **3 m in avanti per punto**, altezza **pari alla metà** dello spostamento in avanti (1,5 m per punto, la metà del salto orizzontale).
-- Con 7 punti: 21 m in avanti, 10,5 m in alto. Il colpo arriva alla portata sopra i piedi (SRD, *Reach*): da Medio (1,5 m) 12 m, con 6 punti 10,5 m e con 8 punti 13,5 m; da Grande (3 m) 13,5 m, 12 m e 15 m. L'attacco però si fa dopo l'atterraggio, non in cima al salto, e dopo il salto non c'è danno da caduta (Jfs, 5/12).
+- Salto obliquo: avanti **(punti + ⌊punti/2⌋) × 1,5 m**, su **(punti − ⌈punti/4⌉) × 1,5 m**, cioè tre quarti del lungo e tre quarti dell'alto, per difetto al quadretto (scelta di Jfs, 16/12, MS-0461; 05b, «Il conto»). Supera la «metà» del 5/12, in vigore nella serata del 14/12.
+- Con 7 punti: in obliquo 15 m avanti e 7,5 m su; dritto in alto 10,5 m, in lungo 21 m. Il colpo arriva alla portata sopra i piedi (SRD, *Reach*); nel salto in alto, da Medio (1,5 m) 12 m, con 6 punti 10,5 m e con 8 punti 13,5 m; da Grande (3 m) 13,5 m, 12 m e 15 m. L'attacco però si fa dopo l'atterraggio, non in cima al salto, e dopo il salto non c'è danno da caduta (Jfs, 5/12).
 - CD dell'anello di fuoco all'atterraggio: **20** (non 18). I Riflessi CD 18 degli altri poteri dei Bracieri restano com'erano.
 - Resta vero che a 19,5 m il drago è fuori portata; vale solo quando è basso.
 - ⚠ Livello di Tordek: la #664 lo conta al 12° con 7 punti, `state.md` r.94 lo dà Guerriero 4 / Monaco 9 (13 livelli). È una card per Jfs; le conclusioni non cambiano (da Medio 12 m o 13,5 m, da Grande 13,5 m o 15 m, comunque sotto i 19,5 m).
