@@ -1902,7 +1902,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] L'assedio di Rethmar comincia al Day 43 nelle armate · `git grep -c "Day 43" -- "00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.md"`
     - [x] Gli scenari di CALCOLI §6 ricalcolati sono nel QUICKSTART dell'arco 09 · `git grep -nE "7\.990|3\.220" -- campaign/DM-QUICKSTART-ARC09.md`
     - [x] La voce di memoria storica delle cifre delle armate c'è · `git grep -n "^### MS-0297" -- plans/MEMORIA-STORICA.md`
-    - [ ] La coda del thread è valida · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --thread "Ricalcolare la cronologia fino all'assedio di Rethmar"`
+    - [ ] Ogni voce della coda datata dal 2027-01-04 è completa, in tutti i file · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --check --complete-dal`
+  - Criterio cambiato il 2026-12-24 su richiesta del coordinatore: prima chiedeva solo la voce del thread di Rethmar, e passava con la coda storta. Ora vale per tutti i file e lo lancia anche un hook a ogni scrittura (ADR-0138, punti 6 e 7). Le voci datate prima stanno in R-372. Il nodo si chiude quando il controllo gira da main.
 
 - [ ] **R-242** Gli scenari di Rethmar in `campaign/state.yaml` e `state.md` sono quelli ricalcolati di CALCOLI §6
   - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-151 · Dal: 2026-12-10 · Fonte: Jfs 10/12 (card state.yaml, «Sì, orda e difensori dal CALCOLI»), coordinatore 10/12 17:21 · Budget: 20 · Milestone: continuo

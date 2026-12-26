@@ -12332,6 +12332,10 @@
           "description": "La forma di tutte le voci in coda: exit 1 se una è scritta male.",
           "type": "boolean"
          },
+         "complete-dal": {
+          "description": "Con --check, --thread, --threads: le voci incomplete datate prima del giorno (AAAA-MM-GG; senza valore 2027-01-04) si contano e non fanno uscire 1. Non vale con --piega.",
+          "type": "string"
+         },
          "dal": {
           "description": "Con --threads: solo i thread risolti da questo giorno (AAAA-MM-GG).",
           "type": "string"
@@ -12472,7 +12476,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "ADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. La CI del repo non vede la coda: lo lancia chi risolve un thread e la routine del lunedì.",
+    "summary": "ADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. Con --complete-dal (mai con --piega) i difetti delle voci datate prima del giorno (predefinito 2027-01-04) si contano come vecchie da completare e non fanno uscire 1. La CI del repo non vede la coda: lo lancia chi risolve un thread, la routine del lunedì e --hook-scrittura (PostToolUse su Bash, Edit, Write e MultiEdit), che dopo una chiamata che nomina la coda controlla tutti i file dal 2027-01-04 ed esce 2 con al più 10 difetti.",
     "tags": [
      "nucleo"
     ],
