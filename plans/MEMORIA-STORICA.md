@@ -7895,3 +7895,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva. Di Jfs, su due card del 25/12: spada lunga e scudo al posto dello spadone (non legale con lo scudo), poi scheda completa con Arma Focalizzata Superiore e Riflessi in Combattimento. Del coordinatore: le sette marche restano regole di prova.
 - **Misura:** 100 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita (fatta coi numeri di prima). Con la scheda completa: eroi soli vincono 64-75 su 100 come prima, Nala va a terra 20 su 100; con 13 danni nessuno andava a terra.
 - **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.
+
+### MS-0634 · 2026-12-26 · R-151: la cronologia fino all'assedio di Rethmar e le voci della coda controllate da sole
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0164, ADR-0138, ADR-0099
+- **Nodo:** R-151
+- **Temi:** cronologia arc-09 rethmar march clock cisterna giardino armate memoria coda hook
+- **Origine:** Jfs, domande e card del 3/12; coordinatore, 24/12, sul controllo delle voci della coda.
+- **Testo:** Le date di ADR-0164 sono nei file dell'arco 09 e nel canone: arrivo al Day 42, Fasi 1, 2 e 3-4 ai Day 43, 44 e 45, Torneo 30-32, Palio 34-38, rito di Hella 25-30, Cisterna al Giorno 44, Azarr Kul in Fase 3. Il Giardino ha il riquadro e la tabella per giocarlo durante l'assedio. `memoria_coda.py --check --complete-dal` controlla che ogni voce della coda dal 2027-01-04 sia completa, e un hook `PostToolUse` lo lancia a ogni scrittura, in canale testing e senza bloccare.
+- **Decisioni:** di Jfs, 3/12: Starsong +120, Dauth +300, Ghostlord ostile +1.000, rivolta dei loxo −150. Tyrgarun blu molto antico GS 19 (MS-0129) e Torre mobile dal Day 30, inseguibile fino al 35, erano già decisi.
+- **Misura:** `sincronizzatore-giocato` nessun rosso, col ramo di gruppo allineato sulle date; `custode-canone` 8 rossi, 7 corretti.
+- **Questioni aperte:** l'ottavo rosso è in `skills/rumblingstone-campaign/references/campaign-coherence.md` («Day 1 → Day 42», assedio), segnalato al coordinatore. Dopo il merge il ramo di gruppo va riallineato da main. Le conversioni della Cisterna in assedio sono INFERRED. Le righe 3 e 17 della tabella del Giardino muovono i clock di Sonjak e di Sal, che al Day 44 sono forse già esauriti. In `P1C-Rituale-COMPLETO-SCALE`, «TIMER UPDATE», il rito è al Day 21 e Nimon's Gap cade al 26 invece che al 20. Il Giardino finisce coi PG al 13°, `state.yaml` porta 14. Convoglio da Dauth Day 33 o 36, scelta di Jfs. Il +190 di loxo e centauri aspetta la card del 26/12, e l'orda resta 8.390. L'EL delle scene passate a livello 13 è da riesaminare; il livello 11-12 resta anche in `P1C-Rituale-COMPLETO-SCALE-fight`, nei file del Torneo di Dauth e nel Sabotaggio dei campi drow.

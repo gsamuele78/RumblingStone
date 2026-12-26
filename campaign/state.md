@@ -215,7 +215,7 @@ B1 (not yet written), not in this tracker.
 | Xal'thor allies with Red Hand | +400 Illithid thralls |
 | Il Collezionista intervenes | +300 Rakshasa cultists |
 | PG destroy Skull Gorge bridge | (N/A — already crossed intact) |
-| PG sabotage Centaur/Loxo → revolt | −480 horde |
+| PG sabotage Centaur/Loxo → revolt | −150 horde (the centaurs leave the field; Jfs 3/12) + logistics −100 (CALCOLI §4) |
 | PG defeat Regiarix at Lhesper | −1 dragon, −2 Razorfiend |
 | PG defeat Ozyrrandion at Tower | −1 dragon |
 | PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 50 hp) | −1 dragon (removed from Rethmar pool entirely) |

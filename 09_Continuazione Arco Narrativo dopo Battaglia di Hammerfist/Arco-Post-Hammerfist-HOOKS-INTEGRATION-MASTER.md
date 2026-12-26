@@ -45,12 +45,12 @@ Day 23-28 (anywhere on the road)
         └─ All PG  → Ghostlord refugee caravan (Ren Casadipietra + 30)
                      heading for Talar (which is already sacked)
 
+Day 25-30  Hella ritual, Sacred Forest (P1).
 Day 30-32  Tournament Days 1-3 at Dauth (P2B arc).
 Day 32     Vanguard Karruk siege of Dauth (parallel to Day 3 Tournament).
-Day 25-30  Hella ritual, Sacred Forest (P1).
 Day 33-35  Last days to chase the Tower (mobile after Day 30).
-Day 36+    Convergence on Rethmar.
 Day 34-38  Palio at Channathgate (P2D, optional, whole party).
+Day 36+    Convergence on Rethmar.
 Day 40     Phase 0 of Rethmar (Night of the Drow).
 Day 42     The horde arrives and encamps.
 Day 43-45  Phase 1-4 of Rethmar.
