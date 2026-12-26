@@ -7960,3 +7960,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** quattro file, 358 mutanti, sopravvissuti 131 prima e 21 dopo, 22 prove nuove; suite intera 6879 passate e 65 saltate; nessun difetto trovato nel codice.
 - **Questioni aperte:** Jfs deve leggere il rapporto. Le costanti di modulo non sono mutate; di `tools_manifest.py` si misurano solo le funzioni di R-302.
 - **Numero:** MS-0638.
+
+### MS-0639 · 2026-12-26 · Visto di R-309: nodo dei plugin chiuso
+
+- **Data:** 2026-12-26
+- **PR:** #1138
+- **ADR:** ADR-0181, ADR-0193
+- **Nodo:** R-309
+- **Temi:** plugin pluggy hook doctor visto piano
+- **Origine:** merge della #1138 nell'ordine del coordinatore.
+- **Testo:** R-309 è chiuso con il Visto sulla #1138 (be3eb326). Il contenuto del lavoro è nella voce MS-0636.
+- **Misura:** `stato_compito.py calcola R-309` dà 1/1 criteri.
+- **Questioni aperte:** `dm_registra` e `dm_su_sessione_chiusa` restano dichiarati e non chiamati.
+
