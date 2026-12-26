@@ -7884,7 +7884,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0633 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1135
 - **ADR:** ADR-0037, ADR-0096
 - **Nodo:** R-373
 - **Temi:** battaglia campale arc-08 scaramuccia mappe libretti prova generale pregen
