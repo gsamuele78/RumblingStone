@@ -104,7 +104,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 Ovest a sinistra, est a destra. Il campo non è sulla mappa: sta a 400 m a est, oltre la cinta.
 
 ```
-                                   ┌─ cima, +18 m: merlatura, copertura quasi totale verso la valle
+                                   ┌─ cima, +18 m: merli, copertura quasi totale solo da sud-ovest
                                    │
   DIRUPO 60 m                 ╭───┴───╮
   (colonne A-H)               │ TORRE │  N-Q, righe 10-13, 6 m di diametro
@@ -124,7 +124,7 @@ Ovest a sinistra, est a destra. Il campo non è sulla mappa: sta a 400 m a est, 
 SALITA TORRE (profilo, senza scala)
 
 +18 m  ┌────────┐  Dara in cima: osserva per 5 round
-       │ CIMA   │  merlatura: copertura quasi totale verso la valle
+       │ CIMA   │  merli: copertura quasi totale solo da sud-ovest
        │        │
 +12 m  ├─ ──── ──┤  piano rotto: regge due eroi, circa il 30% del piano
        │ mozz.  │  ragno a +12 (se vivo); chi cade qui va sul moncone a +6
@@ -155,7 +155,7 @@ ALTEZZA TOTALE: 18 m
 - Partenza: **R19**. Giro di 20 round: R19 → W19 → W26 → R26 → R19, due quadretti a round.
 
 **GUARDIA 2 — VIOLA (pattuglia, sveglia):**
-- Partenza: **P18**. Giro di 20 round: N14 → V14 → V18 → N18 → N14, due quadretti a round. Passa sotto la torre (riga 14) nei round 5-8.
+- Partenza: **P18**. Giro di 20 round: N14 → V14 → V18 → N18 → N14, due quadretti a round. Sente chi è in M12 nei round 4-8.
 
 **7 DORMENTI (tende):**
 - **Tenda 1:** U21-V22 (3 hobgoblin dormono)
@@ -198,7 +198,7 @@ ALTEZZA TOTALE: 18 m
 
 **FASE 1 - AVVICINAMENTO (dal prato, righe 37-39, fino alla parete M12):**
 1. Tre vie, ognuna con i suoi punti dove si tira. Su A e C si tira a ogni punto, e con le guardie in giro non si prende 10: tira il più impacciato, **CD 21**, o **CD 18** se qualcuno ha contato i giri (Osservare **CD 12**); con un'armatura pesante tira il DM, d20 (la guardia se ne accorge con 5 o più, o con 9 o più se i giri sono stati contati).
-   - **A · il muro (rumore):** A1 **L21** e A2 **L17**, Muoversi Silenziosamente. Buoni: A1 round 5-19, A2 round 9-19 del giro di 20.
+   - **A · il muro (rumore):** A1 **L21** e A2 **L17**, Muoversi Silenziosamente. Buoni: A1 round 4-19, A2 round 9-19 del giro di 20.
    - **B · la cengia (caduta):** B1 **J24-J25**, Equilibrio **CD 10**. Si tira sempre.
    - **C · la cinta (vista):** C1 **AC21**, Nascondersi. Buono nei round 4-5 e 7-15. C2 **S8-Q10**, poi **Q9-O9** dietro la torre, Nascondersi. Buono nei round 1-7 e 14-20.
 2. Borin e Harbek possono salire, uno alla volta sul piano rotto; se restano giù stanno al riparo delle rocce o girano largo sul fianco, per scelta del giocatore.
@@ -206,7 +206,7 @@ ALTEZZA TOTALE: 18 m
 
 **FASE 2 - SCALATA TORRE (Dara):**
 1. Dara sale da U38 fino a **M12**, la parete ovest, il lato che il campo non vede: 26 quadretti.
-2. Fuori Scalare CD 12, 4 round fino a +12 (con la corda CD 5); dentro Equilibrio CD 10, 2 round fino a +18. In cima la merlatura dà copertura quasi totale verso la valle.
+2. Fuori Scalare CD 12, 4 round fino a +12 (con la corda CD 5); dentro Equilibrio CD 10, 2 round fino a +18. In cima i merli danno copertura quasi totale solo da sud-ovest.
 3. Il timing sulle guardie è sotto (RONDA).
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
@@ -254,7 +254,7 @@ ALTEZZA TOTALE: 18 m
 | 18-20 | R19 | T18, R18, P18 | Y24 |
 
 - Il round 20 coincide con lo 0. Per t > 20 si usa t modulo 20.
-- La viola passa sotto la torre (riga 14) nei round **5-8**: è il tempo in cui si scala per non essere visti.
+- La viola sente chi è in M12 nei round **4-8**: chi ha contato i giri parte dal 9.
 - Il sergente non si muove.
 
 ---
@@ -265,7 +265,7 @@ ALTEZZA TOTALE: 18 m
 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
-| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale verso la valle; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
+| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale solo da sud-ovest; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
 | Dirupo Ovest ⛰ | colonne A-J, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
 | Cengia 🟤 | colonne I-J, sotto il ciglio | percorso B; **Equilibrio CD 10**; caduta a metà (B1) |
 | Fossato ⬇ | colonne K-L, righe 12-28 | nasconde: chi è dentro non si vede |
