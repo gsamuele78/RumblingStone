@@ -18,17 +18,17 @@
 ---
 
 ## MAPPA 1A-2 REVISED: TORRIONE DI VEDETTA - ULTRA CHIARA
-**Dimensioni:** 60m × 60m (40 colonne × 40 righe, 1.5m/quadrato)
+**Dimensioni:** 60 m × 60 m (40 colonne × 40 righe, 1,5 m a quadretto). Torre rotonda di 6 m di diametro (versione v8 approvata dal DM). Contratto: `fortezza-json/HF-1A2-torrione-di-vedetta.json`, griglia generata con `compile_map_json.py`.
 
 ### 🎯 OBIETTIVO PG:
-**Dara deve salire torre (18m) per osservare campo nemico (400m est)**
+**Dara deve salire la torre (18 m) per osservare il campo nemico (400 m a est)**, senza farsi sentire né vedere dalla ronda.
 
 ---
 
 ### VISTA 1: TOP-DOWN CON COORDINATE NUMERATE
 
 ```
-MAPPA 1A-2 REVISED: Il Torrione di Vedetta (griglia densa)
+MAPPA 1A-2: Il Torrione Spezzato
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF AG AH AI AJ AK AL AM AN
 01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
@@ -99,125 +99,94 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Ronda viola, 20 round ; N14 V14 V18 N18 N14 ; #c81d25
 ```
 
-### VISTA 2: PROSPETTIVA 3D (Guardando da Sud verso Nord)
+### VISTA 2: PANORAMICA DA SUD (i PG guardano verso nord)
+
+Ovest a sinistra, est a destra. Il campo non è sulla mappa: sta a 400 m a est, oltre la cinta.
 
 ```
-VISTA DAL BASSO (PG Guardano Verso Torre) ↑
-
-        DIRUPO 60m ⛰️⛰️⛰️                                     
-        │││││││││                                       CAMPO HOBGOBLIN
-        │││││││││                                       (400m EST →→→)
-        │││││││││                                            ⬜⬜⬜
-        │││││││││      🗼🗼🗼🗼                              ⬜🔥⬜
-        │││││││││      🗼    🗼  ← SOMMITÀ +18m            ⬜🔴⬜
-        │││││││││      🗼 🔵 🗼  ← DARA TOP               ⬜⬜⬜
-        │││││││││      🗼    🗼    Osserva EST →              │
-        │││││││││      🗼    🗼                               ├─ 3 Tende
-        │││││││││      🗼    🗼                               │  + Fuoco
-        │││││││││      🗼    🗼                               └─ 10 Hobgoblin
-        │││││││││      🗼    🗼  ← Piano 2 (+12m)
-        │││││││││      🗼    🗼
-        │││││││││      🗼    🗼  ← Piano 1 (+6m)
-        │││││││││      🗼🗼🗼🗼  ← Ground Floor
-        │││││││││      Base rotonda, 6 m di diametro
-        │││││││││      Colonne 14-17, Righe 10-13
-        │││││││││
-⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️  ═══════════════════════  🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩
-CADUTA MORTALE!        TORRE CENTRALE          TERRENO SICURO
-
-                       🟫🟫  ← Rocce Colonne 11-12
-                       🔵   ← Nala (Riga 06, Col 13)
-
-              🔵              ← Borin (Riga 10, Col 10)
-           Protegge
-           Base Torre
-
-                🔵 🔵 🔵     ← Dara, Harbek, Nala (Riga 37, Col 21-23)
-                PG PARTONO QUI (SUD)
+                                   ┌─ cima, +18 m: merlatura, copertura quasi totale verso la valle
+                                   │
+  DIRUPO 60 m                 ╭───┴───╮
+  (colonne A-H)               │ TORRE │  N-Q, righe 10-13, 6 m di diametro
+  ░░░░░░░░░░░░░░░░░░░░░       │ +6 +12│  moncone a +6, piano rotto a +12
+  ░░░░░░░░░░░░░░░░░░░░░       ╰───┬───╯  parete ovest = M12 (la salita)
+  ▓▓ cengia I-J ▓▓               │
+  ▓▓ sotto il ciglio ▓▓   fossato K-L ░░  cinta a est, breccia C1 (AC21)
+                              │
+             macerie e massi  ▒▒▒▒▒▒     carro ribaltato AA29-AB29
+             prato con tende  ⛺⛺⛺      fuoco X25-Y26, sergente Y24
+             ◄── PG: partenza righe 37-39 (sud) ──►
 ```
 
-### VISTA 3: MOVIMENTO DARA (Side View Scalata)
+### VISTA 3: LA SALITA (profilo da sud-ovest, parete ovest)
 
 ```
-SCALATA TORRE (6 Rounds)
+SALITA TORRE (profilo, senza scala)
 
-+18m ┌────────┐  Round 6: DARA ARRIVA TOP! 🔵
-     │  TOP   │  │ Vista: 400m est campo nemico
-     │ per due│  │ Osservare CD 20/25/30
-     └────────┘  │
-                 │
-+12m  ╔══════╗   Round 4: Piano 2 (70% mancante)
-      ║      ║   │ Pericoloso! Equilibrio CD 10
-      ║  50% ║   │
-      ╚══════╝   │
-                 │
-+6m   ╔══════╗   Round 2: Piano 1 (50% mancante)
-      ║      ║   │ Cammina bordo
-      ║ Floor║   │
-      ╚══════╝   │
-                 │
-0m    ████████   Round Start: Ground
-      ████████   │ Dara inizia scalare
-      ████████   │ Scalare CD 12 (fuori, fino a +12)
-      ROTONDA 6m │
-      Col 14-17  ▼
-      Row 10-13  
++18 m  ┌────────┐  Dara in cima: osserva per 5 round
+       │ CIMA   │  merlatura: copertura quasi totale verso la valle
+       │        │
++12 m  ├─ ──── ──┤  piano rotto: regge due eroi, circa il 30% del piano
+       │ mozz.  │  ragno a +12 (se vivo); chi cade qui va sul moncone a +6
+       │        │
+ +6 m  ├──┐  ┌──┤  moncone: metà pavimento; ferma la caduta alla terza tacca
+       │  └──┘  │
+  0 m  └────────┘  base rotonda, 6 m di diametro, N-Q righe 10-13
+                   M12 sulla parete ovest: il piede della salita
 
-ALTEZZA TOTALE: 18m (12 quadrati verticali)
-TEMPO SCALATA: 6 round, 4 fuori (Scalare CD 12) e 2 dentro (Equilibrio CD 10)
+Fuori (parete): fino a +12 · Scalare CD 12, quattro round (CD 5 con la corda)
+Dentro (sui mozziconi): fino a +18 · Equilibrio CD 10, due round
+ALTEZZA TOTALE: 18 m
 ```
 
 ---
 
 ### 📍 POSIZIONI PRECISE CON COORDINATE:
 
-**TORRIONE ANTICO 🗼:**
-- Base Ground: Colonne 14-17, Righe 10-13 (rotonda, 6 m di diametro)
-- Centro Torre: Colonna 15, Riga 11 (coordinate precise)
-- Top Platform: Colonna 15, Riga 11 (+18m altezza)
+**TORRE ROTONDA 🏰:**
+- Base: colonne N-Q, righe 10-13 (6 m di diametro, la torre si legge come un blocco di 4 × 4 quadretti).
+- Ingresso alla salita: **M12**, parete ovest (⭐), il lato che il campo non vede.
+- Cima: +18 m. Piano rotto a +12, moncone a +6.
 
-**10 HOBGOBLIN SOLDATI 🔴:**
+**SERGENTE (sveglio, al fuoco):**
+- Posizione: **Y24**. Sorveglia il campo; suona il corno se vede o sente.
 
-**Sergente (Sveglio, Comando):**
-- Posizione: Colonna 23, Riga 26 (seduto fuoco)
-- Action: Sorveglia campo
+**GUARDIA 1 — VERDE (pattuglia, sveglia):**
+- Partenza: **R19**. Giro di 20 round: R19 → W19 → W26 → R26 → R19, due quadretti a round.
 
-**Guardia 1 (Pattuglia, Sveglia):**
-- Start: Colonna 20, Riga 21 (T21)
-- Patrol: Col 20-23, Riga 21-24 (a nord e a est delle tende 1-2)
-- Pattern: avanti e indietro, 2 min
+**GUARDIA 2 — VIOLA (pattuglia, sveglia):**
+- Partenza: **P18**. Giro di 20 round: N14 → V14 → V18 → N18 → N14, due quadretti a round. Passa sotto la torre (riga 14) nei round 5-8.
 
-**Guardia 2 (Pattuglia, Sveglia):**
-- Start: Colonna 25, Riga 25 (Y25)
-- Patrol: Col 22-25, Riga 25-29 (a sud-est della tenda 3)
-- Pattern: giro chiuso, 2 min
+**7 DORMENTI (tende):**
+- **Tenda 1:** U21-V22 (3 hobgoblin dormono)
+- **Tenda 2:** U24-V25 (2 hobgoblin dormono)
+- **Tenda 3:** W28-X29 (2 hobgoblin dormono)
 
-**7 Dormenti (Tende):**
-- **Tenda 1:** Colonne 21-22, Righe 22-23 (3 hobgoblin dormono)
-- **Tenda 2:** Colonne 21-22, Righe 24-25 (2 hobgoblin dormono)
-- **Tenda 3:** Colonne 23-24, Righe 27-28 (2 hobgoblin dormono)
+**FUOCO 🔥:**
+- Posizione: **X25, X26, Y26**. Luce intensa entro 6 m, fioca entro 12 m: −5 a Nascondersi entro 12 m.
 
-**Fuoco Centrale 🔥:**
-- Posizione: Colonne 22-24, Riga 25-26 (3m × 3m)
-- Light: Bright 6m radius, Dim 12m radius
-- Effect: -5 prove di Nascondersi entro 12m
+**PG POSIZIONI INIZIALI 🔵** (arrivano dal foglio 4 della salita, dalla riga 37 in giù):
+- **Dara:** U38 · **Harbek:** Z37 · **Nala:** AB39 · **Borin:** P37 · **Yrsa:** R39 · **Ragnhild:** W39
 
-**4 PG POSIZIONI INIZIALI 🔵** (arrivano dal foglio 4 della salita):
-- **Borin:** Colonna 20, Riga 37 (sud, retroguardia)
-- **Dara:** Colonna 21, Riga 37 (sud, poi scala torre)
-- **Harbek:** Colonna 22, Riga 37 (sud centro, spell support)
-- **Nala:** Colonna 23, Riga 37 (sud est, infiltrazione?)
+**DIRUPO OVEST 🌫:**
+- Colonne A-J, tutto il lato ovest. Caduta: 60 m = 20d6 danni (morte quasi certa). Qualunque spinta a ovest è letale.
+- La cengia (I-J, sotto il ciglio, larga due quadretti) è il percorso B.
 
-**DIRUPO OVEST ⛰️:**
-- Colonne 01-10, Righe 01-40 (intero lato ovest)
-- Caduta: 60 m = 20d6 danni, il tetto dell'SRD (morte quasi certa)
-- Warning: Visivamente ovvio (bordo chiaro)
+**FOSSATO ⬇ (nasconde):**
+- Colonne K-L, dalla riga 12 alla 28, lungo il lato ovest del campo.
 
-**ROCCE COPERTURA 🟫:**
-- Posizione: Colonne 11-12, Righe 05-07
-- Size: 3m × 4.5m (2×3 quadrati)
-- Cover: +4 AC (partial cover)
-- Uso: Nala può nascondersi qui (Nascondersi contrapposto all'Osservare delle guardie, master Scena 4)
+**MURO OVEST (via A):**
+- Muro di pietra in colonna M, con due buchi: **A1 · L21** (varco M21) e **A2 · L17** (varco M17). Il muro di 1,5 m è in M22-M23.
+
+**CINTA A EST (via C):**
+- Colonna AB, con la breccia **C1 · AC21** accanto alla cinta e interrotta al carro ribaltato **AA29-AB29**. Dietro la cinta, le macerie **S8-Q10** e il giro attorno alla torre (Q9-O9, M10-M11).
+
+**CARRI E CATASTE 📦🪵:**
+- Carriaggi **R15-U15**, carro ribaltato **AA29-AB29**, tronchi **X17-Y17**. Le tende hanno intorno uno spazio sgombro da macerie di due quadretti.
+
+**CESPUGLI 🌾 (nascondono):** sparsi nel terreno; **Y5-Z5** nel nord, **AD26** e **AJ29** presso il campo. Opachi per la vista, passabili.
+
+**MASSI E ROCCE ⛰, MACERIE 🪨:** sparsi fra la torre e la cinta, nessuno dentro due quadretti da tende o fuoco. Le macerie fermano la vista, ma non sono riparo per chi ci sta dietro.
 
 ---
 
@@ -227,15 +196,18 @@ TEMPO SCALATA: 6 round, 4 fuori (Scalare CD 12) e 2 dentro (Equilibrio CD 10)
 > (`../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`). Questa sequenza li segue; dove non
 > coincidessero, vale il master.
 
-**FASE 1 - AVVICINAMENTO (Righe 37 → 30):**
-1. Nascondersi e Muoversi Silenziosamente **contrapposti** a Osservare +2 e Ascoltare +3 delle guardie (il sergente +1/+1; chi dorme Ascoltare a −10) per chi va verso il fuoco. Il fuoco toglie 5 a Nascondersi entro 12 m. Per arrivare alla torre valgono le tre vie del master («L'avvicinamento»).
+**FASE 1 - AVVICINAMENTO (dal prato, righe 37-39, fino alla parete M12):**
+1. Tre vie, ognuna con i suoi punti dove si tira. Su A e C si tira a ogni punto, e con le guardie in giro non si prende 10: tira il più impacciato, **CD 21**, o **CD 18** se qualcuno ha contato i giri (Osservare **CD 12**); con un'armatura pesante tira il DM, d20 (la guardia se ne accorge con 5 o più, o con 9 o più se i giri sono stati contati).
+   - **A · il muro (rumore):** A1 **L21** e A2 **L17**, Muoversi Silenziosamente. Buoni: A1 round 5-19, A2 round 9-19 del giro di 20.
+   - **B · la cengia (caduta):** B1 **J24-J25**, Equilibrio **CD 10**. Si tira sempre.
+   - **C · la cinta (vista):** C1 **AC21**, Nascondersi. Buono nei round 4-5 e 7-15. C2 **S8-Q10**, poi **Q9-O9** dietro la torre, Nascondersi. Buono nei round 1-7 e 14-20.
 2. Borin e Harbek possono salire, uno alla volta sul piano rotto; se restano giù stanno al riparo delle rocce o girano largo sul fianco, per scelta del giocatore.
 3. Nala, entro 9 m dal fuoco, capisce il sergente con Ascoltare CD 15.
 
 **FASE 2 - SCALATA TORRE (Dara):**
-1. Dara: Arriva da sud, dalla cima del foglio 4 (Col 21 Riga 37) → Col 13 Riga 12 (M12, la parete ovest, il lato che il campo non vede)
-2. Fuori Scalare CD 12, 4 round fino a +12 (Dara prende 10 e sale); dentro Equilibrio CD 10, 2 round fino a +18; in cima la merlatura dà copertura quasi totale verso la valle.
-3. Il timing sulle guardie è sotto (HAZARD PATROL PATTERN).
+1. Dara sale da U38 fino a **M12**, la parete ovest, il lato che il campo non vede: 26 quadretti.
+2. Fuori Scalare CD 12, 4 round fino a +12 (con la corda CD 5); dentro Equilibrio CD 10, 2 round fino a +18. In cima la merlatura dà copertura quasi totale verso la valle.
+3. Il timing sulle guardie è sotto (RONDA).
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
 1. Dara ha **cinque round** prima che le guardie passino sotto la torre: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
@@ -251,71 +223,65 @@ TEMPO SCALATA: 6 round, 4 fuori (Scalare CD 12) e 2 dentro (Equilibrio CD 10)
 
 ### 🔍 DISTANZE CHIAVE:
 
-**PG Start → Torre Base:**
-- Borin (Col 20, Row 37) → Torre (Col 15, Row 11): 39m (26 quadrati)
-- Dara (Col 21, Row 37) → Torre (Col 15, Row 11): 39m (26 quadrati)
+**PG Start → M12 (piede della salita):**
+- Dara (U38) → M12: 26 quadretti (39 m)
+- Borin (P37) → M12: 25 quadretti (37,5 m)
+- Nala (AB39) → M12: 27 quadretti (40,5 m)
 
-**Torre → Campo Hobgoblin:**
-- Torre Base (Col 15, Row 11) → Fuoco Campo (Col 23, Row 25): 22m (15 quadrati)
+**Torre → Campo:**
+- Bordo sud della torre (Q13) → fuoco (X25): 12 quadretti (18 m)
+- Bordo sud della torre (Q13) → tenda 1 (U21): 8 quadretti (12 m)
+- Torre → campo nemico: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3).
 
-**Torre Top → Campo Nemico (400m EST):**
-- From Torre (Col 15) to Enemy Camp: 400m EST (off-map)
-- Dara usa Osservare dalla cima, senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3)
-
-**Dirupo → Torre:**
-- Cliff Edge (Col 10) → Torre Base (Col 14): 6m (4 quadrati)
-- DANGER: Any forced movement west = fall 60m!
+**Dirupo → salita:**
+- Ciglio (J) → M12: 3 quadretti (4,5 m), passando il fossato K-L. ATTENZIONE: qualunque spinta a ovest è una caduta di 60 m.
 
 ---
 
-### ⚠️ HAZARD PATROL PATTERN:
+### ⚠️ RONDA (due pattuglie, giro di 20 round)
 
-**Guardia 1 Movement (Every 2 Minutes):**
-```
-Round 1-20:   Col 20, Row 21
-Round 21-40:  Col 23, Row 21
-Round 41-60:  Col 23, Row 24
-Round 61-80:  Col 23, Row 21
-Round 81-100: Col 20, Row 21 (ricomincia)
-```
+| Round | Verde (guardia 1) | Viola (guardia 2) | Sergente |
+|---|---|---|---|
+| 0 | R19 | P18 | Y24 |
+| 1-3 | T19, V19, W19 | N18 | Y24 |
+| 4-5 | W19 | N16, N14 | Y24 |
+| 6-7 | W21, W23 | N14 | Y24 |
+| 8 | W25 | P14 | Y24 |
+| 9-10 | W26 | R14, T14 | Y24 |
+| 11-13 | U26, S26, R26 | V14 | Y24 |
+| 14-15 | R26, R24 | V16, V18 | Y24 |
+| 16-17 | R22, R20 | V18 | Y24 |
+| 18-20 | R19 | T18, R18, P18 | Y24 |
 
-**Guardia 2 Movement (Every 2 Minutes, Opposite):**
-```
-Round 1-20:   Col 25, Row 25
-Round 21-40:  Col 25, Row 29
-Round 41-60:  Col 22, Row 29
-Round 61-80:  Col 22, Row 27
-Round 81-100: Col 25, Row 25 (ricomincia)
-```
-
-**Timing Dara Scalata:**
-- Inizia quando ENTRAMBE guardie lato OPPOSTO (Round 21-40 ideal)
-- 6 round di salita (4 fuori, 2 dentro) = finisce Round 27-46
-- Risk basso se timing corretto!
+- Il round 20 coincide con lo 0. Per t > 20 si usa t modulo 20.
+- La viola passa sotto la torre (riga 14) nei round **5-8**: è il tempo in cui si scala per non essere visti.
+- Il sergente non si muove.
 
 ---
 
-### 🌍 AMBIENTE (companion T5b, consolidato da POSIZIONI + DISTANZE + HAZARD)
+### 🌍 AMBIENTE (companion T5b, consolidato da POSIZIONI + DISTANZE + RONDA)
 
-**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map01_mappa-1a-2-revised-il-torrione-di-vedetta-grigli.svg`
+**SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map01_mappa-1a-2-il-torrione-spezzato.svg`
 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
-| Torrione antico 🗼 | col 14-17, righe 10-13; cima +18 m | rotondo, 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale verso la valle; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
-| Dirupo Ovest ⛰️ | col 01-10, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
-| Rocce copertura 🟫 | col 11-12, righe 05-07 | **+4 CA** (copertura parziale); riparo per Nascondersi, contrapposto all'Osservare delle guardie |
-| Fuoco centrale 🔥 | col 22-24, righe 25-26 | luce intensa 6 m / fioca 12 m → **−5 a Nascondersi entro 12 m** |
-| Campo Hobgoblin | col 21-25, righe 20-28 | tende dei dormienti + fuoco (vedi TATTICHE) |
+| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale verso la valle; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
+| Dirupo Ovest ⛰ | colonne A-J, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
+| Cengia 🟤 | colonne I-J, sotto il ciglio | percorso B; **Equilibrio CD 10**; caduta a metà (B1) |
+| Fossato ⬇ | colonne K-L, righe 12-28 | nasconde: chi è dentro non si vede |
+| Cespugli 🌾 | sparsi | nascondono; passabili |
+| Fuoco 🔥 | X25, X26, Y26 | luce intensa 6 m / fioca 12 m → **−5 a Nascondersi entro 12 m** |
+| Campo hobgoblin | U21-W29 | tende dei dormienti + fuoco + carri (vedi TATTICHE) |
 
-**Distanze chiave**: PG start (riga 37) → base torre = ~39 m/26 q; base torre → fuoco campo = 22 m/15 q; bordo dirupo (col 10) → base torre (col 14) = solo 6 m/4 q (attenzione alle spinte).
+**Distanze chiave**: PG start (riga 37-39) → piede della salita M12 = 25-27 quadretti (37-41 m); torre → fuoco = 12 quadretti (18 m); ciglio (col J) → M12 = 3 quadretti (4,5 m, attenzione alle spinte).
 
-### ⚔️ TATTICHE (companion T5b, consolidato da SEQUENZA TATTICA + PATROL)
+### ⚔️ TATTICHE (companion T5b, consolidato da SEQUENZA TATTICA + RONDA)
 
 > Le prove e gli esiti sono quelli del master, Scena 4, Fase 2 (`../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`):
 > questa tabella li riassume.
 
-- **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (col 23, riga 26); **2 Guardie** in pattuglia (loop orario/antiorario, 2 min/giro, pattern round-per-round nel file); **7 dormienti** in 3 tende. Con tre pregen, sei più il sergente.
-- **Avvicinamento furtivo**: Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulle pattuglie**.
+- **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (Y24); **2 Guardie** in pattuglia (verde da R19, viola da P18, giro di 20 round); **7 dormienti** in 3 tende (U21-V22, U24-V25, W28-X29). Con tre pregen, sei più il sergente.
+- **Avvicinamento**: le tre vie A, B e C, con i punti A1, A2, B1, C1 e C2 della SEQUENZA. Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulla ronda**.
 - **Osservazione dalla cima** (Dara): cinque round, una prova a round, gradini 20 / 25 / 30 come nel master; due round e una prova sola dopo uno scontro aperto.
 - **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso il campo e, se ha un'azione, suona il corno. ⚠ **Corno → 50 orchi in 10 round**: si scappa, non si combatte.
 - **Il prigioniero**: Intimidire CD 23 (scelta del modulo); dice da dove sale l'avanguardia e come combatte Gorthak.
@@ -324,13 +290,12 @@ Round 81-100: Col 25, Row 25 (ricomincia)
 
 | Stato | Trigger | Cosa cambia | Effetto |
 |---|---|---|---|
-| A — Avvicinamento (righe 37→30) | prove contrapposte | i PG si posizionano; chi non sale resta al riparo | nessun allarme |
-| B — Scalata + osservazione | timing pattuglie | Dara sale (6 round: 4 fuori, 2 dentro), cinque round di Osservare | gradino 20 / 25 / 30 |
+| A — Avvicinamento (righe 37→parete ovest) | prove contrapposte e tiri ai punti | i PG si posizionano; chi non sale resta al riparo | nessun allarme |
+| B — Scalata + osservazione | timing della ronda | Dara sale (6 round: 4 fuori, 2 dentro), cinque round di Osservare | gradino 20 / 25 / 30 |
 | C — Pulito | nessuno li vede, o i corpi spariscono | ritiro giù per la cengia | «Eliminazione silenziosa» |
 | C' — Scontro | i PG ingaggiano | il sergente fugge sotto i 25 pf | se suona dopo il conto «visti ma via», prima «allarme, e niente vista» |
 
 > Esiti aperti: dipendono dai tiri e dalle scelte dei PG, non da un copione.
-
 
 ---
 
