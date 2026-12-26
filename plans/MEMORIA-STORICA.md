@@ -7873,7 +7873,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0632 · 2026-12-25 · ARC-08: la nota del DM su Schivare segue le schede
 
 - **Data:** 2026-12-25
-- **PR:** —
+- **PR:** #1134
 - **ADR:** —
 - **Nodo:** R-264
 - **Temi:** arc08 pregen schede-eroi schivare borin nala nota-dm
