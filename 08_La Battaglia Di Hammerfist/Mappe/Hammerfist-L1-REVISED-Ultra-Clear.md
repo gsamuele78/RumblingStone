@@ -306,8 +306,9 @@ ALTEZZA TOTALE: 18 m
 **Incontro:** infiltrazione — 3 goblin cavalcatori su 3 worg (pattuglia, goblin GS 5, worg da 6 DV; EL 9)
 **Quando si usa:** Sessione 1, Incontro 1A FASE 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4)
 
-La salita è una cengia larga 3 m e lunga circa 220 m: a est la parete, a
-ovest il vuoto fino alla piana. Sale di 15 m a foglio, da 0 a +60 m.
+La salita è una cengia larga 3 m e lunga circa 215 m, a tornanti: a est la
+parete, a ovest il vuoto. Dai tratti dritti si cade sul tratto sotto (3-5 m, 1d6),
+dalle curve a ovest e dal ponte fino alla piana. Sale di 15 m a foglio, da 0 a +60 m.
 
 | Foglio | Quota | Che cosa c'è |
 |---|---|---|

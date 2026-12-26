@@ -33,6 +33,9 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Forza | 10 |
 | SCENA 4 | a | 5 |
 | SCENA 4 | Se la Forza | 10 |
+| SCENA 4 | la pattuglia è viva tira Ascoltare | 10 |
+| SCENA 4 | cerca per un round, e la | 10 |
+| SCENA 4 | card del DM dà solo «Ascoltare | 10 |
 | SCENA 4 | Con Sopravvivenza | 15 |
 | SCENA 4 | tocca o la studia tira Volontà | 15 |
 | SCENA 4 | ⚠️), e si afferra con | 20 |
@@ -116,7 +119,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 3 | la Porta Interna | Casa di Davide lead | 6 |
 | SCENA 4 | il sentiero | Salvatore lead | 11 |
 | SCENA 4 | il sentiero, la pattuglia | Mercer lead | 5 |
-| SCENA 4 | il sentiero, i massi | Salvatore lead | 7 |
+| SCENA 4 | il sentiero, i massi | Salvatore lead | 8 |
 | SCENA 4 | il sentiero, il ponte | Tolkien lead | 7 |
 | SCENA 4 | il sentiero, il vento | Salvatore lead | 7 |
 | SCENA 4 | il torrione | LotR lead | 6 |
