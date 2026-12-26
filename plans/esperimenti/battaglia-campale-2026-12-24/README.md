@@ -233,9 +233,9 @@ Vittorie su 100 (`[GENERATO]`, 20.000 partite per riga):
 | B | 74 | 45 | 11 |
 | B facile (8 caselle) | 91 | 61 | 24 |
 
-Mappe e generatori stanno fuori dal repo, in
-`/mnt/project-files/battaglia-campale/booklet-mappe/scaramucce-AB/`, con il
-verbale dei lettori simulati (`LETTORI-2026-12-25.md`).
+I generatori delle mappe sono in `mappe/` (sezione qui sotto). Il verbale dei
+lettori simulati (`LETTORI-2026-12-25.md`) sta fuori dal repo, in
+`/mnt/project-files/battaglia-campale/booklet-mappe/scaramucce-AB/`.
 
 ## Scaramucce A e B, libretti della media e mappe (25/12)
 
