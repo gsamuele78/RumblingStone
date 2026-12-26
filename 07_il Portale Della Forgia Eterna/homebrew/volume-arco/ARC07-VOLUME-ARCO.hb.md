@@ -10614,7 +10614,8 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
 2. **FERITO GRAVE** (fugge quando gli resta un terzo dei pf, ~112 su 337 o ~100 su 297): esito «medio», il più probabile. →
    Fauci perde **un uso del soffio** (B4).
 3. **FUGGITO** (i PG scelgono la sopravvivenza / non lo intaccano): quasi illeso,
-   ma **vi ha visti e riconosciuti**. → Fauci **+2 iniziativa** ma morale
+   ma **ha visto l'ascia di Thorik**: Fauci riconoscerà quella, non il gruppo.
+   → Fauci **+2 iniziativa** ma morale
    fragile (fugge sotto 75 pf invece di 50) (B4).
 **Le soglie**: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
@@ -13085,9 +13086,9 @@ Dalla **Scena 11 di cap. VI**, il duello, si registrano due dati (nel vecchio P5
 
 | Esito del duello | Effetto sullo statblock di Fauci (GS 16, 337 PF) | Razionale |
 |---|---|---|
-| **UCCISO** (Skullcrusher a 0 pf) | **Cicatrice ancestrale attiva**: Fauci entra in campo con **−10% PF** (337 → **303 PF**) e **Presenza Terrificante CD 25 → 23** contro i **portatori degli artefatti** (Thorik/Corona, Tordek/Bracieri+Cintura, Hella/Collana, Artemis/Ring). | La stirpe porta la ferita mortale del capostipite: il sangue "ricorda" di poter cadere. |
+| **UCCISO** (Skullcrusher a 0 pf) | **Cicatrice ancestrale attiva**: Fauci entra in campo con **−10% PF** (337 → **303 PF**) e **Presenza Terrificante CD 25 → 23** contro i **portatori degli artefatti** (Thorik/Corona, Tordek/Bracieri+Cintura, Hella/Collana, Artemis/Ring). | La stirpe porta la ferita mortale del capostipite: il sangue "ricorda" di poter cadere. Fauci riconosce l'ascia di Thorik dai racconti di famiglia. |
 | **FERITO GRAVE** (fugge sotto ⅓ pf) | **−1 uso del soffio**: il primo **Soffio a Cono** (1/giorno) è **indisponibile**; il soffio in linea parte comunque ma la **prima** volta a −2 alla CD (27 invece di 29). Nessuna riduzione di PF. | La ferita non è letale ma "storpia" l'arma migliore del sangue. |
-| **FUGGITO** (Skullcrusher si allontana quasi illeso) | Fauci **vi ha visti e riconosciuti**: **+2 iniziativa** e nessuna sorpresa contro di voi (sa chi siete) **MA morale fragile** — **fugge sotto i 137 PF** invece di 112 (soglia di ritirata alzata di 25). | Il drago è forte ma il sangue teme già i "quattro del futuro": più cauto, meno disposto a morire. |
+| **FUGGITO** (Skullcrusher si allontana quasi illeso) | Fauci **riconosce l'ascia di Thorik**, non il gruppo: **+2 iniziativa** e nessuna sorpresa contro di voi (conosce l'ascia) **MA morale fragile** — **fugge sotto i 137 PF** invece di 112 (soglia di ritirata alzata di 25). | Il drago è forte ma il sangue teme già i "quattro del futuro": più cauto, meno disposto a morire. |
 
 ---
 
@@ -13206,7 +13207,7 @@ della Corona** — eco narrativa, distinta dal carry-over **meccanico** B4:
 |---|---|---|
 | **UCCISO** | *"Nessuna pietà"* — la Corona è **severa, implacabile**: la leggenda è stata scritta col sangue | Thorik parla con autorità dura; i nani lo trattano da eroe-giudice |
 | **FERITO GRAVE** | Tono **equilibrio/dovere** — la ferita ricordata, non la morte | il più neutro; la Corona "pesa" ma non domina |
-| **FUGGITO** | Tono **guardingo** — il sangue antico è sfuggito, e **sa chi siete**: la Corona è vigile, quasi inquieta | presagio: Fauci vi riconosce (coerente col ramo "fuggito" del B4) |
+| **FUGGITO** | Tono **guardingo** — il sangue antico è sfuggito, e **ricorda l'ascia**: la Corona è vigile, quasi inquieta | presagio: Fauci riconosce l'ascia di Thorik, non il gruppo (coerente col ramo "fuggito" del B4) |
 
 > ⚠️ Distinzione: questa è **atmosfera** (tono della Corona). Gli **effetti
 > numerici** su Fauci stanno SOLO in

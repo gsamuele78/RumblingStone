@@ -3996,7 +3996,8 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
 2. **FERITO GRAVE** (fugge quando gli resta un terzo dei pf, ~112 su 337 o ~100 su 297): esito «medio», il più probabile. →
    Fauci perde **un uso del soffio** (B4).
 3. **FUGGITO** (i PG scelgono la sopravvivenza / non lo intaccano): quasi illeso,
-   ma **vi ha visti e riconosciuti**. → Fauci **+2 iniziativa** ma morale
+   ma **ha visto l'ascia di Thorik**: Fauci riconoscerà quella, non il gruppo.
+   → Fauci **+2 iniziativa** ma morale
    fragile (fugge sotto 75 pf invece di 50) (B4).
 **Le soglie** `[CANONE — DM 2026-09-30, D14]`: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
