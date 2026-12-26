@@ -200,7 +200,7 @@ ALTEZZA TOTALE: 18 m
 1. Tre vie, ognuna con i suoi punti dove si tira. Su A e C si tira a ogni punto, e con le guardie in giro non si prende 10: tira il più impacciato, **CD 21**, o **CD 18** se qualcuno ha contato i giri (Osservare **CD 12**); con un'armatura pesante tira il DM, d20 (la guardia se ne accorge con 5 o più, o con 9 o più se i giri sono stati contati).
    - **A · il muro (rumore):** A1 **L21** e A2 **L17**, Muoversi Silenziosamente. Buoni: A1 round 4-19, A2 round 9-19 del giro di 20.
    - **B · la cengia (caduta):** B1 **J24-J25**, Equilibrio **CD 10**. Si tira sempre.
-   - **C · la cinta (vista):** C1 **AC21**, Nascondersi. Buono nei round 4-5 e 7-15. C2 **S8-Q10**, poi **Q9-O9** dietro la torre, Nascondersi. Buono nei round 1-7 e 14-20.
+   - **C · la cinta (vista):** C1 **AC21**, Nascondersi. Buono nei round 4-5 e 7-16. C2 **S8-Q10**, poi **Q9-O9** dietro la torre, Nascondersi. Buono nei round 1-7 e 14-20.
 2. Borin e Harbek possono salire, uno alla volta sul piano rotto; se restano giù stanno al riparo delle rocce o girano largo sul fianco, per scelta del giocatore.
 3. Nala, entro 9 m dal fuoco, capisce il sergente con Ascoltare CD 15.
 
@@ -210,7 +210,7 @@ ALTEZZA TOTALE: 18 m
 3. Il timing sulle guardie è sotto (RONDA).
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
-1. Dara ha **cinque round** prima che le guardie passino sotto la torre: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
+1. Dara ha **cinque round**: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
 2. Nessuna penalità di distanza per contare un esercito; senza cannocchiale le CD salgono di 10. Nessun bonus per l'altezza.
 3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** la palude e il drago.
 
@@ -306,8 +306,8 @@ ALTEZZA TOTALE: 18 m
 **Incontro:** infiltrazione — 3 goblin cavalcatori su 3 worg (pattuglia, goblin GS 5, worg da 6 DV; EL 9)
 **Quando si usa:** Sessione 1, Incontro 1A FASE 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4)
 
-La salita è una cengia larga 3 m e lunga circa 215 m, a tornanti: a est la
-parete, a ovest il vuoto. Dai tratti dritti si cade sul tratto sotto (3-5 m, 1d6),
+La salita è una cengia larga 3 m e lunga circa 190 m, a tornanti: a est la
+parete, a ovest il vuoto. Dai tratti dritti si cade su una cengia di roccia (3-5 m, 1d6),
 dalle curve a ovest e dal ponte fino alla piana. Sale di 15 m a foglio, da 0 a +60 m.
 
 | Foglio | Quota | Che cosa c'è |

@@ -33,6 +33,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Forza | 10 |
 | SCENA 4 | a | 5 |
 | SCENA 4 | Se la Forza | 10 |
+| SCENA 4 | una prova a round, o | 5 |
 | SCENA 4 | la pattuglia è viva tira Ascoltare | 10 |
 | SCENA 4 | cerca per un round, e la | 10 |
 | SCENA 4 | card del DM dà solo «Ascoltare | 10 |
@@ -117,7 +118,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 2 | le mura, di notte | Salvatore lead | 5 |
 | SCENA 2 | le mura, all'alba | LotR lead | 7 |
 | SCENA 3 | la Porta Interna | Casa di Davide lead | 6 |
-| SCENA 4 | il sentiero | Salvatore lead | 11 |
+| SCENA 4 | il sentiero | Salvatore lead | 12 |
 | SCENA 4 | il sentiero, la pattuglia | Mercer lead | 5 |
 | SCENA 4 | il sentiero, i massi | Salvatore lead | 8 |
 | SCENA 4 | il sentiero, il ponte | Tolkien lead | 7 |
