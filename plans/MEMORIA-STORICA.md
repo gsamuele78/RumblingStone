@@ -8043,7 +8043,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 ### MS-0645 · 2026-12-26 · R-268: i pericoli nelle gallerie di Zeth
 
-- **Data:** 2026-12-25
+- **Data:** 2026-12-26
 - **PR:** —
 - **ADR:** —
 - **Nodo:** R-268
