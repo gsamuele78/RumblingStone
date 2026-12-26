@@ -7985,3 +7985,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 266 definizioni di primo livello (111, 94, 45, 9, 7), con una riga ciascuna in appendice, per 7.284 righe di codice contro le circa 8.500 scritte nel nodo; 30 blocchi, 19 con una fonte che risponde e 11 «nessuna trovata» con le pagine vicine.
 - **Questioni aperte:** per gli 11 blocchi «nessuna trovata» non ci sono query registrate; nessuna misura eseguita.
 - **Numero:** MS-0640.
+
+### MS-0641 · 2026-12-26 · R-383: il riallineo del ramo di gruppo senza il falso rosso sul dossier e con le voci del gruppo in memoria
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0149, ADR-0127
+- **Nodo:** R-383
+- **Temi:** ramo di gruppo riallineo sincronia_giocato S7 dossier del DM memoria storica del gruppo numeri MS
+- **Origine:** riallineo del ramo di gruppo; coordinatore, 26/12.
+- **Testo:** a ogni merge di main nel ramo di gruppo S7 dava un rosso sulla riga «Generato il …» di `campaign/DM-DOSSIER.hb.md`, che cambia a ogni rigenerazione. Ora ignora quella sola riga, in quel solo file. Sul ramo di gruppo le voci nate lì stanno in `plans/MEMORIA-STORICA-GRUPPO.md` con numeri propri, perché main ha occupato gli stessi numeri MS: `memoria.py` aggiunge a `MEMORIA.md` la riga che le indica, col comando `memoria_storica.py --file`, e `--file` ha un testo d'aiuto. La riga di chiusura della ricerca nomina il file letto: prima diceva sempre `plans/MEMORIA-STORICA.md`.
+- **Decisioni:** nessuna di canone. Scartato l'intervallo MS-9001…9030 per le voci del gruppo: `memoria_storica.py` vuole una sequenza continua da 1 e `memoria_coda.py` prenderebbe 9031 come numero successivo.
+- **Misura:** sul riallineo vero (ramo di gruppo 12786b09, main fa2b7e9b) S7 esce 1 con una riga prima ed esce 0 dopo. Prove di `sincronia_giocato.py`: 3 rosse prima, poi 31 passate; 3 prove nuove di `memoria.py`, rosse prima.
+- **Questioni aperte:** il file delle 30 voci è nel riallineo, non ancora su origin; il ramo di gruppo deve includere questa correzione e rigenerare `MEMORIA.md` perché la riga compaia.
+- **Numero:** MS-0638, provvisorio.

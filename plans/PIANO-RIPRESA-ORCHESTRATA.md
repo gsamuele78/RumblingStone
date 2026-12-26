@@ -2702,6 +2702,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] d. le forze vecchie dell'orda sono sparite dall'assedio · `test "$(grep -rhE "~?(5[.]800|7[.]200|7[.]400)" --include="*P3-BATTAGLIA-FINALE*.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
     - [ ] e. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-383** Il riallineo del ramo di gruppo non dà un falso rosso sulla data del dossier, e la memoria dice come cercare le voci nate sul ramo
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: riallineo del ramo di gruppo, coordinatore 26/12 · Budget: 8 · Milestone: v1.6.0
+  - Chiusura: (1) `sincronia_giocato.py --dopo-merge` (S7) ignora, nel solo dossier del DM, la riga generata «Generato il AAAA-MM-GG · … · fonte: campaign/state.md», e vede ancora ogni altra riga persa o corretta. (2) Quando esiste `plans/MEMORIA-STORICA-GRUPPO.md`, `MEMORIA.md` dice quante voci ha e con quale comando si cercano; su main l'uscita non cambia.
+  - Misura: sul riallineo vero (ramo di gruppo 12786b09, main fa2b7e9b) `python3 scripts/sincronia_giocato.py --dopo-merge` esce 1 con una riga prima della correzione ed esce 0 dopo.
+  - Limiti: l'esclusione vale per quella sola riga di quel file. Le voci del gruppo restano in un file a parte, con numeri propri.
+  - Criteri:
+    - [x] a. S7 ignora la sola data di generazione del dossier · `python3 -m pytest -q scripts/tests/test_sincronia_giocato.py`
+    - [x] b. la memoria ha la riga delle voci del gruppo quando il file c'è · `python3 -m pytest -q scripts/tests/test_memoria.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
