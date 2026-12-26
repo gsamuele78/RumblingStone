@@ -86,8 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri non vistati, nodo aperto |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
 | 2026-12-26 | … | R-308: ricerca su cosa GitHub o strumenti diffusi coprono di piano, sveglia, in… | 🟡 266 funzioni, una riga ciascuna con la fonte del blocco; 11 blocchi su 30 «nessuna trovata» senza query registrate; nessuna sostituzione proposta, nessuno sc… |
@@ -98,6 +97,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
 | 2026-12-26 | … | R-309: nomi e firme degli hook dei plugin controllati da `dm.py doctor` e dal t… | Prove dei plugin: da 5 rosse a 70 passate; `integrazioni --check` esce 0 con 6 plugin. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme |
 | 2026-12-26 | … | R-383: il riallineo del ramo di gruppo non dà più il falso rosso di S7 sulla da… | 🟡 Sul riallineo vero S7 passa da esito 1 a 0; il nodo resta aperto finché la correzione non è su main |
+| 2026-12-25 | PIANO-RIPRESA-ORCHESTRATA | R-264, schede degli eroi dell'ARC-08: la nota del DM su Schivare in `ARC08-15`… | ✅ Una riga, non stampata nei PDF dei giocatori |
 
 ## Le misure che si portano dietro
 

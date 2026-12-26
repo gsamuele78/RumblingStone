@@ -8027,10 +8027,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** contano le chiamate negate o mai partite, perché il registro non ha un esito; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
 - **Numero:** MS-0643.
 
-- **Misura:** con lo script di main 3 prove rosse; dopo, 153 passate.
-- **Questioni aperte:** contano le chiamate negate o mai partite; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
-- **Numero:** MS-0643, provvisorio.
-
 ### MS-0644 · 2026-12-26 · R-384: la deroga del cancello vale per una PR
 
 - **Data:** 2026-12-26

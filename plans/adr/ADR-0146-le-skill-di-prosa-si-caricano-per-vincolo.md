@@ -303,6 +303,8 @@ Limiti:
 - con la trascrizione illeggibile vale il solo registro, che è locale e scrivibile;
 - una PR creata con `curl`, da uno script o con un alias non si vede;
 - i sottoagenti saltano il controllo della catena, come prima;
+- finché la PR non esiste, i push sul ramo della deroga non si contano: per 24
+  ore ne passa un numero qualunque;
 - un thread con «Nodo: nuovo» o «Nodo: nessuno» non può usare la deroga;
 - senza trascrizione e senza «Nodo:» nel registro si blocca, più stretto di prima,
   e il primo messaggio del thread non passa dall'hook del prompt che lo scrive: la
