@@ -3,9 +3,12 @@
 <!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Nala, Harbek, Dara, Yrsa), anche se non hanno mai giocato a niente. Una copia a testa; i due fogli in fondo si stampano una volta sola, uno per coppia. Le mosse del nemico stanno in ARC08-06, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, ridotte e dette con altre parole: attacco = AU, difesa = DU, soldati = PFU, assalto = 22 + AU. Nomi, simboli e posti sono quelli della mappa. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
-campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa e i segnalini da ritagliare (le ultime due pagine),
+campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa e i segnalini da ritagliare (il foglio a parte della mappa),
 una matita, un dado rosso e uno bianco da venti facce e un dado da quattro facce per coppia,
 e un dado da venti facce per il DM.
+
+> **Stasera ognuno usa la sua pagina dell'eroe e i fogli di stasera; la scheda completa resta per
+> l'assedio.**
 
 ## La situazione
 
@@ -26,10 +29,8 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 
 - **Vincete** appena cade il **diciottesimo brigante**: gli altri scappano subito,
   e il round non si finisce.
-- **Perdete** se dopo il quarto round ne sono caduti meno di 18: avete finito i
+- **Perdete** se alla fine di un round non resta un soldato a nessuno dei due reparti, oppure dopo il quarto round con meno di 18: avete finito i
   quadrelli, i dardi delle balestre.
-- **Perdete** se alla fine di un round non resta un soldato né ai Veterani né ai
-  Balestrieri.
 
 ## Le parole di stasera
 
@@ -38,11 +39,15 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 | **DM** | *Dungeon Master*, la persona che conduce la serata. Racconta che cosa succede, muove i briganti e vi dice i loro numeri |
 | **eroe** | il personaggio che giocate voi, uno a testa |
 | **reparto** | un gruppo di soldati che si muove e combatte insieme. Voi ne avete due, di nani |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto di nani, cerchio per un reparto di briganti, esagono per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto di nani, cerchio per un reparto di briganti, tondo col volto per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia. Stasera sono quattro |
 | **attacco** | quanto un reparto o un eroe è bravo a colpire |
 | **difesa** | quanto un reparto è difficile da colpire |
 | **assalto** | quanto picchiano forte i briganti: è il numero a cui dovete arrivare per non perdere soldati |
+| **guida** | chi, nella coppia, sceglie l'ordine del reparto e tira i suoi dadi |
+| **gesto** | quello che fa il vostro eroe, ogni round: combattere, comandare, cantare, un incantesimo |
+| **canto** | Nala che canta (Cantare): +1 ai dadi di tutti e due i reparti, rossi e bianchi, da lì in poi |
+| **d20** | il dado da venti facce: il rosso colpisce, il bianco difende |
 
 ## Chi siete
 
@@ -62,9 +67,6 @@ dopo vi scambiate.
 Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 **Nala**. Chi guida e chi fa il gesto, round per round, è già stampato sul foglio della vostra coppia.
 
-La scheda dell'eroe non serve: i numeri di stasera sono tutti qui. Se ne avete
-una e dice un numero diverso, vale questo foglio.
-
 <!-- pagina: una-colonna -->
 
 ## Preparate il tavolo
@@ -72,7 +74,7 @@ una e dice un numero diverso, vale questo foglio.
 1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte.
 2. Mettete i due quadrati ai piedi del ponte: i **Veterani a sinistra**, i
    **Balestrieri a destra**.
-3. Sotto ogni quadrato mettete i due esagoni della coppia: a sinistra chi guida,
+3. Sotto ogni quadrato mettete i due tondi della coppia: a sinistra chi guida,
    a destra chi fa il gesto.
 4. Il DM mette sul ponte due cerchi col coltello: sono i **Tagliaborse**, due
    reparti di briganti. Nella casella bianca accanto a ognuno scrive a matita
@@ -99,7 +101,7 @@ una e dice un numero diverso, vale questo foglio.
 
                      RIVA VICINA: LA VOSTRA
 
-  ( ) cerchio = briganti   [ ] quadrato = nani   < > esagono = eroe
+  ( ) cerchio = briganti   [ ] quadrato = nani   (volto) tondo = eroe
   : parapetto rotto        | parapetto intero
   ( Mazzieri ) aspettano sulla strada, e per ora non combattono
 ```
@@ -115,7 +117,7 @@ quadrati non si spostano mai.
 
 **Quando entrano i Mazzieri.** Appena cade un cerchio di Tagliaborse, il suo posto
 resta vuoto fino alla fine del round; all'inizio del round dopo il DM ci mette i
-Mazzieri. 
+Mazzieri. Succede una volta sola: quando cade l'altro cerchio di Tagliaborse, il suo posto resta vuoto. 
 
 Un cerchio cade quando non ha più briganti. Fino a quel momento attacca con gli
 stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come se fossero al completo.
@@ -149,10 +151,11 @@ all'**assalto** dei briganti. I Tagliaborse hanno assalto **30**.
 | resta sotto di 6, 7, 8, 9 o 10 | **2** |
 | resta sotto di 11 o più | **3**, e l'eroe che guida è **ferito** |
 
-**Dove si segna.** Per ogni brigante caduto annerite una casella dei briganti. La
-fila è una per tutti, in cima al foglio dei Veterani. Il DM intanto
-corregge il numero accanto al cerchio. Per ogni soldato perso annerite una casella
-sul foglio della vostra coppia.
+**Dove si segna.** Per ogni brigante caduto barrate una casella della fila
+stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
+diciotto. Il DM intanto
+corregge il numero accanto al cerchio. Per ogni soldato perso il DM corregge il
+numero stampato nel quadrato del vostro reparto.
 
 ## Il round, passo per passo
 
@@ -164,12 +167,12 @@ sul foglio della vostra coppia.
    colpisce qualcuno, contro quale cerchio: sinistra o destra. Poi ognuno scrive la sua
    scelta sul foglio, e non si cambia più.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
-   tira un dado rosso della sua coppia, a parte da quello del reparto.
+   tira il dado rosso della coppia una volta in più: un tiro a parte da quello del reparto.
 5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
    briganti sono 18, avete vinto e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un bianco contro il suo
-   cerchio; se quel cerchio è caduto, non tira. Annerite i soldati persi.
-7. **Fine.** Se avete ancora soldati, scambiate i due esagoni della coppia e si
+   cerchio; se quel cerchio è caduto, non tira. Il DM corregge i soldati persi.
+7. **Fine.** Se avete ancora soldati, scambiate guida e gesto e si
    ricomincia dal punto 1. Dopo il quarto round è finita.
 
 ## L'ordine: che cosa fa il reparto
@@ -191,7 +194,7 @@ Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
 
 - **Combattere**, tutti. L'eroe attacca un cerchio a scelta, anche quello
   dell'altra coppia. Tira il dado rosso, somma il suo numero e guarda la tabella
-  del rosso: **Yrsa +23**, **Dara +22**, **Nala +14**, **Harbek +13**.
+  del rosso: **Yrsa +23**, **Dara +22** (con la grazia del gatto), **Nala +14**, **Harbek +13**.
 - **Comandare**, tutti. I due reparti hanno **+2** ai dadi, rossi e bianchi, per
   questo round. Se comandano in due, è sempre +2.
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti hanno
@@ -201,8 +204,8 @@ Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
     dado da quattro facce e aggiungete 1: tanti briganti cadono. Poi il DM tira un
     dado da venti facce: con **17 o più** ne cade solo la metà, arrotondata in giù.
   - ***Cura ferite leggere di massa***. Scegliete un reparto, il vostro o l'altro, e tirate il dado da
-    quattro facce: tornano in piedi altrettanti soldati. Cancellate una
-    casella annerita per ognuno; se non ce ne sono abbastanza, il resto si perde. Un reparto già tolto dalla mappa non torna.
+    quattro facce: tornano in piedi altrettanti soldati. Il DM aggiunge
+    un soldato per ognuno, senza andare oltre i soldati di partenza: il resto si perde. Un reparto già tolto dalla mappa non torna.
 
 **Comandare e cantare aiutano solo i dadi dei reparti**, mai quelli degli eroi. Fra
 loro si sommano: +3.
@@ -223,7 +226,7 @@ tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
   2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
   perdere.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il reparto di quella coppia toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
+  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
@@ -259,21 +262,21 @@ l'ordine **Colpire**. Yrsa scrive **Combattere, sinistra**, Nala scrive **cantar
 **5 · I dadi rossi.**
 
 - Harbek tira per i Veterani, contro il cerchio di sinistra. Il dado fa 11, e
-  11 + 11 + 1 del canto = **23**. La supera di 3: cade **1** brigante.
+  11 (dado) + 11 (Colpire) + 1 (canto) = **23**. La supera di 3: cade **1** brigante.
 - Dara tira per i Balestrieri, contro il cerchio di destra. Il dado fa 14, e
-  14 + 10 + 1 del canto = **25**. La supera di 5: cadono **2** briganti.
+  14 (dado) + 10 (Colpire) + 1 (canto) = **25**. La supera di 5: cadono **2** briganti.
 
 In tutto sono 3 + 1 + 2 = **6** caselle da annerire. Accanto ai cerchi il DM
 scrive 7 a sinistra e 9 a destra.
 
 **6 · I dadi bianchi.** I due cerchi sono ancora in piedi, e attaccano.
 
-- Harbek tira per i Veterani. Il dado fa 6, e 6 + 22 + 1 del canto = **29**.
+- Harbek tira per i Veterani. Il dado fa 6, e 6 (dado) + 22 (Colpire) + 1 (canto) = **29**.
   L'assalto è 30: con 29 si resta sotto di 1. Cade **1** soldato.
-- Dara tira per i Balestrieri. Il dado fa 12, e 12 + 19 + 1 del canto = **32**.
+- Dara tira per i Balestrieri. Il dado fa 12, e 12 (dado) + 19 (Colpire) + 1 (canto) = **32**.
   Ci arriva: nessuna perdita.
 
-**7 · Fine.** Sei caselle su 18, ne mancano 12. Harbek e Yrsa si scambiano gli esagoni, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
+**7 · Fine.** Sei caselle su 18, ne mancano 12. Harbek e Yrsa si scambiano guida e gesto, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
 
 ```
    DOPO
@@ -298,7 +301,6 @@ Il foglio dei Veterani, prima e dopo:
 prima     1   | Harbek | Yrsa  |  ____  /  ____   | ________ | __________________
 dopo      1   | Harbek | Yrsa  |   20   /   30    | Colpire  | Combattere, sinistra
 
-prima   Soldati  □ □ □ □ □ □ □      dopo   Soldati  ■ □ □ □ □ □ □
 ```
 
 <!-- nuova-pagina -->
@@ -308,12 +310,7 @@ prima   Soldati  □ □ □ □ □ □ □      dopo   Soldati  ■ □ □ �
 ## Il foglio dei Veterani
 
 ```
-CASELLE DEI BRIGANTI, per tutte e due le coppie. A 18 avete vinto.
-□ □ □ □ □   □ □ □ □ □   □ □ □ □ □   □ □ □
-
 VETERANI: Yrsa e Harbek
-
-Soldati, una casella ciascuno. Annerite chi cade.   □ □ □ □ □ □ □
 
 ORDINE      dado rosso         dado bianco
 Colpire     rosso + 11         bianco + 22
@@ -354,8 +351,6 @@ Ferito (nel prossimo round, -2 a Combattere): ______________________
 
 ```
 BALESTRIERI: Dara e Nala
-
-Soldati, una casella ciascuno. Annerite chi cade.   □ □ □ □ □
 
 ORDINE      dado rosso         dado bianco
 Colpire     rosso + 10         bianco + 19

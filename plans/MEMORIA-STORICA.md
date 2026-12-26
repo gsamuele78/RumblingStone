@@ -7880,3 +7880,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** ricontrollo delle schede su main dopo che il DM le ha approvate il 25/12.
 - **Testo:** la nota del DM in fondo ad `ARC08-15` diceva che il +1 del talento Schivare è sommato per intero e che la semplificazione non cambia i totali. Le schede ormai danno anche il valore contro gli altri avversari (Borin 25, contatto 12; Nala 19, contatto 14): la nota lo dice.
 - **Misura:** `test_booklets` e `verifica_copie_pregen` verdi; il testo dei PDF dei giocatori non cambia.
+
+### MS-0633 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
+
+- **Data:** 2026-12-25
+- **PR:** #1135
+- **ADR:** ADR-0037, ADR-0096
+- **Nodo:** R-373
+- **Temi:** battaglia campale arc-08 scaramuccia mappe libretti prova generale pregen
+- **Origine:** Jfs, 25/12: booklet di giocatori e DM, mappe in un booklet a parte con altre mappe di scaramuccia, verificate con lettori simulati di D&D 3.5, PF1e e altri giochi.
+- **Testo:** Le mappe stanno in un booklet di 8 pagine generato da `plans/esperimenti/battaglia-campale-2026-12-24/mappe/`. Le scaramucce A (scala) e B (guado) hanno i fogli e un simulatore. Il libretto della media ha la pagina «Conduci il round»; dalla prova generale (un DM e quattro giocatori simulati, sei round e duello) sono entrati sette chiarimenti. Per il 6/1 le pagine eroe coi soli numeri della serata sostituiscono le schede e stanno fuori dal repo. La scheda di Scorzanera (`Bestiario/mostri/teschio-nero-commander-cr10.md`) è corretta e completata: spada lunga +1 infuocata e scudo, +20/+15, 18 danni in ira, CA 21. Le sette regole di prova di `ARC08-09` hanno una riga ciascuna nei resoconti (`ARC08-07`).
+- **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva. Di Jfs, su due card del 25/12: spada lunga e scudo al posto dello spadone (non legale con lo scudo), poi scheda completa con Arma Focalizzata Superiore e Riflessi in Combattimento. Del coordinatore: le sette marche restano regole di prova.
+- **Misura:** 100 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita (fatta coi numeri di prima). Con la scheda completa: eroi soli vincono 64-75 su 100 come prima, Nala va a terra 20 su 100; con 13 danni nessuno andava a terra.
+- **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.
