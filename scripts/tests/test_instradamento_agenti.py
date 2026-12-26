@@ -408,6 +408,9 @@ class TestCancello(_BaseCancello):
         self.assertIn("Nodo: R-nnn", err)
         self.assertIn("piano_ripresa.py --rientro", err)
         self.assertIn("Nodo: nessuno", err)
+        for pezzo in ("«Nodo: R-nnn» su una riga da sola, senza testo dopo",
+                      "al coordinatore, che la rimanda in un messaggio nuovo"):
+            self.assertIn(pezzo, err)
 
     def test_con_la_riga_nodo_il_push_passa(self) -> None:
         self._istruzioni()

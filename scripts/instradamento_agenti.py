@@ -1182,7 +1182,8 @@ def deroga_non_valida(ev: dict) -> str:
     else:
         nodo = _ultimo_nodo_registrato(sessione)
     if nodo != dep["nodo"]:
-        return f"la deroga è del nodo {dep['nodo']}, il thread è su «{nodo or 'nessun nodo'}»"
+        return (f"la deroga è del nodo {dep['nodo']}, il thread è su «{nodo or 'nessun nodo'}»: "
+                f"serve la riga «Nodo: {dep['nodo']}» da sola, senza testo dopo. {_CHIEDI_NODO}")
 
     strumento = ev.get("tool_name", "")
     inp = ev.get("tool_input") or {}
@@ -1264,14 +1265,18 @@ _COME_DEROGARE = ("`python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.p
                   "quel nodo, quel ramo e una PR, resta nel registro e va scritta nel resoconto")
 
 
+_CHIEDI_NODO = (
+    "Chiedila al coordinatore, che la rimanda in un messaggio nuovo: il primo messaggio del "
+    "thread non passa dall'hook del prompt.")
+
 _SENZA_NODO = (
     "Push e PR fermati (R-100, ADR-0161 regola 9): nelle istruzioni del thread manca la riga "
-    "«Nodo: R-nnn» (o «Nodo: nuovo»), quindi il lavoro non ha un nodo nel piano. Chiedi al "
-    "coordinatore la riga e metti lo stesso «Nodo:» nel corpo della PR. Per vedere dove il "
-    "lavoro ha deviato e come riportarlo nel piano: `python3 scripts/piano_ripresa.py "
-    "--rientro`. Con la trascrizione illeggibile la riga si legge solo dal registro: fattela "
-    "rimandare in un messaggio. Se il thread non fa parte del piano la riga è «Nodo: nessuno (motivo)»; "
-    "una deroga non salta questo controllo.")
+    "«Nodo:», quindi il lavoro non ha un nodo nel piano. Serve «Nodo: R-nnn» su una riga da "
+    "sola, senza testo dopo (valgono anche «Nodo: nuovo», da sola, e «Nodo: nessuno (motivo)» "
+    "se il thread non fa parte del piano). " + _CHIEDI_NODO + " Metti lo stesso «Nodo:» nel "
+    "corpo della PR. Per vedere dove il lavoro ha deviato e come riportarlo nel piano: "
+    "`python3 scripts/piano_ripresa.py --rientro`. Con la trascrizione illeggibile la riga si "
+    "legge solo dal registro. Una deroga non salta questo controllo.")
 
 
 def percorsi_del_diff(cwd: "str | None" = None) -> "list[str]":
