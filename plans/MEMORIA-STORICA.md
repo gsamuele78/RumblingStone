@@ -7935,7 +7935,45 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** `integrazioni --check`, `abilita` e `disabilita` non controllano le firme. `dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e nessun comando li chiama: collegarli sarà un nodo nuovo quando servirà.
 - **Numero:** MS-0636, provvisorio.
 
-### MS-0637 · 2026-12-26 · R-308: cosa la piattaforma GitHub copre dell'orchestrazione
+### MS-0637 · 2026-12-26 · R-382: scontri dell'arco 09 da tarare al 13° e forze dell'orda in campaign-coherence
+
+- **Data:** 2026-12-26
+- **PR:** #1139
+- **ADR:** ADR-0164, ADR-0118
+- **Nodo:** R-382
+- **Temi:** arc-09 rituale hella nimon's gap grado di sfida livello 13 orda rethmar armate calcoli coerenza
+- **Origine:** questioni aperte di R-151 (MS-0635); coordinatore, 26/12, che ha chiesto il nodo e il controllo della riga delle armate.
+- **Testo:** `campaign-coherence.md` diceva che l'orda scende da ~10.000 a ~5.800-7.400. Ora porta i numeri di `Armate-CALCOLI-ESERCITI-DINAMICI.md` §6: 8.390 all'arrivo a Rethmar il Day 42, da ~7.590 a ~9.790 nei cinque scenari. Il nodo R-382 raccoglie ciò che resta da correggere nell'arco 09. Il registro delle INFERRED sale a 179 per le conversioni della Cisterna, entrate con la #1137.
+- **Decisioni:** nessuna di canone. Il rito di Hella fra Day 25 e Day 30 viene da `campaign/state.md` r. 60 e da `DM-QUICKSTART-ARC09` r. 130; ADR-0164 non lo fissa.
+- **Misura:** `custode-canone` ha ricontrollato le quattro cifre su CALCOLI §2.5 e §6 e su `state.yaml`. In `P1C-Rituale` gli scontri sono EL 9, 11 e 12, il rito è al Day 21 e i giorni fino a Nimon's Gap sono quattro alla r. 993 e cinque alla r. 1036.
+- **Questioni aperte:** data di Nimon's Gap, Day 20 o Day 26: consigliato il Day 20, perché Talar cade verso il Day 22 e Nimon's Gap viene prima; la conferma è di Jfs. `P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA` e `P3-BATTAGLIA-FINALE-ARMATE-SYNC` portano ancora 5.800-7.400, e `Armate-SINCRONIZZAZIONE-CAMPAGNA` r. 101 si ferma a 7.990. I gradi di sfida del Torneo di Dauth e del Sabotaggio non sono stati ricalcolati.
+
+### MS-0638 · 2026-12-26 · R-304: mutazioni con mutmut su formule e parser
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-304
+- **Temi:** mutmut mutazioni formule parser manifest yaml prove canale-unstable
+- **Origine:** richiesta di Jfs del 21/12 di sostituire le soluzioni nostre con standard della community.
+- **Testo:** `mutmut==3.10.0` sta in `requirements-dev.txt` e in `binari.CANALI` (unstable): la CI ne esegue solo un giro piccolo, `BERSAGLIO=config`, nel job non bloccante «Script e test eseguiti davvero». Si lancia con `mutmut-giro.sh`, che lavora su una copia in `/tmp` con `scripts/` rinominata `src/` e senza i `@cache` di `formule.py`. Il buco più serio: un `or` diventato `and` lasciava passare una funzione vietata in una formula con le prove verdi. La dipendenza da R-302 è solo formale per il lavoro fatto, ma il nodo non si chiude prima di lui.
+- **Misura:** quattro file, 358 mutanti, sopravvissuti 131 prima e 21 dopo, 22 prove nuove; suite intera 6879 passate e 65 saltate; nessun difetto trovato nel codice.
+- **Questioni aperte:** Jfs deve leggere il rapporto. Le costanti di modulo non sono mutate; di `tools_manifest.py` si misurano solo le funzioni di R-302.
+- **Numero:** MS-0638.
+
+### MS-0639 · 2026-12-26 · Visto di R-309: nodo dei plugin chiuso
+
+- **Data:** 2026-12-26
+- **PR:** #1138
+- **ADR:** ADR-0181, ADR-0193
+- **Nodo:** R-309
+- **Temi:** plugin pluggy hook doctor visto piano
+- **Origine:** merge della #1138 nell'ordine del coordinatore.
+- **Testo:** R-309 è chiuso con il Visto sulla #1138 (be3eb326). Il contenuto del lavoro è nella voce MS-0636.
+- **Misura:** `stato_compito.py calcola R-309` dà 1/1 criteri.
+- **Questioni aperte:** `dm_registra` e `dm_su_sessione_chiusa` restano dichiarati e non chiamati.
+
+### MS-0640 · 2026-12-26 · R-308: cosa la piattaforma GitHub copre dell'orchestrazione
 
 - **Data:** 2026-12-26
 - **PR:** —
@@ -7946,4 +7984,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** il rapporto `docs/audit/orchestrazione-standard.md` confronta cinque script con GitHub e con le librerie in uso. GitHub copre in parte le dipendenze e la gerarchia dei nodi (issue dependencies, sub-issues) e l'unione automatica delle PR; la merge queue non è disponibile per un account personale. Per ADR-0161 una vista remota può solo rispecchiare il piano. Nessuna sostituzione è proposta senza misura.
 - **Misura:** 266 definizioni di primo livello (111, 94, 45, 9, 7), con una riga ciascuna in appendice, per 7.284 righe di codice contro le circa 8.500 scritte nel nodo; 30 blocchi, 19 con una fonte che risponde e 11 «nessuna trovata» con le pagine vicine.
 - **Questioni aperte:** per gli 11 blocchi «nessuna trovata» non ci sono query registrate; nessuna misura eseguita.
-- **Numero:** MS-0637, provvisorio.
+- **Numero:** MS-0640.
