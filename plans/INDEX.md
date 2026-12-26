@@ -98,6 +98,7 @@
 
 ### PIANO-RIPRESA-ORCHESTRATA
 - ⬜ _(2026-12-26, R-151: la cronologia di ADR-0164 è nei file; restano il +190 di loxo e centauri (card a Jfs), il convoglio da Dauth Day 33 o 36, l'EL delle scene a livello 13 e il controllo delle voci da main dal 4/1/2027; MS-0635)_
+- ⬜ _(2026-12-26, R-382: aperto il nodo sugli scontri dell'arco 09 da tarare al 13°, sulle date del rito e di Nimon's Gap e sulle forze dell'orda nei file dell'assedio; MS-0637)_
 - ⬜ _(2026-12-25, R-267: Scena 4 di ARC-08 con la salita sui quattro fogli e i rinforzi del torrione in due ondate, orda a 900; restano le scelte del coordinatore e del thread da confermare, i TS del goblin in `ARC08-19`; MS-0629)_
 - ⬜ _(2026-12-24, R-364..R-374: battaglia campale ARC-08; libretto, booklet del DM, mappe e fascicoli di prova in proposta, letti solo da lettori simulati; manca la prova del 6/1/2027, MS-0608; il 25/12 mappe a parte, scaramucce A e B e libretti corretti dopo la prova generale simulata, MS-0633)_
 - ⬜ _(2026-12-24, stampa dell'ARC-08: si compilano schede dei pregen, eroi del DM e handout; le serate 1 e 2 vanno in una PR a parte dopo la prova della campale del 6 gennaio; il nodo «Stampa dell'ARC-08» è da proporre, MS-0607)_
