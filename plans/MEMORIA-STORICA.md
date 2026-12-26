@@ -7893,3 +7893,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva. Di Jfs, su due card del 25/12: spada lunga e scudo al posto dello spadone (non legale con lo scudo), poi scheda completa con Arma Focalizzata Superiore e Riflessi in Combattimento. Del coordinatore: le sette marche restano regole di prova.
 - **Misura:** 100 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita (fatta coi numeri di prima). Con la scheda completa: eroi soli vincono 64-75 su 100 come prima, Nala va a terra 20 su 100; con 13 danni nessuno andava a terra.
 - **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.
+
+### MS-0634 · 2026-12-26 · R-306: lock con impronte di uv contro il bundle offline
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-306
+- **Temi:** lockfile uv hash pylock pep751 bundle_offline dipendenze dependabot requirements-completo pytorch
+- **Origine:** richiesta di Jfs del 21/12 di sostituire le soluzioni nostre con standard della community.
+- **Testo:** il lock con impronte si genera per `requirements.txt`, `-dev` e `-mcp-sdk`; non sostituisce il bundle, che porta i pacchetti per installare senza rete. `requirements-completo.txt` non si risolve con la strategia d'indice normale, perché l'indice PyTorch pubblica `requests` solo in 2.28.1. `--prerelease=allow` porta versioni di prova ed è escluso. `pylock.toml` si genera, ma Dependabot non lo legge (#12094 aperta). Proposta, non ancora scelta: lock in formato `requirements` per i tre file, passo CI non bloccante, `completo` per ora senza lock.
+- **Misura:** pacchetti e impronte: 33 e 798, 85 e 1610, 28 e 454; installazione con `--require-hashes` riuscita su linux-x64, anche senza rete con le wheel scaricate.
+- **Questioni aperte:** Jfs deve leggere il confronto e scegliere (lock sì o no, cosa fare di `completo`). Non provati: installazione su linux-arm64, macOS e Windows, lock di `completo`, Dependabot su un file con impronte, `requirements.txt` sotto `converters/`.
+- **Numero:** MS-0634, provvisorio.
