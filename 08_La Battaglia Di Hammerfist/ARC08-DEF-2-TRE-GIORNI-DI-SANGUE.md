@@ -30,7 +30,8 @@
 > `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` (H3-1, 3Z).
 >
 > Sistema: D&D 3.5 SRD (max PF1e), MAI 5e. Italiano, CD non DC. Scala delle
-> mappe tattiche 1,5 m/quadretto, compresa la MAPPA 1
+> mappe tattiche 1,5 m/quadretto, compresa la MAPPA 1 della tavola approvata il
+> 23/12 (la vecchia griglia in `Hammerfist-L2` è ancora a 3 m)
 > `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 >
 > **Le domande per il DM** sono decise, e nel testo portano la marca della
@@ -345,7 +346,7 @@ sono quelle del manuale o delle schede.
 | la Presenza terrificante di Fauci | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scene 2 e 6 |
 | la Presenza intimidatoria di Grimjaw | Volontà **CD 19**, o −2 a colpire entro 9 m | Scena 4 |
 | la palla di fuoco degli adepti (carta) | il reparto tira d20 + 5 contro **16**: se riesce, dimezza | Scene 2 e 4 |
-| la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco; sulla mappa parte da 190 m al massimo | Scene 2 e 4 |
+| la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 6d6 fuoco; sulla mappa parte da 190 m al massimo | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
 | il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
 | spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+6 con Postura, +7 con *forza del toro*, +8 con tutti e due) contro il Re +9: 30, 34, 38 o 43 volte su 100 | Scena 6 |
