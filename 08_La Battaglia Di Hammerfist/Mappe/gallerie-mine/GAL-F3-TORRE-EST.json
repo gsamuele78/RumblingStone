@@ -105,9 +105,18 @@
     {
       "terrain": "⬜",
       "rect": [
-        13,
         11,
-        2,
+        11,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        14,
+        11,
+        1,
         1
       ]
     },
@@ -132,9 +141,18 @@
     {
       "terrain": "⬜",
       "rect": [
-        13,
+        11,
         12,
-        3,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        14,
+        12,
+        2,
         1
       ]
     },
@@ -538,7 +556,7 @@
       "cr": "INFERRED",
       "area": {
         "rect": [
-          11,
+          12,
           11,
           2,
           2
@@ -665,7 +683,7 @@
     "🪵": "Puntello di legno vecchio",
     "🟨": "Scavo di stanotte, roccia chiara",
     "💧": "Pozza d'acqua 2x3 sul pavimento",
-    "🪜": "Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 15 in discesa)"
+    "🪜": "Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 12 in discesa)"
   },
   "taglie": [
     {

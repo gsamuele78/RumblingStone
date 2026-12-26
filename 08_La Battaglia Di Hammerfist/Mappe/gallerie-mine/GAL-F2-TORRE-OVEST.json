@@ -17,34 +17,25 @@
       "rect": [
         10,
         4,
-        2,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        17,
-        4,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        19,
-        4,
-        2,
+        10,
         1
       ]
     },
     {
       "terrain": "🟨",
       "rect": [
-        23,
+        24,
         4,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        26,
         4,
+        1,
         1
       ]
     },
@@ -62,25 +53,7 @@
       "rect": [
         10,
         5,
-        3,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        16,
-        5,
-        1,
-        1
-      ]
-    },
-    {
-      "terrain": "⬜",
-      "rect": [
-        18,
-        5,
-        3,
+        10,
         1
       ]
     },
@@ -89,7 +62,16 @@
       "rect": [
         23,
         5,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        25,
         5,
+        3,
         1
       ]
     },
@@ -314,7 +296,7 @@
     {
       "type": "🪵",
       "at": [
-        12,
+        20,
         4
       ]
     },
@@ -520,66 +502,6 @@
   ],
   "hazards": [
     {
-      "type": "💀",
-      "at": [
-        13,
-        4
-      ],
-      "label": "soffitto instabile",
-      "codice": "crollo-ovest",
-      "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
-    },
-    {
-      "type": "💀",
-      "at": [
-        13,
-        5
-      ],
-      "label": "soffitto instabile",
-      "codice": "crollo-ovest",
-      "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
-    },
-    {
-      "type": "💀",
-      "at": [
-        14,
-        4
-      ],
-      "label": "soffitto instabile",
-      "codice": "crollo-ovest",
-      "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
-    },
-    {
-      "type": "💀",
-      "at": [
-        14,
-        5
-      ],
-      "label": "soffitto instabile",
-      "codice": "crollo-ovest",
-      "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
-    },
-    {
-      "type": "💀",
-      "at": [
-        15,
-        4
-      ],
-      "label": "soffitto instabile",
-      "codice": "crollo-ovest",
-      "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
-    },
-    {
-      "type": "💀",
-      "at": [
-        15,
-        5
-      ],
-      "label": "soffitto instabile",
-      "codice": "crollo-ovest",
-      "effect": "Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla"
-    },
-    {
       "type": "🕳",
       "at": [
         24,
@@ -598,6 +520,16 @@
       "label": "fenditura 1,5 m",
       "codice": "fenditura-zeth-a",
       "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "💀",
+      "at": [
+        20,
+        5
+      ],
+      "label": "soffitto instabile",
+      "codice": "crollo-ovest",
+      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla"
     }
   ],
   "units": [
@@ -621,7 +553,7 @@
       "name": "Hobgoblin guastatore",
       "token": "🔴",
       "at": [
-        18,
+        23,
         4
       ],
       "quantity": 1
@@ -631,7 +563,7 @@
       "name": "Hobgoblin guastatore",
       "token": "🔴",
       "at": [
-        17,
+        24,
         5
       ],
       "quantity": 1
@@ -641,7 +573,7 @@
       "name": "Hobgoblin guastatore",
       "token": "🔴",
       "at": [
-        16,
+        25,
         4
       ],
       "quantity": 1

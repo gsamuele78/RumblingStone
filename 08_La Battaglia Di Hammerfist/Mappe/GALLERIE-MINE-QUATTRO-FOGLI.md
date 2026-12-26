@@ -95,8 +95,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 03 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 04 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ 🪵 💀 💀 💀 🔴 ⬜ 🔴 ⬜ ⬜ 🟣 🟣 🟨 🟨 🟨 🟨 🪜 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ 💀 💀 💀 ⬜ 🔴 ⬜ ⬜ ⬜ 🟣 🟣 🟨 🟨 🟨 🟨 🟨 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪵 🟣 🟣 🔴 🟨 🔴 🟨 🪜 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 🟣 🟣 🟨 🔴 🟨 🟨 🟨 🪵 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 07 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 08 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -125,9 +125,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @north N
 @stile simboli
 @ruolo V5-W6 ; gigante
-@ruolo S5-S5 ; hobgoblin
-@ruolo R6-R6 ; hobgoblin
-@ruolo Q5-Q5 ; hobgoblin
+@ruolo X5-X5 ; hobgoblin
+@ruolo Y6-Y6 ; hobgoblin
+@ruolo Z5-Z5 ; hobgoblin
 @scritta K3 ; TORRE OVEST: CAMERA
 @scritta N11 ; RAMO NUOVO DEI NANI
 @scritta E29 ; ZETH-A VECCHIA: FOGLIO 1
@@ -147,21 +147,18 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @sale AB5 ; N
 @sale AD25 ; S
 @mark 1 ; W6 ; Ogre (INFERRED)
-@mark 2 ; S5 ; Hobgoblin guastatore
-@mark 3 ; R6 ; Hobgoblin guastatore
-@mark 4 ; Q5 ; Hobgoblin guastatore
+@mark 2 ; X5 ; Hobgoblin guastatore
+@mark 3 ; Y6 ; Hobgoblin guastatore
+@mark 4 ; Z5 ; Hobgoblin guastatore
+@mark 5 ; U5 ; Puntello marcio: cade la volta, non la torre
+@mark 6 ; AC5 ; Puntello della mina (ne basta uno)
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
 
 | Elemento | Dove (coord.) | Effetto meccanico 3.5 |
 |---|---|---|
-| 💀 soffitto instabile | N5 | Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla |
-| 💀 soffitto instabile | N6 | Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla |
-| 💀 soffitto instabile | O5 | Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla |
-| 💀 soffitto instabile | O6 | Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla |
-| 💀 soffitto instabile | P5 | Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla |
-| 💀 soffitto instabile | P6 | Abbattere il puntello: Forza CD 20; crollo 3d6, Riflessi CD 15 annulla |
+| 💀 soffitto instabile | U-W 5-6 | Puntello marcio in U5: si strappa con un'azione di movimento, senza prova; crollo 3d6, Riflessi CD 15 annulla; poi calcinacci |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -170,12 +167,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
 |---|---|---|---|---|---|
 | Nemici | Ogre | 🟣 | 1 | INFERRED | V5–W6 |
-| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | S5 |
-| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | R6 |
-| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Q5 |
+| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | X5 |
+| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Y6 |
+| Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Z5 |
 
-- Galleria del gruppo: soffitto instabile nel tratto N-P; il crollo piccolo non seppellisce ma taglia la galleria.
-- L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori cercano di abbattere il puntello vecchio.
+- Soffitto instabile sopra l'ogre e sul quadretto davanti (U-W): il crollo piccolo non seppellisce; lascia calcinacci (terreno difficile) e la via resta aperta.
+- L'ogre, grande, occupa la camera a sette quadretti dai puntelli; i tre hobgoblin guastatori stanno dietro di lui, verso la camera.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
@@ -183,7 +180,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Puntello abbattuto | Forza CD 20 riuscita | tratto N-P segnato come crollo | Riflessi CD 15 o 3d6 |
+| Puntello marcio strappato | un PG usa un'azione di movimento | tratto U-W segnato come crollo | Riflessi CD 15 o 3d6 |
 
 > Tre scalinate, quote INFERRED: -9, -13, -17, -21 m. Il gomito taglia la vista: l'arco non passa l'angolo.
 
@@ -215,8 +212,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 09 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟨 🟨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 10 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 11 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⚫ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 💧 💧 💧 🟣 🟣 ⬜ ⬜ 🔴 ⬜ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 💧 💧 💧 🟣 🟣 ⬜ ⬜ ⬜ 🔴 ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+12 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 💧 💧 💧 ⬜ 🟣 🟣 ⬜ 🔴 ⬜ ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+13 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 💧 💧 💧 ⬜ 🟣 🟣 ⬜ ⬜ 🔴 ⬜ ⬜ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 14 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 15 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 16 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪜 🪜 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -237,7 +234,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 @north N
 @stile simboli
-@ruolo L12-M13 ; gigante
+@ruolo M12-N13 ; gigante
 @ruolo P12-P12 ; hobgoblin
 @ruolo Q13-Q13 ; hobgoblin
 @ruolo R11-R11 ; veterano
@@ -252,15 +249,15 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @nome 🪵 ; Puntello di legno vecchio
 @nome 🟨 ; Scavo di stanotte, roccia chiara
 @nome 💧 ; Pozza d'acqua 2x3 sul pavimento
-@nome 🪜 ; Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 15 in discesa)
-@taglia L12 ; grande
+@nome 🪜 ; Scale, quella di mezzo (R-W) è bagnata (Equilibrio CD 12 in discesa)
+@taglia M12 ; grande
 @sale I5 ; N
 @sale L26 ; S
 @sale I10-J11 ; N ; -9 m ; -7,5 m
 @sale M14-N17 ; N ; -13 m ; -9 m
 @sale R18-W19 ; O ; -17 m ; -13 m
 @sale Z20-AA25 ; N ; -21 m ; -17 m
-@mark 1 ; M13 ; Ogre (INFERRED)
+@mark 1 ; N13 ; Ogre (INFERRED)
 @mark 2 ; P12 ; Hobgoblin guastatore
 @mark 3 ; Q13 ; Hobgoblin guastatore
 @mark 4 ; R11 ; Sergente
@@ -276,14 +273,14 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 
 | Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
 |---|---|---|---|---|---|
-| Nemici | Ogre | 🟣 | 1 | INFERRED | L12–M13 |
+| Nemici | Ogre | 🟣 | 1 | INFERRED | M12–N13 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | P12 |
 | Nemici | Hobgoblin guastatore | 🔴 | 1 | — | Q13 |
 | Nemici | Sergente | ⚫ | 1 | — | R11 |
 
-- Pozza 2x3 fra l'ogre e la camera: si attraversa a 2 quadretti per quadretto; Equilibrio o Acrobazia +5 per correre o caricare (CD 10).
+- Pozza 2x3 fra l'ogre e la camera, al ginocchio di un nano: terreno difficile (2 quadretti per quadretto, niente corsa né carica; Acrobazia +2 alla CD). L'ogre sta all'asciutto, un quadretto oltre il bordo.
 - Il sergente sta nella nicchia (R-S, 7-11) col lume schermato, e tiene sotto tiro la galleria e la testa della scala.
-- La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: Equilibrio CD 15 in discesa; fallito di 5 o piu': proni.
+- La camera Est e' piu' alta di 1,5 m; i due puntelli sono in fondo, lontani dal gruppo. Scalinata di mezzo bagnata: in discesa correndo o caricando, Equilibrio CD 12; fallito di 5 o piu': proni.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
@@ -291,7 +288,7 @@ Buio: nessuna luce oltre a quella che il gruppo porta.
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
 | A (iniziale) | - | com'e' disegnata | - |
-| Acqua sui gradini | primo che scende o corre sulla scalinata di mezzo | gradini R18-W19 bagnati | Equilibrio CD 15 |
+| Acqua sui gradini | primo che scende o corre sulla scalinata di mezzo | gradini R18-W19 bagnati | Equilibrio CD 12 |
 
 > Quote e misure non scritte nel testo: INFERRED, da verificare con il DM. La pozza e' la scelta del DM.
 
