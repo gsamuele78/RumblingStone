@@ -13858,8 +13858,8 @@
       "path": "scripts/memoria_coda.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/memoria_coda.py DIR [--check] [--thread TITOLO ...] [--threads JSON] [--dal DATA] [--piega] [--nome TITOLO] [--json]",
-      "summary": "ADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. La CI del repo non vede la coda: lo lancia chi risolve un thread e la routine del lunedì.",
+      "invocation": "python3 scripts/memoria_coda.py DIR [--check] [--thread TITOLO ...] [--threads JSON] [--dal DATA] [--complete-dal [DATA]] [--piega] [--nome TITOLO] [--json] | --hook-scrittura",
+      "summary": "ADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. Con --complete-dal (mai con --piega) i difetti delle voci datate prima del giorno (predefinito 2027-01-04) si contano come vecchie da completare e non fanno uscire 1. La CI del repo non vede la coda: lo lancia chi risolve un thread, la routine del lunedì e --hook-scrittura (PostToolUse su Bash, Edit, Write e MultiEdit), che dopo una chiamata che nomina la coda controlla tutti i file dal 2027-01-04 ed esce 2 con al più 10 difetti.",
       "use_case": "«Sto per risolvere un thread, o è lunedì: le scelte prese su card e il lavoro senza PR hanno la loro voce di memoria storica, scritta bene?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -13912,6 +13912,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Con --threads: solo i thread risolti da questo giorno (AAAA-MM-GG)."
+        },
+        {
+          "name": "--complete-dal",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --check, --thread, --threads: le voci incomplete datate prima del giorno (AAAA-MM-GG; senza valore 2027-01-04) si contano e non fanno uscire 1. Non vale con --piega."
         },
         {
           "name": "--piega",
@@ -13968,7 +13977,7 @@
       "exit_codes": {
         "0": "coda in forma e nessun thread senza voce",
         "1": "una voce scritta male, un thread senza voce, o piega che romperebbe il file storico",
-        "2": "errore d'uso: cartella, file o elenco mancante, data non valida"
+        "2": "errore d'uso: cartella, file o elenco mancante, data non valida, --complete-dal con --piega; --hook-scrittura: la chiamata nomina la coda e una voce nuova è incompleta"
       },
       "determinism": {
         "deterministic": true,
