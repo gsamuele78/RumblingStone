@@ -2316,7 +2316,7 @@ picconi in mano.
   ⚠ **Non SRD**. Regola di casa: l'acqua del fossato filtra fin quaggiù<!-- apparato -->
   `[INFERRED — La pozza arriva al ginocchio di un nano, e non ci si annega?; base: SRD, Marsh, shallow bog: circa 30 cm d'acqua, due quadretti di movimento per quadretto; la card del 2026-12-25 sceglie il posto, non la profondità]`<!-- /apparato -->.
   Un nano con 6 m di velocità la attraversa con due azioni di movimento.
-  L'ogre aspetta all'asciutto, un quadretto oltre il bordo: chi esce
+  L'ogre aspetta all'asciutto e lascia un quadretto fra sé e l'acqua: chi esce
   dall'acqua ha dove mettere i piedi, ma con 3 m di portata l'ogre lo
   raggiunge già nell'ultimo quadretto bagnato. Col Colpo Terrificante ributta
   dentro chi è uscito, ma mai lo stesso pregen due round di fila. Se dalla camera
