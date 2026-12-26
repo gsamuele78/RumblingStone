@@ -285,9 +285,10 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`: il file esiste ed è letto da Jfs.
+  - Dipendenza da R-302: solo formale per il lavoro fatto. Le mutazioni girano sul parser del manifest com'è su `main` (`tools_manifest.validate`); a R-302 resta aperta solo la promozione di `jsonschema` a stable, che cambia la voce in `binari.CANALI` e non quel codice. Il nodo non si chiude comunque prima di R-302.
   - Criteri:
-    - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
-    - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
+    - [x] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
+    - [x] il canale di `mutmut` è nel registro (`binari.CANALI`) ed è fissato fra le dipendenze di sviluppo · `grep -q '"mutmut": ("' scripts/binari.py && grep -q '^mutmut==' requirements-dev.txt`
 
 - [ ] **R-305** Server MCP con l'SDK ufficiale accanto a quello a mano: banco di prova in CI, canale testing, poi stable al posto del server a mano
   - Padre: R-300 · Canale: testing · Resp: `piattaforma` → `integratore-dm` → `review:code-reviewer` → `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12, 14:01 e 14:03Z (card …WJ8e… chiusa su «misurare prima il bundle»); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 60 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
@@ -2680,6 +2681,25 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] a. il driver non sostituisce i moduli già importati · `python3 -m pytest -q scripts/tests/test_render_map_blender.py -k non_sostituisce`
     - [x] b. i quindici moduli delle mappe passano in parallelo · `python3 -m pytest -q -n auto scripts/tests/test_{resa_mappe,simboli_mappe,stile_per_mappa,contratti_mappe,collaudo_mappe,composizione_mappe,mappe_muri_e_copertura,verifica_mappe,genera_fogli_salita,export_map_png,confronta_mappe,qualita_mappe,misura_mappe_schede,render_map_blender,memoria_storica}.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-381** Il cancello della catena vede le chiamate Agent anche quando la trascrizione non le contiene
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: difetto visto sulle PR #1136 e successive; numero dato dal coordinatore il 26/12 · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: in una sessione dove il file della trascrizione non riporta le chiamate Agent, `instradamento_agenti.py` le legge da una traccia scritta al momento della chiamata, senza allentare il controllo: una catena non eseguita resta fermata.
+  - Misura: il 26/12 tre chiamate Agent erano nel registro di `scala_modelli.py` e il cancello le dava mancanti, perciò è servita una deroga; dopo, prova rossa e verde nei due versi.
+  - Criteri:
+    - [ ] le prove del cancello coprono la trascrizione senza chiamate · `python3 -m pytest -q scripts/tests -k "instradamento and trascrizione"`
+
+- [ ] **R-382** Gli scontri del Rituale e delle missioni prima dell'assedio sono tarati sul 13° livello, e il rito di Hella e la caduta di Nimon's Gap hanno una data sola
+  - Padre: B · Canale: unstable · Resp: `regolista`, `custode-canone`, `autore-documenti` (`autore-prosa-gioco` per il box del messaggero elfico) · Dip: R-151 · Dal: 2026-12-26 · Fonte: questione aperta di R-151 (MS-0635), coordinatore 26/12 · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: (1) in `Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md`, `P1C-Rituale-COMPLETO-SCALE-fight`, nei file del Torneo di Dauth e nel Sabotaggio dei campi drow ogni scontro porta un LI ricalcolato per un gruppo di 13°, oppure dichiara perché resta più basso; il tetto è LI ≤ livello del gruppo +4 e ogni potenziamento ha il suo `Boost log:`. (2) Il rito di Hella è fra il Day 25 e il Day 30 (`campaign/state.md` r. 60, `DM-QUICKSTART-ARC09` r. 130), non al Day 21; con lui si spostano le date che ne dipendono (r. 821 e 1022). (3) La caduta di Nimon's Gap ha una data sola: `HOOKS-INTEGRATION-MASTER`, `P1A` e `ARMATE-SYNC` dicono Day 20, `P1C-Rituale` dice Day 26 e `P1B-Cerchio-Treant-COMPLETO-maps` r. 64 fa arrivare l'orda al Day 26. Nessuna fonte di canone la nomina, ma il registro della marcia fa cadere Talar verso il Day 22 e Nimon's Gap viene prima: consigliato il Day 20, da confermare a Jfs su card. (4) Le forze dell'orda in `P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA` (r. 12), in `P3-BATTAGLIA-FINALE-ARMATE-SYNC` (r. 13, 41-44, 69-73) e il minimo di `Armate-SINCRONIZZAZIONE-CAMPAGNA` (r. 101) coincidono con i cinque scenari di `Armate-CALCOLI-ESERCITI-DINAMICI` §6.
+  - Misura: su main fa2b7e9b `P1C-Rituale` porta «EL 9» (r. 220), «EL 11» (r. 302) e «EL 12» (r. 536), il rito al Day 21 (r. 2, 172, 174, 727, 993, 1027-1036) e due conti diversi per Nimon's Gap, quattro giorni (r. 993) e cinque (r. 1036).
+  - Limiti: non tocca gli scontri di Lhesper e del Palio, che non sono stati misurati uno per uno.
+  - Criteri:
+    - [ ] a. il Rituale dichiara la taratura sul 13° · `grep -qE "(APL|livello) 13" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md"`
+    - [ ] b. nel Rituale non c'è più il rito al Day 21 · `test "$(grep -c "Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md")" = 0`
+    - [ ] c. nessun file dell'arco fa cadere Nimon's Gap al Day 26, né conta quattro o cinque giorni dal rito alla caduta · `test "$(grep -rhE "Nimon's Gap.*(Day 26|giorni)|Day 26.*Nimon's Gap|cadono 5 giorni" --include=*.md "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
+    - [ ] d. le forze vecchie dell'orda sono sparite dall'assedio · `test "$(grep -rhE "~?(5[.]800|7[.]200|7[.]400)" --include="*P3-BATTAGLIA-FINALE*.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
+    - [ ] e. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
