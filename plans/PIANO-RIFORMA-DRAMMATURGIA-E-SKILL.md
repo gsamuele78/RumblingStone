@@ -711,7 +711,7 @@ L3 e L3-bis stanno su v1.6.0 «Interfaccia del DM» perché cambiano ciò che il
 ### Le caselle
 
 - [x] Piano nel repo e prova su ARC-07 (R-386)
-- [ ] L1 · La voce segue il pilastro (R-387)
+- [ ] L1 · La voce segue il pilastro (R-387). Fatto il 2026-12-28 lo spazio per scriverla: 1.575 token liberi (ADR-0203)
 - [ ] L2 · La tavolozza (R-390)
 - [ ] L3 · Il controllo (R-388)
 - [ ] L3-bis · Bozza e definitiva (R-389)

@@ -56,15 +56,13 @@ token): l'agente non la ri-verifica a mano.
   dire»**, vincolante quanto le righe sopra. In tabella è la quarta colonna
   (Occhi / Orecchie / Pelle-naso / **Cosa NON dire**); in elenco è l'ultimo
   punto. Serve contro un rischio preciso: *il DM che, descrivendo
-  l'atmosfera, racconta anche la scoperta*. Viene dall'Abbazia della Rotta
-  Sicura, che ne ha 39 — **il dettaglio che non dici appartiene a chi fa la
-  domanda**. ⚠️ Non è un obbligo su ogni read-aloud: vale dove il sensoriale
-  è **strutturato in scheda**.
+  l'atmosfera, racconta anche la scoperta*. **Il dettaglio
+  che non dici appartiene a chi fa la domanda**. ⚠️ Non è un obbligo su ogni
+  read-aloud: vale dove il sensoriale è **strutturato in scheda**.
 - Etichettare la regia: `**Read-aloud (pilastro lead).**`, così il prossimo
   agente sa quale voce continuare. **Ogni box** la porta, anche il micro-box di
   un attore e la riga d'esito di un tiro: un box senza etichetta, a metà di una
-  sequenza, non dice più a chi appartiene la voce (L11, 2026-10-01: nelle prove
-  è il difetto più frequente con la skill caricata).
+  sequenza, non dice più a chi appartiene la voce.
 - I dialoghi dei PNG: `**NOME (registro/tono):** *«battuta»*`: il tono
   dichiarato è parte del canone del personaggio. Fra parentesi **il tono in
   poche parole** (*sottovoce*, *senza alzare gli occhi*); il gesto lungo va
@@ -109,8 +107,7 @@ mestiere. Qui stanno le sole tecniche in cui il repo fa diverso dalle case
 **e** ha una prova che il diverso è meglio per questo tavolo: il voto cieco
 del DM (ADR-0093). Una tecnica entra qui solo se è peculiare e ha vinto al
 cieco con un margine netto; le altre restano usi della casa, nei rispettivi
-file. Le ha scelte il DM sulle card del 2026-11-19
-([RICERCA-PROSA-PECULIARE](../../../plans/RICERCA-PROSA-PECULIARE-2026-11.md)).
+file.
 
 | Scelta | Dove sta la regola | Le case dicono | La prova |
 |---|---|---|---|
@@ -122,9 +119,7 @@ taglio. Restano i limiti del registro alto (`read-aloud-adulti.md` §4-5).
 
 ## 5. Chi fa cosa (per non sprecare token)
 
-| Livello | Chi |
-|---|---|
-| Ortografia/termini banditi/sezioni obbligatorie | `validate_modules.py` (CI, gratis) |
-| Coerenza di canone (chi sa cosa, stati artefatti) | agente con `campaign-coherence.md` + `state.md` |
-| Voce e pathos delle scene | agente con `style-pillars.md` (mix per scena) |
-| Struttura/profondità del modulo | agente con `rumblingstone-module-standard` |
+`validate_modules.py` controlla in CI ortografia, termini banditi e sezioni
+obbligatorie. All'agente restano il canone (`campaign-coherence.md` e
+`state.md`), la voce (`style-pillars.md`) e la struttura
+(`rumblingstone-module-standard`).

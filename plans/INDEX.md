@@ -230,6 +230,7 @@
 
 ### PIANO-RIFORMA-DRAMMATURGIA-E-SKILL
 - ⬜ _(2026-12-28, R-386: piano approvato, prova su cinque box di ARC-07; Moradin e l'orizzonte nuovi approvati dal DM e nel master, due box aspettano il voto; tre controlli nuovi in §6-quinquies, due già scritti nella skill (sensi, modi di dire inventati); la voce per pilastro non ha ancora una prova a favore; MS-0647)_
+- ✅ _(2026-12-28, primo passo di R-387, ADR-0203: la storia delle regole di prosa esce dai `references/` obbligatori; il margine nel contesto del modello locale passa da 7 a 1.575 token e le norme non cambiano; MS-0648)_
 - ⬜ _(prossimi: R-387, le righe Voice e Resa nelle skill, e R-388, le etichette tutte contate e tutte tolte; possono andare in parallelo)_
 
 ### PIANO-INDAGINE-E-DEDUZIONE
