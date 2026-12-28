@@ -46,12 +46,12 @@ DIFFERENZE_VOLUTE = [
      "incendi delle baracche ai lati della Porta Interna, residui del soffio del drago"),
     ("AO21:AR22", "🔥", "⬜",
      "incendi delle baracche ai lati della Porta Interna, residui del soffio del drago"),
-    ("Q10", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
-    ("AM14", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
+    ("Q10", "🧫", "⬜", "pozza d'acido residua del soffio del drago"),
+    ("AM14", "🧫", "⬜", "pozza d'acido residua del soffio del drago"),
     ("E29", "🕳", "🌉", "ponticello della torretta ovest: tolto dalla Scena 7; la 2A lo mostra al suo posto"),
     ("BP29", "🕳", "🌉", "ponticello della torretta est, come E29"),
-    ("Y19", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
-    ("BA17", "💀", "⬜", "pozza d'acido residua del soffio del drago"),
+    ("Y19", "🧫", "⬜", "pozza d'acido residua del soffio del drago"),
+    ("BA17", "🧫", "⬜", "pozza d'acido residua del soffio del drago"),
 ]
 
 

@@ -211,7 +211,8 @@ Statblocchi già presenti per drow in P3 Fase 0:
 
 ## 10. Loxo & Centauri Corrotti
 
-Contingente Shaar, ~480 unità. Revolt trigger se PG diplomazia.
+Contingente Shaar, ~480 unità: arrivano a Rethmar interi (ADR-0164). La
+rivolta resta possibile al Day 38-39, se i PG trattano con loro.
 
 | Unità | CR | File | Note |
 |---|---|---|---|

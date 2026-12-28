@@ -135,7 +135,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 - **Dal riconoscimento di Aegis Fang.** Dal turno dopo il primo canto di Aegis Fang, o il primo colpo dell'ascia, sa chi ha davanti e ha un bersaglio solo: Thorik. Lo prende in bocca, una volta, quando lo decide lui. Il soffio che non serve alla presa va su chi cura: ha visto chi tiene in piedi i nani `[CANONE — DM 2026-11-15]`.
 - **Fuori dalla portata dell'ascia** `[proposta A — Jfs 2026-12-01]`. Dal riconoscimento di Aegis Fang non va mai a portata di Thorik se non per la presa (round 18) e per finirlo a terra (round 21-23). Con *Fluttuare* resta fermo in aria almeno 18 m sopra il punto più alto dove sta un PG: col camminamento della cinta a 12 m sono 30 m dal suolo (33 dai bastioni, 38 dalle torri). Aegis Fang è ritornante e Thorik la può lanciare ogni round, ma come arma da lancio improvvisata ha incremento 3 m e al massimo 15 m (canone verificato il 2026-10-19, `plans/esperimenti/giro-arc08-2026-10-19/VERIFICA.md` r.25).
 - **Il soffio dall'alto costa** `[proposta A — Jfs 2026-12-01]`. Da 18 m sopra il bersaglio una linea di 30 m scende in diagonale ripida e tocca terra solo in fondo: prende chi sta lì, pochi quadretti, non una fila di difensori. È il prezzo della prudenza, e Fauci lo paga: dall'alto soffia su un bersaglio solo, chi cura (come già vuole la scheda); per spazzare una fila deve scendere a 9-12 m, e lo fa solo dove Thorik non c'è.
-- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino a 3 m più su (4,5 m da Grande: SRD *Jump*, 8 e 16 piedi arrotondati al quadretto), quindi 16,5 m. La quota si conta dal punto di partenza, non dal suolo: dal camminamento della cinta, a 12 m, vuol dire 28,5 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
+- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino alla sua portata più su, 1,5 m da Medio e 3 m da Grande (SRD, *Reach*), quindi 13,5 m o 15 m (l'attacco parte comunque dopo l'atterraggio). La quota si conta dal punto di partenza, non dal suolo: dal camminamento della cinta, a 12 m, vuol dire 30 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
 - **La nebbia su chi vola** `[proposta A — Jfs 2026-12-01]`. La prima volta che un PG in volo lo ferisce da lontano (Artemis, o chi beve una pozione di *volare*), nel suo turno dopo usa la bacchetta di *nube di nebbia* su di lui, se non è un round già scritto qui sotto. Chi è dentro non lo vede: per tirargli deve uscire dalla nebbia o indovinare il quadretto. Se Hella la disperde con *folata di vento*, la rimette la volta dopo che le serve, finché ha cariche e non ha di meglio.
 - **La pozione** `[proposta A — Jfs 2026-12-01]`. La beve sempre al round 14: vale dal 14 al 18. Gli dà +1 al morso della presa (+39 contro Thorik, +41 invisibile), +1 alla CA e il volo a 54 m (52 m se ha la cicatrice della tabella B4, che gli toglie 2 m), che al round 18 gli lascia più strada per risalire dopo il morso.
 - **Picchiata (in Sessione 4, round 15-17).** Leggere una pergamena o lanciare un incantesimo è un'azione standard (SRD), e prima della picchiata ne fa una per round: round 15 *immagine speculare* (o *dissolvi magie*), round 16 *nebbia acida*, round 17 *invisibilità superiore*, che dura fino al round 23 e copre la presa e il duello `[CANONE — DM 2026-11-21, card]`. Se gli servono sia *immagine speculare* sia *dissolvi magie*, l'immagine passa al round 13.
@@ -711,13 +711,13 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −1 per ogni incremento in più (Vista Lontana); le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
-**Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
+**Abilità:** Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1*, *Mantello Elfico*, cannocchiale.
-**Incantesimi da ranger** (LI 4°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
+**Incantesimi da ranger** (LI 5°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** (a colpire e ai danni).
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+4)**, **Giganti (+2)** (a colpire e ai danni).
 *   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
@@ -743,7 +743,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
-**Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5.
+**Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico, Terran.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1*, *Martello da Guerra Sacro +2*, *Simbolo Sacro di Mithral*, *Amuleto della Salute +2*.
 
@@ -779,7 +779,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
 | **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
 
-**Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7, Sopravvivenza +0.
+**Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7, Sopravvivenza +0.
 **Lingue:** Comune, Nanico, Orchesco, Goblin (capisce gli ordini dell'orda entro 9 m, Ascoltare CD 15).
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
@@ -953,6 +953,34 @@ Questa regola è essenziale per rendere la minaccia dell'assedio concreta e per 
 <div style="page-break-before:always"></div>
 
 ## **5. UNITÀ DELL'ESERCITO DELLA MANO ROSSA**
+
+> **Nell'assedio si usano i numeri del libretto** (`ARC08-18` §11), non
+> quelli delle schede qui sotto. L'orda è **terrificante** e il bonus è già
+> dentro: per la ferocia non si somma nulla `[CANONE — DM 2026-12-25]`.
+> Restano solo i bonus di quel round (sergente, Grimjaw, capacità dei
+> reparti: `ARC08-19` §1, §2 e §5).
+>
+> | Reparto | AU | DU | PFU | Il bianco si tira contro |
+> |---|---|---|---|---|
+> | hobgoblin | 13 | 23 | 10 | 35 |
+> | guerrieri hobgoblin | 9 | 21 | 11 | 31 |
+> | orchi | 9 | 17 | 8 | 31 |
+> | lupi e goblin (worg riders) | 10 | 20 | 10 | 32 |
+>
+> Le schede danno i valori di base: l'AU è l'attacco della creatura singola
+> (§4), e la ferocia non lo cambia.
+>
+> **Regola di casa: la AU del reparto discende dall'attacco della creatura.**
+> AU del reparto = attacco della creatura singola + scarto del reparto. Gli
+> scarti attuali sono: hobgoblin +4 sul veterano dell'orda (+9, scheda
+> `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`) = 13; orchi +4 sull'
+> orco (+5, §5 «Fanteria orchesca») = 9; guerrieri hobgoblin +4 sul guerriero 3
+> (lancia +5, ARC08-01 «HOBGOBLIN WARRIOR 3») = 9; lupi e goblin (worg riders) +5 sulla
+> lancia del goblin (+5) = 10. Gli scarti includono il +1 dell'orda Terrificante
+> (ferocia 3). Il veterano dell'orda serve **solo** ai reparti
+> dell'assedio: la scheda del guerriero hobgoblin usata sulla griglia non cambia.
+> `[INFERRED — il DM conferma la regola di casa e gli scarti?; base: decisione
+> del coordinatore del 2026-12-25, reversibile dal DM]`
 
 ---
 ### **FANTERIA HOBGOBLIN (Standard)**

@@ -78,7 +78,7 @@ Le **gittate** misurano la scelta. L'arco lungo composito arriva a ~330 m
 (10 incrementi da 33 m, SRD): per questo gli accampamenti stanno a 500 m-1 km.
 Il masso di un gigante delle colline ha incremento 36 m e al massimo 5
 incrementi (180 m, SRD): per colpire le mura i giganti devono salire la
-strada fino al primo o al secondo gomito, a 50-100 m dalle mura.
+strada fino al secondo gomito, a circa 100 m dalle mura.
 
 **La fortezza del 372** (Ombra sulla Montagna, ARC-07) aveva due livelli:
 il cortile a +100 (36 × 27 m, mura bianche alte 10,5 m con camminamento di 3 m in cima, DM 22/12) con la porta che è
@@ -295,12 +295,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @torretta AB43-AD45 ; rinforzata S ; rinforzata N
 @vuoto AB46-AD46
 @ponticello AC46
-@zone AB43-AD45 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina AC28
+@zone AB43-AD45 ; Torretta ovest: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina AC28
 @zone AC46-AC46 ; Ponticello di legno: tolto dalla Scena 7; davanti alla porta bassa il camminamento è tagliato
 @torretta CM43-CO45 ; rinforzata S ; rinforzata N
 @vuoto CM46-CO46
 @ponticello CN46
-@zone CM43-CO45 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, stima col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina CN28
+@zone CM43-CO45 ; Torretta est: 4,5 × 4,5 m, chiocciola dal camminamento della cinta (12 m) alla porticina del muro (10,5 m sul cortile interno): 18,5 m di salita (circa 93 gradini, col doppio movimento 3 round in discesa e 6 in salita, 6 e 11 a movimento singolo); porte di legno rinforzato di ferro, in basso a sud e in alto a nord, sbarrabili; in cima si va alla porticina CN28
 @zone CN46-CN46 ; Ponticello di legno: tolto dalla Scena 7; davanti alla porta bassa il camminamento è tagliato
 @mark 1 ; BH34 ; Re Thorek XIII (Ftr/Nobile GS 16) ; RT
 @mark 2 ; BK34 ; Guardie Reali (elite)
@@ -312,12 +312,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; BH54 ; Borin Giuraferro (Ftr) ; BG
 @mark 9 ; AD69 ; Dara Occhiolesto (Rgr) ; DO
 @mark 10 ; AC69 ; Balestrieri Torre Ovest (GS 3)
-@mark 11 ; CM69 ; Balestrieri Torre Est (GS 3)
+@mark 11 ; CM69 ; Balestrieri Torre Est (GS 3): 10, con gli 8 serventi 18 segnalini
 @mark 12 ; AY66 ; Nala Cantapietre (Brd) ; NC
-@mark 13 ; BB69 ; Difensori bastione G1 (GS 3-4)
-@mark 14 ; BP69 ; Difensori bastione G2 (GS 3-4)
-@mark 15 ; AA24 ; Difensori bastione B1 Nord (GS 3-4)
-@mark 16 ; CQ24 ; Difensori bastione B2 Nord (GS 3-4)
+@mark 13 ; BB69 ; Bastione G1: 30 veterani, 10 balestrieri, 8 serventi
+@mark 14 ; BP69 ; Bastione G2: 30 veterani, 10 balestrieri, 8 serventi
+@mark 15 ; AA24 ; Bastione B1 Nord: 20 veterani, 10 balestrieri, 4 serventi
+@mark 16 ; CQ24 ; Bastione B2 Nord: 20 veterani, 10 balestrieri, 4 serventi
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BH23 BH22 BH21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
@@ -375,8 +375,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 18 ; BH74 ; GORTHAK il Trifronte, sul ponte davanti al battente (BH-BI 74-75) (Boss) ; GT ; capo
 @mark 19 ; BG76 ; Troll dell'ariete, lato sinistro (BG-BH 76-77) ; T1
 @mark 20 ; BI76 ; Troll dell'ariete, lato destro (BI-BJ 76-77) ; T2
-@mark 21 ; AC71 ; Fauci di Palude, Giorno 1 round 4, gira sopra la Torre Ovest a 45 m (casella: posizione suggerita)
-@zone CS60-CT63 ; Giorno 2, all'alba: giganti sulla rampa (posizione suggerita: il testo non dà la casella)
+@mark 21 ; AC71 ; Fauci di Palude, Giorno 1 round 4, gira sopra la Torre Ovest a 45 m
+@zone CS60-CT63 ; Giorno 2, all'alba: giganti sulla rampa
 @sale AM43-BF44 ; E
 @sale BK43-CD44 ; O
 @sale AX40-BF40 ; E
@@ -387,7 +387,52 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @sale CL47-CL57 ; N
 @sale BF66 ; S
 @sale BK66 ; S
+@stile simboli
+@ruolo X21-AC21 ; veterani
+@ruolo CN21-CS21 ; veterani
+@ruolo X22-AC22 ; veterani
+@ruolo CN22-CS22 ; veterani
+@ruolo X23-AC23 ; veterani
+@ruolo CN23-CS23 ; veterani
+@ruolo AB24-AC24 ; veterani
+@ruolo CR24-CS24 ; veterani
+@ruolo BS58-CB58 ; veterani
+@ruolo AX67-BF67 ; veterani
+@ruolo BL67-BT67 ; veterani
+@ruolo AX68-BF68 ; veterani
+@ruolo BL68-BT68 ; veterani
+@ruolo AX69-BF69 ; veterani
+@ruolo BL69-BT69 ; veterani
+@ruolo BD70-BF70 ; veterani
+@ruolo BR70-BT70 ; veterani
+@ruolo X24-AA24 ; balestriere
+@ruolo CN24-CQ24 ; balestriere
+@ruolo X25-AC25 ; balestriere
+@ruolo CN25-CS25 ; balestriere
+@ruolo BS56-CB56 ; balestriere
+@ruolo BS57-CB57 ; balestriere
+@ruolo AX70-BC70 ; balestriere
+@ruolo BL70-BQ70 ; balestriere
+@ruolo AY71-AY71 ; balestriere
+@ruolo BA71-BA71 ; balestriere
+@ruolo BC71-BC71 ; balestriere
+@ruolo BE71-BE71 ; balestriere
+@ruolo BM71-BM71 ; balestriere
+@ruolo BO71-BO71 ; balestriere
+@ruolo BQ71-BQ71 ; balestriere
+@ruolo BS71-BS71 ; balestriere
+@composizione W21-AD28 ; H24 ; B1 NORD ; 20 veterani veterani ; 10 balestriere balestrieri ; 4 ingegnere serventi
+@composizione CM21-CT28 ; CZ21 ; B2 NORD ; 20 veterani veterani ; 10 balestriere balestrieri ; 4 ingegnere serventi
+@composizione AA68-AF73 ; K66 ; TORRE OVEST (Dara) ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione CK68-CP73 ; CT66 ; TORRE EST ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione AW66-BF73 ; AP59 ; BASTIONE G1 (Nala) ; 30 veterani veterani ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione BK66-BT73 ; BL59 ; BASTIONE G2 ; 30 veterani veterani ; 10 balestriere balestrieri ; 8 ingegnere serventi
+@composizione AW52-BR54 ; AF49 ; CUNEO AL CANCELLO (Borin) ; 50 elite élite
+@composizione BS56-CB58 ; BS50 ; RISERVA ; 20 balestriere balestrieri ; 10 veterani veterani
+@composizione BF33-BR34 ; BL36 ; CORTILE INTERNO ; 20 reale Guardie Reali
 ```
+
+**Da sapere sulle posizioni di questa mappa:** la casella di Fauci di Palude (AC71) e quella dei giganti sulla rampa (CS60-CT63) sono suggerite, il testo non le fissa; il tempo di salita dei gradini nelle torrette è una stima.
 
 **Grimjaw e la guardia nera sulle mura (Giorno 2).** Il settore non è una scelta libera: quello che ieri ha preso più tacche; a pari, quello con meno reparti; a pari ancora, la Torre Est, sotto la rampa (ARC08-DEF-2, Scena 4). Le caselle: breccia del Muro Est (CM-CP 59-63, CP61 posizione suggerita), Cancello (camminamento sopra l'androne, BG-BJ 70-72), Torre Ovest (camminamento della cinta a est della torre, AG-AJ 70-73; la torre resta a Dara).
 
@@ -455,7 +500,7 @@ NORD ←────────────────────────
  +77m               🟦🟦🟦  FOSSATO al piede del muro, 3 m d'acqua (righe 74-77)
   ║
   ║     ╲  PENDIO ~27% e STRADA A TORNANTI (MAPPA 1)
-  ║      ╲   🔴 i giganti salgono la strada fino a 50-100 m dalle mura
+  ║      ╲   🔴 i giganti salgono la strada fino a ~100 m dalle mura
   0m      ╲________ PIANA, 300 m più a sud; accampamenti a 500 m-1 km
 ```
 
@@ -514,9 +559,9 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - **Re Thorek, al corno del drago:** sale sul cancello, sopra l'androne (BG-BJ 70-72), per tenere i nani ai loro posti; è lì che prende il soffio (MAPPA 2B-CORRETTA). I portatori lo riportano nel cortile interno per la scala ovest della scarpa
 - **Dara:** ancora AD69, +20 m (copre la ritirata)
 - **Borin:** BH54 (tiene la linea durante l'evacuazione)
-- **Harbek:** BH34 (lancia *Cura* per tenere in vita il Re a 8 PF)
+- **Harbek:** BH34 (Guarigione CD 25 a ogni round sul Re a 8 PF; le *cure ferite* non fermano il veleno)
 - **Nala:** BG22, accanto alla statua (dal colpo al Re può provare a spostarla, per aprire il tunnel segreto BH21); quando la statua scorre a ovest, si scosta di lato
-- **Re Thorek:** BH34 (morente a 8 PF, va portato)
+- **Re Thorek:** BH34 (avvelenato, a 8 PF, va portato)
 
 ---
 
@@ -546,8 +591,8 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 
 **1. CANCELLO (BG-BJ73):**
 - PF iniziali: 200
-- Danni al giorno: −80 il Giorno 1, −80 il Giorno 2, gli ultimi 80 nel primo assalto del Giorno 3 (ariete + bombardamento)
-- Inizio Giorno 3: 80 PF (con le riparazioni di +20 per notte), cede nel primo assalto = **DISTRUTTO**
+- Danni al giorno: −80 il Giorno 1, −80 il Giorno 2, gli ultimi 80 il Giorno 3, prima del round 1 di battaglia e non al primo colpo (ariete + bombardamento)
+- Inizio Giorno 3: 80 PF (con le riparazioni di +20 per notte), cede prima del round 1 di battaglia, non al primo colpo = **DISTRUTTO**
 - Conseguenza: varco di 6 m, i nemici entrano nel cortile esterno
 
 **2. MURO EST (CM-CP, righe 59-63):**
@@ -607,11 +652,13 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A — Giorno 1-2, difesa intatta | — | tutte le strutture ai PF iniziali; difensori alle postazioni sopra | difesa piena |
-| B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 nel primo assalto) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
+| B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 prima del round 1 di battaglia) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
 | C — Breccia Muro Est | −120 PF da giganti e catapulte (240 → 120, metà Giorno 2) | breccia di 7,5 m nel Muro Est (CM-CP, righe 59-63) | secondo punto d'ingresso; Bastione G2 preso alle spalle |
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
 
+> Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dal mazzo nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi a fine giorno è nel mazzo non torna. Le caselle di quei reparti le sceglie il DM al momento.
+>
 > Gli stati sono esiti aperti (D13): il trigger è dei dadi e delle scelte
 > dei PG (quanto riescono a rallentare i danni strutturali), mai del
 > copione — i PF/giorno sopra sono il ritmo di riferimento del file, non
@@ -759,7 +806,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @mark 3 ; AE32 ; Fanteria Orchesca (GS 1/2)
 @mark 4 ; AE38 ; Fanteria Hobgoblin Standard (GS 1/2)
 @mark 5 ; AE45 ; Hobgoblin Veterani + Sergenti (GS 1-2)
-@mark 6 ; AD55 ; Gorthak il Trifronte + ariete gigante (Boss)
+@mark 6 ; AD55 ; Gorthak il Trifronte, con l'ariete portato da due troll (Boss)
 @mark 7 ; W56 ; Doom Hand Warpriests (Chierici)
 @mark 8 ; AM56 ; Shamani Draconici (Adepti)
 @mark 9 ; AD62 ; Generale Grimjaw + 4 Orog (Comandante)
@@ -767,11 +814,11 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @mark 11 ; AJ72 ; Ettin (GS 6)
 @mark 12 ; AE88 ; War Adepts (Incantatori)
 @mark 13 ; AD98 ; Fauci di Palude + Cavaliere (Drago Nero Vecchio)
-@path FASE 1 (round 1-5): fanteria avanza 200→80 m ; AD72 AD32 ; #e0a100
+@path FASE 1 (round 1-5): la via della fanteria, dal fondo del pendio a 80 m ; AD72 AD32 ; #e0a100
 @path FASE 2 (round 6-10): carica finale 80→0 m ; AD32 AD6 ; #d62828
 @path FASE 2: aggiramento Worg Riders (sinistra) ; G25 D13 K5 ; #8c2fb8
 @path FASE 2: aggiramento Worg Riders (destra) ; BB25 BE13 AX5 ; #8c2fb8
-@path Sorvoli di Fauci di Palude (quota 45 m) ; K98 AD61 P9 AS9 AD61 ; #1d6fd8
+@path Sorvoli di Fauci di Palude (quota 45 m, 35 alla Torre Ovest) ; K98 AD61 P9 AS9 AD61 ; #1d6fd8
 @zone N1-AU2 ; Fronte sud della fortezza, 102 m: mura 12 m, torri 20 m, bastioni G1-G2 ai lati del cancello (griglia di precisione: MAPPA 2A REVISED)
 @tipo strategica esterno
 @luogo Hammerfist, porta principale
@@ -780,7 +827,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @path Giganti su per la strada fino al gomito M35 (100 m dalle mura) ; W72 M73 AW54 M35 ; #8c2fb8
 @zone A101-BH108 ; La piana a 520 m s.l.m.: gli accampamenti dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
 @zone AW16 ; Primo gomito della strada, 50 m dalle mura
-@zone M35 ; Secondo gomito, 100 m dalle mura: da qui i giganti tirano
+@zone M35 ; Secondo gomito, 100 m dalle mura: qui si fermano i giganti, che tirano già da 180 m
 ```
 
 ### 📍 POSIZIONI CHIAVE (fronte fortezza in alto, righe 01-09):
@@ -793,16 +840,16 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi round-per-round:
 
 **FASE 1 — BOMBARDAMENTO (round 1-5), rotta gialla:**
-- Giganti: partono a ~210 m (righe 71-72), fuori gittata: il masso ha incremento 36 m e arriva al massimo a 180 m (SRD). Salgono la strada (rotta viola, 2-3 round) fino al gomito M35, a ~100 m dalle mura: da lì 4 massi/round in totale (3d8, −4 per i due incrementi oltre il primo) su torri, cancello, baliste. Sulla strada sono bersagli per le baliste
-- War Adepts (250 m): *Palla di Fuoco* (10d6, raggio 6 m) sulle concentrazioni, *Raggio Rovente* sulle baliste — a rotazione, copertura magica costante
-- Fanteria avanza compatta 200→80 m (30 m/round, scudi alzati +2 CA vs frecce)
+- Giganti: partono a ~210 m (righe 71-72), fuori gittata: il masso ha incremento 36 m e arriva al massimo a 180 m (SRD). Salgono la strada (rotta viola) fino al gomito M35, a ~100 m dalle mura, e tirano solo da 180 m, mai prima del round 3: 4 massi/round in totale (2d6+8; dal gomito −4 per i due incrementi oltre il primo) su torri, cancello, baliste. Sulla strada sono bersagli per le baliste
+- War Adepts (partono a ~250 m, fuori gittata): *Palla di Fuoco* (6d6, raggio 6 m) sulle concentrazioni quando sono a 190 m; *Raggio Rovente* solo a 12 m, sotto le mura
+- Fanteria avanza compatta, dal fondo del pendio a 80 m (30 m/round, scudi alzati +2 CA vs frecce)
 - **Risultato atteso:** Mura −30 PF, Cancello −40 PF (200 → 160), Torre Est −20 PF, 15-20 difensori KO
 
 **FASE 2 — ASSALTO DIRETTO (round 6-10), rotta rossa + viola:**
 - 150 orchi caricano 80→0 m (2 round) con scale improvvisate — carne da cannone
 - 500 hobgoblin seguono in formazione; ariete di Gorthak sul Cancello: **3d10+20/round**
 - Worg Riders (rotte viola): aggirano i fianchi cercando sortite/brecce — se trovano un varco, disastro nel cortile
-- Fauci di Palude: sorvoli a 45 m (le baliste tirano a −2, *Guida del DM* 3.5: DM 2026-11-04), Presenza Terrificante CD 25, soffio 1/1d4 round (linea 30 m, 16d4)
+- Fauci di Palude: sorvoli a 45 m, e davanti alla Torre Ovest scende a 35 per il soffio (le baliste tirano a −2, *Guida del DM* 3.5: DM 2026-11-04), Presenza Terrificante CD 25, soffio 1/1d4 round (linea 30 m, 16d4)
 - **Risultato atteso:** Cancello a 120 PF a fine Giorno 1 (−80 in tutto), 20% breccia Muro Est, 30-40 nani KO, 50+ orchi e 30+ hobgoblin KO
 
 **FASE 3 — PRESSIONE CONTINUA (round 11-15 + notte):**
@@ -935,7 +982,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### 📍 OPZIONI DIFENSIVE PNG (dalla guida, con coordinate):
 - **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re con prova contrapposta (Borin +5, +7 con Postura o forza del toro, +9 con tutti e due, contro il Re +9: 30, 38 o 48 volte su 100) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
-- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +21 (senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
+- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +19 (i draghi non sono suoi nemici prescelti; senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
 - **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · (niente cure di massa né invocazione: il DM le dice non regole, ARC08-DEF-2 Scena 6)
 - **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 15 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
 

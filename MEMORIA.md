@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-24 | PIANO-STANDARD-STAMPA | R-056, righe sotto 7 pt: etichette in colonna, griglie a 7 pt minimo (oltre 61… | 🟡 Drappo DM da 29 a 0 righe, da 85 a 86 pagine; restano due riquadri sopra il testo che li precede, le mappe di Abbazia e Palio e il voto a vista di Jfs |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-020: il Visto con il rimando alla #604, già unita, e i «Criteri:» che mancava… | fatto |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-356: in sola lettura il server dei tool (MCP, API, SDK) nega tutto salvo gli… | tool che partono senza `--allow-write`: 163 su 184 → 75 su 177; restano da riammettere con la prova mappe, booklet, `state_sync` e altri (MS-0591) |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-358: la CI confronta le impronte dei sistemi a ogni PR; rigenerata la fotogra… | ✅ `impronte.py --confronta` usciva 1 su `conformita_statblocchi` e `derive_statblocks` (main 457c78bb); la prova incrociata dice che la differenza viene solo d… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-359: il lettore delle schede non prende i numeri da Boost log, Benchmark, cha… | ✅ proposte di `derive_statblocks` 6 → 3; `verifica_scheda`, `conformita_statblocchi` e `validate_bestiario` identici; nessun numero di scheda cambiato. Undici… |
-| 2026-12-24 | PIANO-STANDARD-STAMPA | Drappo di Tarsilia: la tavola della vigilia è ritagliata, l'ultimo quarto era u… | Booklet DM: stesse 86 pagine. |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, terza parte: la picchiata di Fauci in Scena 6 (scelta di Jfs) | La sequenza passa da cinque a sei round: spirale, stallo con *dissolvi magie* (solo quello contro le protezioni), cono preparato a fauci spalancate, picchiata… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267, quarta parte: le serate 1 e 2 prima della stampa | Il Re Thorek scende dalla Porta Interna e in Scena 6 round, metri e posizioni tornano (la terrazza G1 è a 102 m, misurata sulla 2A). La mandibola si semina in… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-225: le scene votate del salto del Rubino arrivano su main | Scene 12, 13 e 13-bis e la sequenza del 13/12, votate dal DM, stavano solo sul ramo di gruppo: ora sono su main alla lettera, senza stato di gioco. Booklet del… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-267: correzioni dalla lettura a freddo delle serate 1 e 2 | Testo e resa della mappa 2B allineati alla Scena 6, col conto del critico del cavaliere (5d8+110) scritto accanto, l'orda tre contro uno, Fauci «Vecchio», EL 1… |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-264: schede pregen di ARC-08 corrette, cancello sulle copie delle sette sched… | 🟡 cifre riportate in DEF-1 e DEF-2; scelte del coordinatore reversibili (Yrsa +8, Postura 2/giorno, *Suggestione* di 2°) in MS-0604 |
-| 2026-12-24 | PIANO-RIPRESA-ORCHESTRATA | R-264: la riverifica delle schede dei pregen corregge quattro errori della #1102 | Fiotto Acido torna a Ragnhild; la Strategia di Yrsa vale anche per lei; Velocità torna a +9 m; marche di canone e… |
+| 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
+| 2026-12-26 | … | R-308: ricerca su cosa GitHub o strumenti diffusi coprono di piano, sveglia, in… | 🟡 266 funzioni, una riga ciascuna con la fonte del blocco; 11 blocchi su 30 «nessuna trovata» senza query registrate; nessuna sostituzione proposta, nessuno sc… |
+| 2026-12-26 | … | Visto di R-309 dopo il merge della PR #1138 | ✅ R-309 chiuso; nessun altro nodo toccato |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-304, mutazioni con `mutmut` 3.10.0 (canale unstable, fuori CI) su formule e p… | 🟡 358 mutanti, sopravvissuti da 131 a 21; il nodo resta aperto: Jfs legge il rapporto, e R-302 si chiude prima |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-382: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
+| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-151: cronologia di ADR-0164 nei file dell'ARC-09, Azarr Kul in Fase 3 al Day… | 🟡 Il nodo resta aperto finché il controllo delle voci non gira da main dal 4 gennaio 2027; aperti il convoglio da Dauth, il +190 e l'EL delle scene a livello 13 |
+| 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
+| 2026-12-26 | … | R-309: nomi e firme degli hook dei plugin controllati da `dm.py doctor` e dal t… | Prove dei plugin: da 5 rosse a 70 passate; `integrazioni --check` esce 0 con 6 plugin. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme |
+| 2026-12-26 | … | R-383: il riallineo del ramo di gruppo non dà più il falso rosso di S7 sulla da… | 🟡 Sul riallineo vero S7 passa da esito 1 a 0; il nodo resta aperto finché la correzione non è su main |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 609 voci, l'ultima MS-0609 del 2026-12-24 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 647 voci, l'ultima MS-0647 del 2026-12-28 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

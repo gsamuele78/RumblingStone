@@ -8718,6 +8718,130 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/genera_fogli_salita": {
+   "post": {
+    "operationId": "genera_fogli_salita",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Provvisorio: i quattro fogli della salita a Hammerfist, per giocatori e DM, in 8 PNG da stampare in 08_La Battaglia Di Hammerfist/Mappe/salita-stampa/, con il credito delle icone in una fascia in fondo. Geometria e testi sono scritti nello script, che non legge i contratti di sentiero-specchio/. Lo sostituirà render_map_svg (proposta ADR-0202, non ancora nel repo). Rasterizza con genera_fogli_salita.js: vuole node e playwright installati a mano (canale unstable).",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/genera_pianta_citta": {
    "post": {
     "operationId": "genera_pianta_citta",
@@ -10577,7 +10701,7 @@
           "type": "boolean"
          },
          "deroga": {
-          "description": "Via d'uscita dal cancello, con un motivo di almeno 15 caratteri.",
+          "description": "Via d'uscita dal cancello della catena, con un motivo di almeno 15 caratteri: con --nodo, per un ramo e una PR, 24 ore.",
           "type": "string"
          },
          "eval": {
@@ -10587,6 +10711,10 @@
          "json": {
           "description": "Con --eval: l'uscita in JSON, identica byte per byte fra due esecuzioni.",
           "type": "boolean"
+         },
+         "nodo": {
+          "description": "Con --deroga: il nodo R-nnn per cui vale.",
+          "type": "string"
          },
          "oro": {
           "description": "Il set d'oro da usare.",
@@ -10712,7 +10840,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "Gli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; agenti chiamati e deroghe, se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
+    "summary": "Gli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo legata a un nodo, un ramo e una PR (R-384); agenti chiamati e riga «Nodo:», se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
     "tags": [
      "nucleo"
     ],
@@ -12208,6 +12336,10 @@
           "description": "La forma di tutte le voci in coda: exit 1 se una è scritta male.",
           "type": "boolean"
          },
+         "complete-dal": {
+          "description": "Con --check, --thread, --threads: le voci incomplete datate prima del giorno (AAAA-MM-GG; senza valore 2027-01-04) si contano e non fanno uscire 1. Non vale con --piega.",
+          "type": "string"
+         },
          "dal": {
           "description": "Con --threads: solo i thread risolti da questo giorno (AAAA-MM-GG).",
           "type": "string"
@@ -12348,7 +12480,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "ADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. La CI del repo non vede la coda: lo lancia chi risolve un thread e la routine del lunedì.",
+    "summary": "ADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. Con --complete-dal (mai con --piega) i difetti delle voci datate prima del giorno (predefinito 2027-01-04) si contano come vecchie da completare e non fanno uscire 1. La CI del repo non vede la coda: lo lancia chi risolve un thread, la routine del lunedì e --hook-scrittura (PostToolUse su Bash, Edit, Write e MultiEdit), che dopo una chiamata che nomina la coda controlla tutti i file dal 2027-01-04 ed esce 2 con al più 10 difetti.",
     "tags": [
      "nucleo"
     ],
@@ -17429,7 +17561,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "Etichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza manifesto firmato la copia resta senza.",
+    "summary": "Etichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master o, se non ne dà, dal marcatore «sorgente digitale IPTC: <termine>» nella riga del file in PROVENIENZA.txt, e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza termine la copia resta senza.",
     "tags": [
      "nucleo"
     ],

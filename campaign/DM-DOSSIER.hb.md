@@ -16,7 +16,7 @@ ___
 {{banner ⚠️ SOLO DM}}
 
 {{footnote
-  Generato il 2026-12-10 · Flamerule, 1372 DR (piena estate — Valle di Channath; Giorno di Marcia 19 = 19 Flamerule) · 19 Flamerule (Giorno 19 della Marcia) · fonte: campaign/state.md · Red Hand of Doom, Faerûn 1372 DR
+  Generato il 2026-12-26 · Flamerule, 1372 DR (piena estate — Valle di Channath; Giorno di Marcia 19 = 19 Flamerule) · 19 Flamerule (Giorno 19 della Marcia) · fonte: campaign/state.md · Red Hand of Doom, Faerûn 1372 DR
 }}
 
 \page
@@ -49,7 +49,7 @@ Cruscotto sintetico. Aggiornato a fine sessione. Vedi sezioni successive per det
 | 09 P1C Rituale Hella | ⬜ | **preparato in anticipo** | Day 25-30 | 13 | — |
 | 09 P2 Lhesper (Saarvith + Regiarix) | ⬜ | **preparato in anticipo** | Day 25-32 | 13 | -1 drago se fatto |
 | 09 P2A Torre Invisibile (Zalkatar) | ⬜ | **preparato in anticipo** | Day 28-35 | 13 | -1 drago se fatto |
-| 09 P2B Torneo di Dauth (Tordek) | ⬜ | **preparato in anticipo** | Day 25-34 | 13 | +300 mercenari nani |
+| 09 P2B Torneo di Dauth (Tordek) | ⬜ | **preparato in anticipo** | Day 25-34 (Torneo Day 30-32) | 13 | +300 mercenari nani |
 | 09 P2C Salvatore Mercante | ⬜ | **preparato in anticipo** | Day 28-36 | 13 | Sal clock 0/6 |
 | 09 P3 Starsong Hill (Tiri-Kitor) | ⬜ | **preparato in anticipo** | Day 30-35 | 13-14 | +cavalleria civette |
 | 09 P3 Ghostlord | ⬜ | **preparato in anticipo** | Day 25-32 | 13-14 | 3 branch: ostile/neutralizzato/alleato |
@@ -108,14 +108,15 @@ Two independent clocks drive Arc 09:
 | 33–35 | Elsir Crossroads / Channath Crocevia | ⏳ Pending |
 | 35-37 | **Sonjak halt** — aberrazioni experiments + supply convoy wait | ⏳ Pending |
 | 40 | Notte dei Drow / advance scout phase (Fase 0 begins) | ⏳ Pending |
-| **42** | **Horde arrives at Rethmar and encamps** | 🎯 **Rethmar assault begins** |
+| **42** | **Horde arrives at Rethmar and encamps** | ⏳ Pending |
+| **43–45** | **Siege of Rethmar**: Day 43 Phase 1, Day 44 Phase 2 (with the Cistern front), Day 45 Phases 3-4 (ADR-0164) | 🎯 **Rethmar assault begins** |
 <!-- /gen:state:waypoints -->
 
 <!-- gen:state:march_clock -->
 <!-- GENERATO da scripts/render_state.py a partire da campaign/state.yaml — non modificare a mano (ADR-0050) -->
 
 **Current March Day:** **19**
-**Days remaining to Rethmar:** **23** (PG-quest window = Arc 09, Days 20-41)
+**Days remaining to Rethmar:** **23** (PG-quest window = Arc 09, Days 20-42)
 <!-- /gen:state:march_clock -->
 
 🔵 **Il Giorno 19 è il punto di sincronia previsto, non un giorno già
@@ -164,13 +165,13 @@ B1 (not yet written), not in this tracker.
 
 | Condition | Effect on Horde |
 |---|---|
-| Ghostlord **NOT neutralized** (default hostile) | +2,400 undead wave at Phase 2 |
+| Ghostlord **NOT neutralized** (default hostile) | +1,000 undead wave at Phase 2 |
 | Ghostlord **neutralized by PG** | Only +400 undead (pre-deployed detachment) |
 | Ghostlord **redento/alleato** (rare branch) | +600 "good" undead among DEFENDERS instead |
 | Xal'thor allies with Red Hand | +400 Illithid thralls |
 | Il Collezionista intervenes | +300 Rakshasa cultists |
 | PG destroy Skull Gorge bridge | (N/A — already crossed intact) |
-| PG sabotage Centaur/Loxo → revolt | −480 horde |
+| PG sabotage Centaur/Loxo → revolt | −150 horde (the centaurs leave the field; Jfs 3/12) + logistics −100 (CALCOLI §4) |
 | PG defeat Regiarix at Lhesper | −1 dragon, −2 Razorfiend |
 | PG defeat Ozyrrandion at Tower | −1 dragon |
 | PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 50 hp) | −1 dragon (removed from Rethmar pool entirely) |

@@ -16,7 +16,7 @@
 
 | Decisione | Cosa fissa |
 |---|---|
-| **D44** | la postierla è nel muro sud, all'angolo sud-est, sotto la torre est |
+| **D44** | superata il 24 e 25/12: la postierla è una porta segreta nel muro ovest (B10 di M7-B) e si scende dal fianco ovest |
 | **D45** | tre fucine, una per livello: la fucina originale sul cortile, la fucina di Gunnvor al livello −1, la fucina grande sotto le gallerie |
 | **D46** | il 372 è il nucleo della fortezza del 1372: fossato, cortile esterno, torri da 20 m e bastioni vengono dopo |
 | **D47** | l'armeria è accanto alla fucina di Gunnvor |
@@ -53,7 +53,7 @@ griglia a mano.
 ════════════════════════════════════════════════════════════════════════════════
   NORD (la montagna)                                          SUD (il campo)
   ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️
-  ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ 🔔🗼          🗼▫
+  ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ 🔔🗼          🗼 
   ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ ║ CORTILE  ║  mura +10,5 m      ⛺⛺⛺⛺
    0  sala del consiglio ═══🚪══ ║  M7-B    ║🚪 porta (targa)   campo dell'orda
       (lunga quanto una strada)  ║ forgia · statua ║
@@ -79,7 +79,7 @@ griglia a mano.
       sbarrato l'atrio scende per la fucina di Gunnvor, coi due fabbri anziani,
       e aspetta la colonna nelle gallerie (M7-D 1372, stato B). Poi arrivano gli orchi, dal
       corridoio principale, e saccheggiano il livello.
-LEGENDA · ⛰️ roccia · 🔔 campane · 🗼 torri · ▫ postierla · 🚪 porte ·
+LEGENDA · ⛰️ roccia · 🔔 campane · 🗼 torri · 🚪 porte · la postierla è nel muro ovest, fuori sezione ·
 🪜 scale fra i livelli · ⇣ discesa · ═ corridoio principale.
 ════════════════════════════════════════════════════════════════════════════════
 ```

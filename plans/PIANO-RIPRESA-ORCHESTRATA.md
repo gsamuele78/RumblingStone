@@ -37,7 +37,7 @@ Ogni punto ha cinque campi obbligatori, più `Padre` (obbligatorio) e `Visto` (o
 | `Dal` | la data in cui il punto è diventato aperto, per misurarne l'età |
 | `Chiusura` | la frase che dice quando è fatto, in modo che due persone concordino |
 | `Misura` | un comando in backtick che lo prova, oppure `non verificabile:` col motivo |
-| `Padre` | dove sta il punto nell'albero: una ondata (A-H) o un altro punto. Un punto senza padre è orfano e `--check` lo rifiuta |
+| `Padre` | dove sta il punto nell'albero: una ondata (A-J) o un altro punto. Un punto senza padre è orfano e `--check` lo rifiuta |
 | `Visto` | solo sui `[x]`: `#PR o SHA · data · chi`. Senza una prova (numero di PR o SHA) il punto non vale come chiuso |
 | `Card` | sui `[!]` che attendono Jfs: l'id della card aperta. Senza card il punto non è fermo, è dimenticato, e `--rientro` lo dice |
 | `Thread` | facoltativo: il titolo del thread che porta il punto, perché `--thread` possa trovare i thread non agganciati |
@@ -98,6 +98,7 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 | G | Questo piano e la sua misura | questo thread | `autore-documenti` |
 | I | Automatismi del grafo e messaggi di rientro | thread dell'ondata G, poi la routine del lunedì | `sviluppatore`, `custode-memoria`, `autore-documenti` |
 | H | Documentazione e README a ogni rilascio di piattaforma | thread di rilascio, poi ogni rilascio | `sviluppatore` (controlli nuovi), `piattaforma`, `autore-documenti` |
+| J | Drammaturgia e voce: la voce segue il pilastro guida, le tinte degli archi, la stampa in bozza | un thread per lotto, da `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL` | `autore-documenti` (norme), `integratore-dm` e `impaginatore` (stampa), `autore-prosa-gioco`, `lettore-a-freddo` |
 
 La sequenza che Jfs ha concordato il 2/12 sta nel campo `Ordine:` e `--ordine` la stampa per intero. La fase A (da 1) è il bootstrap: chiudere con il Visto R-090, R-093, R-100, R-101 e R-119, poi R-136 e le prove R-125, R-126 e R-127. La fase B (da 10) è R-137 (ritiro dei passi CI), R-138 (EarlRagnar78), R-140 (thread), R-139 (`--colloca`), R-128..R-131, R-081, R-133 e R-134. La fase C (da 30) segue le ondate: R-004, R-005, R-006, R-030, R-048, R-057, R-059, il lotto A, il contesto, Serena, la piattaforma e ARC-08. I nodi nuovi di B dipendono da R-127, così non partono prima della prova a freddo. Un nodo con `Ordine` che non è pronto dice quale dipendenza lo ferma.
 
@@ -285,9 +286,10 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`: il file esiste ed è letto da Jfs.
+  - Dipendenza da R-302: solo formale per il lavoro fatto. Le mutazioni girano sul parser del manifest com'è su `main` (`tools_manifest.validate`); a R-302 resta aperta solo la promozione di `jsonschema` a stable, che cambia la voce in `binari.CANALI` e non quel codice. Il nodo non si chiude comunque prima di R-302.
   - Criteri:
-    - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
-    - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
+    - [x] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
+    - [x] il canale di `mutmut` è nel registro (`binari.CANALI`) ed è fissato fra le dipendenze di sviluppo · `grep -q '"mutmut": ("' scripts/binari.py && grep -q '^mutmut==' requirements-dev.txt`
 
 - [ ] **R-305** Server MCP con l'SDK ufficiale accanto a quello a mano: banco di prova in CI, canale testing, poi stable al posto del server a mano
   - Padre: R-300 · Canale: testing · Resp: `piattaforma` → `integratore-dm` → `review:code-reviewer` → `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12, 14:01 e 14:03Z (card …WJ8e… chiusa su «misurare prima il bundle»); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 60 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
@@ -307,7 +309,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: `uv pip compile --generate-hashes` produce il lock dei requisiti e il confronto con `bundle_offline.py` e `LIBRERIE.toml` dice cosa copre e cosa no; la PEP 751 (`pylock.toml`) è già letta: il confronto dice se `uv` la produce e cosa cambia per il bundle.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`: il file esiste ed è letto da Jfs.
   - Criteri:
-    - [ ] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
+    - [x] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
 
 - [x] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community · Visto: #1053 · 5e0f11f3 · 2026-12-22 · Jfs
@@ -321,15 +323,17 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
   - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
+  - Stato 2026-12-26: il rapporto è in `docs/audit/orchestrazione-standard.md`. Le 266 definizioni di primo livello sono nominate tutte, con una riga ciascuna in appendice e la fonte del loro blocco; per 11 blocchi su 30 la riga dice «nessuna trovata» e cita le pagine vicine lette, senza query registrate. Nessuna sostituzione proposta. Il nodo resta aperto finché non ha il Visto. MS-0640.
   - Criteri:
-    - [ ] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
+    - [x] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
 
-- [ ] **R-309** Plugin: configurazione e adesione alla prassi della community (pluggy, hookspec, controllo delle firme, test di contratto)
-  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: scelta di Jfs del 21/12 sulla card dei plugin («Ok procedi»: tenere l'elenco e adottare il resto della prassi); richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: la scelta di Jfs (si tiene l'elenco di `integrazioni.toml`, gli entry point restano come evoluzione futura da allowlist) è registrata in ADR-0181 dalla #1003, e R-236 applica la prassi scelta: nomi degli hook col marcatore del progetto, controllo delle firme alla registrazione, test di contratto per ogni plugin, `dm.py doctor`. Non tocca il lavoro del thread UX: gli passa le righe.
+- [x] **R-309** Plugin: configurazione e adesione alla prassi della community (pluggy, hookspec, controllo delle firme, test di contratto)
+  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: scelta di Jfs del 21/12 sulla card dei plugin («Ok procedi»: tenere l'elenco e adottare il resto della prassi); richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community · Visto: #1138 · be3eb326 · 2026-12-26 · claude
+  - Chiusura: la scelta di Jfs (si tiene l'elenco di `integrazioni.toml`, gli entry point restano come evoluzione futura da allowlist) è registrata in ADR-0193, scritto dalla #1003, e ADR-0181 la richiama; R-236 applica la prassi scelta: nomi degli hook col marcatore del progetto, controllo delle firme alla registrazione, test di contratto per ogni plugin, `dm.py doctor`. Non tocca il lavoro del thread UX: gli passa le righe.
   - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `grep -q "entry point" plans/adr/ADR-0181-*.md`.
+  - Stato 2026-12-26: `dm.py doctor` e il test di contratto bocciano un nome di hook sbagliato e una firma sbagliata; il doctor di «immagini» controlla anche `mappa_dipinta`. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme; `dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e nessun comando li chiama. MS-0635.
   - Criteri:
-    - [ ] l'esito è scritto in ADR-0181 · `grep -qi "entry point" plans/adr/ADR-0181-*.md`
+    - [x] l'esito è scritto in ADR-0181 · `grep -qi "entry point" plans/adr/ADR-0181-*.md`
 
 - [!] **R-310** Numerazione degli ADR: contare le collisioni vere e, se Jfs lo sceglie, il formato a data per i nuovi
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 20 · Milestone: continuo · Card: cmsg_019sykApdKEBBe8D8NJyiFEGWxAwzwhHuSYoESY5BdTX3S · Thread: Sostituire le soluzioni custom con standard della community
@@ -830,6 +834,15 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] la guida esiste e ha la sezione dei limiti · `grep -q '^## I limiti' docs/how-to/GUIDA-PLUGIN-DI-DM.md`
     - [ ] ogni chiave di integrazioni.toml ha un commento con esempio · `python3 scripts/dm.py integrazioni --check-commenti`
 
+- [ ] **R-268** Le gallerie di Zeth della Scena 5 di DEF-2: i pericoli nelle gallerie e le mappe HF-6 rifatte
+  - Padre: R-265 · Milestone: continuo · Canale: unstable · Resp: thread dell'arco con `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, poi `cartografo` · Dip: — · Dal: 2026-12-26 · Fonte: card di Jfs 25/12 e 26/12 («Più pericoli e varietà», «Pericolo a est nello scontro», «Sì, va bene»); R-286 rimanda qui le mappe HF-6 · Budget: 20
+  - Chiusura: la Scena 5 di `ARC08-DEF-2` ha i pericoli nelle gallerie approvati dal DM e le mappe delle gallerie (HF-6) sono rifatte sul tracciato nuovo.
+  - Misura: `grep -c "pozza" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"` da 0 su main a un valore maggiore di 0; `python3 scripts/validate_modules.py` esce 0.
+  - Criteri:
+    - [ ] la Scena 5 ha la pozza sotto la Torre Est · `grep -q "pozza sotto la Torre Est" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
+    - [ ] il master passa i controlli di modulo · `python3 scripts/validate_modules.py`
+    - [ ] le mappe HF-6 delle gallerie sono rifatte · `non verificabile: aspettano l'approvazione del DM`
+
 - [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
   - Chiusura: `scripts/schemas/stato_scena.schema.json` descrive un momento di una scena: mappa di riferimento, fase, `round`, `ingressi` (celle da cui si parte per la raggiungibilità) e, per ogni token, `id`, nome, fazione, cella `[col, riga]` intera con origine in alto a sinistra (la convenzione di `at` nel contratto e di `lights` in `export_uvtt.py`), più i facoltativi `quota_m`, `iniziativa` (risultato e modificatore totale) e `condizioni`. `scripts/stato_scena.py` verifica uno stato contro il contratto della mappa: cella dentro la mappa, non dentro un muro, nessuna sovrapposizione, accesso raggiungibile da un ingresso, linea di vista fra due celle contro i muri; la quota `quota_m` si confronta con la quota della mappa solo se questa è un numero in metri (il campo `quota` del contratto è testo libero: se non si legge, avviso e non errore, tolleranza 0,5 m); con `--immagine` rifiuta una cella non quadrata oltre il 2% (misura del thread ARC-08 sull'atlante Hammerfist, 30 mappe su 34, nel suo resoconto del 16/12 e non ancora nel repo: qui si rifà). Prima di scrivere lo schema si legge la specifica Universal VTT e si annota come le celle si traducono nelle sue unità. Il thread ARC-08 chiama il verificatore da R-267 e dal verificatore di sovrapposizione 372/1372.
@@ -1120,18 +1133,19 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: E · Ordine: 91 · Milestone: continuo
   - Resp: `regolista`, poi `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: — · Dal: 2026-12-15 · Fonte: Jfs 15/12 («controlla le schede dei pregen per l'arc08, mi sembra che manchino gli incantesimi per giorno e magari altre cose»); ADR-0118, ADR-0126 · Budget: 30 · Thread: Completare le schede dei pregen dell'ARC-08
   - Avanzamento 24/12 (MS-0604): schede ricontrollate e corrette, cancello `scripts/verifica_copie_pregen.py` in CI. Numeri e percentuali riportati anche in DEF-1 e DEF-2. Tre scelte di regola sono del coordinatore e reversibili: Yrsa Attacco Poderoso +8 ai danni, Postura di Borin 2 al giorno, *Suggestione* di Nala di 2° (CD 16).
+  - Avanzamento 25/12 (MS-0623): le sei schede da stampa passano a riquadri e tabelle, con velocità in metri e quadretti, equipaggiamento in tabella, Punto eroe in tabella nella scheda e, per Yrsa, il riquadro «Se vieni da D&D 3.5». Poi, su richiesta del DM delle 07:52, anche attacchi, CA, talenti, tratti, lingue e battaglia passano in tabella, riletti da lettori simulati. Il passaggio a tabelle tiene i numeri di main; su card del DM cambia il Nemico Prescelto di Dara (ranger 8° dell'SRD: orchi +4, giganti +2, draghi niente), coi duelli risimulati. `verifica_copie_pregen.py` legge anche le tabelle, e i criteri sull'attacco di Harbek e sui Talenti cercano le tabelle.
   - Chiusura: le schede giocatore (`ARC08-02` §3, handout 1-4b, carte dei poteri) dicono incantesimi al giorno e CD per Harbek, Nala e Dara, l'equipaggiamento di tutti e sei, e la carta di Harbek ha i domini Protezione e Terra con tanti incantesimi quanti gli slot; i numeri che il conto smentisce (attacco di Harbek +13, Potere Divino +20/+15/+10, Giusto Potere, furtivo di Nala +1d6, TS di Borin) sono corretti. Le scelte di regola che restano (tabella del bardo di Nala, livello d'incantatore di Dara, TS di Harbek e Nala, CA e RD di Giusto Potere) sono su card a Jfs.
   - Misura: incantesimi della carta di Harbek oltre gli slot, da 3 a 0 (prima della PR: Cura Moderate ×3, Gravi ×2 e Critiche ×2 contro 7, 6 e 5 slot); schede giocatore senza riga Equipaggiamento in ARC08-02 §3, da 6 a 0: `grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md"` (da 0 nelle schede degli eroi a 6).
   - Criteri:
     - [ ] la carta di Harbek non ha più i domini Guerra · `! grep -qE "Arma Magica\*\*\* \(1°, dominio\)|Arma Spirituale\*\*\* \(2°, dominio\)" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
-    - [ ] l'handout di Harbek dice +13/+8 · `grep -q "Attacco\*\* +13/+8 in mischia — \*Martello da Guerra Sacro" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
+    - [ ] l'handout di Harbek dice +13/+8 · `grep -qF "| +13/+8 | 1d8+5 |" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
     - [ ] le schede giocatore hanno l'equipaggiamento · `test "$(grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md")" -ge 6`
-    - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^- \*\*Talenti\*\*' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
+    - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^| Talento |' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
     - [ ] le card di Jfs sulle scelte di regola hanno risposta · `non verificabile: la risposta sta nella chat`
 
 - [ ] **R-338** Le mura di Hammerfist nel 372 sono alte 10,5 m e le quote si leggono a colpo d'occhio
   - Padre: E · Ramo: campagna · Resp: `sviluppatore` e `cartografo`, poi `regolista`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: Jfs 22/12 nel thread «Chiarire il Salto della Fiamma di Tordek» (le quote delle mura non si vedevano nel booklet e al tavolo ha improvvisato; mura a 10,5 m, camminamento largo 3 m in cima, card «Sì, le macerie stringono il passo» per Zog'tar) · Budget: 60 · Thread: Chiarire il Salto della Fiamma di Tordek · Milestone: continuo
-  - Chiusura: master, mappa M7-B con il suo contratto JSON, booklet e simulazione di Zog'tar dicono le stesse quote: mura 10,5 m, camminamento 3 m con scale e rampe dal cortile. La scelta supera i 10 m del 9/12. Il passo stretto contro Zog'tar è una regola di tavolo del DM, motivata dalle macerie: non è la soglia SRD dello stretto, perché 3 m bastano a una creatura Grande. Le scene di scontro toccate hanno la riga «Quote». Restano a Jfs le domande aperte di MS-0561.
+  - Chiusura: master, mappa M7-B con il suo contratto JSON, booklet e simulazione di Zog'tar dicono le stesse quote: mura 10,5 m, camminamento 3 m con scale e rampe dal cortile. La scelta supera i 10 m del 9/12. Il passo stretto contro Zog'tar è una regola di tavolo del DM, motivata dalle macerie: non è la soglia SRD dello stretto, perché 3 m bastano a una creatura Grande. Le scene di scontro toccate hanno la riga «Quote». Restano a Jfs le domande aperte di MS-0569.
   - Misura: righe con «**Quote» nei DEF 1, 4 e 5 dell'ARC-07, da 0 su main a 10: `grep -c "\*\*Quote" "07_il Portale Della Forgia Eterna"/ARC07-DEF-[145]-*.md`; booklet e collaudo senza errori. Le lunghezze delle scale (circa 11 m) e il rientro di Thorik (4 round, 5 dalla rampa) sono [INFERRED]; la baseline passa da 68 a 71.
   - Criteri:
     - [x] il master del viaggio scrive il camminamento a 10,5 m · `grep -q "camminamento in cima alle mura (+10,5 m" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
@@ -1146,15 +1160,100 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] Jfs ha scelto sulle domande aperte (gru, argani, drago a 19,5 m, GS di M7-B, passaggio segreto) · `non verificabile: la risposta sta nella chat`
     - [ ] le quote si leggono a colpo d'occhio al tavolo · `non verificabile: lo dice Jfs dopo una serata col booklet`
 
+- [ ] **R-364** La battaglia campale di Hammerfist: libretto dei giocatori, booklet del DM, simulatore e prova al tavolo
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `autore-prosa-gioco`, `regolista`, `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: R-365, R-366, R-367, R-368, R-369, R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 200 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: libretto dei giocatori, booklet del DM (ARC08-19), scaramuccia e battaglia media con mappe e fascicoli brevi, in proposta e letti solo da lettori simulati; nessuna prova al tavolo.
+  - Chiusura: i nodi figli sono chiusi: i due booklet sono scritti sull'arco esistente, le soglie sono misurate, la prova del 6/1/2027 è stata giocata e i resoconti sono entrati nei testi.
+  - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` passa; la prova al tavolo non è verificabile da un comando.
+  - Criteri:
+    - [ ] i sei figli sono chiusi · `! grep -qE '^- \[[ ~!]\] \*\*R-(36[5-9]|373)\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+- [ ] **R-365** Urgenze, esiti e posture dell'orda: regole scritte per giocatori e DM
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `regolista` e `custode-canone` · Dip: — · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: urgenze nel libretto §12 e nel gradino 3; taratura nel simulatore (il secondo e il terzo giorno restano fuori soglia).
+  - Chiusura: due urgenze al giorno (una da due eroi) con esito scritto, le posture dell'orda con i loro segnali, orsi delle carogne e fumo sono nel libretto e in ARC08-19, e il DM ha detto sì su ciò che è ancora proposta.
+  - Misura: `grep -c "rgenz" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"` trova la regola in entrambi i file.
+  - Criteri:
+    - [x] il libretto dice le urgenze · `grep -q "### Le urgenze" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [x] le posture dell'orda sono nella parte del DM · `grep -qi "tenaglia" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"`
+
+- [ ] **R-366** Simulatore e misure della battaglia campale
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `sviluppatore` con `regolista` · Dip: R-264 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: sim.py, urgenze.py, scaramuccia.py, battaglia_media.py e duello_capitano.py con le misure in plans/esperimenti; senza brecce G1-2 73% bene e 19% a caso con le regole di partenza; urgenze.py gioca il duello col comandante e il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: non tutte le soglie passano.
+  - Chiusura: il simulatore di riferimento gioca le regole del libretto (compreso il duello col comandante nelle urgenze) e le soglie fissate prima delle misure sono rispettate, oppure lo scarto è accettato dal DM.
+  - Misura: `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24` (96 test il 24/12).
+  - Criteri:
+    - [x] i test del simulatore passano · `python3 -m pytest -q plans/esperimenti/battaglia-campale-2026-12-24`
+    - [ ] le soglie sono rispettate o lo scarto è accettato · non verificabile: il giudizio sta nella chat
+
+- [ ] **R-367** Il libretto dei giocatori della campale (ARC08-18): tutorial a gradini, fogli e regole
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-prosa-gioco` con `lettore-a-freddo` e `custode-canone` · Dip: R-264, R-365 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: tre giri di lettori simulati, punti oscuri 4/4/11, poi 3/3/3, poi 0/0/0; consegna ai giocatori prevista il 30/12 e non fatta.
+  - Avanzamento 25/12: la ferocia normale dell'assedio è **terrificante** (scelta del DM, «Si l orda e feroce e spietata non sono mammolette»): +1 ad AU e DU di ogni reparto dell'orda, già nei numeri stampati di ARC08-18 §10-11 e ARC08-19 §2 e §4, DEF-1 avanguardia e DEF-2 tabelle. Misura 25/12 (`plans/esperimenti/battaglia-campale-2026-12-24/README.md`): senza brecce G1-2 bene / caso 84,8 / 29,8 prima, 70,0 / 12,7 dopo, 70,8 / 13,7 con gli orchi ad AU 9 (RC-004, da confermare col DM). Il grado più duro non è definito: domanda aperta in ARC08-19 §11.
+  - Chiusura: i lettori a freddo giocano senza punti oscuri, i giocatori lo hanno ricevuto e le loro critiche sull'italiano e sulle regole sono entrate.
+  - Misura: `python3 scripts/validate_prosa.py --documenti "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"` e le risposte dei giocatori, non verificabili da comando.
+  - Criteri:
+    - [x] il libretto ha i cinque gradini · `grep -q "Gradino 5" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] i giocatori lo hanno letto e risposto · non verificabile: la consegna e le risposte stanno fuori dal repo
+    - [x] l'orda del libretto è terrificante, i numeri stampati sono quelli · `grep -q '| \*\*Hobgoblin\*\* | 13 | 23 | 10 |' "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+
+- [ ] **R-368** Il booklet del DM della campale (ARC08-19 e ciò che gli sta intorno)
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-master` con `regolista`, `custode-canone` e `lettore-a-freddo` · Dip: R-264, R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 60 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: ARC08-19 ha chi muove chi, urgenze, comandanti e pause; un lettore simulato l'ha provato. Domanda al DM, dopo il 6/1: il presagio di Dara toglie agli orchi il +1 AU e il −2 DU al primo round? Consigliata: sì, tutti e due.
+  - Chiusura: il DM ha un documento unico per arbitrare, con chi muove chi, urgenze, posture, comandanti e pause, e le frasi dell'arco che contraddicono il libretto sono allineate (DEF-1 sulla consegna del libretto, ARC08-19 sul sorvolo, DEF-2 su Dara).
+  - Misura: `python3 scripts/validate_modules.py` e la lettura di Jfs, non verificabile da comando.
+  - Criteri:
+    - [x] ARC08-19 non ha più la domanda aperta sul sorvolo · `! grep -q "è uno solo in tutto" "08_La Battaglia Di Hammerfist/ARC08-19-SEGRETI-DELL-ORDA.md"`
+    - [x] DEF-2 non dice più che Dara non è mai del DM · `! grep -q "non è mai del DM" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
+    - [x] DEF-1 è allineato alla consegna anticipata del libretto · `! grep -q "che i giocatori non hanno ancora" "08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md"`
+
+- [ ] **R-369** Fogli delle perdite e pause fra le sessioni
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: `autore-master` con `regolista` e `impaginatore` · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: nel libretto ci sono il foglio delle perdite e il gradino sulla pausa; in ARC08-19 §11 ci sono il rapporto delle perdite e la pausa fra due serate; manca l'impaginazione del booklet del DM.
+  - Chiusura: ogni eroe ha il suo foglio delle perdite e il DM il suo, con gli eventi e il rapporto perdite fra una sessione e l'altra, e le pagine stanno nei booklet.
+  - Misura: non verificabile: la resa a stampa la giudica Jfs a vista.
+  - Criteri:
+    - [x] il foglio delle perdite è nel libretto · `grep -q "### Il foglio delle perdite" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md"`
+    - [ ] il foglio del DM e le pause sono scritti e impaginati · non verificabile: il testo è in ARC08-19 §11, il booklet del DM non è impaginato
+
+- [ ] **R-373** Prove della campale: letture a freddo, scaramuccia al ponte e tavolo del 6/1/2027
+  - Padre: R-364 · Ramo: campagna · Milestone: continuo
+  - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: scaramuccia (ARC08-05..07) e battaglia media (ARC08-08, 09) lette a freddo da lettori simulati; fascicoli brevi con le mappe dentro, di 8+3 e 10+4 pagine, congelati per il 6/1 fuori dal repo (cartella di progetto `battaglia-campale/congelati-per-il-6-gennaio`); vittorie simulate della scaramuccia 74/80/86% con scelte buone al 50/60/70; regole di prova, non canone. 25/12: mappe in un booklet a parte, scaramucce A e B con simulatore, media e scaramuccia corrette dopo una prova generale simulata (MS-0633).
+  - Chiusura: la scaramuccia ha la sua mappa disegnata, è giocata al tavolo il 6/1/2027 e il foglio dei resoconti (ARC08-07) è compilato e portato nei testi.
+  - Misura: non verificabile: la prova è al tavolo; `python3 scripts/validate_maps.py` dirà se la mappa entra.
+  - Criteri:
+    - [x] i tre fogli della scaramuccia sono nel repo · `test -f "08_La Battaglia Di Hammerfist/ARC08-05-SCARAMUCCIA-FOGLIO-GIOCATORI.md" && test -f "08_La Battaglia Di Hammerfist/ARC08-06-SCARAMUCCIA-FOGLIO-DM.md" && test -f "08_La Battaglia Di Hammerfist/ARC08-07-SCARAMUCCIA-FOGLIO-RESOCONTI.md"`
+    - [ ] la scaramuccia ha la mappa disegnata · non verificabile: la mappa è nel fascicolo dei giocatori, fuori dal repo; nel foglio c'è lo schema
+    - [ ] la prova è giocata e i resoconti sono entrati · non verificabile: avviene al tavolo
+
+- [ ] **R-374** Dopo la prova: la storia che segue la campale del 6/1/2027
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread dell'arco con `autore-master` e `sincronizzatore-giocato` · Dip: R-373 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 30 · Thread: Scrivere il manuale della battaglia campale
+  - Avanzamento 24/12: non iniziato.
+  - Chiusura: ciò che la prova e le serate della campale cambiano (regole tenute, perdite, esiti) è scritto in ARC08-10 e nelle serate successive, e il giocato è sul ramo di gruppo.
+  - Misura: non verificabile: dipende dal tavolo.
+  - Criteri:
+    - [ ] la prova R-373 è chiusa · `grep -q "^- \[x\] \*\*R-373\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
-- [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
+- [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): cieco fatto, chiusa senza unione (MS-0283)
   - Padre: F · Milestone: continuo
   - Resp: Jfs per il cieco, poi `art-director` · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1
   - Chiusura: il cieco è fatto, la PR è riallineata a main e unita o chiusa.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state` risponde closed.
   - Criteri:
     - [x] la #519 è chiusa, unita o no · `test "$(gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state)" = closed`
+  - Stato 2026-12-03: il cieco è fatto e la #519 è chiusa senza unione (MS-0283): è entrato solo il fix dei pesi vietati, ADR-0150 no. Il marcatore del nodo resta com'era finché non passa dal `Visto`.
+  - Stato 2026-12-25 (Drappo di Tarsilia, pipeline ibrida FLUX 3, MS-0617): Jfs ha approvato la v28, che nel ramo di lavoro ha sostituito `il-drappo.png` e la copia web; non è ancora su main. Regole e correzioni per le altre immagini ambientali: [GUIDA-IMMAGINI §8](../docs/how-to/GUIDA-IMMAGINI.md).
+  - Difetti noti della v28 (approvata con questi): 4 teste su 9 fuori scala di oltre il 20% rispetto all'immagine Gemini (la peggiore è il vecchio col libro, +38%); i cavalieri sono circa 6 contro circa 9 di Gemini e stanno in posizioni diverse; il bordo sinistro della barba è netto; un lembo di manica si capisce poco; la donna col velo non ha la fascia bianca; il ragazzo non ha il neo; l'incarnato è meno porcellana. Il master è 864×1536 contro 1536×2752: nel booklet circa 238 dpi effettivi contro i 236 di prima, perché la copia web quasi non cambia.
 
 - [!] **R-051** #424 (ADR-0135, trascrizione locale della serata): decidere se unire
   - Padre: F · Milestone: continuo
@@ -1811,12 +1910,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-151** La cronologia dell'ARC-09 fino all'assedio di Rethmar è una sola, con i cinque filoni e la Cisterna dentro l'assedio
   - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (08:27, 08:35, 08:37 e le quattro card) · Budget: 60 · Thread: Ricalcolare la cronologia fino all'assedio di Rethmar · Milestone: v1.5.0
   - Chiusura: (1) l'arrivo a Rethmar è al Day 42 e la Fase 1 al Day 43, con l'assedio in tre giorni locali, in tutti i file dell'arco 09 e in `campaign/state.yaml` (finestra PG 20-42), `state.md` rigenerato, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC; (2) Torneo Day 30-32, Palio Day 34-38 col gruppo unito, rinforzi pieni se si parte entro il Day 38; (3) cinque filoni più una missione breve prima dell'assedio; (4) la Cisterna si gioca come fronte del Giorno d'assedio 2, con Hella viva; (5) l'orda ha +190 di loxo e centauri, con la rivolta ancora possibile; (6) le incoerenze elencate in ADR-0164 sono risolte o dichiarate. Questa PR fa i punti 1 (file senza #591), 2 e i rimandi; il resto segue dopo il merge della #591.
+  - Avanzamento 2026-12-26: fatti la cronologia di ADR-0164 nei file (punti 1-4), le incoerenze che ADR-0164 segna chiuse (punto 6) e il controllo delle voci con il suo hook. Restano il +190 (punto 5, card a Jfs), il convoglio da Dauth Day 33 o 36 e l'EL delle scene a livello 13 (punto 6). Il nodo si chiude quando il controllo delle voci gira da main dal 4 gennaio 2027.
   - Misura: `python3 scripts/validate_docs.py` e `python3 scripts/piano_ripresa.py --check` escono 0; `grep -rn "Day 40+\|40+1\|40+2" campaign 00_* 09_*` non trova più la vecchia cronologia nei file toccati.
   - Criteri:
     - [x] L'assedio di Rethmar comincia al Day 43 nelle armate · `git grep -c "Day 43" -- "00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.md"`
     - [x] Gli scenari di CALCOLI §6 ricalcolati sono nel QUICKSTART dell'arco 09 · `git grep -nE "7\.990|3\.220" -- campaign/DM-QUICKSTART-ARC09.md`
     - [x] La voce di memoria storica delle cifre delle armate c'è · `git grep -n "^### MS-0297" -- plans/MEMORIA-STORICA.md`
-    - [ ] La coda del thread è valida · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --thread "Ricalcolare la cronologia fino all'assedio di Rethmar"`
+    - [ ] Ogni voce della coda datata dal 2027-01-04 è completa, in tutti i file · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --check --complete-dal`
+  - Criterio cambiato il 2026-12-24 su richiesta del coordinatore: prima chiedeva solo la voce del thread di Rethmar, e passava con la coda storta. Ora vale per tutti i file e lo lancia anche un hook a ogni scrittura (ADR-0138, punti 6 e 7). Le voci datate prima stanno in R-372. Il nodo si chiude quando il controllo gira da main.
 
 - [ ] **R-242** Gli scenari di Rethmar in `campaign/state.yaml` e `state.md` sono quelli ricalcolati di CALCOLI §6
   - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-151 · Dal: 2026-12-10 · Fonte: Jfs 10/12 (card state.yaml, «Sì, orda e difensori dal CALCOLI»), coordinatore 10/12 17:21 · Budget: 20 · Milestone: continuo
@@ -2288,6 +2389,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il passo è bloccante, entra nel pre-push e il rosso si spiega · `python3 -m pytest -q scripts/tests/test_impronte_sistemi.py`
     - [x] la fotografia committata combacia con le uscite · `python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta`
     - [x] il passo gira verde su un runner GitHub (#1097, job «Validate skills & scripts», 6 s, 24/12) · `grep -q 'impronte.py --confronta' .github/workflows/ci.yml`
+- [ ] **R-375** Le prove di validate_docs non scrivono nel repo
+  - Padre: R-161 · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, rosso casuale nella suite in parallelo · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: i documenti e gli ADR finti di `test_validate_docs.py` stanno in cartelle temporanee (le collisioni di numero in un repo git minimo con la copia del cancello), e una prova rossa se una di quelle prove scrive dentro il repo.
+  - Misura: scritture dentro il repo durante le prove di `validate_docs`: da 7 file a 0. Con un ADR finto in `plans/adr/`, `test_misura_documentazione` falliva («il «N ADR» del README non torna con i file»).
+  - Ambito: In CI e nel gate il modulo girava in serie (`SCRIVONO_NEL_REPO`), quindi la corsa capitava con `pytest -n auto` senza filtro; ora il modulo torna nel giro parallelo.
+  - Limiti: la prova nuova guarda `Path.write_text` delle prove di `validate_docs`, non le altre suite né chi scrive con `open`.
+  - Criteri:
+    - [x] le prove di `validate_docs` non scrivono nel repo · `python3 -m pytest -q scripts/tests/test_prove_non_scrivono_nel_repo.py`
+    - [x] le prove di `validate_docs` restano verdi · `python3 -m pytest -q scripts/tests/test_validate_docs.py`
+    - [ ] unita su main con la CI verde · `git cat-file -e origin/main:scripts/tests/test_prove_non_scrivono_nel_repo.py`
 - [ ] **R-362** Le note di lavoro non vanno in stampa
   - Padre: R-267 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: coordinatore 24/12, stampa dell'ARC-08 · Budget: 10 · Milestone: v1.6.0
   - Chiusura: `dmcore.testo.leggi_per_la_stampa` toglie le note `[INFERRED…]` e dice quante e da quale file; nei sorgenti restano. I volumi del DM le elencano in fondo, «Scelte ancora da confermare», con la scena; quelli dei giocatori no.
@@ -2541,16 +2652,85 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-346** I simboli delle mappe si leggono: chi è chi, quanto è grande e da che parte si sale
   - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
-  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
-  - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 146 da stampa allineate con il renderer nuovo) e le prove dei criteri.
+  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0201; senza, il suo SVG non cambia di un byte. Dei master la accendono per ora le quattro mappe dell'assedio approvate (2A, H3-1, 3Y, 3Z; PR #1109) e M7-B del cortile 372, in copia del DM e dei giocatori (MS-0616); le altre arrivano dopo il prima e dopo.
+  - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 149 da stampa allineate con il renderer nuovo) e le prove dei criteri.
   - Criteri:
     - [x] a. senza la direttiva il disegno è quello di prima · `python3 -m pytest -q scripts/tests/test_stile_opt_in.py`
     - [x] b. taglie, segni, scale, porte, soffi e scritte · `python3 -m pytest -q scripts/tests/test_simboli_mappe.py`
     - [x] c. segnalino dorato per pregenerati, Re e Madre Dagmar, nota per le Cantatrici · `python3 -m pytest -q scripts/tests/test_segni_eroi.py`
     - [x] f. rosa dei venti, NORD e SUD nel margine e tavole con legenda a parte · `python3 -m pytest -q scripts/tests/test_rosa_venti.py`
+    - [x] g. congegni e scena sul terreno · `python3 -m pytest -q scripts/tests/test_direttive_congegno.py`
     - [ ] d. Jfs approva lo stile e le mappe di ARC-08 lo accendono · `non verificabile: la risposta sta nella chat`
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
-  Aperto (2026-12-23): il collaudo `freccia/bloccata` segna tre frecce con lo stile simboli, sulla 3Z (diversione hobgoblin, L09) e sulla Mappa 5 (Ondata 3 ovest, AE06, ed est, AK06) di `Hammerfist-L3-REVISED-Ultra-Clear.md`. Vanno corrette quando quelle mappe passano allo stile.
+  Aperto (2026-12-24): sulla 3Z, passata allo stile, la freccia della diversione hobgoblin (L09) finisce sopra Dara come nella resa approvata e ha la sua `@deroga freccia/bloccata`; `collaudo_mappe.py` sul master di L3 dà 0 errori.
+  Aperto (2026-12-25): la M7-B vera è dentro, con le copie approvate da Jfs il 24/12 e la discesa dal fianco ovest scelta il 25/12. La prosa di DEF-4 sulla discesa la corregge il thread dell'ARC-08.
+  Aperto (2026-12-25): ripristinate le balestre della Torre Est sulla 2A e aggiunta la copia del DM della 3Z (MS-0631). `ARC08-DEF-2` mette veterani alla Torre Est, la 2A solo balestrieri: decide il DM.
+
+- [ ] **R-377** La legenda delle mappe corrisponde al disegno, e un controllo lo pretende
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: definizione del coordinatore del 25/12, per le mappe di ARC-08 · Budget: 20 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
+  - Chiusura: `qualita_mappe.py` segnala simboli e ruoli senza voce, voci senza cella, coordinate fuori griglia e `@ruolo` senza pedina; `verifica_mappe.py` blocca le mappe nuove o modificate; le altre stanno in un elenco.
+  - Misura: `python3 scripts/verifica_mappe.py`; il 25/12, su main 730377bb, 72 mappe: 3 falliscono (una voce senza cella ciascuna), 0 simboli senza voce, 0 coordinate fuori griglia, 0 ruoli senza pedina.
+  - Criteri:
+    - [x] a. i quattro rilievi mordono e tacciono · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py`
+    - [x] b. una mappa in elenco avvisa, e blocca di nuovo se cambia · `python3 -m pytest -q scripts/tests/test_qualita_mappe.py -k noto`
+    - [x] c. il corpus passa con 0 bloccanti · `python3 scripts/verifica_mappe.py`
+
+- [ ] **R-378** Gli script shell passano shellcheck sia con la versione della CI sia con la 0.12
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-25 · Fonte: shellcheck 0.12 in locale contro 0.9.0 della CI, MS-0625 · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: i cinque script non hanno più i sei avvisi della 0.12: quattro `grep -q` sotto `pipefail` leggono l'uscita da una variabile, due `cp -r` sono `cp -R`.
+  - Misura: `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`; il 25/12 la 0.12 dà 6 avvisi su ef8dd52c e 0 dopo la correzione, la 0.9.0 esce 0 dopo.
+  - Criteri:
+    - [x] a. il comando della CI esce 0 con shellcheck 0.9.0 e 0.12 · `git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning`
+    - [x] b. le prove degli script della 4050 passano · `python3 -m pytest -q scripts/tests/test_prove_4050*.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-379** Importare `render_map_blender` non sostituisce il renderer già caricato, e le prove delle mappe passano in qualunque ordine
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-25 · Fonte: 22 prove rosse (12 nomi) su main f4b12430 eseguendo insieme i quindici moduli delle mappe, MS-0627 · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: `_carica()` di `render_map_blender.py` riusa un modulo già importato dallo stesso file. Prima ne metteva in `sys.modules` una seconda copia: `render_map_pianta`, importato più tardi, leggeva `STILE` da quella, mentre le prove lo impostavano sulla prima.
+  - Misura: `python3 -m pytest -q scripts/tests/test_simboli_mappe.py scripts/tests/test_render_map_blender.py`; il 25/12 su f4b12430 le due insieme davano 22 falliti, dopo la correzione 0.
+  - Criteri:
+    - [x] a. il driver non sostituisce i moduli già importati · `python3 -m pytest -q scripts/tests/test_render_map_blender.py -k non_sostituisce`
+    - [x] b. i quindici moduli delle mappe passano in parallelo · `python3 -m pytest -q -n auto scripts/tests/test_{resa_mappe,simboli_mappe,stile_per_mappa,contratti_mappe,collaudo_mappe,composizione_mappe,mappe_muri_e_copertura,verifica_mappe,genera_fogli_salita,export_map_png,confronta_mappe,qualita_mappe,misura_mappe_schede,render_map_blender,memoria_storica}.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-381** Il cancello della catena vede le chiamate Agent anche quando la trascrizione non le contiene
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: difetto visto sulle PR #1136 e successive; numero dato dal coordinatore il 26/12 · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: in una sessione dove il file della trascrizione non riporta le chiamate Agent, `instradamento_agenti.py` le legge da una traccia scritta al momento della chiamata, senza allentare il controllo: una catena non eseguita resta fermata.
+  - Misura: il 26/12 tre chiamate Agent erano nel registro di `scala_modelli.py` e il cancello le dava mancanti, perciò è servita una deroga; dopo, prova rossa e verde nei due versi.
+  - Criteri:
+    - [x] le prove del cancello coprono la trascrizione senza chiamate · `python3 -m pytest -q scripts/tests -k "instradamento and trascrizione"`
+  - Stato 2026-12-26: criterio chiuso, il nodo resta aperto fino al Visto. Le tracce valgono solo se la trascrizione non si legge; limiti in ADR-0146, voce MS-0643.
+
+- [ ] **R-382** Gli scontri del Rituale e delle missioni prima dell'assedio sono tarati sul 13° livello, e il rito di Hella e la caduta di Nimon's Gap hanno una data sola
+  - Padre: B · Canale: unstable · Resp: `regolista`, `custode-canone`, `autore-documenti` (`autore-prosa-gioco` per il box del messaggero elfico) · Dip: R-151 · Dal: 2026-12-26 · Fonte: questione aperta di R-151 (MS-0635), coordinatore 26/12 · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: (1) in `Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md`, `P1C-Rituale-COMPLETO-SCALE-fight`, nei file del Torneo di Dauth e nel Sabotaggio dei campi drow ogni scontro porta un LI ricalcolato per un gruppo di 13°, oppure dichiara perché resta più basso; il tetto è LI ≤ livello del gruppo +4 e ogni potenziamento ha il suo `Boost log:`. (2) Il rito di Hella è fra il Day 25 e il Day 30 (`campaign/state.md` r. 60, `DM-QUICKSTART-ARC09` r. 130), non al Day 21; con lui si spostano le date che ne dipendono (r. 821 e 1022). (3) La caduta di Nimon's Gap ha una data sola: `HOOKS-INTEGRATION-MASTER`, `P1A` e `ARMATE-SYNC` dicono Day 20, `P1C-Rituale` dice Day 26 e `P1B-Cerchio-Treant-COMPLETO-maps` r. 64 fa arrivare l'orda al Day 26. Nessuna fonte di canone la nomina, ma il registro della marcia fa cadere Talar verso il Day 22 e Nimon's Gap viene prima: consigliato il Day 20, da confermare a Jfs su card. (4) Le forze dell'orda in `P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA` (r. 12), in `P3-BATTAGLIA-FINALE-ARMATE-SYNC` (r. 13, 41-44, 69-73) e il minimo di `Armate-SINCRONIZZAZIONE-CAMPAGNA` (r. 101) coincidono con i cinque scenari di `Armate-CALCOLI-ESERCITI-DINAMICI` §6.
+  - Misura: su main fa2b7e9b `P1C-Rituale` porta «EL 9» (r. 220), «EL 11» (r. 302) e «EL 12» (r. 536), il rito al Day 21 (r. 2, 172, 174, 727, 993, 1027-1036) e due conti diversi per Nimon's Gap, quattro giorni (r. 993) e cinque (r. 1036).
+  - Limiti: non tocca gli scontri di Lhesper e del Palio, che non sono stati misurati uno per uno.
+  - Criteri:
+    - [ ] a. il Rituale dichiara la taratura sul 13° · `grep -qE "(APL|livello) 13" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md"`
+    - [ ] b. nel Rituale non c'è più il rito al Day 21 · `test "$(grep -c "Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md")" = 0`
+    - [ ] c. nessun file dell'arco fa cadere Nimon's Gap al Day 26, né conta quattro o cinque giorni dal rito alla caduta · `test "$(grep -rhE "Nimon's Gap.*(Day 26|giorni)|Day 26.*Nimon's Gap|cadono 5 giorni" --include=*.md "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
+    - [ ] d. le forze vecchie dell'orda sono sparite dall'assedio · `test "$(grep -rhE "~?(5[.]800|7[.]200|7[.]400)" --include="*P3-BATTAGLIA-FINALE*.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
+    - [ ] e. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-383** Il riallineo del ramo di gruppo non dà un falso rosso sulla data del dossier, e la memoria dice come cercare le voci nate sul ramo
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: riallineo del ramo di gruppo, coordinatore 26/12 · Budget: 8 · Milestone: v1.6.0
+  - Chiusura: (1) `sincronia_giocato.py --dopo-merge` (S7) ignora, nel solo dossier del DM, la riga generata «Generato il AAAA-MM-GG · … · fonte: campaign/state.md», e vede ancora ogni altra riga persa o corretta. (2) Quando esiste `plans/MEMORIA-STORICA-GRUPPO.md`, `MEMORIA.md` dice quante voci ha e con quale comando si cercano; su main l'uscita non cambia.
+  - Misura: sul riallineo vero (ramo di gruppo 12786b09, main fa2b7e9b) `python3 scripts/sincronia_giocato.py --dopo-merge` esce 1 con una riga prima della correzione ed esce 0 dopo.
+  - Limiti: l'esclusione vale per quella sola riga di quel file. Le voci del gruppo restano in un file a parte, con numeri propri.
+  - Criteri:
+    - [x] a. S7 ignora la sola data di generazione del dossier · `python3 -m pytest -q scripts/tests/test_sincronia_giocato.py`
+    - [x] b. la memoria ha la riga delle voci del gruppo quando il file c'è · `python3 -m pytest -q scripts/tests/test_memoria.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-384** La deroga del cancello della catena vale per un nodo, un ramo e una PR
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-381 · Dal: 2026-12-26 · Fonte: questione aperta di R-381 (MS-0643) · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: `--deroga "motivo" --nodo R-nnn` lega la deroga al nodo, al ramo e al commit; la prima PR la consuma e dopo passano i soli push di correzione di quella PR. La regola intera e i limiti sono in ADR-0146, nota del 26/12.
+  - Misura: `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k prima_pr_passa`; su a937821b (R-381) una deroga valeva per tutta la sessione, anche per catene successive, dopo la seconda PR è fermata.
+  - Criteri:
+    - [x] a. la prima PR passa e la seconda è bloccata · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k prima_pr_passa`
+    - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
@@ -2612,6 +2792,91 @@ Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del
   - Criteri:
     - [x] la regola, le soglie e la perdita sono scritte nel nodo prima della prova · `grep -q 'fissata il 24/12 alle 19:59 UTC' plans/PIANO-RIPRESA-ORCHESTRATA.md`
     - [x] l'esito sui read-aloud delle serate 1-2 è scritto qui: non valutabile, nessuno standard · `grep -q 'La prova non si fa e non si ritenta' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+## 9-septies. Ondata J · Drammaturgia e voce
+
+Richiesta di Jfs del 2026-12-28: le skill non impongono più una voce sola a ogni scena. Il dettaglio dei lotti sta in
+[PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md); qui ci sono ordine, dipendenze e prove.
+Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (ARC-08 al 14°).
+
+- [ ] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
+  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo
+  - Chiusura: piano, nodi e registri sono su main, con l'esito della prova e le pagine prima e dopo.
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0; cinque box: al giro 1 il testo nuovo è scelto 1 volta su 5, al giro 2, coi fatti rimessi, 3 su 4; pilastro riconosciuto in 2 su 5 prima e dopo. Moradin e l'orizzonte nuovi, approvati da Jfs, sono in `ARC07-DEF-1`.
+  - Criteri:
+    - [x] a. l'esito è scritto, con i limiti · `test -s plans/esperimenti/riforma-drammaturgia-2026-12-28/ESITO.md`
+    - [ ] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
+  - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo
+  - Chiusura: le righe 1-5, 3-bis, 3-ter, 11-14 e 17-19 di §6 sono nelle skill (17-19: il box non anticipa, da qui arriva?, niente modi di dire inventati; la 18 e la 19 ci sono dal 2026-12-28), con *Voice* su nove profili e *Resa* sui sette che hanno una voce. Se R-391 dà torto alle voci nuove, si annulla. Prima di aggiungere testo si libera spazio: i references obbligatori più il caso di prova devono stare in 32.768 token (`test_i_casi_veri_stanno_in_32k`), e dal 2026-12-28 il margine è di pochi token.
+  - Misura: `grep -c 'Voice\*\*' skills/rumblingstone-narrative-style/references/style-pillars.md`, oggi 0.
+  - Criteri:
+    - [ ] a. nessuna norma viva impone una voce sola · `! grep -rq 'always Salvatore' skills/rumblingstone-narrative-style/references/style-pillars.md`
+    - [ ] b. skill e registro delle norme in ordine · `python3 scripts/validate_skills.py && python3 scripts/validate_norme_editoriali.py`
+
+- [ ] **R-388** L3: `misura_craft` conta tutte le etichette dei pilastri, la stampa le toglie tutte, e `--tavolozza` controlla che le tinte ruotino
+  - Padre: J · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §3 e §8 · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: una lista sola di etichette, letta da `misura_craft.py` e da `dmcore/testo.py`; un test per ogni forma e per ogni riga della tabella di `--tavolozza`; `--anticipazioni` avvisa quando un box nomina ciò che entra in scena dopo.
+  - Misura: oggi la stampa lascia passare le 11 etichette del *Drappo*, e `misura_craft` non conta le forme «Game of Thrones lead» e «lead: …»; le 13 parentesi che non sono etichette devono restare.
+  - Criteri:
+    - [ ] a. la tavolozza si controlla da riga di comando · `python3 scripts/misura_craft.py --tavolozza`
+    - [ ] b. le prove delle etichette sono verdi · `python3 -m pytest -q scripts/tests -k 'etichett and pilastr'`
+    - [ ] c. il controllo sulle anticipazioni si lancia da riga di comando · `python3 scripts/misura_craft.py --anticipazioni "07_il Portale Della Forgia Eterna/ARC07-DEF-1-PIANO-TERRA-TERROS.md"`
+
+- [ ] **R-389** L3-bis: due stampe, la bozza con le etichette e la definitiva che le toglie tutte
+  - Padre: J · Canale: unstable · Resp: `integratore-dm`, poi `impaginatore` e `autore-documenti` · Dip: R-388 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §3-bis · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: `dm.py volume … --stampa --bozza` stampa le etichette con «BOZZA» su ogni pagina; senza opzione esce la definitiva, uguale a quella di prima fuori dal *Drappo*.
+  - Misura: `python3 scripts/validate_corredo.py --stampa` e le quattro prove di §3-bis; un volume di ARC-07 compilato nei due modi e guardato da Jfs.
+  - Criteri:
+    - [ ] a. l'opzione esiste · `python3 scripts/export_booklet_typst.py --help | grep -q -- --bozza`
+    - [ ] b. Jfs ha guardato i due PDF · `non verificabile: scelta di Jfs`
+
+- [ ] **R-390** L2: la tavolozza degli archi è in `state.md` §7.T, e un gruppo nuovo la trova vuota da riempire
+  - Padre: J · Ramo: campagna · Resp: `sincronizzatore-giocato`, poi `autore-documenti` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §5 · Budget: 10 · Milestone: continuo
+  - Chiusura: la tabella di §5 è sul ramo di gruppo col diff confermato da Jfs (ADR-0007); `state-blank.md` e `varieta-fra-archi.md` sono su main.
+  - Misura: `grep -c '§7.T' campaign/templates/state-blank.md`, oggi 0.
+  - Criteri:
+    - [ ] a. il modello ha la sezione · `grep -q '§7.T' campaign/templates/state-blank.md`
+    - [ ] b. Jfs ha confermato le tinte, prima di tutto 02, 03 e 05 · `non verificabile: scelta di Jfs`
+
+- [ ] **R-391** L4: il pilota su ARC-07 dice se le voci nuove si sentono e piacciono
+  - Padre: J · Resp: `autore-prosa-gioco`, `lettore-a-freddo`, voto di Jfs · Dip: R-387, R-389 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §8, L4 · Budget: 20 · Milestone: continuo
+  - Chiusura: Jfs ha votato i due box rimasti (contratto di Artemis, ritorno alla Sala) e 3-5 coppie nuove alla cieca, scritte da zero con le righe *Voice*; l'esito dice se R-387 resta o si annulla.
+  - Misura: non verificabile: la fanno lettori e il voto di Jfs. Soglia: pilastro riconosciuto dalla maggioranza di almeno tre lettori in 3 casi su 5; la prova del 28/12, con un lettore, è a 2 su 5.
+  - Criteri:
+    - [ ] a. voto di Jfs scritto nel nodo · `non verificabile: scelta di Jfs`
+    - [ ] b. nessun fatto cambiato nei box nuovi · `non verificabile: lo elenca un lettore a freddo, o misura_fedelta_nli.py dove c'è torch`
+
+- [ ] **R-392** L4-bis: lo scontro che non si vince diventa un tipo di scena, provato in ARC08-DEF-3
+  - Padre: J · Resp: `autore-master`, `regolista`, `autore-documenti` · Dip: R-387 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6-quater, D5 · Budget: 20 · Milestone: continuo
+  - Chiusura: gli otto punti del formato sono compilati su una scena vera, e la norma entra nella skill nella stessa PR; al massimo uno per arco.
+  - Misura: `python3 scripts/validate_norme_editoriali.py`; dry-run con almeno un esito in cui il gruppo ottiene l'obiettivo e uno in cui lo perde, tutti e due giocabili; EL e `Boost log:` dichiarati.
+  - Criteri:
+    - [ ] a. la norma è registrata · `python3 scripts/validate_norme_editoriali.py`
+    - [ ] b. il dry-run è scritto · `non verificabile: lo fa rumblingstone-playtest, che lascia un file con la data`
+
+- [ ] **R-393** L5: i master nuovi nascono con tinta, scheda di chi scrive e matrice delle scelte
+  - Padre: J · Resp: `autore-master`, `lettore-a-freddo` · Dip: R-391 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §8, L5 · Budget: 40 · Milestone: continuo
+  - Chiusura: il primo master nuovo dopo R-391 passa il ciclo di ADR-0075 con tinta, scheda e matrice; nessuna riscrittura in blocco degli archi giocati. Se R-391 boccia le voci, il nodo si chiude come superato.
+  - Misura: non verificabile: dipende dal voto di R-391 e dal master che il suo piano aprirà per primo.
+  - Criteri:
+    - [ ] a. il master ha superato lettore e playtester a freddo · `non verificabile: due rapporti datati, come vuole ADR-0075`
+
+- [ ] **R-394** Le due regole nuove dell'indagine: «so che cosa sta per fare» e l'osservazione gratuita del primo round
+  - Padre: J · Resp: `autore-documenti` con `regolista` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6-ter, D6 · Budget: 10 · Milestone: continuo
+  - Chiusura: le due regole sono in `registro-e-ricompense.md` §5, distinte fra loro, e la prima scena che le usa è indicata in `PIANO-INDAGINE-E-DEDUZIONE.md`.
+  - Misura: `grep -rl Acume 0*/ 10-stand-alone/ campaign/`, il 28/12 nessun file di gioco.
+  - Criteri:
+    - [ ] a. la quarta scelta è scritta · `grep -q 'so che cosa sta per fare' skills/rumblingstone-indagine/references/registro-e-ricompense.md`
+    - [ ] b. la CD 15 dei due dettagli in più è provata al tavolo · `non verificabile: lo dice una serata giocata`
+
+- [ ] **R-395** Le incoerenze di canone trovate preparando il piano hanno un piano loro
+  - Padre: J · Ramo: campagna · Resp: `custode-canone`, poi `autore-documenti`; le scelte sono di Jfs · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §9 · Budget: 10 · Milestone: continuo
+  - Chiusura: gli otto punti di §9 (Fauci, Regiarix, livelli, stato degli archi, il capo della Scala d'Ossa) sono chiusi o portati a Jfs con una card, senza doppioni di R-040, R-042 e R-151.
+  - Misura: non verificabile: gli esiti sono scelte di Jfs. Punti aperti in §9 il 28/12: otto.
+  - Criteri:
+    - [ ] a. ogni punto di §9 ha un esito o una card · `non verificabile: scelte di Jfs`
 
 ## 9-quinquies. Sei difese del sistema (approvate da Jfs il 2/12, perimetro chiuso)
 

@@ -64,12 +64,15 @@ one `<input-stem>_mapN_<slug>.svg` per map. Pure Python 3, no dependencies.
 from __future__ import annotations
 
 import argparse
+import html
 import functools
 import base64
 import json
+import heapq
 import math
+import operator
 import os
-from itertools import groupby
+from itertools import accumulate, groupby
 import re
 import sys
 from pathlib import Path
@@ -1052,10 +1055,14 @@ LATO_TAGLIA = {"grande": 2, "enorme": 3, "mastodontica": 4, "colossale": 6}
 
 
 def parse_annotations(raw_lines: list[str]) -> dict:
-    ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [],
-           "livelli": [], "sezione": [],
+    ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [], "senza_conto": [], "composizioni": [],
+           "livelli": [], "sezione": [], "punta": [], "impronte": [], "partenze": [],
+           "fosse": [], "tronchi": [], "legati": [], "fuori_scala": False, "fazioni": False, "nomi_interi": False,
+           "scritte": [],
            "salti": [], "archi": [], "continua": [],
-           "torrette": [], "vuoti": [], "ponticelli": [], "porte": [], "nomi": {}, "soffio": None, "tavole": []}
+           "torrette": [], "vuoti": [], "ponticelli": [], "porte": [], "nomi": {}, "soffio": None, "tavole": [], "tende": [], "dirupi": [], "crepe": [], "pedine": 0,
+           # la scelta «@stile simboli» viaggia con la mappa: chi disegna la legge qui, non dalla variabile
+           "simboli": STILE == "simboli" or any(_STILE_RE.match(str(a).strip()) for a in raw_lines)}
     for line in raw_lines:
         s = line.strip()
         if not s.startswith("@"):
@@ -1114,6 +1121,55 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             ends = [coord_to_cell(t) for t in parts[0].split("-")]
             if all(ends) and parts[1].lower() in _VOCI_RUOLO:
                 ann["ruoli"].append({"a": ends[0], "b": ends[-1], "ruolo": parts[1].lower()})
+        elif kind == "punta" and len(parts) >= 2:
+            # «@punta D10 ; K10 ; B1»: la balista in D10 tira verso K10, grande e con la sua sigla
+            da, a = coord_to_cell(parts[0]), coord_to_cell(parts[1])
+            if da and a and da != a:
+                ann["punta"].append({"coord": da, "a": a, "sigla": parts[2] if len(parts) > 2 else ""})
+        elif kind == "impronta" and len(parts) >= 2:
+            # «@impronta K09-M11 ; Il drago cade qui»: dove atterrerà una creatura, non ancora lì
+            ends = [coord_to_cell(t) for t in parts[0].split("-")]
+            if all(ends):
+                ann["impronte"].append({"a": ends[0], "b": ends[-1], "testo": parts[1]})
+        elif kind in ("fossa", "tronco", "legati"):
+            # «@fossa B4-C4 ; Fossa 1», «@tronco D3-H3 ; Pino», «@legati E5-G6» (massi tenuti dalle corde)
+            ends = [coord_to_cell(t) for t in parts[0].split("-")]
+            if all(ends):
+                ann[{"fossa": "fosse", "tronco": "tronchi", "legati": "legati"}[kind]].append(
+                    {"a": ends[0], "b": ends[-1], "testo": parts[1] if len(parts) > 1 else ""})
+        elif kind == "fuori-scala":
+            ann["fuori_scala"] = True
+        elif kind == "fazioni":            # oro i nostri; il nemico nominato resta nero e rosso
+            ann["fazioni"] = True
+        elif kind == "nomi-interi":        # il segnalino dell'eroe porta il nome, non la sigla
+            ann["nomi_interi"] = True
+        elif kind == "scritta" and len(parts) >= 2:
+            # «@scritta H1 ; LE MURA»: un nome grande sopra il disegno
+            c = coord_to_cell(parts[0])
+            if c:
+                ann["scritte"].append({"coord": c, "testo": parts[1]})
+        elif kind == "partenza" and coord_to_cell(parts[0]):
+            # «@partenza L17»: da lì parte chi poi si sposta; il posto resta vuoto, tratteggiato
+            ann["partenze"].append(coord_to_cell(parts[0]))
+        elif kind == "composizione" and len(parts) == 2:
+            # forma breve «@composizione area ; nome»: i segni parlano da soli, tacciono le «×N»
+            ends = [coord_to_cell(t) for t in parts[0].split("-")]
+            if all(ends):
+                ann["composizioni"].append({"a": ends[0], "b": ends[-1], "titolo": parts[1], "voci": []})
+        elif kind == "composizione" and len(parts) >= 4:
+            # «@composizione W21-AD28 ; H21 ; B1 NORD ; 20 veterani ; 4 ingegnere»: chi sta in
+            # quell'area, in un cartiglio con l'angolo nella casella data («10 - di scorta»: senza segno)
+            ends = [coord_to_cell(t) for t in parts[0].split("-")]
+            angolo = coord_to_cell(parts[1])
+            voci = [re.fullmatch(r"(\d+)\s+(\S+)(?:\s+(.+))?", p) for p in parts[3:]]
+            if all(ends) and angolo and all(v and (v[2] == "-" or v[2] in _NOMI_TRUPPA) for v in voci):
+                ann["composizioni"].append({"a": ends[0], "b": ends[-1], "angolo": angolo, "titolo": parts[2],
+                                            "voci": [(int(v[1]), v[2], v[3] or "") for v in voci]})
+        elif kind == "forze" and len(parts) == 2 and parts[1] == "senza conto":
+            # «@forze AF2-AI4 ; senza conto»: i numeri non sono ancora decisi, la targhetta dice solo il nome
+            ends = [coord_to_cell(t) for t in parts[0].split("-")]
+            if all(ends):
+                ann["senza_conto"].append({"a": ends[0], "b": ends[-1]})
         elif kind == "forze" and len(parts) >= 2:
             # «@forze A9-C21 ; 50 worg»: quante creature stanno davvero in quell'area
             ends = [coord_to_cell(t) for t in parts[0].split("-")]
@@ -1154,6 +1210,22 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             if all(ends) and lato in ("N", "S"):
                 ann["continua"].append({"a": ends[0], "b": ends[-1], "lato": lato,
                                         "testo": parts[2] if len(parts) >= 3 else ""})
+        elif kind == "tenda" and parts:
+            # «@tenda U22-V23»: una tenda vista dall'alto; chi sta dentro resta in vista
+            ends = [coord_to_cell(x) for x in parts[0].split("-")]
+            if all(ends):
+                ann["tende"].append({"a": ends[0], "b": ends[-1]})
+        elif kind == "crepe" and parts:
+            # «@crepe CM55-CO64»: il muro lesionato che regge ancora
+            ends = [coord_to_cell(x) for x in parts[0].split("-")]
+            if all(ends):
+                ann["crepe"].append({"a": ends[0], "b": ends[-1]})
+        elif kind == "dirupo" and len(parts) >= 3:
+            # «@dirupo A1-J40 ; E ; 40 m»: vuoto, col ciglio sul lato detto e la caduta scritta
+            ends = [coord_to_cell(x) for x in parts[0].split("-")]
+            lato = _PUNTI.get(parts[1].lower(), parts[1].upper())
+            if all(ends) and lato in ("N", "S", "E", "O", "NS", "EO") and re.fullmatch(r"\d+(?:,\d+)? m", parts[2]):
+                ann["dirupi"].append({"a": ends[0], "b": ends[-1], "lato": lato, "caduta": parts[2]})
         elif kind == "archi" and parts:
             # «@archi C8-C15»: la scala lì sta su arcate, e sotto si passa
             ends = [coord_to_cell(x) for x in parts[0].split("-")]
@@ -1200,6 +1272,9 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             c = coord_to_cell(parts[0])     # la creatura di quel richiamo è in volo, alla quota detta
             if c:
                 ann["volo"][c] = parts[1] if len(parts) >= 2 else ""
+        elif kind == "pedine" and parts and parts[0].isdigit():
+            # «@pedine 5»: nei reparti una pedina vale cinque creature
+            ann["pedine"] = int(parts[0])
         elif kind == "nome" and len(parts) >= 2 and parts[0] and parts[1]:
             # senza U+FE0F, come le celle della griglia
             ann["nomi"][parts[0].replace("\ufe0f", "")] = parts[1]
@@ -1218,6 +1293,7 @@ def parse_annotations(raw_lines: list[str]) -> dict:
                     nome = parts[1] + ")" * max(0, parts[1].count("(") - parts[1].count(")"))
                     ann["zones"].append({"a": a, "b": b, "text": nome, "intero": intero,
                                          "codice": codice or None})
+    _nomi_interi(ann)
     return ann
 
 
@@ -1627,6 +1703,9 @@ def _assegna_sigle(marks: list[dict], riservate: "set | None" = None) -> dict:
     esito: dict = {}
     for i in sorted(range(len(marks)), key=lambda i: i not in dichiarata):
         m = marks[i]
+        if m.get("intero"):          # «@nomi-interi»: il nome per intero, senza ripieghi
+            esito[m["coord"]] = m["sigla"]
+            continue
         sigla = dichiarata.get(i) or _sigla(m["text"])
         if len(sigla) != 2 or sigla in prese:
             sigla = next(s for s in _ripieghi(m["text"]) if s not in prese)
@@ -2033,21 +2112,25 @@ def _lato_fuori(corsa: list, verticale: bool, cella, n_cols: int, n_rows: int) -
 
 
 # che cosa è davvero un 🎯, detto dalla zona o dal richiamo che lo copre: il primo che combacia vince
-_SEGNI_BERSAGLIO = (("balista", re.compile("balist", re.IGNORECASE)),
-                    ("catapulta", re.compile("catapult", re.IGNORECASE)),
-                    ("curva", re.compile(r"\bcurva\b", re.IGNORECASE)))
+_SEGNI_BERSAGLIO = (("🪵", "ariete", re.compile(r"\bariete\b", re.IGNORECASE)),
+                    ("🎯", "balista", re.compile("balist", re.IGNORECASE)),
+                    ("🎯", "catapulta", re.compile("catapult", re.IGNORECASE)),
+                    ("🎯", "curva", re.compile(r"\bcurva\b", re.IGNORECASE)),
+                    ("🛢", "carro", re.compile(r"\bcarr[oi]\b", re.IGNORECASE)))
+_CON_SEGNO = tuple(dict.fromkeys(e for e, _, _ in _SEGNI_BERSAGLIO))    # che un testo può chiamare per nome
 
 
 def _bersagli(rows: dict, row_nums: list, ann: dict) -> dict:
     """{casella: nome} dei 🎯 che i dati chiamano con un nome: gli altri restano obiettivi."""
-    celle = {(c, r) for r, rn in enumerate(row_nums) for c, e in enumerate(rows[rn]) if e == "🎯"}
+    celle = {e_: {(c, r) for r, rn in enumerate(row_nums) for c, e in enumerate(rows[rn]) if e == e_}
+             for e_ in _CON_SEGNO}
     detti = [({(m["coord"][0], m["coord"][1] - row_nums[0])}, m["text"]) for m in ann["marks"]]
     detti += [(_area_zona(z, row_nums[0]), z["text"]) for z in ann["zones"]]
     esito: dict = {}
-    for nome, regola in _SEGNI_BERSAGLIO:
+    for emoji_, nome, regola in _SEGNI_BERSAGLIO:
         for area, testo in detti:
             if regola.search(testo):
-                for cella_ in celle & area:
+                for cella_ in celle[emoji_] & area:
                     esito.setdefault(cella_, nome)
     return esito
 
@@ -2130,11 +2213,11 @@ def _verso_balista(rows: dict, row_nums: list, cella: tuple) -> str:
     return "E" if dc > 0 else "O"
 
 
-def _disegno_balista(cx: float, cy: float, verso: str) -> str:
+def _disegno_balista(cx: float, cy: float, verso: str, gradi: int | None = None) -> str:
     """La balista vista dall'alto, da macchina d'assedio e non da balestra: due
     gruppi di torsione nel telaio di testa, un braccio per gruppo, corda a V,
     fusto lungo con il dardo, argano e piede largo in coda. Disegnata verso sud."""
-    giro = {"S": 0, "O": 90, "N": 180, "E": 270}[verso]
+    giro = {"S": 0, "O": 90, "N": 180, "E": 270}[verso] if gradi is None else gradi
     legno = 'fill="#9a6a34" stroke="#1a140a" stroke-width="1.4"'
     g = [f'<g class="balista" data-verso="{verso}" transform="translate({_n(cx)} {_n(cy)}) rotate({giro})">',
          f'<circle r="18" fill="{PAPER}" opacity="0.7"/>',
@@ -2191,7 +2274,33 @@ def _disegno_curva(cx: float, cy: float) -> str:
             '<path d="M1 1L6 8L11 1Z" fill="#1a140a"/></g>')
 
 
-_DISEGNI_BERSAGLIO = {"catapulta": _disegno_catapulta, "curva": _disegno_curva}
+def _disegno_carro(cx: float, cy: float) -> str:
+    """Un carro visto dall'alto: cassone di assi, quattro ruote di taglio, timone."""
+    g = [f'<g class="carro" transform="translate({_n(cx)} {_n(cy)})">',
+         '<path d="M0 -8V-20M-5 -20H5" stroke="#1a140a" stroke-width="2.4" stroke-linecap="round"/>']
+    for x in (-14, 9):
+        for y in (-7, 6):
+            g.append(f'<rect x="{x}" y="{y}" width="5" height="10" rx="1.5" fill="#1a140a"/>')
+    g.append('<rect x="-9" y="-9" width="18" height="27" rx="1.5" fill="#b98a4c" stroke="#1a140a" stroke-width="1.8"/>'
+             '<path d="M-9 -2H9M-9 5H9M-9 11H9" stroke="#5a3b1a" stroke-width="1"/></g>')
+    return "".join(g)
+
+
+def _disegno_ariete(cx: float, cy: float) -> str:
+    """L'ariete visto dall'alto: il tronco sotto la tettoia a ruote, la testa di ferro a nord."""
+    g = [f'<g class="ariete" transform="translate({_n(cx)} {_n(cy)})">']
+    for x in (-14, 9):
+        for y in (-6, 8):
+            g.append(f'<rect x="{x}" y="{y}" width="5" height="10" rx="1.5" fill="#1a140a"/>')
+    g.append('<rect x="-10" y="-7" width="20" height="26" rx="2" fill="#8a6b42" stroke="#1a140a" stroke-width="1.6"/>'
+             '<path d="M0 -7V19M-10 -7L0 2 10 -7M-10 6L0 15 10 6" fill="none" stroke="#3b2a14" stroke-width="1.2"/>'
+             '<rect x="-4" y="-18" width="8" height="12" fill="#b98a4c" stroke="#1a140a" stroke-width="1.6"/>'
+             '<path d="M-6 -15L0 -23 6 -15Z" fill="#4a5058" stroke="#1a140a" stroke-width="1.6"/></g>')
+    return "".join(g)
+
+
+_DISEGNI_BERSAGLIO = {"catapulta": _disegno_catapulta, "curva": _disegno_curva, "carro": _disegno_carro,
+                      "ariete": _disegno_ariete}
 
 
 # lato in metri (testo di regole SRD: balista 5 ft, catapulta leggera 10 ft, pesante 15 ft) e
@@ -2218,6 +2327,126 @@ def _disegno_bersaglio(nome: str, rows: dict, row_nums: list, cella_: tuple, cx:
 
 _VOCE_CATAPULTA = ("catapulta", "Catapulta: macchina d'assedio a un braccio col masso, vista dall'alto")
 _VOCE_CURVA = ("curva", "Curva della pista")
+_VOCE_CARRO = ("carro", "Carro, visto dall'alto")
+_VOCE_ARIETE = ("ariete", "Ariete: tronco con la testa di ferro su ruote, visto dall'alto")
+_VOCE_CREPE = ("crepe", "Crepe: il muro è lesionato e regge ancora")
+_VOCE_TENDA = ("tenda", "Tenda vista dall'alto: telo sui pali, con chi sta dentro in vista")
+_VOCE_DIRUPO = ("dirupo", "Dirupo: vuoto oltre il ciglio dentellato, si cade per i metri scritti")
+
+
+def _voce_ponte_pietra(lx: float, y: float) -> str:
+    return (f'<rect x="{_n(lx + 3)}" y="{_n(y - 11)}" width="13" height="13" fill="#c3bcab" stroke="#1a140a"/>'
+            f'<path d="M{_n(lx + 3)} {_n(y - 6)}h13M{_n(lx + 9)} {_n(y - 11)}v5M{_n(lx + 11)} {_n(y - 6)}v8" '
+            f'stroke="#6f685a"/>')
+
+
+def _voce_pedine(lx: float, y: float) -> str:
+    return "".join(f'<circle cx="{_n(lx + x)}" cy="{_n(y - 4)}" r="5" fill="#c8c0ae" stroke="#1a140a"/>'
+                   for x in (6, 14))
+
+
+def _voce_carro(lx: float, y: float) -> str:
+    return (f'<g class="voce-carro" transform="translate({_n(lx + 10)} {_n(y - 4)}) scale(0.55)">'
+            f'{_disegno_carro(0, 0)}</g>')
+
+
+def _voce_ariete(lx: float, y: float) -> str:
+    return (f'<g class="voce-ariete" transform="translate({_n(lx + 10)} {_n(y - 3)}) scale(0.45)">'
+            f'{_disegno_ariete(0, 0)}</g>')
+
+
+def _disegno_crepa(x: float, y: float) -> str:
+    """Una crepa a zigzag dentro la casella d'angolo (x, y)."""
+    a, c = CELL / 8, CELL
+    d = (f'M{_n(x + c * .2)} {_n(y)}l{_n(a * 2)} {_n(a * 2)} {_n(-a)} {_n(a * 2)} {_n(a * 3)} {_n(a * 2)} {_n(-a)} {_n(a * 2)}'
+         f'M{_n(x + c * .2 + a)} {_n(y + a * 4)}l{_n(-a * 2)} {_n(a * 2)}')
+    return (f'<path d="{d}" fill="none" stroke="#f4ecd8" stroke-width="3.4" opacity="0.75"/>'
+            f'<path d="{d}" fill="none" stroke="#1a140a" stroke-width="1.6"/>')
+
+
+def _voce_crepe(lx: float, y: float) -> str:
+    return f'<g class="voce-crepe" transform="translate({_n(lx)} {_n(y - 14)}) scale(0.65)">{_disegno_crepa(0, 0)}</g>'
+
+
+def _voce_tenda(lx: float, y: float) -> str:
+    return f'<g transform="translate({_n(lx)} {_n(y - 12)}) scale(0.34)">{_disegno_tenda(0, 0, 60, 46, "voce-tenda")}</g>'
+
+
+def _voce_dirupo(lx: float, y: float) -> str:
+    return (f'<rect x="{_n(lx)}" y="{_n(y - 12)}" width="20" height="16" fill="#3a3634"/>'
+            f'<path d="M{_n(lx + 20)} {_n(y - 12)}v16" stroke="#1a140a" stroke-width="3"/>'
+            f'<path d="M{_n(lx + 20)} {_n(y - 9)}l-7 3M{_n(lx + 20)} {_n(y - 3)}l-7 3" stroke="#d8ceb2" stroke-width="1.4"/>')
+
+
+def _disegno_tenda(x: float, y: float, w: float, h: float, classe: str = "tenda") -> str:
+    """Il telo a padiglione: colmo in mezzo, quattro falde, l'ingresso su un lato corto."""
+    m = min(w, h) / 2
+    a, b = ((x + m, y + h / 2), (x + w - m, y + h / 2)) if w >= h else ((x + w / 2, y + m), (x + w / 2, y + h - m))
+    falde = (f'M{_n(x)} {_n(y)}L{_n(a[0])} {_n(a[1])}L{_n(x + (0 if w >= h else w))} {_n(y + (h if w >= h else 0))}'
+             f'M{_n(x + w)} {_n(y + h)}L{_n(b[0])} {_n(b[1])}L{_n(x + (w if w >= h else 0))} {_n(y + (0 if w >= h else h))}'
+             f'M{_n(a[0])} {_n(a[1])}L{_n(b[0])} {_n(b[1])}')
+    return (f'<g class="{classe}"><rect x="{_n(x + 1)}" y="{_n(y + 1)}" width="{_n(w - 2)}" height="{_n(h - 2)}" rx="3" '
+            f'fill="#d6bd86" fill-opacity="0.7" stroke="#3b2a14" stroke-width="3"/>'
+            f'<path d="{falde}" fill="none" stroke="#3b2a14" stroke-width="1.8"/>'
+            f'<path d="M{_n(x + w / 2 - 6)} {_n(y + h - 1)}l6 -10 6 10Z" fill="#3b2a14"/></g>')
+
+
+def _disegno_dirupo(d: dict, x: float, y: float, w: float, h: float) -> str:
+    """Il vuoto: buio che schiarisce verso il ciglio, il ciglio coi dentelli che
+    guardano giù, e la caduta scritta per lungo. «NS» e «EO»: due sponde."""
+    lati = list(d["lato"])
+    g = [f'<g class="dirupo"><rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" fill="#3a3634"/>']
+    for lato in lati:
+        largo = (w if lato in "EO" else h) / len(lati)
+        for i, tinta in enumerate(("#5a534c", "#7a7064")):        # le cenge sotto il ciglio
+            fascia = min(largo * (0.3 - 0.17 * i), largo)
+            rx = x + w - fascia if lato == "E" else x
+            ry = y + h - fascia if lato == "S" else y
+            rw, rh = (fascia, h) if lato in "EO" else (w, fascia)
+            g.append(f'<rect x="{_n(rx)}" y="{_n(ry)}" width="{_n(rw)}" height="{_n(rh)}" fill="{tinta}"/>')
+        if lato in "EO":
+            xx, giu = (x + w, -1) if lato == "E" else (x, 1)
+            orlo = f'M{_n(xx)} {_n(y)}v{_n(h)}'
+            denti = "".join(f'M{_n(xx)} {_n(y + i)}l{_n(20 * giu)} 7' for i in range(6, int(h) - 6, 16))
+        else:
+            yy, giu = (y + h, -1) if lato == "S" else (y, 1)
+            orlo = f'M{_n(x)} {_n(yy)}h{_n(w)}'
+            denti = "".join(f'M{_n(x + i)} {_n(yy)}l7 {_n(20 * giu)}' for i in range(6, int(w) - 6, 16))
+        g.append(f'<path class="ciglio" d="{orlo}" fill="none" stroke="#1a140a" stroke-width="7"/>'
+                 f'<path d="{denti}" fill="none" stroke="#e8dcbc" stroke-width="2.4"/>')
+    corpo = min(30, min(w, h) / 5)
+    cx, cy = x + w / 2, y + h / 2
+    giro = f' transform="rotate(-90 {_n(cx)} {_n(cy)})"' if h > w else ""
+    g.append(f'<text x="{_n(cx)}" y="{_n(cy + corpo / 3)}"{giro} font-size="{_n(corpo)}" font-weight="bold" '
+             f'text-anchor="middle" letter-spacing="3" fill="#f4ecd8" stroke="#1a140a" stroke-width="3" '
+             f'paint-order="stroke">DIRUPO −{d["caduta"]}</text></g>')
+    return "".join(g)
+
+
+def _crepe(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
+    """Le lesioni vanno sopra muri e camminamenti, a differenza di tende e dirupi."""
+    if not ann["simboli"]:
+        return []
+    esito = []
+    for z in ann["crepe"]:
+        celle = sorted(_area_zona(z, row_nums[0]), key=lambda q: (q[1], q[0]))
+        passo = [q for q in celle if (q[0] + 2 * q[1]) % 3 == 0] or celle[:1]     # non ogni casella
+        esito.append('<g class="crepe">' + "".join(_disegno_crepa(ox + c * CELL, oy + r * CELL) for c, r in passo) + "</g>")
+    return esito
+
+
+def _tende_e_dirupi(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
+    """Stanno sul terreno e sotto le pedine. Solo coi segni di R-346."""
+    if not ann["simboli"]:
+        return []
+    esito = []
+    for chiave, disegno in (("dirupi", _disegno_dirupo), ("tende", None)):
+        for z in ann[chiave]:
+            c0, c1 = sorted((z["a"][0], z["b"][0]))
+            r0, r1 = sorted((z["a"][1] - row_nums[0], z["b"][1] - row_nums[0]))
+            box = (ox + c0 * CELL, oy + r0 * CELL, (c1 - c0 + 1) * CELL, (r1 - r0 + 1) * CELL)
+            esito.append(disegno(z, *box) if disegno else _disegno_tenda(*box))
+    return esito
 
 
 def _voce_catapulta(lx: float, y: float) -> str:
@@ -2823,7 +3052,7 @@ def _strisciate(rows: dict, ann: dict, ox: float, oy: float) -> list[str]:
     return esito
 
 
-def _tratti_di_rotta(ann: dict, ox: float, oy: float, row_min: int) -> list[str]:
+def _tratti_di_rotta(ann: dict, ox: float, oy: float, row_min: int, corpo: float = 13) -> list[str]:
     """«@tratto»: un pezzo di rotta con la sua targa (numero e quota) e la punta."""
     def px(p):
         return ox + (p[0] - 0.5) * CELL, oy + (p[1] - row_min + 0.5) * CELL
@@ -2843,10 +3072,11 @@ def _tratti_di_rotta(ann: dict, ox: float, oy: float, row_min: int) -> list[str]
                      f'<path d="{d}" fill="none" stroke="{t["colore"]}" stroke-width="3.6" '
                      f'stroke-linejoin="round"/>{punta}')
         x, y = px(t["targa"])
-        largo = _largo(t["etichetta"], 13) + 14
-        targhe.append(f'<g class="tratto">{punta}<rect x="{_n(x - largo / 2)}" y="{_n(y - 10)}" width="{_n(largo)}" '
-                      f'height="20" rx="4" fill="{PAPER}" stroke="{t["colore"]}" stroke-width="2.4"/>'
-                      f'<text x="{_n(x)}" y="{_n(y + 4.6)}" font-size="13" font-weight="bold" '
+        largo = _largo(t["etichetta"], corpo) + corpo + 1
+        alto = corpo * 20 / 13
+        targhe.append(f'<g class="tratto">{punta}<rect x="{_n(x - largo / 2)}" y="{_n(y - alto / 2)}" width="{_n(largo)}" '
+                      f'height="{_n(alto)}" rx="4" fill="{PAPER}" stroke="{t["colore"]}" stroke-width="2.4"/>'
+                      f'<text x="{_n(x)}" y="{_n(y + corpo * 0.354)}" font-size="{_n(corpo)}" font-weight="bold" '
                       f'text-anchor="middle" fill="#1a140a">{_esc(t["etichetta"])}</text></g>')
     return ['<g class="rotta">' + "".join(linee) + "</g>", *targhe] if linee else []
 
@@ -2933,7 +3163,7 @@ _ROMBO_IN_CASELLA = 0.87 / 1.18
 
 
 def _disegno_pedina(emoji: str, cx: float, cy: float, nominato: bool, sigla: str = "",
-                    ruolo: str = "", raggio: float = 0) -> str:
+                    ruolo: str = "", raggio: float = 0, scuro: bool = False) -> str:
     """Il segnalino di una casella: la forma dice l'appartenenza; il nominato è
     dorato, con l'anello e, se si legge, la sigla (in stampa c'è il richiamo)."""
     mezzo = raggio or CELL / 2       # metà dell'ingombro: il segno lo riempie fino ai bordi
@@ -2946,11 +3176,28 @@ def _disegno_pedina(emoji: str, cx: float, cy: float, nominato: bool, sigla: str
         tinta = "#a3161c" if emoji in _NEMICI_EMOJI or emoji == "⚫" else SYMBOLS[emoji]["fill"]
         g.insert(0, f'<rect class="impronta" x="{_n(cx - mezzo)}" y="{_n(cy - mezzo)}" width="{_n(2 * mezzo)}" '
                     f'height="{_n(2 * mezzo)}" fill="none" stroke="{tinta}" stroke-width="0.8"/>')
-    if nominato:
+    if nominato and scuro and emoji in ("🔴", "⚫"):
+        g.append(_forma_unita("⚫", cx, cy, rr, fill="#1a0c0c").replace('stroke="#241c10" stroke-width="1.6"',
+                                                                       'stroke="#c8282e" stroke-width="3.2"'))
+        g.append(f'<text x="{_n(cx)}" y="{_n(cy + CELL * 0.15)}" font-size="{_n(CELL * 0.4)}" '
+                 f'font-weight="bold" text-anchor="middle" fill="#fdf6e0">{_esc(sigla)}</text>')
+    elif nominato:
         g.append(f'<circle class="pedina-nominata" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(rr + 3.2)}" fill="none" '
                  f'stroke="#f2d16b" stroke-width="2.4"/>')
         g.append(_forma_unita(emoji, cx, cy, rr, fill="#f2d16b"))
-        if sigla:
+        if " o " in sigla:       # «BORIN o YRSA»: due righe, per restare stretta
+            primo, secondo = sigla.split(" o ", 1)
+            largo = max(_largo(primo, 10), _largo("o " + secondo, 10)) + 8
+            g.append(f'<rect class="targa-nome" x="{_n(cx - largo / 2)}" y="{_n(cy - 12)}" width="{_n(largo)}" height="25" '
+                     f'rx="4" fill="#f2d16b" stroke="#1a140a" stroke-width="1.4"/>'
+                     + "".join(f'<text x="{_n(cx)}" y="{_n(cy + dy)}" font-size="10" font-weight="bold" '
+                               f'text-anchor="middle" fill="#1a140a">{_esc(t)}</text>' for t, dy in ((primo, -2), ("o " + secondo, 9))))
+        elif len(sigla) > 3:       # il nome intero: in una targhetta d'oro, più larga della casella
+            largo = _largo(sigla, 11) + 8
+            g.append(f'<rect class="targa-nome" x="{_n(cx - largo / 2)}" y="{_n(cy - 8)}" width="{_n(largo)}" height="16" '
+                     f'rx="4" fill="#f2d16b" stroke="#1a140a" stroke-width="1.4"/><text x="{_n(cx)}" y="{_n(cy + 4)}" '
+                     f'font-size="11" font-weight="bold" text-anchor="middle" fill="#1a140a">{_esc(sigla)}</text>')
+        elif sigla:
             g.append(f'<text x="{_n(cx)}" y="{_n(cy + CELL * 0.17)}" font-size="{_n(CELL * 0.46)}" '
                      f'font-weight="bold" text-anchor="middle" fill="#1a140a">{_esc(sigla)}</text>')
     elif ruolo:
@@ -3004,8 +3251,15 @@ def _voci_simboli(rows: dict, row_nums: list, ann: dict, stampa: bool) -> tuple[
     if cammini:
         voci = list(_VOCI_CAMMINO[:2 if any(k["passo"] for k in cammini) else 1])
     if ponti := _ponti(rows, row_nums, ann):
-        voci.append(("ponte", "Ponte levatoio: impalcato di tavole, assi di bordo e catene")
-                    if all(p["intero"] for p in ponti) else _VOCE_PONTE)
+        if di_pietra := [p for p in ponti if p["pietra"]]:
+            voci.append(("ponte-pietra", "Ponte di pietra: lastre, senza parapetti"))
+            lastre = {c for p in di_pietra for c in p["celle"]}
+            if all((c, r) in lastre for r, rn in enumerate(row_nums)
+                   for c, e in enumerate(rows[rn]) if e == "🌉"):
+                sostituiti.add("🌉")
+        if legno := [p for p in ponti if not p["pietra"]]:
+            voci.append(("ponte", "Ponte levatoio: impalcato di tavole, assi di bordo e catene")
+                        if all(p["intero"] for p in legno) else _VOCE_PONTE)
     # le quote di torri e rampe in stampa stanno nel testo delle zone
     targhette = not stampa and bool(
         any(q for _, q in _torri(rows, row_nums, ann)) or any(k["quota"] for k in cammini)
@@ -3014,7 +3268,7 @@ def _voci_simboli(rows: dict, row_nums: list, ann: dict, stampa: bool) -> tuple[
         voci.extend(_voci_quote_fasce(ann, targhette or bool(ann.get("livelli"))))
     elif targhette:
         voci.append(_VOCE_QUOTE)
-    if _ghiaioni(rows, row_nums, cammini):
+    if _ghiaioni(rows, row_nums, cammini, ann):
         voci.append(_VOCE_GHIAIONE)
     if _porte_di_ferro(row_nums, ann) or ann["porte"]:
         voci.append(_VOCE_FERRO)
@@ -3043,22 +3297,65 @@ def _voci_simboli(rows: dict, row_nums: list, ann: dict, stampa: bool) -> tuple[
         voci.append(_VOCE_VOLO)
     if any(tipo == "rinforzata" for z in ann["torrette"] for tipo, _ in z["porte"]):
         voci.append(_VOCE_RINFORZATA)
+    # un cartiglio di soli numeri: qui si legge quale segno conta chi
+    for d in ann.get("composizioni", []):
+        if d["titolo"] in ann.get("cartigli_stretti", ()):
+            voci += [(f"cart:{q}", f"Cartiglio {d['titolo']}: {n} {v or _NOMI_TRUPPA.get(q, ('nano', 'nani'))[n != 1]}")
+                     for n, q, v in d["voci"]]
     if _cantatrici(rows, ann):
         voci.append(_VOCE_CANTATRICE)
     if bersagli := _bersagli(rows, row_nums, ann):
         nomi = set(bersagli.values())
-        voci += [v for v in (_VOCE_BALISTA, _VOCE_CATAPULTA, _VOCE_CURVA) if v[0] in nomi]
-        if len(bersagli) == sum(riga.count("🎯") for riga in rows.values()):
-            sostituiti.add("🎯")
+        voci += [v for v in (_VOCE_BALISTA, _VOCE_CATAPULTA, _VOCE_CURVA, _VOCE_CARRO, _VOCE_ARIETE) if v[0] in nomi]
+        for emoji_ in _CON_SEGNO:
+            detti = [c for c in bersagli if rows[row_nums[c[1]]][c[0]] == emoji_]
+            if detti and len(detti) == sum(riga.count(emoji_) for riga in rows.values()):
+                sostituiti.add(emoji_)
+    if ann["pedine"]:
+        voci.append(("pedine", f"1 pedina = {ann['pedine']} creature nei reparti; "
+                               "le creature Grandi o più e i capi: una pedina ciascuno"))
+    if ann["crepe"]:
+        voci.append(_VOCE_CREPE)
+    if ann["tende"]:
+        voci.append(_VOCE_TENDA)
+    if ann["dirupi"]:
+        voci.append(_VOCE_DIRUPO)
+        sotto = {(c, r) for d in ann["dirupi"] for c, r in _area_zona(d, row_nums[0])}
+        for emoji_ in ("⛰", "🟥"):      # il fondo coperto per intero dal vuoto non va in legenda
+            sue = {(c, r) for r, rn in enumerate(row_nums) for c, e in enumerate(rows[rn]) if e == emoji_}
+            if sue <= sotto:
+                sostituiti.add(emoji_)
     return voci, sostituiti
 
 
+def _voce_congegno(chiave: str, lx: float, y: float) -> str:
+    if chiave == "capo-nemico":
+        return (f'<polygon points="{_n(lx + 9)},{_n(y - 14)} {_n(lx + 19)},{_n(y - 4)} {_n(lx + 9)},{_n(y + 6)} {_n(lx - 1)},{_n(y - 4)}" '
+                f'fill="#1a0c0c" stroke="#c8282e" stroke-width="2.4"/>')
+    if chiave == "nostri":
+        return f'<circle cx="{_n(lx + 9)}" cy="{_n(y - 4)}" r="8" fill="#f2d16b" stroke="#1a140a" stroke-width="1.4"/>'
+    if chiave == "fossa":
+        return (f'<rect x="{_n(lx)}" y="{_n(y - 12)}" width="19" height="15" rx="2" fill="#5a3e28" stroke="#1a140a"/>'
+                f'<path d="M{_n(lx + 3)} {_n(y)}l3 -9l3 9zM{_n(lx + 10)} {_n(y)}l3 -9l3 9z" fill="#e1cda0"/>')
+    if chiave == "tronco":
+        return (f'<rect x="{_n(lx)}" y="{_n(y - 9)}" width="20" height="9" rx="4" fill="#8a5a32" stroke="#1a140a"/>'
+                f'<ellipse cx="{_n(lx + 16)}" cy="{_n(y - 4.5)}" rx="2" ry="3" fill="none" stroke="#3b2614"/>')
+    return (f'<polygon points="{_n(lx + 1)},{_n(y - 2)} {_n(lx + 6)},{_n(y - 12)} {_n(lx + 16)},{_n(y - 11)} {_n(lx + 19)},{_n(y - 1)} '
+            f'{_n(lx + 10)},{_n(y + 2)}" fill="#8c867a" stroke="#1a140a"/><path d="M{_n(lx)} {_n(y - 6)}h20" stroke="#6b3f14" stroke-width="2.4"/>')
+
+
 def _voce_simbolo(chiave: str, lx: float, y: float) -> str:
+    if chiave in ("fossa", "tronco", "legati", "nostri", "capo-nemico"):
+        return _voce_congegno(chiave, lx, y)
     disegna = {"ponte": _voce_ponte, "quote": _voce_quote, "ghiaione": _voce_ghiaione, "volo": _voce_volo,
                "balista": _voce_balista, "catapulta": _voce_catapulta,
-               "curva": _voce_curva, "generale": _voce_generale, "acido": _voce_acido, "rinforzata": _voce_rinforzata, "cantatrice": _voce_cantatrice, "ferro": _voce_ferro}.get(chiave)
+               "curva": _voce_curva, "carro": _voce_carro, "ariete": _voce_ariete, "crepe": _voce_crepe, "tenda": _voce_tenda, "dirupo": _voce_dirupo, "pedine": _voce_pedine, "ponte-pietra": _voce_ponte_pietra, "generale": _voce_generale, "acido": _voce_acido, "rinforzata": _voce_rinforzata, "cantatrice": _voce_cantatrice, "ferro": _voce_ferro}.get(chiave)
     if chiave in _VOCI_RUOLO:
         return _voce_ruolo(chiave, lx, y)
+    if chiave.startswith("cart:"):
+        ruolo = chiave.removeprefix("cart:")
+        return (_forma_unita("🔵", lx + 9.5, y - 4.5, 7, fill=SYMBOLS["🔵"]["fill"]) if ruolo == "-"
+                else _disegno_ruolo("🔵", lx + 9.5, y - 4.5, 8, ruolo))
     if chiave.startswith("terreno:"):
         return _voce_terreno(chiave.removeprefix("terreno:"), lx, y)
     return disegna(lx, y) if disegna else _voce_cammino(chiave, lx, y)
@@ -3628,6 +3925,88 @@ def _salti(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
     return esito
 
 
+def _trappola(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
+    """I pezzi di un congegno sul terreno: impronte d'arrivo, partenze vuote e baliste puntate."""
+    esito = []
+    centro = lambda c: (ox + (c[0] + 0.5) * CELL, oy + (c[1] - row_nums[0] + 0.5) * CELL)
+    def riquadro(z):
+        (x0, y0), (x1, y1) = centro(z["a"]), centro(z["b"])
+        return x0 - CELL / 2, y0 - CELL / 2, x1 - x0 + CELL, y1 - y0 + CELL
+
+    def nome(t, x, y):
+        return (f'<text x="{_n(x)}" y="{_n(y)}" font-size="11" font-weight="bold" text-anchor="middle" fill="#1a140a" '
+                f'stroke="{PAPER}" stroke-width="3.5" paint-order="stroke">{_esc(t)}</text>') if t else ""
+
+    for z in ann["fosse"]:
+        x, y, w, h = riquadro(z)
+        passo = (w - 8) / max(1, round((w - 8) / 11))
+        pali = "".join(f'M{_n(x + 4 + i * passo + 1)} {_n(y + h - 7)}l{_n(passo / 2 - 1)} {_n(-h + 15)}l{_n(passo / 2 - 1)} {_n(h - 15)}z'
+                       for i in range(round((w - 8) / passo)))
+        esito.append(f'<g class="fossa"><rect x="{_n(x + 2)}" y="{_n(y + 3)}" width="{_n(w - 4)}" height="{_n(h - 6)}" rx="3" '
+                     f'fill="#5a3e28" stroke="#1a140a" stroke-width="2"/><path d="{pali}" fill="#e1cda0" stroke="#1a140a" '
+                     f'stroke-width="0.8"/>{nome(z["testo"], x + w / 2, y + 2)}</g>')
+    for z in ann["tronchi"]:
+        x, y, w, h = riquadro(z)
+        anelli = "".join(f'<ellipse cx="{_n(x + w - 9)}" cy="{_n(y + h / 2)}" rx="{a}" ry="{b}" fill="none" stroke="#3b2614" '
+                         f'stroke-width="1.2"/>' for a, b in ((6, 9), (3, 5)))
+        vene = "".join(f'M{_n(x + 12 + i * CELL)} {_n(y + h / 2 + (-4 if i % 2 else 4))}h{_n(CELL * 0.55)}'
+                       for i in range(int((w - 30) // CELL)))
+        esito.append(f'<g class="tronco"><rect x="{_n(x + 2)}" y="{_n(y + 5)}" width="{_n(w - 4)}" height="{_n(h - 10)}" rx="9" '
+                     f'fill="#8a5a32" stroke="#1a140a" stroke-width="2"/><path d="{vene}" stroke="#3b2614" stroke-width="1.4"/>'
+                     f'{anelli}{nome(z["testo"], x + w / 2, y + h / 2 + 4)}</g>')
+    for z in ann["legati"]:
+        x, y, w, h = riquadro(z)
+        corde = "".join(f"M{_n(x + 3)} {_n(y + h * q)}Q{_n(x + w / 2)} {_n(y + h * q + 9)} {_n(x + w - 3)} {_n(y + h * q)}"
+                        for q in (0.25, 0.68))
+        paletti = "".join(f'<circle cx="{_n(a)}" cy="{_n(y + h * q)}" r="3.5" fill="#5a3e28" stroke="#1a140a"/>'
+                          for a in (x + 3, x + w - 3) for q in (0.25, 0.68))
+        massi = []
+        for i in range(round(w / CELL)):
+            for j in range(round(h / CELL)):
+                cx, cy = x + (i + 0.5) * CELL, y + (j + 0.5) * CELL
+                raggi = (13, 11, 14, 12, 13, 10, 13)
+                punti = " ".join(f"{_n(cx + raggi[(k + i + j) % 7] * math.cos(k * 0.9 + i))},"
+                                 f"{_n(cy + raggi[(k + i + j) % 7] * math.sin(k * 0.9 + i))}" for k in range(7))
+                massi.append(f'<polygon points="{punti}" fill="#8c867a" stroke="#1a140a" stroke-width="1.8"/>'
+                             f'<path d="M{_n(cx - 6)} {_n(cy - 5)}l7 -2" stroke="#d8d2c4" stroke-width="2"/>')
+        esito.append(f'<g class="legati"><rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" rx="6" fill="#cfc3a2"/>'
+                     f'{"".join(massi)}<path d="{corde}" fill="none" stroke="{PAPER}" stroke-width="5"/>'
+                     f'<path d="{corde}" fill="none" stroke="#6b3f14" stroke-width="2.6" stroke-dasharray="7 2"/>'
+                     f'{paletti}{nome(z["testo"], x + w / 2, y + 12)}</g>')
+    for z in ann["scritte"]:
+        x, y = centro(z["coord"])
+        largo = _largo(z["testo"], 16) + 16
+        esito.append(f'<g class="scritta"><rect x="{_n(x - largo / 2)}" y="{_n(y - 12)}" width="{_n(largo)}" height="24" rx="4" '
+                     f'fill="#1a140a"/><text x="{_n(x)}" y="{_n(y + 6)}" font-size="16" font-weight="bold" '
+                     f'text-anchor="middle" fill="#f4ead2">{_esc(z["testo"])}</text></g>')
+    for z in ann["impronte"]:
+        (x0, y0), (x1, y1) = centro(z["a"]), centro(z["b"])
+        x, y, w, h = x0 - CELL / 2, y0 - CELL / 2, x1 - x0 + CELL, y1 - y0 + CELL
+        righe = z["testo"].split(" cade ")
+        righe = [righe[0], "cade " + righe[1]] if len(righe) == 2 else [z["testo"]]
+        scritte = "".join(f'<text x="{_n(x + w / 2)}" y="{_n(y + 15 + i * 12)}" '
+                          f'font-size="11" font-weight="bold" text-anchor="middle" fill="#5a0f14" stroke="{PAPER}" '
+                          f'stroke-width="3" paint-order="stroke">{_esc(t)}</text>' for i, t in enumerate(righe))
+        esito.append(f'<g class="impronta-arrivo"><rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" '
+                     f'rx="8" fill="#a3161c" fill-opacity="0.14" stroke="#7a1d22" stroke-width="2.4" '
+                     f'stroke-dasharray="8 5"/>{scritte}</g>')
+    for c in ann["partenze"]:
+        cx, cy = centro(c)
+        esito.append(f'<circle class="partenza" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(CELL * 0.43)}" fill="none" '
+                     f'stroke="#b8860b" stroke-width="2.4" stroke-dasharray="5 3"/>')
+    for p in ann["punta"]:
+        (x, y), (ax, ay) = centro(p["coord"]), centro(p["a"])
+        gradi = round(math.degrees(math.atan2(x - ax, ay - y)))      # il disegno nasce rivolto a sud
+        esito.append(f'<g transform="translate({_n(x)} {_n(y)}) scale(1.25) translate({_n(-x)} {_n(-y)})">'
+                     f'{_disegno_balista(x, y, "S", gradi)}</g>')
+        if p["sigla"]:
+            tx, ty = x, y - CELL * 0.95
+            esito.append(f'<rect x="{_n(tx - 12)}" y="{_n(ty - 9)}" width="24" height="17" rx="3" fill="#1a140a"/>'
+                         f'<text x="{_n(tx)}" y="{_n(ty + 4)}" font-size="12" font-weight="bold" '
+                         f'text-anchor="middle" fill="#f4ead2">{_esc(p["sigla"])}</text>')
+    return esito
+
+
 def _archi(ann: dict, row_nums: list, ox: float, oy: float) -> list[str]:
     """Le arcate sotto una scala, come si segnano in pianta le cose nascoste: a
     tratteggio, con la volta che sporge dal fianco della rampa."""
@@ -3859,11 +4238,14 @@ def _voce_ghiaione(lx: float, y: float) -> str:
             f'<rect x="{_n(lx + 3)}" y="{_n(y - 11)}" width="13" height="13" fill="url(#t_pendio)"/>')
 
 
-def _ghiaioni(rows: dict, row_nums: list, cammini: list) -> list[set]:
+def _ghiaioni(rows: dict, row_nums: list, cammini: list, ann: dict) -> list[set]:
     """Le masse di pendio di una mappa con una cinta; senza cinta un pendio è solo un pendio."""
     if not cammini:
         return []
     celle = {(c, r) for r, rn in enumerate(row_nums) for c, e in enumerate(rows[rn]) if e == "🪨"}
+    for z in ann["zones"]:      # le macerie di un crollo si salgono: non sono un pendio
+        if re.search(r"breccia|macerie|crollat", z["text"], re.IGNORECASE):
+            celle -= _area_zona(z, row_nums[0])
     return [k for k in _componenti(celle) if len(k) >= _MASSA_MIN]
 
 
@@ -4331,6 +4713,15 @@ def _box_corpi_portone(svg: str) -> list:
     return esito
 
 
+def _portone_della_zona(ancora: Box, portoni: list):
+    """Il portone (corpo, soglia) che tocca la zona, entro un quadretto. `None` se
+    la zona non ne ha uno (un cancello sfondato): il nome resta sul posto."""
+    vicini = [p for p in portoni
+              if p[0].x0 - CELL <= ancora.x1 and ancora.x0 <= p[0].x1 + CELL
+              and p[0].y0 - CELL <= ancora.y1 and ancora.y0 <= p[0].y1 + CELL]
+    return min(vicini, default=None, key=lambda p: abs(p[0].x0 - ancora.x0) + abs(p[0].y0 - ancora.y0))
+
+
 def _vano(soglia: Box, ante: list) -> Box:
     """La striscia del passaggio fra le ante e la soglia."""
     cx, cy = (soglia.x0 + soglia.x1) / 2, (soglia.y0 + soglia.y1) / 2
@@ -4374,7 +4765,7 @@ def _voce_cammino(chiave: str, lx: float, y: float) -> str:
 
 # --- R-346: il ponte levatoio crollato -----------------------------------------
 
-_PONTE_RE = re.compile(r"\bponte levatoio\b", re.IGNORECASE)
+_PONTE_RE = re.compile(r"\bponte (levatoio|di pietra)\b", re.IGNORECASE)
 _ASSE_BORDO = 11     # px: la larghezza di ciascuno dei due assi di bordo
 
 
@@ -4383,14 +4774,36 @@ def _ponti(rows: dict, row_nums: list, ann: dict) -> list[dict]:
     larghezza del ponte e la sua lunghezza."""
     esito = []
     for z in ann["zones"]:
-        if not _PONTE_RE.search(z["text"]):
+        nome = _PONTE_RE.search(z["text"])
+        pietra = bool(nome) and nome[1].lower() == "di pietra"
+        if not nome or (pietra and not ann["simboli"]):
             continue
         area = {(c, r) for c, r in _area_zona(z, row_nums[0])
                 if 0 <= r < len(row_nums) and 0 <= c < len(rows[row_nums[r]])}
         fatto_di = {rows[row_nums[r]][c] for c, r in area}
         if fatto_di & {"🪵", "🌉"}:
-            esito.append({"zona": z, "celle": area, "intero": "🪵" not in fatto_di})
+            esito.append({"zona": z, "celle": area, "intero": "🪵" not in fatto_di, "pietra": pietra})
     return esito
+
+
+def _corpo_ponte_pietra(celle: set, ox: float, oy: float) -> str:
+    """Un impalcato di lastre, coi due fianchi nudi: niente parapetti né catene."""
+    c0, r0, w, h = _rettangolo(celle)
+    x, y, lw, lh = ox + c0 * CELL, oy + r0 * CELL, w * CELL, h * CELL
+    per_lungo = lh >= lw
+    g = [f'<g class="ponte-pietra"><rect x="{_n(x)}" y="{_n(y)}" width="{_n(lw)}" height="{_n(lh)}" '
+         f'fill="#c3bcab" stroke="#1a140a" stroke-width="1"/>']
+    passo = CELL * 0.75
+    for i in range(1, int((lh if per_lungo else lw) / passo) + 1):
+        q, meta = i * passo, (0.4, 0.6)[i % 2]
+        g.append(f'<path d="M{_n(x)} {_n(y + q)}h{_n(lw)}M{_n(x + lw * meta)} {_n(y + q - passo)}v{_n(passo)}" '
+                 f'stroke="#6f685a" stroke-width="1.4" fill="none"/>' if per_lungo else
+                 f'<path d="M{_n(x + q)} {_n(y)}v{_n(lh)}M{_n(x + q - passo)} {_n(y + lh * meta)}h{_n(passo)}" '
+                 f'stroke="#6f685a" stroke-width="1.4" fill="none"/>')
+    fianchi = (f'M{_n(x)} {_n(y)}v{_n(lh)}M{_n(x + lw)} {_n(y)}v{_n(lh)}' if per_lungo else
+               f'M{_n(x)} {_n(y)}h{_n(lw)}M{_n(x)} {_n(y + lh)}h{_n(lw)}')
+    g.append(f'<path d="{fianchi}" stroke="#f4ecd8" stroke-width="5" fill="none"/></g>')
+    return "".join(g)
 
 
 def _corpo_ponte(celle: set, ox: float, oy: float, intero: bool = False) -> str:
@@ -5000,7 +5413,8 @@ def _corpi_continui(rows: dict, row_nums: list, n_cols: int, ann: dict,
                 if dentro and e in ("🧱", "🚪", "🔒"):
                     con_corpo.add(e)
     for p_ in _ponti(rows, row_nums, ann):
-        svg.append(_corpo_ponte(p_["celle"], ox, oy, p_["intero"]))
+        svg.append(_corpo_ponte_pietra(p_["celle"], ox, oy) if p_["pietra"]
+                   else _corpo_ponte(p_["celle"], ox, oy, p_["intero"]))
         for e in ("🪵", "🌉"):
             dentro = celle.get(e, set()) & p_["celle"]
             celle.get(e, set()).difference_update(dentro)
@@ -5111,7 +5525,7 @@ _PAROLE_DEL_SEGNO = {
     "worg": "worg riders cavalcaworg", "bugbear": "bugbear", "troll": "troll", "gigante": "gigante giganti",
     "ettin": "ettin", "incantatore": "incantatore incantatori",
     "sacerdote": "sacerdote sacerdoti chierico chierici warpriest warpriests sciamano sciamani shamano shamani", "drago": "drago", "reale": "guardia guardie reale reali",
-    "elite": "nani d elite élite", "balestriere": "balestriere balestrieri", "ingegnere": "ingegnere ingegneri genieri",
+    "elite": "nani d elite élite", "balestriere": "balestriere balestrieri", "ingegnere": "ingegnere ingegneri genieri", "veterani": "veterano veterani nani",
 }
 
 
@@ -5221,14 +5635,15 @@ def _cantatrici(rows: dict, ann: dict) -> set:
 
 _VOCI_NEMICI = {"orco": "Orco (zanne)", "hobgoblin": "Hobgoblin (lancia)",
                 "veterano": "Hobgoblin veterano o sergente (due galloni)", "orog": "Orog (ascia doppia)",
-                "worg": "Cavalcaworg (testa di lupo)", "bugbear": "Bugbear (pugnale)",
+                "worg": "Cavalcaworg (testa di lupo)", "lupo": "Lupo col goblin in sella (testa di lupo)", "bugbear": "Bugbear (pugnale)",
                 "troll": "Troll (tre artigliate)", "gigante": "Gigante (clava)", "ettin": "Ettin (due teste)",
                 "incantatore": "Incantatore arcano (fiamma)", "sacerdote": "Sacerdote (simbolo sacro)",
                 "misto": "Arcani e sacerdoti insieme (fiamma e simbolo sacro)",
                 "drago": "Drago (testa di drago)"}
 _VOCI_RUOLO = {"reale": "Guardia reale (scudo con corona, bordo marcato)",
                "elite": "Élite (elmo, bordo marcato)", "balestriere": "Balestriere (balestra)",
-               "ingegnere": "Ingegnere (martello)", **_VOCI_NEMICI}
+               "ingegnere": "Ingegnere, servente di balista (martello)",
+               "veterani": "Veterano nano (due galloni)", **_VOCI_NEMICI}
 # sagome nostre, piene e senza dettagli fini (un riquadro di 100, centro in 0;0): si leggono piccole e
 # in bianco e nero, ed escono coi booklet senza debiti di licenza
 _SAGOME = {
@@ -5432,7 +5847,7 @@ def _disegno_ruolo(emoji: str, cx: float, cy: float, rr: float, ruolo: str) -> s
         segno = _sagoma("scudo", cx, cy, lato * 1.1, "#fdf6e0") + _sagoma("corona", cx, cy, lato * 0.95, "#1a140a")
     else:
         segno = (_sagoma("incantatore", cx - lato * 0.27, cy, lato * 0.62, "#fdf6e0")
-                 + _sagoma("sacerdote", cx + lato * 0.27, cy, lato * 0.62, "#fdf6e0")) if ruolo == "misto" else _sagoma({"elite": "elmo", "balestriere": "balestra", "ingegnere": "martello"}.get(ruolo, ruolo),
+                 + _sagoma("sacerdote", cx + lato * 0.27, cy, lato * 0.62, "#fdf6e0")) if ruolo == "misto" else _sagoma({"elite": "elmo", "balestriere": "balestra", "ingegnere": "martello", "veterani": "veterano", "lupo": "worg"}.get(ruolo, ruolo),
                         cx, cy, lato, "#fdf6e0")
     return f'<g class="ruolo" data-ruolo="{ruolo}" data-pedina="{emoji}">{base}{segno}</g>'
 
@@ -5491,7 +5906,12 @@ def _gruppi(rows: dict, ann: dict) -> list[dict]:
         while resto:
             blocco = _rettangolo_massimo(resto)
             if len(blocco) < _GRUPPO_MIN:
-                break
+                # con «@pedine» un reparto piccolo ha due o tre pedine e il nome resta
+                if not ann["pedine"] or len(blocco) < 2:
+                    break
+                if not any((m["coord"][0], m["coord"][1] - row_min) in blocco for m in ann["marks"]):
+                    resto -= blocco
+                    continue
             resto -= blocco
             marchi = [m for m in ann["marks"] if not (m.get("sigla") or m.get("capo") or m["coord"] in ann["volo"])
                       and (m["coord"][0], m["coord"][1] - row_min) in blocco]
@@ -5511,6 +5931,14 @@ def _gruppi(rows: dict, ann: dict) -> list[dict]:
     # chi ha la sigla sta nella schiera ma è in più: non occupa uno dei posti dichiarati
     for g in esito:
         g["n"] = len(g["celle"] - nominati)
+        # chi tocca la schiera con un richiamo suo, ma con lo stesso nome, è della schiera: si conta
+        compagni = {(m["coord"][0], m["coord"][1] - row_min) for m in ann["marks"]
+                    if g["nome"] and _nome_gruppo(m["text"]) == g["nome"] and not (m.get("sigla") or m.get("capo"))}
+        orlo = set(g["celle"])
+        while vicini := {(c, r) for c, r in compagni - orlo if per_emoji.get(g["emoji"], set()) >= {(c, r)}
+                         and {(c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)} & orlo}:
+            orlo |= vicini
+        g["n"] += len(orlo - g["celle"] - set().union(set(), *(a["celle"] for a in esito if a is not g)))
         nomi = {_nome_gruppo(m["text"]) for m in ann["marks"] if not (m.get("sigla") or m.get("capo"))
                 and m["coord"] not in ann["volo"] and (m["coord"][0], m["coord"][1] - row_min) in g["celle"]}
         # fra i difensori il nome deve nominare la truppa: un richiamo caduto lì sopra non la battezza
@@ -5577,7 +6005,281 @@ def _conta_creature(gruppi: list, rows: dict, ann: dict) -> list:
                              (max(p[1] + p[2] for p in pezzi) - y0) / k)
         elif _passo_fine(ann.get("scala")) > 1:
             g["conta"] = False
+        if any(g["celle"] & _area_zona(d, row_min) for d in ann.get("senza_conto", [])):
+            g["conta"] = False
     return gruppi
+
+
+def _senza_targhetta(gruppi: list, rows: dict, ann: dict) -> list:
+    """Dove c'è un cartiglio di composizione le targhette «×N» dei blocchi tacciono."""
+    aree = [_area_zona(d, min(rows)) for d in ann.get("composizioni", [])]
+    return [g for g in gruppi if not any(g["celle"] <= a for a in aree)]
+
+
+_NOMI_TRUPPA = {"veterani": ("veterano", "veterani"), "balestriere": ("balestriere", "balestrieri"),
+                "ingegnere": ("servente", "serventi"), "elite": ("élite", "élite"),
+                "reale": ("Guardia Reale", "Guardie Reali")}
+
+
+# Ciò che un cartiglio non copre, oltre a pedine e disegni (ogni simbolo che
+# non è un fondo): i fondi costruiti, detti per retino (muri, tele, pedane e
+# corpi di fabbrica).
+_RETINI_PIENI = ("t_wall", "t_telo", "t_dais")
+_CORPO_CARTIGLIO = 17           # a schermo; in stampa CORPO_STAMPA_PT
+_PASSO_CARTIGLIO = CELL / 4     # la grana della ricerca di un posto libero
+
+
+def _box_testi(svg: str) -> list["Box"]:
+    """I riquadri delle scritte e dei segnalini numerati già disegnati."""
+    esito = []
+    for attr, testo in re.findall(r"<text ([^>]*)>([^<]*)</text>", svg):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', attr))
+        if "x" not in a or "y" not in a or not testo.strip():
+            continue
+        x, y, corpo = float(a["x"]), float(a["y"]), float(a.get("font-size", 11))
+        largo = _largo(testo, corpo) * 1.08
+        x -= {"middle": largo / 2, "end": largo}.get(a.get("text-anchor"), 0)
+        box = Box(x, y - corpo * 0.85, x + largo, y + corpo * 0.3)
+        giro = re.search(r"rotate\((-?90)[ ,]+([\d.]+)[ ,]+([\d.]+)\)", a.get("transform", ""))
+        if giro:
+            g, cx, cy = int(giro[1]), float(giro[2]), float(giro[3])
+            punti = [((cx - (py - cy), cy + (px - cx)) if g > 0 else (cx + (py - cy), cy - (px - cx)))
+                     for px, py in ((box.x0, box.y0), (box.x1, box.y1))]
+            box = Box(min(p[0] for p in punti), min(p[1] for p in punti),
+                      max(p[0] for p in punti), max(p[1] for p in punti))
+        esito.append(box)
+    for cx, cy, r in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', svg):
+        cx, cy, r = float(cx), float(cy), float(r)
+        if 6 <= r <= CELL:
+            esito.append(Box(cx - r, cy - r, cx + r, cy + r))
+    return esito
+
+
+class _Occupato:
+    """La griglia a quarti di casella: quanto di un riquadro è già preso."""
+
+    def __init__(self, ox: float, oy: float, largo: float, alto: float, box: list):
+        self.ox, self.oy = ox, oy
+        self.nx, self.ny = int(largo / _PASSO_CARTIGLIO), int(alto / _PASSO_CARTIGLIO)
+        celle = [[0] * self.nx for _ in range(self.ny)]
+        for b in box:
+            i0, i1, j0, j1 = self._indici(b)
+            for j in range(j0, j1):
+                celle[j][i0:i1] = [1] * max(0, i1 - i0)
+        self.somme = [[0] * (self.nx + 1)]
+        for riga in celle:          # somme cumulate, in C: è il passo più ripetuto dei cartigli
+            self.somme.append([0, *map(operator.add, self.somme[-1][1:], accumulate(riga))])
+
+    def _indici(self, b) -> tuple[int, int, int, int]:
+        p = _PASSO_CARTIGLIO
+
+        def dentro(v, n):
+            return min(n, max(0, v))
+
+        i0, j0 = dentro(int((b.x0 - self.ox) / p + 1e-6), self.nx), dentro(int((b.y0 - self.oy) / p + 1e-6), self.ny)
+        return (i0, max(i0, dentro(math.ceil((b.x1 - self.ox) / p - 1e-6), self.nx)),
+                j0, max(j0, dentro(math.ceil((b.y1 - self.oy) / p - 1e-6), self.ny)))
+
+    def preso(self, b) -> int:
+        i0, i1, j0, j1 = self._indici(b)
+        if i1 <= i0 or j1 <= j0:
+            return 0
+        s = self.somme
+        return s[j1][i1] - s[j0][i1] - s[j1][i0] + s[j0][i0]
+
+
+def _filo_cartiglio(box: "Box", pedine: list) -> tuple[float, tuple, tuple]:
+    """(lunghezza, dal cartiglio, alla pedina più vicina dell'area)."""
+    migliore = None
+    for cx, cy in pedine:
+        px, py = min(max(cx, box.x0), box.x1), min(max(cy, box.y0), box.y1)
+        d = math.hypot(cx - px, cy - py)
+        if migliore is None or d < migliore[0]:
+            migliore = (d, (px, py), (cx, cy))
+    d, p, (cx, cy) = migliore
+    taglio = min(1.0, CELL * 0.45 / d) if d else 0.0     # il filo si ferma al bordo del disco
+    return d, p, (cx + (p[0] - cx) * taglio, cy + (p[1] - cy) * taglio)
+
+
+def _attraversa(p: tuple, q: tuple, mappa: "_Occupato") -> int:
+    """Quanti punti del filo passano sopra qualcosa di preso, oltre l'arrivo."""
+    lungo = math.hypot(q[0] - p[0], q[1] - p[1])
+    n = int(lungo / _PASSO_CARTIGLIO)
+    esito = 0
+    for k in range(1, n):
+        t = k / n
+        if (1 - t) * lungo < CELL * 0.6:
+            break
+        x, y = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+        esito += bool(mappa.preso(Box(x - 1, y - 1, x + 1, y + 1)))
+    return esito
+
+
+def _posti_in_gara(mappa: "_Occupato", pedine: list, dato: tuple, misure: tuple,
+                   griglia: tuple) -> list[tuple[int, float, "Box"]]:
+    """(occupato, punteggio, riquadro) dei posti a quarti di casella fra cui
+    scegliere: i 400 liberi col filo più corto, oppure il solo meno occupato se
+    libero non ce n'è. Gli scarti dal disco si fanno una volta per colonna e per
+    riga, e il filo si misura solo sui posti che possono vincere."""
+    (w, h), (largo_g, alto_g), ox, oy = misure, griglia, mappa.ox, mappa.oy
+    xs, ys = [], []
+    while ox + len(xs) * _PASSO_CARTIGLIO + w <= ox + largo_g:
+        xs.append(ox + len(xs) * _PASSO_CARTIGLIO)
+    while oy + len(ys) * _PASSO_CARTIGLIO + h <= oy + alto_g:
+        ys.append(oy + len(ys) * _PASSO_CARTIGLIO)
+    if not xs or not ys:
+        return []
+    colonne = [mappa._indici(Box(x, oy, x + w, oy + h))[:2] for x in xs]
+    righe = [mappa._indici(Box(ox, y, ox + w, y + h))[2:] for y in ys]
+    s, presi = mappa.somme, []
+    for j0, j1 in righe:            # come _Occupato.preso, a indici già fatti
+        su, giu = s[j0], s[j1]
+        presi.append([giu[i1] - su[i1] - giu[i0] + su[i0] if i1 > i0 and j1 > j0 else 0
+                      for i0, i1 in colonne])
+    meno = min(min(riga) for riga in presi)
+    dx = [[cx - min(max(cx, x), x + w) for cx, _ in pedine] for x in xs]
+    dy = [[cy - min(max(cy, y), y + h) for _, cy in pedine] for y in ys]
+    hypot = math.hypot
+    punti = [(min(map(hypot, dx[i], dy[j])) + 0.02 * hypot(xs[i] - dato[0], ys[j] - dato[1]), j, i)
+             for j, riga in enumerate(presi) for i, v in enumerate(riga) if v == meno]
+    punti = heapq.nsmallest(400 if meno == 0 else 1, punti)      # a pari punti vince chi sta più in alto
+    return [(meno, punto, Box(xs[i], ys[j], xs[i] + w, ys[j] + h)) for punto, j, i in punti]
+
+
+def _cartigli(rows: dict, ann: dict, ox: float, oy: float, corpo: float = _CORPO_CARTIGLIO,
+              occupati: "list | None" = None, nome: str = "") -> list[tuple["Box", str]]:
+    """[(riquadro, svg)] dei cartigli di composizione, col filo fino ai segnalini.
+
+    Il posto è la casella data dal master, se è libera e il filo non taglia
+    niente; se no il posto libero più vicino all'area: niente pedine, disegni,
+    edifici, tettoie, scale o scritte sotto il riquadro."""
+    scritte_ = [d for d in ann.get("composizioni", []) if d["voci"]]
+    if not scritte_:
+        return []
+    row_min, alto = min(rows), max(rows) - min(rows) + 1
+    largo_g, alto_g = max(len(r) for r in rows.values()) * CELL, alto * CELL
+    vietati = list(occupati or [])
+    for rn, riga in rows.items():
+        for c, e in enumerate(riga):
+            spec = SYMBOLS.get(e) if e else None
+            if e and ((spec is None and not e.startswith("☁"))
+                      or (spec and (spec["mode"] != "fill" or spec.get("pat") in _RETINI_PIENI))):
+                x, y = ox + c * CELL, oy + (rn - row_min) * CELL
+                vietati.append(Box(x, y, x + CELL, y + CELL))
+    for z in ann["zones"]:      # un oggetto col nome (colonna, altare) resta in vista
+        cs = _area_zona(z, row_min)
+        if len(cs) <= 30:
+            vietati += [Box(ox + c * CELL, oy + r * CELL, ox + (c + 1) * CELL, oy + (r + 1) * CELL)
+                        for c, r in cs]
+    esito, posati = [], []
+
+    def taglia_un_cartiglio(b) -> bool:
+        _, p, q = _filo_cartiglio(b, pedine)
+        n = int(math.hypot(q[0] - p[0], q[1] - p[1]) / _PASSO_CARTIGLIO) + 1
+        return any(a.x0 < p[0] + (q[0] - p[0]) * k / n < a.x1 and a.y0 < p[1] + (q[1] - p[1]) * k / n < a.y1
+                   for a in posati for k in range(n + 1))
+
+    # prima i più alti, che hanno meno posti: i piccoli si sistemano attorno
+    for d in sorted(scritte_, key=lambda d_: -len(d_["voci"])):
+        righe = [(n, q, v or _NOMI_TRUPPA.get(q, ("nano", "nani"))[n != 1]) for n, q, v in d["voci"]]
+        passo, raggio = corpo * 1.3, corpo * 0.52
+        rientro = corpo * 0.45
+        intero = (max([_largo(d["titolo"], corpo) * 1.08 + 2 * rientro]
+                      + [_largo(f"{n} {v}", corpo) * 1.08 + 2 * raggio + 2.6 * rientro for n, _, v in righe]),
+                  passo * (1 + len(righe)) + rientro)
+        # la forma stretta: solo segni e numeri, per dove l'intera finirebbe lontano
+        larghi = [2 * raggio + rientro * 1.6 + _largo(str(n), corpo) * 1.08 for n, _, _ in righe]
+        stretto = (sum(larghi) + 2 * rientro, passo + rientro * 0.5)
+        area_celle = [(c, r) for c, r in _area_zona(d, row_min) if 0 <= r + row_min and r + row_min in rows
+                      and c < len(rows[r + row_min])]
+        nominati = {(m["coord"][0], m["coord"][1] - row_min) for m in ann["marks"] if m.get("sigla")}
+        unita = [(c, r) for c, r in area_celle if (c, r) not in nominati      # il filo va alla schiera
+                 and (SYMBOLS.get(rows[r + row_min][c]) or {}).get("mode") == "unit"]
+        pedine = [(ox + (c + 0.5) * CELL, oy + (r + 0.5) * CELL) for c, r in unita or area_celle]
+        if not pedine:
+            continue
+        mappa = _Occupato(ox, oy, largo_g, alto_g, vietati)
+        dato = (ox + d["angolo"][0] * CELL, oy + (d["angolo"][1] - row_min) * CELL)
+
+        def posto(w, h):
+            def qui(x, y):
+                return Box(x, y, x + w, y + h)
+
+            box = qui(*dato)
+            if (box.x1 <= ox + largo_g and box.y1 <= oy + alto_g and not mappa.preso(box)
+                    and not _attraversa(*_filo_cartiglio(box, pedine)[1:], mappa)):
+                return box
+            candidati = _posti_in_gara(mappa, pedine, dato, (w, h), (largo_g, alto_g))
+            if not candidati:
+                return box
+            if candidati[0][0]:           # nessun posto libero: il meno occupato
+                return candidati[0][2]
+            # vince il punteggio più le penali del filo; i posti sono già in ordine di
+            # punteggio e le penali non scendono sotto zero: oltre il migliore è inutile guardare
+            vince, meglio = None, math.inf
+            for _, punto, b in candidati:
+                if punto >= meglio:
+                    break
+                voto = punto + _PASSO_CARTIGLIO * _attraversa(*_filo_cartiglio(b, pedine)[1:], mappa)
+                if voto < meglio:
+                    voto += 6 * CELL * taglia_un_cartiglio(b)
+                    if voto < meglio:
+                        vince, meglio = b, voto
+            return vince
+
+        (w, h), corto = intero, False
+        box = posto(w, h)
+        lontano = _filo_cartiglio(box, pedine)[0]
+        taglia = taglia_un_cartiglio(box)      # un filo non passa sulle scritte di un altro
+        if mappa.preso(box) or taglia or lontano > 6 * CELL:
+            altro = posto(*stretto)
+            if not mappa.preso(altro) and (mappa.preso(box) or (not taglia_un_cartiglio(altro) and (
+                    taglia or _filo_cartiglio(altro, pedine)[0] < lontano - 3 * CELL))):
+                box, (w, h), corto = altro, stretto, True
+        if mappa.preso(box):
+            print(f"avviso: {nome}: il cartiglio «{d['titolo']}» non ha un posto libero", file=sys.stderr)
+        lungo, p, q = _filo_cartiglio(box, pedine)
+        o = [f'<g class="composizione" data-titolo="{_esc(d["titolo"])}" '
+             f'data-box="{_n(box.x0)} {_n(box.y0)} {_n(box.x1)} {_n(box.y1)}"'
+             f'{" data-forma=" + chr(34) + "stretta" + chr(34) if corto else ""}>']
+        if lungo > CELL * 0.75:
+            filo = f'M{_n(p[0])} {_n(p[1])}L{_n(q[0])} {_n(q[1])}'
+            o.append(f'<path class="filo" d="{filo}" stroke="{PAPER}" stroke-width="4"/>'
+                     f'<path d="{filo}" stroke="#1a140a" stroke-width="1.6"/>')
+        o.append(f'<rect x="{_n(box.x0)}" y="{_n(box.y0)}" width="{_n(w)}" height="{_n(h)}" rx="5" '
+                 f'fill="{PAPER}" stroke="#1a140a" stroke-width="1.8"/>')
+
+        def segno(ruolo, cx, cy):
+            o.append(_forma_unita("🔵", cx, cy, raggio, fill=SYMBOLS["🔵"]["fill"]) if ruolo == "-"
+                     else _disegno_ruolo("🔵", cx, cy, raggio, ruolo))
+
+        def scritta(x, y, testo):
+            o.append(f'<text x="{_n(x)}" y="{_n(y)}" font-size="{_n(corpo)}" font-weight="bold" '
+                     f'fill="#1a140a">{_esc(testo)}</text>')
+
+        if corto:
+            x, cy = box.x0 + rientro, box.y0 + h / 2
+            for (n, ruolo, _), largo in zip(righe, larghi):
+                segno(ruolo, x + raggio, cy)
+                scritta(x + 2 * raggio + rientro * 0.4, cy + corpo * 0.35, str(n))
+                x += largo
+        else:
+            scritta(box.x0 + rientro, box.y0 + passo * 0.85, d["titolo"])
+            for k, (n, ruolo, voce) in enumerate(righe):
+                cy = box.y0 + passo * (1.5 + k) + rientro * 0.3
+                cx = box.x0 + rientro + raggio
+                segno(ruolo, cx, cy)
+                scritta(cx + raggio + rientro * 0.6, cy + corpo * 0.35, f"{n} {voce}")
+        o.append("</g><!--/composizione-->")
+        esito.append((box, "".join(o)))
+        vietati.append(box)
+        posati.append(box)
+        if lungo > CELL * 0.75:     # il filo è preso: nessun cartiglio dopo ci sta sopra
+            passi = int(lungo / _PASSO_CARTIGLIO) + 1
+            for k in range(passi + 1):
+                x, y = p[0] + (q[0] - p[0]) * k / passi, p[1] + (q[1] - p[1]) * k / passi
+                vietati.append(Box(x - 2, y - 2, x + 2, y + 2))
+    return esito
 
 
 def _parti_gruppo(g: dict, ox: int, oy: int, occupate: set, alto: int, corpo: float,
@@ -5725,6 +6427,15 @@ def _disegno_generale(x: float, y: float, lato: int, nome: str, corpo_stampa: fl
             + _sagoma(_CAPI_NOMINATI[nome][1], cx, cy, r * 1.05, "#fdf6e0") + targa + "</g>")
 
 
+def _nomi_interi(ann: dict) -> None:
+    if ann["nomi_interi"]:
+        for m in ann["marks"]:
+            if trovato := _EROE_RE.match(m["text"]):
+                m["sigla"], m["intero"] = (trovato.group(1) or trovato.group(2)).upper(), True
+                if altro := re.match(r"\s+o\s+([A-Z]\w+)", m["text"][trovato.end():]):     # «Borin o Yrsa»
+                    m["sigla"] += " o " + altro[1].upper()
+
+
 def _sigla_eroe(testo: str) -> str:
     m = _EROE_RE.match(testo)
     return _SIGLE_EROI[(m.group(1) or m.group(2)).capitalize()] if m else ""   # anche «THORIK - punta»
@@ -5764,6 +6475,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         return render_map_classico.render_svg(grid, source_name, tema, parte, stampa)
     if tema not in TEMI:
         raise ValueError(f"tema: uno di {', '.join(TEMI)}")
+    if stampa and parte.startswith("legenda"):
+        grid = _con_cartigli_stretti(grid, source_name, tema)
     grid = _eroi(_vestita(grid))
     if tema == "pianta":
         # lo stile delle piante delle città (ADR-0102): un modulo suo, stessi simboli
@@ -5789,6 +6502,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
     used = sorted({e for cells in rows.values() for e in cells})
 
     ann = parse_annotations(grid.get("annotations", []) or [])
+    ann["cartigli_stretti"] = grid.get("cartigli_stretti", ())
     ann["scala"] = grid.get("scale_m")
     ann["marks"] = _sigle_insieme(ann["marks"])
     # a schermo il testo di ogni area è già scritto sulla mappa: in elenco
@@ -5831,6 +6545,22 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
     if ann["acidi"] or any(_di_acido(k) for k in _coni(rows, row_nums, n_cols, ann)):
         voci_cammino = [*voci_cammino, _VOCE_ACIDO]
     in_legenda = in_legenda - sostituiti
+    coperte = {p for z in ann["fosse"] + ann["tronchi"] + ann["legati"] for p in _area_zona(z, row_nums[0])}
+    nostre = {(c, rn - row_nums[0]) for c, rn in sigle} if ann["fazioni"] else set()
+    for e in sorted(in_legenda):
+        dove = {(c, r) for r, rn in enumerate(row_nums) for c, x in enumerate(rows[rn]) if x == e}
+        if coperte and dove <= coperte:
+            in_legenda = in_legenda - {e}
+        elif nostre and e in ("🔵", "⚫") and dove <= nostre:
+            in_legenda = in_legenda - {e}
+    extra = [(k, t) for k, lista, t in (("fossa", "fosse", "Fossa a metà, coi pali"), ("tronco", "tronchi", "Pino abbattuto: terreno difficile"),
+                                        ("legati", "legati", "Massi legati con le corde: la frana")) if ann[lista]]
+    if ann["fazioni"] and nostre:
+        extra.append(("nostri", "Oro: i nostri"))
+        if any(rows[rn][c] == "⚫" for c, rn in sigle):
+            extra.append(("capo-nemico", "Nero e rosso: il nemico che ha un nome (SE, il sergente)"))
+    voci_cammino = [*voci_cammino, *extra]
+    in_legenda -= {e for e in in_legenda if ann["nomi"].get(e.replace("\ufe0f", "")) == "-"}     # «@nome 🔵 ; -»: senza voce
     two_cols = width >= 940 and len(in_legenda) > 10
     legend_rows = math.ceil(len(in_legenda) / 2) if two_cols else len(in_legenda)
     legend_h = 18 + LEGEND_ROW_H * (legend_rows + len(voci_cammino))
@@ -5913,6 +6643,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         heavy_union |= pat_cells[p]
     heavy_union_d = _region_path(heavy_union, ox, oy) if heavy_union else ""
 
+    da_scansare: list = []
     out: list[str] = []
     out.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -6049,11 +6780,13 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             f'font-weight="bold" fill="{INK}" letter-spacing="0.5"{stretto}>{title}</text>'
         )
         scale_m = grid.get("scale_m") or 1.5
+        ann_fs = any(str(a).startswith("@fuori-scala") for a in grid.get("annotations", []) or [])
         scale_txt = f"{scale_m:g}".replace(".", ",")
         out.append(
             f'<text x="{MARGIN}" y="{_n(21 * u) if stampa else 51}" '
             f'font-size="{_n(CORPO_STAMPA_PT * u) if stampa else 13}" font-weight="bold" fill="{INK}">'
-            + (f'1 quadretto = 3 m = 4 caselle da 1,5 m · {n_cols}×{n_rows} quadretti'
+            + ("SCHEMA FUORI SCALA: le distanze non si contano in quadretti" if ann_fs else
+               f'1 quadretto = 3 m = 4 caselle da 1,5 m · {n_cols}×{n_rows} quadretti'
                if _passo_fine(scale_m) > 1 else
                f'{n_cols}×{n_rows} quadretti · scala {scale_txt} m/quadretto') + '</text>'
         )
@@ -6139,6 +6872,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 f'</g>'
             )
 
+        out.extend(_tende_e_dirupi(ann, row_nums, ox, oy))
         # --- illustrated props and unit tokens --------------------------------------
         # doors, grates and bars take their axis from the neighbours (ADR-0083):
         # the glyphs are drawn for an east-west wall and turn 90° in a north-south one
@@ -6159,6 +6893,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         tonde_svg, tonde_prese = _torri_tonde_svg(rows, row_nums, ann, torri, ox, oy)
         out.extend(tonde_svg)
         assorbite |= tonde_prese
+        for z in ann["fosse"] + ann["tronchi"]:      # le disegna _trappola, intere
+            assorbite |= set(_area_zona(z, row_nums[0]))
         ponti = _ponti(rows, row_nums, ann)
         posto_contorni = len(out)       # i contorni delle schiere stanno sotto le pedine
         cantatrici = _cantatrici(rows, ann)
@@ -6180,11 +6916,12 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 spec = SYMBOLS.get(emoji)
                 x, y = ox + c * CELL, oy + r * CELL
                 cx, cy = x + CELL / 2, y + CELL / 2
-                if emoji == "🎯":
+                if emoji in _CON_SEGNO:
                     dx, dy = _rientro(c, r, torri)
                     x, y, cx, cy = x + dx, y + dy, cx + dx, cy + dy
                     if nome_b := _bersagli(rows, row_nums, ann).get((c, r)):
-                        out.append(_disegno_bersaglio(nome_b, rows, row_nums, (c, r), cx, cy, ann.get("scala")))
+                        if not any(p["coord"] == (c, row_nums[r]) for p in ann["punta"]):     # la disegna _trappola
+                            out.append(_disegno_bersaglio(nome_b, rows, row_nums, (c, r), cx, cy, ann.get("scala")))
                         continue
                 elif spec and spec["mode"] == "unit" and (c, rn) not in capi:
                     dx, dy = _dentro(c, r, torri)
@@ -6208,7 +6945,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                         dove = in_torretta if (c, r) in celle_torretta else sigle_svg if nominato else out
                         dove.append(
                             _disegno_pedina(emoji, cx + grande[1], cy + grande[2], nominato,
-                                            sigle_celle.get((c, rn), ""), ruoli.get((c, r), ""), grande[0]))
+                                            sigle_celle.get((c, rn), ""), ruoli.get((c, r), ""), grande[0], ann["fazioni"]))
                 elif spec and spec.get("prop") and (tess := _tessera_oggetto(ogg, emoji, r, c, _cella)):
                     # la tessera porta la sua ombra: niente ellisse disegnata
                     out.append(f'<use href="#oc_{tess}" x="{x}" y="{y}" '
@@ -6257,14 +6994,14 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
 
         # --- coordinates ------------------------------------------------------------
         c_coord = _n(CORPO_STAMPA_PT * u) if stampa else "10"
-        for c in range(n_cols):
+        for c in range(0 if ann["fuori_scala"] else n_cols):
             out.append(
                 f'<text x="{ox + c * CELL + CELL / 2}" '
                 f'y="{_n(oy - (10.5 if n_cols > 26 and c % 2 else 2.5) * u) if stampa else oy - 8}" '
                 f'font-size="{c_coord}" text-anchor="middle" fill="{INK_SOFT}">{col_label(c)}</text>'
             )
         filled = grid.get("filled", set())
-        for r, rn in enumerate(row_nums):
+        for r, rn in enumerate([] if ann["fuori_scala"] else row_nums):
             color = "#b1a184" if rn in filled else INK_SOFT
             y_r = oy + r * CELL + CELL / 2
             out.append(
@@ -6307,6 +7044,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         if coni or ann["paths"] or varchi:     # la maschera serve anche ai piani sopra il soffio
             out.append(_maschera_pedine(in_cella, capi, ox, oy, width, height, row_min, protette, pezzi))
         gruppi = _conta_creature(_gruppi(rows, ann), rows, ann)
+        gruppi = _senza_targhetta(gruppi, rows, ann)
         rett_gruppi = {g.get("rett_area", g["rett"]) for g in gruppi}
         sulle_scale = set().union(set(), *(r["celle"] for r in _scale(rows, row_nums, ann)[0]))
         sul_piano = set().union(set(), *(k["celle"] for k in cammini))
@@ -6427,8 +7165,10 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                        .replace('id="m_pedine"', 'id="m_varco"'))
             out.append(f'<g mask="url(#m_varco)">{"".join(varchi)}</g>')
         out.extend(soffi)               # trasparente: sotto restano portone e camminamento
+        out.extend(_crepe(ann, row_nums, ox, oy))
         out.extend(_strisciate(rows, ann, ox, oy))
         out.extend(_tratti_di_rotta(ann, ox, oy, row_nums[0]))
+        out.extend(_trappola(ann, row_nums, ox, oy))
 
         # numbered callouts (badge at cell corner)
         for m in ann["marks"]:
@@ -6521,15 +7261,16 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                                                     max(b.x1 for b in b_), max(b.y1 for b in b_))))
         if not stampa:
             scritte += [_scritta_ghiaione(_rett(*_rettangolo_pieno(k)))
-                        for k in _ghiaioni(rows, row_nums, cammini)]
+                        for k in _ghiaioni(rows, row_nums, cammini, ann)]
         portoni_ = _box_corpi_portone("".join(varchi))
         gradinate = [_rett(*_rettangolo(k["celle"])) for k in _scale(rows, row_nums, ann)[0]]
         for e in scritte:
             if e.tipo != "zona":
                 continue
-            if portoni_ and re.match(r"(cancello|portone)\b", e.testo, re.IGNORECASE):
-                corpo, soglia = min(portoni_, key=lambda p_: abs(p_[0].x0 - e.ancora.x0)
-                                    + abs(p_[0].y0 - e.ancora.y0))
+            portone = (_portone_della_zona(e.ancora, portoni_)
+                       if re.match(r"(cancello|portone)\b", e.testo, re.IGNORECASE) else None)
+            if portone:
+                corpo, soglia = portone
                 # la targhetta sta fuori dal corpo di guardia; la linea arriva nel vano,
                 # fra le ante e la soglia, non sul muro accanto
                 e.ancora, e.dentro = _vano(soglia, _box_ante("".join(varchi))), False
@@ -6609,13 +7350,14 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 pose = [Posa(Box(*e.partenza, e.partenza[0] + e.forme[0][0],
                                  e.partenza[1] + e.forme[0][1]), 0, None, True) for e in scritte]
             out.extend(_emetti_scritte(scritte, pose))
+            da_scansare = [o_.box for o_ in ostacoli] + [p_.box for p_ in pose]
             if registro is not None:
                 registro.update(etichette=scritte, pose=pose, confini=confini, percorsi=percorsi,
                                 opere=_opere(rows, row_nums, torri, ox, oy, _baliste(rows, row_nums, ann)),
                                 ostacoli=list(ostacoli))
 
         # --- scale bar (5 squares = 7,5 m, alternating cartographic segments) -------
-        for i in range(5):
+        for i in range(0 if ann_fs else 5):
             fill = INK if i % 2 == 0 else PAPER
             out.append(
                 f'<rect x="{ox + i * CELL}" y="{sb_y - 5}" width="{CELL}" height="7" '
@@ -6625,7 +7367,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         out.append(
             f'<text x="{ox + 5 * CELL + 10}" y="{_n(sb_y + 0.3 * CORPO_STAMPA_PT * u) if stampa else sb_y + 3}" '
             f'font-size="{_n(CORPO_STAMPA_PT * u) if stampa else 11}" '
-            f'fill="{INK}">{bar_m} m (5 quadretti)</text>'
+            f'fill="{INK}">{"fuori scala" if ann_fs else bar_m + " m (5 quadretti)"}</text>'
         )
 
     # --- indications legend (movements / callouts / zones) ----------------------
@@ -6667,7 +7409,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             if m["coord"] in sigle_celle:
                 sg = sigle_celle[m["coord"]]
                 w_ = max(16.0, 6.4 * len(sg) + 6)
-                fondo, scritta = ("#4a0d10", "#fdf6e0") if m["coord"] in capi else ("#f2d16b", "#1a140a")
+                fondo, scritta = ("#4a0d10", "#fdf6e0") if m["coord"] in capi or (ann["fazioni"] and sg == "SE") else ("#f2d16b", "#1a140a")
                 out.append(f'<rect x="{_n(ix + 8 - w_ / 2)}" y="{ey - 11}" width="{_n(w_)}" height="14" '
                            f'rx="4" fill="{fondo}" stroke="#1a140a" stroke-width="1"/>')
                 out.append(f'<text x="{ix + 8}" y="{ey - 0.8}" font-size="9" font-weight="bold" '
@@ -6678,7 +7420,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 out.append(f'<text x="{ix + 8}" y="{ey - 0.6}" font-size="9.5" '
                            f'font-weight="bold" text-anchor="middle" fill="#fff">'
                            f'{_esc(str(m["n"]))}</text>')
-            ey += _righe(testi_ind[n_voce], ix + 22, ey)
+            ey += _righe(testi_ind[n_voce], ix + max(22, 12 + (6.4 * len(sigle_celle.get(m["coord"], "")) + 6) / 2), ey)
             n_voce += 1
         for p in ann["paths"]:
             ix, ey = _colonna(ix, ey)
@@ -6782,6 +7524,11 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         # Via anche la vignettatura: Typst ne fa due strati raster a 72 dpi.
         out = [r for r in out if not any(f"url(#{f})" in r for f in ("mottle", "aoblur", "vign"))]
         out = [re.sub(r' filter="url\(#\w+\)"', "", r) for r in out]
+    if ann["composizioni"] and parte == "mappa":
+        scale_ = [_rett(*_rettangolo(k["celle"])) for k in _scale(rows, row_nums, ann)[0]]
+        cartigli = _cartigli(rows, ann, ox, oy, CORPO_STAMPA_PT * u if stampa else _CORPO_CARTIGLIO,
+                             da_scansare + scale_ + _box_testi("\n".join(out)), source_name)
+        out[-1:-1] = [pezzo for _, pezzo in cartigli]
     disegno = "\n".join(out)
     if parte == "mappa":
         disegno = _fasce_ai_margini(disegno, ann, row_nums, oy, CORPO_STAMPA_PT * u if stampa else 14.0,
@@ -6847,8 +7594,28 @@ def render_tavole(grid: dict, source_name: str, tema: str = "pergamena") -> dict
     return uscita
 
 
+def _con_cartigli_stretti(grid: dict, source_name: str, tema: str) -> dict:
+    """La griglia coi titoli dei cartigli ridotti ai numeri sulla mappa: la legenda
+    li deve spiegare, chiunque la chieda (il comando o validate_maps)."""
+    if "cartigli_stretti" in grid or not any(
+            d["voci"] for d in parse_annotations(grid.get("annotations", []) or []).get("composizioni", [])):
+        return grid
+    # la mappa si disegna una volta sola anche se la legenda ha più fogli; la
+    # chiave è tutto il contenuto della griglia, più lo stile acceso dall'ambiente
+    chiave = (repr(grid), source_name, tema, STILE)
+    if chiave not in _STRETTI:
+        mappa = render_svg(grid, source_name, tema, "mappa", True)
+        stretti = re.findall(r'<g class="composizione" data-titolo="([^"]*)"[^>]*data-forma="stretta"', mappa)
+        _STRETTI[chiave] = [html.unescape(t) for t in stretti]
+    return dict(grid, cartigli_stretti=_STRETTI[chiave])
+
+
+_STRETTI: dict = {}
+
+
 def pagine_legenda(grid: dict, source_name: str, tema: str = "pianta") -> list[str]:
     """I fogli della legenda in stampa: più d'uno solo se non entra in una pagina."""
+    grid = _con_cartigli_stretti(grid, source_name, tema)     # una volta per tutti i fogli
     fogli = [render_svg(grid, source_name, tema, "legenda", True)]
     while tema == "pianta" and (dopo := render_svg(grid, source_name, tema, f"legenda{len(fogli) + 1}", True)):
         fogli.append(dopo)

@@ -54,8 +54,26 @@ scrivono con un file temporaneo e `os.replace`.
 Limiti dichiarati. Il percorso del file è chiuso, il contenuto no: un plugin
 acceso gira con tutti i privilegi di `dm.py` e può importare i moduli di
 `scripts/`. Fra il controllo del percorso e l'esecuzione c'è una finestra
-(TOCTOU) che conta solo per chi può già scrivere nel repo. I piloti ComfyUI e
-Homebrewery non passano ancora da qui.
+(TOCTOU) che conta solo per chi può già scrivere nel repo. I due piloti, ComfyUI
+(in `plugins/immagini`) e l'editor Homebrewery (in `plugins/homebrewery`),
+passano da qui.
+
+## Nomi e firme degli hook (R-309)
+
+Nomi e argomenti degli hook li controlla pluggy, sul modulo caricato e senza
+chiamare nessun hook: una funzione `dm_*` scritta nel modulo con un nome che non
+è fra i cinque (`dm_verfica`) o con un argomento senza default che la specifica
+non ha è un difetto. Argomenti in meno, o in più con un default, sono ammessi:
+è la regola di pluggy.
+
+Il controllo gira in tre posti: `dm.py doctor` (controllo `NOME.hook` in stato
+`errore`), il test di contratto, che passa dal verificatore, e `gestore()`, che
+lancia `PluginValidationError`. `integrazioni --check` non lo fa, perché non
+esegue il codice dei plugin; `abilita` e `disabilita` nemmeno.
+
+`dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e controllati, ma oggi
+nessun comando di `dm.py` li chiama: un plugin che li implementa non ottiene
+niente.
 
 ## Il verificatore e `doctor` (R-313)
 
@@ -101,7 +119,8 @@ niente). Aggiungere un plugin all'elenco lo fa entrare nella suite senza toccarl
 
 A ogni plugin acceso chiede: il `plugin.toml` rispetta lo schema; i comandi dichiarati stanno nel
 registro con il `scrive` del manifest; `dm_verifica` risponde con `{controllo, stato, motivo,
-luogo}` e uno `stato` previsto, senza errori; gli hook (`dm_registra`, `dm_verifica`,
+luogo}` e uno `stato` previsto, senza errori, con un controllo `NOME.TOOL` per ogni voce di
+`strumenti`; nomi e firme degli hook sono quelli della specifica; gli hook (`dm_registra`, `dm_verifica`,
 `dm_su_sessione_chiusa`) non cambiano nessun file della cartella del plugin né quelli di primo
 livello di una radice di prova. A ogni plugin spento, quelli dell'elenco
 compresi: nessuna voce nel registro, nessun plugin nel gestore e nessun modulo in `sys.modules`;

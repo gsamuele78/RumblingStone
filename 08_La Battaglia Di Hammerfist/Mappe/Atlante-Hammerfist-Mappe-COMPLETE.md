@@ -30,9 +30,9 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 
 | # | Mappa | Generazioni 00_ (a/b/c) | Lotto-N | Tattico dedicato (griglia ultra-clear) | Master |
 |---|---|---|---|---|---|
-| 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 REVISED | **questo file** (narrativo) + L1-REVISED (griglia) |
-| 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (griglia) |
-| 3 | 1A-3 Campo della Mano Rossa | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q) | **questo file** (narrativo) + L1-REVISED (griglia) |
+| 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (quattro fogli) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 3 | 1A-3 Campo della Mano Rossa | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 4 | MAPPA 1 Disposizione Generale G1 | a✅ b✅ c✅ (DEPRECATED) | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 1 REVISED (regia, 3 m/q) | **questo file** (narrativo) + L2-REVISED (griglia) |
 | 5 | MAPPA 2A/2B/2C Fortezza (top-down/frontale/laterale) | a/b/c avevano un'unica "MAPPA 2 Unificata" (DEPRECATED) — qui riorganizzata in 3 viste | Lotto-2 ✅ (2A/2B/2C, DEPRECATED) | `Hammerfist-L2-REVISED-Ultra-Clear.md` (griglia 2A; 2B = VISTA 4, 2C = VISTA 3) | **questo file** (narrativo) + L2-REVISED (griglia 2A + viste) |
 | 6 | MAPPA 2 Schieramento Difensivo Truppe | — | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2 REVISED (tabella su coordinate 2A) | **questo file** (narrativo) + L2-REVISED (coordinate) |
@@ -52,7 +52,7 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 `Mappe/_ARCHIVIO/Hammerfist-Lotto-1-Ricognizione.md`, `Mappe/_ARCHIVIO/Hammerfist-Lotto-2-Assedio.md`, `Mappe/_ARCHIVIO/Hammerfist-Lotto-3-FINALE.md`.
 
 **File NON deprecati** (master tattici, lotto MAPPE-UC 2026-07-23 — copertura griglia COMPLETA):
-`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` (Sessione 1: 1A-1, 1A-2, 1A-3),
+`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` (Sessione 1: 1A-2, 1A-3; 1A-1 rimandata a `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`),
 `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` (Sessione 2: 2A+2B+2C, MAPPA 1/2A-1, 2, 3, 4, 2B-Corretta),
 `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` (Sessioni 3-4: 3X/H3-1, 3Y, 3Z, 5, 4X, 4-finale) —
 **ogni mappa dell'arco ha ora una griglia ultra-clear canonica in questi tre file**;
@@ -69,7 +69,7 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 > `Hammerfist-L3-REVISED-Ultra-Clear.md`.
 
 ### 🔍 SESSIONE 1: L'OMBRA SULLA MONTAGNA - Ricognizione (3 mappe)
-1. Mappa 1A-1 - Il Sentiero Nascosto (griglia: L1-REVISED → MAPPA 1A-1 REVISED)
+1. Mappa 1A-1 - La salita in quattro fogli (griglia: SENTIERO-SPECCHIO-QUATTRO-FOGLI)
 2. Mappa 1A-2 - Il Torrione di Vedetta (griglia: L1-REVISED)
 3. Mappa 1A-3 - Campo della Mano Rossa (griglia strategica: L1-REVISED → MAPPA 1A-3 REVISED)
 
@@ -97,44 +97,28 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 
 ## 🔍 SESSIONE 1: L'OMBRA SULLA MONTAGNA
 
-### MAPPA 1A-1: IL SENTIERO NASCOSTO
-**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 REVISED (20×100, 1,5 m)
-**Immagine:** [148] `hammerfist-1a1.png` — **reale (C3)**: `immagini/13.webp` (mappa tattica), `immagini/sentieroNascosto.webp` + `immagini/00_PM.webp` (arte)
+### MAPPA 1A-1: LA SALITA IN QUATTRO FOGLI
+**Fonte unica:** `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (griglie) e `sentiero-specchio/SENT-F1..F4.json` (contratti, `compile_map_json.py`)
+**Immagini:** [148] `salita-stampa/foglio1…4-giocatori.png` e `salita-stampa/foglio1…4-dm.png`
+**Sezione griglia in L1:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 (rimando al master)
 
-**Tipo:** Infiltrazione tattica  
-**Scala:** 1 quadrato = 1,5 metri (la griglia della L1)  
-**Quota:** il fondo del canyon a ~550 m s.l.m., +30 m sulla piana `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
-**Livello Sfida:** CD 5-12 (variabile approccio)
+**Tipo:** Infiltrazione (salita)  
+**Scala:** 1 quadrato = 1,5 metri; quattro fogli da 20 × 25 quadretti (30 m × 37,5 m)  
+**Quota:** cengia di 3 m di larghezza, lunga circa 220 m; da 0 a +60 m sulla piana (520 → 580 m s.l.m.), +15 m per foglio `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
+**Livello Sfida:** pattuglia di 3 goblin cavalcatori su 3 worg (goblin GS 5, worg 6 DV; EL 9)
 
 **Descrizione Scenario:**
-Il gruppo di ricognizione nanico (Borin, Dara, Harbek, Nala) deve attraversare un canyon roccioso stretto al crepuscolo. Il sentiero nascosto si snoda tra massi aguzzi offrendo copertura parziale, ma interseca il percorso di una pattuglia orchesca: 3 Orchi in sella a Worg (lupi giganti mostruosi).
+La salita è una cengia larga 3 m: a est la parete, a ovest il vuoto fino alla piana. I pregen partono in fondo al foglio 1 e salgono fino al Torrione, in cima al foglio 4. La pattuglia parte dalla cima del foglio 4 e scende. Il dettaglio di ogni foglio sta nel master DEF-1.
 
 **Elementi Tattici Chiave:**
-- **Terreno:** Rocce impraticabili (zone grigie), sentiero normale (zone chiare)
-- **Copertura:** Rocce elevate offrono copertura parziale (+4 AC)
-- **Pattuglia:** 3 Orchi su Worg, patrol pattern regolare ogni 5 minuti
-- **Obiettivo:** Superare senza allertare (prove Nascondersi CD 18, Muoversi Silenziosamente CD 20)
+- **Terreno:** cengia di 3 m, parete a est, vuoto a ovest; pendenze a gradini di quadretto
+- **Fogli:** 1 (0 → +15 m), 2 (+15 → +30 m, massi), 3 (+30 → +45 m, ponte di 3 × 6 m), 4 (+45 → +60 m, raffica)
+- **Ripari:** in ogni foglio nicchia (N), fenditura (F), spiazzo (S) e appiglio (A); lo spiazzo dà +4 a Nascondersi contro il worg, +6 se invisibili
+- **Pattuglia:** 3 goblin su worg; la spinta del worg è una forza contrapposta, +3 (in carica +5)
 
-**Layout Mappa:**
-```
-NORD (Verso Torrione) ↑
-═══════════════════════════════
-║ GOLE ROCCIOSE (Impraticabili)
-║     Sentiero . . . . . .
-║         Copertura Rocciosa ⛰
-║ . . . . . . . . . . . . . .
-║    PATTUGLIA WORG 🐺🐺🐺
-║         (3 Orchi)
-║ . . . . . . . . . . . . . .
-║  B D T N (Punto Partenza PG)
-═══════════════════════════════
-SUD ↓
-```
+**Layout Mappa:** vedi i quattro fogli in `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`, uno dopo l'altro.
 
-**Conseguenze:**
-- **Successo Stealth:** Bonus +2 Iniziativa battaglia finale, intelligence completa
-- **Combattimento:** -1 morale truppe naniche (scoperta precoce)
-- **Fallimento Totale:** Orda nemici allerta, controffensive preparate
+**Conseguenze:** rimando al master `ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4.
 
 ---
 
@@ -247,7 +231,7 @@ Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfet
 - 20 War Adepts sparsi (Palle Fuoco, Raggi)
 
 **200m - BOMBARDAMENTO PESANTE:**
-- 8 Giganti (il masso ha incremento 36 m e arriva al massimo a 180 m: da qui non tirano. Salgono la strada fino al gomito a ~100 m dalle mura e tirano da lì, 3d8)
+- 8 Giganti (il masso ha incremento 36 m e arriva al massimo a 180 m: da qui non tirano. Salgono la strada fino al gomito a ~100 m dalle mura e tirano quando arrivano a 180 m, 2d6+8)
 - 2 Ettin (Supporto)
 
 **170m - COMANDO CENTRALE:**
@@ -299,7 +283,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 
 **NORD - CUORE MONTAGNA:**
 - Montagna solida impenetrabile
-- Bastione Nord B1-B2 (terrazza a +120 m, 20 m sopra il cortile interno; B2 è la torre nord della fortezza del 372)
+- Bastione Nord B1-B2 (terrazza a +120 m, 20 m sopra il cortile interno; B2 è una costruzione del 1372: la torre nord della fortezza del 372 è inglobata nel muro nord)
 - Scala interna alla cittadella, dietro il portale dell'atrio
 
 **CENTRO - CORTILE INTERNO:**
@@ -548,19 +532,19 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 
 **Attaccanti Coinvolti:**
 - **Giganti (partono a ~210 m):** Lanciano massi vs mura/torri
-  - Gittata: incremento 36 m, al massimo 180 m (SRD). Salgono la strada fino al gomito a ~100 m dalle mura e tirano da lì, a −4; sulla strada sono bersagli per le baliste
-  - Danni: 3d8 per masso
+  - Gittata: incremento 36 m, al massimo 180 m (SRD). Salgono la strada fino al gomito a ~100 m dalle mura e tirano solo da 180 m, mai prima del round 3 (dal gomito a −4); sulla strada sono bersagli per le baliste
+  - Danni: 2d6+8 per masso
   - Target prioritari: Torri (distruggere baliste), Cancello (creare breccia)
   - Frequenza: 1 masso/2 round per gigante (8 giganti = 4 massi/round)
 
-- **War Adepts (250m):** Lanciano incantesimi ad area
-  - *Palla di Fuoco* (20d6, raggio 6m) vs concentrazioni difensori
-  - *Raggio Rovente* (10d6 linea) vs baliste
+- **War Adepts (250 m):** fuori gittata finché non avanzano
+  - *Palla di Fuoco* (6d6, raggio 6 m) vs concentrazioni difensori, da 190 m
+  - *Raggio Rovente* (4d6, un raggio) vs baliste, solo a 12 m
   - Target prioritari: Bastioni (uccidere difensori), Baliste
   - Frequenza: 20 adepti, staggered (costante copertura magica)
 
 **Movimento Fanteria:**
-- Avanzano da 200m → 80m (30m/round, 4 round)
+- Avanzano dal fondo del pendio fino a 80 m (30 m/round)
 - Mantengono formazioni compatte
 - Scudi alzati vs frecce naniche (AC +2)
 
@@ -992,7 +976,6 @@ Multi-threat simultaneous:
 - Se miss: React post-attack (Damage already done)
 
 **DARA:**
-- Ranger Favored Enemy (Goblinoids): +4 vs Hobgoblin/Bugbear
 - Position: Elevated stalagmite (Scalare CD 10, +2 di circostanza per il terreno rialzato)
 - Precise Shot: Target Bugbear mixed melee
 
@@ -1308,7 +1291,7 @@ Banner Hammerfist re-raised mura. Nani cheer. PG heroes celebrated. Campagna con
 ## 📊 RIEPILOGO COMPLETO MAPPE
 
 ### Sessione 1: Ricognizione (3 mappe)
-- 1A-1: Sentiero Nascosto [148]
+- 1A-1: La salita in quattro fogli [148]
 - 1A-2: Torrione Vedetta [149]
 - 1A-3: Campo Mano Rossa [150]
 

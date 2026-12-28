@@ -227,7 +227,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 - **Dal riconoscimento di Aegis Fang.** Dal turno dopo il primo canto di Aegis Fang, o il primo colpo dell'ascia, sa chi ha davanti e ha un bersaglio solo: Thorik. Lo prende in bocca, una volta, quando lo decide lui. Il soffio che non serve alla presa va su chi cura: ha visto chi tiene in piedi i nani `[CANONE — DM 2026-11-15]`.
 - **Fuori dalla portata dell'ascia** `[proposta A — Jfs 2026-12-01]`. Dal riconoscimento di Aegis Fang non va mai a portata di Thorik se non per la presa (round 18) e per finirlo a terra (round 21-23). Con *Fluttuare* resta fermo in aria almeno 18 m sopra il punto più alto dove sta un PG: col camminamento della cinta a 12 m sono 30 m dal suolo (33 dai bastioni, 38 dalle torri). Aegis Fang è ritornante e Thorik la può lanciare ogni round, ma come arma da lancio improvvisata ha incremento 3 m e al massimo 15 m (canone verificato il 2026-10-19, `plans/esperimenti/giro-arc08-2026-10-19/VERIFICA.md` r.25).
 - **Il soffio dall'alto costa** `[proposta A — Jfs 2026-12-01]`. Da 18 m sopra il bersaglio una linea di 30 m scende in diagonale ripida e tocca terra solo in fondo: prende chi sta lì, pochi quadretti, non una fila di difensori. È il prezzo della prudenza, e Fauci lo paga: dall'alto soffia su un bersaglio solo, chi cura (come già vuole la scheda); per spazzare una fila deve scendere a 9-12 m, e lo fa solo dove Thorik non c'è.
-- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino a 4,5 m più su (SRD *Jump*: portata verticale di una creatura Grande, 16 piedi ≈ 4,5 m), quindi 16,5 m. La quota si conta dal punto di partenza, non dal suolo: dal camminamento della cinta, a 12 m, vuol dire 28,5 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
+- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino alla sua portata più su, 1,5 m da Medio e 3 m da Grande (SRD, *Reach*), quindi 13,5 m o 15 m (l'attacco parte comunque dopo l'atterraggio). La quota si conta dal punto di partenza, non dal suolo: dal camminamento della cinta, a 12 m, vuol dire 30 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
 - **La nebbia su chi vola** `[proposta A — Jfs 2026-12-01]`. La prima volta che un PG in volo lo ferisce da lontano (Artemis, o chi beve una pozione di *volare*), nel suo turno dopo usa la bacchetta di *nube di nebbia* su di lui, se non è un round già scritto qui sotto. Chi è dentro non lo vede: per tirargli deve uscire dalla nebbia o indovinare il quadretto. Se Hella la disperde con *folata di vento*, la rimette la volta dopo che le serve, finché ha cariche e non ha di meglio.
 - **La pozione** `[proposta A — Jfs 2026-12-01]`. La beve sempre al round 14: vale dal 14 al 18. Gli dà +1 al morso della presa (+39 contro Thorik, +41 invisibile), +1 alla CA e il volo a 54 m (52 m se ha la cicatrice della tabella B4, che gli toglie 2 m), che al round 18 gli lascia più strada per risalire dopo il morso.
 - **Picchiata (in Sessione 4, round 15-17).** Leggere una pergamena o lanciare un incantesimo è un'azione standard (SRD), e prima della picchiata ne fa una per round: round 15 *immagine speculare* (o *dissolvi magie*), round 16 *nebbia acida*, round 17 *invisibilità superiore*, che dura fino al round 23 e copre la presa e il duello `[CANONE — DM 2026-11-21, card]`. Se gli servono sia *immagine speculare* sia *dissolvi magie*, l'immagine passa al round 13.
@@ -858,13 +858,13 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Lotta:** +15
 **Attacco:** *Arco Lungo Composito Potente (+3) +3* +20 a distanza (1d8+6/x3)
 **Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3), o *Asce da Mano +2* +17/+12/+7 (1d6+5) con una; con due, senza il talento, +13/+8/+3 (1d6+5) e +9 (1d6+3)
-**Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
+**Abilità Speciali:** Nemico Prescelto (Orchi +4, Giganti +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Capacità del Cragtop Archer 4° (Races of Stone):** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1. `[CANONE — DM 2026-12-18, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Mountain Warrior (Races of Stone, prerequisito del Cragtop Archer: Sopravvivenza 5 gradi e BAB +3), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) (`[CANONE — DM 2026-12-16, card «Dara: Tiro Lontano»]`: occupa lo spazio generale che Resistenza Fisica lasciava libero; porta l'incremento di gittata dell'arco lungo composito a 49,5 m, come scrivono carta e ARC08-02). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Mountain Warrior, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
 
 *Nota sui talenti:* sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-17).
-**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Abilità:** Osservare +18, Ascoltare +18 (+22 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
@@ -879,9 +879,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > l'arco +12 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +20.
 > Talenti: cinque a scelta, quanti ne ha un 12° livello (1°, 3°, 6°, 9°, 12°, SRD); Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-18).
 > <!-- storico: fino al 2026-11-19 «Non SRD (DM 2026-10-18, vince la versione più forte): Tiro in Corsa resta, con Mobilità aggiunta come suo prerequisito SRD», due talenti oltre il conto -->
-> PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sette ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
-> bonus +6/+4/+2 vengono dall'Esploratrice dei Picchi, classe non dell'SRD
-> [Private source — classe della campagna]. Restano come la scheda li dà.
+> PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sette ci stanno: in PF1e la scheda è legale. I due nemici prescelti (orchi +4, giganti +2) sono quelli del ranger 8° dell'SRD: scelta del DM 2026-12-25 `[CANONE — DM 2026-12-25, card «+4, come da regole»]`. L'Esploratrice dei Picchi non ne aggiunge un terzo.
 > Il bonus vale a colpire e ai danni: è la lettura di PF1e (Ranger, Favored
 > Enemy), ⚠️ non SRD 3.5, che lo dà ai danni e a cinque abilità e non ai
 > tiri per colpire (ADR-0118). Fra le letture legali il DM tiene la più
@@ -924,7 +922,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   1° (CD 17): *Cura Ferite Leggere* (x4), *Benedizione* (x2), *Favore Divino*, *Santuario* (D)
 *   0°: *Guida*, *Individuazione del Magico*, *Luce*, *Riparare*, *Resistenza*, *Virtù*
 **Talenti:** Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune [Private source — Forgotten Realms Campaign Setting].
-**Abilità:** Concentrazione +20, Conoscenze (religione) +8, Sapienza Magica +16, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Ascoltare e Osservare erano +5: con Sag 22 sono +6.
+**Abilità:** Concentrazione +20, Conoscenze (religione) +8, Sapienza Magica +16, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Ascoltare e Osservare erano +5: con Sag 22 sono +6.
 **Lingue:** Comune, Nanico, Terran.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Simbolo Sacro di Mithral*.
 
@@ -982,7 +980,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*
 **Caratteristiche:** For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 (Cos 18 per i pf)
 **Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata al posto della Competenza nello Stocco, che un bardo ha già).
-**Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
 **Equipaggiamento:** *Armatura di Cuoio +2* `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»: il *Kit da Scasso Perfetto* torna sulla scheda; l'armatura resta di cuoio +2, senza effetto «Senza Tracce»]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 
@@ -1154,12 +1152,13 @@ Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasfere
 
 ### **COMPOSIZIONE E STRUTTURA TATTICA**
 
-L'esercito è organizzato in quattro linee d'assalto principali, con supporto aereo e sui fianchi.
+L'esercito è organizzato in quattro linee d'assalto principali, con un parco d'assedio, il supporto aereo e il supporto sui fianchi.
 
 *   **1ª LINEA - ONDATA D'URTO (450 unità):** Fanteria Hobgoblin e Orchesca per assorbire le difese iniziali.
 *   **2ª LINEA - FORZA D'URTO (233 unità):** Unità più resistenti, sergenti e comandanti di campo per sfondare le brecce.
-*   **3ª LINEA - SUPPORTO E ARTIGLIERIA (45 unità):** Giganti per il bombardamento e maghi per il controllo del campo.
+*   **3ª LINEA - SUPPORTO E ARTIGLIERIA (55 unità):** 8 Giganti delle Colline e 2 Ettin per il bombardamento; 20 War Adepts, 15 Doom Hand Warpriests e 10 Shamani Draconici per il controllo del campo `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]`.
 *   **4ª LINEA - COMANDO E RISERVA (66 unità):** Il comando centrale, protetto e pronto a sfruttare le debolezze nemiche.
+*   **PARCO D'ASSEDIO E GENIO (45 unità):** 16 orchi serventi delle catapulte, 16 hobgoblin guastatori, 2 ogre Frantumapietra, 2 troll dell'ariete e 9 goblin carrettieri `[CANONE — DM 2026-12-25, delegata: il parco d'assedio]`; statistiche in `ARC08-04` §2.
 *   **SUPPORTO AEREO (1 unità):** Fauci di Palude e il suo cavaliere per terrorizzare e colpire punti strategici.
 *   **FIANCHI (50 unità):** Cavalcature veloci per aggirare le difese.
 ---
@@ -1171,6 +1170,7 @@ L'esercito è organizzato in quattro linee d'assalto principali, con supporto ae
 *   **Élite:** Cavaliere Hobgoblin (GS 11), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5).
 *   **Supporto Magico:** Doom Hand Warpriests (GS 8, **Tattica:** potenziano le prime linee e usano *Dissolvi Magie*), War Adepts (GS 6, **Tattica:** aprono con *Palla di Fuoco* sulle unità compatte), Shamani Draconici (GS 5, **Tattica:** forniscono resistenza al fuoco e buff).
 *   **Artiglieria:** Giganti delle Colline (GS 7, **Tattica:** bombardano le mura da lontano), Ettin Standard (GS 6).
+*   **Parco d'assedio e genio (45):** orchi serventi, hobgoblin guastatori, ogre Frantumapietra, troll dell'ariete e goblin carrettieri (numeri e schede in `ARC08-04` §2).
 *   **Cavalleria:** Goblin Worg Riders (GS 3, **Tattica:** aggirano i fianchi per colpire arcieri e maghi).
 *   **Fanteria Pesante:** Hobgoblin Guerrieri (GS 2, **Tattica:** la spina dorsale dell'esercito, avanzano dopo la prima ondata).
 *   **Fanteria Leggera:** Hobgoblin Standard (GS 1/2), Fanteria Orchesca (GS 1, **Tattica:** carne da cannone per assorbire le prime perdite).
@@ -1192,6 +1192,12 @@ L'esercito è organizzato in quattro linee d'assalto principali, con supporto ae
 <div style="page-break-before:always"></div>
 
 ### **UNITÀ DI BATTAGLIA COMPLETE: ESERCITO DELLA MANO ROSSA**
+
+> **Nell'assedio col libretto questi non sono i numeri dei reparti.** Valgono
+> quelli di `ARC08-18` §11, già da orda terrificante: AU e DU sono 13 e 23 per
+> gli hobgoblin, 9 e 21 per i guerrieri, 9 e 17 per gli orchi, 10 e 20 per i
+> lupi e goblin. Per la ferocia non si somma nulla `[CANONE — DM 2026-12-25]`.
+> Qui sotto ci sono i valori di base, che la ferocia non cambia.
 
 #### **FANTERIA HOBGOBLIN (30 Unità, 300 creature)**
 *Fanteria Standard, 1ª Linea*
@@ -1616,7 +1622,7 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 
 
 ### **OBIETTIVO:**
-I PNG sopravvissuti devono proteggere Re Thorek morente e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
+I PNG sopravvissuti devono proteggere Re Thorek avvelenato e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
 
 ### **MAPPA: IL CUORE DELLA MONTAGNA**
 > 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m)
@@ -1640,7 +1646,7 @@ IL CUORE DELLA MONTAGNA - CAVERNA SACRA (100m x 80m)
 ▓    RE 3      MORADIN      RE 4  ▓
 ▓              (CENTRO)           ▓
 ▓                👑               ▓
-▓         [RE THOREK MORENTE]     ▓
+▓         [RE THOREK FERITO]      ▓
 ▓                                 ▓
 ▓ [T] 🛡️ CERCHIO 🛡️ DIFENSIVO 🛡️ ▓
 ▓  ⛪[DANA] 🛡️ 🔵 🛡️ 🔵 🛡️     ▓
@@ -2705,8 +2711,9 @@ CERIMONIA DELLE ASCE - TRAMONTO
 ### **ESERCITO DELLA MANO ROSSA (900 unità)**
 *   **Comandanti:** Fauci di Palude (GS 16), Generale Grimjaw (GS 15), Gorthak il Trifronte (GS 12)
 *   **Élite:** Cavaliere Hobgoblin (GS 11), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5)
-*   **Supporto Magico:** Doom Hand Warpriests (GS 8), War Adepts (GS 6), Shamani Draconici (GS 5)
-*   **Artiglieria:** Giganti delle Colline (GS 7), Ettin Standard (GS 6)
+*   **Supporto Magico:** 15 Doom Hand Warpriests (GS 8), 20 War Adepts (GS 6), 10 Shamani Draconici (GS 5) `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]`
+*   **Artiglieria:** 8 Giganti delle Colline (GS 7), 2 Ettin Standard (GS 6)
+*   **Parco d'assedio e genio (45):** orchi serventi, hobgoblin guastatori, ogre Frantumapietra, troll dell'ariete, goblin carrettieri (`ARC08-04` §2)
 *   **Cavalleria:** Goblin Worg Riders (GS 3)
 *   **Fanteria Pesante:** Hobgoblin Warrior 3 (GS 2)
 *   **Fanteria Leggera:** Hobgoblin Standard (GS 1/2), Fanteria Orchesca (GS 1)
@@ -2865,6 +2872,8 @@ SCALA: Orizzontale ~ 20m per sezione | Verticale ~ 3m per livello
 QUOTE (sul cortile esterno, che è +80 m sulla piana): scarpa di 20 m con due scale,
 cortile interno +20 m, bastioni nord +40 m. La fortezza del 372 era il cortile
 interno e la torre nord; il ripiano esterno era la spianata degli arieti.
+LA TORRE DELLE CAMPANE del 372 nel 1372 è inglobata nel muro nord; B2 è una
+costruzione nuova [CANONE — DM 2026-12-24].
 
                                                                    (MONTAGNA)
                                                                     /
@@ -3029,7 +3038,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Ruolo:** Cecchino, scout, cacciatrice di élite.
 *   **Statistiche Chiave:** PF 102, CA 20, Attacco Arco +20/+15/+10 (1d8+6/x3)
 *   **Abilità Principali:**
-    *   **Nemico Prescelto:** +6 a colpire e ai danni contro gli Orchi, +4 contro i Giganti, +2 contro i Draghi.
+    *   **Nemico Prescelto:** +4 a colpire e ai danni contro gli Orchi, +2 contro i Giganti.
     *   **Munizioni Speciali:** Usa le frecce anatema/ricercanti contro i bersagli giusti.
     *   **Comando Balestrieri:** Con un'azione, dai +4 al tiro per colpire a un'unità di balestrieri.
 *   **Tattica:** Trova una posizione sopraelevata, elimina i comandanti e i maghi nemici, usa la tua conoscenza del terreno per preparare imboscate.
@@ -3135,7 +3144,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **For** 16, **Des** 18, **Cos** 18 | | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)**.
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+4)**, **Giganti (+2)**.
 *   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.

@@ -50,7 +50,7 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 
 - Si dichiara prima di tirare: in alto, in lungo o obliquo, e verso dove.
 - La tabella dà il massimo: si può saltare meno. Se il bersaglio è più lontano, si atterra dove arriva il salto.
-- L'altezza si conta da dove si parte. L'arma arriva più su dei piedi: 3 m da Medio, 4,5 m da Grande.
+- L'altezza si conta da dove si parte. All'altezza dei piedi si aggiunge la portata: 1,5 m da Medio, 3 m da Grande. Tordek combatte a mani nude e non ha armi con portata.
 - Dopo il salto resta l'azione standard: un attacco solo, non tutti gli attacchi del round. L'attacco è **dopo l'atterraggio**, non in cima al salto.
 - Il Salto Fiammeggiante non fa danni da caduta: né a chi salta né per la discesa dal punto più alto. Le cadute per altre cause seguono le regole normali.
 - Il Salto Fiammeggiante non è una carica: la carica è a round completo, il salto è un'azione di movimento. Chi vuole caricare saltando usa Attacco in Salto con la prova di Saltare normale. Salto Fiammeggiante e carica non si sommano nello stesso round.
@@ -211,13 +211,13 @@ Poi un attacco, con la CA normale (nessuna carica, nessun +2 e nessun −2):
 
 **Il confronto.** Contro un bersaglio a terra a 9 m: la carica con Attacco in Salto dà +8 e 1d10+25 con CA −2. Il Salto Fiammeggiante (7 punti) dà +6 e 1d10+15 con CA normale, più l'anello di fuoco, e arriva fino a 21 m. Il primo colpisce più forte; il secondo arriva più lontano e non scopre la guardia.
 
-**D. Il drago a 19,5 m di quota.** Il colpo parte dopo l'atterraggio, a terra. La casa dà 3 m di altezza del braccio per un Medio (regola della casa, presa dalla scheda, non SRD).
+**D. Il drago a 19,5 m di quota.** Il colpo parte dopo l'atterraggio, a terra. Il conto parte da terra e aggiunge la portata: 1,5 m da Medio, 3 m da Grande (SRD, *Reach*).
 
-- 19,5 m sono 13 quadretti. Meno 3 m del braccio: servono 16,5 m di salto in alto, cioè **11 punti** (16,5 ÷ 1,5 = 11).
-- 12°: al massimo 7 punti (tiro 37), cioè 10,5 m in alto. Con il braccio, 13,5 m. **Non arriva.**
-- `[IPOTESI 13°]` Al massimo 8 punti, cioè 12 m, più 3 m: 15 m. **Non arriva.**
-- Salto normale in alto: 1 quadretto ogni 20 del tiro (SRD, *Jump*: altezza in piedi = tiro ÷ 4, quindi quadretti = tiro ÷ 20). Il massimo è 1d20+33 = 53, cioè 2 quadretti, 3 m, più 3 m di braccio: 6 m. **Non arriva.** Per di più la CD sarebbe 4 × 55 piedi = 220 (11 quadretti da 5 piedi; SRD, *Jump*, salto in alto: CD 4 per piede).
-- Il drago resta fuori portata: serve il volo di Hella o un altro modo di salire.
+- 19,5 m sono 13 quadretti. Da Medio, meno 1,5 m di portata: servono 18 m di salto in alto, cioè **12 punti** (18 ÷ 1,5 = 12). Da Grande, meno 3 m: 16,5 m, cioè **11 punti**.
+- 12°: al massimo 7 punti (tiro 37), cioè 10,5 m in alto. Con la portata, 12 m da Medio e 13,5 m da Grande. **Non arriva.**
+- `[IPOTESI 13°]` Al massimo 8 punti, cioè 12 m: con la portata 13,5 m da Medio e 15 m da Grande. **Non arriva.**
+- Salto normale in alto: 1 quadretto ogni 20 del tiro (SRD, *Jump*: altezza in piedi = tiro ÷ 4, quindi quadretti = tiro ÷ 20). Il massimo è 1d20+33 = 53, cioè 2 quadretti, 3 m: con la portata 4,5 m da Medio e 6 m da Grande. **Non arriva.** Per di più la CD sarebbe 4 × 55 piedi = 220 (11 quadretti da 5 piedi; SRD, *Jump*, salto in alto: CD 4 per piede).
+- Da terra il drago resta fuori portata: serve il volo di Hella o un altro modo di salire. Partire dalle mura non cambia il momento del colpo, che viene dopo l'atterraggio.
 
 ### Il tetto di movimento: dove il foglio e l'SRD divergono
 
@@ -238,7 +238,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.
-8. Altezza del colpo: 3 m da Medio, 4,5 m da Grande, regola della casa presa dalla scheda; è quanto arriva in alto il braccio armato, non la portata SRD (Reach). Vale anche nel Fiammeggiante. Altezze misurate dal punto di partenza.
+8. Altezza del colpo: la portata SRD (*Reach*), 1,5 m da Medio e 3 m da Grande; oltre serve un'arma con portata, che Tordek non ha. Vale anche nel Fiammeggiante. Altezze misurate dal punto di partenza. Scelta di Jfs del 13/12, supera i 3 m e 4,5 m del 1/12.
 9. Nome del potere: «Salto Fiammeggiante», unificato il 2026-12-01 nelle schede 04, 05 e 06 (.md e .html). Restano «Salto Infuocato» nel file 01, Versione 1 superata, e le copie della 05 («Final», «copy 2»), archiviate il 2026-12-03 in `_ARCHIVIO/duplicati-05-2026-12-03/`.
 10. Il Fiammeggiante non ha tetto di distanza: ignora le regole normali di Saltare. Il PDF del giocatore è la verità; questo foglio lo spiega (Jfs, 11:21Z).
 11. Carica e monaco (correzione di Jfs del 6/12). Tordek è un monaco e non usa armi: combatte a pugni e calci. Il conto è sul colpo senz'armi, con il dado 1d10 (SRD, *Monk*, tabella: 8°-11°). Dal conto sono tolte l'ascia, l'arma a due mani e il «triplo» del Poderoso: il Poderoso sul colpo senz'armi è ×1, e raddoppia solo con Attacco in Salto. La scheda PCGen elenca un'ascia nell'inventario: non entra nei conti. Il bonus di Forza ai danni senz'armi è pieno ×1 (SRD, *Monk*, Unarmed Strike: «full Strength bonus»). Il riferimento dei manuali ammessi: *Complete Adventurer* per Attacco in Salto, *Complete Warrior* per Calcio Volante e Calcio Rotante (testi da PCGen, non letti sul libro).

@@ -930,7 +930,7 @@
 // `titolo`: il titolo (o i titoli) di una tabella che chiude il capitolo.
 // Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
 // con la tabella, al posto della riga di `sezione` (R-348).
-#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, pesi: none, ..celle) = {
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, pesi: none, grandi: false, intera: false, ..celle) = {
   // `misurata` è la griglia tutta giustificata: decide se la tabella scavalca.
   // `griglia` è quella che si stampa, con la prima colonna (i nomi, in celle
   // strette) a bandiera, perché la giustificazione ci apriva buchi (R-348).
@@ -938,7 +938,7 @@
   // tutta pagina (da 1430 a 1445 pagine sui 22 booklet). La sillabazione resta,
   // sennò una parola lunga esce dalla cella.
   let misurata = table(
-    columns: if pesi == none { n } else { pesi },
+    columns: if pesi != none { pesi } else if grandi { (auto,) * n } else { n },
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
     fill: (_, row) => if row == 0 { seppia.lighten(60%) }
@@ -958,13 +958,24 @@
     }
     // tabella dei poteri (colonne pesate): la riga non si spezza fra due pagine
     set table.cell(breakable: false) if pesi != none
+    // riquadro dei numeri di una scheda: valori grandi, etichette piccole
+    show table.cell: it => if not grandi { it } else {
+      set align(center)
+      set par(justify: false)
+      set text(size: if it.y == 0 { 8.5pt } else { 16pt })
+      it
+    }
     misurata
   }
   let corpo = {
     titolo
     if presenta != none { attacco(presenta, tabella: true, rientro: rientro) }
-    block(breakable: true, griglia)
+    // colonne pesate (carte dei poteri, schede): 3pt d'aria dalla linguetta del margine
+    block(breakable: not intera, if pesi == none { griglia } else { pad(x: 3pt, griglia) })
   }
+  // `<!-- tabella: intera -->`: titolo e tabella in un blocco solo, che passa
+  // intero alla colonna o alla pagina dopo
+  let corpo = if intera { block(breakable: false, width: 100%, corpo) } else { corpo }
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in
   // fondo alla pagina finiva sulla stessa linea della didascalia di un
   // ritratto nella colonna sopra, 7 pt dentro lo spazio riservato (booklet

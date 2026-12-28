@@ -5414,6 +5414,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-072
 - **Temi:** chiusura piani render-mappe import-ultraclear audit-scripts automazione-stato-sessioni milestone-1.5.0
 - **Origine:** il coordinatore, 9/12, sul nodo R-072 dell'audit del 30/11.
+- **Coda:** `chiudere-render-mappe-e-altri-tre-piani`
 - **Testo:** PIANO-RENDER-MAPPE-FEDELTA-DETTAGLI, PIANO-IMPORT-ULTRACLEAR-ASCII-TO-JSON e PIANO-AUDIT-SCRIPTS-QUALITA-E-CONTRATTI passano a «✅ completo» in testa al piano, in INDEX (100%) e in CHANGELOG. I residui sono condizioni scritte, non lavoro aperto: i callout ancorati di RENDER aspettano «un caso vero» (Jfs, 13/11); il gancio `--json-report` di IMPORT è dell'editor visuale (PIANO-EDITOR-VISUALE-MAPPE, §8 ed E5); shellcheck bloccante e convertitori con i test di AUDIT sono criteri della milestone v1.5.0 (`shellcheck-bloccante`, `convertitori-test` in `plans/milestone.json`).
 - **Decisioni:** PIANO-AUTOMAZIONE-STATO-SESSIONI non si chiude: manca il collaudo di `dm.py session end` su una sessione vera, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Il nodo R-072 resta `[ ]` con la nota «3 piani su 4». Le voci ⬜ del gancio e della migrazione in INDEX (IMPORT) sono passate a ✅ con la data, non cancellate.
 - **Verifica:** il 9/12 `render_map_svg.py --strict --tutti-i-master` esce 0; `validate_maps.py` dà 73 SVG in 10 cartelle e 47 master, tutti allineati; `tools_manifest.py --check` dà 176 tool conformi, 0 warning; pytest su `test_import_ultraclear.py`, `test_contratti_mappe.py` e `test_tools_manifest.py` 32 passati; `test_tools_manifest.py` e `test_determinism.py` 11 passati. Il «70/70 test» del 24/7 non si è potuto riprodurre come cifra e non è stato ripetuto come misura attuale.
@@ -5941,6 +5942,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-295
 - **Temi:** r-295 architettura documentazione diagrammi mermaid readme indice
 - **Origine:** audit settimanale (`documentazione_allineata.py --attiva`, regola c) e richieste del coordinatore del 14/12 e del 16/12; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Coda:** `aggiornare-la-documentazione-di-architettura`
 - **Testo:** `docs/explanation/ARCHITETTURA.md` cita ora ogni ADR da 0174 a 0188 (0186 non esiste). Nuovi: §10.7 (il giudice automatico della prosa resta fuori dal flusso, ADR-0174), §14.3 (dalla richiesta al nodo, alla milestone, alla sveglia, con ADR-0177, 0178, 0180 e 0183), §19.4 (la porta del motore e le interfacce, ADR-0181), §19.5 (il libro letto in memoria, ADR-0182); righe in §12 per ADR-0185, 0187 e 0188; la catena composta (ADR-0175) in §14.1; il cancello dei fatti del README (ADR-0176) in §17; la regola della fonte letta (ADR-0179) in testa; tre righe in §21.
 - **Decisioni:** il numero di diagrammi sale da 33 a 36 e README e `docs/INDEX.md` lo dicono. Lo stato di ogni ADR è quello del file: 0175, 0178, 0180 e 0183 sono «proposta», e il testo lo dichiara. Per ADR-0181 il testo dice che la porta in `dmcore/` e l'API non esistono ancora (nessuna cartella `interfacce/` sul disco): è la direzione accettata, non il codice.
 - **Verifica:** misura prima e dopo: ADR da 0174 a 0188 citati 1 su 14 (solo 0184) contro 14 su 14; `documentazione_allineata.py --attiva --json` attiva (regola c) contro non attiva; `validate_docs.py --readme-fatti` verde con 36 diagrammi e 18 skill.
@@ -7565,3 +7567,516 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** bocciata la regola a un lettore, non valutabile quella a due: sui read-aloud delle serate (184 frasi, 2873 parole) due lettori ne segnano 17, meno delle 20 coppie per i giudici, e il numero non si abbassa. Nessuno standard, nessun altro tentativo: resta un aiuto alla rilettura, e le frasi segnate da due lettori si correggono comunque (Jfs voleva lo standard solo se la misura migliorava davvero). La passata di correzione si fa comunque su ogni testo di gioco nuovo o riscritto, prima della stampa (Jfs, 24/12 alle 23:36): `italiano-nativo.md` §8 e `GUIDA-BOOKLET-E-PDF.md` §9, senza cancello.
 - **Misura:** «basta un lettore» sul libretto congelato: densità -27% e -18%, giudici 15/14/15 e 12/14/13 su 20, non passa. Prova su 199 frasi: un lettore 87% dei calchi e 62% di quelli veri, due lettori 78% e 34% (10 su 29). Lo stesso testo «prima» ha dato 17,1 e 5,9 per 1.000 in giri diversi.
 - **Questioni aperte:** il costo in token per booklet non è misurato. Istruzioni dei lettori, elenco e risultati stanno in `/mnt/project-files/italiano-2026-12-24/controllo/serate/`, fuori dal repo.
+
+### MS-0610 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-364
+- **Temi:** arc-08 battaglia campale libretto urgenze sorvolo gesti simulatore scaramuccia pregen canone
+- **Origine:** incarico di Jfs del 24/12: rifinire i manuali della campale che sono nell'arco, senza manuali nuovi, con giocatori e DM distinti, esempi a gradini, pregen e unità speciali; il 6 gennaio si prova con scaramucce dalla semplice alla complessa.
+- **Testo:** `ARC08-18` riscritto; fogli `ARC08-05`, `06`, `07` per la scaramuccia al ponte; simulatore in `plans/esperimenti/battaglia-campale-2026-12-24/`. Ai lettori simulati i punti oscuri del libretto sono scesi da 4/4/11 a 0/0/0 in tre giri; nella scaramuccia, al terzo giro, due lettori su tre senza punti oscuri e il terzo uno solo, poi chiuso. Sono letture simulate, non il tavolo. I numeri dei giudici a freddo sul testo di partenza: giocatori 6/10, DM 4/10.
+- **Decisioni:** di Jfs: 2 urgenze al giorno, una da due eroi, orda che reagisce, orsi e fumo, tutorial a gradini, pausa col foglio perdite, «Comandare non due round di fila», finale fisso con perdite possibili, libretto ai giocatori prima del DM (card «Sì, si parte»); il sorvolo di Fauci colpisce un solo reparto di balestrieri; l'eroe del settore caduto continua altrove; un solo modo di gioco per tutto il gruppo, di norma B; la tabella «Chi difende cosa» segue lo schema originale, con chi muove e i sostituti. Del thread, reversibili: Yrsa al Cancello, duello col comandante al primo dei due round dell'urgenza, con la retroguardia nemmeno 0 PFU costa morale, soglia della scaramuccia a 18. Del coordinatore, regole di prova e non canone: 2 PFU senza tiro ed eroe ferito senza 3d6.
+- **Misura:** 62 test del simulatore verdi, ora lanciati anche dalla CI. INFERRED aperti da 107 a 118 e box read-aloud da 609 a 614 nella prima parte; a fine giornata 125 e 621 (baseline aggiornata). Regole di partenza, senza brecce nei giorni 1-2: 73% giocando bene, 19% a caso. Scaramuccia, vittorie simulate 74/80/86% con scelte buone al 50/60/70. Durata dei round stimata 40-95 minuti se si tira tutti insieme. Il gesto di Muro di Pietra, reso come gesto vero, porta il terzo giorno solo da 43,4±1,4 a 41,7±1,1; la «terza voce» di Nala è contro il canone (il Coro vuole tre Cantitrici) ed è diventata Ispirare Competenza su Sigrun.
+- **Seconda parte della giornata:** battaglia media (`ARC08-08`, `09`) col duello su canale, pedana e carico; booklet del DM `ARC08-19`; fascicoli brevi generati da `fascicoli.py` (scaramuccia 8 e 3 pagine, battaglia media 10 e 4), con le mappe dentro e tenuti fuori dal repo. I test del simulatore sono ora 96. Col duello vero il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: per la prova valgono morale 2 e i due gesti, regola di prova.
+- **Questioni aperte:** se il presagio di Dara tolga agli orchi il +1 AU e il −2 DU (consigliato sì); le varianti del duello con Grimjaw, dopo il 6/1; in `battaglia media` Harbek supera la fascia (82% con la fune) e il duello in coppia si vince fra 88 e 100%. Manca la prova al tavolo.
+- **Rimandi:** nodi R-364..R-374; dipendenza da R-264 (schede dei pregen).
+
+### MS-0611 · 2026-12-24 · R-375: le prove non scrivono più nel repo
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-375
+- **Temi:** test pytest parallelo rosso-casuale validate_docs misura_documentazione CI
+- **Origine:** coordinatore, 24/12; il difetto era fra le questioni aperte di MS-0608.
+- **Testo:** `test_validate_docs.py` scriveva ADR e documenti finti dentro il repo. Con la suite in parallelo, `test_misura_documentazione` e le altre prove sul repo vero li vedevano e diventavano rosse a caso. Ora i documenti finti stanno in cartelle temporanee e le collisioni di numero in un repo git minimo con la copia di `validate_docs.py`, verde prima di ogni ADR finto. In CI e nel gate il modulo girava in serie (`SCRIVONO_NEL_REPO`), quindi la corsa capitava con `pytest -n auto` senza filtro; ora il modulo torna nel giro parallelo.
+- **Decisioni:** spostare le scritture e togliere il modulo dall'elenco di quelli in serie di `conftest.py`.
+- **Misura:** file scritti nel repo da quelle prove da 7 a 0; con un ADR finto in `plans/adr/` `test_misura_documentazione` fallisce (riprodotto prima della correzione).
+- **Questioni aperte:** la prova di guardia copre `Path.write_text` delle prove di `validate_docs`, non le altre suite.
+
+### MS-0612 · 2026-12-25 · R-338: la mappa degli argani segue la M7-B approvata
+
+- **Data:** 2026-12-25
+- **PR:** #1117
+- **ADR:** —
+- **Nodo:** R-338
+- **Temi:** arc-07 hammerfist 372 cortile M7-B argani baliste-nascoste gru mappa-DM
+- **Origine:** via del coordinatore del 25/12; Jfs il 24/12 ha approvato la mappa del cortile e lo schizzo con gli argani, e ha chiesto che lo schizzo diventi una mappa vera.
+- **Testo:** `mappa-argani-m7b.svg` e `.png` disegnavano fosse, baliste e gru dove il cortile vecchio le aveva. Ora le fosse sono in D-F 9-11, S-U 9-11 e N-P 14-16, le baliste in D10, U10 e O15, le gru in D12 e U12 sul ciglio, come nel DEF-4; mura larghe due quadretti, scale C8-C15 e V6-V14, torri tonde e porta segreta in B10 come nella M7-B approvata. Il tetto del drago ai cavi è scritto: 13 m con un argano, 6,5 m con due, a terra con tre.
+- **Decisioni:** la mappa è solo per il DM, perché svela fosse e baliste, e per ora resta fuori dall'atlante (scelta del coordinatore; il DEF-4 la vuole nella griglia di M7-B prima della stampa). La postierla, che la M7-B approvata disegna come porta segreta in B10, a ovest dietro la scala, supera D44, che la metteva a sud sotto la torre est. La card di Jfs del 24/12, «Dal ciglio del cortile», chiude la domanda (a) di MS-0569. Il controllo del canone ha trovato nel DEF-4 tre passi col tetto dei cavi a 6 m: ora seguono il canone del 9/12 (19,5 m, meno 6,5 m per argano vinto); allineati anche le corde, dal ciglio, e Brynja in K14. Rigenerati i cinque booklet dell'arco 07 che contengono quei passi. È uno schizzo provvisorio (`PROVENIENZA.txt`): lo sostituisce la mappa nello stile delle altre.
+- **Misura:** `collaudo_mappe` 7 mappe, 0 errori; `validate_maps` verde senza rigenerare SVG; 51 prove su contratti e sovrapposizione 372/1372. Una prima versione passava gli stessi controlli e contraddiceva la vista approvata: se n'è accorto solo il confronto delle immagini.
+- **Questioni aperte:** il testo della griglia mette ancora la postierla in W18, e altri passi di DEF-4, atlante e Hammerfist L2-L3 la tengono a est (PR delle mappe che segue); da che fianco si scende dopo B10 lo decide Jfs; la balista «dentro la montagna» a 12 m e B1 nella fossa vanno conciliate; il DEF-4 dice ancora che l'immagine disegna gli argani in C-E e T-V (PR delle baliste nascoste); la leggibilità al tavolo la dice Jfs dopo una serata.
+
+### MS-0613 · 2026-12-24 · R-346: le quattro mappe dell'assedio approvate entrano coi segni nuovi
+
+- **Data:** 2026-12-24
+- **PR:** #1109
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe assedio 2A H3-1 3Y 3Z renderer stile simboli legenda stampa dirupo targhetta cartigli difensori
+- **Origine:** scelte di Jfs sulle rese (riportate dal coordinatore): 2A con i difensori distinti e gli stessi segni sulle altre; H3-1 con «ferito»; 3Y nella versione senza voragini; 3Z con «ferito» e targa ×6.
+- **Testo:** i master di L2 (2A) e L3 (H3-1, 3Y, 3Z) portano `@stile simboli` e le direttive delle rese approvate; in H3-1 quattro caselle passano da fossa a pozza d'acido, in 3Y P14 e S14 tornano baratro, come il resto della riga fuori dal ponte; in 3Z N14, T14, N20 e T20 tornano pavimento della caverna. La legenda di stampa va a capo misurata e usa una pagina, o il minor numero di fogli.
+- **Decisioni:** 2B e M7-B restano fuori perché Jfs non le ha approvate. Il renderer accende i segni nuovi dalla direttiva della mappa, senza la variabile `RS_STILE_MAPPE`.
+- **Misura:** prima della correzione la legenda resa da validate_maps differiva da quella del comando; dopo, validate_maps è verde. La ricerca del posto dei cartigli misurava il filo su ogni quarto di casella: validate_maps era passato da 11 s a 438 s; corretto, gira in circa 33 s con gli stessi byte.
+- **Questioni aperte:** il cono nella griglia 2B; M7-B (porta segreta, verso delle scale, porte delle torri e merli non ancora su main, resa in `simboli-mappe/giro65/`); il contratto JSON di M7-B da aggiornare quando entra. Il custode del canone ha dato sette rilievi gialli, nessun rosso: due corretti nella PR, restano aperti: (1) In 3Y `@dirupo S10-AD19` copre anche la colonna AD, che è roccia (come nella resa approvata): `Hammerfist-L3-REVISED-Ultra-Clear.md:424`; chiude questo thread. (2) Nala è sul Bastione G1 nella mappa 2A e alla Torre Est nel libretto campale (già su main): `Hammerfist-L2-REVISED-Ultra-Clear.md:428, 553, 873` · `ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md:61`; chiude 6SvvfjgB, con la scelta del DM. (3) Il «CUNEO AL CANCELLO» sta in realtà nel cortile esterno: `Hammerfist-L2-REVISED-Ultra-Clear.md:430`; chiude questo thread. (4) Re Thorek è detto «morente», le mappe nuove dicono «ferito» (già su main): `Hammerfist-L2-REVISED-Ultra-Clear.md:564` · `ARC08-01-GUIDA-DM.md:1619, 1643` · `ARC08-11-PONTE-ARRIVO.md:73`; chiude questo thread la riga 564 della mappa; 6SvvfjgB gli altri due file. (5) In 3Z Dana cammina in Q20, dove la mappa mette i balestrieri del cerchio interno sud: `ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md:3294` · `Hammerfist-L3-REVISED-Ultra-Clear.md:523`; chiude 6SvvfjgB.
+
+
+### MS-0614 · 2026-12-24 · Italiano delle serate, Dara e la torre delle campane
+
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc08 italiano traduttese read-aloud dara gemma-viola torre-campane hammerfist bastione-b2 canone
+- **Origine:** Jfs, 24/12 17:39 (le frasi tradotte dall'inglese si correggono anche se votate) e card delle 18:26 sulla torre.
+- **Testo:** Tre frasi dei box di `ARC08-DEF-1` e `DEF-2` riscritte in italiano. Quattro frasi votate che la passata aveva cambiato (Consiglio, pattuglia, primo urto, porta di mithral) sono tornate com'erano il 25/12: decide Jfs su prima e dopo. Su Dara, canone è solo il messaggio del 30/11: se nessuno prende la gemma viola la muove il DM come guida della ricognizione. «Non è mai del DM» (25/11) era una nostra deduzione, senza card: ora i master dicono «meglio se la gioca qualcuno; altrimenti la muove il DM»; il libretto `ARC08-18`, già su main, dice «resta Dara, e la muove il DM». Canone 24/12 (card «torre delle campane»): la torre a nord del 372 nel 1372 è inglobata nel muro nord, B2 è una costruzione nuova, mappe invariate.
+- **Frana e lupi (`ARC08-DEF-1`, Scena 8):** la frana colpisce chiunque sia in F7-G12, eroi compresi; chi taglia le corde quando l'eroe è già nella striscia colpisce anche lui. I lupi escono dalla boscaglia di C10-D11 e di I10-J11 e tagliano il pendio di traverso, verso chi scava.
+- **Guastatori:** card 24/12 «Solo se l'ovest è vuoto»: in `ARC08-DEF-2` Scena 7 quattro hobgoblin coi rampini al round 4. Correzioni del 25/12: sono altri rispetto ai minatori della Scena 5; i due soldati di D24 e F24 li tengono impegnati fino al round 6; il round si conta dall'inizio della scena; il prezzo (2d4 nani, una volta sola) si paga oltre all'1d4 a round della via vuota. Tutto INFERRED tranne il «solo se l'ovest è vuoto».
+- **Questioni aperte:** nessuna sui balestrieri di Dara: `ARC08-19`, tabella «Se una sera manca un giocatore», riga «Dara», dice che resta suo e che la muove il DM, con ordini, gesto e dadi; i suoi reparti non si scambiano e il punto eroe non lo spende.
+
+### MS-0615 · 2026-12-25 · Le baliste nascoste del 372 sono la scena normale
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc07 re-thorek baliste argani cortile m7b corde-gru skullcrusher guardie-reali brynja canone
+- **Origine:** Jfs, 24/12: le baliste nascoste attivate dal comando del re vanno anche su main; card dello stesso giorno sulle corde delle gru («Dal ciglio del cortile»).
+- **Testo:** il duello col re è la scena normale, coi tre argani (tetto 13 m, 6,5 m, a terra); se il re non scende valgono le corde dal ciglio. Le posizioni sono quelle di R-338. Dal ramo di gruppo entrano solo regole e scelte del DM (scheda delle guardie, critico 19-20 di Frostcleaver, Tempra e domini di Brynja), nessun esito di partita; le mura restano a 10,5 m.
+- **Questioni aperte:** restano in A.5 le righe sulla serata di prova (drago a 230 pf), che erano già su main.
+
+### MS-0616 · 2026-12-25 · R-346: la M7-B vera, in due copie
+
+- **Data:** 2026-12-25
+- **PR:** #1119
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc07 hammerfist 372 M7-B mappa-DM giocatori postierla porta-segreta argani D44
+- **Origine:** Jfs ha approvato il 24/12 la copia del DM e la copia dei giocatori; via del coordinatore a prepararla dopo la #1109.
+- **Testo:** la griglia approvata entra in ARC07-MAPPE-DEFINITIVO e in DEF-4; la copia dei giocatori, senza fosse, baliste, wyvern, Brynja e postierla (il re è in L17, la posizione di partenza), sta in `Mappe/ARC07-MAPPA-M7B-GIOCATORI.md`. Lo schizzo `mappa-argani-m7b` è ora la resa della copia del DM. La postierla è la porta segreta in B10 in tutti i testi di M7-B. Jfs, su card il 25/12, ha scelto la discesa dal fianco ovest: M7-A, M7-R e lo schema a caratteri mostrano la via a ovest del campo, con arrivo alla tenda da nord-ovest.
+- **Decisioni:** il controllo dei manifest riconosce anche «copia-del-dm»; le frecce di cavi, catene ed esca hanno `@deroga freccia/bloccata`, perché arrivano di proposito su un segnalino.
+- **Misura:** `validate_maps` verde, `verifica_mappe` 0 bloccanti, `validate_booklets` 29 manifest ok.
+- **Questioni aperte:** la prosa di DEF-4 che dice ancora «fianco est» per la discesa (la cambia il thread dell'ARC-08). `Hammerfist-L3-REVISED-Ultra-Clear.md:197` chiama «postierla» il lato sud del cortile del 372: è una mappa del 1372 approvata, la decide il thread dell'ARC-08.
+
+### MS-0617 · 2026-12-25 · R-050: il Drappo v28, e le regole per le immagini ambientali
+
+- **Data:** 2026-12-25
+- **PR:** #1120
+- **ADR:** ADR-0019, ADR-0132
+- **Nodo:** R-050
+- **Temi:** drappo tarsilia flux klein pipeline-ibrida ritagli gemini provenienza iptc ambienti
+- **Origine:** Jfs, 25/12 06:55: approva la v28 e chiede di tenere regole e correzioni per le altre immagini ambientali.
+- **Testo:** La v28 è composta da un frame v25 della nostra catena più nove ritagli di volto rigenerati con FLUX 3 Image Klein e ritoccati su CPU. Sostituisce nel ramo il master Gemini, che resta nella storia git. Script e parametri in `plans/esperimenti/r050-drappo-ibrida/`; richieste di Jfs, tecniche riuscite e fallite e lista di controllo in GUIDA-IMMAGINI §8. `provenienza_immagini.py` accetta un marcatore in `PROVENIENZA.txt` quando il manifesto non dà un termine IPTC.
+- **Decisioni:** il confronto con Gemini si fa figura per figura e allo zoom, con Gemini a sinistra. Le regole valgono per tutte le ambientali.
+- **Misura:** 4 teste su 9 oltre il 20% di scarto di scala (vecchio col libro +38%); circa 6 cavalieri contro circa 9; 864×1536 contro 1536×2752; circa 238 dpi effettivi in booklet contro 236. `verifica.py` sulla Ruota: 57 segnalazioni, in gran parte falsi positivi.
+- **Questioni aperte:** restano bordo della barba, lembo di manica, fascia bianca del velo, neo del ragazzo, incarnato; sulla Ruota è stata guardata allo zoom solo la zona in basso a sinistra; la misura a pixel non è fatta; lo script di rilancio legge percorsi di `/mnt/project-files/` e non è autosufficiente. Il #519 è chiuso dal 3/12 (MS-0283), ma il titolo del nodo R-050 dice ancora che attende il cieco.
+
+### MS-0618 · 2026-12-25 · Quattro frasi votate, discesa da ovest, balista B1 in fossa e pregen morto
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0093
+- **Nodo:** R-267
+- **Temi:** arc08 arc07 read-aloud frasi-votate porta-segreta fianco-ovest baliste B1 argani pregen-morto rianimare-morti re-thorek dana canone
+- **Origine:** scelte di Jfs del 25/12 su card; rilievi minori sulle baliste.
+- **Testo:** Le quattro frasi votate delle serate 1-2 (Consiglio, pattuglia, primo urto, porta di mithral) sono corrette: per scelta di Jfs di oggi sostituiscono la versione votata, e chiudono l'attesa di MS-0614. Dalla porta segreta del 372 si scende dal lato ovest e si arriva alla tenda del comando da nord-ovest: supera il canone del 22/10 sul lato; i disegni li fa il thread mappe. La B1 sta in fossa coperta nel cortile come le altre due e si raggiunge a piedi: superati i 12 m «dentro la montagna» del 9/12. Il pregen morto nell'assedio resta morto fino alla fine, anche con *rianimare morti*; il giocatore passa subito al capitano.
+- **Rilievi minori:** in scheda la riga «Gli argani», e l'aiuto dei PG agli argani; balestra per le guardie reali e incremento di 36 m del rampino, marcati INFERRED dove manca la fonte; Schivare vale contro il drago designato; il dominio dei Nani di Brynja dà «Tempra Possente» (prima «Grande Tempra») e Brynja sta in K14. Re Thorek è «avvelenato» invece di «morente»; in Q20 sta Dana e il balestriere passa in Q21. Aggiornate le righe citate da `test_sim.py` della battaglia campale.
+- **Decisioni:** le quattro qui sopra sono di Jfs.
+- **Questioni aperte:** la riga del pregen morto di `ARC08-19` è nella PR #1115. «Morente» resta nel box narrante di `ARC08-01` (r.1532). `ARC08-17` r.83 vende *rianimare morti* fra un'ondata e l'altra: riguarda i PG, non i pregen, e va chiesto a Jfs se vale la stessa regola. Se il re a pochi pf esce come esca resta a Jfs. Agli argani: 4 nani a fossa, 12 dagli 800 veterani, scelta del coordinatore del 25/12, reversibile. Le mappe con «fianco est» sono in mano al thread mappe.
+
+### MS-0619 · 2026-12-25 · Yrsa può morire, e il Nemico Prescelto di Dara secondo le regole
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 arc07 yrsa pregen-morto dara nemico-prescelto orchi giganti draghi ettin gorthak fauci simulatore canone
+- **Origine:** scelte di Jfs del 25/12; per Dara la card «Dara: quanto vale il suo bonus contro gli orchi», risposta «+4, come da regole».
+- **Testo:** Yrsa muore a −10 come gli altri eroi e torna ad assedio finito: supera la card del 25/11 «Yrsa non scende sotto −9». Il Nemico Prescelto di Dara vale +4 contro gli orchi e +2 contro i giganti; contro i draghi non c'è. Supera +6/+4/+2. Toccati `ARC08-DEF-1`, `ARC08-DEF-2`, `ARC07-DEF-5`, `ARC08-10`, la scheda di Yrsa nel Bestiario, il booklet volume-arco, il simulatore dei duelli e il suo test. Rigenerate le impronte dei sistemi: l'uscita di `validate_modules` perde l'avviso su `ARC07-DEF-5`, che ora ha una marca INFERRED (dato, non codice).
+- **Decisioni:** le due qui sopra sono di Jfs. Lo stendardo nella Scena 2 di `ARC07-DEF-5`, se Yrsa è morta, è `INFERRED`: la proposta è un altro dei dieci capi, senza nome.
+- **Misura:** nel simulatore il bonus contro l'ettin Gorthak passa a +2; in `ARC08-DEF-2`, con Borin e Dara dalla torre, Gorthak fugge 82 volte su cento (prima 61) e Borin cade 81 (prima 65).
+- **Catena:** autore-master, regolista, custode-canone, autore-documenti.
+- **Questioni aperte:** dicono ancora +6/+4/+2 le schede (`ARC08-01`, `-02`, `-15`, `-18`, `-19`), la mappa L2 (r.983), il Bestiario di Dara, `sim.py` e `test_sim.py` della campale: le porta chi ha le schede. Chi tiene lo stendardo se Yrsa è morta. La tabella dei 50 danni della picchiata usa il vecchio +2 di Dara contro i draghi, e il suo script non è nel repo. Il cavaliere di Fauci tiene −1 di distanza.
+### MS-0620 · 2026-12-25 · Dara: Nemico Prescelto del ranger 8°, orchi +4 e giganti +2
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** arc08 pregen dara ranger nemico-prescelto orchi giganti draghi goblinoidi duelli simulati canone
+- **Origine:** Jfs, card del 25/12: «+4, come da regole». La scheda dava +6/+4/+2 e le righe 883 e 889 di `ARC08-01` si contraddicevano sulla fonte.
+- **Testo:** Dara ha due nemici prescelti, orchi +4 e giganti +2, a colpire e ai danni; niente draghi. Ricalcolati guida, regolamento, handout, libretto, segreti dell'orda, assedio (parti 1 e 2), mappe L2 e L3, Bestiario e conto delle abilità; rifatti i duelli simulati con Dara.
+- **Decisioni:** i goblinoidi non sono orchi: contro di loro resta il solo +1 dei nani. Contro Fauci a CA 40 colpisce solo col 20 naturale.
+- **Misura:** Dara da sola dalla torre, Gorthak fugge 95 volte su cento in 3,8 round (prima 86 in 3,0); Borin con Dara a terra 81 (prima 65).
+- **Questioni aperte:** `ERRATA-ARC08-35-Verification` riporta ancora +6, come registro di una verifica passata.
+
+### MS-0621 · 2026-12-25 · Battaglia campale ARC-08: punti della lettura al volo, morte degli eroi (Yrsa compresa) e misure rifatte
+
+- **Data:** 2026-12-25
+- **PR:** #1115
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc-08 battaglia campale libretto booklet-dm morti diamante macigni lettura-al-volo pregen capitano yrsa dara sorvolo misure difficolta
+- **Origine:** Jfs, 24/12: tutto comprensibile al volo per giocatori e DM; il duello col generale per i pregen dev'essere difficile e può scapparci un morto. Scelte del DM del 25/12 su morte degli eroi, Yrsa e Dara.
+- **Testo:** in `ARC08-18` la prima pagina dice dove sono i nemici e come va a finire, e chiarisce breccia, Guardia, balestrieri, capitano del modo C, morale delle urgenze, chi guida il Cancello, ordine delle battaglie, numero da battere, Mura senza Harbek, serata del pendio, Dara nel duello e durata del duello. In `ARC08-19` i macigni hanno un tiro solo dalla fonte (d20+9), Gorthak in ritardo conta come riga «perso», troll e carta di Grimjaw sono chiariti per il DM, e il §12 «Se un eroe muore» è la regola, con il motivo scritto solo per il DM.
+- **Decisioni:** del DM, 25/12: un eroe pregen morto torna in vita solo ad assedio finito (i diamanti di Harbek e Dana si usano dopo la battaglia) e il giocatore continua col capitano; Yrsa può morire come gli altri eroi, e la card del 25/11 «Yrsa non scende sotto −9» è superata, nel testo del booklet resta come storico; il Nemico Prescelto di Dara contro gli orchi vale +4, quindi il bonus in assedio è +24. Del coordinatore, reversibili: i settori restano (Nala guida la Torre Est) e il bastione G1 è solo dove si trova all'alba; il capitano non riceve un terzo reparto. Nessuna regola nuova.
+- **Misura:** `morti.py`, 20.000 prove, seme 1372: almeno un eroe morto in 17-36 assedi su cento secondo le coppie, due o più in 2-9; un duello a testa 21-89 (`morti_coppie.py`, tutte le 36 coppie 10-98). Prima, con Yrsa salva, 2-32. I file delle misure arrivati con la #1107 erano di prima della scelta del DM «il sorvolo colpisce un solo reparto di balestrieri» e sono rigenerati. Sulle regole adottate (urgenze, schema C2, politica «stato», 3 semi × 4.000), senza brecce nei giorni 1-2, bene/a caso: da 69,7/19,2 (sorvolo su tutti) a 84,8/29,8. Il gioco buono sta al bordo alto della fascia 60-85; il gioco a caso resta sotto la soglia 40, come prima. 96 test del simulatore verdi. INFERRED aperti 130, baseline da 129 a 130.
+- **Questioni aperte:** la leva della difficoltà, da decidere col DM: con l'orda Terrificante (ferocia 3) 69,8/12,6, misurata e non applicata; il livello perso con *rianimare morti*: `ARC08-DEF-2` dice «se il DM vuole», `ARC08-19` segue l'SRD, e la card del 25/12 decide solo quando l'eroe torna (domanda al DM); la conferma che il capitano resta senza terzo reparto; il richiamo anticipato del comandante resta nel foglio del DM in attesa della scelta; la scheda di Dana non elenca *rianimare morti*; l'esito dell'assedio non è simulato con la morte; manca la prova al tavolo.
+- **Rimandi:** nodi R-367 e R-368; PR #1107 e #1115; `plans/esperimenti/battaglia-campale-2026-12-24/` (`morti.py`, `morti_coppie.py`, `misure.txt`, README).
+
+### MS-0622 · 2026-12-25 · R-377: la legenda delle mappe ha un controllo
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-377
+- **Temi:** mappe legenda qualita_mappe verifica_mappe direttive arc08
+- **Origine:** definizione del coordinatore del 25/12 (non di Jfs).
+- **Testo:** `qualita_mappe.py` aggiunge `legenda/senza-voce`, `legenda/voce-orfana`, `direttive/senza-pedina` e allarga `direttive/fuori-griglia` a tutte le direttive lette dal renderer e ai testi di `@mark` e `@zone`. Le mappe che fallivano stanno in `docs/audit/legenda-mappe-noti.json`, con un'impronta di griglia, direttive e LEGENDA: se cambiano, tornano a bloccare.
+- **Decisioni:** elenco per impronta invece di correggere le tre mappe, come chiesto dal coordinatore; il controllo sta sui dati del renderer e non sui pixel dell'SVG.
+- **Misura:** 72 mappe su main 730377bb: 3 con una voce senza cella (🔮 Artemis due volte, ⭐ altare una volta), 0 per gli altri tre rilievi; 41 test di `test_qualita_mappe.py` verdi.
+- **Questioni aperte:** nessuno strumento confronta un testo con ciò che sta nella casella che cita.
+
+### MS-0623 · 2026-12-25 · ARC-08: le schede degli eroi a riquadri e tabelle
+
+- **Data:** 2026-12-25
+- **PR:** #1125
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc08 pregen schede-eroi stampa tabella-numeri equipaggiamento velocità-quadretti punto-eroe talenti yrsa pathfinder verifica-copie lettori-simulati
+- **Origine:** il DM ha approvato il formato il 25/12 e ha chiesto velocità (anche in quadretti), equipaggiamento e il confronto con le schede consegnate. Alle 07:52 dello stesso giorno ha chiesto ogni elenco in tabella, senza ripetizioni, anche se la scheda si allunga di una pagina, con la rilettura di lettori DM e giocatori.
+- **Testo:** Nelle sei schede di `ARC08-15` sono tabelle i numeri, gli Attacchi (con la colonna contro orchi e goblinoidi già calcolata), la CA voce per voce, Lingue, Battaglia campale, Talenti, Tratti nanici, sigle, equipaggiamento (che rimanda a CA e Attacchi invece di ripetere il numero), Punto eroe e, per Yrsa, «Se vieni da D&D 3.5». Velocità in metri e quadretti. La riga del settore di Ragnhild segue la tabella «Manca» di `ARC08-DEF-1`. L'esportatore impara `<!-- tabella: numeri -->` e `<!-- tabella: intera -->` (la tabella e il suo titolo non si spezzano); le tabelle pesate hanno 3 pt d'aria. `verifica_copie_pregen.py` legge i riquadri e la tabella «Attacchi» (mai la colonna contro orchi) e non scambia le note per la scheda.
+- **Decisioni:** il passaggio a tabelle tiene i numeri di main. Cambia solo Dara: su card del 25/12 il DM ha scelto «+4, come da regole», cioè il Nemico Prescelto del ranger 8° dell'SRD: orchi +4, giganti +2, draghi niente (prima +6, +4, +2), a colpire e ai danni. Ricalcolati `ARC08-01`, `-02`, `-15`, `-18`, `DEF-1`, `DEF-2`, la scheda del Bestiario, `ABILITA-PREGEN` e i duelli simulati. I ritratti segnaposto e le voci di manifest che li mettono nei volumi restano locali, per i PDF di consegna, come in #1106. «Che cosa è cambiato» non sta più nei PDF dei giocatori: è un PDF a parte per eroe, fuori dal repo.
+- **Lettura:** lettori simulati (agenti, non persone). Primo giro, tre lettori: voti del giocatore 5-6, del DM 4-6. Secondo giro, tre lettori nuovi: 5-6 e 4-5, con errori poi corretti (Attacco Poderoso di Borin, Resistenza Fisica resa come Tempra Possente, note interne, rimandi a un riquadro che non c'è, contraddizione sul canto di Nala, critici mancanti). Un controllo intermedio: 5-8. Poi dalle carte dei poteri sono uscite le righe che ripetevano la scheda (Dara: Arco, Tiro Preciso, Frecce +2; Nala: Mobilità, Pugnali, Spia Maestra, coi dati in Attacchi e Abilità), «no» è diventato «—» nella colonna della battaglia, la frase sul +1 contro orchi è stata riscritta, talenti e colonne corretti. Lettura finale, un giro sulla versione definitiva: giocatori 6 (abituato alla 3.5) e 6 (altri giochi), DM 7 (3.5) e 6 (PF1e).
+- **Numero:** MS-0623, dato dal coordinatore al via.
+- **Dopo la lettura finale:** i Reparti di Borin e Yrsa seguono il libretto `ARC08-18` (sono gli stessi due reparti di Guardia del Cancello: li guida Borin, o Yrsa se nessuno lo gioca); l'Attacco Poderoso di Yrsa è scritto fisso a −4 e +8; Dara ha i numeri contro orchi, anche entro 9 m, e le carte li hanno già; le tabelle della CA di Borin e Yrsa non si spezzano più. Un lettore simulato ha controllato solo queste correzioni: due note di Dara ambigue, corrette.
+- **Orchi e goblinoidi (25/12):** la colonna unica delle schede a tabelle dava ai goblinoidi anche il +4 del Nemico Prescelto, che vale solo sugli orchi. Nella scheda di Dara le colonne sono due; tolto «Nemico Prescelto goblinoidi +4» dalla L3. Gli altri eroi hanno solo il +1 dei nani.
+- **Misura:** `verifica_copie_pregen` 7 personaggi coincidenti; `test_verifica_copie_pregen.py` e `test_booklets.py` 107 passati dopo il merge di main; `misura_stampa --check` entro i tetti. PDF di consegna, con i ritratti: 13 pagine gli eroi del DM, 7 ogni volumetto (Borin 5), 45 le schede insieme. `parole_ripetute`, in prova, sale in cinque booklet su sei.
+- **Dara ricalcolata (commit `115acbb5` e `98b0df6b`):** nel duello simulato, Dara da sola dalla torre: Gorthak fugge 95 volte su cento in 3,8 round (erano 86 in 3,0). Borin con Dara: Borin a terra 81 volte su cento (erano 65). Il Combattere di Dara contro un reparto d'orchi è +24. Nessun lettore ha riletto queste modifiche. L'ordine PF1e dei blocchi, provato sulla scheda di Dara e approvato dal DM, vale ora per tutte e sei.
+- **Ultimo giro (commit da `9d7799ed` a `bcd50a51`):** in ogni volume la carta dei poteri segue la scheda e «Battaglia campale» sta in fondo, su un foglio nuovo: la direttiva `<!-- foglio-nuovo -->` va alla pagina dispari e in coda al volume non aggiunge pagine bianche (test in `test_booklets.py`). Tabelle delle abilità e del Punto eroe intere; Acrobazia −5 nella scheda di Yrsa. Dara ha livello da incantatore 5 (ranger − 3, scelta del DM del 9/11): *Passare senza Tracce* 5 ore, *Intralciare* 180 m e 5 minuti, *Grazia del Gatto* 5 minuti (5 round nella battaglia). Borin: contatto 12 contro gli altri, CA 29 in Postura contro gli altri.
+- **Lettori a freddo nuovi:** un giocatore e un DM simulati sui sei eroi. I 10 rilievi di regola del DM, controllati, non sono stati applicati perché il testo era giusto: Robustezza 3.5 +3, Attacco Poderoso, penalità di armatura 0 del cuoio magico, Tiro Multiplo, *Pelle di Pietra* al 6° del dominio Terra, *Muro di Fuoco* 2d6+13, CD 20 della pergamena, *Immagine Speculare* 1d4+2, le schivare di Borin alla sprovvista.
+- **Dopo il merge di main (#1115, #1124):** il custode del canone ha trovato 5 errori, tutti corretti (commit `fe33bdf9`): il gesto Combattere vale solo sui reparti del proprio settore, tranne per Dara; nella riga Sfidare c'è l'unione al duello di un eroe di un altro settore; Rianimare Morti si lancia solo ad assedio finito; Dara lancia al 5° e combatte a +22 (+26 contro gli orchi) anche in DEF-1.
+- **Consegna al DM:** ha chiesto le sei schede nell'ordine dei blocchi nuovo, le ha ricevute il 25/12 alle 15:52 e finora non ha segnalato nulla. Non è un'approvazione: un rilievo che arriva dopo si corregge dopo.
+- **Rilievi lasciati aperti:** «RI 15» (scudo di Harbek) non è spiegata nella scheda. Le descrizioni dei talenti sono riscontrate sull'SRD solo in parte.
+- **Questioni aperte:** «in un round se ne spende al massimo uno» (Punto eroe) vale per eroe o per tavolo? PFU per tipo di reparto (Guardia 12, veterani 11, balestrieri 9): il thread della battaglia li conferma voluti nel libretto `ARC08-18`; `ARC08-02` dice 10 come regola generale, e che la differenza sia stata decisa come canone non è verificato. Nala ha il *Kit da Scasso Perfetto* ma nessun grado in Scassinare Serrature e Disattivare Congegni, che senza gradi non si tentano. Il libretto non dice che cosa guida Yrsa se Borin è giocato e tutti gli altri settori pure: la scheda non lo inventa. La velocità del cavallo di Yrsa non ha una fonte. Per il foglio di consegna: la colonna «Prima» è la versione su main fra il 18/12 e il 24/12 (commit `a9d9c8ab`), e il ramo `campaign-group-rumblingstone` ha per Dara e Nala 6 m dove «Prima» dice 9 m, per Yrsa 9 m dove dice 6 m: va chiesto quale copia hanno i giocatori.
+
+### MS-0624 · 2026-12-25 · R-378: gli avvisi che shellcheck 0.12 dà e la CI no
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-378
+- **Temi:** shellcheck ci shell pipefail sigpipe prove-4050 distrobox webp
+- **Origine:** la shellcheck installata in locale è la 0.12.0, la CI usa la 0.9.0 e passa.
+- **Testo:** con `pipefail`, `grep -q` chiude il tubo alla prima corrispondenza e il produttore può morire di SIGPIPE: il test risulta falso anche se il testo c'è. Quattro test ora mettono l'uscita in una variabile, e il fallimento del comando conta come prima; in `prosa.sh` due `cp -r` sono `cp -R`, la forma POSIX.
+- **Decisioni:** si correggono gli script, senza spegnere gli avvisi.
+- **Misura:** sei avvisi con la 0.12 su ef8dd52c (SC2337 quattro, SC2336 due), 0 dopo; 0.9.0 esce 0; `test_prove_4050*.py` 58 passati; con produttori finti a uscita lunga le righe vecchie davano NO anche col testo presente.
+- **Questioni aperte:** la CI resta sulla 0.9.0 e non vede SC2336 e SC2337: possono rientrare.
+
+### MS-0625 · 2026-12-25 · R-346: la salita a Hammerfist in quattro fogli
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** ADR-0201
+- **Nodo:** R-346
+- **Temi:** arc08 mappe sentiero salita fogli icone caduta strapiombo leggibilità
+- **Origine:** commenti di Jfs sulle mappe del 25/12: il sentiero incassato con il dirupo da un lato, poi simboli migliori, poi il sì alle mappe più leggibili.
+- **Testo:** quattro fogli 20×25 da 1,5 m sostituiscono la MAPPA 1A-1 a canyon, che passa in `_ARCHIVIO/`; immagini per giocatori e DM in `Mappe/salita-stampa/`, contratti in `sentiero-specchio/`. Il generatore entra nel repo (`scripts/genera_fogli_salita.py` e `.js`, con i suoi test) e stampa il credito CC BY 3.0 in fondo a tutti gli otto fogli. La raffica nel contratto SENT-F4 è allineata a quella dei fogli, e la scheda 1A-1 dell'Atlante è riscritta sui quattro fogli. Il +3 del worg alla spinta (+5 in carica) sta sul foglio 1 del DM, nel contratto SENT-F1 e nella tabella di `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`. Sul foglio 2 i massi non cadono al passo dei worg, come nel testo di gioco della salita. Nella 1A-2 il dirupo è di 60 m e 20d6.
+- **Decisioni:** icone solo dove si capiscono senza legenda; spiazzo e appiglio solo sigla; ponte e massi solo disegno.
+- **Misura:** lettori simulati, senza legenda: simboli di prima 1,5 su 11; serie mista sulla mappa, 6 lettori: nicchia, fenditura, caduta, salita, raffica e pattuglia 6 su 6; massi e ponte 2 su 6; spiazzo e appiglio 0 su 6, anche dopo un ridisegno. `verifica_mappe.py` sui fogli e sulla L1: 7 mappe, 0 bloccanti, 20 avvisi.
+- **Raffica:** scelta del coordinatore del 2026-12-25: il foglio resta, la regola è di casa (RC-003 in `campaign/REGOLE-CUSTOM.md`, con le due fonti), da confermare col DM.
+- **Questioni aperte:** la Scena 4 di `ARC08-DEF-1` descrive ancora il vecchio canyon, e la chiude il thread del torrione. Sui fogli la pattuglia parte dalla cima, con gli scout molto più vicini dei 90 m di canone. Il renderer disegna la salita a scaletta: le immagini approvate vengono dallo script, provvisorio, che non legge i contratti.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/salita-stampa/` (con `ATTRIBUZIONE.md`), `scripts/genera_fogli_salita.py`, nodo R-346.
+
+### MS-0626 · 2026-12-25 · ARC-08: la ferocia normale dell'assedio è terrificante
+
+- **Data:** 2026-12-25
+- **PR:** #1128
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 ferocia terrificante orda numeri-stampati sim-urgenze brecce misura
+- **Origine:** il DM ha scelto, il 25/12, che l'orda dell'assedio sia terrificante, cioè +1 ad AU e DU di ogni reparto nemico, e che sia la regola normale: i numeri stampati dei nemici sono già aumentati ovunque compaiono, e il DM non somma nulla al tavolo.
+- **Testo:** Nel simulatore la ferocia 3 è esattamente +1 ad AU e DU su tutti i reparti dell'orda (`sim.nemico`, `ferocia − 2`, PFU invariati): la scelta del DM coincide con il modello. Nuovi numeri: hobgoblin 13/23/10, guerrieri 9/21/11, orchi 10/17/8, lupi e goblin 10/20/10. Bianco contro 35, 31, 32, 32. Aggiornati ARC08-18 (gradini 1-2, §10 e §11, esempio di Harbek), ARC08-19 (§2, §4, tabella di riferimento con le misure, Grimjaw, tabella dei comandanti), ARC08-DEF-1 (tabelle e round dell'avanguardia) e ARC08-DEF-2 (tabella dei reparti, bianco, DU 23 della galleria). Scaramuccia e battaglia media (ARC08-05..09) non toccate. Poi, nella stessa giornata (sera), per decisione del coordinatore: gli orchi scendono da AU 10 a AU 9 ovunque nell'assedio (ARC08-18, ARC08-19, ARC08-DEF-2, ARC08-01, ARC08-02 §5; `ORDA` del simulatore a 8 con ferocia 3 = 9, test aggiornati). Hobgoblin resta 13. Nuova regola di casa, deduzione e non canone: l'AU del reparto discende dall'attacco della creatura singola più uno scarto (hobgoblin +4 sul veterano dell'orda +9, nuova scheda `Bestiario/mostri/hobgoblin-veterano-orda-warrior5-cr4.md`, solo per i reparti dell'assedio; orchi +4 sull'orco +5; guerrieri +4 sul guerriero 3 con lancia +5 (ARC08-01); lupi e goblin +5 sulla lancia +5; gli scarti includono il +1 della ferocia terrificante), marcata INFERRED e reversibile dal DM, registrata come RC-004 in `campaign/REGOLE-CUSTOM.md`. Misura rifatta (ferocia 3, C2, «stato», squadra A, 3 semi × 4.000): bene 70,8 / caso 13,7 (prima 70,0 / 12,7). ARC08-DEF-1 non ha reparti d'orchi nell'avanguardia: nessuna cifra da cambiare. ARC08-05..09 non toccate.
+- **Decisioni:** la scala della ferocia resta com'era (normale −2, feroce −1, terrificante come nel libretto), ribasata: il libretto ora è terrificante. Le leve «troppo liscio» che alzavano l'orda a terrificante non hanno più un grado sopra: lasciato come domanda al DM in ARC08-19 §11 e DEF-2, senza regole nuove.
+- **Misura:** `misura_fer` (driver fuori dal repo) su `urgenze.py`, schema C2, politica «stato», 3 semi × 4.000. Ferocia 2 riproduce 84,7 / 29,9 contro il 84,8 / 29,8 registrato; ferocia 3 dà 70,0 / 12,7 (senza brecce G1-2). Breccia nel G3: 56,7 / 96,9. Il sim resta con `ferocia=2` come default.
+- **Limiti:** le percentuali di prova del 2026-10-21 sulla ferocia in ARC08-19 §4 non sono state rifatte dove valgono ancora; quelle dell'avanguardia in DEF-1 sì (`avanguardia.py 3 R`, 3.000 serate, seme 1372). Le note di ARC08-06 e ARC08-09 vanno ritoccate dopo il 6/1. ARC08-01, 02 e 03 tengono i valori di base delle schede (hobgoblin AU +6, DU 18), perché l'AU è l'attacco della creatura singola (DM 2026-11-09), con il rimando ai numeri dell'assedio (ARC08-18 §11).
+- **Risolto:** l'AU 13 degli hobgoblin torna con la scheda del veterano dell'orda, Warrior 5 con For 14 (il 4° DV dà +1 a una caratteristica, come nelle schede W4 e W6): spada +9, e lo scarto è +4, non +5. Il conto è ricostruito, non ricavato dalle vecchie schede di prima del 2026-11-09. Resta un'INFERRED sull'AU del reparto (regola di casa, reversibile dal DM). I numeri del libretto non sono stati toccati.
+- **Numero:** MS-0626, provvisorio fino al coordinatore.
+
+### MS-0627 · 2026-12-25 · R-346: i contratti delle mappe ARC-08 seguono il testo
+
+- **Data:** 2026-12-25
+- **PR:** #1129
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc08 mappe contratti json 1d 1a-2 1a-3 2a 3z borin dagmar balestrieri
+- **Origine:** lavoro del thread ARC-08 sui contratti JSON delle mappe, ramo `contratti-arc08`.
+- **Testo:** nella 1D le unità rosse hanno il nome del testo. Nella 1A-2 ci sono tre tende, due guardie che partono da T21 e Y25 (caselle proposte, il testo non le fissa) e i dormienti: 10 nemici con quattro pregen, 7 con tre. La 1A-3 ha in `note_dm` ciò che Dara vede dal torrione. La 3Z segue `ARC08-DEF-2`: Borin in S19 fra il Re e la bocca est, 20 balestrieri interni, Madre Dagmar in Q20 (il balestriere passa in Q21); i 30 orchi condizionali non sono pedine e la loro rotta non sta sul foglio comune. Nella casella di DEF-2 è tolto il confronto con la vecchia posizione Q15. La 2A dice Torre Est 10 balestrieri e 8 serventi, mette i serventi su due baliste e annota che la fanteria dell'orda entra dal mazzo nei settori.
+- **Decisioni:** la 2B resta com'è su main. La 2B 40×34 è stata mostrata: Jfs il 24/12 ha approvato solo la bozza, con la virata a nord da allargare (cmsg_019sykApdKEBBe8D8NJyiFEGJrmXewDLhDP5TNChG3G9zp); versione finale in attesa del sì. Per la 1D sono approvati i due schizzi, non le mappe vere (cmsg_019sykApdKEBBe8D8NJyiFEGXwmXigt4e6LLS42hVswwJj).
+- **Questioni aperte:** in `ARC08-04-MARCIA-MANO-ROSSA.md` §2 il titolo (riga 40) dice 900 unità e le righe della tabella (47-52) sommano 845; nessuna somma dà il 900, che è nel repo dal 2025-12-29: la scelta è del DM. La 2B è da pubblicare col lavoro 2B/1D.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/fortezza-json/`, `ARC08-DEF-2` (casella di Borin), nodo R-346.
+
+### MS-0628 · 2026-12-25 · ARC-08: chiarezza di ARC08-18 e ARC08-19, tabella del bianco di DEF-1
+
+- **Data:** 2026-12-25
+- **PR:** #1130
+- **ADR:** —
+- **Nodo:** R-367
+- **Temi:** arc08 battaglia-campale chiarezza orda tabella-del-bianco test lettori-simulati
+- **Origine:** rilievi dei lettori simulati su ARC08-18 e ARC08-19, e un residuo della #1128.
+- **Testo:** chiariti il conto di fine assedio, le due eccezioni al modo comune, il limite di due reparti per il capitano di chi ha perso l'eroe, il +6 dei veterani, i bonus di Dara, il posto in più sul fronte, il round di esempio del §13 (ora con gli hobgoblin), i round dell'urgenza di Gorthak e la caduta del cancello il Giorno 3. La tabella del bianco di DEF-1 §0-bis passa ai numeri dell'orda terrificante, con la riga per l'orda feroce. Un nuovo test di `test_sim.py` legge i numeri dell'orda nei master dell'arco e quella tabella.
+- **Decisioni:** i numeri dei briganti di ARC08-06 restano quelli di prima, perché i briganti non sono l'orda; il simulatore tiene ferocia 2 come base delle misure.
+- **Misura:** 97 test della battaglia campale verdi; il nuovo test fallisce con la DEF-1 di prima; `validate_booklets.py` verde su 29 manifest, senza `--stampa`; nove valori confermati da custode-canone.
+- **Questioni aperte:** nessuna prova al tavolo. I file generati sotto `homebrew/` e `build/` non sono stati letti.
+- **Rimandi:** MS-0626, `plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py`, nodo R-367.
+
+### MS-0629 · 2026-12-25 · R-267: la salita sui quattro fogli e i rinforzi del torrione
+
+- **Data:** 2026-12-25
+- **PR:** #1131
+- **ADR:** —
+- **Nodo:** R-267
+- **Temi:** arc08 scena-4 torrione corno pattuglia orchi salita quattro-fogli ripari fiuto raffica caduta simulatore pregen
+- **Origine:** serata coi pregenerati: la ricognizione, lo scontro al torrione e la fuga.
+- **Testo:** la Fase 1 della Scena 4 usa i quattro fogli del sentiero, con caduta fino alla piana (quota 0). Fase 2: due hobgoblin corrono ai tornanti, il corno chiama la pattuglia sui worg, che è all'imbocco al round 7; al round 10 salgono cinquanta orchi (EL 14) e si scappa. Simulatore in `plans/esperimenti/torrione-2026-12-25/`.
+- **Confermate dal DM il 25/12:** per il corno basta una delle due condizioni (metà dei pf, o le due guardie di ronda a terra); un pregen morto in ricognizione torna ad assedio finito (già nella #1115). Il fondo del vuoto è la piana. Il box d'inizio salita è la versione B (chat, 25/12, confronto alla cieca). La composizione dei 55 mancanti dell'orda è delegata al progetto: 3ª linea a 55 con giganti ed ettin, parco d'assedio e genio 45, totale 900.
+- **Scelte del coordinatore, da confermare al DM:** pattuglia all'imbocco al round 7; raffica senza tiro per chi si aggrappa al preavviso (RC-003), fermo chi fallisce di 4 o meno; una prova sola in fuga, senza raffica, e salvo chi ha un round di vantaggio; chi cade e sopravvive è fuori dall'inseguimento e arriva un'ora dopo; massi una volta sola e non sotto i worg al passo; chi vola sotto il ciglio vale come nell'appiglio; al ciglio uno tiene e uno solo aiuta; sul ponte CD 12 anche di corsa; l'Andatura Montana non toglie il costo della salita; il goblin nella fenditura agisce dal round dopo; un ululato risponde al corno o al grido; il corpo del pregen rimasto in cima si recupera ad assedio finito; chi porta l'armatura pesante (Borin, Harbek, Yrsa) può salire il torrione ma fa rumore.
+- **Scelta del thread, su richiesta del coordinatore, da confermare al DM:** nicchia (+10, niente fiuto), fenditura (d6, con 5-6 un goblin viene a guardare) e appiglio (sicuro se i worg arrivano dall'alto, scoperto da sotto) nascondono; con le distanze dei fogli il fiuto del worg trovava chi stava in N e in A.
+- **Misura:** `ARC08-DEF-1` da 2081 a 2496 righe; `[INFERRED]` del file da 3 a 36; box del repo 628, residui 24; 17 test del simulatore; con la pattuglia viva nessun allarme 59,4% (bene), 59,8% (bene e uniti), 41,5% (male), almeno un morto 0,0%, 16,4%, 6,2% (20.000 partite, seme fisso).
+- **Questioni aperte:** due ritocchi facoltativi al box («aggrapparsi», «ciglio»), non confermati dal DM; altre domande marcate `[INFERRED]` nel master (inseguimento, corno e guardie in silenzio, chiamata della pattuglia, invisibili); TS del goblin in `ARC08-19` (+6/+5/+1 contro +7/+6/+2 di DEF-1), lasciati al thread del manuale; nessuna prova al tavolo.
+
+### MS-0630 · 2026-12-25 · Prove delle mappe: una seconda copia del renderer in sys.modules
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-379
+- **Temi:** test isolamento sys.modules xdist render_map_blender render_map_svg STILE
+- **Origine:** i quindici moduli di prova delle mappe, eseguiti insieme, davano 22 falliti (12 nomi), tutti in `test_simboli_mappe.py` sul tema «pianta».
+- **Testo:** L'ipotesi di partenza, `STILE` non ripristinato, è falsa: tutti i moduli che lo impostano lo rimettono. `render_map_blender._carica()` caricava `compile_map_json` e `render_map_svg` anche se già importati e li sostituiva in `sys.modules`. L'import pigro di `render_map_pianta` si agganciava alla copia nuova, con `STILE` «classico». Basta che pytest raccolga `test_render_map_blender.py` insieme a `test_simboli_mappe.py`. Ora `_carica` riusa il modulo caricato dallo stesso file.
+- **Misura:** su f4b12430 la coppia dà 22 falliti, anche in serie con i file nell'ordine del comando; dopo, 631 passati su sei corse con `-n auto`, una in serie e sei semi a ordine mescolato (serie e parallelo). Suite come in CI: 6564 passati e 65 saltati in parallelo, 290 passati in serie.
+- **Numero:** MS-0630.
+
+### MS-0631 · 2026-12-25 · R-346: il segno dei balestrieri sulla 2A e la copia del DM della 3Z
+
+- **Data:** 2026-12-25
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc08 mappe 2a 3z balestrieri torre-est segno ruolo richiamo copia-dm orchi round-4
+- **Origine:** la #1129 aveva rinominato il richiamo dei balestrieri della Torre Est; il ruolo si legge dal nome.
+- **Testo:** dieci pedine della 2A erano rimaste dischi senza balestra; il richiamo è ripristinato e `scripts/tests/test_segno_dei_gruppi.py` controlla che ogni schiera richiamata abbia il suo segno. La 3Z comune non ha la rotta degli orchi del round 4: scelta di Jfs su card («Nuova, freccia solo al DM»). La rotta sta in `ARC08-MAPPA-3Z-COPIA-DM.md`.
+- **Misura:** dieci pedine senza segno prima del ripristino; la prova nuova fissa il caso.
+- **Questioni aperte:** `ARC08-DEF-2` r.676 e r.2121 mettono veterani alla Torre Est, la 2A solo balestrieri: decide il DM. R-346 resta aperto.
+- **Numero:** MS-0631.
+
+### MS-0632 · 2026-12-25 · ARC-08: la nota del DM su Schivare segue le schede
+
+- **Data:** 2026-12-25
+- **PR:** #1134
+- **ADR:** —
+- **Nodo:** R-264
+- **Temi:** arc08 pregen schede-eroi schivare borin nala nota-dm
+- **Origine:** ricontrollo delle schede su main dopo che il DM le ha approvate il 25/12.
+- **Testo:** la nota del DM in fondo ad `ARC08-15` diceva che il +1 del talento Schivare è sommato per intero e che la semplificazione non cambia i totali. Le schede ormai danno anche il valore contro gli altri avversari (Borin 25, contatto 12; Nala 19, contatto 14): la nota lo dice.
+- **Misura:** `test_booklets` e `verifica_copie_pregen` verdi; il testo dei PDF dei giocatori non cambia.
+
+### MS-0633 · 2026-12-25 · R-373: libretti di prova della campale, mappe a parte e scaramucce A e B
+
+- **Data:** 2026-12-25
+- **PR:** #1135
+- **ADR:** ADR-0037, ADR-0096
+- **Nodo:** R-373
+- **Temi:** battaglia campale arc-08 scaramuccia mappe libretti prova generale pregen
+- **Origine:** Jfs, 25/12: booklet di giocatori e DM, mappe in un booklet a parte con altre mappe di scaramuccia, verificate con lettori simulati di D&D 3.5, PF1e e altri giochi.
+- **Testo:** Le mappe stanno in un booklet di 8 pagine generato da `plans/esperimenti/battaglia-campale-2026-12-24/mappe/`. Le scaramucce A (scala) e B (guado) hanno i fogli e un simulatore. Il libretto della media ha la pagina «Conduci il round»; dalla prova generale (un DM e quattro giocatori simulati, sei round e duello) sono entrati sette chiarimenti. Per il 6/1 le pagine eroe coi soli numeri della serata sostituiscono le schede e stanno fuori dal repo. La scheda di Scorzanera (`Bestiario/mostri/teschio-nero-commander-cr10.md`) è corretta e completata: spada lunga +1 infuocata e scudo, +20/+15, 18 danni in ira, CA 21. Le sette regole di prova di `ARC08-09` hanno una riga ciascuna nei resoconti (`ARC08-07`).
+- **Decisioni:** le schede complete valgono per l'assedio, non per la prova del 6/1. I fascicoli congelati restano di riserva. Di Jfs, su due card del 25/12: spada lunga e scudo al posto dello spadone (non legale con lo scudo), poi scheda completa con Arma Focalizzata Superiore e Riflessi in Combattimento. Del coordinatore: le sette marche restano regole di prova.
+- **Misura:** 100 test dell'esperimento; media stimata 53-74 minuti a tavolino, non misurata; prova generale simulata vinta, duello perso col capitano a 25 punti ferita (fatta coi numeri di prima). Con la scheda completa: eroi soli vincono 64-75 su 100 come prima, Nala va a terra 20 su 100; con 13 danni nessuno andava a terra.
+- **Questioni aperte:** nessuna prova al tavolo; nei round 2, 5 e 6 della prova gli ordini sono stati ripetuti senza richiamare i giocatori; A e B non sono nel pacchetto del 6; i generatori delle mappe chiedono `reportlab`, che non è una dipendenza del repo.
+
+### MS-0634 · 2026-12-26 · R-306: lock con impronte di uv contro il bundle offline
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-306
+- **Temi:** lockfile uv hash pylock pep751 bundle_offline dipendenze dependabot requirements-completo pytorch
+- **Origine:** richiesta di Jfs del 21/12 di sostituire le soluzioni nostre con standard della community.
+- **Testo:** il lock con impronte si genera per `requirements.txt`, `-dev` e `-mcp-sdk`; non sostituisce il bundle, che porta i pacchetti per installare senza rete. `requirements-completo.txt` non si risolve con la strategia d'indice normale, perché l'indice PyTorch pubblica `requests` solo in 2.28.1. `--prerelease=allow` porta versioni di prova ed è escluso. `pylock.toml` si genera, ma Dependabot non lo legge (#12094 aperta). Proposta, non ancora scelta: lock in formato `requirements` per i tre file, passo CI non bloccante, `completo` per ora senza lock.
+- **Misura:** pacchetti e impronte: 33 e 798, 85 e 1610, 28 e 454; installazione con `--require-hashes` riuscita su linux-x64, anche senza rete con le wheel scaricate.
+- **Questioni aperte:** Jfs deve leggere il confronto e scegliere (lock sì o no, cosa fare di `completo`). Non provati: installazione su linux-arm64, macOS e Windows, lock di `completo`, Dependabot su un file con impronte, `requirements.txt` sotto `converters/`.
+- **Numero:** MS-0634, provvisorio.
+
+### MS-0635 · 2026-12-26 · R-151: la cronologia fino all'assedio di Rethmar e le voci della coda controllate da sole
+
+- **Data:** 2026-12-26
+- **PR:** #1137
+- **ADR:** ADR-0164, ADR-0138, ADR-0099
+- **Nodo:** R-151
+- **Temi:** cronologia arc-09 rethmar march clock cisterna giardino armate memoria coda hook
+- **Origine:** Jfs, domande e card del 3/12; coordinatore, 24/12, sul controllo delle voci della coda.
+- **Testo:** Le date di ADR-0164 sono nei file dell'arco 09 e nel canone: arrivo al Day 42, Fasi 1, 2 e 3-4 ai Day 43, 44 e 45, Torneo 30-32, Palio 34-38, rito di Hella 25-30, Cisterna al Giorno 44, Azarr Kul in Fase 3. Il Giardino ha il riquadro e la tabella per giocarlo durante l'assedio. `memoria_coda.py --check --complete-dal` controlla che ogni voce della coda dal 2027-01-04 sia completa, e un hook `PostToolUse` lo lancia a ogni scrittura, in canale testing e senza bloccare.
+- **Decisioni:** di Jfs, 3/12: Starsong +120, Dauth +300, Ghostlord ostile +1.000, rivolta dei loxo −150. Tyrgarun blu molto antico GS 19 (MS-0129) e Torre mobile dal Day 30, inseguibile fino al 35, erano già decisi.
+- **Misura:** `sincronizzatore-giocato` nessun rosso, col ramo di gruppo allineato sulle date; `custode-canone` 8 rossi, tutti corretti; l'ottavo, in `skills/rumblingstone-campaign/references/campaign-coherence.md` (righe 227 e 242), riletto e chiuso. Le voci della coda con formato incompleto erano 20 e sono state sistemate: il controllo esce 0.
+- **Questioni aperte:** dopo il merge il ramo di gruppo va riallineato da main. Le conversioni della Cisterna in assedio sono INFERRED. Le righe 3 e 17 della tabella del Giardino muovono i clock di Sonjak e di Sal, che al Day 44 sono forse già esauriti. In `P1C-Rituale-COMPLETO-SCALE`, «TIMER UPDATE», il rito è al Day 21 e Nimon's Gap cade al 26 invece che al 20. Il Giardino finisce coi PG al 13°, `state.yaml` porta 14. Convoglio da Dauth Day 33 o 36, scelta di Jfs. Il +190 di loxo e centauri aspetta la card del 26/12, e l'orda resta 8.390. L'EL delle scene passate a livello 13 è da riesaminare; il livello 11-12 resta anche in `P1C-Rituale-COMPLETO-SCALE-fight`, nei file del Torneo di Dauth e nel Sabotaggio dei campi drow.
+
+### MS-0636 · 2026-12-26 · R-309: nomi e firme degli hook dei plugin si controllano con pluggy
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181
+- **Nodo:** R-309
+- **Temi:** plugin pluggy hookspec hook firme doctor contratto integrazioni entry-point mappa_dipinta
+- **Origine:** scelta di Jfs del 21/12: tenere l'elenco di `integrazioni.toml` e adottare il resto della prassi della community.
+- **Testo:** in produzione il controllo delle firme di pluggy non girava, perché `gestore()` è chiamato solo dai test. Ora `dm.py doctor` (controllo `NOME.hook`) e il test di contratto bocciano un hook `dm_*` con un nome che la specifica non ha o con un argomento senza default in più, senza chiamare l'hook; `gestore()` fa anche `check_pending`. Il contratto chiede un controllo del verificatore per ogni voce di `strumenti`, e il doctor di «immagini» controlla `mappa_dipinta`. ADR-0181 ha la nota che rimanda ad ADR-0193.
+- **Misura:** prove dei plugin, prima 5 rosse, poi 70 passate; `dm.py integrazioni --check` esce 0 con 6 plugin.
+- **Questioni aperte:** `integrazioni --check`, `abilita` e `disabilita` non controllano le firme. `dm_registra` e `dm_su_sessione_chiusa` sono dichiarati e nessun comando li chiama: collegarli sarà un nodo nuovo quando servirà.
+- **Numero:** MS-0636, provvisorio.
+
+### MS-0637 · 2026-12-26 · R-382: scontri dell'arco 09 da tarare al 13° e forze dell'orda in campaign-coherence
+
+- **Data:** 2026-12-26
+- **PR:** #1139
+- **ADR:** ADR-0164, ADR-0118
+- **Nodo:** R-382
+- **Temi:** arc-09 rituale hella nimon's gap grado di sfida livello 13 orda rethmar armate calcoli coerenza
+- **Origine:** questioni aperte di R-151 (MS-0635); coordinatore, 26/12, che ha chiesto il nodo e il controllo della riga delle armate.
+- **Testo:** `campaign-coherence.md` diceva che l'orda scende da ~10.000 a ~5.800-7.400. Ora porta i numeri di `Armate-CALCOLI-ESERCITI-DINAMICI.md` §6: 8.390 all'arrivo a Rethmar il Day 42, da ~7.590 a ~9.790 nei cinque scenari. Il nodo R-382 raccoglie ciò che resta da correggere nell'arco 09. Il registro delle INFERRED sale a 179 per le conversioni della Cisterna, entrate con la #1137.
+- **Decisioni:** nessuna di canone. Il rito di Hella fra Day 25 e Day 30 viene da `campaign/state.md` r. 60 e da `DM-QUICKSTART-ARC09` r. 130; ADR-0164 non lo fissa.
+- **Misura:** `custode-canone` ha ricontrollato le quattro cifre su CALCOLI §2.5 e §6 e su `state.yaml`. In `P1C-Rituale` gli scontri sono EL 9, 11 e 12, il rito è al Day 21 e i giorni fino a Nimon's Gap sono quattro alla r. 993 e cinque alla r. 1036.
+- **Questioni aperte:** data di Nimon's Gap, Day 20 o Day 26: consigliato il Day 20, perché Talar cade verso il Day 22 e Nimon's Gap viene prima; la conferma è di Jfs. `P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA` e `P3-BATTAGLIA-FINALE-ARMATE-SYNC` portano ancora 5.800-7.400, e `Armate-SINCRONIZZAZIONE-CAMPAGNA` r. 101 si ferma a 7.990. I gradi di sfida del Torneo di Dauth e del Sabotaggio non sono stati ricalcolati.
+
+### MS-0638 · 2026-12-26 · R-304: mutazioni con mutmut su formule e parser
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-304
+- **Temi:** mutmut mutazioni formule parser manifest yaml prove canale-unstable
+- **Origine:** richiesta di Jfs del 21/12 di sostituire le soluzioni nostre con standard della community.
+- **Testo:** `mutmut==3.10.0` sta in `requirements-dev.txt` e in `binari.CANALI` (unstable): la CI ne esegue solo un giro piccolo, `BERSAGLIO=config`, nel job non bloccante «Script e test eseguiti davvero». Si lancia con `mutmut-giro.sh`, che lavora su una copia in `/tmp` con `scripts/` rinominata `src/` e senza i `@cache` di `formule.py`. Il buco più serio: un `or` diventato `and` lasciava passare una funzione vietata in una formula con le prove verdi. La dipendenza da R-302 è solo formale per il lavoro fatto, ma il nodo non si chiude prima di lui.
+- **Misura:** quattro file, 358 mutanti, sopravvissuti 131 prima e 21 dopo, 22 prove nuove; suite intera 6879 passate e 65 saltate; nessun difetto trovato nel codice.
+- **Questioni aperte:** Jfs deve leggere il rapporto. Le costanti di modulo non sono mutate; di `tools_manifest.py` si misurano solo le funzioni di R-302.
+- **Numero:** MS-0638.
+
+### MS-0639 · 2026-12-26 · Visto di R-309: nodo dei plugin chiuso
+
+- **Data:** 2026-12-26
+- **PR:** #1138
+- **ADR:** ADR-0181, ADR-0193
+- **Nodo:** R-309
+- **Temi:** plugin pluggy hook doctor visto piano
+- **Origine:** merge della #1138 nell'ordine del coordinatore.
+- **Testo:** R-309 è chiuso con il Visto sulla #1138 (be3eb326). Il contenuto del lavoro è nella voce MS-0636.
+- **Misura:** `stato_compito.py calcola R-309` dà 1/1 criteri.
+- **Questioni aperte:** `dm_registra` e `dm_su_sessione_chiusa` restano dichiarati e non chiamati.
+
+### MS-0640 · 2026-12-26 · R-308: cosa la piattaforma GitHub copre dell'orchestrazione
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0161, ADR-0192
+- **Nodo:** R-308
+- **Temi:** orchestrazione github sub-issues dependencies auto-merge merge-queue projects sveglia instradamento piano_ripresa mapie
+- **Origine:** richiesta di Jfs del 21/12 sul confronto fra soluzioni custom e standard della community.
+- **Testo:** il rapporto `docs/audit/orchestrazione-standard.md` confronta cinque script con GitHub e con le librerie in uso. GitHub copre in parte le dipendenze e la gerarchia dei nodi (issue dependencies, sub-issues) e l'unione automatica delle PR; la merge queue non è disponibile per un account personale. Per ADR-0161 una vista remota può solo rispecchiare il piano. Nessuna sostituzione è proposta senza misura.
+- **Misura:** 266 definizioni di primo livello (111, 94, 45, 9, 7), con una riga ciascuna in appendice, per 7.284 righe di codice contro le circa 8.500 scritte nel nodo; 30 blocchi, 19 con una fonte che risponde e 11 «nessuna trovata» con le pagine vicine.
+- **Questioni aperte:** per gli 11 blocchi «nessuna trovata» non ci sono query registrate; nessuna misura eseguita.
+- **Numero:** MS-0640.
+
+### MS-0641 · 2026-12-26 · R-383: il riallineo del ramo di gruppo senza il falso rosso sul dossier e con le voci del gruppo in memoria
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0149, ADR-0127
+- **Nodo:** R-383
+- **Temi:** ramo di gruppo riallineo sincronia_giocato S7 dossier del DM memoria storica del gruppo numeri MS
+- **Origine:** riallineo del ramo di gruppo; coordinatore, 26/12.
+- **Testo:** a ogni merge di main nel ramo di gruppo S7 dava un rosso sulla riga «Generato il …» di `campaign/DM-DOSSIER.hb.md`, che cambia a ogni rigenerazione. Ora ignora quella sola riga, in quel solo file. Sul ramo di gruppo le voci nate lì stanno in `plans/MEMORIA-STORICA-GRUPPO.md` con numeri propri, perché main ha occupato gli stessi numeri MS: `memoria.py` aggiunge a `MEMORIA.md` la riga che le indica, col comando `memoria_storica.py --file`, e `--file` ha un testo d'aiuto. La riga di chiusura della ricerca nomina il file letto: prima diceva sempre `plans/MEMORIA-STORICA.md`.
+- **Decisioni:** nessuna di canone. Scartato l'intervallo MS-9001…9030 per le voci del gruppo: `memoria_storica.py` vuole una sequenza continua da 1 e `memoria_coda.py` prenderebbe 9031 come numero successivo.
+- **Misura:** sul riallineo vero (ramo di gruppo 12786b09, main fa2b7e9b) S7 esce 1 con una riga prima ed esce 0 dopo. Prove di `sincronia_giocato.py`: 3 rosse prima, poi 31 passate; 3 prove nuove di `memoria.py`, rosse prima.
+- **Questioni aperte:** il file delle 30 voci è nel riallineo, non ancora su origin; il ramo di gruppo deve includere questa correzione e rigenerare `MEMORIA.md` perché la riga compaia.
+- **Numero:** MS-0638, provvisorio.
+
+### MS-0642 · 2026-12-26 · R-225: la portata di Tordek del 13/12 arriva su main
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** tordek portata reach bracieri salto fiammeggiante 1,5 3 4,5 fauci drago mura booklet arc-07 arc-08
+- **Origine:** scelta di Jfs del 13/12, registrata in coda dai thread `chiarire-il-salto-della-fiamma-di-tordek` (file di coda, r.366-382) e `rendere-giocabile-arc08-livello-ap` (file di coda, r.656), che il 26/12 ha trovato che su main non era arrivata (ARC08-01 e ARC08-02 avevano ancora 3 m e 4,5 m).
+- **Testo:** La portata di Tordek è quella SRD (*Reach*): 1,5 m da Medio, 3 m da Grande, e nessuna arma con portata. Vale anche nel Salto Fiammeggiante e supera i 3 m e 4,5 m del 1/12. File toccati: `05b` e `05c` di Tordek (tabelle e testo con entrambe le taglie; in `05c` le mura sono a 10,5 m), «Sopra il salto» di ARC08-01 e ARC08-02 (il colpo arriva a 13,5 m o 15 m, il drago sta a 30 m dal suolo, l'attacco resta dopo l'atterraggio), la tabella e la frase sulle mura di ARC07-DEF-4, le righe 96, 97, 100 e 105 di `plans/esperimenti/tattica-re-r173-2026-12-05/SPECCHIETTO-ARTEFATTI-E-SALTO.md`, cinque booklet ARC-07 rigenerati.
+- **Decisioni:** portata 1,5 m e 3 m (Jfs, 13/12), al posto dei 3 m e 4,5 m del 1/12.
+- **Misura:** il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio; nessuna tattica cambia. La riga 96 dello specchietto passa dall'obliquo «a metà» del 5/12 ai tre quarti del 16/12 (MS-0461): con 7 punti 15 m avanti e 7,5 m su, non 21 m e 10,5 m. La serata del 14/12 si è giocata con la regola di allora, e l'esito (drago fuori portata) non cambia.
+- **Questioni aperte:** I gradi di Saltare di Tordek al 14° non sono attestati. Sul ramo di gruppo la portata è già giusta in `05b`, `05c` e `05d`, ma ARC07-DEF-4 e `05c` hanno ancora le mura vecchie: li riallinea un altro thread.
+
+### MS-0643 · 2026-12-26 · R-381: il cancello della catena senza trascrizione
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-381
+- **Temi:** cancello catena agenti trascrizione hook scala_modelli registro deroga claude mcp serve
+- **Origine:** difetto visto sulle PR #1136 e successive; numero del nodo dato dal coordinatore il 26/12.
+- **Testo:** quando la trascrizione non si legge, `instradamento_agenti.py` conta le chiamate che l'hook di `scala_modelli.py` scrive nel registro, per la stessa sessione e dopo l'ultima «Catena:» (senza nessuna «Catena:» nel registro, vale tutta la sessione). Le tracce valgono solo con trascrizione illeggibile. La causa è dedotta: in una sessione `claude mcp serve` non c'è su disco una sua trascrizione, e l'input dell'hook non è visibile.
+- **Decisioni:** una prima versione univa sempre tracce e trascrizione; `piattaforma` l'ha bocciata perché allargava il cancello.
+- **Misura:** con lo script di main falliscono 3 dei 12 test nuovi (gli altri 9 non distinguono le due versioni); dopo, 115 test del cancello con 118 sottotest e 38 di `scala_modelli` passati.
+- **Questioni aperte:** contano le chiamate negate o mai partite, perché il registro non ha un esito; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
+- **Numero:** MS-0643.
+
+### MS-0644 · 2026-12-26 · R-384: la deroga del cancello vale per una PR
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-384
+- **Temi:** cancello catena agenti deroga nodo ramo PR registro trascrizione gh api
+- **Origine:** questione aperta di MS-0643.
+- **Testo:** la deroga si scrive con `--deroga "motivo" --nodo R-nnn` e si lega a nodo, ramo, commit e sessione; la prima PR la consuma. Regola e limiti in ADR-0146.
+- **Decisioni:** il consumo si segna al tentativo, quindi una creazione fallita chiede una deroga nuova; la deroga non salta più il controllo «Nodo:».
+- **Misura:** prima, una deroga valeva per tutta la sessione; dopo, seconda PR fermata e 136 prove passate nel file del cancello.
+- **Questioni aperte:** registro locale scrivibile quando la trascrizione non si legge; PR via curl, script o alias non viste; sottoagenti fuori dal controllo della catena.
+- **Numero:** MS-0644.
+
+### MS-0645 · 2026-12-26 · R-268: i pericoli nelle gallerie di Zeth
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-268
+- **Temi:** arc08 scena-5 gallerie zeth pericoli pozza fenditura scalinata soffitto-instabile playtest-simulato
+- **Origine:** due card del DM sullo schizzo delle gallerie: «Più pericoli e varietà», poi «Pericolo a est nello scontro».
+- **Testo:** nella Scena 5 di DEF-2 entrano la pozza sotto la Torre Est (terreno difficile, con un riquadro nuovo), la scalinata bagnata, la fenditura con la corda coi nodi, la strettoia, l'eco sullo Zeth-B e il soffitto instabile sotto la Torre Ovest; i rami nanici diventano scalinate. EL e ritirata del Re invariati.
+- **Decisioni:** il DM ha voluto vedere il testo prima che entrasse nel progetto e il 26/12 ha risposto «Sì, va bene» a testo e riquadro della pozza; il voto dei lettori si rifà nel giro finale. Sempre il 26/12 ha scelto le mappe senza texture per le gallerie. Scelte del coordinatore, reversibili e marcate `[INFERRED]`: il soffitto instabile sta sopra l'ogre e il puntello marcio si strappa con un'azione di movimento, senza prova; la pozza resta fra i pregen e l'ogre, che aspetta un quadretto oltre il bordo.
+- **Misura:** prova al tavolo solo simulata: giocatori 5/10 e DM 6/10 sul testo iniziale, poi 6/10 e 7/10 prima delle ultime correzioni; i giocatori restano sotto 7 perché lo scontro dura circa 2 round e la pozza pesa solo sui nani in armatura.
+- **Questioni aperte:** le ultime correzioni non hanno un voto; riquadro della pozza senza voto dei lettori (giro finale); griglia delle gallerie in lavorazione nel thread delle mappe; durata non misurata; numeri marcati `[INFERRED]` nel master.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`, nodo R-268.
+
+### MS-0646 · 2026-12-26 · R-265: il testo di Hammerfist torna con la mappa 1
+
+- **Data:** 2026-12-26
+- **PR:** #1150
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** hammerfist arc08 mappa1 giganti masso drago adepti fanteria cancello ariete scala gittata
+- **Origine:** confronto fra il testo e la mappa 1 approvata; il DM ha risposto «Sì, tutti e sei» sulla card del 26/12. Fonte: `/mnt/project-files/arc08-6-gennaio/hf1/DIVERGENZE-HF1.md`.
+- **Testo:** il disegno resta fermo e il testo lo segue. I giganti partono fuori tiro e sulla mappa tirano solo da 180 m, mentre la carta a reparti si gioca ancora al round 2. Il masso fa 2d6+8 ovunque. Il drago scende a 35 m davanti alla Torre Ovest. La fanteria all'alba è a 85-130 m. Gli adepti avanzano fino a circa 190 m per la palla di fuoco e usano il raggio rovente a 12 m. Il cancello cade il Giorno 3, ma non al primo colpo, e il ritmo di -80 al giorno resta con l'ariete che batte quando Gorthak non duella. Scala 1,5 m anche per la mappa 1; l'ariete è portato da due troll, come già deciso. Nella vecchia guida agli scontri cambia solo il danno del masso.
+- **Misura:** nella mappa gli adepti sono a 256 m; a incantatore di 6° la palla di fuoco arriva a 192 m e il raggio rovente a 12 m (SRD). Il drago da 45 m dista 32-35 m dalla cima della torre, con un soffio in linea di 30 m; da 35 m dista 25-28 m. Orchi in testa a 85-90 m, hobgoblin a 104-111, veterani a 125-132.
+- **Questioni aperte:** la MAPPA 1 nel repo (`Hammerfist-L2`) è ancora a 3 m per quadretto col gomito M35, finché non entra la tavola approvata a 1,5 m. SRD dà 2d6+7 al masso, il DM ha scelto 2d6+8 (Forza 27 della scheda). Palla di Fuoco degli adepti portata a 6d6 (stregoni di 6°): scelta del coordinatore, reversibile, da dire a Jfs. Legende di `Hammerfist-L2` (testo, legenda della MAPPA 1 e tre SVG, tre righe ciascuno) e dell'Atlante allineate nella stessa PR.
+- **Numero:** MS-0646.
+
+### MS-0647 · 2026-12-28 · R-386: il piano sulla drammaturgia e la prova su ARC-07
+
+- **Data:** 2026-12-28
+- **PR:** #1155
+- **ADR:** —
+- **Nodo:** R-386
+- **Temi:** drammaturgia pilastri voce salvatore tinta tavolozza etichette bozza definitiva traduttese arc07 moradin rogue-one acume
+- **Origine:** richieste e risposte del DM in chat del 2026-12-28.
+- **Testo:** il DM approva il piano: la voce segue il pilastro che guida la scena, ogni arco ha una tinta, la bozza mostra le etichette e la definitiva le toglie. Box d'apertura fermo a 8-12 righe. ARC-08 è guerra con contrappunto d'indagine e famiglia «l'impostore». Sì allo scontro che non si vince, uno per arco al massimo, e alle due regole nuove dell'indagine. Il Moradin del terzo giro è bocciato: anticipa ancora e suona tradotto; l'orizzonte mostrava un oceano nascosto dalla foresta. I due testi rifatti sono approvati e stanno in `ARC07-DEF-1`; oceano e Tempio si vedono solo dalla Scena 6. I lotti sono i nodi R-387…R-395, ondata J; R-385 era già preso su un altro ramo. Su richiesta del DM due regole entrano subito nella skill, prima di R-387: ciò che un box descrive si vede, si sente o si odora da dove stanno i PG (suoni e odori solo se la scena li ha), e niente modi di dire inventati.
+- **Misura:** cinque box di `ARC07-DEF-1` letti alla cieca. Al primo giro il testo nuovo è scelto 1 volta su 5, perché aveva spostato dei fatti; al secondo, coi fatti rimessi, 3 su 4. Pilastro riconosciuto in 2 box su 5 sia prima sia dopo, controlli 1 su 3. `validate_prosa.py` e `ciclo_prosa.py misura` a zero prima e dopo. Terzo giro, dopo il rilievo del DM su Moradin che anticipa gli incontri: i fatti futuri dati per certi scendono da 8-9 a 6-7 nella versione lunga senza anticipazioni, e restano 9-10 se si allunga soltanto; il box lungo vince 3 su 3 solo per l'orizzonte. Il difetto è nel master (§2 contro §4 e §5), non nelle skill locali. Quarto giro: lo script sulle anticipazioni dà 2 segnali giusti sul testo vecchio, 0 sul nuovo e 2 falsi negli altri sette master; l'oceano che non si può vedere lo trovano 3 lettori su 3, il modo di dire inventato 2 su 3. La prima stesura delle due regole superava di 374 token il contesto da 32.768 del banco locale (`test_i_casi_veri_stanno_in_32k`, rosso in CI): accorciate, il limite resta e il margine è di pochi token. R-387 deve liberare spazio prima di aggiungere.
+- **Questioni aperte:** il voto del DM sul contratto di Artemis e sul ritorno alla Sala (secondo giro). La voce per pilastro non ha ancora una prova a favore: la dà o la nega R-391. Tinte 02, 03 e 05 incerte. Le incoerenze di canone sono in R-395.
+- **Numero:** MS-0647.

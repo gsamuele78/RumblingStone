@@ -2005,28 +2005,28 @@
   ],
   "hazards": [
     {
-      "type": "💀",
+      "type": "🧫",
       "at": [
         24.0,
         13.5
       ]
     },
     {
-      "type": "💀",
+      "type": "🧫",
       "at": [
         36.0,
         27.0
       ]
     },
     {
-      "type": "💀",
+      "type": "🧫",
       "at": [
         57.0,
         19.5
       ]
     },
     {
-      "type": "💀",
+      "type": "🧫",
       "at": [
         78.0,
         24.0
@@ -2651,7 +2651,7 @@
     },
     {
       "token": "🔵",
-      "name": "Re Thorek XIII (barella) (8 PF, morente)",
+      "name": "Re Thorek XIII (barella) (8 PF, ferito)",
       "faction": "Nani",
       "at": [
         52.5,

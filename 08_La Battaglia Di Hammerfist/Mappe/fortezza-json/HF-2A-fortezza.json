@@ -3448,7 +3448,7 @@
         ]
       },
       "quantity": 30,
-      "name": "Difensori bastione B1 Nord",
+      "name": "Bastione B1 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3458,7 +3458,7 @@
         36.0,
         37.5
       ],
-      "name": "Difensori bastione B1 Nord",
+      "name": "Bastione B1 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3473,7 +3473,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione B1 Nord",
+      "name": "Bastione B1 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3544,7 +3544,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3554,7 +3554,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3564,7 +3564,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3574,7 +3574,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3584,7 +3584,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3594,7 +3594,7 @@
     },
     {
       "token": "🔵",
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4",
       "at": [
@@ -3622,7 +3622,7 @@
         ]
       },
       "quantity": 5,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3637,7 +3637,7 @@
         ]
       },
       "quantity": 28,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3677,7 +3677,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -3692,7 +3692,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione G1",
+      "name": "Bastione G1",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4276,7 +4276,7 @@
         ]
       },
       "quantity": 36,
-      "name": "Difensori bastione G2",
+      "name": "Bastione G2",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4339,66 +4339,6 @@
       "token": "🔵",
       "area": {
         "rect": [
-          133.5,
-          100.5,
-          4.5,
-          4.5
-        ]
-      },
-      "quantity": 9,
-      "name": "Balestrieri Torre Est",
-      "faction": "Nani",
-      "cr": "GS 3"
-    },
-    {
-      "token": "🔵",
-      "area": {
-        "rect": [
-          139.5,
-          100.5,
-          1.5,
-          6.0
-        ]
-      },
-      "quantity": 4,
-      "name": "Balestrieri Torre Est",
-      "faction": "Nani",
-      "cr": "GS 3"
-    },
-    {
-      "token": "🔵",
-      "area": {
-        "rect": [
-          138.0,
-          102.0,
-          1.5,
-          4.5
-        ]
-      },
-      "quantity": 3,
-      "name": "Balestrieri Torre Est",
-      "faction": "Nani",
-      "cr": "GS 3"
-    },
-    {
-      "token": "🔵",
-      "area": {
-        "rect": [
-          135.0,
-          105.0,
-          3.0,
-          1.5
-        ]
-      },
-      "quantity": 2,
-      "name": "Ingegneri da Guerra, serventi della balista CN73",
-      "faction": "Nani",
-      "cr": "GS 3"
-    },
-    {
-      "token": "🔵",
-      "area": {
-        "rect": [
           136.5,
           30.0,
           9.0,
@@ -4406,7 +4346,7 @@
         ]
       },
       "quantity": 30,
-      "name": "Difensori bastione B2 Nord",
+      "name": "Bastione B2 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4421,7 +4361,7 @@
         ]
       },
       "quantity": 2,
-      "name": "Difensori bastione B2 Nord",
+      "name": "Bastione B2 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4431,7 +4371,7 @@
         142.5,
         37.5
       ],
-      "name": "Difensori bastione B2 Nord",
+      "name": "Bastione B2 Nord",
       "faction": "Nani",
       "cr": "GS 3-4"
     },
@@ -4452,6 +4392,186 @@
         105.0
       ],
       "name": "Balestrieri Torre Ovest",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        133.5,
+        100.5
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        135.0,
+        100.5
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        136.5,
+        100.5
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        133.5,
+        102.0
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        135.0,
+        102.0
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        136.5,
+        102.0
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        139.5,
+        100.5
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        139.5,
+        102.0
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        139.5,
+        103.5
+      ],
+      "name": "Serventi Torre Est (8), balista CN73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        138.0,
+        102.0
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        135.0,
+        105.0
+      ],
+      "name": "Serventi Torre Est (8), balista CL73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        136.5,
+        105.0
+      ],
+      "name": "Serventi Torre Est (8), balista CL73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        133.5,
+        103.5
+      ],
+      "name": "Balestrieri Torre Est (10)",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        135.0,
+        103.5
+      ],
+      "name": "Serventi Torre Est (8), balista CL73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        136.5,
+        103.5
+      ],
+      "name": "Serventi Torre Est (8), balista CL73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        138.0,
+        103.5
+      ],
+      "name": "Serventi Torre Est (8), balista CN73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        138.0,
+        105.0
+      ],
+      "name": "Serventi Torre Est (8), balista CN73",
+      "faction": "Nani",
+      "cr": "GS 3"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        139.5,
+        105.0
+      ],
+      "name": "Serventi Torre Est (8), balista CN73",
       "faction": "Nani",
       "cr": "GS 3"
     }
@@ -4573,5 +4693,8 @@
         67.5
       ]
     }
+  ],
+  "note_dm": [
+    "Fanteria dell'orda: sulla 2A non è disegnata. I reparti del mazzo (ARC08-19 §4) entrano dal mazzo nei settori Cancello, Mura, Torre Ovest e Torre Est, a ogni round in cui il fronte è da riempire, e chi a fine giorno è nel mazzo non torna. Le caselle di quei reparti le sceglie il DM al momento."
   ]
 }

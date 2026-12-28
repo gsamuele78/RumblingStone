@@ -18,6 +18,7 @@ Un plugin spento non esegue una riga del suo codice: i suoi comandi entrano nel 
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import json
 import re
 import sys
@@ -223,17 +224,42 @@ def gestore(radice: Path = ROOT) -> pluggy.PluginManager:
         if not acceso(voce):
             continue
         pm_.register(_come_oggetto(carica_modulo(radice, nome, voce)), name=nome)
+    pm_.check_pending()
     return pm_
 
 
+def difetto_degli_hook(nome: str, modulo: Any) -> str | None:
+    """Il primo difetto di nome o di firma degli hook di `modulo`, detto da pluggy; `None` se non ce n'è.
+
+    Registra il modulo in un gestore a perdere: la firma la controlla `register`, il nome
+    sconosciuto `check_pending`. Non chiama nessun hook.
+    """
+    pm_ = pluggy.PluginManager("dm")
+    pm_.add_hookspecs(Specifiche)
+    try:
+        pm_.register(_come_oggetto(modulo), name=nome)
+        pm_.check_pending()
+    except pluggy.PluginValidationError as e:
+        return " ".join(str(e).split())
+    return None
+
+
 def _come_oggetto(modulo: Any) -> Any:
-    """Un modulo con funzioni `dm_*` non marcate: le marca, senza toccare il file del plugin."""
+    """Le funzioni `dm_*` del modulo, marcate come hook senza toccare il file del plugin.
+
+    I nomi di `Specifiche` si prendono comunque siano definiti (anche importati). Ogni altra
+    funzione `dm_*` scritta nel modulo si marca anch'essa, così pluggy la vede e `check_pending`
+    boccia il nome sbagliato (R-309).
+    """
     class _P:
-        pass
+        def __repr__(self) -> str:
+            return getattr(modulo, "__name__", "plugin")
     p = _P()
-    for h in ("dm_registra", "dm_verifica", "dm_su_sessione_chiusa", "dm_su_spegnimento", "dm_su_accensione"):
-        f = getattr(modulo, h, None)
-        if callable(f):
+    noti = {n for n in vars(Specifiche) if n.startswith("dm_")}
+    for h, f in list(vars(modulo).items()):
+        if not h.startswith("dm_") or not callable(f):
+            continue
+        if h in noti or (inspect.isfunction(f) and f.__module__ == modulo.__name__):
             setattr(p, h, hookimpl(f))
     return p
 

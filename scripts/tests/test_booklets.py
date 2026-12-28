@@ -26,7 +26,7 @@ from build_booklet_html import colophon_html  # noqa: E402
 from export_booklet_typst import (  # noqa: E402
     CELLE_COLONNA, VOCI_COLOPHON, crediti_typ, dimensioni, e_griglia_mappa, e_mappa, inline,
     intestazione,
-    larghezza_visiva, md_to_typ,
+    larghezza_visiva, md_to_typ, togli_foglio_in_coda,
 )
 from build_booklet_html import VOCI_COLOPHON as VOCI_HTML  # noqa: E402
 from validate_booklets import carica_schema, controlla_manifest, manifest_del_repo  # noqa: E402
@@ -162,6 +162,19 @@ class TestDirettiveDiPagina(unittest.TestCase):
     def test_nuova_pagina_non_viene_assorbita_dal_paragrafo(self):
         typ = md_to_typ("Una riga.\n<!-- nuova-pagina -->\nUn'altra.")
         self.assertIn("#pagebreak(weak: true)", typ.split("\n"))
+
+    def test_foglio_nuovo_apre_su_pagina_dispari(self):
+        # stampando fronte e retro, il blocco dopo non condivide il foglio
+        typ = md_to_typ("Una riga.\n<!-- foglio-nuovo -->\nUn'altra.")
+        self.assertIn('#pagebreak(weak: true, to: "odd")', typ.split("\n"))
+
+    def test_foglio_nuovo_in_fondo_al_volume_non_aggiunge_una_pagina_bianca(self):
+        testo = 'a\n#pagebreak(weak: true, to: "odd")\nb\n#pagebreak(weak: true, to: "odd")\n\n'
+        self.assertEqual('a\n#pagebreak(weak: true, to: "odd")\nb\n', togli_foglio_in_coda(testo))
+        coda = 'b\n#pagebreak(weak: true, to: "odd")\n\n\n#appendice-creature()'
+        uscita = togli_foglio_in_coda(coda)
+        self.assertNotIn('to: "odd"', uscita)
+        self.assertIn('#appendice-creature()', uscita)
 
 
 class TestMappeCheNonEntranoInColonna(unittest.TestCase):
@@ -344,6 +357,20 @@ class TestTabelleLarghe(unittest.TestCase):
         stretta = md_to_typ("<!-- tabella: colonna -->\n" + self.TAB)
         self.assertIn("larga: false", stretta)
 
+    def test_il_marcatore_intera_vale_per_la_sola_tabella_che_segue(self):
+        typ = md_to_typ("<!-- tabella: intera -->\n" + self.TAB + "\n\n" + self.TAB)
+        self.assertEqual(typ.count("intera: true"), 1, "vale solo per la prima tabella")
+        self.assertNotIn("larga: ", typ, "`intera` non decide la larghezza")
+
+    def test_la_tabella_intera_si_porta_il_titolo(self):
+        typ = md_to_typ("#### Classe Armatura\n\n<!-- tabella: intera -->\n<!-- colonne: 3 1 -->\n"
+                        "| Voce | Bonus |\n|---|---|\n| Base | 10 |\n\nContatto e sprovvista.")
+        chiamata = typ.split("#tabella(2,", 1)[1]
+        self.assertIn("titolo: [", chiamata.split("\n", 1)[0])
+        self.assertIn("Classe Armatura", chiamata.split("\n),", 1)[0])
+        self.assertEqual(typ.count("Classe Armatura]") + typ.count("==== Classe Armatura"), 1,
+                         "il titolo si sposta, non si copia")
+
     def test_la_tabella_porta_la_sua_sezione(self):
         typ = md_to_typ("### Le prove di **gruppo**\n\n" + self.TAB)
         self.assertIn('sezione: "Le prove di gruppo"', typ)
@@ -357,6 +384,29 @@ class TestTabelleLargheCompilate(unittest.TestCase):
     segnaposto è la sua altezza."""
 
     CELLA = "una frase lunga che in una colonna da otto centimetri va a capo in ogni cella"
+
+    def test_la_tabella_intera_non_si_spezza_fra_due_pagine(self):
+        """Parte in fondo alla pagina: senza `intera` le righe si dividono."""
+        def pagine(opzione: str) -> list:
+            segno = "[#context [#metadata(here().page()) <{}>]x]"
+            celle = [segno.format("prima")] + ["[riga]"] * 8 + [segno.format("ultima")]
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "t.typ"
+                typ.write_text(
+                    '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#set page(paper: "a5")\n#v(14cm)\n'
+                    f"#tabella(1,{opzione} {', '.join(celle)})\n", encoding="utf-8")
+                return [typst_motore.valuta(
+                    typ, f"query(<{n}>).{quale}().value", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages")
+                    # la testata si ripete: di «prima» conta la prima copia
+                    for n, quale in (("prima", "first"), ("ultima", "last"))]
+
+        prima, ultima = pagine("")
+        self.assertNotEqual(str(prima), str(ultima), "la prova non mette in crisi la tabella")
+        prima, ultima = pagine(" intera: true,")
+        self.assertEqual(str(prima), str(ultima))
 
     def _float(self, corpo: str, colonne: int = 2) -> int:
         """1 se la tabella è uscita dalla colonna, 0 se ci è rimasta."""
@@ -767,6 +817,34 @@ class TestSchemaAsciiStampato(unittest.TestCase):
             self.assertEqual(len(V._schemi_ascii_stampati(m, "m.md")), 1)
             m.write_text("# x\n\n<!-- apparato -->\n" + disegno + "<!-- /apparato -->\n", encoding="utf-8")
             self.assertEqual(V._schemi_ascii_stampati(m, "m.md"), [])
+
+
+class TestCopiaDelDM(unittest.TestCase):
+    """La mappa col congegno nascosto non finisce fra le pagine dei giocatori."""
+
+    def _errori(self, nome: str, tag: str, immagine: str) -> list:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / immagine).write_text("<svg/>", encoding="utf-8")
+            (base / "cap.md").write_text(f"![mappa]({immagine})\n", encoding="utf-8")
+            man = base / nome
+            man.write_text(json.dumps({"title": "prova", "chapters": [{"title": "c", "file": "cap.md", "tag": tag}]}),
+                           encoding="utf-8")
+            errori, _ = controlla_manifest(man, carica_schema())
+            return [e for e in errori if "copia del DM" in e]
+
+    def test_nel_volume_dei_giocatori_e_un_errore(self):
+        self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "m7b-copia-DM.svg"))
+        self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "map05_copia-del-dm-non-mostrare.svg"))
+
+    def test_in_un_capitolo_da_consegnare_e_un_errore(self):
+        self.assertTrue(self._errori("X-BOOKLET.manifest.json", "player", "m7b-copia-DM.svg"))
+
+    def test_nel_volume_del_dm_passa(self):
+        self.assertFalse(self._errori("X-BOOKLET.manifest.json", "dm", "m7b-copia-DM.svg"))
+
+    def test_la_copia_dei_giocatori_passa(self):
+        self.assertFalse(self._errori("X-GIOCATORI.manifest.json", "player", "m7b-giocatori.svg"))
 
 
 @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")

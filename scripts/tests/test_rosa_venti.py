@@ -89,5 +89,16 @@ class TavoleTest(unittest.TestCase):
         self.assertEqual(R.render_tavole(griglia(), "p.md"), {})
 
 
+class MappaStrettaTest(unittest.TestCase):
+    def test_il_nord_non_finisce_sotto_la_rosa(self):
+        for larga in (280, 420, 900):
+            c = V.corpo(larga + 80, 1400)
+            svg = V.disegna(0, c, (40, 80, larga, 1400), 0, (0, larga + 80), "#000", "#fff")
+            cx = float(re.search(r'data-centro="([\d.]+) ', svg).group(1))
+            x, t = map(float, re.search(r'data-punto="NORD" x="([\d.]+)" y="[\d.]+" font-size="([\d.]+)"', svg).groups())
+            destra = x + t * 1.85       # quattro maiuscole con la spaziatura, mezza per parte
+            self.assertLessEqual(destra, cx - V.raggio(c) - c - 0.4 * t, larga)      # e un po' d'aria
+
+
 if __name__ == "__main__":
     unittest.main()
