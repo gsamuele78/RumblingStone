@@ -229,7 +229,7 @@
 - ✅ _(F7-F9 chiusi il 2026-09-26/27 con la PR #181: quiz a due agenti, il master come componenti (ADR-0074), le domande del developer misurate. Restano F4 (DEF-5 e gli altri master di ARC-07), F5 (gli stand-alone) e D5-D8)_
 
 ### PIANO-RIFORMA-DRAMMATURGIA-E-SKILL
-- ⬜ _(2026-12-28, R-386: piano approvato, prova su cinque box di ARC-07; Moradin e l'orizzonte nuovi approvati dal DM e nel master, due box aspettano il voto; tre controlli nuovi in §6-quinquies; la voce per pilastro non ha ancora una prova a favore; MS-0647)_
+- ⬜ _(2026-12-28, R-386: piano approvato, prova su cinque box di ARC-07; Moradin e l'orizzonte nuovi approvati dal DM e nel master, due box aspettano il voto; tre controlli nuovi in §6-quinquies, due già scritti nella skill (sensi, modi di dire inventati); la voce per pilastro non ha ancora una prova a favore; MS-0647)_
 - ⬜ _(prossimi: R-387, le righe Voice e Resa nelle skill, e R-388, le etichette tutte contate e tutte tolte; possono andare in parallelo)_
 
 ### PIANO-INDAGINE-E-DEDUZIONE

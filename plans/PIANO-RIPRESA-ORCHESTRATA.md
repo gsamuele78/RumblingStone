@@ -2809,7 +2809,7 @@ Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (A
 
 - [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
   - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo
-  - Chiusura: le righe 1-5, 3-bis, 3-ter, 11-14 e 17-19 di §6 sono nelle skill (17-19: il box non anticipa, da qui si vede?, niente modi di dire inventati), con *Voice* su nove profili e *Resa* sui sette che hanno una voce. Se R-391 dà torto alle voci nuove, si annulla.
+  - Chiusura: le righe 1-5, 3-bis, 3-ter, 11-14 e 17-19 di §6 sono nelle skill (17-19: il box non anticipa, da qui arriva?, niente modi di dire inventati; la 18 e la 19 ci sono dal 2026-12-28), con *Voice* su nove profili e *Resa* sui sette che hanno una voce. Se R-391 dà torto alle voci nuove, si annulla.
   - Misura: `grep -c 'Voice\*\*' skills/rumblingstone-narrative-style/references/style-pillars.md`, oggi 0.
   - Criteri:
     - [ ] a. nessuna norma viva impone una voce sola · `! grep -rq 'always Salvatore' skills/rumblingstone-narrative-style/references/style-pillars.md`

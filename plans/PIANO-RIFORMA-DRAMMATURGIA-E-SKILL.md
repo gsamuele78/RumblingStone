@@ -296,8 +296,8 @@ Stanno fuori dalla sequenza e dichiarano una loro tinta.
 | 15 | `campaign/templates/state-blank.md` | Sezione `§7.T` vuota, perché un gruppo nuovo parta con la tavolozza da riempire | L2 |
 | 16 | `export_booklet_typst.py`, `build_booklet_html.py`, `dm.py`, `testo.py`, tema Typst, `validate_corredo.py` | Le due stampe di §3-bis | L3-bis |
 | 17 | `skills/rumblingstone-narrative-style/references/read-aloud-adulti.md` §1, con la riga nel registro delle norme | Regola «il box non anticipa»: un box o una battuta non dice ciò che una scena dopo rivela o che i PG possono guadagnarsi. Non ripete nemmeno ciò che il master consegna poche righe più avanti. Può dare il pericolo che si sente già e un vuoto dichiarato (§6-quinquies) | L1 |
-| 18 | lo stesso file, §1 e §2-bis, con la riga nel registro | Regola «da qui si vede?»: ogni cosa descritta si deve poter vedere o sentire dal punto in cui stanno i PG, con le distanze, le altezze e la luce scritte nel master (§6-quinquies) | L1 |
-| 19 | `skills/rumblingstone-narrative-style/references/italiano-nativo.md` §1 e §8, con la riga nel registro | Regola «niente modi di dire inventati»: un'immagine che sembra un proverbio deve esistere in italiano o capirsi al primo ascolto. Esempi veri: «posate i piedi e non il carico», «vi si siederà sulle spalle» (§6-quinquies) | L1 |
+| 18 | lo stesso file, §1 e §2-bis, con la riga nel registro | Regola «da qui arriva?»: ogni cosa descritta si deve poter vedere, sentire o odorare dal punto in cui stanno i PG, con le distanze, le altezze, la luce e l'aria scritte nel master. Suoni e odori entrano se la scena li ha (§6-quinquies) | ✅ scritta il 2026-12-28, chiesta dal DM prima di L1 |
+| 19 | `skills/rumblingstone-narrative-style/references/italiano-nativo.md` §2 e §8, con la riga nel registro | Regola «niente modi di dire inventati»: un'immagine che sembra un proverbio deve esistere in italiano o capirsi al primo ascolto. Esempi veri: «posate i piedi e non il carico», «vi si siederà sulle spalle» (§6-quinquies) | ✅ scritta il 2026-12-28, chiesta dal DM prima di L1 |
 | 20 | `scripts/misura_craft.py`, opzione `--anticipazioni` | Il controllo provato in `misura_anticipazioni.py` entra nello strumento, come avviso | L3 |
 
 ### I testi
@@ -513,7 +513,7 @@ Il 2026-12-28 il DM ha bocciato la battuta di Moradin, che anticipava e suonava 
 | Controllo | Chi lo fa | Che cosa ha dato la prova | Che peso ha |
 |---|---|---|---|
 | **Il box non anticipa** | script: cerca nei box i luoghi e i personaggi che la riga «In scena» presenta solo in una scena dopo | testo vecchio 2 segnali, tutti e due giusti; testo nuovo 0; altri sette master 2 segnali, falsi tutti e due | avviso, mai errore |
-| **Da qui si vede?** | lettore a freddo con la scheda del luogo: distanze, altezze, luce | l'oceano è impossibile per 3 lettori su 3; nel testo nuovo nessun rilievo | domanda fissa a chi rilegge |
+| **Da qui arriva?** (vista, suono, odore) | lettore a freddo con la scheda del luogo: distanze, altezze, luce, aria | l'oceano è impossibile per 3 lettori su 3; nel testo nuovo nessun rilievo. Provata solo la vista | domanda fissa a chi rilegge |
 | **Lo direbbe un italiano?** | lettore a freddo che copia le frasi innaturali, poi il DM | «posate i piedi e non il carico» trovata da 2 su 3; «vi si siederà sulle spalle» da nessuno | aiuta, ma decide l'orecchio del DM |
 
 **I limiti.** Lo script vede solo i master che hanno la riga «In scena», e solo i nomi di più parole. Con tutti i nomi i segnali sui master di oggi salgono a 27, quasi sempre luoghi che i PG hanno già davanti («mura», «sala»). Non ha visto «Tempio di Mithral», perché nessuna riga «In scena» lo riporta. La prova è su un arco e mezzo, e lo script è stato scritto guardando gli stessi testi: L3 lo riprova su `ARC08-DEF-3`.
@@ -521,7 +521,7 @@ Il 2026-12-28 il DM ha bocciato la battuta di Moradin, che anticipava e suonava 
 **Quando si fanno.** Fra il giro dei fatti e quello della voce (§6-bis) si guardano i primi due, perché dipendono dai fatti. Il terzo si fa alla fine, a voce alta.
 
 1. **Prima:** che cosa sanno già i PG a questo punto, e che cosa consegna il master nelle righe subito dopo?
-2. **Dove:** dalla posizione dei PG, che cosa copre la vista? Una cosa muta e nascosta non entra nel box.
+2. **Dove:** dalla posizione dei PG, che cosa si vede, che cosa si sente e che odore arriva? Una cosa nascosta, muta e senza odore non entra nel box.
 3. **Dopo:** quale scena mostra già questa cosa? Se ha un box suo, resta lì.
 4. **Voce:** ogni frase, letta forte, la direbbe un italiano?
 
