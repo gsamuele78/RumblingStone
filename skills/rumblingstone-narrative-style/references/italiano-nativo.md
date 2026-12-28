@@ -109,12 +109,8 @@ già di migliori, e sanno di bocca vera.
 > «a ferro e fuoco» · «né carne né pesce» · «chi va piano va sano»
 > ⚠️ Vietati quelli moderni o urbani: rompono l'ambientazione.
 
-**Niente modi di dire inventati.** Una frase che suona come un proverbio deve
-esistere in italiano, oppure capirsi al primo ascolto. Se chi ascolta deve
-chiedersi che cosa vuol dire, si dice la cosa in parole semplici. Vale anche per
-i nani e per gli dei: il loro registro sta nel ritmo e nelle parole concrete (§5).
-> ❌ «posate i piedi e non il carico» · «vi si siederà sulle spalle»: scritti per
-> Moradin in ARC-07 e bocciati dal DM il 2026-12-28.
+**Niente modi di dire inventati**: esistono in italiano, o si capiscono al
+primo ascolto. ❌ «posate i piedi e non il carico»
 
 ---
 
@@ -238,8 +234,7 @@ ricorda (P1, D14). Il trattino lungo dopo «lui» è caduto con loro.
 - [ ] C'è **un periodo lungo** seguito da **una frase corta** che chiude?
 - [ ] Ho tolto le parole goffe **senza togliere la chiusa** enfatica?
       (`read-aloud-adulti.md` §2-ter, regola 3: il taglio ha perso 4 volte su 4)
-- [ ] Ogni frase che suona come un proverbio **esiste in italiano**, o si capisce
-      al primo ascolto (§2)?
+- [ ] I modi di dire **esistono**, o si capiscono al primo ascolto (§2)?
 - [ ] I titoli sono in **minuscolo italiano**, non in Title Case?
 - [ ] Se ritraduco in inglese parola per parola, **perdo qualcosa**? (se no,
       riscrivi)

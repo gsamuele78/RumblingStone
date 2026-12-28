@@ -67,19 +67,10 @@ tornare indietro; chi ascolta no. Da qui i vincoli che la pagina non ha:
    il colpo. La smentita arriva entro la frase dopo, con *«invece»*, *«non lo
    è»*, *«si rivela»* o un trattino seguito da *«è»*; più lontano, è di nuovo
    un'esitazione (D17 di PIANO-AGENT-SKILLS-ESTERNE, 2026-10-03).
-8. **Da qui arriva?** Tutto ciò che il box descrive deve arrivare ai PG dal
-   punto in cui stanno: si vede, si sente con le orecchie o si sente col naso.
-   Prima di scriverlo si guardano nel master la posizione, le distanze, le
-   altezze, la luce e l'aria. Ogni senso ha i suoi ostacoli: la vista si ferma
-   contro un muro, una foresta o il buio; un suono gira l'angolo e può venire
-   da una cosa che non si vede; un odore ha bisogno di vicinanza o di un'aria
-   che lo porti. Una cosa nascosta, muta e senza odore resta fuori, e va nel
-   box della scena dove i PG la incontrano.
-   **Suoni e odori entrano se la scena li ha**: una fucina, una stalla, una
-   palude, un campo dopo la battaglia. Messi per obbligo stancano: vista,
-   suono e odore in fila in ogni box sono il tic di `italiano-nativo.md` §9.
-   Il caso da cui nasce: dalle piattaforme di ARC-07 il box mostrava un oceano
-   di roccia che la foresta copriva e che non faceva rumore (il DM, 2026-12-28).
+8. **Da qui arriva?** Ogni cosa descritta si vede, si sente o si odora dal
+   punto in cui stanno i PG: guarda nel master distanze, ostacoli, luce e aria.
+   Un suono gira l'angolo, la vista no. Ciò che non arriva va nel box dove lo
+   incontrano. **Suoni e odori solo se la scena li ha**: per obbligo stancano.
 
 **Prova pratica, dieci secondi**: leggi il box **ad alta voce**. Se ti manca il
 fiato, se devi rileggere una riga, se inciampi su un nome — il testo è
@@ -134,9 +125,6 @@ funziona quasi sempre:
 3. **per ultima, la cosa strana o pericolosa**, quella che chiama un'azione.
    È il punto 5 del §1 applicato al luogo: l'ultima cosa detta è quella che
    resta.
-
-Ognuna delle tre deve arrivare ai PG dalla soglia, con gli occhi, le orecchie
-o il naso (§1, punto 8): ciò che sta dietro l'angolo aspetta che lo girino.
 
 Poi **il box si ferma**: prima dell'iniziativa e prima di qualunque azione dei
 PG. Chi c'è entra con la sua **scheda d'entrata** o con un box suo
@@ -331,8 +319,7 @@ concreto sporco, e poi una riga che si alza. L'effetto è tutto nello scarto.
 - [ ] Sta **sotto le 12 righe** (2-4 se è un round)?
 - [ ] Se è un box di luogo: spazio e luce, poi cosa lo occupa, per ultima la
       cosa strana; **nessuna creatura** dentro, e si ferma prima dell'azione?
-- [ ] Dal punto in cui stanno i PG, ogni cosa descritta **si vede, si sente o se
-      ne sente l'odore**? E se la scena ha un suono o un odore suo, c'è?
+- [ ] Da dove stanno i PG ogni cosa **si vede, si sente o si odora** (§1.8)?
 - [ ] C'è **al massimo un nome proprio nuovo**?
 - [ ] Nessuna subordinata di terzo livello, nessuna parentesi?
 - [ ] Nessun *«vedete»*, *«entrate»*, *«ti accorgi»*, che decidono al posto del giocatore?
