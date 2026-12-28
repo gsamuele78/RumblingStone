@@ -8071,7 +8071,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0647 · 2026-12-28 · R-386: il piano sulla drammaturgia e la prova su ARC-07
 
 - **Data:** 2026-12-28
-- **PR:** —
+- **PR:** #1155
 - **ADR:** —
 - **Nodo:** R-386
 - **Temi:** drammaturgia pilastri voce salvatore tinta tavolozza etichette bozza definitiva traduttese arc07 moradin rogue-one acume
