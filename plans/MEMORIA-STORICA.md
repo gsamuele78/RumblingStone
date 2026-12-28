@@ -8084,7 +8084,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0648 · 2026-12-28 · R-387: la storia delle regole di prosa esce dai file obbligatori
 
 - **Data:** 2026-12-28
-- **PR:** —
+- **PR:** #1156
 - **ADR:** ADR-0203
 - **Nodo:** R-387
 - **Temi:** contesto token skill prosa narrative-style references storia regole margine banco-locale
