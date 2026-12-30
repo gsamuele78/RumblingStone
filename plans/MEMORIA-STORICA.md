@@ -8080,3 +8080,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** cinque box di `ARC07-DEF-1` letti alla cieca. Al primo giro il testo nuovo è scelto 1 volta su 5, perché aveva spostato dei fatti; al secondo, coi fatti rimessi, 3 su 4. Pilastro riconosciuto in 2 box su 5 sia prima sia dopo, controlli 1 su 3. `validate_prosa.py` e `ciclo_prosa.py misura` a zero prima e dopo. Terzo giro, dopo il rilievo del DM su Moradin che anticipa gli incontri: i fatti futuri dati per certi scendono da 8-9 a 6-7 nella versione lunga senza anticipazioni, e restano 9-10 se si allunga soltanto; il box lungo vince 3 su 3 solo per l'orizzonte. Il difetto è nel master (§2 contro §4 e §5), non nelle skill locali. Quarto giro: lo script sulle anticipazioni dà 2 segnali giusti sul testo vecchio, 0 sul nuovo e 2 falsi negli altri sette master; l'oceano che non si può vedere lo trovano 3 lettori su 3, il modo di dire inventato 2 su 3. La prima stesura delle due regole superava di 374 token il contesto da 32.768 del banco locale (`test_i_casi_veri_stanno_in_32k`, rosso in CI): accorciate, il limite resta e il margine è di pochi token. R-387 deve liberare spazio prima di aggiungere.
 - **Questioni aperte:** il voto del DM sul contratto di Artemis e sul ritorno alla Sala (secondo giro). La voce per pilastro non ha ancora una prova a favore: la dà o la nega R-391. Tinte 02, 03 e 05 incerte. Le incoerenze di canone sono in R-395.
 - **Numero:** MS-0647.
+
+### MS-0648 · 2026-12-30 · R-346: l'orda di Hammerfist è in marcia, non accampata
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** hammerfist arc08 mappe 1a3 colonna marcia bivacco fuochi danni m4 contratti
+- **Origine:** il DM il 29/12 boccia l'accampamento: l'orda è in marcia, al massimo si vedono dei fuochi.
+- **Testo:** la MAPPA 1A-3 di `Hammerfist-L1` diventa «La colonna in marcia verso Hammerfist» (70×112, 3 m per casella, una casella una creatura, 900); la nuova 1A-3 B è la sosta di notte coi fuochi. Contratti `HF-1A3` e `HF-1A3B`; le tre mappe dei danni M4 non avevano il contratto e ora ce l'hanno. Nelle note di `Hammerfist-L2` del Giorno 1 i bivacchi prendono il posto degli accampamenti.
+- **Misura:** 900 è la somma di `ARC08-04-MARCIA-MANO-ROSSA.md` §2.
+- **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Da decidere i 50 orchi del round 10, il drago in volo o in palude, il tempo di marcia. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
+- **Numero:** MS-0648, provvisorio fino all'unione su main.
