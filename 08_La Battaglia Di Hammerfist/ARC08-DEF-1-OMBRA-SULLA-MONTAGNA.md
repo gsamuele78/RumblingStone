@@ -208,8 +208,8 @@ e dove l'SRD direbbe altro c'è scritto.
 | le rune e le difese magiche | Sapienza Magica **CD 22**, le *rune di potere*, o un incantesimo di 3° o più | Scena 6 |
 | il morale delle truppe (Nala) | Diplomazia **CD 16** | Scena 6 |
 | far paura all'orda (Borin) | Intimidire **CD 20** | Scena 6 |
-| la Presenza terrificante del drago | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scena 7 |
-| il soffio del drago | Riflessi **CD 29** dimezza 16d4 acido | Scena 7 |
+| la Presenza terrificante del drago | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scena 7; Scena 4, se dal torrione lo colpiscono |
+| il soffio del drago | Riflessi **CD 29** dimezza 16d4 acido | Scena 7; Scena 4, se dal torrione lo colpiscono |
 | i presagi | Conoscenze (religione) **CD 15** (Harbek); Sopravvivenza **CD 15** (Dara); Ascoltare **CD 18** (Nala) | Scena 9 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -220,7 +220,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | worg | 3 | 14 | 51 | +7 / +7, **fiuto** | col cavaliere a terra, scappa |
 | hobgoblin regolare | 9 (6 con tre pregen) | 19 | 23 | +2 / +3 | quando il sergente è a metà dei pf o le due guardie di ronda sono a terra, **due corrono ai tornanti del sentiero** a chiamare la pattuglia; se cade il sergente, chi può corre alla colonna |
 | il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | a **metà dei pf**, 25 (31), o con le **due guardie di ronda a terra**, suona il corno se può `[CANONE — DM 2026-12-25, il corno]`<!-- apparato --> (basta una delle due: confermato dal DM il 25/12)<!-- /apparato -->; sotto i 25 pf (31) poi fugge |
-| Fauci di Palude | 1 | 36 | 337 | — | non scende: risponde una volta, poi se ne va |
+| Fauci di Palude | 1 | 36 | 337 | — | non atterra: risponde una volta, poi se ne va |
 
 La CA 36 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 32 (A.5).
 
@@ -971,7 +971,7 @@ round (la ragione è al §0-bis).
   dice chi cade.
 
 Il pericolo è il goblin che scappa, e i corpi: una pattuglia che non rientra
-viene cercata. Se i corpi non spariscono (giù da una curva a ovest o dal ponte, o in fondo a una
+viene cercata («Chi tiene d'occhio il torrione», nella Fase 2). Se i corpi non spariscono (giù da una curva a ovest o dal ponte, o in fondo a una
 fenditura: Forza CD 10, un minuto a corpo), la ricognizione finisce al massimo «visti ma
 via».
 
@@ -986,6 +986,7 @@ via».
 
 **I conti da tenere insieme** (solo per il DM; le regole sono più sotto). L'orologio è uno: il **round 1** è
 quello del primo allarme, e lo tiene il d10. Finché nessuno dà l'allarme, l'orologio è fermo.
+Può farlo partire anche il silenzio di chi non risponde più: «Chi tiene d'occhio il torrione».
 
 | Round | Allarme e arrivi | La pattuglia, se è viva |
 |---|---|---|
@@ -1206,6 +1207,45 @@ Base dei numeri: SRD 3.5, riletto il 2026-12-26: *Climb*, *Balance*, *Listen* (+
 <!-- /apparato -->
 <!-- storico -->Fino al 2026-12-26 la salita era una prova sola: Scalare CD 12, sei round, fino in cima. Chi portava l'armatura pesante tirava anche Muoversi Silenziosamente (−5) contro l'Ascoltare di guardie e sergente, a 21 m, e se uno sentiva il campo si svegliava. Per arrivare alla torre non c'erano regole.<!-- /storico -->
 
+##### Chi tiene d'occhio il torrione
+
+I cinquanta orchi sul ripiano controllano che nessuno usi il torrione. Sono in contatto con la
+pattuglia dei worg e con la squadra che sta alla base, quella del sergente.<!-- apparato -->
+`[CANONE — DM 2026-12-30, gli orchi di guardia al torrione: controllano che non sia usato, in contatto con la pattuglia dei worg e con la squadra alla base]`<!-- /apparato -->
+
+- **Pattuglia e squadra.** A ogni giro, 63 round, un goblin passa dal fuoco e torna su.
+- **Squadra e orchi.** Di giorno uno scout pianta uno straccio rosso accanto al fuoco, e lo
+  cambia di posto ogni mezz'ora. Di notte dà due colpi di lanterna.
+- **Gli orchi** stanno fermi sul ripiano, a circa 240 m, finché la colonna non è passata. Guardano
+  lo straccio: a quella distanza un nano sulla torre non lo distinguono.
+- **L'allarme** è il corno, e lo sentono tutti.
+
+**Se qualcuno non risponde più.** «Zittita» vuol dire che nessuno di loro può più parlare né suonare.
+
+| Che cosa hanno fatto gli eroi | Quando se ne accorgono | Che cosa succede | Riga di «Quando si parte» |
+|---|---|---|---|
+| **niente**: nessuno sa di loro | mai | gli orchi restano sul ripiano | nessuna |
+| squadra **zittita**, pattuglia **viva** | al giro dopo: **1d6 × 10** round | il goblin trova il fuoco muto; il round dopo il capo suona il corno, con la pattuglia già in cima | «già sul foglio 4» |
+| pattuglia **morta**, squadra **viva** | dopo un giro e mezzo senza goblin: **95 round**, circa 10 minuti, contati dallo scontro | il sergente manda due scout a cercarla, e suona il corno solo se trovano i corpi | «la pattuglia è morta» |
+| **tutte e due** zittite | quando lo straccio non si muove: **1d6 × 50** round, da 5 a 30 minuti | gli orchi avvisano la colonna, che suona il corno e li manda | «la pattuglia è morta» |
+
+Il tiro lo fa il DM, di nascosto, appena lo scontro finisce. Quando il corno suona è il **round 1**, e valgono i
+dieci round di sempre.
+
+- **Il tempo in cima non è infinito.** Con la squadra zittita e la pattuglia viva, dalla cima ci si
+  salva solo partendo prima che il goblin arrivi al fuoco.
+- **Se gli eroi sono già via** quando suona il corno, e i corpi sono spariti, l'esito della
+  ricognizione non cambia: la colonna trova un posto vuoto, e non sa chi è stato.
+
+<!-- apparato -->
+Sul nano che non si distingue: SRD, *Spot*, −1 ogni 3 m, cioè −80 a 240 m.
+`[INFERRED — Il goblin passa dal fuoco a ogni giro?; base: la pattuglia gira in 63 round, e fra lei e gli scout ci sono 90 m (card «pattuglia e scout», 25/11)]`
+`[INFERRED — Straccio rosso di giorno e due colpi di lanterna di notte, ogni mezz'ora?; base: scelta del thread; nessun file dà un segnale fra scout e colonna oltre al corno]`
+`[INFERRED — Gli orchi restano sul ripiano finché la colonna non è passata, e guardano solo lo straccio?; base: il DM li dà stanziati vicino al torrione, a guardia; quanto ci restano non è scritto]`
+`[INFERRED — Se la squadra è zittita il tempo lo dà un dado, 1d6 × 10 o 1d6 × 50 round?; base: il momento del giro in cui gli eroi colpiscono non è fissato; 1d6 × 10 sta in un giro di 63 round, 1d6 × 50 in mezz'ora, 300 round]`
+`[INFERRED — Dopo 95 round senza goblin il sergente manda due scout, e suona solo se trovano i corpi?; base: Fase 1, una pattuglia che non rientra viene cercata; 95 è un giro e mezzo; il corno del 25/12 vale per lo scontro, e questo è un caso in più]`
+<!-- /apparato -->
+
 ##### Gli scout sotto il torrione
 
 **Gli scout.** Nove hobgoblin e il sergente (sei e il sergente con tre
@@ -1278,8 +1318,8 @@ La soglia viene dalle parole del DM in chat, 25/12: «a metà dei pf e 2 guardie
   (scelta del modulo, ⚠️ non SRD).
 - **Se la pattuglia è morta**, i due non trovano nessuno e il secondo corno non
   suona. Chi dei due resta vivo torna alla colonna a piedi: «visti ma via».
-- **Se nessun corno suona**, al torrione non arriva nessuno in tempo: a piedi la
-  colonna è a 17 round.
+- **Se nessun corno suona**, al torrione per ora non arriva nessuno. Quanto dura lo dice la
+  tabella di «Chi tiene d'occhio il torrione».
 
 <!-- apparato -->
 Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); SRD, *Steep Slope*: in salita ogni quadretto ne costa due, in discesa uno. Le cifre dei round sono **strada percorsa**, col doppio movimento: chi ha velocità 6 m fa 12 m in discesa e 6 in salita, il worg (15 m) 30 e 15. La ghiaia non toglie velocità (SRD, *Scree*). Dal fuoco (X25-Y26) alla riga 37 sono 16,5 m, un round.
@@ -1317,7 +1357,7 @@ niente round 7: valgono il 10 e l'11.
 | Dal corno | Chi arriva | Cosa fa |
 |---|---|---|
 | **round 7**, o prima se è già in cima | la **pattuglia**, se è viva (tre goblin sui worg, EL 9) | sale la cengia e tappa l'imbocco: due worg affiancati, il capo dietro, i goblin che tirano. Vuole tenere lì gli eroi fino agli orchi. Caduti due goblin, l'ultimo fugge |
-| **round 10** | **cinquanta orchi**, dal lato est, quello della strada (EL 14): marciavano di fianco alla colonna, sul ripiano, a circa 240 m dal torrione | corrono all'imbocco: dal round 11 attaccano. Si scappa: «Dopo l'allarme» |
+| **round 10** | **cinquanta orchi**, dal lato est, quello della strada (EL 14): erano fermi sul ripiano, a circa 240 m dal torrione, di guardia | corrono all'imbocco: dal round 11 attaccano. Si scappa: «Dopo l'allarme» |
 
 **Chi muove gli orchi.** I cinquanta non partono da soli, nemmeno se vedono correre qualcuno: aspettano il
 corno della colonna. Al corno del sergente o del capo pattuglia la colonna risponde nello stesso round, e quello
@@ -1325,7 +1365,7 @@ corno della colonna. Al corno del sergente o del capo pattuglia la colonna rispo
 round si contano da quando arriva alla colonna.
 
 **Da dove vengono.** Fra la strada e il crinale c'è un ripiano d'erba, piano, largo circa 30 m, alla quota del
-piede del torrione (580 m). Da dove marciano gli orchi arriva in piano fino all'imbocco, e per questo dieci round
+piede del torrione (580 m). Da dove stanno gli orchi arriva in piano fino all'imbocco, e per questo dieci round
 di corsa a 24 m bastano. A est il ripiano scende ai 520 m della strada.
 
 Se un eroe e la pattuglia arrivano all'imbocco nello stesso round, passa prima chi ha
@@ -1424,8 +1464,8 @@ tre; al 40 non arriva.
 destra a sinistra. È lunga circa 550 m e larga 18, senza una tenda: i worg in
 testa e sui fianchi, poi orchi, hobgoblin, il comando a metà, i veterani, i
 chierici, i giganti, e in coda i carri e le catapulte. Cinquanta dei
-centocinquanta orchi marciano fuori dalla strada, sul ripiano, a circa 240 m dal
-torrione: sono quelli del round 10. Da qui alle mura sono poche miglia, ma
+centocinquanta orchi non marciano: stanno fermi fuori dalla strada, sul ripiano, a circa 240 m dal
+torrione, finché la colonna non è passata. Sono di guardia al torrione, e sono quelli del round 10. Da qui alle mura sono poche miglia, ma
 i carri, le catapulte e la montagna la tengono lenta: ci arriva il Giorno 1.
 
 **Il drago, di giorno.** Fauci vola sul fianco ovest della colonna, sopra i cinquanta
@@ -1435,8 +1475,12 @@ fuori dalla mappa.
 
 - **Al corno degli scout non accorre.** Partono gli orchi, e lui resta con la
   colonna: Grimjaw lo tiene per l'assedio, e non lo spende per chi sta su un crinale.
-- **Se gli eroi lo provocano lo stesso**, non scende: risponde una volta e se ne va.
-  È la regola di «I nemici in una riga» e di «vogliono uccidere il drago» (§8).<!-- apparato -->
+- **Se gli eroi lo colpiscono**, risponde una volta sola. Lascia gli orchi, vola alla cima del
+  torrione in circa **tre round** e da 30 m soffia in linea su chi l'ha colpito: 16d4 acido.
+  Riflessi **CD 29** dimezza. Chi è entro 90 m tira anche contro la paura:
+  Volontà **CD 25** (Presenza terrificante, A.5). Poi torna alla colonna, senza posarsi. La
+  colonna suona il corno nel round in cui il drago è colpito: è il **round 1**, e gli orchi partono.<!-- apparato -->
+  `[INFERRED — Fauci arriva alla cima in circa tre round, e il corno suona nel round in cui è colpito?; base: volare 45 m (ARC08-01), 90 col doppio movimento; da 240 m a 30 dal bersaglio sono 210 m: 90, 90, poi 30 e il soffio nello stesso round; che la colonna dia l'allarme è deciso, il momento no]`
   `[CANONE — DM 2026-12-30, orda in marcia: il drago di giorno sopra gli orchi di fianco, a circa 240 m dal torrione]`<!-- /apparato -->
 
 **La sosta.** La sera prima, quella del Giorno −4, la colonna si è fermata sulla
@@ -1459,9 +1503,9 @@ grosso dell'orda sono hobgoblin, e la prova si tira a +18.
 > Sui fianchi trottano sagome basse, a quattro zampe. Più indietro ballano i
 > teli dei carri, e fra i carri le schiene delle bestie. Ne passano, e ne
 > arrivano ancora. Più vicina, su un ripiano alto quanto il piede della torre,
-> una banda cammina per conto suo. E sopra la banda, appena più su della cima
-> della torre, vola un drago nero, lungo come una nave. Va e viene ad ali
-> ferme, e dove passa la banda si stringe.*
+> una banda è seduta nell'erba, voltata da questa parte. E sopra la banda, appena
+> più su della cima della torre, vola un drago nero, lungo come una nave. Va e
+> viene ad ali ferme, e dove passa la banda si stringe.*
 
 Con **Osservare 20 o più** (30 senza cannocchiale):
 
@@ -1855,7 +1899,7 @@ coi fatti: le baliste lo colpiscono e non succede niente.
 **La mandibola** è un segno: dal torrione l'ha già vista chi ha fatto 30, qui la vedono
 tutti, e si raccoglie il Giorno 3, quando Fauci
 resta fermo in aria un round intero a fauci spalancate (`ARC08-DEF-2`, Scena 6,
-round 3) `[CANONE — DM 2026-12-23: il drago ha la bocca più larga del normale, e si vede dalla prima apparizione]`.
+round 3) `[CANONE — DM 2026-12-23: il drago ha la bocca più larga del normale, e si vede dalla prima apparizione, che è questa, alle mura; dal torrione serve Osservare 30]`.
 Adesso il DM non la commenta. Se un giocatore chiede, la risposta è *«Sì. È
 così.»* A 60 m i denti non si distinguono: si vedono solo se il drago scende a
 30 m a rispondere a un colpo (sotto, «La risposta»), e a bocca chiusa quelli di
@@ -2525,7 +2569,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 |---|---|
 | **vogliono scendere alla colonna**, di notte, a sabotare | si può, la notte fra il Giorno −3 e il −2. È difficile, e se va male costa la ricognizione: il DM lo dice prima che scendano. Come si gioca: «Scendere alla colonna», sotto la tabella |
 | **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è l'allarme: col sergente a metà dei pf (25; 31 nella versione più dura) o con le due guardie di ronda a terra, lui suona il corno e due corrono ai tornanti (Scena 4, Fase 2). Se li fermano tutti e tre, «scontro aperto»; se un corno suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
-| **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
+| **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Dal torrione vale «Il drago, di giorno» (Scena 4). Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
 | **vogliono interrogare il sergente fuggito** | il sergente non si insegue oltre il pendio: le file degli hobgoblin si chiudono dietro di lui |
 | **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «tre contro uno». Poi ci pensa, e dice no |
@@ -2714,7 +2758,7 @@ Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** 
 |---|---|---|
 | CA | 36 | 32 |
 | contatto | 10 | 8 |
-| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
+| Tempra · Riflessi · Volontà | +24 · +19 · +20 | +21 · +16 · +17 |
 | Dara (arco +19 a 60 m) | 17 | 13 |
 | baliste | non servono: la RD 10/magia si mangia i dardi | non servono |
 | pergamene e pozioni | le porta, qui non le usa | nessuna |

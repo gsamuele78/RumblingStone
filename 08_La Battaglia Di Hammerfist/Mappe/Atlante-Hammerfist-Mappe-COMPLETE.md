@@ -195,7 +195,7 @@ Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 550 
 | # | Reparto | Quante |
 |---|---|---|
 | 1 | Avanscoperta: worg e cavalieri goblin | 20 |
-| 2 | Fanteria orchesca, clan per clan (cinquanta di fianco, a circa 240 m dal Torrione) | 150 |
+| 2 | Fanteria orchesca, clan per clan (cinquanta fermi sul ripiano, a circa 240 m dal Torrione, di guardia) | 150 |
 | 3 | Fanteria hobgoblin, tre blocchi di cento | 300 |
 | 4 | Comando e riserva: Grimjaw, Gorthak, guardia nera, veterani di riserva | 66 |
 | 5 | Veterani e sergenti, due blocchi | 233 |
@@ -203,13 +203,14 @@ Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 550 
 | 7 | Giganti delle Colline 8, Ettin 2 | 10 |
 | 8 | Parco d'assedio e genio: 4 catapulte, 9 carri, serventi, guastatori, 2 ogre, 2 troll | 45 |
 | 9 | Worg sui fianchi, sei pattuglie da 5 | 30 |
-| 10 | Fauci di Palude col cavaliere, in volo sopra la colonna | 1 |
+| 10 | Fauci di Palude col cavaliere, in volo sul fianco ovest, sopra i cinquanta orchi | 1 |
 
 **Intelligence Ottenibile** (Dara, Osservare, cinque round dalla cima):
+- **Senza prova:** la colonna in marcia, e il drago in volo sopra gli orchi del ripiano
 - **Sotto 20:** la massa, senza numeri: «sembrano migliaia»
 - **CD 20:** il conto, novecento forse qualcuno di più, i blocchi di cento, gli otto giganti
 - **CD 25:** i comandi (Grimjaw e Gorthak in mezzo alla colonna) e i chierici di Tiamat
-- **CD 30:** l'ombra del drago sopra la colonna e il suo cavaliere
+- **CD 30:** la mandibola del drago, la sella e il cavaliere
 - Senza cannocchiale le CD salgono di 10
 
 ---

@@ -63,19 +63,22 @@ Riuso della struttura tattica già definita in `ARC08-01-GUIDA-DM.md`
 
 **Marcia**: la colonna avanza compatta, con i Worg Riders dei fianchi
 in avanscoperta (sono loro che la pattuglia di ricognizione del
-flashback incontra — vedi §3) e Fauci di Palude in ricognizione aerea
-periodica sopra la colonna.
+flashback incontra — vedi §3) e Fauci di Palude in volo sul fianco
+ovest, sopra i cinquanta orchi di guardia al Torrione.
 
 **Ordine di marcia, dalla testa alla coda** (circa 550 m di strada, una
 casella per creatura sulla MAPPA 1A-3): 20 worg e cavalieri goblin in
-avanscoperta; 150 orchi, clan per clan, cento sulla strada e cinquanta di
-fianco a circa 240 m dal Torrione; 300 hobgoblin in tre blocchi di
+avanscoperta; 150 orchi, clan per clan, cento sulla strada e cinquanta
+fuori dalla colonna, fermi sul ripiano a circa 240 m dal Torrione finché
+la colonna non è passata: controllano che il Torrione non sia usato, e sono
+in contatto con la pattuglia dei worg e con la squadra alla base `[CANONE —
+DM 2026-12-30, gli orchi di guardia al torrione: il ruolo e i contatti]`; 300 hobgoblin in tre blocchi di
 cento; 66 di comando e riserva (Grimjaw, Gorthak, guardia nera, capitano
 minore e veterani); 233 veterani e sergenti in due blocchi; 45 fra War
 Adepts, Warpriests e shamani; 8 giganti e 2 ettin; il parco d'assedio in
 coda. Altri 30 worg battono i fianchi in sei pattuglie, e Fauci di Palude
-vola sopra la colonna col suo cavaliere `[CANONE — DM 2026-12-30, orda in
-marcia: orchi di fianco, riserva di veterani e drago in volo]`
+vola col suo cavaliere sul fianco ovest, sopra i cinquanta orchi
+`[CANONE — DM 2026-12-30, orda in marcia: orchi di fianco, riserva di veterani e drago in volo]`
 `[INFERRED — in che ordine marcia la colonna?; base: il §2 dice solo
 «compatta, worg in avanscoperta», il parco in coda viene dalla disposizione
 del 22/10]`.
@@ -136,9 +139,10 @@ li tiene a mente mentre lo legge:
 - **900 unità** che mangiano e bevono lungo una rotta di montagna: la
   fame non è un aggettivo, è logistica, ed è il motivo per cui Hammerfist
   è un bersaglio d'opportunità;
-- Fauci di Palude fa **ricognizione aerea periodica** sopra la colonna:
-  se il DM vuole un secondo presagio prima dell'Incontro 1C, è
-  un'ombra che passa e nessuno che riesce a dire cos'era.
+- Fauci di Palude **vola con l'orda**: se il DM vuole un secondo
+  presagio, lo gioca prima della Scena 4. È un'ombra che passa e nessuno
+  che riesce a dire cos'era. Dalla Scena 4 in poi non serve più: chi è
+  salito sul Torrione il drago l'ha visto.
 
 Cue sonoro: `ARC08-16-CUE-SONORI.md` §2 — il basso continuo parte qui e
 non si spegne fino alla fine dell'arco.
