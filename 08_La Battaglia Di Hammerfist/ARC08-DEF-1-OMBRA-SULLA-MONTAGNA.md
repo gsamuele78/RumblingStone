@@ -1311,10 +1311,14 @@ senza tirare. Chi passa prima della pattuglia la trova più in basso: valgono i 
 visto si ferma o combatte.<!-- apparato -->
 `[INFERRED — Chi passa l'imbocco prima del round 7 incontra la pattuglia che sale, può usare i ripari del foglio 4, e se è visto si ferma o combatte?; base: scelta del coordinatore, da confermare a Jfs; la cengia è larga due quadretti e attraverso i worg non si passa (Fase 1); i round si contano compreso quello in cui si parte]`<!-- /apparato -->
 
+**Il momento per andarsene** (per il DM). Entro il round di «Quando si parte» si scende senza combattere. Chi
+resta può ancora farlo fra un'ondata e l'altra, vinti quelli che ha addosso, e l'ultimo momento buono è il
+round 30: al 35 arrivano i venticinque.
+
 **Quanto costa restare** (per il DM). Con le sole armi, senza incantesimi né cure, chi batte le prime tre
 ondate e poi scende esce quasi sempre intero, anche con la pattuglia viva. È l'ultima, i venticinque del
 round 35, che lascia a terra almeno due eroi.<!-- apparato -->
-`[INFERRED — Va bene che resistere costi poco fino alla terza ondata?; base: simulazione del 30/12, quattro pregen con le sole armi, 5.000 prove: scendendo dopo la terza ondata un pregen a terra nel 3% dei casi, restando fino al round 45 almeno due nel 99%; la proposta di mandare Fauci aspetta il DM]`<!-- /apparato -->
+`[INFERRED — Va bene che resistere costi poco fino alla terza ondata?; base: simulazione del 30/12, quattro pregen con le sole armi, 5.000 prove: scendendo dopo la terza ondata un pregen a terra nel 3% dei casi, restando fino al round 45 almeno due nel 99%; scelta del coordinatore del 30/12: resta com'è, senza mandare Fauci]`<!-- /apparato -->
 
 **Chi è ancora sul crinale** quando arrivano. In campo aperto lo circondano in
 otto, e otto orchi tolgono a Nala o a Dara circa 50 pf a round, a Borin 20,
@@ -2407,6 +2411,9 @@ Per i giocatori: [la sosta vista dal Torrione](Mappe/orda-dal-torrione/notte-tor
 preparare il colpo, con quello che hanno visto di giorno: di notte dal Torrione si vedono solo i fuochi, e la si
 dà a chi di giorno ha distinto le catapulte (coda, 30). Se di giorno hanno scoperto gli orchi sul ripiano, dai invece
 [la stessa con gli orchi](Mappe/orda-dal-torrione/notte-torrione-giocatori-orchi.svg).
+
+Tutta la valle durante la sosta: [panoramica di notte del DM](Mappe/orda-dal-torrione/panoramica-notte-DM.svg) e
+[panoramica di notte per il tavolo](Mappe/orda-dal-torrione/panoramica-notte-giocatori.svg).
 
 1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, poco
    oltre il torrione, a est, con la testa verso nord e la coda a sud-est, come sul foglio del sabotaggio: 76 fuochi, nessuna tenda, sentinelle a coppie.
