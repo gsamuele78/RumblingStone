@@ -8108,3 +8108,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prima, la frase «vi ha visti e riconosciuti» o «Fauci vi riconosce» stava nei master; dopo, il comando del criterio a di R-385 non trova niente. Riquadro «Ricorda» in lettura a freddo: 3 su 4 dopo due giri, e i ritocchi successivi non sono stati riletti. Il formato «torna in / viene da», provato sugli echi, è stato letto per intero 0 volte su 3 e non è entrato.
 - **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
 - **Numero:** MS-0649.
+
+### MS-???? · 2026-12-30 · La carica in sella con gli arieti (bozza in attesa di Jfs)
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** carica hammerfist arieti cavalcare tornanti linea hobgoblin scheda del fronte ariete da guerra chiamata alle armi re thorek retroguardia gorthak thorik arc-08
+- **Origine:** card di Jfs del 30/12 «arieti» (tagliano i tornanti) e «linea hobgoblin» (resta dov'è).
+- **Testo:** in `ARC08-01-GUIDA-DM.md` il cuneo scende in sella: circa 60 m sul prato contro 140 m di strada, urto al round 6, ali a piedi al round 7. Senza arieti il cuneo urta all'8 (9) e le ali al 10 (11). Re Thorek passa in retroguardia. Entrano la «Scheda del fronte» per il DM e la scheda dell'ariete da guerra con la scelta PG per PG (in sella, a piedi, in volo). Allineati la Guida agli Scontri, la mappa L3, l'Atlante e `ARC08-DEF-2`.
+- **Decisioni:** gli arieti tagliano i tornanti, con Cavalcare CD 10 e urto al round 6; la linea hobgoblin resta dov'è in tutte e due le versioni (card di Jfs del 30/12).
+- **Misura:** lettore a freddo 6 su 10 (main 6, stesura precedente 5). La baseline degli INFERRED aperti passa da 200 a 216. Le percentuali di tenuta del fronte sono una stima su 4.000 prove, senza PG né inciampi.
+- **Questioni aperte:** in attesa di Jfs: Thorik e Gorthak a piedi ai round 8-12, la scheda dell'ariete PG per PG, la Chiamata alle Armi che scatta da sola col morale a +3 o meno.
+- **Numero:** MS-????.
