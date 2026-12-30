@@ -188,14 +188,14 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 **Visione:** Cannocchiale Dara dal Torrione
 
 **Descrizione Scenario:**
-Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 550 m, che marcia da destra a sinistra verso Hammerfist. Nessuna tenda, nessuno steccato; di sera restano i fuochi.
+Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 300 m, che marcia da destra a sinistra verso Hammerfist. Nessuna tenda, nessuno steccato; di sera restano i fuochi.
 
 **La colonna, dalla testa alla coda** (le coordinate sono nella griglia della L1):
 
 | # | Reparto | Quante |
 |---|---|---|
 | 1 | Avanscoperta: worg e cavalieri goblin | 20 |
-| 2 | Fanteria orchesca, clan per clan (cinquanta fermi sul ripiano, a circa 240 m dal Torrione, di guardia) | 150 |
+| 2 | Fanteria orchesca, clan per clan (cinquanta fermi sul ripiano, a circa 240 m dal Torrione, di guardia finché la colonna non si accampa) | 150 |
 | 3 | Fanteria hobgoblin, tre blocchi di cento | 300 |
 | 4 | Comando e riserva: Grimjaw, Gorthak, guardia nera, veterani di riserva | 66 |
 | 5 | Veterani e sergenti, due blocchi | 233 |

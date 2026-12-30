@@ -66,11 +66,11 @@ in avanscoperta (sono loro che la pattuglia di ricognizione del
 flashback incontra — vedi §3) e Fauci di Palude in volo sul fianco
 ovest, sopra i cinquanta orchi di guardia al Torrione.
 
-**Ordine di marcia, dalla testa alla coda** (circa 550 m di strada, una
+**Ordine di marcia, dalla testa alla coda** (circa 300 m, larga 18; una
 casella per creatura sulla MAPPA 1A-3): 20 worg e cavalieri goblin in
 avanscoperta; 150 orchi, clan per clan, cento sulla strada e cinquanta
-fuori dalla colonna, fermi sul ripiano a circa 240 m dal Torrione finché
-la colonna non è passata: controllano che il Torrione non sia usato, e sono
+fuori dalla colonna, fermi sul ripiano a circa 240 m dal Torrione, anche
+dopo che la colonna è passata, finché non si è accampata: controllano che il Torrione non sia usato, e sono
 in contatto con la pattuglia dei worg e con la squadra alla base `[CANONE —
 DM 2026-12-30, gli orchi di guardia al torrione: il ruolo e i contatti]`; 300 hobgoblin in tre blocchi di
 cento; 66 di comando e riserva (Grimjaw, Gorthak, guardia nera, capitano
@@ -82,6 +82,28 @@ vola col suo cavaliere sul fianco ovest, sopra i cinquanta orchi
 `[INFERRED — in che ordine marcia la colonna?; base: il §2 dice solo
 «compatta, worg in avanscoperta», il parco in coda viene dalla disposizione
 del 22/10]`.
+
+**Come ci stanno, in 300 × 18 m.** Dieci in fila, 1,8 m a testa e 2 m fra una fila
+e l'altra. Dalla testa:
+
+| Reparto | File | Profondità |
+|---|---|---|
+| 20 worg e cavalieri | 4 da 5 | 12 m |
+| 100 orchi | 10 da 10 | 20 m |
+| 300 hobgoblin, tre blocchi | 30 da 10 | 60 m |
+| 66 di comando e riserva | 7 da 10 | 16 m |
+| 233 veterani e sergenti, due blocchi | 24 da 10 | 48 m |
+| 45 chierici e incantatori | 5 da 9 | 10 m |
+| 8 giganti e 2 ettin | 3 da 4 | 15 m |
+| parco: ariete, 4 catapulte a due a due, 9 carri a tre a tre, guastatori, ogre | 8 | 61 m |
+| dieci stacchi fra reparti e blocchi | | 60 m |
+
+In tutto 302 m. Fuori dalla strada restano i cinquanta orchi, i trenta worg dei
+fianchi e il drago.
+
+**Quanto ci mette a passare.** A 6 m per round la colonna sfila davanti al
+Torrione in **50 round, 5 minuti**. Le poche miglia al giorno le fanno le soste, non il passo.
+`[INFERRED — La colonna è lunga circa 300 m, sfila in 5 minuti, e gli orchi restano di guardia finché non si è accampata?; base: scelta del coordinatore del 2026-12-30: vale la mappa approvata dal DM, dove fra testa e coda ci sono 300 m in linea retta (azimut e distanze della panoramica); SRD, Walk: 6 m a round con velocità 6; file e stacchi sono un conto, spazio di 1,5 m per i Medi e 3 m per i Grandi]`
 
 **Passo, soste e fuochi.** La marcia è lenta, di poche miglia al giorno,
 per i carri, le catapulte e la montagna `[CANONE — DM 2026-12-30, orda in

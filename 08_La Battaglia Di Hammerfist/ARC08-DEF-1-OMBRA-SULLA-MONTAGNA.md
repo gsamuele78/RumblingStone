@@ -808,7 +808,8 @@ frana portò via metà della strada, e il gelo l'ha aperto dal lato di nord-est.
 ##### Chi tiene d'occhio il torrione
 
 Cinquanta orchi seduti sul ripiano, a circa 240 m, controllano che nessuno lo usi. Sono in contatto con
-la pattuglia dei worg e con la squadra del sergente, alla base.<!-- apparato -->
+la pattuglia dei worg e con la squadra del sergente, alla base. Restano lì anche quando la colonna è
+passata, finché non si è accampata; la notte dopo sono ancora sul ripiano, e la mattina la raggiungono.<!-- apparato -->
 `[CANONE — DM 2026-12-30, gli orchi di guardia al torrione: controllano che non sia usato, in contatto con la pattuglia dei worg e con la squadra alla base]`<!-- /apparato -->
 A ogni giro un goblin della pattuglia passa dal fuoco. Ogni mezz'ora uno scout sposta uno **straccio
 rosso** accanto al fuoco, e gli orchi guardano quello; di notte sono due colpi di lanterna. L'allarme è il
@@ -831,7 +832,7 @@ cambia: la colonna trova un posto vuoto.
 `[INFERRED — Il goblin passa dal fuoco a ogni giro, e lo straccio rosso, o due colpi di lanterna, è il segnale ogni mezz'ora?; base: scelta del thread; nessun file dà un segnale fra scout e colonna oltre al corno]`
 `[INFERRED — Se ne accorgono tutti nello stesso momento, dopo l'ultima prova di Dara, invece che con 95 round, 1d6 × 10 o 1d6 × 50?; base: scelta del coordinatore del 2026-12-30, un orologio alla volta, da confermare a Jfs]`
 `[INFERRED — Il sergente suona il corno anche se trova morta la pattuglia, e non se i corpi sono spariti?; base: scelta del coordinatore del 2026-12-30; il corno del 25/12 vale per lo scontro, e questo è un caso in più]`
-`[INFERRED — Gli orchi restano sul ripiano finché la colonna non è passata, e la notte dopo ci sono ancora?; base: il DM li dà stanziati vicino al torrione, a guardia; quanto ci restano non è scritto]`
+`[INFERRED — Gli orchi restano sul ripiano finché la colonna non si è accampata, e ripartono la mattina dopo?; base: scelta del coordinatore del 2026-12-30: la colonna passa in 5 minuti, troppo pochi per una guardia; il DM li dà stanziati vicino al torrione; la notte serve a «Scendere alla colonna» (§8)]`
 <!-- /apparato -->
 <!-- storico -->Fino al 2026-12-30 il momento lo dava un dado o un conto: 1d6 × 10 round con la squadra zittita, 95 con la pattuglia morta, 1d6 × 50 con tutte e due; e la pattuglia poteva essere già sul foglio 4, con 1d4.<!-- /storico -->
 
@@ -1057,9 +1058,16 @@ si vede solo la massa**: il primo box, e nessuna prova.<!-- apparato -->
 `[INFERRED — Le soglie 20, 25 e 30 hanno già dentro la distanza, e a occhio nudo non si tira?; base: adattamento dichiarato. SRD, Spyglass: ×2; SRD, Spot: −1 ogni 3 m. Dividere la penalità per l'ingrandimento non è nell'SRD: a ×20 i 400 m valgono 20 m, cioè circa −7, e per Dara circa −3, perché Vista Lontana la dimezza (ARC08-02); a occhio nudo sarebbe −133, e nessuno conta niente]`<!-- /apparato -->
 
 **La colonna.** È in marcia verso nord: chi guarda dalla torre la vede andare da destra a sinistra. È
-lunga circa 550 m e larga 18, senza una tenda: i worg in testa e sui fianchi, poi orchi, hobgoblin, il
+lunga circa 300 m e larga 18, senza una tenda: i worg in testa e sui fianchi, poi orchi, hobgoblin, il
 comando a metà, i veterani, i chierici, i giganti, e in coda i carri e le catapulte. Cinquanta dei
 centocinquanta orchi stanno fermi sul ripiano, di guardia. Alle mura arriva il Giorno 1.
+
+**Per il DM.** A 6 m per round la colonna passa davanti al torrione in **50 round, 5 minuti**: quando
+Dara arriva in cima è lì, a metà del passaggio, e nei cinque round di Osservare si sposta di 30 m. Marcia
+dieci per fila: 10 file di orchi (20 m di strada), 30 di hobgoblin (60), 7 col comando (16), 24 di
+veterani (48), 5 di tonache (10), 3 di giganti (15), poi 61 m di macchine e carri; gli altri 70 m sono i
+worg di testa e gli stacchi.<!-- apparato -->
+`[INFERRED — La colonna è lunga circa 300 m e passa in 5 minuti, al momento giusto per Dara?; base: scelta del coordinatore del 2026-12-30: vale la mappa approvata dal DM; SRD, Walk: 6 m a round; il conto delle file è in ARC08-04 §2]`<!-- /apparato -->
 
 **Il drago, di giorno.** Fauci vola sopra i cinquanta orchi, a circa 240 m dal torrione. Si vede a occhio;
 il 30 serve per la mandibola, la sella e il cavaliere. Al corno non accorre: Grimjaw lo tiene per
@@ -2348,10 +2356,20 @@ Sessione 2. Fino ad allora la scheda resta al DM.
    | **diritta**, dal torrione alla strada, passando accanto al ripiano: 400 m | **circa 7 minuti** all'andata, **più di 9** al ritorno | **una prova sola**, all'andata: il più impacciato tira il peggiore fra Nascondersi e Muoversi Silenziosamente, contro un d20 del DM **+1**, distanza già contata. Se perde, gli orchi avvisano la colonna: vale il punto 5 |
    | **larga**, a nord del ripiano, dietro il crinale: 800 m | **circa 13 minuti** all'andata, **16** al ritorno | non li si incontra, e non si tira |
 
+   Tutte e due arrivano alla strada **a metà della colonna**, e il resto si fa sul fianco, verso la coda:
+
+   | Verso la coda, da dove si arriva | Metri | Tempo in più |
+   |---|---|---|
+   | le quattro catapulte, insieme; la loro coppia di sentinelle è a 40 m | 55 | 1 minuto |
+   | l'ultima coppia di sentinelle | 130 | poco più di 2 minuti |
+   | il carro dei viveri rimasto indietro | 150 | 2 minuti e mezzo |
+
    Se la colonna è più a nord, ogni 100 m in più sono altri 2 minuti scarsi.<!-- apparato -->
+   `[INFERRED — Le catapulte sono a 55 m dal punto d'arrivo, il carro a 150, e la prova si tira a ogni coppia?; base: scelta del coordinatore del 2026-12-30 (percorso di notte), dalla mappa approvata: la metà della colonna sta di fronte al torrione; 6 m a round: 55 m 9 round, 130 m 22, 150 m 25]`
    `[INFERRED — Quanto più a nord del torrione è ferma la colonna la notte fra il −3 e il −2, e si scende dal ripiano?; base: il testo dà 400 m dal torrione alla strada, 240 m in piano fino agli orchi di fianco e «poche miglia» fino alle mura, ma nessuna distanza per la seconda sosta; velocità 6 m, Yrsa 9; SRD, Hide e Move Silently: fino a metà velocità senza penalità; SRD, Steep Slope: in salita ogni quadretto ne costa due, in discesa uno; 400/6 = 67 round; al ritorno 160/3 + 240/6 = 94]`
    `[INFERRED — La via larga è il doppio, 800 m contro 400, e gli orchi di notte tirano +1, una volta sola?; base: scelta del coordinatore del 2026-12-30: gli orchi sono di guardia, e c'è una via più lunga che li evita; la lunghezza non è su nessuna mappa; 6 m a round: 134 round, al ritorno 94 + 67 = 161; orco, Saggezza 9 (Bestiario, −1), nessun grado scritto, +2 da un compagno che aiuta (SRD, Aid Another)]`<!-- /apparato -->
-4. **La prova delle sentinelle**, una volta, all'ultima coppia. Ognuno tira Nascondersi **CD 12** e Muoversi
+4. **La prova delle sentinelle**, una volta per ogni coppia: l'ultima, per il carro, e quella delle
+   catapulte. La coda è al buio, e oltre 18 m le sentinelle non vedono: fin lì non si tira. Ognuno tira Nascondersi **CD 12** e Muoversi
    Silenziosamente **CD 13**; basta che uno fallisca. Dara e Nala passano sempre, Ragnhild una volta su
    quattro; Borin, Harbek e Yrsa vogliono 17 e 18 sul dado (il −5 è già nel bonus). L'*invisibilità* dà +20
    a Nascondersi in movimento, e al rumore non toglie niente; nel *silenzio* si tira solo Nascondersi. Se il
@@ -2375,13 +2393,14 @@ per distinguere il cavaliere, serviva Osservare 30. La ricognizione resta com'er
 
 **Il carro dei viveri e le catapulte** `[CANONE — DM 2026-12-30, card «Se di notte i PG scendono alla colonna ferma, cosa possono sabotare?»]`.
 Il **carro dei viveri** è l'ultimo della fila. Una ruota gira storta già da giorni, ed è rimasto indietro:
-la notte lo trova qualche passo oltre l'ultima coppia di sentinelle, fuori dalla luce dei fuochi. La prima
-**catapulta** sta sul bordo del parco, lì accanto; le altre tre sono in mezzo, sotto i fuochi di Gorthak.
+la notte lo trova una ventina di metri oltre l'ultima coppia di sentinelle. Le quattro **catapulte** stanno
+insieme, un centinaio di metri più avanti, con una coppia loro. In coda non ci sono fuochi: alla ruota e
+alle macchine lavora solo chi vede al buio, come un nano.
 
 | Bersaglio | Prova | Effetto |
 |---|---|---|
 | il carro dei viveri (la ruota) | Disattivare Congegni **CD 15**, 1d4 round | il carro resta lì: **−1 AU all'orda** nel round 1 del Giorno 1. Non si somma a Intimidire |
-| la catapulta sul bordo | Disattivare Congegni **CD 15**, 1d4 round | il Giorno 2 il Muro Est perde **15 PF in meno** |
+| la prima catapulta | la prova delle sentinelle alla loro coppia, poi Disattivare Congegni **CD 15**, 1d4 round | il Giorno 2 il Muro Est perde **15 PF in meno** |
 | ognuna delle altre tre | prima si rifà la prova delle sentinelle, poi come sopra | altri **15 PF in meno** ciascuna |
 
 Per ogni bersaglio ci sono **due tentativi**, poi la coppia si volta e bisogna essere via.
@@ -2394,16 +2413,16 @@ ruote sottovoce. Vuole vedere come sono fatte le catapulte dell'orda; dei worg h
 > Iniz +2, martello da guerra +4 (1d8+1). For 12, Des 14, Cos 14, Int 14, Sag 12, Car 8. **Disattivare
 > Congegni +10**; **Nascondersi +2, Muoversi Silenziosamente +2** (la sola Destrezza).*
 
-| Chi scende | Il carro e la catapulta sul bordo |
-|---|---|
-| Dara, Nala e l'ingegnere, invisibile davanti all'ultima coppia, per la via **larga** | circa **46%** |
-| gli stessi, per la via **diritta** | circa **26%** |
-| il gruppo intero con l'ingegnere, senza *silenzio* | meno dell'**1%** |
+| Chi scende | Il carro solo | Il carro e una catapulta |
+|---|---|---|
+| Dara, Nala e l'ingegnere, invisibile davanti alle coppie, per la via **larga** | circa **48%** | circa **23%** |
+| gli stessi, per la via **diritta** | circa **27%** | circa **13%** |
+| il gruppo intero con l'ingegnere, senza *silenzio* | meno dell'**1%** | meno dell'**1%** |
 
 <!-- apparato -->
-Il conto: ingegnere con +2, Muoversi Silenziosamente CD 13 al 50%; via diritta, +2 contro d20 +1, 57%; Disattivare +10 contro CD 15 all'80%, in due tentativi 96%, due bersagli 92%. 0,50 × 0,92 = 46%; × 0,57 = 26%. Senza invisibilità, Nascondersi CD 12 al 55%: 25% e meno. Borin, Harbek e Yrsa passano la coppia 3 volte su cento a testa. Col *silenzio* sull'ingegnere invisibile, via larga, la coppia non lo trova e resta il 92%. Con +10 contro CD 15 non si fallisce mai di 5: la riga «sembra guasto e funziona» dell'SRD (Disable Device) non scatta, ed è tolta.
+Il conto: ingegnere con +2, Muoversi Silenziosamente CD 13 al 50%; via diritta, +2 contro d20 +1, 57%; Disattivare +10 contro CD 15 all'80%, in due tentativi 96%, due bersagli 92%. Il carro: 0,50 × 0,96 = 48%; × 0,57 = 27%. Carro e una catapulta, due coppie: 0,50 × 0,50 × 0,92 = 23%; × 0,57 = 13%. Senza invisibilità, Nascondersi CD 12 al 55% a ogni coppia: il carro 26%, e meno il resto. Borin, Harbek e Yrsa passano la coppia 3 volte su cento a testa. Col *silenzio* sull'ingegnere invisibile, via larga, le coppie non lo trovano e resta il 92%. Con +10 contro CD 15 non si fallisce mai di 5: la riga «sembra guasto e funziona» dell'SRD (Disable Device) non scatta, ed è tolta.
 `[INFERRED — L'ingegnere si chiama Brokk Martelcorto, ed è uno dei quaranta?; base: nome provvisorio: nel canone di Hammerfist nessun ingegnere ha un nome; la scheda è quella di ARC08-01, che non dà gradi in Nascondersi e Muoversi Silenziosamente, quindi vale Des 14, +2]`
-`[INFERRED — Il carro è oltre l'ultima coppia, una catapulta è sul bordo e le altre tre chiedono un'altra prova delle sentinelle, con due tentativi a bersaglio, e il −1 AU non si somma a quello di Intimidire?; base: scelta del coordinatore del 2026-12-30 (percorso di notte); la card del DM dice «ogni catapulta ferma», quindi tutte e quattro restano possibili; la 1A-3 B non dà le caselle]`
+`[INFERRED — Il carro è oltre l'ultima coppia, le quattro catapulte sono insieme e ognuna chiede un'altra prova delle sentinelle, con due tentativi a bersaglio, e il −1 AU non si somma a quello di Intimidire?; base: scelta del coordinatore del 2026-12-30 (percorso di notte); la card del DM dice «ogni catapulta ferma», quindi tutte e quattro restano possibili; una catapulta «sul bordo», accanto al carro, sulla mappa non c'è]`
 `[INFERRED — La catapulta è un congegno complicato, CD 15, e vale 15 PF dei 120 che il Muro Est perde il Giorno 2?; base: SRD, Disable Device (la ruota di carro è CD 15); il libro dell'assedio non separa il danno di giganti e catapulte]`
 <!-- /apparato -->
 
