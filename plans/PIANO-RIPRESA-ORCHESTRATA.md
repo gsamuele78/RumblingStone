@@ -1435,6 +1435,76 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [x] i test dello strumento passano · `python3 -m pytest scripts/tests/test_indice_prompt.py -q`
     - [x] i rimandi nei due sensi fra albero, archi e Bestiario tornano · `python3 scripts/verifica_rimandi.py --check`
 
+### Ordine del repo (richiesta di Jfs del 30/12)
+
+Il lavoro entrava su main senza chiudere il suo nodo, e alcuni piani non avevano un nodo che li portasse a chiusura.
+I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-073.
+
+- [ ] **R-409** Due controlli non bloccanti: un piano aperto senza nodo, e un nodo coi criteri veri e la PR unita senza Visto
+  - Padre: G · Resp: `piattaforma` → `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
+  - Misura: `python3 scripts/piano_ripresa.py --appesi`; oggi l'opzione non esiste.
+  - Criteri:
+    - [ ] il comando ha i test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k appesi`
+    - [ ] il passo è in CI · `grep -q -- '--appesi' .github/workflows/piano.yml`
+
+- [ ] **R-410** I Visti arretrati: ogni nodo finito su main ha il suo, o dice perché resta aperto
+  - Padre: F · Resp: `autore-documenti`, prove rilanciate prima di ogni Visto · Dip: R-409 · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. Una PR per nodo, perché la CI accetta un nodo solo per PR.
+  - Misura: `python3 scripts/piano_ripresa.py --appesi`: il conto dei nodi da firmare. Partenza del 30/12: circa 55 (22 coi criteri veri, 25 con soli criteri non verificabili, 8 senza criteri).
+  - Criteri:
+    - [ ] nessun nodo coi criteri veri resta senza Visto né motivo · `python3 scripts/piano_ripresa.py --appesi --check`
+
+- [ ] **R-411** Piani d'infrastruttura senza nodo: ambiente, pipeline delle mappe, collaudo, resa e asset, mestiere del cartografo
+  - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `cartografo` o `piattaforma` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ognuno dei cinque piani è chiuso in `plans/INDEX.md`, assorbito in un nodo che lo dice, o fermo (⏸) con scritto che cosa lo tiene.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle cinque righe di `plans/INDEX.md`; oggi 0 su 5 chiuse o ferme.
+  - Criteri:
+    - [ ] nessuna delle cinque righe è ancora aperta · `! grep -E '^\| \[(PIANO-AMBIENTE-RIPRODUCIBILE|PIANO-INTEGRAZIONE-PIPELINE-MAPPE-3-MODALITA|PIANO-COLLAUDO-E-GENERAZIONE-MAPPE|PIANO-RESA-E-ASSET-DELLE-MAPPE|RICERCA-MESTIERE-CARTOGRAFO-E-ILLUSTRATORE)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-AMBIENTE-RIPRODUCIBILE|PIANO-INTEGRAZIONE-PIPELINE-MAPPE-3-MODALITA|PIANO-COLLAUDO-E-GENERAZIONE-MAPPE|PIANO-RESA-E-ASSET-DELLE-MAPPE|RICERCA-MESTIERE-CARTOGRAFO-E-ILLUSTRATORE)\]' plans/INDEX.md) -ge 5`
+
+- [ ] **R-412** Piani di metodo e di testo senza nodo: banchi, secondo lettore, archi senza testo, marcature, qualità misurabile, schede dei prompt
+  - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ognuno dei sei è chiuso, assorbito o fermo (⏸) col motivo. Il testo di gioco che ne esce passa da `autore-prosa-gioco`.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle sei righe di `plans/INDEX.md`; oggi 0 su 6.
+  - Criteri:
+    - [ ] nessuna delle sei righe è ancora aperta · `! grep -E '^\| \[(PIANO-PORTARE-IL-MESTIERE-DEI-BANCHI|PIANO-CODA-DEL-SECONDO-LETTORE|RICERCA-ARCHI-SENZA-TESTO|RICERCA-MARCATURE-INFERRED|RICERCA-QUALITA-MISURABILE|RICERCA-SCHEDE-PROMPT)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-PORTARE-IL-MESTIERE-DEI-BANCHI|PIANO-CODA-DEL-SECONDO-LETTORE|RICERCA-ARCHI-SENZA-TESTO|RICERCA-MARCATURE-INFERRED|RICERCA-QUALITA-MISURABILE|RICERCA-SCHEDE-PROMPT)\]' plans/INDEX.md) -ge 6`
+
+- [!] **R-413** Il piano del Drappo di Tarsilia: le voci che restano aspettano una serata giocata
+  - Padre: F · Resp: Jfs per la prova, poi thread «Chiusura piano…» · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; 15 caselle aperte nel piano · Milestone: continuo
+  - Chiusura: Dopo una prova al tavolo il piano si chiude o taglia le voci che non servono.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato della riga in `plans/INDEX.md`.
+  - Criteri:
+    - [ ] la riga non è più aperta · `! grep -E '^\| \[(PIANO-DRAPPO-DI-TARSILIA)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-DRAPPO-DI-TARSILIA)\]' plans/INDEX.md) -ge 1`
+
+- [!] **R-414** Piani mai avviati: vendibilità, marcatura degli incontri, pipeline ibride. Si parcheggiano o si avviano
+  - Padre: F · Resp: Jfs sceglie su card, più avanti · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; le prove sulle pipeline ibride stanno in R-288 · Milestone: continuo
+  - Chiusura: Jfs ha detto per ciascuno se si parcheggia o si avvia, e `plans/INDEX.md` lo dice.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle tre righe di `plans/INDEX.md`.
+  - Criteri:
+    - [ ] le tre righe dicono ferme o avviate · `! grep -E '^\| \[(PIANO-VENDIBILITA|PIANO-MARCATURA-DEGLI-INCONTRI|PIANO-PIPELINE-IBRIDE)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-VENDIBILITA|PIANO-MARCATURA-DEGLI-INCONTRI|PIANO-PIPELINE-IBRIDE)\]' plans/INDEX.md) -ge 3`
+
+- [ ] **R-415** Le PR vecchie si riallineano e si uniscono, o si chiudono: #711 #712 #715 #718 #957 #963 #1044
+  - Padre: F · Resp: coordinatore per l'ordine e il sì alle chiusure · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; `PIANO-RIPRESA-PR-ABBANDONATE.md` · Milestone: continuo
+  - Chiusura: Nessuna delle sette è aperta. Si chiude senza unire solo ciò il cui contenuto è già su main (sì di Jfs del 5/12) o ciò che Jfs nomina.
+  - Misura: `gh api` sullo stato delle sette; oggi 7 aperte.
+  - Criteri:
+    - [ ] le sette non sono più aperte · `for n in 711 712 715 718 957 963 1044; do test "$(gh api repos/gsamuele78/RumblingStone/pulls/$n --jq .state)" = closed || exit 1; done`
+
+- [ ] **R-416** I rami senza una PR aperta hanno un esito scritto: recuperare o superato (32 rami)
+  - Padre: F · Resp: `general-purpose` in sola lettura, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: `plans/esperimenti/rami-2026-12-30/ESITI.md` dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami.
+  - Misura: `ls plans/esperimenti/rami-2026-12-30/ESITI.md`; rami con un esito sul totale, oggi 0 su 32.
+  - Criteri:
+    - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
+
+- [ ] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
+  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
+  - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
+  - Criteri:
+    - [ ] la barra è nel README · `grep -q 'Prossima versione' README.md`
+    - [ ] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+
 ## 9. Ondata G · Questo piano e la sua misura
 
 - [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
