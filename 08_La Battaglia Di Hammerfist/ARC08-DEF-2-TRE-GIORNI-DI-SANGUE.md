@@ -968,6 +968,8 @@ nominano loro, il DM conferma.
    | *scolpire pietra* o Artigianato della Preparazione | +1 al bianco in un settore scelto, il Giorno 2 |
    | Nala fra le truppe | morale +1, già nel numero di partenza |
    | Borin che fa paura all'orda | round 1 del Giorno 1: −1 AU all'orda in tutti i settori |
+   | il carro dei viveri sabotato la notte fra il Giorno −3 e il −2 (`ARC08-DEF-1` §8) | round 1 del Giorno 1: −1 AU all'orda. Non si somma a Borin che fa paura |
+   | ogni catapulta sabotata quella notte (`ARC08-DEF-1` §8) | il Giorno 2 il Muro Est perde 15 PF in meno |
    | le rune, o un incantesimo di 3° | +1 al bianco nel settore di chi l'ha fatto, round 1 del Giorno 1 |
    | le trappole | ognuna annulla una tacca del Giorno 1 o del Giorno 2, quando il gruppo lo dice |
    | il presagio di Harbek | il Giorno 1, il TS contro la palla di fuoco a +2 |

@@ -232,7 +232,7 @@ ALTEZZA TOTALE: 18 m
 **Torre → Campo:**
 - Bordo sud della torre (Q13) → fuoco (X25): 12 quadretti (18 m)
 - Bordo sud della torre (Q13) → tenda 1 (U21): 8 quadretti (12 m)
-- Torre → campo nemico: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza, e la penalità di distanza è già dentro le CD (master, Scena 4, Fase 3).
+- Torre → colonna nemica: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza, e la penalità di distanza è già dentro le CD (master, Scena 4, Fase 3).
 
 **Dirupo → salita:**
 - Ciglio (J) → M12: 3 quadretti (4,5 m), passando il fossato K-L. ATTENZIONE: qualunque spinta a ovest è una caduta di 60 m.
@@ -284,7 +284,7 @@ ALTEZZA TOTALE: 18 m
 - **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (Y24); **2 Guardie** in pattuglia (verde da R19, viola da P18, giro di 20 round); **7 dormienti** in 3 tende (U21-V22, U24-V25, W28-X29). Con tre pregen, sei più il sergente.
 - **Avvicinamento**: le tre vie A, B e C, con i punti A1, A2, B1, C1 e C2 della SEQUENZA. Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulla ronda**.
 - **Osservazione dalla cima** (Dara): cinque sguardi, una prova per zona, gradini 25 / 30 / 35 come nel master; due round e una prova sola dopo uno scontro aperto.
-- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso il campo e, se ha un'azione, suona il corno. ⚠ **Corno → 15 orchi al round 10**, poi 5, 5 e 25: si scappa.
+- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso la colonna e, se ha un'azione, suona il corno. ⚠ **Corno → 15 orchi al round 10**, poi 5, 5 e 25: si scappa.
 - **Il prigioniero**: Intimidire CD 23 (scelta del modulo); dice da dove sale l'avanguardia e come combatte Gorthak.
 
 ### 🔄 EVOLUZIONE (companion T5b, consolidato dalle 4 fasi)
@@ -691,7 +691,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @composizione BP105-BT109 ; AY105 ; CARRI ; 9 - carri
 ```
 
-### 📍 LA COLONNA, DALLA TESTA ALLA CODA (900 creature, circa 550 m)
+### 📍 LA COLONNA, DALLA TESTA ALLA CODA (900 creature, circa 300 m)
 
 | # | Reparto | Quante | Come si riconosce |
 |---|---|---|---|
@@ -705,7 +705,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | 7 | Giganti delle Colline 8, Ettin 2 | 10 | figure alte quanto una casa |
 | 8 | Parco d'assedio e genio: 4 catapulte, 9 carri, serventi, guastatori, 2 ogre, 2 troll con l'ariete | 45 | ariete, macchine trainate e carri, la coda della colonna |
 | 9 | Worg sui fianchi, sei pattuglie da 5 | 30 | fuori dalla strada |
-| 10 | Fauci di Palude col cavaliere | 1 | in volo sopra la colonna |
+| 10 | Fauci di Palude col cavaliere | 1 | in volo sul fianco ovest, sopra gli orchi di guardia |
 
 L'ordine di marcia è una scelta del modulo `[INFERRED — in che ordine marcia la colonna?; base: ARC08-04 §2 dice solo «compatta, worg in avanscoperta», il parco in coda viene dalla disposizione del 22/10]`. La riserva senza nome è fatta di veterani `[INFERRED — chi sono i 66 di comando e riserva oltre a Grimjaw, Gorthak e le guardie?; base: ARC08-04 §2 dà solo il numero]`.
 
