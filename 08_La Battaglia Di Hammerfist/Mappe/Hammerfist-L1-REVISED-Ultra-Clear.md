@@ -218,7 +218,7 @@ ALTEZZA TOTALE: 18 m
 **FASE 4 - USCITA:**
 - **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono.
 - **Scontro**: EL 9 circa. Il sergente sotto i 25 pf fugge e, se ha un'azione, suona il corno.
-- **Corno**: dopo che Dara ha contato è «visti ma via»; prima, «allarme, e niente vista». Dopo il corno gli orchi salgono a ondate, 15 al round 10, poi 5, 5 e 25: si scappa giù per la cengia.
+- **Corno**: dopo che Dara ha contato è «visti ma via»; prima, «allarme, e niente vista». Dopo il corno gli orchi salgono a ondate, 15 al round 10, poi 5, 5 e 25: si può scappare giù per la cengia.
 
 ---
 
@@ -284,7 +284,7 @@ ALTEZZA TOTALE: 18 m
 - **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (Y24); **2 Guardie** in pattuglia (verde da R19, viola da P18, giro di 20 round); **7 dormienti** in 3 tende (U21-V22, U24-V25, W28-X29). Con tre pregen, sei più il sergente.
 - **Avvicinamento**: le tre vie A, B e C, con i punti A1, A2, B1, C1 e C2 della SEQUENZA. Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulla ronda**.
 - **Osservazione dalla cima** (Dara): cinque sguardi, una prova per zona, gradini 25 / 30 / 35 come nel master; due round e una prova sola dopo uno scontro aperto.
-- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso la colonna e, se ha un'azione, suona il corno. ⚠ **Corno → 15 orchi al round 10**, poi 5, 5 e 25: si scappa.
+- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso la colonna e, se ha un'azione, suona il corno. ⚠ **Corno → 15 orchi al round 10**, poi 5, 5 e 25: si può restare o scappare.
 - **Il prigioniero**: Intimidire CD 23 (scelta del modulo); dice da dove sale l'avanguardia e come combatte Gorthak.
 
 ### 🔄 EVOLUZIONE (companion T5b, consolidato dalle 4 fasi)

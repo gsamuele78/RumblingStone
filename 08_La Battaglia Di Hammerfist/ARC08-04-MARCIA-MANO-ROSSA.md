@@ -105,6 +105,8 @@ fianchi e il drago.
 Torrione in **50 round, 5 minuti**. Le poche miglia al giorno le fanno le soste, non il passo.
 `[INFERRED — La colonna è lunga circa 300 m, sfila in 5 minuti, e gli orchi restano di guardia finché non si è accampata?; base: scelta del coordinatore del 2026-12-30: vale la mappa approvata dal DM, dove fra testa e coda ci sono 300 m in linea retta (azimut e distanze della panoramica); SRD, Walk: 6 m a round con velocità 6; file e stacchi sono un conto, spazio di 1,5 m per i Medi e 3 m per i Grandi]`
 
+<!-- storico -->Fino al 2026-12-30 la colonna era accampata, e nella bozza della marcia i veterani chiudevano dietro il parco d'assedio: la MAPPA 1A-3 approvata dal DM mette il parco in coda.<!-- /storico -->
+
 **Passo, soste e fuochi.** La marcia è lenta, di poche miglia al giorno,
 per i carri, le catapulte e la montagna `[CANONE — DM 2026-12-30, orda in
 marcia: marcia lenta]`. Di sera la colonna si ferma dove

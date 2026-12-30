@@ -1311,6 +1311,11 @@ senza tirare. Chi passa prima della pattuglia la trova più in basso: valgono i 
 visto si ferma o combatte.<!-- apparato -->
 `[INFERRED — Chi passa l'imbocco prima del round 7 incontra la pattuglia che sale, può usare i ripari del foglio 4, e se è visto si ferma o combatte?; base: scelta del coordinatore, da confermare a Jfs; la cengia è larga due quadretti e attraverso i worg non si passa (Fase 1); i round si contano compreso quello in cui si parte]`<!-- /apparato -->
 
+**Quanto costa restare** (per il DM). Con le sole armi, senza incantesimi né cure, chi batte le prime tre
+ondate e poi scende esce quasi sempre intero, anche con la pattuglia viva. È l'ultima, i venticinque del
+round 35, che lascia a terra almeno due eroi.<!-- apparato -->
+`[INFERRED — Va bene che resistere costi poco fino alla terza ondata?; base: simulazione del 30/12, quattro pregen con le sole armi, 5.000 prove: scendendo dopo la terza ondata un pregen a terra nel 3% dei casi, restando fino al round 45 almeno due nel 99%; la proposta di mandare Fauci aspetta il DM]`<!-- /apparato -->
+
 **Chi è ancora sul crinale** quando arrivano. In campo aperto lo circondano in
 otto, e otto orchi tolgono a Nala o a Dara circa 50 pf a round, a Borin 20,
 a Yrsa 5. Coi primi quindici si può combattere; le altre ondate arrivano ai round 20, 27 e 35. Sganciarsi si può, in tre passi:
