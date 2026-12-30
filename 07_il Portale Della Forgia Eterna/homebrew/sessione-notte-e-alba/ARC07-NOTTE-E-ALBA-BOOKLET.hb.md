@@ -4142,7 +4142,8 @@ Il rischio non sparisce, si sposta alla tenda e sull'orologio del drago.
   uno alla volta. ⚠️ Un nano in armatura completa pesa più di cento chili: se
   Artemis riesce a sollevarlo lo dice la sua Forza, e con un carico pesante
   vola più piano. Chi torna a piedi incontra Vatore (Scena 9) come scritto; chi
-  torna in volo lo vede dall'alto, e la scena comincia da dove atterra.
+  torna in volo lo vede dall'alto, e la scena comincia da dove atterra; se non
+  lo incontra, vale «Se tornano in volo» (Scena 9).
 - **Chi li può scoprire in volo.** Nessuno, se restano sopra i 20 m: i lupi
   fiutano a 9 m, il drago è sulle colline. Con 3 tacche e il volo subito, il
   gruppo atterra alla 4ª e **Grask è sveglio**; con una tacca spesa prima
@@ -5448,7 +5449,9 @@ successo in più o in meno, si applica allo stesso modo.
 - **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
 
 **Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
-cominciato: Scena 9, «Se tornano in volo».
+cominciato: Scena 9, «Se tornano in volo». Che i PG
+siano nel cortile, sul camminamento o in aria, Vatore è sul camminamento, e il
+box è quello che comincia da *«Contro i merli…»*.
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno

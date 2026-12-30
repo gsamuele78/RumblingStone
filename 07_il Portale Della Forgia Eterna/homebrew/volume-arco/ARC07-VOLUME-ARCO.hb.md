@@ -7635,7 +7635,8 @@ Il rischio non sparisce, si sposta alla tenda e sull'orologio del drago.
   uno alla volta. ⚠️ Un nano in armatura completa pesa più di cento chili: se
   Artemis riesce a sollevarlo lo dice la sua Forza, e con un carico pesante
   vola più piano. Chi torna a piedi incontra Vatore (Scena 9) come scritto; chi
-  torna in volo lo vede dall'alto, e la scena comincia da dove atterra.
+  torna in volo lo vede dall'alto, e la scena comincia da dove atterra; se non
+  lo incontra, vale «Se tornano in volo» (Scena 9).
 - **Chi li può scoprire in volo.** Nessuno, se restano sopra i 20 m: i lupi
   fiutano a 9 m, il drago è sulle colline. Con 3 tacche e il volo subito, il
   gruppo atterra alla 4ª e **Grask è sveglio**; con una tacca spesa prima
@@ -9612,7 +9613,8 @@ si gioca su M7-B.
 | **Lo derubano** | Rapidità di Mano **CD 22**, solo con i gradi: chiedi al tavolo chi li ha. Chi non li ha gli strappa il fagotto di mano: Vatore attiva il Cronolito, il fagotto resta a chi lo stringeva, e Vatore sa chi è stato. Se la prova con i gradi fallisce, se ne accorge e il Cronolito lo porta via col Sigillo |
 | **Lo feriscono** | Il primo colpo a segno lo ferisce: urla, e alla fine del suo turno il Cronolito lo porta via. Un incantesimo ostile senza danno vale come un colpo. Chi lo teneva resta col mantello in mano |
 | **Provano a ucciderlo** | Non muore: il Cronolito lo salva a 1 pf |
-| **Se va male** | L'urlo di Vatore è un allarme: campo pre-allertato, un successo in meno sulle mura, e la ronda arriva in 1d4+2 round |
+| **Se va male** | L'urlo di Vatore è un allarme: campo pre-allertato, un successo in meno sulle mura (non ad assalto cominciato), e la ronda arriva in 1d4+2 round |
+| **Da lontano** | Chi non gli arriva accanto può parlargli o colpirlo a distanza (vale «Lo feriscono»); per derubarlo serve essergli accanto |
 | **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
 | **Tesoro** | Il Sigillo di Ossidiana, solo se lo derubano: artefatto minore di Shar, che contrasta l'Anello di Artemis |
 | **Come finisce** | Vatore se ne va comunque: lasciato andare, derubato o ferito |
@@ -10021,7 +10023,9 @@ successo in più o in meno, si applica allo stesso modo.
 <!-- /scheda-da-tavolo -->
 
 **Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
-cominciato: Scena 9, «Se tornano in volo».
+cominciato: Scena 9, «Se tornano in volo». Che i PG
+siano nel cortile, sul camminamento o in aria, Vatore è sul camminamento, e il
+box è quello che comincia da *«Contro i merli…»*.
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
