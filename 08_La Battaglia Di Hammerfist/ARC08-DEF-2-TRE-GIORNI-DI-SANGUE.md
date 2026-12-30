@@ -30,7 +30,9 @@
 > `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` (H3-1, 3Z).
 >
 > Sistema: D&D 3.5 SRD (max PF1e), MAI 5e. Italiano, CD non DC. Scala delle
-> mappe tattiche 1,5 m/quadretto; la MAPPA 1 di regia è a 3 m.
+> mappe tattiche 1,5 m/quadretto, compresa la MAPPA 1 della tavola approvata il
+> 23/12 (la vecchia griglia in `Hammerfist-L2` è ancora a 3 m)
+> `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 >
 > **Le domande per il DM** sono decise, e nel testo portano la marca della
 > loro card; il resto dei numeri ha una fonte. Restano aperte, con la marca
@@ -344,7 +346,7 @@ sono quelle del manuale o delle schede.
 | la Presenza terrificante di Fauci | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scene 2 e 6 |
 | la Presenza intimidatoria di Grimjaw | Volontà **CD 19**, o −2 a colpire entro 9 m | Scena 4 |
 | la palla di fuoco degli adepti (carta) | il reparto tira d20 + 5 contro **16**: se riesce, dimezza | Scene 2 e 4 |
-| la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
+| la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 6d6 fuoco; sulla mappa parte da 190 m al massimo | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
 | il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
 | spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+6 con Postura, +7 con *forza del toro*, +8 con tutti e due) contro il Re +9: 30, 34, 38 o 43 volte su 100 | Scena 6 |
@@ -361,6 +363,12 @@ sono quelle del manuale o delle schede.
 | murare la camera di mina con un reparto | Artigianato (pietra) **CD 20**, una notte | Scena 5 |
 | spezzare un puntello della mina | Forza **CD 20** (durezza 5, 60 pf): la torre cede stanotte | Scena 5 |
 | il crollo della torre, nella camera di mina | Riflessi **CD 15** dimezza 8d6; accanto alla camera, Riflessi **CD 15** annulla 3d6 | Scena 5 |
+| la fenditura dello Zeth-A: saltarla; aggrapparsi; tirarsi su o risalire dal fondo | Saltare **CD 5** con la rincorsa, **CD 10** da fermo; fallito di meno di 5, Riflessi **CD 15**, se no si cade, 2d6; Scalare **CD 15**, con la corda coi nodi **CD 5** | Scena 5 |
+| correre o caricare giù per la scalinata bagnata, sotto la Torre Est | Equilibrio **CD 12**; a passo normale nessuna prova | Scena 5 |
+| la pozza sotto la Torre Est | nessuna prova: ogni quadretto ne costa due, niente corsa né carica | Scena 5 |
+| la strettoia della frattura | nessuna prova per i pregen, che passano in fila; l'ogre si spreme, −4 a colpire e alla CA | Scena 5 |
+| passare senza farsi sentire dalle sentinelle dello Zeth-B | Muoversi Silenziosamente contro il loro Ascoltare **+4**, eco compresa | Scena 5 |
+| strappare il puntello marcio sotto la Torre Ovest; la volta che cade sull'ogre | nessuna prova, un'azione di movimento; nella zona 3d6, Riflessi **CD 15** annulla, chi lo fallisce cade prono; la torre non cede | Scena 5 |
 | dissolvere l'*armatura magica* di Fauci | *dissolvi magie* mirato, d20 + livello (massimo +10) contro **CD 18** | Scene 2 e 6 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -824,8 +832,11 @@ dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sul
 cortile interno a +100, bastioni nord e cittadella a +120. La torre delle campane che nel 372 stava a nord è oggi
 inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. Gli accampamenti
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
-con cinque gomiti, e dal gomito di M35 (MAPPA 1), a circa 100 m, i giganti
-arrivano a tirare.
+con cinque gomiti, e al secondo contando dal ponte, a circa 100 m dalle mura, si
+fermano i giganti. All'alba sono ancora in fondo al
+pendio, fuori tiro. La fanteria invece è già salita: gli orchi in testa, a
+circa 85 m dalle mura, poi gli hobgoblin, poi i veterani, fino a 130
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 **Chi si trova dove, nei tre giorni.**
 
@@ -861,7 +872,11 @@ Gorthak, Grande, ci passa solo spremendosi, con −4 a colpire e alla CA.
 Ritmo di riferimento della MAPPA 2A: −80 il Giorno 1, −80 il Giorno 2,
 crolla il Giorno 3 `[CANONE — DM 2026-10-22: il cancello crolla il Giorno 3]`.
 Gorthak e i troll all'ariete fanno 3d10+20 a round, 36,5 di media: meno la
-durezza 20 restano 16,5, e lo sfondano in circa dodici round di mischia. Se Gorthak fugge il Giorno 1, quel
+durezza 20 restano 16,5, e lo sfondano in circa dodici round di mischia. Se
+qualcuno esce a sfidare Gorthak, l'ariete batte al primo round del duello e poi
+solo nei round in cui Gorthak non duella, perché dal secondo i troll lo lasciano
+per combattere. Il ritmo di −80 al giorno resta quello
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`. Se Gorthak fugge il Giorno 1, quel
 giorno il cancello perde la metà `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]`.
 Se è abbattuto vale la stessa metà, perché i troll lasciano il ponte
 (§0-bis, «La scorta»).
@@ -998,7 +1013,7 @@ round 1 (Scena 2).
 
 **In scena** — Dove: le mura — Chi: Gorthak il Trifronte · Fauci di Palude · i giganti
 
-**Quote**: cinta 12 m, torri 20 m, drago al sorvolo 45 m · fossato profondo 3 m, largo 6 m · caduta dalla cinta 4d6, dalle torri 6d6 (SRD); nel fossato si nuota, CD 15.
+**Quote**: cinta 12 m, torri 20 m, drago al sorvolo 45 m, 35 davanti alla Torre Ovest · fossato profondo 3 m, largo 6 m · caduta dalla cinta 4d6, dalle torri 6d6 (SRD); nel fossato si nuota, CD 15.
 
 **Domanda:** qualcuno esce dallo sportello a fermare Gorthak, o il cancello si tiene dalle mura?
 
@@ -1027,6 +1042,12 @@ poi gioca le carte.
 | **4** | **La palla di fuoco** sul settore che ha più reparti in piedi: 1d4+1 PFU a un reparto, il giocatore tira d20 + 5 contro 16 (d20 + 7 se Harbek ha avuto il presagio) per dimezzare. E **il sorvolo** (qui sotto) | gli adepti dalla strada, e il drago |
 | **5** | nessuna | l'orda si ritira al tramonto, se nessun settore ha ceduto; se uno ha ceduto, l'orda resta in quella breccia fino a buio e se ne va con la notte |
 
+**Gli adepti, sulla mappa.** Partono dalla terza linea, a circa 250 m, e da lì
+i loro incantesimi non arrivano alle mura. Per la *palla di fuoco* su mura e torri
+avanzano fino a circa **190 m** (al 6° livello la gittata è 192). Il *raggio rovente* arriva a
+**12 m**: lo usano solo se sono già sotto le mura. La carta non cambia
+`[SRD: Fireball, Scorching Ray]` `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
+
 Al round 2, con la carta dei giganti:
 
 > **Read-aloud (Andor lead) — le mura, i giganti.** *Il primo masso non si
@@ -1039,13 +1060,18 @@ Al round 2, con la carta dei giganti:
 attaccano dalle mura: vale per i reparti. Dara è l'eccezione, e il DM la dice
 solo se lei ci prova. Dal round 2 può tirare il suo gesto Combattere contro un
 gigante al gomito invece che contro un reparto: +22 (Nemico Prescelto
-compreso), con −1 o −2 per la distanza (50-100 m, l'arco ha incrementi di 49,5 m e Dara la Vista Lontana), contro **CA 20** (gigante
+compreso), con −1 o −2 per la distanza (circa 100 m, l'arco ha incrementi di 49,5 m e Dara la Vista Lontana), contro **CA 20** (gigante
 delle colline, SRD: 102 pf, e un colpo non lo abbatte). Non toglie PFU all'orda, quindi non salva il suo settore dalla tacca, ma
 se colpisce **i macigni di quel round, nel settore che sceglie, non partono**
 `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`. Lo stesso
-vale per la balista di una torre, d20 + 10. I giganti sono otto, sulla
-strada fra il primo e il secondo gomito, a 50-100 m dalle mura
-`[CANONE — DM: otto giganti]`.
+vale per la balista di una torre, d20 + 10. I giganti sono otto
+`[CANONE — DM: otto giganti]`. All'alba stanno in fondo al pendio, fuori tiro, e
+salgono la strada fino al secondo gomito contando dal ponte, a un centinaio di
+metri dalle mura. La carta **I giganti** è un round di libretto, che dura un
+minuto: al round 2 sono già al gomito. Se invece si gioca sulla mappa, a round da
+6 secondi, tirano solo da 180 m, la gittata massima del masso: mai prima del
+round 3, di solito più tardi
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 #### Gorthak al cancello (élite 2A)
 
@@ -1137,10 +1163,11 @@ gesto del round, e le Mura tirano senza di lui.
   provoca l'attacco d'opportunità dei nani che gli stanno accanto, e il
   round dopo la stella del mattino va raccolta, con un'altra azione di movimento che
   provoca `[SRD: Attacks of Opportunity]`. Per questo lo lancia solo quando
-  nessun nano gli è accanto. Oltre i 45 m ci arrivano solo i giganti al
-  gomito: dal round 2 due di loro tirano su chi ha colpito Gorthak dalle
+  nessun nano gli è accanto. Oltre i 45 m ci arrivano solo i
+  giganti: quando sono al gomito, due di loro tirano su chi ha colpito Gorthak dalle
   mura invece che sui reparti `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`,
-  +7 o +5, 2d6+7 a colpo. Con la ricognizione «pulita» la carta **I giganti** non si
+  a +5 (+8 il masso, +1 il morale, −4 per la distanza), 2d6+8 a colpo
+  `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`. Con la ricognizione «pulita» la carta **I giganti** non si
   gioca, e non partono nemmeno questi due macigni. Ragnhild sulla cinta
   sopra il ponte è nel secondo incremento; Dara sulla Torre Ovest è a 48 m,
   fuori gittata.
@@ -1253,7 +1280,9 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 | **Sa** | dove sta il Re, ogni giorno: lo cerca dall'alto prima di fare qualsiasi altra cosa |
 | **Teme** | niente che ci sia su queste mura |
 
-**Cosa fa il drago.** Un passaggio solo, a 45 m di quota.
+**Cosa fa il drago.** Un passaggio solo, a 45 m di quota. Davanti alla Torre
+Ovest scende a 35, quanto basta perché il soffio arrivi in cima, e subito dopo
+risale `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 1. **La Presenza terrificante.** I pregen entro 90 m tirano Volontà **CD 25**
    (+2 entro 9 m da Borin): chi fallisce è scosso per 4d6 round, cioè −2 al
@@ -1564,7 +1593,7 @@ di hobgoblin di scorta con le torce. Chi scende con *invisibilità* o
 ne toglie un pezzo, il fuoco no (i tronchi sono bagnati). La rampa all'alba
 c'è lo stesso, ma più bassa: il Giorno 2 Grimjaw non sale dalla rampa al
 round 1, sale con le scale al round 2. Chi è visto (Osservare dei giganti
-+8 e degli hobgoblin contro il Nascondersi) torna sotto i macigni: 2d6 a
++8 e degli hobgoblin contro il Nascondersi) torna sotto i macigni: 2d6+8 a
 testa, e la scorta lo insegue fino al fossato (scelta del modulo).
 
 **Sviluppi.** All'alba i giganti hanno finito la rampa (Scena 4).
@@ -1944,8 +1973,11 @@ La targa è quella di bronzo sopra l'arco, nera di fumo, che il re incise
 mille anni fa (`ARC08-DEF-1`, Zona 2): il box non la spiega.
 
 La notte del «Libretto» §8, come ieri. Il cancello ha 60 pf, o quelli che i
-dadi hanno lasciato, più i 20 delle riparazioni: domani crolla comunque al primo
-assalto `[CANONE — DM 2026-10-22]`.
+dadi hanno lasciato, più i 20 delle riparazioni: 80 all'alba, col
+ritmo di riferimento. Domani cade comunque, ma non al primo colpo: l'ariete ci mette circa
+cinque round, e il cancello è a terra quando comincia il round 1 di battaglia
+(Scena 6) `[CANONE — DM 2026-10-22]`
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 Se un pregen va dal Re, il Re gli dice una cosa sola, e poi lo rimanda:
 
@@ -2032,21 +2064,59 @@ decidere dentro la notte non conta.
   | Da | A | Come |
   |---|---|---|
   | la cantina della torre | la camera di mina | la scala murata, diritta: si sbuca fra i puntelli, col gruppo pochi passi fuori |
-  | la camera | lo Zeth-A | il ramo nanico, in discesa, allargato dai guastatori |
-  | il punto sotto la torre, sullo Zeth-A | il pozzo centrale | il ramo antico, crollato a tratti: i calcinacci sono terreno difficile |
+  | la camera | lo Zeth-A | il ramo nanico, allargato dai guastatori: tre scalinate in discesa, con un gomito fra l'una e l'altra; sotto la Torre Est quella di mezzo è bagnata |
+  | il punto sotto la torre, sullo Zeth-A | il pozzo centrale | il ramo antico, crollato a tratti: i calcinacci sono terreno difficile; dalla Torre Ovest si salta anche la fenditura |
   | lo Zeth-A | lo Zeth-B | il pozzo centrale, stretto, coi gradini nella pietra |
   | lo Zeth-B, verso ovest | la giunzione con la M7-E, cioè il punto debole | la galleria principale, davanti alle sentinelle, fino alla parete con la runa; di là, solo aprendo la parete |
-  | lo Zeth-A, verso ovest | la frattura | il ramo antico fino in fondo |
+  | lo Zeth-A, verso ovest | la frattura | il ramo antico fino in fondo, poi la strettoia; chi viene dal pozzo o dalla Torre Est salta prima la fenditura |
 
 - **La galleria.** Le gallerie, i rami e le camere sono larghi **due
   quadretti** (3 m); il pozzo centrale e la scala delle cantine **un
   quadretto** (1,5 m). Dappertutto l'altezza è di due quadretti (3 m), e non
   c'è luce<!-- apparato -->
   `[INFERRED — Le gallerie di Zeth sono alte 3 m, e le larghezze restano queste?; base: scelta del regolista: è il minimo perché un ogre di 9-10 piedi (SRD) stia in piedi; le larghezze sono quelle delle griglie vecchie, mappa in arrivo (R-268)]`<!-- /apparato -->.
+  I due rami nanici sono scalinate: tre per ramo, ognuna di 4 m di
+  dislivello. Quelle asciutte non rallentano nessuno `[SRD: Stairs]`<!-- apparato -->
+  Calcolo: nello schizzo ogni scalinata è lunga più del doppio del suo
+  dislivello, quindi sta sotto i 45°, e sotto i 45° i gradini non toccano il
+  movimento `[SRD: Stairs]`.<!-- /apparato -->.
   Nelle gallerie due pregen stanno fianco a fianco; l'ogre, Grande, occupa
   tutta la larghezza e non si spreme, ma nessuno gli passa accanto. Nei pozzi
   si spreme: −4 a colpire e alla CA, e ogni passo gli conta come due quadretti
   `[SRD: Squeezing]`.
+- **I pericoli.** Chi scende dalla cantina e si ferma al gruppo trova il
+  soffitto instabile sotto la Torre Ovest, la pozza sotto la Est («Nella
+  galleria»). Chi va più giù trova gli altri. Dalla camera Est sono in fila:
+  la pozza, la scalinata bagnata e, se si va verso la frattura, la fenditura.
+  Le misure e il posto, tranne quello del soffitto, sono una scelta del DM
+  `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`;
+  le CD vengono dall'SRD, salvo dove c'è scritto «Regola di casa»:
+  - **la fenditura** taglia lo Zeth-A da parete a parete, fra il punto sotto
+    la Torre Ovest e il pozzo centrale. È larga 1,5 m e fonda 6 m. Saltare
+    **CD 5** con la rincorsa di 6 m in linea retta, **CD 10** da fermo. Chi
+    fallisce di meno di 5 tira Riflessi **CD 15**: se riesce resta appeso al
+    bordo, se fallisce cade. Cade anche chi fallisce il salto di 5 o più:
+    **2d6**. Chi è appeso si tira su con Scalare **CD 15**, un tentativo a
+    round. Dal fondo la prova è la stessa, puntandosi sulle due pareti; chi la
+    fallisce di 5 o più mentre sale ricade `[SRD: Jump, Falling, Climb]`.
+    Accanto alla fenditura i guastatori hanno lasciato una corda coi nodi,
+    arrotolata: tesa dal bordo, porta Scalare a **CD 5**<!-- apparato -->
+    `[INFERRED — I guastatori hanno lasciato una corda coi nodi accanto alla fenditura, e chi è appeso ha un tentativo a round?; base: SRD, Climb: una corda coi nodi è CD 5, e tirarsi su è un'azione di movimento, qui una a round per semplicità; senza corda Borin (Scalare −1) e Harbek (−3) restano sul fondo per molti round]`<!-- /apparato -->.
+    Dara (Scalare +18) esce senza tirare;
+  - **la strettoia** è un tratto della frattura largo un quadretto: si passa
+    in fila, uno alla volta, e l'ogre si spreme come nei pozzi (qui sopra);
+  - **la scalinata bagnata** è quella di mezzo del ramo Est, dove cola
+    l'acqua del fossato. In salita ogni quadretto ne costa due. Chi scende di
+    corsa o in carica tira Equilibrio **CD 12** al primo gradino bagnato: se
+    fallisce si ferma dopo 1d2 × 1,5 m, se fallisce di 5 o più lì cade prono.
+    A passo normale non si tira `[SRD: Steep Slope, Balance]`.
+    ⚠ **Non SRD**. Regola di casa: la scalinata vale come un pendio ripido
+    (CD 10), più 2 per il bagnato<!-- apparato -->
+    `[INFERRED — La scalinata bagnata chiede Equilibrio CD 12 a chi corre o carica in discesa, e costa doppio in salita?; base: SRD, Steep Slope, CD 10 e costo doppio in salita, più il +2 di Balance per il fondo un po' scivoloso; la card del 2026-12-25 sceglie l'acqua, non il numero]`<!-- /apparato -->;
+  - **l'eco** sta sullo Zeth-B, dove la galleria è intera e vuota.
+    ⚠ **Non SRD**. Regola di casa: le due sentinelle hanno +2 di circostanza
+    ad Ascoltare, cioè **+4**<!-- apparato -->
+    `[INFERRED — L'eco dello Zeth-B vale +2 ad Ascoltare per le sentinelle?; base: SRD, il +2 di circostanza per le condizioni favorevoli; l'eco come condizione favorevole non è scritta da nessuna parte; la card del 2026-12-25 non dà il numero]`<!-- /apparato -->.
 - **La ritirata del Re non si tocca.** La via della Scena 7 (il tunnel della
   statua, la M7-E, la M7-F, la 3Y, la 3Z, il Cuore) è intera: i crolli stanno
   solo sui rami verso le torri.
@@ -2084,8 +2154,8 @@ decidere dentro la notte non conta.
 - **Le sentinelle.** Due hobgoblin guastatori stanno sullo Zeth-B, nella galleria
   principale, fra il pozzo centrale e la giunzione con la M7-E: è da lì che
   possono arrivare i nani, e da lì vedono il punto debole, al limite della
-  scurovisione. Non scavano, e non hanno il −5 di chi scava. Numeri in
-  Appendice A.12.
+  scurovisione. Non scavano, e non hanno il −5 di chi scava; l'eco dà
+  loro +2 ad Ascoltare («I pericoli», sopra). Numeri in Appendice A.12.
 - **La squadra.** Due gruppi, uno per torre, e il loro sergente con quello
   della Torre Est. Scavano nella galleria pochi passi fuori dalla camera di
   mina della loro torre. Il sergente è un hobgoblin guerriero di 5°, e
@@ -2264,13 +2334,38 @@ picconi in mano.
   riempie tutta la sezione. Chi vola non passa sopra di lui né di fianco;
   sopra un pregen Medio sì, ma il soffitto è a un passo. Ragnhild col
   *volare* non scavalca l'ogre.
+- **La pozza, sotto la Torre Est.** Nel gomito della galleria, fra la camera
+  e l'ogre, l'acqua del fossato copre il pavimento da parete a parete per tre
+  quadretti di lunghezza, sei in tutto (2 × 3). Arriva al ginocchio di un
+  nano, e non ci si annega. È terreno difficile: ogni quadretto ne costa due,
+  non si corre, non si carica e non si fa il passo di 1,5 m. Non si tira per
+  restare in piedi `[SRD: Difficult Terrain; Marsh, shallow bog]`
+  `[CANONE — DM 2026-12-25, card «Pericolo a est nello scontro»]`.
+  ⚠ **Non SRD**. Regola di casa: l'acqua del fossato filtra fin quaggiù<!-- apparato -->
+  `[INFERRED — La pozza arriva al ginocchio di un nano, e non ci si annega?; base: SRD, Marsh, shallow bog: circa 30 cm d'acqua, due quadretti di movimento per quadretto; la card del 2026-12-25 sceglie il posto, non la profondità]`<!-- /apparato -->.
+  Un nano con 6 m di velocità la attraversa con due azioni di movimento.
+  L'ogre aspetta all'asciutto e lascia un quadretto fra sé e l'acqua: chi esce
+  dall'acqua ha dove mettere i piedi, ma con 3 m di portata l'ogre lo
+  raggiunge già nell'ultimo quadretto bagnato. Col Colpo Terrificante ributta
+  dentro chi è uscito, ma mai lo stesso pregen due round di fila. Se dalla camera
+  lo bersagliano da lontano entra in acqua lui: il terreno gli costa uguale,
+  non può caricare, e i pregen hanno il tempo di tirargli ancora<!-- apparato -->
+  `[INFERRED — L'ogre aspetta un quadretto oltre il bordo della pozza, non usa il Colpo Terrificante sullo stesso pregen due round di fila, ed entra in acqua solo se lo colpiscono da lontano?; base: la portata di 3 m e il talento della sua scheda; il limite dei due round evita che un giocatore passi lo scontro prono nell'acqua]`<!-- /apparato -->.
+
+> **Read-aloud (Salvatore lead) — la pozza della Torre Est.** *Un filo d'acqua cola
+> dalla volta, e l'odore è quello del fossato: fango, erba marcia. Dove la
+> galleria fa gomito l'acqua va da una parete all'altra, velata di polvere di
+> pietra, e in mezzo gira una scheggia chiara. Il fondo non si vede.*
+
 - **Come combattono.** L'ogre tiene la galleria davanti agli altri: entra in
   ira al primo nano che vede, e col Colpo Terrificante scaraventa all'indietro
   il primo della fila, che cade prono: chi lo segue lo scavalca o gli passa
   accanto, nell'unico quadretto libero. Gli hobgoblin restano dietro l'ogre,
   che riempie la galleria, e tirano con l'arco attraverso il suo spazio: il
   bersaglio ha la copertura dell'ogre, +4 alla CA `[SRD: Cover, soft cover]`.
-  Il sergente, se c'è, manda un hobgoblin a bruciare i puntelli subito. Per
+  Il sergente, se c'è, manda subito un hobgoblin a bruciare i
+  puntelli, ma quello ci arriva solo se può passare: la camera è alle spalle
+  dei pregen. Per
   SRD il fuoco non li brucia in tre round: il danno da fuoco si dimezza, poi
   si sottrae la durezza 5 del legno (torcia, fiala di fuoco alchemico: zero;
   per 60 pf in tre round servono 50 di fuoco grezzo a round). Il puntello si
@@ -2289,10 +2384,36 @@ picconi in mano.
   di scivolamento: 3d6, e niente con Riflessi **CD 15**
   `[SRD: Cave-ins and Collapses]`<!-- apparato -->
   `[INFERRED — La torre cede alla fine del round, con le zone del crollo dell'SRD?; base: SRD, Cave-ins and Collapses, con le sue due zone; il round di margine è una scelta, perché chi spezza il puntello sta nella camera]`<!-- /apparato -->.
+- **Il soffitto instabile, sotto la Torre Ovest.** La volta è crepata sopra
+  l'ogre, per tutta la larghezza e per tre quadretti di lunghezza: i due
+  dell'ogre e quello davanti a lui, verso la camera. La regge un puntello
+  vecchio e marcio, contro una parete, nel quadretto davanti all'ogre. Si vede
+  a occhio, senza tirare. Non è uno dei due della camera e non conta nella riga
+  «spezzano o bruciano i puntelli»: se cade questo la torre resta in piedi, la
+  mina va avanti e il morale non scende.
+  Lo si strappa dal quadretto accanto, dalla parte della camera, con un'azione
+  di movimento e senza prova. Lì si è fuori dal crollo, ma a portata
+  dell'ogre. La volta viene giù subito: chi è nella zona, l'ogre e il pregen
+  che gli sta davanti, prende **3d6**, e niente con Riflessi **CD 15**
+  `[SRD: Cave-ins and Collapses]`. I tre quadretti diventano calcinacci,
+  terreno difficile, e si attraversano; i puntelli della mina e la scala della
+  cantina restano fuori dal crollo.
+  ⚠ **Non SRD**. Regola di casa: il puntello marcio cede senza prova, chi
+  fallisce il Riflessi **CD 15** cade prono, e nessuno resta sepolto<!-- apparato -->
+  `[INFERRED — Il soffitto instabile sta sopra l'ogre, per tre quadretti di lunghezza, il puntello marcio si strappa con un'azione di movimento e senza prova, e chi fallisce il Riflessi cade prono senza restare sepolto?; base: scelte del coordinatore del 2026-12-25, reversibili; nella prova simulata lo scontro dura circa due round, e il crollo deve arrivare in tempo; lo schizzo dello stesso giorno è superato su questo punto, perché metteva il soffitto dietro i guastatori, dove i pregen non arrivano finché l'ogre è vivo; per l'SRD chi fallisce resta sepolto; la camera è ad almeno quattro quadretti, da confermare sulla griglia (R-268)]`<!-- /apparato -->.
+  L'ogre (Riflessi **+2**) a terra tappa ancora la galleria, ma chi lo colpisce
+  in mischia ha +4, chi gli tira da lontano −4, e i suoi attacchi hanno −4.
+  Chi era già accanto al puntello ha ancora l'azione standard per
+  approfittarne.
+  Per rialzarsi l'ogre spende un'azione di movimento e subisce attacchi di
+  opportunità `[SRD: Prone]`.
 - **Quando smettono.** Se cade metà del gruppo, gli hobgoblin lasciano
   picconi e puntelli e scappano verso la frattura. L'ogre resta
-  finché ha qualcuno davanti. Il sergente fugge sotto metà dei suoi pf, come
-  i comandanti del «Libretto» §5.
+  finché ha qualcuno davanti. I guastatori della Torre Est la pozza non
+  la attraversano: sono già dalla parte delle scalinate. Corrono giù per
+  quella bagnata e saltano la fenditura, con le stesse prove dei pregen. La
+  pozza la attraversa chi li insegue dalla camera, prima di tutto il resto. Il
+  sergente fugge sotto metà dei suoi pf, come i comandanti del «Libretto» §5.
 - **Chi sente.** Il gruppo dell'altra torre no: i due gruppi stanno sotto
   due torri lontane (la distanza è nel primo punto dei Dati per il DM), e
   chi scava ha il suo rumore in testa: −5, e −1 ogni 3 m di distanza
@@ -2308,6 +2429,9 @@ picconi in mano.
   «spezzano o bruciano i puntelli», e la torre cede stanotte
   `[SRD: Fireball]`<!-- apparato -->
   `[INFERRED — Un puntello acceso dalla palla di fuoco fa cedere la torre come quelli bruciati all'alba?; base: la palla di fuoco incendia i combustibili (SRD), e la mina cede quando «all'alba li brucia», sotto]`<!-- /apparato -->.
+  Sotto la Torre Ovest il puntello vecchio è a ridosso del gruppo: la palla
+  di fuoco accende quello, e cade la volta, non la torre<!-- apparato -->
+  `[INFERRED — La palla di fuoco sul gruppo della Torre Ovest fa cadere anche il soffitto instabile?; base: la stessa regola dei puntelli della camera, qui sopra; il puntello vecchio sta nel quadretto davanti all'ogre («Il soffitto instabile», sopra)]`<!-- /apparato -->.
 - **Scalare lo scontro.**
 
   | Pregen | Quali gruppi | Hobgoblin per gruppo | EL (A.12) |
@@ -2326,8 +2450,9 @@ picconi in mano.
 
 Si risale da dove si è scesi: dalla camera, per la scala della cantina. Chi
 è andato più giù rifà la sua strada all'indietro, fino allo Zeth-A e al ramo
-della sua camera, e ci vuole il tempo della discesa. All'alba bisogna essere
-ai settori; chi all'alba è ancora giù segue la Scena 6, «Pregen ancora giù
+della sua camera, e ci vuole il tempo della discesa: verso la Torre Ovest
+salta di nuovo la fenditura, verso la Est risale la scalinata bagnata. All'alba
+bisogna essere ai settori; chi all'alba è ancora giù segue la Scena 6, «Pregen ancora giù
 all'alba».
 
 L'altra strada porta al Cuore, ed è una sola: giù fino allo Zeth-B per il pozzo
@@ -3817,7 +3942,7 @@ schede, e dove le schede non li danno restano alle schede.
 |---|---|---|---|---|---|---|
 | **ogre Frantumapietra** | 1 per torre | ogre barbaro di 6°<!-- apparato -->, `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`<!-- /apparato --> | 9 | 18 (16 in ira) | 80 (100 in ira) | randello enorme +15/+10 (2d8+10), in ira +17/+12 (2d8+13); Colpo Terrificante; scurovisione 18 m; Ascoltare +8; Grande: riempie la galleria da due quadretti senza spremersi, si spreme nei pozzi da uno (−4 a colpire e alla CA, SRD) |
 | **hobgoblin guastatore** | 3 alla Ovest, 2 alla Est: il terzo della Est l'ha ustionato la runa, ed è fuori (Scena 5, «La runa»); con cinque o sei pregen, Scena 5, «Scalare lo scontro» | hobgoblin combattente di 4°<!-- apparato -->, `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md`<!-- /apparato --> | 3 | 19 | 26 | spada lunga +7 (1d8+2), arco +5; scavano coi picconi; scurovisione 18 m (SRD, hobgoblin); Ascoltare +2, Osservare +2, Percepire Intenzioni −1 |
-| **guastatore di guardia allo Zeth-B** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava. Due insieme: EL 5 |
+| **guastatore di guardia allo Zeth-B** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava; l'eco gli dà +2 di circostanza ad Ascoltare, cioè +4 (Scena 5, «I pericoli»). Due insieme: EL 5 |
 | **hobgoblin sergente** | 1, sotto la Torre Est | hobgoblin guerriero di 5°<!-- apparato -->, `Bestiario/mostri/hobgoblin-sergente-cr5.md`<!-- /apparato --> | 5 | 21 | 37 | spada lunga +9 (1d8+4); Ascoltare +3, Osservare +3, Percepire Intenzioni +0; fugge sotto metà dei pf. Guerriero di 5°: non è il sergente di A.4 in `ARC08-DEF-1` (bladebearer, guerriero di 6°, GS 6) |
 
 Il guastatore è un hobgoblin combattente di 4° (26 pf): non è il regolare di
@@ -3840,8 +3965,9 @@ Intenzioni contro il Raggirare di Nala).
 e le camere sono larghi due quadretti (3 m), il pozzo centrale e la scala
 delle cantine uno (1,5 m); l'altezza è 3 m dappertutto<!-- apparato --> (INFERRED, Scena 5)<!-- /apparato -->. L'ogre
 è Grande: nelle gallerie occupa tutta la larghezza e non si spreme, nei pozzi
-si spreme, ogni passo conta due quadretti, e −4 a colpire e alla CA (SRD,
-*Squeezing*). Gli hobgoblin sono Medi e non si spremono mai, e il sergente non
+e nella strettoia della frattura si spreme, ogni passo conta due quadretti, e
+−4 a colpire e alla CA (SRD, *Squeezing*). La pozza rallenta anche lui (Scena
+5, «Nella galleria»). Gli hobgoblin sono Medi e non si spremono mai, e il sergente non
 ha bisogno di regole particolari.
 
 **EL** (DMG 3.5, la formula di A.4 in `ARC08-DEF-1`): il gruppo della Torre
@@ -3867,7 +3993,7 @@ Le mappe della serata sono già in griglia<!-- apparato -->, rifatte il 2026-10-
 ricopiano: si stampano a parte.
 
 - **MAPPA 2A** — la fortezza dall'alto, 120 × 80 a 1,5 m, con le viste di
-  sezione e di fronte; **MAPPA 1** di regia (60 × 108 a 3 m) con le fasi
+  sezione e di fronte; **MAPPA 1** di regia (120 × 216 a 1,5 m) con le fasi
   (MAPPA 3); **MAPPA 2** (lo schieramento dei 300) e **MAPPA 4** (gli stati
   dei danni); **MAPPA 2B-CORRETTA** (40 × 26 a 1,5 m, il soffio)<!-- apparato -->: tutte in
   `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->;
