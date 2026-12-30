@@ -2345,7 +2345,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono scendere alla colonna**, di notte, a sabotare | si può, la notte fra il Giorno −3 e il −2. È difficile, e se va male costa la ricognizione: il DM lo dice prima che scendano. Come si gioca: «Scendere alla colonna», sotto la tabella |
+| **vogliono scendere alla colonna**, di notte, a sabotare il carro dei viveri o le catapulte | si può, la notte fra il Giorno −3 e il −2. È difficile, e se va male costa la ricognizione: il DM lo dice prima che scendano. Come si gioca: «Scendere alla colonna», sotto la tabella |
 | **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è l'allarme: col sergente a metà dei pf (25; 31 nella versione più dura) o con le due guardie di ronda a terra, lui suona il corno e due corrono ai tornanti (Scena 4, Fase 2). Se li fermano tutti e tre, «scontro aperto»; se un corno suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Dal torrione vale «Il drago, di giorno» (Scena 4). Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
@@ -2397,7 +2397,22 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 > in piedi vicino a una sella grande quanto un carro.*
 
 Tornano non visti, e hanno visto il drago e il suo cavaliere da vicino: dal torrione,
-per distinguere il cavaliere, serviva Osservare 30. Non dà leve, e la ricognizione resta com'era.
+per distinguere il cavaliere, serviva Osservare 30. La ricognizione resta com'era.
+
+**Il carro dei viveri e le catapulte** `[CANONE — DM 2026-12-30, card «Se di notte i PG scendono alla colonna ferma, cosa possono sabotare?»]`.
+Sono in coda alla colonna. Nessun pregen sa disattivare congegni: serve un
+**ingegnere nano** con loro, Disattivare Congegni **+10** (`ARC08-01`), senza
+armatura. Scende con la squadra e passa le stesse prove.
+
+| Bersaglio | Prova dell'ingegnere | Effetto |
+|---|---|---|
+| un carro dei viveri (una ruota) | Disattivare Congegni **CD 15**, 1d4 round | il carro resta indietro: **−1 AU all'orda** nel round 1 del Giorno 1. Non si somma a Intimidire |
+| una catapulta (sono quattro) | Disattivare Congegni **CD 15**, 1d4 round ciascuna | il Giorno 2 il Muro Est perde **15 PF in meno** per ogni catapulta ferma |
+
+Se l'ingegnere fallisce di 4 o meno riprova; di 5 o più il congegno sembra
+guasto e funziona.<!-- apparato -->
+`[INFERRED — Un ingegnere nano scende con la squadra, senza armatura, con Nascondersi e Muoversi Silenziosamente a +0, e il −1 AU non si somma a quello di Intimidire?; base: scelta del coordinatore del 2026-12-30; la scheda degli Ingegneri dà solo Disattivare +10 e Artigianato +11. Con un +2 di aiuto passa le due prove circa una volta su quattro, una su due se è invisibile]`
+`[INFERRED — La catapulta è un congegno complicato, CD 15, e vale 15 PF dei 120 che il Muro Est perde il Giorno 2?; base: SRD, Disable Device (la ruota di carro è CD 15); il libro dell'assedio non separa il danno di giganti e catapulte]`<!-- /apparato -->
 
 **Se colpiscono il drago**, si può: è a terra. Al primo colpo si alza in volo,
 risponde una volta e se ne va, e la colonna dà l'allarme (punto 5). La leva del
