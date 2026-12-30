@@ -2119,7 +2119,7 @@ class Appesi(unittest.TestCase):
         self.assertIn("non misurato", r.stderr)
 
 
-# ---------------------------------------------------------------- ADR-0204: le milestone non vanno in stallo
+# ---------------------------------------------------------------- ADR-0205: le milestone non vanno in stallo
 
 REGISTRO_STALLI = json.dumps({"milestone": [{"numero": n, "versione": v, "titolo": "t", "criteri": []}
                                             for n, v in ((2, "1.2.0"), (6, "1.6.0"), (10, "1.10.0"))]})

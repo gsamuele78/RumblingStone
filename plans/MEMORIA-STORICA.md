@@ -8127,7 +8127,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-30
 - **PR:** —
-- **ADR:** ADR-0204
+- **ADR:** ADR-0205
 - **Nodo:** R-418
 - **Temi:** milestone stallo dipendenza release spostato blocca-release R-322 R-319 v1.6.0 appesi senza prove R-410
 - **Origine:** regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).

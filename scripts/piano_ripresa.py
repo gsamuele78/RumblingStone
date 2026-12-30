@@ -230,7 +230,7 @@ def _release(p: dict) -> tuple[int, ...] | None:
 
 
 def stalli_milestone(punti: list[dict]) -> list[str]:
-    """ADR-0204, regola 1: un nodo non sta in una release precedente a quella di una dipendenza ancora aperta."""
+    """ADR-0205, regola 1: un nodo non sta in una release precedente a quella di una dipendenza ancora aperta."""
     per_id = {p["id"]: p for p in punti}
     out = []
     for p in punti:
@@ -241,7 +241,7 @@ def stalli_milestone(punti: list[dict]) -> list[str]:
             altra = _release(per_id[d]) if d in per_id and per_id[d]["stato"] != "x" else None
             if altra is not None and altra > mia:
                 out.append(f"{p['id']}: è su {p['campi']['Milestone'].strip()} ma dipende da {d}, aperto su "
-                           f"{per_id[d]['campi']['Milestone'].strip()}: la release non si chiude mai (ADR-0204)")
+                           f"{per_id[d]['campi']['Milestone'].strip()}: la release non si chiude mai (ADR-0205)")
     return out
 
 
@@ -1000,7 +1000,7 @@ def avvisi(punti: list[dict]) -> list[str]:
 
 
 def avvisi_stalli(punti: list[dict]) -> list[str]:
-    """ADR-0204: ciò che può tenere ferma una release e non rompe il registro."""
+    """ADR-0205: ciò che può tenere ferma una release e non rompe il registro."""
     per_id = {p["id"]: p for p in punti}
     out = []
     for p in punti:
@@ -1464,7 +1464,7 @@ def _senza_ordine(campi: dict) -> dict:
 
 
 def _solo_allungato(prima: dict, dopo: dict) -> dict:
-    """I campi di `dopo` senza «Spostato» se è la storia di `prima` più altri passi (collocazione, ADR-0204);
+    """I campi di `dopo` senza «Spostato» se è la storia di `prima` più altri passi (collocazione, ADR-0205);
     cancellarla o riscriverla resta un cambio del nodo, altrimenti «spostato due volte» si azzera in silenzio."""
     vecchio, nuovo = prima.get("Spostato", ""), dopo.get("Spostato", "")
     if nuovo != vecchio and nuovo.startswith(vecchio):

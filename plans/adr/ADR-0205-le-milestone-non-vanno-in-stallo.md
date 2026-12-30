@@ -1,4 +1,4 @@
-# ADR-0204 · Le milestone non vanno in stallo
+# ADR-0205 · Le milestone non vanno in stallo
 
 **Stato**: proposta (2026-12-30)
 **Data**: 2026-12-30

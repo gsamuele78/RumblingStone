@@ -1509,12 +1509,12 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
   - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo
-  - Chiusura: `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta e i cicli, avvisa sui nodi `[!]`, sulle dipendenze senza release e sui nodi spostati due volte; il campo `Spostato:` registra gli spostamenti; la regola sta in ADR-0204.
+  - Chiusura: `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta e i cicli, avvisa sui nodi `[!]`, sulle dipendenze senza release e sui nodi spostati due volte; il campo `Spostato:` registra gli spostamenti; la regola sta in ADR-0205.
   - Misura: `python3 scripts/piano_ripresa.py --check`.
   - Criteri:
     - [ ] ogni caso ha il suo test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "Stalli or ciclo"`
     - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
-    - [ ] la regola è nell'ADR · `grep -qi 'stallo' plans/adr/ADR-0204-*.md`
+    - [ ] la regola è nell'ADR · `grep -qi 'stallo' plans/adr/ADR-0205-*.md`
 
 ## 9. Ondata G · Questo piano e la sua misura
 

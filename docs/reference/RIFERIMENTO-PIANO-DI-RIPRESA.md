@@ -154,7 +154,7 @@ La sanatoria (dal server MCP non parte: il manifest la vieta con `mcp_vietati`, 
 
 **I limiti.** La sanatoria la può scrivere chiunque abbia il ramo, anche il thread che ha eluso: non è impedita, è resa visibile (nel diff, nell'avviso della CI e nel giro). L'hook sul push vede solo i push fatti con il Bash di Claude Code: un push da un'altra shell o dall'API non porta il file, e il giro resta l'unico segnale. Un criterio il cui comando ha bisogno di file fuori dal repo (per esempio `/mnt/project-files`) in CI fallisce: va scritto senza comando o con un comando che giri nel checkout. Il hook riconosce il lavoro dagli strumenti usati; un turno che lavora solo con comandi Bash che non sono commit, push o scritture con `gh api` non viene fermato. Il tetto di tre blocchi esiste perché un hook che non lascia mai uscire ferma il thread: l'elusione resta possibile, ma lascia un file che blocca la PR finché qualcuno non firma una sanatoria.
 
-**Release e spostamenti** ([ADR-0204](../../plans/adr/ADR-0204-le-milestone-non-vanno-in-stallo.md)). `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta; avvisa per i nodi `[!]` su una release (salvo `Blocca-release: sì`), le dipendenze senza release e i nodi con due frecce in `Spostato: vA→vB→vC`.
+**Release e spostamenti** ([ADR-0205](../../plans/adr/ADR-0205-le-milestone-non-vanno-in-stallo.md)). `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta; avvisa per i nodi `[!]` su una release (salvo `Blocca-release: sì`), le dipendenze senza release e i nodi con due frecce in `Spostato: vA→vB→vC`.
 
 ## 3. I modi di `piano_ripresa.py`
 
