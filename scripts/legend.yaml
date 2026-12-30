@@ -154,7 +154,7 @@ symbols:
       hazard: {kind: magic, severity: lethal}
   "🟦":
     label: "Acqua profonda"
-    render: {mode: fill, pat: t_deep, fill: "#4c7ba3", altezza_m: -1.5, texture: acqua}
+    render: {cartellino: true, mode: fill, pat: t_deep, fill: "#4c7ba3", altezza_m: -1.5, texture: acqua}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -217,7 +217,7 @@ symbols:
   # riverifica — ma ADR-0042 la dichiara per esteso.
   "🔳":
     label: "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
-    render: {mode: fill, pat: t_dais, fill: "#b9a884"}
+    render: {cartellino: true, mode: fill, pat: t_dais, fill: "#b9a884"}
   "⬜":
     label: "Pavimento lavorato"
     render: {cartellino: true, mode: fill, pat: t_floor, fill: "#d8cdb4", altezza_m: 0.0, texture: pavimento}
@@ -573,7 +573,7 @@ symbols:
       nameable: true
   "🌉":
     label: "Ponte / passerella"
-    render: {mode: icon, prop: pr_bridge, fill: "#e6ccb2", altezza_m: 0.75, tessera_cc0: false}
+    render: {cartellino: true, mode: icon, prop: pr_bridge, fill: "#e6ccb2", altezza_m: 0.75, tessera_cc0: false}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -898,7 +898,7 @@ symbols:
       nameable: false
   "💧":
     label: "Acqua bassa o pozza"
-    render: {mode: fill, pat: t_shallow, fill: "#9cc6d6", altezza_m: -0.75}
+    render: {cartellino: true, mode: fill, pat: t_shallow, fill: "#9cc6d6", altezza_m: -0.75}
     function:
       blocks_movement: false
       blocks_sight: false

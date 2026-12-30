@@ -142,7 +142,8 @@
         "pat": "t_deep",
         "fill": "#4c7ba3",
         "altezza_m": -1.5,
-        "texture": "acqua"
+        "texture": "acqua",
+        "cartellino": true
       },
       "function": {
         "blocks_movement": false,
@@ -210,7 +211,8 @@
       "render": {
         "mode": "fill",
         "pat": "t_dais",
-        "fill": "#b9a884"
+        "fill": "#b9a884",
+        "cartellino": true
       }
     },
     "⬜": {
@@ -846,7 +848,8 @@
         "prop": "pr_bridge",
         "fill": "#e6ccb2",
         "altezza_m": 0.75,
-        "tessera_cc0": false
+        "tessera_cc0": false,
+        "cartellino": true
       },
       "function": {
         "blocks_movement": false,
@@ -1320,7 +1323,8 @@
         "mode": "fill",
         "pat": "t_shallow",
         "fill": "#9cc6d6",
-        "altezza_m": -0.75
+        "altezza_m": -0.75,
+        "cartellino": true
       },
       "function": {
         "blocks_movement": false,

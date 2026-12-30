@@ -3874,7 +3874,7 @@ def _curve_di_livello(curve: list, ox: float, oy: float, riga0: int) -> str:
     return "".join(g)
 
 
-def _cartellini_curve(curve: list, rows: dict, row_nums: list, ox: float, oy: float, ingombri: list) -> list:
+def _cartellini_curve(curve: list, rows: dict, row_nums: list, ox: float, oy: float, ingombri: list, corpo: float = 15.0) -> list:
     """Un cartellino per capo di ogni curva, sul prato nudo: non copre segni né caselle con qualcosa
     dentro. Se sulla curva non c'è posto, sta appena fuori dalla griglia."""
     n_cols, fatti, out = len(rows[row_nums[0]]), [], []
@@ -3890,7 +3890,7 @@ def _cartellini_curve(curve: list, rows: dict, row_nums: list, ox: float, oy: fl
 
     for k in curve:
         punti = _punti_curva(k, ox, oy, row_nums[0])
-        largo, alto = _largo(k["quota"], 15.0) + 14, 22.0
+        largo, alto = _largo(k["quota"], corpo) + 14 * corpo / 15, 22 * corpo / 15
         messi = []
         for giro in (punti[::-1], punti):
             for x, y in ((x_, y_ + dy_) for x_, y_ in giro for dy_ in (0, -CELL / 3, CELL / 3)):
@@ -3908,7 +3908,7 @@ def _cartellini_curve(curve: list, rows: dict, row_nums: list, ox: float, oy: fl
         for x0, y0, x1, y1 in fatti[-len(messi):]:
             out.append(f'<g class="cartellino-quota" data-quota="{k["quota"]}"><rect x="{_n(x0)}" y="{_n(y0)}" '
                        f'width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/>'
-                       f'<text x="{_n((x0 + x1) / 2)}" y="{_n(y0 + 16)}" font-size="15" font-weight="bold" '
+                       f'<text x="{_n((x0 + x1) / 2)}" y="{_n(y0 + 16 * corpo / 15)}" font-size="{_n(corpo)}" font-weight="bold" '
                        f'text-anchor="middle" fill="#241c10">{_esc(k["quota"])}</text></g>')
     return out
 
@@ -3936,17 +3936,22 @@ def _ingombri(svg: str, lato_max: float) -> list:
     return box
 
 
-def _posa_cartellini(svg: str, grid: dict) -> str:
+def _posa_cartellini(svg: str, grid: dict, stampa: bool = False) -> str:
     """I cartellini delle quote, in fondo al disegno: così non spostano niente di ciò che c'era."""
     curve = parse_annotations(grid.get("annotations", []) or [])["curve"]
     origine = re.search(r'<clipPath id="clipgrid"><rect x="([\d.]+)" y="([\d.]+)"', svg)
+    pianta = re.search(r'<clipPath id="pt-telaio"><rect x="([\d.]+)" y="([\d.]+)"', svg)
+    origine = origine or pianta          # le piante non hanno la griglia: l'angolo è quello del telaio
     if not (curve and origine):
         return svg
     rows = grid["rows"]
     row_nums = sorted(rows)
     ox, oy = float(origine.group(1)), float(origine.group(2))
     ingombri = _ingombri(svg, CELL * len(rows[row_nums[0]]) / 2)
-    cartellini = "\n".join(_cartellini_curve(curve, rows, row_nums, ox, oy, ingombri))
+    corpo = 15.0
+    if stampa and (largo := re.search(r'<svg [^>]*width="([\d.]+)"', svg)):     # leggibile sul foglio
+        corpo = max(corpo, CORPO_STAMPA_PT * float(largo[1]) / LARGHEZZA_STAMPA_PT)
+    cartellini = "\n".join(_cartellini_curve(curve, rows, row_nums, ox, oy, ingombri, corpo))
     return svg.replace("</svg>", cartellini + "\n</svg>")
 
 
@@ -6625,7 +6630,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                stampa: bool = False, registro: "dict | None" = None, colloca: bool = True) -> str:
     """Il disegno di una mappa, coi cartellini delle quote posati per ultimi."""
     svg = _disegna_svg(grid, source_name, tema, parte, stampa, registro, colloca)
-    return _posa_cartellini(svg, grid) if stile_nuovo(grid) and tema != "pianta" and isinstance(svg, str) else svg
+    return _posa_cartellini(svg, grid, stampa) if stile_nuovo(grid) and parte == "mappa" and isinstance(svg, str) else svg
 
 
 def _disegna_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str = "mappa",
@@ -6635,6 +6640,8 @@ def _disegna_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: s
     if not stile_nuovo(grid):
         import render_map_classico  # noqa: PLC0415 (la copia congelata, solo per chi non ha scelto)
         svg = render_map_classico.render_svg(grid, source_name, tema, parte, stampa)
+        if tema == "pianta":
+            return _posa_cartellini(svg, grid, stampa) if parte == "mappa" else svg
         return _curve_sul_classico(svg, grid)
     if tema not in TEMI:
         raise ValueError(f"tema: uno di {', '.join(TEMI)}")
