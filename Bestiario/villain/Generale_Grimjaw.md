@@ -1,7 +1,7 @@
 # Generale Grimjaw [RIMANDO]
 **Role**: villain (comandante di campo dell'avanguardia, Arco 08)
 **Status**: alive pre-battaglia; **esito condizionale** (☠/🏃) — vedi sotto
-**Location**: con la colonna in marcia, poi ai bivacchi davanti a Hammerfist; ondata finale (Cuore della Montagna) se vivo
+**Location**: con la colonna della Mano Rossa in marcia, poi ai bivacchi davanti a Hammerfist; ondata finale (Cuore della Montagna) se vivo
 **Motivation**: sfondare le difese naniche e sfruttarne il crollo; comandante, non combattente solitario.
 **CR**: 15 | **Race/Class**: Orog, Guerriero 11 / Signore della Guerra 3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`
 **Key stats**: → statblock in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §1 (le due copie, in ARC08-02 e ARC08-01, sono allineate); i numeri che leggono gli strumenti sono nel recinto qui sotto. Orog [Private source — Monsters of Faerûn]; Signore della Guerra non è dell'SRD (forse il Warchief, Complete Warrior); in PF1e il Cavaliere fa la stessa cosa. La sua morte causa −3 morale a tutto l'esercito (regola di massa).
