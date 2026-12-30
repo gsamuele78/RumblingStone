@@ -8161,7 +8161,41 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la sosta è approvata (30/12) e applicata.
 - **Numero:** MS-0652.
 
-### MS-0653 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
+### MS-0653 · 2026-12-30 · La carica in sella con gli arieti
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** carica hammerfist arieti cavalcare tornanti linea hobgoblin scheda del fronte ariete da guerra chiamata alle armi re thorek retroguardia gorthak thorik arc-08
+- **Origine:** card di Jfs del 30/12 «arieti» (tagliano i tornanti) e «linea hobgoblin» (resta dov'è).
+- **Testo:** in `ARC08-01-GUIDA-DM.md` il cuneo scende in sella: circa 80 m sul prato contro 140 m di strada, urto al round 6, ali a piedi al round 7. Senza arieti il cuneo urta all'8 (9) e le ali al 10 (11). Re Thorek passa in retroguardia. Entrano la «Scheda del fronte» per il DM e la scheda dell'ariete da guerra con la scelta PG per PG (in sella, a piedi, in volo). Allineati la Guida agli Scontri, la mappa L3, l'Atlante e `ARC08-DEF-2`.
+- **Decisioni:** gli arieti tagliano i tornanti, con Cavalcare CD 10 e urto al round 6; la linea hobgoblin resta dov'è in tutte e due le versioni (card di Jfs del 30/12).
+- **Misura:** lettore a freddo 6 su 10 (main 6, stesura precedente 5). La baseline degli INFERRED aperti passa da 231 a 246. Le percentuali di tenuta del fronte vengono da `plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py` (20.000 prove, senza ali né PG, contro hobgoblin guerrieri AU +5, DU 17, 11 PFU): col morale +4 o +5 il fronte tiene sempre, a 0 contro sei reparti di guerrieri 48 volte su 100; contro la fanteria (AU +6, DU 18, 10 PFU) il fronte soffre già a +2 (50 su 100 con sei reparti). La prima stesura usava i numeri dell'assedio (AU 13, DU 23): l'ha fermata il custode del canone.
+- **Sì di Jfs (30/12):** duello a piedi ai round 8-12, ariete con la sua scheda e bersaglio scelto da ogni giocatore.
+- **Questioni aperte:** il morale di partenza si legge sopra il +2 di `ARC08-02` §6 (INFERRED); il −6 della MAPPA 4 è fuori dalla scala ±5 e non entra nella stima; la soglia della Chiamata alle Armi automatica: il testo dice morale +3 o meno, la domanda posta a Jfs diceva «almeno +3».
+- **Numero:** MS-0653.
+
+### MS-0654 · 2026-12-30 · Cartigli delle quote sulle mappe con più livelli
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** mappe quote cartigli cartellino dislivello arc07 arc08 cisterne tarsilia drago 1a3
+- **Origine:** il DM chiede di adottare la quota leggibile al volo in tutte le mappe con quote diverse (30/12), e approva il cartiglio per livello alle 14:43 UTC.
+- **Testo:** `@cartellino CELLA ; soggetto | +N m` mette un cartiglio sul punto, con un filo se finisce lontano; si posa sul suolo nudo, pavimento di grotta compreso. Aggiunti ad ARC-07 (piano della Terra, Cuore della Montagna), Hammerfist (ARC-08), cisterne del Giardino (3.5 e PF1e), stalle di Tarsilia. Nella 1A-3 il drago passa da BU21, quasi sopra la strada, a U79, sopra gli orchi di guardia, a circa 240 m dal Torrione come nei fogli a figure e nel DEF-1.
+- **Misura:** 82 SVG allineati; verifica della 1A-3: 0 bloccanti, 47 avvisi.
+- **Questioni aperte:** senza fonte, e quindi senza cartiglio, la volta di PF-3 e i livelli delle fucine M7-D, E, F. Gialli del controllo di canone:
+  - la 1A-3 tiene il drago a 30 m di volo, mentre il box di `ARC08-DEF-1` lo vuole «appena più su della cima della torre»: difetto già su main, sceglie il DM;
+  - nelle cisterne `@dislivello` porta dopo il `;` il nome del livello e non il riferimento;
+  - in GSC-1 il +6 della navata è riferito alla cripta;
+  - i cartellini «cortile interno» (`S6` in L3) cadono dentro la Caserma ovest, e due cartellini di L2 e L3 stanno sul margine;
+  - «570 m» è scritto senza «circa» in L3 e in HF-4.
+- **Rimandi:** `skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md`.
+- **Numero:** MS-0654, provvisorio fino all'unione su main.
+
+### MS-0655 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
 
 - **Data:** 2026-12-30
 - **PR:** #1167
@@ -8172,5 +8206,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** con `## [1.2.0]` nel CHANGELOG, `adozioni_in_attesa.py --check` esce 1 sulla voce `generatore-lotto-k` e ferma «Validate skills & scripts». La voce passa a «da adottare» e il lotto diventa il nodo R-420.
 - **Decisioni:** il lotto si apre soltanto, il codice non entra nella 1.2.0.
 - **Misura:** prima, `--check` esce 1 sulla bozza di rilascio; dopo, 0.
-- **Questioni aperte:** il numero MS è provvisorio: l'ARC-08 ha MS-0652…0654, il definitivo è MS-0655.
-- **Numero:** MS-0653.
+- **Questioni aperte:** il numero MS è provvisorio: l'ARC-08 ha MS-0652…0655, il definitivo è MS-0656.
+- **Numero:** MS-0655.
