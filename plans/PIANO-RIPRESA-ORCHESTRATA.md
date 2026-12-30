@@ -2307,8 +2307,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
-- [ ] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
-  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
+- [x] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
+  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0 · Visto: #1007 · f15a665f · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
   - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
   - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
@@ -2821,13 +2821,13 @@ Richiesta di Jfs del 2026-12-28: le skill non impongono più una voce sola a ogn
 [PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md); qui ci sono ordine, dipendenze e prove.
 Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (ARC-08 al 14°).
 
-- [ ] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
-  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo
+- [x] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
+  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo · Visto: #1155 · c1a3394d · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: piano, nodi e registri sono su main, con l'esito della prova e le pagine prima e dopo.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0; cinque box: al giro 1 il testo nuovo è scelto 1 volta su 5, al giro 2, coi fatti rimessi, 3 su 4; pilastro riconosciuto in 2 su 5 prima e dopo. Moradin e l'orizzonte nuovi, approvati da Jfs, sono in `ARC07-DEF-1`.
   - Criteri:
     - [x] a. l'esito è scritto, con i limiti · `test -s plans/esperimenti/riforma-drammaturgia-2026-12-28/ESITO.md`
-    - [ ] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
+    - [x] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
   - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo
