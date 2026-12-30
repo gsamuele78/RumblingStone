@@ -130,7 +130,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @livello BP17 ; 10,5 m
 @luogo Hammerfist, cortile interno
 @quota 620 m ; s.l.m., il cortile interno
-@dislivello 20 m ; sul cortile esterno, oltre la scarpa
+@dislivello +20 m ; sul cortile esterno, oltre la scarpa
+@cartellino T13 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AJ34 ; cortile esterno | +80 m (600 m s.l.m.)
 @deroga oggetti/fuoco-enorme ; sono incendi delle baracche ai lati della Porta Interna, non fuochi da campo: 6 × 3 m ciascuno
 @deroga oggetti/porta-enorme ; la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2
 @torretta D26-F28 ; rinforzata S ; rinforzata N
@@ -725,6 +727,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Ondata 3: bugbear in aggiramento est ; AJ5 AQ11 AQ18 ; #8c2fb8
 @path Grimjaw e le guardie (round 12): dalla porta al centro dello schieramento ; AG2 AG6 AG12 AG18 ; #1a1a1a
 @zone AF26-AJ30 ; Altare di Moradin: piattaforma circolare 6 m, +3 m, pietra nera con rune d'oro
+@cartellino AH28 ; altare di Moradin | +3 m
 @zone U12-W14 ; Pilastro della volta (4,5 m di lato)
 @zone AQ12-AS14 ; Pilastro della volta
 @zone U42-W44 ; Pilastro della volta
@@ -902,17 +905,19 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 15 ; AJ44 ; GRIMJAW + guardie orog (solo se nel 3B ha suonato la ritirata)
 @mark 16 ; R40 ; Capitani su worg, 2 (posizione suggerita: R40-R41)
 @mark 17 ; AQ40 ; Capitani su worg, 2 (posizione suggerita: AQ40-AQ41)
-@path Carica centrale del cuneo (Thorik in punta) ; AD11 AD37 ; #1d6fd8
-@path Ala sinistra (Tordek + 30) ; AD05 AW16 Y29 Y37 ; #1d6fd8
-@path Ala destra (Hella + 2 Treant + 30) ; AD05 AW16 AI23 AI37 ; #1d6fd8
+@path Carica centrale del cuneo in sella (Thorik in punta) ; AD11 AD37 ; #1d6fd8
+@path Ala sinistra (Tordek + 30: si schiera, poi in colonna da AD05) ; AD05 AW16 Y29 Y37 ; #1d6fd8
+@path Ala destra (Hella + 2 Treant + 30: si schiera, poi in colonna da AD05) ; AD05 AW16 AI23 AI37 ; #1d6fd8
 @path Picchiata e presa di Fauci su Thorik (vendetta di sangue) ; G17 AD37 AD31 ; #8c2fb8
 @path Rotta degli orchi verso sud ; AD47 AD65 ; #d62828
 @zone N1-AU2 ; Hammerfist - fronte sud riconquistato, 102 m (600 m s.l.m., +80 m sulla piana; misure: tabella MISURE in L2)
 @zone AB30-AG32 ; Zona dove cade Thorik e atterra Fauci (round 20-21)
 @tipo strategica esterno
 @luogo Hammerfist, pendio sud
-@quota 570 m ; s.l.m., la linea hobgoblin alla riga 39
+@quota 570 m ; s.l.m. circa, la linea hobgoblin alla riga 39
 @dislivello +50 m ; sulla piana, che comincia 300 m a sud delle mura, fuori mappa
+@cartellino F3 ; fossato e cancello | +80 m (600 m s.l.m.)
+@cartellino F39 ; linea hobgoblin | +50 m (circa 570 m s.l.m.)
 ```
 
 ### 🦅 VISTA ALTITUDINI (battaglia aerea simultanea, 0-60 m):

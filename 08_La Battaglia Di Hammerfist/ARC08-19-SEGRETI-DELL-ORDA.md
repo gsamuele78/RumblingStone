@@ -323,10 +323,6 @@ pf; Tempra +16, Riflessi +7, Volontà +7. *Lancia da cavaliere +1* +17/+12/+7
 3d8+66 (critico 5d8+110) con Attacco Poderoso a −3; +24, 3d8+48 senza. Aura di
 Disperazione: −2 ai tiri salvezza entro 3 m.
 
-⚠️ `ARC08-DEF-2` (§0-bis, Scena 6, A.5 e A.6) porta ancora i numeri di prima:
-Volontà +22, cono di 18 m una volta al giorno, cavaliere GS 10 con 95 pf e lancia +16.
-Finché non sono allineati, valgono quelli di qui.
-
 ## 6. Prima della serata
 
 ### Che cosa mettere sul tavolo

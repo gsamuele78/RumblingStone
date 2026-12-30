@@ -313,7 +313,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *LM Umanoide Medio (Goblinoide)*
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 naturale da *pelle coriacea*, +1 deflessione), contatto 12, colto alla sprovvista 22; in sella tiene la lancia a due mani e lascia lo scudo appeso (a piedi, con lo scudo, 25) `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»: in sella senza scudo, pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta]`
+**CA:** 23 (+1 Des, +9 armatura, +2 naturale da *pelle coriacea*, +1 deflessione), contatto 12, colto alla sprovvista 22; in sella tiene la lancia a due mani e lascia lo scudo appeso (a piedi, con la spada a due mani, 23; 25 solo se imbraccia lo scudo, e allora con la spada bastarda a una mano ha −4) `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»: in sella senza scudo, pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta]`
 **PF:** 104 (11d10+44)
 **TS:** Tempra +16, Riflessi +7, Volontà +7. Tempra: Guerriero 5, Costituzione 4, Guardia Nera 4, Benedizione oscura (Car) 2, mantello 1. Riflessi: Guerriero 2, Destrezza 1, Guardia Nera 1, Car 2, mantello 1. Volontà: Guerriero 2, Saggezza 1, Guardia Nera 1, Car 2, mantello 1. (Guardia Nera = Blackguard SRD: Tempra buona, Riflessi e Volontà deboli.)
 
@@ -335,13 +335,15 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *   **Comando Tattico (Str):** Fornisce +2 morale agli attacchi degli alleati hobgoblin entro 9m.
 
 **Qualità Speciali:** Aura del male, Individuazione del bene, Uso dei veleni, Benedizione oscura (il Car ai TS, già contato).
-**Incantesimi da Guardia Nera (LI 4°; due di 1° al giorno, CD 12, e uno di 2°, CD 13):** *arma corrotta*, *incuti paura*; di 2°, *forza del toro* (4 minuti).
+**Incantesimi da Guardia Nera (LI 4°; due di 1° al giorno (uno è per la Saggezza 12), CD 12, e uno di 2°, CD 13):** *arma corrotta*, *incuti paura*; di 2°, *forza del toro* (4 minuti).
 
 **Talenti:** Attacco Poderoso, Incalzare, Spezzare Migliorato, Combattere in Sella, Attacco in Sella, Carica Devastante, Arma Focalizzata (lancia da cavaliere), Arma Specializzata (lancia da cavaliere) (la scheda non li elencava; i primi tre sono i requisiti della Guardia Nera).
 
 **Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), una pozione di *pelle coriacea* +2 (300 mo, LI 3°, 30 minuti) e una di *sfocatura* (300 mo, 20% di mancarlo per 30 round), un *mantello della resistenza +1*, le pozioni bevute prima di farsi vedere; in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
 
 > **Verifica 3.5 (scelta del DM, 2026-12-23)**: Guerriero 7/Guardia Nera 4 è legale. La Guardia Nera chiede BAB +6, Nascondersi 5 e Conoscenze (religioni) 2, e il guerriero li copre; Aura di Disperazione (arriva al 3° livello di Guardia Nera) e attacco furtivo (4°) restano. BAB, TS, CA e attacchi sono ricontati sull'SRD (la Benedizione oscura somma il Car ai TS). La carica in sella usa il +1 di terreno più alto (SRD, *Combat while Mounted*), Attacco Poderoso a due mani +2 per punto (SRD), e i moltiplicatori separati dal danno originale (SRD, *Multiplying Damage*).
+
+**In Sessione 4**, se le ha già usate nella Scena 6: le due pozioni sono finite (CA 21, nessuna *sfocatura*) e *forza del toro*, *arma corrotta* e Punire il Bene sono spesi, perché non ha riposato. Una seconda dose delle pozioni costa 600 mo, se il DM la vuole.
 
 **Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Nei passaggi precedenti i difensori l'hanno già visto: prima di tornare per la carica, lontano e fuori tiro, beve le due pozioni e lancia *forza del toro* e *arma corrotta* sulla lancia: quattro azioni standard, in quattro round; durano tutti oltre il round 6 della scena. *Incuti paura* lo tiene per un difensore con 5 DV o meno: sugli eroi non ha effetto. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
 

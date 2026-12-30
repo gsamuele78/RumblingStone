@@ -8175,3 +8175,34 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Sì di Jfs (30/12):** duello a piedi ai round 8-12, ariete con la sua scheda e bersaglio scelto da ogni giocatore.
 - **Questioni aperte:** il morale di partenza si legge sopra il +2 di `ARC08-02` §6 (INFERRED); il −6 della MAPPA 4 è fuori dalla scala ±5 e non entra nella stima; la soglia della Chiamata alle Armi automatica: il testo dice morale +3 o meno, la domanda posta a Jfs diceva «almeno +3».
 - **Numero:** MS-0653.
+
+### MS-0654 · 2026-12-30 · Cartigli delle quote sulle mappe con più livelli
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** mappe quote cartigli cartellino dislivello arc07 arc08 cisterne tarsilia drago 1a3
+- **Origine:** il DM chiede di adottare la quota leggibile al volo in tutte le mappe con quote diverse (30/12), e approva il cartiglio per livello alle 14:43 UTC.
+- **Testo:** `@cartellino CELLA ; soggetto | +N m` mette un cartiglio sul punto, con un filo se finisce lontano; si posa sul suolo nudo, pavimento di grotta compreso. Aggiunti ad ARC-07 (piano della Terra, Cuore della Montagna), Hammerfist (ARC-08), cisterne del Giardino (3.5 e PF1e), stalle di Tarsilia. Nella 1A-3 il drago passa da BU21, quasi sopra la strada, a U79, sopra gli orchi di guardia, a circa 240 m dal Torrione come nei fogli a figure e nel DEF-1.
+- **Misura:** 82 SVG allineati; verifica della 1A-3: 0 bloccanti, 47 avvisi.
+- **Questioni aperte:** senza fonte, e quindi senza cartiglio, la volta di PF-3 e i livelli delle fucine M7-D, E, F. Gialli del controllo di canone:
+  - la 1A-3 tiene il drago a 30 m di volo, mentre il box di `ARC08-DEF-1` lo vuole «appena più su della cima della torre»: difetto già su main, sceglie il DM;
+  - nelle cisterne `@dislivello` porta dopo il `;` il nome del livello e non il riferimento;
+  - in GSC-1 il +6 della navata è riferito alla cripta;
+  - i cartellini «cortile interno» (`S6` in L3) cadono dentro la Caserma ovest, e due cartellini di L2 e L3 stanno sul margine;
+  - «570 m» è scritto senza «circa» in L3 e in HF-4.
+- **Rimandi:** `skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md`.
+- **Numero:** MS-0654, provvisorio fino all'unione su main.
+
+### MS-0655 · 2026-12-30 · ARC-08: ultimi ritocchi per il 6 gennaio e Cavaliere di Fauci
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist cavaliere fauci scheda carica tempi ali drago box quote cartigli cisterne sessione4
+- **Origine:** sì del DM del 30/12 a cavaliere in sella senza scudo, ai due box di Fauci e alle scelte consigliate «se legali e fattibili».
+- **Testo:** il cavaliere in sella lascia lo scudo (CA 23), usa pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta: carica +21, 3d8+66, critico 5d8+110, TS +16/+7/+7. A piedi con la spada a due mani CA 23; in Sessione 4, senza riposo, pozioni e incantesimi sono spesi. Il drago è «quasi all'altezza della cima della torre», il cavaliere «legato alla spalla». Il cartiglio del cortile interno passa da S6 a T13, la linea hobgoblin è a «circa 570 m», le cisterne dicono rispetto a che cosa è il dislivello.
+- **Questioni aperte:** la proposta «chi fa 35 sul drago non può essere sorpreso alla prima comparsa» non è applicata: nella Scena 7 il drago non attacca per primo, quindi la regola non avrebbe effetto. Il +2 di formazione sul morale e la soglia della Chiamata restano come scelti dal coordinatore.
+- **Numero:** MS-0655, provvisorio fino all'unione su main.

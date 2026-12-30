@@ -236,6 +236,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello principale
 @dislivello +80 m ; sulla piana, in fondo alla strada a tornanti
+@cartellino AN28 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)
 @deroga oggetti/porta-enorme ; il cancello, la Porta Interna e la porta dell'atrio hanno la luce di 6 m della tabella MISURE: sono portoni da fortezza, non porte
 @ruolo AW71-AW71 ; ingegnere
 @ruolo AX71-AX71 ; ingegnere
@@ -824,6 +826,8 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello
 @dislivello +80 m ; sulla piana, che comincia alla riga 101
+@cartellino F4 ; cancello e mura | +80 m (600 m s.l.m.)
+@cartellino F104 ; piana | 520 m s.l.m.
 @path Giganti su per la strada fino al gomito M35 (100 m dalle mura) ; W72 M73 AW54 M35 ; #8c2fb8
 @zone A101-BH108 ; La piana a 520 m s.l.m.: i bivacchi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
 @zone AW16 ; Primo gomito della strada, 50 m dalle mura
@@ -954,6 +958,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, bastioni sud
 @quota 615 m ; s.l.m., la piattaforma sopra il cancello
 @dislivello +15 m ; sul cortile esterno (+95 m sulla piana)
+@cartellino U20 ; piattaforma sopra il cancello | 615 m s.l.m., +15 m
+@cartellino H7 ; cortile esterno | 600 m s.l.m.
 @taglia T24 ; Enorme
 @mark 1 ; T24 ; Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)
 @mark 2 ; U18 ; Guardie Reali (Elite, PF ~42)
@@ -981,10 +987,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Effetti collaterali:** armature 1d4 danni permanenti CA; armi metalliche 25% corrose; quadretti colpiti = terreno difficile (acido residuo, 10 min)
 
 ### 📍 OPZIONI DIFENSIVE PNG (dalla guida, con coordinate):
-- **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re con prova contrapposta (Borin +5, +7 con Postura o forza del toro, +9 con tutti e due, contro il Re +9: 30, 38 o 48 volte su 100) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
-- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +19 (i draghi non sono suoi nemici prescelti; senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
+- **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re con prova contrapposta (Borin +5, +6 con Postura, +7 con *forza del toro*, +8 con tutti e due, contro il Re +9: 30, 34, 38 o 43 volte su 100) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
+- **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 1 tiro con +20 (i draghi non sono suoi nemici prescelti; senza bonus di mira: in 3.5 nessuna regola lo dà); freccia *Slaying Dragons*: Tempra CD 20 o morte (Fauci la passa con qualunque dado salvo l'1); a segno fa i danni di una freccia
 - **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · (niente cure di massa né invocazione: il DM le dice non regole, ARC08-DEF-2 Scena 6)
-- **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 15 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
+- **NALA (D16, ai piedi della scala ovest)** — round 1 Ispirare Coraggio +2 ai TS contro la paura · round 2 *Immagine Silenziosa* (un secondo drago sul fianco; Volontà CD 15 solo se Fauci la studia: DEF-2 Scena 6)
 
 ### 🌍 AMBIENTE
 | Elemento | Dove | Effetto |

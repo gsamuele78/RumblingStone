@@ -109,7 +109,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NALA CANTAPIETRE:**
 - **Azione Primaria:** Infiltrarsi per ascoltare piani nemici (Nascondersi CD 22)
 - **Azione Secondaria:** Creare diversivi con Ghost Sound se necessario
-- **Test Chiave:** Linguaggi CD 15 per comprendere dialetto orchesco
+- **Test Chiave:** Linguaggi CD 15 per capire il goblin che parlano
 
 ### **EVENTI DINAMICI:**
 
@@ -558,11 +558,8 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 
 **NALA CANTAPIETRE - "L'Inganno Disperato"**
 - **Posizione:** Tunnel di fuga (non nell'area)
-- **Round 1:** Silent Image di un altro drago che attacca dai fianchi
-  - Fauci di Palude deve TS Volontà CD 17 o essere distratto (-2 att)
-- **Round 2:** Shatter sulla sella del cavaliere hobgoblin
-  - Danni alla cavalcatura: 5d6 sonori, possibile caduta del cavaliere
-- **Round 3:** Inspire Courage (+2 morale) su tutti i sopravvissuti
+- **Round 1:** Ispirare Coraggio: +2 ai TS contro la paura per chi la sente
+- **Round 2:** *Immagine Silenziosa*: un secondo drago sul fianco. Numeri ed effetto in `ARC08-DEF-2`, Scena 6, «Nala» (*Frantumare* sulla sella non serve: la sella non è fragile)
 
 #### **FASE 3: L'IMPATTO E LE CONSEGUENZE (Round 4-6)**
 
