@@ -34,7 +34,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Osservare | 12 |
 | SCENA 4 | tira il più impacciato | 10 |
 | SCENA 4 | cade un sasso, e serve Riflessi | 15 |
-| SCENA 4 | Riflessi | 15 |
+| SCENA 4 | chi riesce in Riflessi | 15 |
 | SCENA 4 | fuori, Scalare scende a | 5 |
 | SCENA 4 | se riesce in una prova uguale | 10 |
 | SCENA 4 | Scalare | 12 |
@@ -46,12 +46,14 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Conoscenze (storia) o Sapere bardico a | 20 |
 | SCENA 4 | Un tiro solo per squadra | 21 |
 | SCENA 4 | chi è in armatura pesante a | 12 |
+| SCENA 4 | la soglia, Riflessi | 15 |
 | SCENA 4 | Entro 9 m dal fuoco, Ascoltare | 15 |
 | SCENA 4 | Intimidire | 23 |
 | SCENA 4 | tira una volta sola Conoscenze (religione) | 23 |
 | SCENA 4 | tira una volta sola Conoscenze (religione), alternativa | 20 |
 | SCENA 4 | con −5, o | 5 |
 | SCENA 4 | al posto della Destrezza tira Equilibrio | 10 |
+| SCENA 4 | Riflessi | 15 |
 | SCENA 4 | foglio 3 lì tira di nuovo | 12 |
 | SCENA 4 | la fretta Dara avrebbe −1 contro | 10 |
 | SCENA 4 | da 50 o più, Tempra | 15 |

@@ -619,10 +619,9 @@ che non si contano; una decina per salire in due sul torrione; cinque di vista; 
 `[INFERRED — La Scena 4 dura da 60 a 90 minuti?; base: conto a tavolino, non una prova. Fase 1: cinque box, due incroci con tre passi, due raffiche, 20-25 minuti; Fase 2: due o tre prove d'avvicinamento e la salita, 25-30; Fase 3: cinque sguardi e quattro box, 10-15; scontro da tre round e fuga, altri 20-30. Round: 190 m a 3 m a round fanno 63 (in silenzio); sul torrione quattro fuori e uno dentro a testa, più il ragno]`<!-- /apparato -->
 **Obiettivo**: arrivare al torrione, contare l'orda, tornare senza che l'orda
 sappia di essere stata contata.
-**Si conta una cosa sola alla volta.** In salita niente: la pattuglia si incrocia in due punti fissi. Al
-torrione i **richiami**, da 0 a 3. In fuga il **d10**, dal primo corno: da lì i richiami non contano
-più.<!-- apparato -->
-`[INFERRED — Un contatore per fase: nessuno in salita, i richiami al torrione, il d10 in fuga?; base: scelta del coordinatore del 2026-12-30, reversibile, da confermare a Jfs; prima giravano insieme tacche, richiami, giri di 20 e di 63 round, 95 round, 1d6 × 10, 1d6 × 50 e il d4 della pattuglia]`<!-- /apparato -->
+**Si conta una cosa sola**, in fuga: il **d10**, dal primo corno. Prima niente: la pattuglia si incrocia in
+due punti fissi.<!-- apparato -->
+`[INFERRED — Un contatore solo, il d10 in fuga?; base: taglio chiesto dal coordinatore il 2026-12-30, da approvare dal DM; prima c'erano anche i richiami al torrione, da 0 a 3, e prima ancora tacche, giri di 20 e di 63 round, 95 round, 1d6 × 10, 1d6 × 50 e il d4 della pattuglia]`<!-- /apparato -->
 
 Giocano i quattro eroi scelti; gli altri due restano alla rocca, e tornano
 sul pendio nella Scena 8.
@@ -705,7 +704,7 @@ spuntare a circa 18 m, e hanno solo il riparo più vicino.<!-- apparato -->
 | Riparo | Dove, salendo | Come si usa |
 |---|---|---|
 | **N**, la nicchia: **una persona**, ferma | N1 M15 · N2 G22 · N3 H22 · N4 M19 | Nascondersi **+10**, contro il +7 del worg. Il fiuto non la sente (⚠️) |
-| **F**, la fenditura: **fino a cinque** | F1 S12 · F2 R16 · F3 N07 · F4 L14 | nessuno tira. Quando il fiuto scatta il DM tira 1d6: con **1-4** la pattuglia aspetta un round e riparte, con **5-6** un goblin smonta e viene a guardare, e li trova (⚠️) |
+| **F**, la fenditura: **fino a cinque** | F1 S12 · F2 R16 · F3 N07 · F4 L14 | nessuno tira, e nessuno è trovato. Se il fiuto scatta la pattuglia aspetta un round e riparte (⚠️) |
 | **S**, lo spiazzo, dietro il masso | S1 J21 · S2 L10 · S3 P03 · S4 Q10 | Nascondersi contro **+5** (**+6** in S2), distanza già tolta. Altri **+5** al worg quando il fiuto scatta: passati i worg, o da subito se arrivano da sotto |
 | **A**, l'appiglio sotto il ciglio: **una persona**, appesa | A1 L04 · A2 H04 · A3 H24 · A4 G23 | nessuno tira. Se i worg arrivano **dall'alto** non è trovato, se arrivano **da sotto** sì (⚠️). Per risalire: «Il ciglio» |
 
@@ -725,14 +724,13 @@ anche Muoversi Silenziosamente contro **+7**, −1 ogni 3 m. A pari vince il bon
 <!-- apparato -->
 Fogli coi tornanti del 26/12, dal centro del quadretto alla linea della pattuglia: N1 2,6 m, N2 2,1, N3 2,8, N4 3,0; S1 5,9, S2 5,1, S3 7,9, S4 9,0; ultimo quadretto di F1 5,0, F2 7,9, F3 5,2, F4 4,7. Le distanze e le probabilità qui sotto sono dei fogli del 25/12.
 `[INFERRED — Coi tornanti restano i bonus di prima negli spiazzi (+5, e +6 in S2), e solo S4 basta all'invisibile fermo?; base: −1 ogni 3 m interi (SRD, Spot) darebbe +6 in S1 e S2, +5 in S3 e +4 in S4, e anche S3 supera i 7,5 m; numeri non cambiati, li decide il DM]`
-Base dei ripari: due d20 contrapposti, a pari vince il bonus più alto (SRD). Passano, su cento: contro +5 (S, spiazzo; fogli 1, 3 e 4) Dara 100, Nala 86, Ragnhild 34, Borin, Harbek e Yrsa 11; contro +6 (foglio 2) Dara quasi 100, Nala 83, Ragnhild 30, gli altri 9. Col fiuto già scattato (+10, +11) Dara 96 e 95, Nala 70 e 66, Ragnhild 16 e 14, gli altri 2. Per un incrocio, su cento, non è scoperto chi sta in: N, nicchia (+10, contro il +7 del worg), Dara 100, Nala 99, Ragnhild 74, Borin, Harbek e Yrsa 38; F, fenditura, 67 per tutti (d6, da 1 a 4); A, appiglio, 100 se i worg arrivano dall'alto e 0 se arrivano da sotto. Il d6 della fenditura viene dai quattro fogli; la soglia, 1-4 e 5-6, è scelta di questo thread. Le distanze sono misurate sui quattro fogli, dalla linea tratteggiata rossa, «Giro della pattuglia», al centro del quadretto in cui ci si nasconde: N1 1,1 m, N2 1,4, N3 0,9, N4 1,3; ultimo quadretto di S1 6,6 m, S2 5,3, S3 6,9, S4 7,9; ultimo quadretto di F1 4,2 m, F2 4,2, F3 5,3, F4 4,1, e il primo, accanto alla cengia, 1,0-1,2 m, il secondo da 1,7 m in su; il ciglio sopra gli A a 1,5 m. Il −1 ogni 3 m è l'SRD (*Spot*, *Listen*), contato sui 3 m interi; il +5 del fiuto è una scelta del modulo.
+Base dei ripari: due d20 contrapposti, a pari vince il bonus più alto (SRD). Passano, su cento: contro +5 (S, spiazzo; fogli 1, 3 e 4) Dara 100, Nala 86, Ragnhild 34, Borin, Harbek e Yrsa 11; contro +6 (foglio 2) Dara quasi 100, Nala 83, Ragnhild 30, gli altri 9. Col fiuto già scattato (+10, +11) Dara 96 e 95, Nala 70 e 66, Ragnhild 16 e 14, gli altri 2. Per un incrocio, su cento, non è scoperto chi sta in: N, nicchia (+10, contro il +7 del worg), Dara 100, Nala 99, Ragnhild 74, Borin, Harbek e Yrsa 38; F, fenditura, 100 per tutti; A, appiglio, 100 se i worg arrivano dall'alto e 0 se arrivano da sotto. Le distanze sono misurate sui quattro fogli, dalla linea tratteggiata rossa, «Giro della pattuglia», al centro del quadretto in cui ci si nasconde: N1 1,1 m, N2 1,4, N3 0,9, N4 1,3; ultimo quadretto di S1 6,6 m, S2 5,3, S3 6,9, S4 7,9; ultimo quadretto di F1 4,2 m, F2 4,2, F3 5,3, F4 4,1, e il primo, accanto alla cengia, 1,0-1,2 m, il secondo da 1,7 m in su; il ciglio sopra gli A a 1,5 m. Il −1 ogni 3 m è l'SRD (*Spot*, *Listen*), contato sui 3 m interi; il +5 del fiuto è una scelta del modulo.
 <!-- /apparato -->
 <!-- apparato -->
-`[INFERRED — Nicchia, fenditura e appiglio nascondono dal fiuto anche entro 1,5 m, con +10 nella nicchia, il d6 da 1 a 4 nella fenditura, e l'appiglio solo se i worg arrivano dall'alto, anche dopo che sono passati?; base: ⚠️ scelta di questo thread su richiesta del coordinatore, da confermare a Jfs; regola di casa, l'SRD (Scent) entro 1,5 m dà la posizione esatta; il DM ha chiesto un sentiero dove ci si nasconde e ha approvato la legenda dei fogli, «nicchia: ci si nasconde»; il +5 del fiuto non si somma contro la nicchia, che il fiuto non sente]`
-`[INFERRED — Il goblin che viene a guardare agisce dal round dopo il suo arrivo?; base: scelta del coordinatore, da confermare a Jfs]`
+`[INFERRED — Nicchia, fenditura e appiglio nascondono dal fiuto anche entro 1,5 m, con +10 nella nicchia, nessun tiro nella fenditura, e l'appiglio solo se i worg arrivano dall'alto, anche dopo che sono passati?; base: ⚠️ scelta di questo thread su richiesta del coordinatore, da confermare a Jfs; regola di casa, l'SRD (Scent) entro 1,5 m dà la posizione esatta; il DM ha chiesto un sentiero dove ci si nasconde e ha approvato la legenda dei fogli, «nicchia: ci si nasconde»; il +5 del fiuto non si somma contro la nicchia, che il fiuto non sente]`
 <!-- /apparato -->
 
-<!-- storico -->Fino al 2026-12-25 valeva l'SRD (Scent) anche nei ripari: in N, nicchia, in A, appiglio, e nel primo quadretto di F, fenditura, il worg trovava chi c'era, e nella fenditura il goblin veniva a guardare con 4-6. In volo sotto il ciglio si tirava il d6.<!-- /storico -->
+<!-- storico -->Fino al 2026-12-25 valeva l'SRD (Scent) anche nei ripari: in N, nicchia, in A, appiglio, e nel primo quadretto di F, fenditura, il worg trovava chi c'era, e nella fenditura il goblin veniva a guardare con 4-6. In volo sotto il ciglio si tirava il d6. Fino al 2026-12-30 nella fenditura, quando il fiuto scattava, si tirava 1d6: con 5-6 un goblin smontava e li trovava.<!-- /storico -->
 
 Le caselle sono quelle dei fogli coi tornanti `[CANONE — DM 2026-12-26, i tornanti dei quattro fogli]`.
 
@@ -864,22 +862,13 @@ più**, o con **9 o più** se i giri sono stati contati.
 A e B finiscono alla parete ovest, dove si sale; C alla breccia di nord-est, e di lì si gira dietro la
 torre. Mandare avanti i due leggeri è la strada sicura, muoversi tutti insieme è un azzardo.
 
-##### I richiami
+##### Se le guardie sentono
 
-È il solo conto della Fase 2 (⚠️). Il DM ne segna uno:
+- **I richiami** (⚠️): una prova fallita su A o C, le guardie che si accorgono di qualcosa, il sasso di B, Scalare o Equilibrio falliti di 5 o più, il ragno vivo dopo il primo round; ogni volta una guardia viene a guardare («La guardia che viene», in «Se succede»); se non trova nessuno se ne va, se trova qualcuno grida, e gli scout attaccano col sergente.
+- **Il crollo** (⚠️): se sul piano rotto salgono in più di due, o in più di uno in armatura pesante, i topi scappano giù per il muro e alla fine del round il piano cede: chi riesce in Riflessi **CD 15** resta aggrappato, gli altri cadono sul moncone a +6 (2d6), il fracasso è un richiamo, e chi è in cima scende solo con la corda.
 
-- se fallisce una prova su A o C, o le guardie si accorgono di qualcosa; il sasso di B;
-- se sulla torre una prova di Scalare o di Equilibrio fallisce di 5 o più;
-- se il piano rotto porta più di due eroi, o più di un'armatura pesante;
-- se il ragno è ancora vivo dopo il primo round.
-
-Uno scontro sulla torre porta subito a due. L'avvicinamento e la salita si sommano.
-
-| Richiami | Che cosa succede | Quante prove ha Dara in cima |
-|---|---|---|
-| **uno** | una guardia viene al piede della torre, guarda in su e se ne va | **cinque** |
-| **due** | i topi scappano giù per il muro: la torre sta cedendo. Gli scout si svegliano e attaccano col sergente («Gli scout sotto il torrione») | **una** |
-| **tre** | il piano rotto crolla. Riflessi **CD 15**: chi riesce resta aggrappato, gli altri cadono sul moncone a +6 (2d6). Da dentro non si sale più, e chi è in cima scende solo con la corda | **una** |
+L'attacco degli scout («Gli scout sotto il torrione») è uno **scontro aperto**. In cima Dara ha **cinque
+prove**, **una sola** se ce n'è stato uno.
 
 ##### La salita (15-20 minuti)
 
@@ -904,7 +893,7 @@ DM dice anche questo:
 1. **Fuori, fino a +12**, sulla parete ovest, che dalle tende non si vede: Scalare **CD 12**, quattro
    round. Il primo cala una delle due corde avute al Cancello: per gli altri **CD 5**.
 2. **Sul piano rotto**, a +12: **un ragno** (CA 14, 4 pf; morso +4, 1d4−2 e veleno, Tempra CD 10, 1d3 For).
-   Regge due eroi, uno solo in armatura pesante: se sono di più si sale a coppie.
+   Regge due eroi, uno solo in armatura pesante: se sono di più si sale a coppie, o c'è il crollo.
 3. **Dentro, fino a +18:** Equilibrio **CD 10** a testa, un round. In cima c'è posto per due.
 
 Se una prova fallisce di meno di 5 si resta lì e si riprova; di 5 o più si cade, fuori 1d6 ogni 3 m, dentro
@@ -919,11 +908,11 @@ sul piano a +12 (2d6), se non si è legati. La penalità d'armatura è già nei 
 > arriva.*
 
 **La guardia che passa** (⚠️). Se sale un'armatura pesante, comunque salga, il DM tira un d20: con **9 o
-più** la guardia di ronda sente, ed è un richiamo. Non tira se qualcuno ha contato i giri (Osservare
+più** la guardia di ronda sente, e viene a guardare. Non tira se qualcuno ha contato i giri (Osservare
 **CD 12**), se è nel *silenzio*, o se chi resta giù la distrae: Raggirare contro Percepire Intenzioni, −1.
 
 **Dara e Nala, per esempio.** Dara sale e cala la corda a Nala. Il ragno esce dalla tela, e Dara lo uccide
-al primo colpo: nessun richiamo. Sono leggere, e per la guardia non si tira. Dara è in cima, e ha cinque
+al primo colpo. Sono leggere, e per la guardia non si tira. Dara è in cima, e ha cinque
 prove.
 
 <!-- apparato -->
@@ -934,12 +923,13 @@ Base dei numeri: SRD 3.5, riletto il 2026-12-26: *Climb*, *Balance*, *Listen* (+
 `[INFERRED — Conoscenze (storia) o Sapere bardico a CD 20 per sapere a che cosa serviva la torre?; base: SRD, Knowledge, 20-30 per le domande difficili; Ragnhild ha +23 e riesce sempre, Nala ha +10]`
 `[INFERRED — Un tiro solo per squadra, CD 21 e 18 (d20 5+ e 9+ con un'armatura pesante), niente «prendere 10», e la sporgenza sotto la cengia?; base: scelte del coordinatore per la richiesta del DM di un avvicinamento non facile, con più vie; SRD, prendere 10: non si può se minacciati o distratti; la sporgenza non è disegnata]`
 `[INFERRED — La guardia di ronda sente chi è in armatura pesante a CD 12, con un d20 solo?; base: SRD, Listen: 5, uno in armatura media che cammina piano, più la distanza e l'altezza; sta entro 7,5 m da M12 (MAPPA 1A-2); scelta del coordinatore]`
-`[INFERRED — Tacche e richiami diventano un conto solo, da 0 a 3, e al terzo crolla il piano rotto?; base: scelta del coordinatore del 2026-12-30, da confermare a Jfs; prima ogni tacca era già un richiamo, e la torre cedeva alla terza tacca]`
+`[INFERRED — Nessun conto dei richiami: a ogni errore una guardia viene a guardare, e se trova qualcuno è scontro aperto?; base: taglio chiesto dal coordinatore il 2026-12-30, da approvare dal DM; la prova della guardia c'era già in «Se succede»; una prova sola dopo lo scontro aperto è del DM, P16]`
+`[INFERRED — Il piano rotto crolla alla fine del round in cui porta più di due eroi, o più di un'armatura pesante?; base: variante chiesta dal coordinatore il 2026-12-30, da approvare dal DM; la soglia, Riflessi CD 15, il moncone a +6 e la corda sono della versione coi richiami da 0 a 3, dove il troppo peso era un richiamo e il crollo il terzo; che cada subito viene da «Gli orchi sulla torre»]`
 `[INFERRED — In armatura pesante si sale solo con corda, armatura tolta o issati, e issare non chiede una prova né tempo in più?; base: scelta del coordinatore del 2026-12-30; SRD, Climb: con la corda si issa fino al doppio del carico massimo; For 14 di Nala 158 kg, For 16 di Dara 208, un nano armato 120-140 kg; il tempo l'SRD non lo dà]`
 Conto dell'armatura pesante: per prova, riesce o cade (fallisce di 5): fuori Borin 40 e 40 su cento, Harbek 30 e 50, Yrsa 50 e 30; dentro 30 e 50 per tutti. Quattro prove fuori (tre Yrsa, velocità 9 m) e una dentro: 2,3, 0,7 e 9,2 su cento. Penalità 6 fra armatura e scudo: Scalare senza, Borin −1 +6, Harbek −3 +6, Yrsa +1 +6; Equilibrio −5 +6.
 <!-- /apparato -->
 <!-- storico -->Fino al 2026-12-26 la salita era una prova sola: Scalare CD 12, sei round, fino in cima. Chi portava l'armatura pesante tirava anche Muoversi Silenziosamente (−5) contro l'Ascoltare di guardie e sergente, a 21 m, e se uno sentiva il campo si svegliava. Per arrivare alla torre non c'erano regole.<!-- /storico -->
-<!-- storico -->Fino al 2026-12-30 c'erano due conti, le tacche della torre e i richiami delle guardie, più i giri di 20 round della guardia viola con una tabella dei momenti buoni casella per casella.<!-- /storico -->
+<!-- storico -->Fino al 2026-12-30 c'erano due conti, le tacche della torre e i richiami delle guardie, più i giri di 20 round della guardia viola con una tabella dei momenti buoni casella per casella. Poi, per poco, un conto solo da 0 a 3: al secondo richiamo gli scout attaccavano e a Dara restava una prova, al terzo crollava il piano rotto.<!-- /storico -->
 
 ##### Gli scout sotto il torrione
 
@@ -1043,8 +1033,8 @@ dorme mai». È la leva contro Gorthak (§7).
 > strategica a 3 m per quadretto, con la tabella delle forze. È una mappa da
 > guardare, non da giocare.
 
-**Il tempo.** Dalla cima Dara tira Osservare **cinque volte**, una a round, e vale la migliore; con due
-richiami o uno scontro aperto **una volta sola** `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
+**Il tempo.** Dalla cima Dara tira Osservare **cinque volte**, una a round, e vale la migliore; dopo
+uno scontro aperto **una volta sola** `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
 Se intanto suona il corno conta solo il d10: il DM dice l'ultimo round buono per partire, e il giocatore
 sceglie, contare ancora o scendere.
 
@@ -1250,8 +1240,10 @@ tabella dice l'**ultimo round** in cui si può partire, di corsa.
 
 | La pattuglia | Dal fuoco degli scout | Dal piede del torrione | Dalla cima |
 |---|---|---|---|
-| **morta**, o corno in Fase 1 | **10** | **9**; **8** Borin e Harbek | **6** |
-| **viva** | **6** | **5**; **4** Borin e Harbek | **2** |
+| **morta**, o corno in Fase 1 | **10** | **9** | **6** |
+| **viva** | **6** | **5** | **2** |
+
+**−1 per Borin e Harbek**, tranne dal fuoco.
 
 Dalla cima sono cinque round: uno dentro, senza ritirare Equilibrio, due fuori (Scalare CD 12 con −5, o CD
 5 con la corda) e due fino all'imbocco. Chi è sulla cengia alla fine del round 10 è salvo dagli orchi
@@ -1297,7 +1289,7 @@ aver contato, il numero si perde con lui, e la ricognizione è «allarme, e nien
 <!-- apparato -->
 `[INFERRED — Scendendo di fretta dal torrione l'Equilibrio non si ritira?; base: con −5 per la fretta Dara avrebbe −1 contro CD 10, e la tabella «Quando si parte» dà la sua discesa per sicura]`
 `[INFERRED — In fuga dal torrione la raffica del foglio 4 non si tira?; base: la prova di discesa è una sola (qui sotto), e in 12 m a round il foglio 4 si passa in quattro round, una o due raffiche; scelta del coordinatore, da confermare a Jfs]`
-Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round sui 12 m di parete, più un round dentro; sulla parete Dara a +13 non può fallire. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
+Base dei numeri: MAPPA 1A-2 (arrivo dei pregen alla riga 37; dal fuoco 16,5 m, dal piede del torrione 39 m); velocità dei pregen 6 m, Yrsa 9 m (`ARC08-01`); corsa ×4, ×3 in armatura pesante (Borin, Harbek, Yrsa); SRD, *Climb*, «Accelerated Climbing»: metà velocità con −5, 6 m a round sui 12 m di parete, più un round dentro; sulla parete Dara a +13 non può fallire. Borin e Harbek in armatura corrono a 18 m: dal fuoco (16,5) un round come gli altri, dal piede (39) tre invece di due, e tre anche alla fine della discesa dalla cima. In discesa la pendenza non toglie velocità (SRD, *Steep Slope*), quindi l'Andatura Montana di Dara qui non conta; Yrsa ha gli stivali. *Velocità*: +9 m fino al doppio della velocità normale (SRD, *Haste*), quindi 12 m per chi ne ha 6, 24 col doppio movimento. Uno scout a piedi: 400 m a 24. Danni attesi: falchion +9, 2d4+6, critico 18-20 (Bestiario, orco regular).
 Equilibrio: nessun grado su nessuna scheda. Des e penalità d'armatura dal conto di `ABILITA-PREGEN.md` (−5 Borin, Harbek e Yrsa, Scena 4 Fase 1); Nala +4 dalla sua scheda (`ARC08-02`); Dara Des +4, penalità 0; orco Des +1, cotta di maglia −5.
 Terreno e presa: regole dei quattro fogli, approvate dal DM il 25/12, coi tornanti del 26/12 (sentiero 52,5 + 49,5 + 42 + 43,5 m sulla griglia, circa 190; 15 m di salita a foglio). Riflessi dalle schede di `ARC08-01`. Scalare: Borin e Dara da A.6; gli altri For meno la penalità d'armatura (Harbek +3 −6, Yrsa +7 −6, Nala +2, Ragnhild −1). La presa al bordo è una regola di casa, ⚠️ non SRD: per l'SRD (*Climb*) riafferrarsi cadendo è CD della parete +20.
 Danno massiccio (SRD: un singolo **attacco** da 50 o più, Tempra CD 15; attivo nelle regole della casa): una caduta non è un attacco, e qui non si applica. Se il DM la estende alle cadute: con 20d6 i 50 danni si superano quasi sempre (99,6 su cento) e si muore nel 5% delle cadute per Borin, Dara, Harbek e Yrsa, nel 35% per Nala; con 15d6 nel 3% e nel 23%.
@@ -1369,7 +1361,7 @@ sente: se la pattuglia è viva tira **Ascoltare CD 10** (il worg, +7)
   `[INFERRED — L'invisibile che si muove a meno di 18 m, se è sentito due volte, fa suonare il corno?; base: SRD, Invisibility: l'invisibile si sente ancora, e non si attraversa il quadretto di un nemico; il round di ricerca è quello del fiuto, ⚠️]`<!-- /apparato -->
 - **In volo sotto il ciglio** (*volare* di Ragnhild, su di sé o su Yrsa), ferme in aria, vale la regola
   dell'appiglio: non trovate se i worg arrivano dall'alto, trovate se arrivano da sotto (⚠️).<!-- apparato -->
-`[INFERRED — Ragnhild e Yrsa passano la pattuglia dalla fenditura, col d6 del fiuto come solo prezzo, o invisibili per mano di Nala?; base: Nascondersi +2 e −5; nella nicchia, col +10, 74 e 38 su cento; nella fenditura la copertura è totale (SRD, Cover) e il fiuto, da più di 1,5 m, dà presenza e direzione (SRD, Scent), e più vicino vale la regola dei ripari; il d6 viene dai quattro fogli, ⚠️ non SRD, e la soglia 1-4 / 5-6 è scelta di questo thread]`
+`[INFERRED — Ragnhild e Yrsa passano la pattuglia dalla fenditura, senza tirare, o invisibili per mano di Nala?; base: Nascondersi +2 e −5; nella nicchia, col +10, 74 e 38 su cento; nella fenditura la copertura è totale (SRD, Cover) e il fiuto, da più di 1,5 m, dà presenza e direzione (SRD, Scent), e più vicino vale la regola dei ripari]`
 `[INFERRED — Ferme in volo sotto il ciglio, Ragnhild e Yrsa valgono come nell'appiglio?; base: ⚠️ scelta di questo thread su richiesta del coordinatore, da confermare a Jfs; volare di Ragnhild dura 13 minuti]`<!-- /apparato -->
 
 **Se corrono o fanno rumore**
@@ -1397,8 +1389,6 @@ nessuno. Chi lo ferma prima che sparisca ha fermato l'avviso.<!-- apparato -->
 - **Il worg adiacente spinge** chi è sul **quadretto esterno** (⚠️): Forza contrapposta, worg +3, nani +4
   per la stabilità `[SRD: Bull Rush]`; ci si afferra con CD 20. Vale anche contro di loro: il worg resiste
   con +7, perché ha quattro zampe, e al bordo tira Riflessi +7.
-- **Se viene un goblin a guardare nella fenditura**, quando arriva tira l'iniziativa e agisce dal round
-  dopo (⚠️).
 - **Se la attaccano loro**: è **EL 9**, uno scontro di tre round. Non si alza: serve all'allarme, e può
 morire in un round (§0-bis). I due worg davanti si affiancano, spingono chi è sul quadretto esterno, e i
 goblin tirano dalla sella; contro Yrsa girano largo. Gli scout sentono con **17 o più** su un d20 solo
@@ -1427,9 +1417,9 @@ Senza lo sperone il capo, 18 m più avanti, vede il gruppo da metà dei punti de
 
 **Al torrione**
 
-- **La guardia che viene** guarda in su per un round. Chi è sulla parete tira Nascondersi contro Osservare
-  +2, −1 ogni 3 m; chi è dentro non si vede. Se lo trova grida, ed è il secondo richiamo, a meno che non la
-  si abbatta prima (CA 19, 23 pf).
+- **La guardia che viene** guarda in giro per un round. Chi è fuori tira Nascondersi contro Osservare +2, −1
+  ogni 3 m; chi è dentro la torre non si vede. Se trova qualcuno grida, a meno che non la si abbatta prima
+  (CA 19, 23 pf).
 - **Il *silenzio* sul sergente.** Su un punto vicino al fuoco non c'è TS, ma lui esce dal raggio di 6 m e
   suona nello stesso turno, se nessuno gli sbarra la strada. Addosso a lui lo segue: Volontà +6 (+8) contro
   CD 16 se lo lancia Nala, 18 se lo lancia Harbek.
