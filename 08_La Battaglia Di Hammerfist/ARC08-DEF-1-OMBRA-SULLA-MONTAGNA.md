@@ -810,6 +810,11 @@ Cinquanta orchi seduti sul ripiano, a circa 240 m, controllano che nessuno lo us
 la pattuglia dei worg e con la squadra del sergente, alla base. Restano lì anche quando la colonna è
 passata, finché non si è accampata; la notte dopo sono ancora sul ripiano, e la mattina la raggiungono.<!-- apparato -->
 `[CANONE — DM 2026-12-30, gli orchi di guardia al torrione: controllano che non sia usato, in contatto con la pattuglia dei worg e con la squadra alla base]`<!-- /apparato -->
+
+Ci salgono a piedi dal versante est, per un sentiero solo che parte dalla strada, di fronte al torrione, e
+lo tengono loro.<!-- apparato -->
+`[INFERRED — Gli orchi arrivano da un sentiero sul versante est, diverso dalla cengia dei pregen?; base: proposta del foglio del sabotaggio; la strada passa a circa 35 m dal ripiano]`<!-- /apparato -->
+
 A ogni giro un goblin della pattuglia passa dal fuoco. Ogni mezz'ora uno scout sposta uno **straccio
 rosso** accanto al fuoco, e gli orchi guardano quello; di notte sono due colpi di lanterna. L'allarme è il
 **corno**, e lo sentono tutti.
