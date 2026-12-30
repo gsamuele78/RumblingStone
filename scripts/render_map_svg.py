@@ -2135,6 +2135,20 @@ def _bersagli(rows: dict, row_nums: list, ann: dict) -> dict:
     return esito
 
 
+def _macchine_grandi(rows: dict, row_nums: list, ann: dict) -> dict:
+    """{casella: nome} delle macchine disegnate su quattro caselle, dall'angolo in alto a
+    sinistra: una catapulta o un ariete che il master segna su un quadrato 2×2 è uno solo."""
+    bersagli = _bersagli(rows, row_nums, ann)
+    grandi, prese = {}, set()
+    for c, r in sorted(bersagli, key=lambda p: (p[1], p[0])):
+        nome = bersagli[(c, r)]
+        quadro = {(c, r), (c + 1, r), (c, r + 1), (c + 1, r + 1)}
+        if nome in ("catapulta", "ariete") and not quadro & prese and all(bersagli.get(p) == nome for p in quadro):
+            grandi[(c, r)] = nome
+            prese |= quadro
+    return grandi
+
+
 def _baliste(rows: dict, row_nums: list, ann: dict) -> set:
     return {p for p, nome in _bersagli(rows, row_nums, ann).items() if nome == "balista"}
 
@@ -2306,13 +2320,17 @@ _DISEGNI_BERSAGLIO = {"catapulta": _disegno_catapulta, "curva": _disegno_curva, 
 # lato in metri (testo di regole SRD: balista 5 ft, catapulta leggera 10 ft, pesante 15 ft) e
 # larghezza del disegno in px; ARC-08 non dice se le catapulte sono leggere o pesanti
 _INGOMBRO_MACCHINA = {"balista": (1.5, 42), "catapulta": (3.0, 40)}
+_INGOMBRO_QUADRO = {"catapulta": 40, "ariete": 30}     # larghezza del disegno che riempie il quadrato
 
 
 def _disegno_bersaglio(nome: str, rows: dict, row_nums: list, cella_: tuple, cx: float, cy: float,
-                       scala=None) -> str:
-    if nome not in _INGOMBRO_MACCHINA:
+                       scala=None, lato: int = 1) -> str:
+    if lato > 1:                     # la macchina sta su un quadrato di caselle
+        metri, largo = lato * (scala or 1.5), _INGOMBRO_QUADRO[nome]
+    elif nome not in _INGOMBRO_MACCHINA:
         return _DISEGNI_BERSAGLIO[nome](cx, cy)
-    metri, largo = _INGOMBRO_MACCHINA[nome]
+    else:
+        metri, largo = _INGOMBRO_MACCHINA[nome]
     px = metri / (scala or 1.5) * CELL
     x, y = cx - CELL / 2, cy - CELL / 2            # l'ingombro parte dall'angolo della casella
     mx, my = x + px / 2, y + px / 2
@@ -6905,6 +6923,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         nominate = {(c, rn - row_nums[0]) for c, rn in sigle}
         nominate |= {q for coord, lato in capi.items() for q in _ingombro((coord[0], coord[1] - row_nums[0]), lato)}
         out.extend(_schiere_svg(rows, ann, ox, oy, nominate))
+        macchine_grandi = _macchine_grandi(rows, row_nums, ann)
+        coperte_macchine = {(c + i, r + j) for c, r in macchine_grandi for i, j in ((1, 0), (0, 1), (1, 1))}
         celle_torretta = set().union(set(), *(_area_zona(z, row_nums[0]) for z in ann["torrette"]))
         in_torretta: list = []
         for r, rn in enumerate(row_nums):
@@ -6916,6 +6936,12 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 spec = SYMBOLS.get(emoji)
                 x, y = ox + c * CELL, oy + r * CELL
                 cx, cy = x + CELL / 2, y + CELL / 2
+                if (c, r) in coperte_macchine:
+                    continue
+                if (c, r) in macchine_grandi:
+                    out.append(_disegno_bersaglio(macchine_grandi[(c, r)], rows, row_nums, (c, r), cx, cy,
+                                                  ann.get("scala"), 2))
+                    continue
                 if emoji in _CON_SEGNO:
                     dx, dy = _rientro(c, r, torri)
                     x, y, cx, cy = x + dx, y + dy, cx + dx, cy + dy

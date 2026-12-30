@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperte le scelte su orchi, drago e tempo di marcia |
+| 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
 | 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
