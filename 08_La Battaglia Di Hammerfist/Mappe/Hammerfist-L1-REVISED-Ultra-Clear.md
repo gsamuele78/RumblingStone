@@ -520,7 +520,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 18 ; AE87 ; Pattuglia di fianco, 5 worg
 @mark 19 ; BK95 ; Pattuglia di fianco, 5 worg
 @mark 20 ; AM45 ; Fauci di Palude col cavaliere, in volo
-@zone A51-B62 ; Di qui, fuori mappa, guarda il Torrione: circa 400 m a ovest, 60 m più in alto
+@zone A51-B62 ; Torrione 400 m
 ```
 
 ### 📍 LA COLONNA, DALLA TESTA ALLA CODA (900 creature, circa 550 m)
@@ -771,7 +771,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 18 ; AE87 ; Pattuglia di fianco, 5 worg
 @mark 19 ; BK95 ; Pattuglia di fianco, 5 worg
 @mark 20 ; I35 ; Fauci di Palude e il cavaliere, a terra in disparte
-@zone A51-B62 ; Di qui, fuori mappa, guarda il Torrione: circa 400 m a ovest, 60 m più in alto
+@zone A51-B62 ; Torrione 400 m
 ```
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE
