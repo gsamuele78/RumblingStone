@@ -2992,7 +2992,7 @@ stessa del campo). Se non li sente e non si fanno vedere, la scena la aprono lor
 ferma fra due tende, si guarda alle spalle e stringe un fagotto. L'Anello di
 Artemis diventa gelido lo stesso. Se lo lasciano passare, vale la riga «Lo
 ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende c'è un
-uomo»* e Vatore dice la sua frase dopo averli visti.
+uomo»* e Vatore dice la sua frase dopo averli visti. L'eco su Sal è quella di «Le risposte del party».
 
 #### Se lo divinano: Vatore, il Sigillo, Zeth
 
