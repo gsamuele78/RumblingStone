@@ -1154,7 +1154,7 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
 - **Signal Charge:** Thorik Aegis-Fang raise high → Blaze divine light
 
 **Vantaggio Carica Downhill:**
-- **Velocità:** 45 m a round in sella, 27 m a piedi; urto al round 6 in sella, all'8 a piedi (guida § Incontro 4C, «Scheda del fronte»)
+- **Velocità:** fino a 45 m a round in sella (di corsa), 27 m a piedi; urto al round 6 in sella, all'8 a piedi (guida § Incontro 4C, «Scheda del fronte»)
 - **Impact:** carica +2 al tiro per colpire e nessun bonus ai danni (SRD), altura +1
 - **Morale:** nessun bonus in più per la discesa; i bonus morali non si sommano, vale il più alto (SRD)
 - **Enemy Penalty:** -2 AC caught off-guard (Retreat mentality)

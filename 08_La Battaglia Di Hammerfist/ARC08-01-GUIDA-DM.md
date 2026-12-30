@@ -2148,11 +2148,11 @@ RESA DEI CONTI FINALE (Round 12-15)
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
 > - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 60 m in linea retta contro 140 m di strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8; ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
 > - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
 > - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
-> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[INFERRED — A piedi Thorik ingaggia Gorthak ai round 8-12, e la convergenza finisce al 12?; base: scelta del coordinatore del 2026-12-30: prima del round 8 Thorik non è sulla linea, e lo scontro tiene i suoi cinque round]` `[INFERRED — A piedi, anche lo strafing si sposta con l'urto?; base: oggi è scritto dal round 6, quando a piedi non c'è ancora contatto; finché il DM non decide, resta lì]`
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[INFERRED — A piedi Thorik ingaggia Gorthak ai round 8-12, e la convergenza finisce al 12?; base: scelta del coordinatore del 2026-12-30: prima del round 8 Thorik non è sulla linea, e lo scontro tiene i suoi cinque round]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
 > - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
 
 <!-- storico -->
@@ -2411,7 +2411,7 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 **FORMAZIONE "TEMPESTA DI PIUME":**
 - **4 Gufi:** Attacchi in picchiata sui giganti (priorità alta)
 - **4 Gufi:** Strafing run sulle formazioni hobgoblin
-- **3 Gufi:** Supporto aereo per l'assalto nanico
+- **3 Gufi:** Supporto aereo per l'assalto nanico (round 6-8; a piedi, round 8-10)
 
 **CAPITANO LUNAPIENA (Leader dei Ranger):**
 - **Corno del Valhalla:** Evoca 2d4 barbari di 4° livello per 1 ora
@@ -2539,12 +2539,14 @@ CARICA NANICA DEVASTANTE (Round 4-10, a piedi 4-12)
 
 *Per il DM. Vale fra l'urto e il round 17, col regolamento di massa di `ARC08-02` §4.*
 
-Si gioca in sella; la colonna «Senza arieti» serve se il DM li ha tolti di mezzo `[INFERRED — La versione a piedi si usa solo se il DM ha tolto gli arieti?; base: la card «arieti» del 2026-12-30 mette il cuneo in sella]`. L'ariete: `Bestiario/png/cavalcatura-ariete-moradin-cr5.md`.
+Si gioca in sella; la colonna «Senza arieti» serve se il DM li ha tolti di mezzo `[INFERRED — La versione a piedi si usa solo se il DM ha tolto gli arieti?; base: la card «arieti» del 2026-12-30 mette il cuneo in sella]`. Gli arieti sono venti, dieci per reparto.
+
+**L'ariete da guerra** è il rinoceronte dell'SRD rifatto: velocità 9 m, carica 18 m, di corsa 45 m col talento Correre. Per urtare al round 6 vanno al passo o di corsa corta ai round 4 e 5, e caricano al 6: chi corre non carica nello stesso round (SRD), e di corsa piena arriverebbero un round prima. `[INFERRED — Va bene questo ariete, con Correre al posto di Allerta?; base: lettura nostra, dalla bozza della variante montata; non è l'ariete di Rurik del Bestiario]`
 
 | | In sella | Senza arieti |
 |---|---|---|
 | **Chi urta per primo** | 2 reparti di nani d'élite sugli arieti | gli stessi 2 reparti, a piedi |
-| **Discesa** | 45 m a round, dritti sul prato | 27 m a round, sulla strada larga 6 m |
+| **Discesa** | dritti sul prato: passo o corsa corta ai round 4 e 5, carica (18 m) al 6 | 27 m a round, sulla strada larga 6 m |
 | **Le ali** (veterani) partono | round 1 | round 2 |
 | **Urto del cuneo** | **round 6** | **round 8** (9 se perde il passo ai gomiti) |
 | **Arrivo delle ali** | **round 7** | **round 10** (11) |
