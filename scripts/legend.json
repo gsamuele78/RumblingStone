@@ -45,7 +45,8 @@
         "pat": "t_grass",
         "fill": "#b3c489",
         "altezza_m": 0.0,
-        "texture": "erba"
+        "texture": "erba",
+        "cartellino": true
       },
       "function": {
         "blocks_movement": false,
@@ -157,7 +158,8 @@
       "render": {
         "mode": "fill",
         "pat": "t_void",
-        "fill": "#c9d2ce"
+        "fill": "#c9d2ce",
+        "cartellino": true
       },
       "function": {
         "blocks_movement": false,
@@ -218,7 +220,8 @@
         "pat": "t_floor",
         "fill": "#d8cdb4",
         "altezza_m": 0.0,
-        "texture": "pavimento"
+        "texture": "pavimento",
+        "cartellino": true
       },
       "function": {
         "blocks_movement": false,
@@ -273,7 +276,8 @@
         "fill": "#8d8271",
         "heavy": true,
         "altezza_m": 7.5,
-        "texture": "roccia"
+        "texture": "roccia",
+        "cartellino": true
       },
       "function": {
         "blocks_movement": true,

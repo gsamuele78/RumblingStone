@@ -3833,7 +3833,7 @@ def _livello(quota: str, cx: float, cy: float) -> str:
             f'{_targa_quota(quota, tx + largo / 2, cy, largo, 18, 13.0, 1.2)}</g>')
 
 
-_SUOLO_LIBERO = ("🟩", "⬜")     # dove un cartellino di quota può stare: prato nudo
+_SUOLO_LIBERO = legenda.cartellini()   # dove un cartellino di quota può stare (legend.yaml)
 
 
 def _punti_curva(curva: dict, ox: float, oy: float, riga0: int) -> list:

@@ -2686,6 +2686,7 @@ LEGENDA · 🟦 la sponda del fossato, largo 6 m, Nuotare CD 15: la cinta è sul
 @luogo Hammerfist, pendio sotto le mura
 @quota 595 m ; s.l.m., la sponda esterna del fossato
 @dislivello +75 m ; sulla piana, che comincia 300 m più a sud
+@curva +75 m ; B3
 ```
 <!-- /apparato -->
 

@@ -76,6 +76,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Torrione di vedetta di Hammerfist
 @quota 580 m ; s.l.m.
 @dislivello +60 m ; sulla piana a ovest
+@curva +60 m ; V2
 @nome 🏰 ; muro in piedi, cinta, torre tonda di 6 m
 @nome 🧱 ; muro alto 1,5 m
 @nome ⛰ ; massi, rocce, rialzo (coprono)
@@ -780,6 +781,7 @@ LEGENDA · 🟦 la sponda del fossato, largo 6 m, Nuotare CD 15: la cinta è sul
 @luogo Hammerfist, pendio sotto le mura
 @quota 595 m ; s.l.m., la sponda esterna del fossato
 @dislivello +75 m ; sulla piana, che comincia 300 m più a sud
+@curva +75 m ; B3
 ```
 
 ## MAPPA 1A-3 REVISED B: LA COLONNA FERMA PER LA NOTTE

@@ -102,7 +102,7 @@ symbols:
       nameable: false
   "🟩":
     label: "Pianura / area aperta"
-    render: {mode: fill, pat: t_grass, fill: "#b3c489", altezza_m: 0.0, texture: erba}
+    render: {cartellino: true, mode: fill, pat: t_grass, fill: "#b3c489", altezza_m: 0.0, texture: erba}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -172,7 +172,7 @@ symbols:
   # (ADR-0042).
   "🌫":
     label: "Vuoto / aria (niente pavimento, gravita' alterata: vale la nota della mappa)"
-    render: {mode: fill, pat: t_void, fill: "#c9d2ce"}
+    render: {cartellino: true, mode: fill, pat: t_void, fill: "#c9d2ce"}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -220,7 +220,7 @@ symbols:
     render: {mode: fill, pat: t_dais, fill: "#b9a884"}
   "⬜":
     label: "Pavimento lavorato"
-    render: {mode: fill, pat: t_floor, fill: "#d8cdb4", altezza_m: 0.0, texture: pavimento}
+    render: {cartellino: true, mode: fill, pat: t_floor, fill: "#d8cdb4", altezza_m: 0.0, texture: pavimento}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -254,7 +254,7 @@ symbols:
   # di terreno per il passo, non ⛰.
   "⛰":
     label: "Montagne / creste rocciose"
-    render: {mode: fill, pat: t_mountain, fill: "#8d8271", heavy: true, altezza_m: 7.5, texture: roccia}
+    render: {cartellino: true, mode: fill, pat: t_mountain, fill: "#8d8271", heavy: true, altezza_m: 7.5, texture: roccia}
     function:
       blocks_movement: true
       blocks_sight: true

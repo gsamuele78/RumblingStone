@@ -41,6 +41,7 @@
 </g>
 <path d="M74 80v336M102 80v336M130 80v336M158 80v336M214 80v336M242 80v336M270 80v336M298 80v336M354 80v336M382 80v336M46 108h336M46 136h336M46 164h336M46 192h336M46 248h336M46 276h336M46 304h336M46 332h336M46 388h336M46 416h336" stroke="#2e2313" stroke-width="0.6" opacity="0.3" fill="none"/>
 <path d="M46 80v336M186 80v336M326 80v336M46 80h336M46 220h336M46 360h336" stroke="#2e2313" stroke-width="1.4" opacity="0.48" fill="none"/>
+
 <ellipse cx="145.0" cy="153.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_debris" x="130" y="136" width="28" height="28"/>
 <ellipse cx="173.0" cy="153.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
@@ -264,4 +265,5 @@
 <use href="#pr_rocks" x="46" y="1001" width="18" height="18"/>
 <text x="73" y="1014" font-size="11" fill="#3b2e1e">🪨 — Rocce/macerie (copertura +4 CA, terreno difficile)</text>
 <!-- fonte: Hammerfist-L1-REVISED-Ultra-Clear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartellino-quota" data-quota="+75 m"><rect x="386" y="139" width="54.38" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="413.19" y="155" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+75 m</text></g>
 </svg>
