@@ -1626,7 +1626,7 @@ corrono all'imbocco dei tornanti. Non si combattono: si scende.
 **Quando si parte.** Per scappare bisogna passare l'imbocco, cioè la cima del foglio 4,
 prima che qualcuno lo tappi. Le ultime tre colonne dicono l'ultimo round in cui si può
 partire. I round si contano dall'allarme, compreso quello in cui si parte: Dara, che ci
-mette 5 round, se parte al 6 è all'imbocco alla fine del 10.
+mette 5 round, se parte al 6 è all'imbocco alla fine del 10. Sono tempi di corsa: la prova è «Scendere di corsa», qui sotto.
 
 | Com'è la situazione | Chi tappa l'imbocco, e quando | Dal fuoco degli scout (1 round) | Dal piede del torrione (2 round; 3 Borin e Harbek) | Dalla cima (5 round) |
 |---|---|---|---|---|
