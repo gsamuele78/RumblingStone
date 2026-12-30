@@ -46,7 +46,7 @@ Gli standard di fatto per questo problema sono noti: epic e milestone con defini
 
 Il lotto può anche dichiarare che un nodo **resta aperto**, con la riga `Resta-aperto-lotto: R-nnn` nel corpo. Nel piano cambia solo la riga «Padre:», che riceve `Resta-aperto: `comando` esce N; manca: che cosa` (o `oltre il tempo` al posto di `esce N`): niente `[x]`, niente Visto, nessuna casella. Il comando è uno dei criteri del nodo, la CI lo rilancia e boccia se passa. L'esito scritto non si confronta con quello della CI. Un nodo che resta aperto non è chiuso: `--appesi` e `--rientro` lo mostrano a parte e lo tengono nel totale.
 
-Il controllo del lotto ha un job suo in `piano.yml`, «Lotto di Visti, prove rilanciate», senza `continue-on-error` e senza condizioni su bot, data o `PIANO_OFF`: gira quando il corpo nomina `-lotto:`. **Non blocca il merge da solo**: il ruleset di `main` richiede cinque job di `ci.yml`, e aggiungere questo è un'impostazione del proprietario.
+Il controllo del lotto ha un job suo in `piano.yml`, «Lotto di Visti, prove rilanciate», senza `continue-on-error` e senza condizioni su bot, data o `PIANO_OFF`: gira quando il corpo nomina `-lotto:`. Il ruleset di `main` richiede cinque job di `ci.yml` e non questo: perciò la stessa prova è anche l'ultimo passo del job richiesto «Validate skills & scripts», e una prova rossa ferma il merge.
 
 Senza righe `Visto-lotto:` o `Resta-aperto-lotto:` il cancello è quello di prima.
 

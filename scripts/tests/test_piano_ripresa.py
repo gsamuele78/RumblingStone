@@ -2308,6 +2308,26 @@ class LottoInCI(unittest.TestCase):
             self.assertIn(voluto, job)
 
 
+class LottoNelControlloRichiesto(unittest.TestCase):
+    """R-409: la prova rossa di un lotto deve fermare il merge: gira anche nel job che il ruleset richiede."""
+
+    def passo(self):
+        flusso = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        job = flusso.split("\n  validate:\n", 1)[1].split("\n  python-314:\n", 1)[0]
+        self.assertIn("name: Validate skills & scripts", job)
+        passi = [x for x in re.split(r"^      - ", job, flags=re.M) if "--diff-nodo" in x]
+        self.assertEqual(len(passi), 1, "un passo solo col lotto di Visti nel job richiesto")
+        return "\n".join(r for r in passi[0].splitlines() if not r.strip().startswith("#"))
+
+    def test_lotto_visti_blocca_nel_controllo_richiesto(self):
+        passo = self.passo()
+        self.assertIn("contains(github.event.pull_request.body, '-lotto:')", passo)
+        for vietato in ("continue-on-error", "vars.", "github.actor", "|| true"):
+            self.assertNotIn(vietato, passo)
+        for voluto in ("--corpo", "bats@", "GH_TOKEN"):
+            self.assertIn(voluto, passo)
+
+
 class AppesiSenzaProve(unittest.TestCase):
     """R-410: ciò che si legge senza rilanciare i criteri, più severo del conto con le prove."""
 
