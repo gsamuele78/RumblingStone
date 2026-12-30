@@ -997,6 +997,7 @@ momenti diversi: la salita dal primo eroe che attacca la parete, l'allarme dal p
 | **7** | prima prova di Osservare di Dara, una a round fino all'11 | la pattuglia tappa l'imbocco |
 | **10** | | arrivano gli orchi. Pattuglia morta: ultimo round per essere sulla cengia |
 | **11** | l'ultima delle cinque prove | gli orchi attaccano |
+| **se il corno ha suonato in Fase 1** | può non essere ancora cominciata | il round 1 è quello del corno sul sentiero: la colonna lo sente e risponde subito, e il d10 avanza da lì. Niente ululato e niente round 7: valgono il 10 e l'11 |
 
 | Si conta a parte | Cresce | Scatta |
 |---|---|---|
@@ -1262,8 +1263,7 @@ La soglia viene dalle parole del DM in chat, 25/12: «a metà dei pf e 2 guardie
 | **due scout**, le guardie di ronda se sono in piedi, se no due di quelli che dormivano, appena svegli | corrono ai tornanti, a chiamare la pattuglia: al 1° round sono all'imbocco, in cima al foglio 4, e poi scendono di 12 m per round. Al **2° round** gridano, la pattuglia li sente e il capo con la piuma suona il suo corno. Se la pattuglia è già in cima, basta il 1° round (qui sotto) | ucciderli (CA 19, 23 pf) o bloccare l'imbocco: ci sono due round, uno solo se la pattuglia è in cima |
 
 - **Se le guardie sono a terra**, chi non si è ancora alzato spende un turno per farlo, e
-  i due corrono dal turno dopo: il box «i due che corrono» si legge quando partono, senza
-  l'ultima frase del corno se ha già suonato. Se non ne restano due in piedi, corre quello che c'è; se
+  i due corrono dal turno dopo: il box «i due che corrono» si legge quando partono. Se non ne restano due in piedi, corre quello che c'è; se
   non c'è nessuno, resta solo il corno.
 - **Il *silenzio*** di Nala o di Harbek ferma il corno in due modi. Su un punto
   vicino al fuoco non c'è TS, ma il sergente esce dal raggio di 6 m con un
@@ -1284,7 +1284,7 @@ La soglia viene dalle parole del DM in chat, 25/12: «a metà dei pf e 2 guardie
 <!-- apparato -->
 Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *Run*: ×4 in cotta di maglia (24 m), ×3 in armatura completa (18 m); SRD, *Steep Slope*: in salita ogni quadretto ne costa due, in discesa uno. Le cifre dei round sono **strada percorsa**, col doppio movimento: chi ha velocità 6 m fa 12 m in discesa e 6 in salita, il worg (15 m) 30 e 15. La ghiaia non toglie velocità (SRD, *Scree*). Dal fuoco (X25-Y26) alla riga 37 sono 16,5 m, un round.
 `[INFERRED — Con le due guardie a terra, a chiamare la pattuglia corrono due dei dormienti svegliati?; base: scout in tenda sette (quattro con tre pregen); si alzano nel loro turno («Se si combatte»)]`
-`[INFERRED — La pattuglia sente i due al secondo round?; base: SRD, Listen: un grido contato come una battaglia, CD −10 +1 ogni 3 m; a 90 m (card «pattuglia e scout») è 20, a 78 m, dopo un round di discesa, è 16, e il worg con +7 lo sente prendendo 10; dal foglio 4, a 55 m o meno (48 coi tornanti), è 8 o 9]`
+`[INFERRED — La pattuglia sente i due al secondo round?; base: SRD, Listen: un grido contato come una battaglia, CD −10 +1 ogni 3 m; a 90 m (card «pattuglia e scout») è 20, a 78 m, dopo un round di discesa, è 16, e il worg con +7 lo sente prendendo 10; dal foglio 4, a 55 m è 8, e a 48, contando i tornanti, è 6; nel testo vale 8, la più alta delle due]`
 `[INFERRED — La pattuglia può stare sul foglio 4 nonostante i 90 m fissi della card, una volta su quattro?; base: gira su tutti e quattro i fogli (regole del terreno, 25/12); il d4 conta un foglio per faccia]`
 `[INFERRED — Lo scontro al torrione, senza corno e senza i due, non chiama la pattuglia, nemmeno se è in cima?; base: scelta del DM del 25/12, che lega la pattuglia all'allarme; per l'SRD a 90 m il worg lo sentirebbe con 13 o più, dal foglio 4 di sicuro]`
 <!-- /apparato -->
@@ -1344,10 +1344,15 @@ EL 14: cinquanta GS 3 fanno 14,3 col conto di A.2.
 <!-- storico -->Fino al 2026-12-25 la pattuglia arrivava al round 6, e in 1-4 round se era in cima: si contava la sola salita.<!-- /storico -->
 
 > **Read-aloud (Mercer lead) — il torrione, i due che corrono.** *Il sergente
-> guarda il sangue sulla ghiaia, poi i suoi, e grida due parole in goblin. Due
-> hobgoblin voltano le spalle e corrono verso i tornanti, con gli scudi che
-> sbattono sulla cotta di maglia. Il sergente, intanto, cerca con la mano il
-> corno d'osso che porta al collo. Che fate?*
+> conta i suoi con gli occhi, e grida due parole in goblin. Due hobgoblin voltano
+> le spalle e corrono verso i tornanti, con gli scudi che sbattono sulla cotta di
+> maglia. Che fate?*
+
+Solo se il corno non ha ancora suonato, questo box segue subito, al posto di quel
+«Che fate?»:
+
+> **Read-aloud (Mercer lead) — il torrione, la mano sul corno.** *Il sergente,
+> intanto, cerca con la mano il corno d'osso che porta al collo. Che fate?*
 
 > **Read-aloud (Salvatore lead) — round 7, i worg all'imbocco (solo se la pattuglia è viva).** *Dai tornanti
 > viene un raspare di artigli sulla ghiaia, e il fiato grosso delle bestie in
@@ -1399,6 +1404,10 @@ vale la migliore. Se nella Fase 2 c'è stato uno scontro aperto, ha **due
 round**, e il primo serve a puntare il cannocchiale: **una prova sola**
 `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`. Se una guardia è venuta a
 guardare ed è tornata al suo giro, i round sono sempre cinque (⚠️).
+
+**Se l'allarme è suonato**, questi round si scontrano con «Quando si parte»: Dara deve
+lasciare la cima al più tardi al round **6** dell'allarme, o al **2** se la pattuglia è
+viva. Il DM lo dice, e il giocatore sceglie: contare ancora, o scendere.
 
 **La distanza.** La strada è a 400 m, e la colonna ci passa sotto. Per contare
 un esercito non c'è penalità di distanza.
@@ -1459,8 +1468,9 @@ Con **Osservare 25 o più** (35 senza cannocchiale; è l'«Intelligence completa
 > colonna gli stendardi sono più fitti, e davanti agli stendardi cammina un orog
 > con una benda sull'occhio. Parla guardando la strada, e i capitani che gli
 > vanno dietro tacciono e allungano il passo. Intorno a loro c'è un quadrato di
-> armature nere. Accanto all'orog un gigante con tre teste, e una corazza fatta
-> di pezzi di altre corazze, litiga con se stesso. In coda, a forza di corde,
+> armature nere. Accanto all'orog cammina un gigante con tre teste e una corazza
+> fatta di pezzi di altre corazze. Due delle teste si voltano una contro l'altra,
+> a bocca spalancata, e la terza guarda avanti. In coda, a forza di corde,
 > arrancano le catapulte. E fra gli stendardi e i carri, in un reparto solo,
 > marciano uomini in tonaca con una mano rossa dipinta sul petto.*
 
@@ -2496,13 +2506,41 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono scendere alla colonna**, di notte, a sabotare | la notte buona è quella fra il Giorno −3 e il −2, dopo il Consiglio. La sosta davanti al torrione è già passata: la colonna è di nuovo ferma sulla strada, più a nord, nello stesso ordine della MAPPA 1A-3 B. Ha 76 fuochi, nessuna tenda, sentinelle a coppie tutto intorno, e novecento paia d'occhi. Il DM lo dice prima che scendano: è difficile, e se va male costa la ricognizione. Chi scende tira Nascondersi e Muoversi Silenziosamente contro l'Osservare e l'Ascoltare delle sentinelle della colonna; basta che uno fallisca. Le sentinelle sono hobgoblin regolari come gli scout (A.3): Osservare +2 e Ascoltare +3, che prendendo 10 fanno CD 12 e CD 13. Se il DM le vuole combattenti di 4° con Allerta e i gradi massimi, sono +4 e CD 14, e lo dichiara prima che scendano. L'*invisibilità* dà il suo +20 a Nascondersi in movimento<!-- apparato --> `[INFERRED — Le sentinelle della colonna sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`<!-- /apparato -->. <!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico --> Se riescono tutti, tornano non visti con una cosa in più: quella del gradino 30, il drago col suo cavaliere, di notte a terra in disparte, che non dà leve (il box è scritto per il mattino: di notte il DM lo dice a parole sue), e la ricognizione resta com'era. Se uno fallisce, la colonna dà l'allarme: la ricognizione diventa «visti ma via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del ritorno. Il gradino di Dara resta quello che ha tirato |
+| **vogliono scendere alla colonna**, di notte, a sabotare | si può, la notte fra il Giorno −3 e il −2. È difficile, e se va male costa la ricognizione: il DM lo dice prima che scendano. Come si gioca: «Scendere alla colonna», sotto la tabella |
 | **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è l'allarme: col sergente a metà dei pf (25; 31 nella versione più dura) o con le due guardie di ronda a terra, lui suona il corno e due corrono ai tornanti (Scena 4, Fase 2). Se li fermano tutti e tre, «scontro aperto»; se un corno suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
 | **vogliono interrogare il sergente fuggito** | il sergente non si insegue oltre il pendio: le file degli hobgoblin si chiudono dietro di lui |
 | **chiedono al Re di uscire con l'esercito** | il Re ride, una volta: «tre contro uno». Poi ci pensa, e dice no |
 | **qualcuno non vuole più giocare il pregen** | passa al capitano («Libretto» §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
+
+**Scendere alla colonna**
+
+1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La sosta
+   davanti al torrione è già passata: la colonna è di nuovo ferma sulla strada, più
+   a nord, nello stesso ordine della MAPPA 1A-3 B. Ha 76 fuochi, nessuna tenda,
+   sentinelle a coppie tutto intorno, e novecento paia d'occhi.
+2. **La prova.** Chi scende tira Nascondersi, **CD 12**, e Muoversi
+   Silenziosamente, **CD 13**; basta che uno fallisca. Borin, Harbek e Yrsa tirano a
+   −5. L'*invisibilità* dà il suo +20 a Nascondersi in movimento. Le CD sono
+   Osservare +2 e Ascoltare +3 di sentinelle che prendono 10, hobgoblin regolari
+   come gli scout (A.3). Se il DM le vuole combattenti di 4° con Allerta e i gradi
+   massimi, hanno +4 e tutte e due le CD sono **14**: lo dichiara prima che scendano.<!-- apparato -->
+   `[INFERRED — Le sentinelle della colonna sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`<!-- /apparato -->
+3. **Se riescono tutti**, il DM legge il box qui sotto. Tornano non visti, con la
+   stessa cosa che dà il gradino 30: il drago e il suo cavaliere. Non dà leve, e la
+   ricognizione resta com'era.
+4. **Se uno fallisce**, la colonna dà l'allarme. La ricognizione diventa «visti ma
+   via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del
+   ritorno. Il gradino di Dara resta quello che ha tirato.
+
+> **Read-aloud (Tolkien lead) — la colonna, di notte.** *La strada è una fila di
+> fuochi bassi, e attorno a ogni fuoco dormono in dieci, sotto il cielo. Poi c'è
+> un pezzo di prato dove nessuno si è messo. Ci sta steso un drago nero, lungo
+> come una nave, e respira piano. Accanto, un hobgoblin in armatura nera veglia
+> in piedi vicino a una sella grande quanto un carro.*
+
+<!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico -->
 
 ### Se va male — cosa costa ogni fallimento
 
