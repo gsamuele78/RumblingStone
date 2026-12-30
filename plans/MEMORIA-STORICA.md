@@ -8080,3 +8080,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** cinque box di `ARC07-DEF-1` letti alla cieca. Al primo giro il testo nuovo è scelto 1 volta su 5, perché aveva spostato dei fatti; al secondo, coi fatti rimessi, 3 su 4. Pilastro riconosciuto in 2 box su 5 sia prima sia dopo, controlli 1 su 3. `validate_prosa.py` e `ciclo_prosa.py misura` a zero prima e dopo. Terzo giro, dopo il rilievo del DM su Moradin che anticipa gli incontri: i fatti futuri dati per certi scendono da 8-9 a 6-7 nella versione lunga senza anticipazioni, e restano 9-10 se si allunga soltanto; il box lungo vince 3 su 3 solo per l'orizzonte. Il difetto è nel master (§2 contro §4 e §5), non nelle skill locali. Quarto giro: lo script sulle anticipazioni dà 2 segnali giusti sul testo vecchio, 0 sul nuovo e 2 falsi negli altri sette master; l'oceano che non si può vedere lo trovano 3 lettori su 3, il modo di dire inventato 2 su 3. La prima stesura delle due regole superava di 374 token il contesto da 32.768 del banco locale (`test_i_casi_veri_stanno_in_32k`, rosso in CI): accorciate, il limite resta e il margine è di pochi token. R-387 deve liberare spazio prima di aggiungere.
 - **Questioni aperte:** il voto del DM sul contratto di Artemis e sul ritorno alla Sala (secondo giro). La voce per pilastro non ha ancora una prova a favore: la dà o la nega R-391. Tinte 02, 03 e 05 incerte. Le incoerenze di canone sono in R-395.
 - **Numero:** MS-0647.
+
+### MS-0648 · 2026-12-28 · R-387: la storia delle regole di prosa esce dai file obbligatori
+
+- **Data:** 2026-12-28
+- **PR:** #1156
+- **ADR:** ADR-0203
+- **Nodo:** R-387
+- **Temi:** contesto token skill prosa narrative-style references storia regole margine banco-locale
+- **Origine:** richiesta del DM in chat del 2026-12-28, «cerca di liberare spazio utilizzando i metodi previsti nel repo».
+- **Testo:** date, richieste, voti e misure che spiegavano le regole di `italiano-nativo.md`, `read-aloud-adulti.md` ed `editorial-standards.md` stanno in ADR-0203, sezione «La storia spostata». Le regole, i titoli e i numeri delle sezioni restano. Il limite del test non cambia.
+- **Misura:** i tre file scendono da 48.581 a 43.407 caratteri; nel caso peggiore di `test_i_casi_veri_stanno_in_32k` il margine passa da 7 a 1.575 token.
+- **Questioni aperte:** le prove delle skill non sono state rilanciate. `style-pillars.md` non è stato accorciato: lo riscrive R-387.
+- **Numero:** MS-0648.

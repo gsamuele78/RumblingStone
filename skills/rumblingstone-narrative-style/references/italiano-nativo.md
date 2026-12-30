@@ -15,9 +15,8 @@
 - 10. Chi fa cosa
 <!-- /indice -->
 
-Riferimento nato da un **rilievo dei giocatori al tavolo** (2026-07-31): gli
-handout *«sembrano traduzioni maldestre dall'inglese»*. Avevano ragione, e il
-difetto è doppio:
+Gli handout possono sembrare *«traduzioni maldestre dall'inglese»* per due
+difetti diversi:
 
 | Problema | Dove sta | Sezioni |
 |---|---|---|
@@ -41,7 +40,7 @@ in `editorial-standards.md`. Qui sta la **lingua**.
 
 | ❌ Traduttese | ✅ Italiano | Perché |
 |---|---|---|
-| «alzò **la sua** mano», «il **tuo** respiro si fa corto» | «alzò la mano», «il respiro si fa corto» | l'italiano **non mette il possessivo** su parti del corpo e cose che si portano addosso: è già implicito. Gli altri possessivi («il suo re», «la loro città») sono liberi: dicono un legame, e i voti ciechi del DM li premiano (decisione del DM, 2026-10-23) |
+| «alzò **la sua** mano», «il **tuo** respiro si fa corto» | «alzò la mano», «il respiro si fa corto» | l'italiano **non mette il possessivo** su parti del corpo e cose che si portano addosso: è già implicito. Gli altri possessivi («il suo re», «la loro città») sono liberi: dicono un legame |
 | «**Lui** si voltò. **Lui** non disse niente.» | «Si voltò. Non disse niente.» | l'italiano è **pro-drop**: il soggetto esplicito è enfasi, non norma |
 | «**stai** camminando nel buio» | «cammini nel buio» | il progressivo inglese non ha equivalente neutro: in italiano il presente basta |
 | «**realizzi** che è troppo tardi» | «capisci», «ti rendi conto» | *realizzare* = portare a compimento, non *to realize* |
@@ -54,26 +53,20 @@ in `editorial-standards.md`. Qui sta la **lingua**.
 
 ### 1-bis. Dal repo, e il confine di ogni regola
 
-Le sei regole di questa tabella che `validate_prosa.py` misura, ognuna con due
-casi **veri**, presi dai file di gioco il 2026-10-02 con `ciclo_prosa.py
-segnala`: uno sbagliato con la sua riscrittura, e uno che il rilevatore prende
-ma è italiano giusto. Il secondo serve quanto il primo: una regola applicata
-senza il suo confine rovina la frase che voleva salvare.
+Le sei regole che `validate_prosa.py` misura, con due casi **veri** dei file di
+gioco: uno sbagliato con la sua riscrittura, e uno che il rilevatore prende ma
+è italiano giusto. Una regola applicata senza il suo confine rovina la frase
+che voleva salvare. I file d'origine sono in
+[ADR-0203](../../../plans/adr/ADR-0203-la-storia-delle-regole-di-prosa-sta-negli-adr.md).
 
 | Regola | ❌ trovato nel repo → ✅ riscritto | ✅ trovato nel repo, ed è giusto |
 |---|---|---|
-| *eventualmente* | «La magia ha una durata, **finirà eventualmente**» (`moradin_divine_guidance_italian.md`) → «La magia ha una durata: prima o poi finisce» | «Tunnel d'arrivo (inseguitori orchi, **eventualmente**)» (`Atlante-Hammerfist-Mappe-COMPLETE.md`): qui vuol dire *casomai*, ed è il suo senso italiano |
-| *realizzare* | «guarda il corpo di Hella nella visione: **realizzi che** lei è QUI» (`PortaleForgia-P1-REVISED-Corretta.md`) → «Hella è qui, in piedi accanto a te, trasparente come fumo» | «Il fabbro **realizza** l'ascia in tre notti»: *portare a compimento*, nessun calco |
-| progressivo | «**State attraversando** il ponte naturale quando Tordek si ferma» (`PortaleForgia-P3-PianoFuoco-PARTE1.md`) → «A metà del ponte naturale Tordek si ferma. "Movimento. Là."» | «I semi smettono di pulsare. **Stanno decidendo.**» (`ARC07-DEF-3`): il progressivo isola un attimo che dura, ed è voluto |
-| possessivo sul corpo | «Il nano Belkram, **la sua** pelle pallida e tesa sulle ossa […] **La sua** mano destra poggia sul pomo» (`Descrizioni.md`, ARC-06) → «Belkram ha la pelle tesa sulle ossa. La destra posa sul pomo del maglio» | «combatte accanto a voi **con le sue mani**» (`ARC07-DEF-3`, Moradin): il possessivo dice *di chi*, perché le mani sono di un altro, ed è enfasi |
-| nominalizzazione | «Dà ai PG **la sensazione** di non essere soli» (`…FASE3-AZARRKUL-AVATAR-TESTO.md`) → «I PG non si sentono più soli» | «Il freddo arriva prima del rumore»: il nome concreto non è una nominalizzazione |
-| *assumere* | nessun caso nei file di gioco, 2026-10-02 | «Thorik **assume** il comando della breccia»: *prendere su di sé*, il senso italiano |
-
-⚠️ Il terzo caso di ogni riga è nella tabella sopra, ed è inventato: questi due
-sono veri, e le riscritture rispettano anche P1 (`read-aloud-adulti.md` §1.6).
-Nessuno dei file ❌ è un master DEF: vengono da generazioni vecchie, ancora sul
-disco. Per correggerli si passa da `ciclo_prosa.py revisione` (ADR-0077), non
-da questa tabella.
+| *eventualmente* | «La magia ha una durata, **finirà eventualmente**» → «La magia ha una durata: prima o poi finisce» | «Tunnel d'arrivo (inseguitori orchi, **eventualmente**)»: qui vuol dire *casomai*, ed è il suo senso italiano |
+| *realizzare* | «guarda il corpo di Hella nella visione: **realizzi che** lei è QUI» → «Hella è qui, in piedi accanto a te, trasparente come fumo» | «Il fabbro **realizza** l'ascia in tre notti»: *portare a compimento*, nessun calco |
+| progressivo | «**State attraversando** il ponte naturale quando Tordek si ferma» → «A metà del ponte naturale Tordek si ferma. "Movimento. Là."» | «I semi smettono di pulsare. **Stanno decidendo.**»: il progressivo isola un attimo che dura, ed è voluto |
+| possessivo sul corpo | «Il nano Belkram, **la sua** pelle pallida e tesa sulle ossa […] **La sua** mano destra poggia sul pomo» → «Belkram ha la pelle tesa sulle ossa. La destra posa sul pomo del maglio» | «combatte accanto a voi **con le sue mani**» (Moradin): il possessivo dice *di chi*, perché le mani sono di un altro, ed è enfasi |
+| nominalizzazione | «Dà ai PG **la sensazione** di non essere soli» → «I PG non si sentono più soli» | «Il freddo arriva prima del rumore»: il nome concreto non è una nominalizzazione |
+| *assumere* | nessun caso nei file di gioco | «Thorik **assume** il comando della breccia»: *prendere su di sé*, il senso italiano |
 
 ---
 
@@ -179,8 +172,7 @@ sono inglese. L'italiano lascia cadere il pronome e varia l'attacco.
 
 Anche il «senti» senza pronome decide al posto del giocatore cosa prova: lo
 dice P1 (`read-aloud-adulti.md` §1, punto 6). La dislocazione resta, ma il
-soggetto è l'oggetto, non il PG. Fino al 2026-10-02 l'esempio era *«Il peso lo
-senti nello sterno»* (D14).
+soggetto è l'oggetto, non il PG.
 
 **b) La spiegazione appiccicata.** L'inglese chiude spiegando; l'italiano
 letterario **si ferma prima**.
@@ -219,10 +211,6 @@ Corona, non il PG) · «batte» due volte per fare il ritmo che il testo descriv
 la dislocazione *«non canta più, l'ascia»* · il paragone **rovesciato in fondo**
 e non spiegato, con la frase corta che stampa.
 
-Fino al 2026-10-02 il «dopo» diceva *«a ogni passo che scendi»* e *«L'hai già
-visto fare a un cane»*: due cose che decidono il giocatore, se scende e cosa
-ricorda (P1, D14). Il trattino lungo dopo «lui» è caduto con loro.
-
 ---
 
 ## 8. Checklist di revisione (30 secondi a handout)
@@ -250,10 +238,6 @@ Il traduttese (§1-8) è **sintassi sbagliata**. Questo è peggio: è **sintassi
 giusta, ripetuta sempre uguale**. Il testo generato non si riconosce dagli
 errori — si riconosce dalle **abitudini**. Ogni frase è buona; è la
 centesima frase costruita nello stesso modo che tradisce.
-
-> **Misura, non opinione.** Un controllo su `ARC07-DEF-1` ha trovato **9
-> occorrenze** dello stesso costrutto antitetico nello stesso file. Nessuna
-> singola occorrenza è brutta. Nove sì.
 
 ### 9.1 Il tic numero uno: l'antitesi «non X: è Y»
 
@@ -284,25 +268,23 @@ Come uscirne, quando il concetto serve ancora:
 
 ### 9.2-bis Quattro tic che una macchina non trova (e tu sì)
 
-I sette della tabella qui sopra si contano: `validate_prosa.py` lo fa. Questi
-quattro **sono stati cercati e la ricerca automatica non li distingue dal
-linguaggio normale** — il che non li rende meno veri, li rende **tuoi**. Sono
-l'unica parte di §9 che dipende da un occhio.
+I sette qui sopra li conta `validate_prosa.py`. Questi quattro la ricerca
+automatica non li distingue dal linguaggio normale: dipendono da un occhio.
 
-| Tic | Come suona | Perché la macchina non lo vede | Antidoto |
-|---|---|---|---|
-| **Rotazione dei sinonimi** | *la spada… la lama… l'arma… l'acciaio*, tutto nello stesso paragrafo | cercandolo si trovano le descrizioni delle mappe, dove `stanza` e `camera` sono due posti diversi | scegli **un** sostantivo e ripetilo. La ripetizione non è un difetto in italiano: l'alternanza forzata sì |
-| **Autocitazione** | riprendi una tua immagine di due pagine prima come se fosse un richiamo | 2.149 candidati nel repo, e sono termini di dominio ripetuti (`illithid`, `oscurità`) | se l'immagine torna, deve tornare **cambiata**. Altrimenti è vocabolario stretto sotto pressione, non un motivo |
-| **Anafora ravvicinata** | tre frasi di fila che aprono con la stessa parola | 291 finestre trovate, e i campioni erano un file di tattiche in inglese e un'etichetta `**Costo**` in un elenco | rileggi **le prime due parole** di ogni frase del paragrafo, in colonna |
-| **Gerundio d'analisi** | *«sottolineando il suo legame con la forgia»* appiccicato in coda per dare significato | 135 gerundi nel repo e sono italiano normale (*«irradiando un'aura»*, *«innescando la Sfida»*); il tic vero compare **una volta** | taglia la coda. Se il legame conta, è una frase sua |
+| Tic | Come suona | Antidoto |
+|---|---|---|
+| **Rotazione dei sinonimi** | *la spada… la lama… l'arma… l'acciaio*, tutto nello stesso paragrafo | scegli **un** sostantivo e ripetilo. La ripetizione non è un difetto in italiano: l'alternanza forzata sì |
+| **Autocitazione** | riprendi una tua immagine di due pagine prima come se fosse un richiamo | se l'immagine torna, deve tornare **cambiata**. Altrimenti è vocabolario stretto sotto pressione, non un motivo |
+| **Anafora ravvicinata** | tre frasi di fila che aprono con la stessa parola | rileggi **le prime due parole** di ogni frase del paragrafo, in colonna |
+| **Gerundio d'analisi** | *«sottolineando il suo legame con la forgia»* appiccicato in coda per dare significato | taglia la coda. Se il legame conta, è una frase sua |
 
 ⚠️ Il gerundio d'analisi è **due problemi in uno**: è un tic dell'IA e insieme un
 calco (§1), perché l'inglese ci mette l'`-ing` con naturalezza e l'italiano no.
 
 ### 9.2-ter L'elusione della copula, e l'inflazione di significato
 
-Due tic che il §9 non aveva e che colpiscono proprio dove questo repo scrive di
-più: **descrizioni di artefatti, luoghi, lignaggi**.
+Colpiscono dove questo repo scrive di più: **descrizioni di artefatti, luoghi,
+lignaggi**.
 
 **Il testo generato evita «è».** Lo sostituisce con verbi da relazione:
 *si configura come*, *funge da*, *si pone come*, *rappresenta*, *costituisce*.
@@ -328,23 +310,19 @@ spinge in quella direzione da solo**: ogni rovina e ogni artefatto vorrebbero
 sembrare che contino. La cosa che li fa contare non è dirlo — è dire cosa è
 costato, cosa resta, chi la guarda ancora.
 
-⚠️ **Densità misurata nel repo: 20 elusioni della copula e 3 inflazioni**, e
-buona parte sono legittime (*«un tesoro che rappresenta il tuo passato»* è
-italiano corretto). Perciò stanno qui e non in un controllo automatico: servono a
-chi rilegge per sospettare una zona, non come parole vietate.
+⚠️ Non sono parole vietate: *«un tesoro che rappresenta il tuo passato»* è
+italiano corretto. Servono a chi rilegge per sospettare una zona.
 
 ### 9.2-quater La watchlist del registro narrativo italiano
 
-Le liste inglesi (*delve*, *tapestry*, *testament*) non servono a un corpus
-italiano. Questa è tarata sul registro che serve qui, con lo stesso avvertimento
-del resto di §9: **una occorrenza non prova niente, conta la densità.**
+Vale l'avvertimento di tutto il §9: **una occorrenza non prova niente, conta la
+densità.**
 
 > *un vero e proprio* · *nel cuore di* · *non è un caso che* · *gioca un ruolo
 > fondamentale* · *un tassello* (nel mosaico) · *connubio* · *risuona di* ·
 > *si staglia contro* · *testimonianza vivente*
 
-⚠️ Nel repo ne compaiono **22 in 292 file**, e le più frequenti sono spaziali e
-corrette (*«nel cuore della battaglia»*, *«nel cuore della terra»*). Non è una
+⚠️ Quelle spaziali sono corrette (*«nel cuore della battaglia»*). Non è una
 lista di divieti: è dove guardare quando un paragrafo suona di brochure.
 
 ### 9.3 Il paradosso della ricetta
@@ -379,12 +357,8 @@ riconoscibile — **anche se ogni singola frase è bella**.
 
 ## 10. Chi fa cosa
 
-| Livello | Chi |
-|---|---|
-| Termini banditi, sezioni obbligatorie | `validate_modules.py` (CI, gratis) |
-| **Lingua: calchi, ritmo, registro** | **questo file** — l'agente lo applica prima di consegnare qualsiasi testo player-facing |
-| Voce e pathos della scena | `style-pillars.md` |
-| Resa sulla pagina | `editorial-standards.md` |
+Termini banditi e sezioni obbligatorie li controlla `validate_modules.py`; la
+lingua (calchi, ritmo, registro) la controlla l'agente con questo file.
 
 > **Quando applicarlo**: sempre, ma **obbligatoriamente** su tutto ciò che
 > finisce in mano ai giocatori (hint, echi, teaser, iscrizioni, lettere) e sui

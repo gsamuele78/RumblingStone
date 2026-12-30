@@ -56,17 +56,16 @@ tornare indietro; chi ascolta no. Da qui i vincoli che la pagina non ha:
    dice cosa c'è, il giocatore dice cosa fa e cosa prova. Restano fuori i
    dialoghi, le visioni d'artefatto e i testi per **un solo** giocatore (echi,
    hint), dove la seconda persona è la scelta giusta. Misura:
-   `misura_craft --p1` (D14 di PIANO-AGENT-SKILLS-ESTERNE).
+   `misura_craft --p1`.
 7. **Niente *«sembra»* né *«pare»*.** Il narratore che esita toglie al tavolo
    la certezza su ciò che vede: se la sala è vuota, è vuota; se non lo è, la
    cosa che non torna si descrive. *«Come se»* resta, perché è un paragone.
-   Viene da Shawn Merwin (*D&D Beyond*); misura: `punteggio_mqm.py`, norma
-   `box_sembra_pare`, col rilevatore `validate_prosa.sembra_esitanti` (D13).
+   Misura: `punteggio_mqm.py`, norma `box_sembra_pare`.
    **Il confine**: *«sembra»* seguito dalla smentita resta. *«Quella che
    sembrava una parete — è una palpebra»*: lì il narratore non esita, prepara
    il colpo. La smentita arriva entro la frase dopo, con *«invece»*, *«non lo
    è»*, *«si rivela»* o un trattino seguito da *«è»*; più lontano, è di nuovo
-   un'esitazione (D17 di PIANO-AGENT-SKILLS-ESTERNE, 2026-10-03).
+   un'esitazione.
 8. **Da qui arriva?** Ogni cosa descritta si vede, si sente o si odora dal
    punto in cui stanno i PG: guarda nel master distanze, ostacoli, luce e aria.
    Un suono gira l'angolo, la vista no. Ciò che non arriva va nel box dove lo
@@ -94,10 +93,7 @@ supera le 12 righe: o è due box, o metà è ridondante.
 
 **Le lunghezze variano.** La tabella sopra è già una varietà: un box d'urto da
 due righe accanto a un'apertura da dieci. Un autore umano alterna così; un
-master riscritto per stare sotto i tetti tende a fare tutti i box uguali. Nel
-corpus di riferimento (`plans/esperimenti/avventure-community/note-prosa-corpus.md`
-§2) il 46-52% dei box sta fra 30 e 70 parole; il rifacimento di ARC-07 della
-#249 ci metteva il 90%, e il DM ha chiesto di riportarlo verso il corpus.
+master riscritto per stare sotto i tetti tende a fare tutti i box uguali.
 
 ⚙️ `misura_craft --stile`, colonna `30-70`: la quota dei box fra 30 e 70
 parole. È un indicatore e non un tetto (ADR-0036 non vuole soglie assolute
@@ -110,10 +106,9 @@ autore misurato, e vale la pena guardarli.
 
 Le linee guida per gli autori di *Dungeon* (Paizo, era 3.5) dicono che il
 read-aloud di un'area **solo di rado supera poche frasi**, e che i testi lunghi
-stanno meglio in un handout. Dicono anche una cosa che il repo non aveva
-scritto: **il box di un luogo non descrive le creature che ci sono**, perché
-dove stanno e cosa fanno dipende da come arrivano i PG (se li hanno sentiti,
-se è giorno o notte). Fonte e misure: `RICERCA-STANDARD-PROSA-WOTC-PAIZO` §1.4.
+stanno meglio in un handout. E **il box di un luogo non descrive le creature
+che ci sono**, perché dove stanno e cosa fanno dipende da come arrivano i PG (se
+li hanno sentiti, se è giorno o notte).
 
 **Il box di luogo** (una stanza, una radura, un cortile) segue un ordine che
 funziona quasi sempre:
@@ -151,55 +146,34 @@ repo resta quello delle righe, finché il DM non decide (PIANO-BOX-DI-LUOGO-E-AR
 
 ## 2-ter. Riscrivere un box che c'è: si taglia il superfluo, non ciò che si sente
 
-Il primo confronto cieco del DM (2026-10-18, [ADR-0093](../../../plans/adr/ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md),
-`plans/esperimenti/prosa-cieco/ESITO-ARC07-2026-10-18.md`) ha messo una
-riscrittura di ARC-07 contro l'originale: 8 a 8. I numeri del repo erano
-migliorati tutti; il DM no. E le sue scelte avevano due regole.
+Le regole vengono dai voti ciechi del DM
+([ADR-0093](../../../plans/adr/ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md);
+voti e coppie in [ADR-0203](../../../plans/adr/ADR-0203-la-storia-delle-regole-di-prosa-sta-negli-adr.md)).
 
-1. **Una riscrittura non toglie dettagli sensoriali.** Luce, colore, suono,
-   caldo e freddo, il corpo che sente: dove la versione nuova ne aveva meno,
-   il DM ha scelto la vecchia cinque volte su cinque. Si tagliano le
-   maiuscole d'enfasi, le date, i nomi in più e le spiegazioni: lì la nuova
-   ha vinto.
-2. **Un monologo resta un blocco.** Spezzarlo in battute con un inciso in
-   corsivo fra l'una e l'altra ha perso tutte e due le volte. Il gesto
-   dentro il monologo si scrive dentro il monologo.
+1. **Una riscrittura non toglie dettagli sensoriali**: luce, colore, suono,
+   caldo e freddo, il corpo che sente. Si tagliano le maiuscole d'enfasi, le
+   date, i nomi in più e le spiegazioni.
+2. **Un monologo resta un blocco.** Non si spezza in battute con un inciso in
+   corsivo fra l'una e l'altra: il gesto si scrive dentro il monologo.
+3. **Non si taglia la frase che chiude con enfasi**, nemmeno se «spiega». Si
+   tolgono le parole goffe, tradotte o ricercate, non la chiusa.
+4. **Spezzare una subordinata non è un rimedio automatico.** Si spezza solo
+   dove al terzo livello l'orecchio si perde (§1, regola 2), non per far
+   tacere un indicatore.
+5. **Un rilievo di `misura_sintassi` si guarda prima di riscrivere**: il parser
+   sbaglia, e una riscrittura su un falso rovina il ritmo. Il soggetto dopo il
+   verbo, quando il calco è vero, funziona.
 
-⚙️ `python3 scripts/cieco_versioni.py coppie` applica le due regole a ogni
-coppia di versioni e manda al cieco solo quelle che non decide, più quattro
-di controllo; `misura_craft --stile` conta i dettagli sensoriali per file
-(colonna `sens.`). ⚠️ Il tetto di un nome proprio **nuovo** per box (§1) non chiede di togliere i
-nomi che il tavolo conosce: `misura_craft --box` conta i nomi **distinti**,
-perché non sa quali siano nuovi, e un nome noto cambiato in perifrasi per
-stare sotto quella colonna insegue l'indicatore, non la norma. Il voto non ne
-fa una terza regola: Moradin diventato «il dio dei nani» ha perso (coppia 5),
-ma Fauci di Palude diventato «un drago enorme dalle ali nere» e Hella
-diventata «la druida» hanno vinto (6 e 10).
-
-Le due regole vengono da sedici coppie e da un lessico
-scritto dopo averle viste: se il DM smentisce più di un controllo su quattro,
-`esito` lo dice e si torna al cieco intero.
-
-Il cieco del 2026-10-22 (catena vecchia contro nuova su 16 box di ARC-07 e
-ARC-08, `plans/esperimenti/qualita-misurabile-2026-10-22/riscrittura/ESITO-VOTO.md`,
-8 a 5 per la vecchia) aggiunge tre cautele per chi riscrive:
-
-3. **Non si taglia la frase che chiude con enfasi.** Togliere la riga che
-   «spiega» (l'etichetta LAMP) ha perso quattro volte su quattro: lo
-   spettacolo «terrificante e magnifico», la chiusa sull'eroe. Si tolgono
-   le parole goffe, tradotte o ricercate, non la chiusa.
-4. **Spezzare una subordinata non è un rimedio automatico.** Nella prova ha
-   vinto una volta e perso una, e sulle 38 coppie già votate vince più spesso
-   la versione con più subordinate (11 su 12). Si spezza solo dove al terzo
-   livello l'orecchio si perde (§1, regola 2), non per far tacere un indicatore.
-5. **Un rilievo di `misura_sintassi` si guarda prima di riscrivere.** Tre
-   riscritture fatte su un falso del parser hanno perso tutte, due per
-   «ritmo». Il soggetto messo dopo il verbo, quando il calco è vero, ha
-   vinto.
+⚙️ `python3 scripts/cieco_versioni.py coppie` applica le prime due regole a ogni
+coppia di versioni e manda al cieco solo quelle che non decide, più quattro di
+controllo; `misura_craft --stile` conta i dettagli sensoriali per file (colonna
+`sens.`). ⚠️ Il tetto di un nome proprio **nuovo** per box (§1) non chiede di
+togliere i nomi che il tavolo conosce: `misura_craft --box` conta i nomi
+**distinti**, perché non sa quali siano nuovi, e un nome noto cambiato in
+perifrasi per stare sotto quella colonna insegue l'indicatore, non la norma.
 
 ## 2-quater. L'apertura del capitolo: il box che promette
 
-Il DM, 2026-11-20: *«non è un libro di ragioneria, ci vuole estro e stile»*.
 Ogni capitolo di gioco si apre con un box per i giocatori che **mette voglia di
 giocare quello che viene**: il registro del trailer, della scritta che scorre
 all'inizio di un film di guerre fra le stelle (contesto, posta, minaccia), o
@@ -223,8 +197,7 @@ dell'apertura a freddo. Le emozioni si fanno nascere, non si nominano (§3).
 7. **L'epico non si gonfia** (§4): il box è attesa, non culmine; due aperture
    di fila non usano la stessa emozione. 8-12 righe, un solo nome nuovo (§2).
 
-Diverge dagli editori: Paizo non ha box nelle parti, *Red Hand of Doom* uno
-solo. Lo standard è l'ADR-0147, scelto dal DM alla cieca (ADR-0093).
+Lo standard è l'ADR-0147.
 Misura, a indicatori: `python3 scripts/misura_craft.py --apertura FILE…`.
 
 ## 3. Cosa premia questo pubblico
@@ -266,8 +239,6 @@ qualcuno che ha le mani sporche di grasso. Non paga in trama. Paga in mondo.
 
 Il comportamento al posto dell'etichetta. Sempre. E il comportamento è di
 **qualcun altro**, o del mondo: quello del PG lo decide il giocatore (punto 6).
-Fino al 2026-10-01 l'esempio qui sopra era *«Ti accorgi che hai smesso di
-camminare»*, che decideva proprio questo (D14).
 
 ---
 
@@ -336,14 +307,9 @@ concreto sporco, e poi una riga che si alza. L'effetto è tutto nello scarto.
 
 ## 8. Rapporto con gli altri riferimenti
 
-| Cosa | Dove |
-|---|---|
-| La **lingua** (calchi, ritmo, tic dell'IA) | `italiano-nativo.md` |
-| La **voce** (i nove pilastri, il mix per scena) | `style-pillars.md` |
-| Il **mistero** (indizi, documenti, errore fecondo) | skill `rumblingstone-indagine` |
-| La **pagina** (blockquote, grassetti, terminologia) | `editorial-standards.md` |
-| L'**obbligo di regia** (nessuna sequenza a battute senza box) | ADR-0014 |
-| **Questo file** | il *pubblico*: cosa regge e cosa stacca un adulto che il fantasy lo conosce |
+La lingua sta in `italiano-nativo.md`, la voce in `style-pillars.md`, la pagina
+in `editorial-standards.md`, il mistero nella skill `rumblingstone-indagine`,
+l'obbligo di regia nell'ADR-0014.
 
 > **Ordine d'applicazione**: prima la voce, poi la lingua, **poi questo** — che
 > è l'ultima passata, quella in cui ti metti dalla parte di chi ascolta invece
