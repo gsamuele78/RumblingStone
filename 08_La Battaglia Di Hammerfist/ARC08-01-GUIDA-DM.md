@@ -2147,12 +2147,12 @@ RESA DEI CONTI FINALE (Round 12-15)
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro 140 m di strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
 > - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
 > - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
-> - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
-> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
 > - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
 
 <!-- storico -->
@@ -2547,7 +2547,7 @@ Si gioca in sella; la colonna «Senza arieti» serve se il DM li ha tolti di mez
 |---|---|---|
 | **Chi urta per primo** | 2 reparti di nani d'élite sugli arieti | gli stessi 2 reparti, a piedi |
 | **Discesa** | dritti sul prato: doppio movimento o corsa ai round 4 e 5, carica (18 m) al 6 | 27 m a round, sulla strada larga 6 m |
-| **Le ali** (veterani) partono | round 1 | round 2 |
+| **Le ali** (veterani) partono | round 1 | round 4, dietro il cuneo |
 | **Urto del cuneo** | **round 6** | **round 8** (9 se perde il passo ai gomiti) |
 | **Arrivo delle ali** | **round 7** | **round 10** (11) |
 
