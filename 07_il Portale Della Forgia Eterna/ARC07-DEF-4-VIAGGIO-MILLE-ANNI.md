@@ -3086,8 +3086,18 @@ successi, perché l'assalto è già cominciato `[CANONE — DM 2026-10-19, giro 
 Vale anche per chi è sceso alla tenda, è rientrato in volo e non l'ha
 incontrato. Se il primo box dell'assedio è già passato, Vatore compare alla
 ripresa, anche a duello cominciato: un passaggio breve, dove si trovano i PG
-`[CANONE — DM 2026-12-26]`. Lassù il box comincia da *«Contro i merli c'è un
-uomo che non è della guarnigione»* e prosegue com'è.
+`[CANONE — DM 2026-12-26]`. Lassù si legge questo:
+
+> **Read-aloud (Andor lead) — sulle mura, lo stesso incontro.** *Contro i merli
+> c'è un uomo che non è della guarnigione. Veste ombre cucite bene, e stringe al
+> petto qualcosa avvolto in un panno. Non attacca. E non scappa, non subito. Vi
+> fissa come si fissa una cosa che non dovrebbe esistere, e sussurra, più a sé
+> stesso che a voi: «…quattro. Eravate davvero in quattro.» Poi gli torna la
+> maschera: un sorriso freddo, e un passo indietro verso l'ombra. Che fate?*
+
+**Quanto resta: un round.** Compare, ogni PG ha il suo turno, poi se ne va
+com'è scritto nella tabella. Viene dal Cronolito, che porta via Vatore alla
+fine del suo turno, e dalla richiesta di un passaggio breve `[GENERATO — regia]`.
 
 **Se passano invisibili.** Vatore non li vede: nessuno dei suoi sensi li
 coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
@@ -3095,7 +3105,7 @@ coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
 stessa del campo). Se non li sente e non si fanno vedere, la scena la aprono loro: vedono un uomo incappucciato che si
 ferma fra due tende, si guarda alle spalle e stringe un fagotto. L'Anello di
 Artemis diventa gelido lo stesso. Se lo lasciano passare, vale la riga «Lo
-ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende, un
+ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende c'è un
 uomo»* e Vatore dice la sua frase dopo averli visti.
 
 #### Se lo divinano: Vatore, il Sigillo, Zeth `[CANONE — DM 2026-10-18, G2-27]`
