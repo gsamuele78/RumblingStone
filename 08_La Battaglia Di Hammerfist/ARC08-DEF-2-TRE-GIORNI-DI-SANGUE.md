@@ -1269,14 +1269,14 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 > sulle mura prima del drago. Tutti alzano la testa nello stesso momento,
 > nani e orchi, e per un istante la battaglia si ferma. Il drago viene
 > giù dalle creste con le ali chiuse, nero sul cielo bianco, col cavaliere
-> stretto al collo e lo stendardo rosso che schiocca. Non scende sui cortili.
+> legato alla spalla e lo stendardo rosso che schiocca. Non scende sui cortili.
 > Gira sopra la Torre Ovest, una volta, piano. Poi apre la bocca. Che fate?*
 
 **Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Fauci_di_Palude.md`<!-- /apparato -->. CA 36, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; al collo il cavaliere hobgoblin con lo stendardo |
+| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; legato alla spalla il cavaliere hobgoblin con lo stendardo |
 | **Vuole** | oggi, che le mura lo guardino. Il Giorno 3, un re davanti all'orda |
 | **Suona** | non parla coi nani. Il cavaliere grida gli ordini in goblin, e il drago non li ascolta |
 | **Sa** | dove sta il Re, ogni giorno: lo cerca dall'alto prima di fare qualsiasi altra cosa |
