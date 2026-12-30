@@ -2416,6 +2416,11 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 Tornano non visti, e hanno visto il drago e il suo cavaliere da vicino: dal torrione,
 per distinguere il cavaliere, serviva Osservare 35. La ricognizione resta com'era.
 
+**La squadra di notte.** Il sergente e i suoi stanno al fuoco, a sud-est del torrione, con la pattuglia dei
+worg: uno veglia col suo goblin, le bestie sono sciolte. Se la squadra è stata zittita al mattino, al
+torrione non c'è nessuno, e sul ripiano le coppie vegliano con **+2**.<!-- apparato -->
+`[INFERRED — Di notte la squadra e la pattuglia sono al fuoco, e senza di loro gli orchi vegliano con +2?; base: proposta; il testo dice solo che un goblin della pattuglia passa dal fuoco a ogni giro]`<!-- /apparato -->
+
 **Il carro dei viveri e le catapulte** `[CANONE — DM 2026-12-30, card «Se di notte i PG scendono alla colonna ferma, cosa possono sabotare?»]`.
 Il **carro dei viveri** è l'ultimo della fila. Una ruota gira storta già da giorni, ed è rimasto indietro:
 la notte lo trova in fondo alla colonna, con la coppia B di sentinelle. Le quattro **catapulte** stanno
