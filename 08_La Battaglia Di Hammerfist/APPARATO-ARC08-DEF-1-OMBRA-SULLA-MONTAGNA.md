@@ -128,14 +128,14 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il torrione, il piede | LotR lead | 6 |
 | SCENA 4 | il torrione, il piano rotto | Salvatore lead | 7 |
 | SCENA 4 | il torrione, la risposta dai tornanti (solo se la pattuglia è viva) | Salvatore lead | 4 |
-| SCENA 4 | il torrione, i due che corrono | Mercer lead | 4 |
-| SCENA 4 | il torrione, la mano sul corno | Mercer lead | 2 |
+| SCENA 4 | il torrione, i due che corrono (quando partono i due scout) | Mercer lead | 4 |
+| SCENA 4 | il torrione, la mano sul corno (solo se il corno non ha ancora suonato) | Mercer lead | 2 |
 | SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
 | SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
-| SCENA 4 | la colonna, il primo sguardo | LotR lead | 8 |
+| SCENA 4 | la colonna, il primo sguardo | LotR lead | 10 |
 | SCENA 4 | la colonna, il conto | Salvatore lead | 7 |
 | SCENA 4 | la colonna, i comandi | Game of Thrones lead | 9 |
-| SCENA 4 | la colonna, l'ombra | Tolkien lead | 6 |
+| SCENA 4 | la colonna, il cavaliere | Tolkien lead | 6 |
 | SCENA 5 | la Sala del Trono Ancestrale | Casa di Davide lead | 8 |
 | SCENA 6 | il cortile interno | Mercer lead | 7 |
 | SCENA 7 | le mura, il drago | Tolkien lead | 8 |
