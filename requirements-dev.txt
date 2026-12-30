@@ -48,7 +48,7 @@ pip-audit>=2.10.1
 # qui e non in requirements.txt: al DM non serve per stampare.
 # Pavimento 1.24.11 dal 2026-10-10 (la prima con wheel per Python 3.13),
 # 1.28.2 dal 2026-10-11 con gli aggiornamenti di Dependabot della #228.
-pymupdf>=2.2
+pymupdf>=2.3
 
 # ADR-0084 (DM, 2026-10-08: «obbligatoria nel collaudo»). La linea di vista di
 # `collaudo_mappe.py`: M4 esatta su tutte le 43.423 celle del corpus in 0,7 s,
@@ -123,12 +123,12 @@ opencv-python-headless==5.1.0.95
 # aggiornamento di Dependabot che porta rilievi nuovi si legge, non si subisce.
 # Misura in plans/esperimenti/piattaforma-2026-10-23/MISURE.md. MIT. Solo
 # sviluppo: il DM non lo esegue.
-ruff==0.17.7
+ruff==0.17.8
 
 # ADR-0099, D3 di PIANO-PIATTAFORMA (DM, 2026-10-23): i test in parallelo, in
 # canale stable dal 2026-11-25 (P4, D8): il passo pytest del job principale li usa. In
 # locale la suite passa da 219 s a 67 s su 4 core. MIT.
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 
 # R-304: mutanti su `dmcore/formule.py` e sui parser di R-301 e R-302. Canale
 # UNSTABLE (ADR-0099): nessun passo di CI lo esegue, si lancia a mano con
