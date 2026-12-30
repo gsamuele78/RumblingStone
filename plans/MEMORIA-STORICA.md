@@ -8108,3 +8108,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prima, la frase «vi ha visti e riconosciuti» o «Fauci vi riconosce» stava nei master; dopo, il comando del criterio a di R-385 non trova niente. Riquadro «Ricorda» in lettura a freddo: 3 su 4 dopo due giri, e i ritocchi successivi non sono stati riletti. Il formato «torna in / viene da», provato sugli echi, è stato letto per intero 0 volte su 3 e non è entrato.
 - **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
 - **Numero:** MS-0649.
+
+### MS-???? · 2026-12-30 · Cannocchiale, Scena 4 e sabotaggio di notte (bozza in attesa di Jfs)
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc-08 scena 4 cannocchiale dara osservare sabotaggio notturno carro catapulte orchi di guardia ripiano torrione ronda worg
+- **Origine:** messaggi di Jfs del 30/12 sul cannocchiale, sul sabotaggio e sulle mappe notturne; card «Carro dei viveri e catapulte» e «Togli tutte e tre».
+- **Testo:** il cannocchiale ingrandisce dieci volte e chiede una prova per zona. La discesa di notte ha una via sola di 530 m a sud della colonna, con la coppia di sentinelle A alle catapulte e la B al carro. Gli orchi di guardia stanno a circa +28 m sul versante est; la cengia dei pregen sale a ovest.
+- **Decisioni:** tre regole della Scena 4 tolte (card di Jfs); vale la panoramica per la quota del ripiano (coordinatore); la via diritta si toglie (coordinatore).
+- **Misura:** con invisibilità 48% il carro e 23% carro e una catapulta, 24% e 12% con la squadra viva; senza, 26% e 7%, 7% e 2%. Lettore a freddo: un rosso, corretto. INFERRED aperti a 228.
+- **Questioni aperte:** in attesa di Jfs: box «ripiano più basso della torre», sentiero degli orchi, cinque bande da dieci, ripari, squadra di notte; la proposta sulle date della sosta non è applicata.
+- **Numero:** MS-????.
