@@ -212,7 +212,7 @@ ALTEZZA TOTALE: 18 m
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
 1. Dara ha **cinque round**: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
 2. Col cannocchiale (×20) la distanza è già dentro le soglie; senza si vede solo la massa, senza prova. Nessun bonus per l'altezza.
-3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** la palude e il drago.
+3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** la mandibola, la sella e il cavaliere (il drago si vede senza prova).
 
 **FASE 4 - USCITA:**
 - **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono.
@@ -415,7 +415,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 6 ; B15 ; Worg nel recinto, coi cavalieri goblin (GS 3 cad.)
 @mark 7 ; AE23 ; Doom Hand Warpriests e Shamani Draconici, sparsi fra i blocchi (chierici e adepti)
 @mark 8 ; AC30 ; Sentinelle hobgoblin ai varchi dello steccato
-@mark 9 ; AE59 ; Fauci di Palude, sommerso nell'acqua nera (Drago Nero Vecchio)
+@mark 9 ; AE59 ; Fauci di Palude, di giorno in volo sul fianco ovest sopra i cinquanta orchi; la palude è la sua tana (Drago Nero Vecchio)
 @mark 10 ; AH56 ; Il cavaliere hobgoblin, in piedi sulla riva accanto alla sella
 @path Pattuglia perimetrale worg (loop) ; B3 BG3 BG52 B52 loop ; #d62828
 @zone AB36-AG39 ; La tenda nera di Grimjaw: padiglione a tre pali, 18 × 12 m col telo, sola in mezzo alla piazza
@@ -433,7 +433,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Recinto dei worg | A-C righe 09-21 | Worg Riders | 25 + 25 | steccato contro il fianco ovest |
 | Parco d'assedio | S-AR righe 47-52 | **Gorthak** (AD48), 4 catapulte, carri e botti dei viveri, 8 Giganti delle Colline e 2 Ettin seduti dietro i carri | 1 + 8 + 2 | le figure «alte quanto le tende in piedi» |
 | War Adepts | con i chierici, la notte nelle tende dei capi | War Adepts | 20 | — |
-| La palude | righe 54-60 | **Fauci di Palude** sommerso (AD58), il cavaliere hobgoblin sulla riva (AH56) | 1 + 1 | l'acqua che si muove contro corrente |
+| La palude | righe 54-60 | la tana di Fauci di Palude (AD58), vuota di giorno; il cavaliere hobgoblin vola con lui | 1 + 1 | l'acqua che si muove contro corrente |
 
 La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal fossato, è la MAPPA 1 REVISED di `Hammerfist-L2-REVISED-Ultra-Clear.md`: all'alba l'orda sale dagli accampamenti dell'assedio, a 500 m-1 km dalle mura, per la strada a tornanti e si schiera lì.
 
@@ -445,7 +445,7 @@ La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal
 - **Sotto 20:** la massa, senza numeri: «sembrano migliaia».
 - **CD 20:** il conto, novecento, e gli otto giganti dietro i carri.
 - **CD 25:** i comandi, cioè Grimjaw alla tenda nera, Gorthak fra le catapulte, i chierici di Tiamat; è l'«Intelligence completa», la leva del Giorno 1.
-- **CD 30:** la palude, l'ombra del drago e il suo cavaliere.
+- **CD 30:** la mandibola, la sella e il cavaliere (il drago si vede senza prova).
 - Col cannocchiale (×20) la distanza è già dentro le soglie; senza si vede solo la massa. Le rotte d'approccio, il pendio davanti al Cancello, si vedono senza prova.
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE
