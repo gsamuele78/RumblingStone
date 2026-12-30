@@ -41,10 +41,14 @@ Gli standard di fatto per questo problema sono noti: epic e milestone con defini
 **Decisione.** Il coordinatore approva un'eccezione stretta. Una PR è un lotto di Visti se il corpo porta, oltre a «Nodo: R-410», una riga `Visto-lotto: R-nnn · k/n` per ogni nodo che firma. `--diff-nodo` la ammette solo se:
 
 - ogni nodo cambiato passa da `[ ]` o `[~]` a `[x]`, riceve `Visto: #PR · SHA · data · chi` sulla riga «Padre:» e al più spunta caselle di criteri; nessun'altra riga del piano cambia, fuori da quelle di R-410, e nessun nodo entra o esce;
-- i nodi sono al massimo 10;
+- i nodi sono al massimo 10, contando insieme Visti e «Resta-aperto»;
 - ogni nodo ha «Criteri:», tutti con un comando e tutti spuntati; la CI li rilancia sul codice della PR, escono tutti 0 e `k/n` coincide con la sua misura.
 
-Senza righe `Visto-lotto:` il cancello è quello di prima.
+Il lotto può anche dichiarare che un nodo **resta aperto**, con la riga `Resta-aperto-lotto: R-nnn` nel corpo. Nel piano cambia solo la riga «Padre:», che riceve `Resta-aperto: `comando` esce N; manca: che cosa` (o `oltre il tempo` al posto di `esce N`): niente `[x]`, niente Visto, nessuna casella. Il comando è uno dei criteri del nodo, la CI lo rilancia e boccia se passa. L'esito scritto non si confronta con quello della CI. Un nodo che resta aperto non è chiuso: `--appesi` e `--rientro` lo mostrano a parte e lo tengono nel totale.
+
+Il controllo del lotto ha un job suo in `piano.yml`, «Lotto di Visti, prove rilanciate», senza `continue-on-error` e senza condizioni su bot, data o `PIANO_OFF`: gira quando il corpo nomina `-lotto:`. **Non blocca il merge da solo**: il ruleset di `main` richiede cinque job di `ci.yml`, e aggiungere questo è un'impostazione del proprietario.
+
+Senza righe `Visto-lotto:` o `Resta-aperto-lotto:` il cancello è quello di prima.
 
 **Conseguenze.** I nodi con un criterio senza comando, o senza criteri, restano a una PR ciascuno. La CI prova i criteri, non che il `#PR` citato nel Visto sia quello giusto: quello lo guarda chi rivede. Accanto, `--appesi` elenca i piani aperti senza nodo e i nodi provati con PR unita senza Visto; un nodo che resta aperto per una ragione lo scrive in `Resta-aperto:` sulla riga «Padre:». In `piano.yml` avvisa e non boccia (canale testing).
 

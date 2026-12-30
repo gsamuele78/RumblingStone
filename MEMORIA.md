@@ -88,7 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-30 | … | R-265 (resta aperto): il torrione di vedetta di ARC-08 (storia, tre vie, salita… | Fase 2 della Scena 4 sul testo approvato dal DM il 26/12; Fase 1 coi tornanti: cengia di roccia sotto i tratti dritti, 187,5 m, pattuglia 63 round; mappe appro… |
 | 2026-12-30 | … | R-409…R-417: nodi per il lavoro dell'ordine del repo che non ne aveva uno (cont… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
-| 2026-12-30 | … | R-409: eccezione «lotto di Visti» in `--diff-nodo` (al massimo 10 nodi, prove r… | 🟡 15 test nuovi verdi; il passo in `piano.yml` è non bloccante; sul piano vero `--appesi` trova 10 piani aperti senza nodo e 32 nodi provati senza Visto; non a… |
+| 2026-12-30 | … | R-409: eccezione «lotto di Visti» in `--diff-nodo` (al massimo 10 nodi fra Vist… | 🟡 test verdi; `--appesi` in `piano.yml` è non bloccante; il job del lotto può fallire ma non è fra i controlli richiesti dal ruleset di `main`; non ancora gira… |
 | 2026-12-30 | … | R-418: le milestone non vanno in stallo (`--check` boccia la dipendenza aperta… | 🟡 `--check` integro (prima 1 violazione, R-322); R-410 resta da fare |
 | 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |

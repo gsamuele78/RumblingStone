@@ -1442,7 +1442,7 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-409** Due controlli non bloccanti: un piano aperto senza nodo, e un nodo coi criteri veri e la PR unita senza Visto
   - Padre: G · Resp: `piattaforma` → `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
-  - Chiusura: `diff_nodo` ammette una PR di Visti a lotto, al massimo 10 nodi, che aggiunge solo righe Visto e caselle già provate, con accanto a ogni nodo l'esito della prova rilanciata (l'eccezione sta in ADR-0161). `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
+  - Chiusura: `diff_nodo` ammette una PR di Visti a lotto, al massimo 10 nodi, che aggiunge solo righe Visto e caselle già provate, oppure «Resta-aperto:» con la prova che non passa e che cosa manca, con accanto a ogni nodo l'esito della prova rilanciata (l'eccezione sta in ADR-0161). `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
   - Misura: `python3 scripts/piano_ripresa.py --appesi`; oggi l'opzione non esiste.
   - Criteri:
     - [ ] il comando ha i test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k appesi`
@@ -1452,7 +1452,7 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-410** I Visti arretrati: ogni nodo finito su main ha il suo, o dice perché resta aperto
   - Padre: F · Resp: `autore-documenti`, prove rilanciate prima di ogni Visto · Dip: R-409 · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
-  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. I nodi coi criteri tutti a comando si firmano a lotti, al massimo 10 per PR (ADR-0161, «lotto di Visti»); gli altri una PR per nodo.
+  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. I nodi coi criteri tutti a comando si firmano a lotti, al massimo 10 per PR contando anche i «Resta-aperto:» (ADR-0161, «lotto di Visti»); gli altri una PR per nodo.
   - Misura: `python3 scripts/piano_ripresa.py --appesi`: il conto dei nodi da firmare. Partenza del 30/12: circa 55 (22 coi criteri veri, 25 con soli criteri non verificabili, 8 senza criteri).
   - Criteri:
     - [ ] nessun nodo con la PR unita e i criteri a comando resta senza Visto né motivo · `python3 scripts/piano_ripresa.py --appesi --check --senza-prove`

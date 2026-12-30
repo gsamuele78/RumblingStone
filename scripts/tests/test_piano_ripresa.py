@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -1954,6 +1955,9 @@ def piano_lotto(*nodi):
 
 VISTO = "#77 · abcdef12 · 2026-12-02 · chi"
 APERTO = (" ", "prova", "true")
+ROSSO = (" ", "collaudo", "false")
+MOTIVO = " · Resta-aperto: `true` esce 1; manca: il collaudo al tavolo"
+RESTA = " · Resta-aperto: `false` esce 1; manca: il collaudo al tavolo"
 
 
 class LottoVisti(unittest.TestCase):
@@ -2093,7 +2097,7 @@ class Appesi(unittest.TestCase):
             nodo_lotto("R-004", criteri=()),                                         # senza criteri
             nodo_lotto("R-005", "x", VISTO),                                         # ha il Visto
             nodo_lotto("R-006"),                                                     # nessuna PR
-            nodo_lotto("R-007", extra=" · Resta-aperto: manca il collaudo"),         # motivo scritto
+            nodo_lotto("R-007", extra=MOTIVO),                                            # motivo scritto
             nodo_lotto("R-008", criteri=((" ", "sé stesso", "python3 scripts/piano_ripresa.py --appesi --check"),)))
         tr = ("R-001", "R-002", "R-003", "R-004", "R-005", "R-007", "R-008")
         r = self.corri(piano, "--check", trailer=tr)
@@ -2102,10 +2106,10 @@ class Appesi(unittest.TestCase):
         self.assertIn("1. R-001", r.stdout)
         for i in ("R-002", "R-003", "R-004", "R-005", "R-006", "R-008"):
             self.assertNotIn(i, r.stdout)
-        self.assertIn("con il motivo scritto: 1", r.stdout)
+        self.assertIn("di cui con «Resta-aperto:» 1", r.stdout)
 
     def test_appesi_check_esce_0_senza_arretrati(self):
-        piano = piano_lotto(nodo_lotto("R-007", extra=" · Resta-aperto: manca il collaudo"), nodo_lotto("R-006"))
+        piano = piano_lotto(nodo_lotto("R-007", extra=MOTIVO), nodo_lotto("R-006"))
         r = self.corri(piano, "--check", trailer=("R-007",))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
@@ -2162,6 +2166,18 @@ class Stalli(unittest.TestCase):
         r = self.check(nodo_ms("R-001", "v1.2.0", "!", extra=" · Blocca-release: sì"))
         self.assertNotIn("non tiene ferma", r.stdout)
 
+    def test_regge_le_release_successive_v170_e_v180(self):
+        reg = json.dumps({"milestone": [{"numero": n, "versione": v, "titolo": "t", "criteri": []}
+                                        for n, v in ((6, "1.6.0"), (7, "1.7.0"), (8, "1.8.0"))]})
+        def check(a, b):
+            return esegui_ms(nodo_ms("R-001", a, dip="R-002") + "\n" + nodo_ms("R-002", b), "--check", registro=reg)
+        for a, b in (("v1.6.0", "v1.7.0"), ("v1.7.0", "v1.8.0")):
+            r = check(a, b)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn(f"è su {a} ma dipende da R-002, aperto su {b}", r.stdout)
+        for a, b in (("v1.8.0", "v1.7.0"), ("v1.7.0", "v1.7.0")):
+            self.assertEqual(check(a, b).returncode, 0)
+
     def test_spostato_due_volte_torna_a_jfs(self):
         r = self.check(nodo_ms("R-001", "v1.10.0", extra=" · Spostato: v1.2.0→v1.6.0→v1.10.0"))
         self.assertEqual(r.returncode, 0, r.stdout)
@@ -2183,6 +2199,115 @@ class Stalli(unittest.TestCase):
             self.assertEqual(m.diff_nodo(base, testa, "nuovo"), ["R-002 cambiato ma la PR dichiara nuovo"])
 
 
+class LottoRestaAperto(unittest.TestCase):
+    """R-409: nel lotto un nodo può restare aperto, se dice quale prova non passa e che cosa manca."""
+
+    prova = LottoVisti.prova
+    boccia = LottoVisti.boccia
+
+    def coppia(self, extra=RESTA, criteri=(ROSSO,), **testa):
+        base = piano_lotto(nodo_lotto("R-001", criteri=criteri), nodo_lotto("R-410", criteri=()))
+        dopo = piano_lotto(nodo_lotto("R-001", criteri=criteri, extra=extra, **testa), nodo_lotto("R-410", criteri=()))
+        return base, dopo
+
+    def resta(self, *a, righe=("Resta-aperto-lotto: R-001",), **kw):
+        return self.prova(*self.coppia(*a, **kw), righe=righe)
+
+    def test_lotto_visti_resta_aperto_ammesso(self):
+        r = self.resta()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("lotto di Visti: 1 nodi", r.stdout)
+
+    def test_lotto_visti_resta_aperto_senza_motivo(self):
+        for nome, valore in {"vuoto a parole": "manca il collaudo al tavolo",
+                             "senza comando": "esce 1; manca: il collaudo al tavolo",
+                             "senza esito": "`false`; manca: il collaudo al tavolo",
+                             "esito zero": "`false` esce 0; manca: il collaudo al tavolo",
+                             "senza cosa manca": "`false` esce 1",
+                             "cosa manca vuota": "`false` esce 1; manca: poco",
+                             "campo in coda": "`false` esce 1; manca: il collaudo al tavolo · Ordine: 3"}.items():
+            with self.subTest(nome):
+                self.boccia(self.resta(extra=f" · Resta-aperto: {valore}"), "R-001")
+
+    def test_lotto_visti_resta_aperto_il_comando_deve_essere_un_criterio(self):
+        self.boccia(self.resta(extra=" · Resta-aperto: `exit 1` esce 1; manca: il collaudo al tavolo"), "non è un criterio")
+
+    def test_lotto_visti_resta_aperto_la_prova_che_passa_e_bocciata(self):
+        self.boccia(self.resta(extra=MOTIVO, criteri=(APERTO,)), "passa")
+
+    def test_lotto_visti_resta_aperto_non_chiude_il_nodo(self):
+        self.boccia(self.resta(casella="x"), "R-001")
+        self.boccia(self.resta(visto=VISTO), "R-001")
+
+    def test_lotto_visti_resta_aperto_va_dichiarato(self):
+        self.boccia(self.resta(righe=("Resta-aperto-lotto: R-002",)), "Resta-aperto-lotto: R-001")
+
+    def test_lotto_visti_il_tetto_conta_visti_e_resta_aperto_insieme(self):
+        for quanti, rc in ((10, 0), (11, 1)):
+            firme = [f"R-{n:03d}" for n in range(1, 7)]
+            aperti = [f"R-{n:03d}" for n in range(7, quanti + 1)]
+            base = piano_lotto(*[nodo_lotto(i, criteri=(APERTO,)) for i in firme],
+                               *[nodo_lotto(i, criteri=(ROSSO,)) for i in aperti])
+            dopo = piano_lotto(*[nodo_lotto(i, "x", VISTO) for i in firme],
+                               *[nodo_lotto(i, criteri=(ROSSO,), extra=RESTA) for i in aperti])
+            righe = [f"Visto-lotto: {i} · 1/1" for i in firme] + [f"Resta-aperto-lotto: {i}" for i in aperti]
+            r = self.prova(base, dopo, righe)
+            self.assertEqual(r.returncode, rc, r.stdout + r.stderr)
+
+
+class RestaApertoNelConto(unittest.TestCase):
+    """R-409: un Resta-aperto non chiude niente: il totale dei nodi con PR entrata non scende."""
+
+    radice = Appesi.radice
+    corri = Appesi.corri
+
+    def piano(self, extra):
+        return piano_lotto(nodo_lotto("R-001", criteri=(ROSSO,), extra=extra), nodo_lotto("R-002", criteri=(ROSSO,)))
+
+    def test_appesi_mostra_a_parte_i_resta_aperto_senza_scalarli_dal_totale(self):
+        for extra, aperti in (("", 0), (RESTA, 1)):
+            r = self.corri(self.piano(extra), trailer=("R-001", "R-002"))
+            self.assertIn(f"Nodi con PR entrata e senza Visto: 2, di cui con «Resta-aperto:» {aperti}", r.stdout)
+
+    def test_appesi_non_accetta_un_motivo_senza_prova(self):
+        r = self.corri(self.piano(" · Resta-aperto: poi si vede"), "--senza-prove", "--check", trailer=("R-001",))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("senza Visto né motivo: 1", r.stdout)
+
+    def test_appesi_rientro_mostra_a_parte_i_resta_aperto(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.radice(d, self.piano(RESTA), trailer=("R-001", "R-002"))
+            r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-02", "--rientro"],
+                               capture_output=True, text=True, timeout=60)
+        self.assertIn("Nodi con PR entrata senza chiusura: 2, di cui 1 restano aperti con un motivo scritto", r.stdout)
+        self.assertIn("R-001 resta aperto con motivo", r.stdout)
+        self.assertNotIn("R-001 ha una PR entrata", r.stdout)
+        self.assertIn("R-002 ha una PR entrata", r.stdout)
+
+
+class LottoInCI(unittest.TestCase):
+    """R-409: la prova del lotto gira in un job suo di piano.yml che niente salta e che può fallire."""
+
+    def job(self):
+        flusso = (REPO / ".github" / "workflows" / "piano.yml").read_text(encoding="utf-8")
+        self.assertIn("\n  lotto:\n", flusso, "piano.yml non ha il job «lotto»")
+        corpo = flusso.split("\n  lotto:\n", 1)[1]
+        fine = re.search(r"^  [A-Za-z0-9_-]+:\s*$", corpo, flags=re.M)
+        return "\n".join(r for r in corpo[:fine.start() if fine else None].splitlines() if not r.strip().startswith("#"))
+
+    def test_lotto_visti_in_ci_non_si_salta_e_boccia(self):
+        job = self.job()
+        self.assertEqual(re.findall(r"^\s*if:\s*(.+)$", job, flags=re.M),
+                         ["github.event_name == 'pull_request' && contains(github.event.pull_request.body, '-lotto:')"],
+                         "una sola condizione: niente bot, data o variabile, né sul job né sui passi")
+        for vietato in ("continue-on-error", "vars.", "github.actor", "created_at", "exit 0", "|| true"):
+            self.assertNotIn(vietato, job)
+        self.assertLess(job.index("requirements-dev.txt"), job.index("--diff-nodo"),
+                        "senza le dipendenze ogni prova fallisce e un Resta-aperto passerebbe per sbaglio")
+        for voluto in ("--corpo", "bats@", "GH_TOKEN", "fetch-depth: 0"):
+            self.assertIn(voluto, job)
+
+
 class AppesiSenzaProve(unittest.TestCase):
     """R-410: ciò che si legge senza rilanciare i criteri, più severo del conto con le prove."""
 
@@ -2192,7 +2317,7 @@ class AppesiSenzaProve(unittest.TestCase):
         piano = piano_lotto(
             nodo_lotto("R-001", criteri=((" ", "lenta", "touch eseguito && false"),)),
             nodo_lotto("R-003", criteri=((" ", "a parole", ""),)),
-            nodo_lotto("R-007", extra=" · Resta-aperto: manca il collaudo"))
+            nodo_lotto("R-007", extra=MOTIVO))
         with tempfile.TemporaryDirectory() as d:
             self.radice(d, piano, trailer=("R-001", "R-003", "R-007"))
             r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--appesi", "--check", "--senza-prove"],

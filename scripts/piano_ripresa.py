@@ -414,19 +414,30 @@ def fonti_thread(dati) -> dict[str, str] | None:
 
 
 def rientri(punti: list[dict], oggi: dt.date, d: dict, titoli: list[str] | None,
-            lavoro: dict[str, tuple[str, str]] | None = None) -> list[str]:
+            lavoro: dict[str, tuple[str, str]] | None = None, testo: str = "") -> list[str]:
     """Per ogni deviazione, il messaggio che dice come riportare il lavoro nel piano.
 
     `lavoro` è l'uscita di `lavoro_in_git`: se c'è, un nodo non [x] con una PR entrata senza
     «Chiude: sì» (il Visto al merge l'ha saltata) riceve la proposta di Visto, da dare solo
     se il criterio della sua Misura è soddisfatto."""
     out: list[str] = []
+    import stato_compito
+
+    entrati = con_pr_entrata(punti, lavoro)
+    motivati = []
     for n, (dove, chiude) in sorted((lavoro or {}).items()):
         p = next((x for x in punti if x["id"] == n), None)
-        if p and p["stato"] != "x" and chiude != "sì":
+        if n in entrati and resta_aperto(p, stato_compito.criteri(testo, n)):
+            motivati.append(f"{n} resta aperto con motivo (PR entrata: {dove}): {p['campi']['Resta-aperto']}")
+        elif p and p["stato"] != "x" and chiude != "sì":
             out.append(f"{n} ha una PR entrata senza «Chiude: sì» ({dove}): se il criterio della sua Misura è soddisfatto, "
                        f"aggiungi «Visto: #PR · data · chi» e [x] con `piano_ripresa.py --visto {n} PR SHA CHI`; "
                        "se no, resta com'è.")
+    if motivati:
+        out.append(f"Nodi con PR entrata senza chiusura: {len(entrati)}, di cui {len(motivati)} restano aperti con un "
+                   "motivo scritto (elencati a parte, non chiusi).")
+        for riga in motivati:
+            out.append(riga)
     for n in (d.get("non_citate") or []) if d.get("misurata") else []:
         out.append(f"PR #{n} non ha un nodo. Aggiungi sotto un'ondata: «- [~] **R-nnn** Titolo» con "
                    f"«Padre: X · Resp: … · Dip: …», «Chiusura:», «Misura:» e cita #{n} nel titolo; "
@@ -592,7 +603,7 @@ def taglia(righe: list[str], limite: int, prefisso: str = "  ", tieni=None) -> l
     return mostrate + ([f"{prefisso}… e altri {resto} (`--limite 0` per tutti)"] if resto else [])
 
 
-TIPI_RIENTRO = ("ha una PR entrata senza", "non ha un nodo. Aggiungi sotto", "non ha un nodo. Aggiungi «Thread",
+TIPI_RIENTRO = ("Nodi con PR entrata senza chiusura", "resta aperto con motivo", "ha una PR entrata senza", "non ha un nodo. Aggiungi sotto", "non ha un nodo. Aggiungi «Thread",
                 "è [x] senza prova", "attende Jfs e non ha una card", "è aperto da", "è [~] ma nessun thread")
 
 
@@ -1504,11 +1515,31 @@ def diff_nodo(base: str, testa: str, nodo: str, main: str | None = None) -> list
 NODO_LOTTO, TETTO_LOTTO = "R-410", 10
 RE_RIGA_LOTTO = re.compile(r"^Visto-lotto:\s*(R-\d+)\s*·\s*(\d+)/(\d+)\s*$")
 RE_VISTO_LOTTO = re.compile(r" · Visto: #\d+ · [0-9a-f]{7,40} · \d{4}-\d{2}-\d{2} · [^·]+")
+RE_APERTO_LOTTO = re.compile(r"^Resta-aperto-lotto:\s*(R-\d+)\s*$")
+INIZIO_RESTA = " · Resta-aperto: "
+# Il motivo di un nodo che resta aperto: il comando che non passa, il suo esito, che cosa manca (almeno 10 caratteri).
+RE_MOTIVO = re.compile(r"`([^`]+)` (?:esce [1-9]\d*|oltre il tempo); manca: \S[^·]{9,}")
+FORMA_MOTIVO = "«Resta-aperto: `comando` esce N (o «oltre il tempo»); manca: che cosa»"
+
+
+def comando_del_motivo(valore: str) -> str | None:
+    """Il comando che un «Resta-aperto:» ben scritto dà per non passato; None se manca comando, esito o cosa manca."""
+    m = RE_MOTIVO.fullmatch(valore.strip())
+    return m.group(1) if m else None
+
+
+def resta_aperto(p: dict, criteri: list[dict] | None) -> bool:
+    """Il nodo ha un motivo scritto per restare aperto. Se ha criteri a comando il motivo deve nominarne uno nella
+    forma di `FORMA_MOTIVO`; se non ne ha, basta che qualcosa sia scritto."""
+    valore = p["campi"].get("Resta-aperto", "").strip()
+    comandi = {c["comando"] for c in criteri or [] if c["comando"]}
+    return comando_del_motivo(valore) in comandi if comandi else bool(valore)
 
 
 def righe_lotto(corpo: str) -> list[str]:
-    """Le righe «Visto-lotto:» del corpo di una PR: se ce n'è una, la PR si dichiara lotto di Visti."""
-    return [r.strip() for r in RE_COMMENTO_HTML.sub("", corpo).splitlines() if r.startswith("Visto-lotto:")]
+    """Le righe «Visto-lotto:» e «Resta-aperto-lotto:» del corpo: se ce n'è una, la PR si dichiara lotto di Visti."""
+    return [r.strip() for r in RE_COMMENTO_HTML.sub("", corpo).splitlines()
+            if r.startswith(("Visto-lotto:", "Resta-aperto-lotto:"))]
 
 
 def _senza_blocco(testo: str, nodo: str) -> list[str]:
@@ -1526,11 +1557,14 @@ def _senza_blocco(testo: str, nodo: str) -> list[str]:
 
 
 def _cambio_ammesso(a: str, b: str) -> str | None:
-    """Che cosa di permesso trasforma la riga `a` nella riga `b`: casella, visto, criterio; None se altro."""
+    """Che cosa di permesso trasforma la riga `a` nella riga `b`: casella, visto, criterio, resta; None se altro."""
     if RE_PUNTO.match(a) and re.sub(r"^- \[[ ~]\]", "- [x]", a) == b:
         return "casella"
     if a.startswith("  - Padre:") and "Visto:" not in a and b.startswith(a) and RE_VISTO_LOTTO.fullmatch(b[len(a):]):
         return "visto"
+    if a.startswith("  - Padre:") and "Visto:" not in a and "Resta-aperto:" not in a and b.startswith(a + INIZIO_RESTA) \
+            and RE_MOTIVO.fullmatch(b[len(a) + len(INIZIO_RESTA):]):
+        return "resta"
     if a.startswith("    - [ ] ") and b == "    - [x] " + a[len("    - [ ] "):]:
         return "criterio"
     return None
@@ -1545,12 +1579,16 @@ def diff_lotto(base: str, testa: str, nodo: str, righe: list[str], radice: Path)
     a, b = _senza_blocco(base, NODO_LOTTO), _senza_blocco(testa, NODO_LOTTO)
     err: list[str] = []
     dichiarati: dict[str, tuple[int, int]] = {}
+    aperti: set[str] = set()
     for r in righe:
-        m = RE_RIGA_LOTTO.match(r)
-        if not m or m.group(1) in dichiarati:
-            err.append(f"lotto di Visti: «{r}» non va: una riga per nodo, «Visto-lotto: R-nnn · k/n»")
-        else:
+        m = RE_RIGA_LOTTO.match(r) or RE_APERTO_LOTTO.match(r)
+        if not m or m.group(1) in dichiarati or m.group(1) in aperti:
+            err.append(f"lotto di Visti: «{r}» non va: una riga per nodo, «Visto-lotto: R-nnn · k/n» "
+                       "o «Resta-aperto-lotto: R-nnn»")
+        elif len(m.groups()) == 3:
             dichiarati[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+        else:
+            aperti.add(m.group(1))
     if len(a) != len(b):
         ida, idb = {p["id"] for p in leggi(base)}, {p["id"] for p in leggi(testa)}
         nodi = "".join(f", {i} aggiunto" for i in sorted(idb - ida)) + "".join(f", {i} tolto" for i in sorted(ida - idb))
@@ -1567,23 +1605,39 @@ def diff_lotto(base: str, testa: str, nodo: str, righe: list[str], radice: Path)
             continue
         tipo = _cambio_ammesso(x, y)
         if qui is None or tipo is None:
-            err.append(f"lotto di Visti: {qui or 'testo fuori dai nodi'}: cambio non ammesso, «{y.strip()[:80]}»")
+            aiuto = f"; la forma è {FORMA_MOTIVO}" if "Resta-aperto:" in y else ""
+            err.append(f"lotto di Visti: {qui or 'testo fuori dai nodi'}: cambio non ammesso, «{y.strip()[-80:]}»{aiuto}")
         if qui is not None:
             cambiati.setdefault(qui, set()).add(tipo or "altro")
     if len(cambiati) > TETTO_LOTTO:
         err.append(f"lotto di Visti: {len(cambiati)} nodi cambiati, al massimo {TETTO_LOTTO}")
+    stato_base = {p["id"]: p["stato"] for p in leggi(base)}
     for i in cambiati:
+        if "resta" in cambiati[i]:
+            if cambiati[i] != {"resta"} or stato_base.get(i) == "x":
+                err.append(f"lotto di Visti: {i} resta aperto: cambia solo «Resta-aperto:», niente [x], Visto o criteri")
+            if i not in aperti:
+                err.append(f"lotto di Visti: {i} cambia ma nel corpo manca la riga «Resta-aperto-lotto: {i}»")
+            continue
         if "casella" not in cambiati[i]:
             err.append(f"lotto di Visti: {i} cambia senza passare a [x] da [ ] o [~]")
         if "visto" not in cambiati[i]:
             err.append(f"lotto di Visti: {i} non aggiunge «Visto: #PR · SHA · data · chi» sulla riga «Padre:»")
         if i not in dichiarati:
             err.append(f"lotto di Visti: {i} cambia ma nel corpo manca la riga «Visto-lotto: {i} · k/n»")
-    err += [f"lotto di Visti: {i} è dichiarato ma {i} non cambia" for i in dichiarati if i not in cambiati]
+    err += [f"lotto di Visti: {i} è dichiarato ma {i} non cambia" for i in [*dichiarati, *aperti] if i not in cambiati]
     if err:  # non si eseguono i comandi di un piano che il cancello ha già bocciato
         return err, len(cambiati)
     for i in cambiati:
         cs = stato_compito.criteri(testa, i)
+        if "resta" in cambiati[i]:
+            motivo = next(p["campi"]["Resta-aperto"] for p in leggi(testa) if p["id"] == i)
+            cmd = comando_del_motivo(motivo)
+            if cmd not in {c["comando"] for c in cs or []}:
+                err.append(f"lotto di Visti: {i}, «{cmd}» non è un criterio del nodo: il motivo nomina una sua prova")
+            elif stato_compito.esegui_criterio(cmd, radice):
+                err.append(f"lotto di Visti: {i}, la prova «{cmd}» passa: il nodo non resta aperto per quella")
+            continue
         if not cs:
             err.append(f"lotto di Visti: {i} non ha «Criteri:»: non c'è una prova da rilanciare, va in una PR sua")
             continue
@@ -1648,10 +1702,10 @@ def nodi_appesi(testo: str, punti: list[dict], lavoro: dict[str, tuple[str, str]
     per_id = {p["id"]: p for p in punti}
     motivati, muti, da_provare = [], [], {}
     for i, dove in sorted(con_pr_entrata(punti, lavoro, anche_chiude=True).items()):
-        if per_id[i]["campi"].get("Resta-aperto", "").strip():
+        cs = stato_compito.criteri(testo, i)
+        if resta_aperto(per_id[i], cs):
             motivati.append(i)
             continue
-        cs = stato_compito.criteri(testo, i)
         if not cs or any(not c["comando"] for c in cs):
             muti.append(i)
         elif not any(RE_PROVA_DI_SE.search(c["comando"]) for c in cs):
@@ -3073,16 +3127,20 @@ def main(argv: list[str] | None = None) -> int:
         for k, x in enumerate(orfani, 1):
             print(f"  {k}. {x}")
         quali = "a comando (non rilanciati)" if a.senza_prove else "veri"
+        print(f"Nodi con PR entrata e senza Visto: {len(con_pr_entrata(punti, lav, anche_chiude=True))}, "
+              f"di cui con «Resta-aperto:» {len(motivati)} (aperti: contano nel totale)")
+        for k, i in enumerate(motivati, 1):
+            print(f"  {k}. {i}: {next(p for p in punti if p['id'] == i)['campi']['Resta-aperto']}")
         print(f"Nodi coi criteri {quali} e PR unita, senza Visto né motivo: {len(veri)}")
         for k, x in enumerate(veri, 1):
             print(f"  {k}. {x}")
-        print(f"Con PR unita e senza Visto, fuori da questo conto: con il motivo scritto: {len(motivati)}; "
+        print(f"Con PR unita e senza Visto, fuori da questo conto oltre ai «Resta-aperto:»: "
               f"non verificabili (senza criteri o senza comando): {len(muti)}; con la prova che non passa o oltre il "
               f"tempo: {len(rossi)}")
         return 1 if a.check and veri else 0
     if a.rientro:
         lav = lavoro_in_git()
-        r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None)
+        r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None, testo)
         print("\n".join(taglia_rientri([f"- {x}" for x in r], a.limite)) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
         return 1 if a.check and errori else 0
     if a.milestone:
