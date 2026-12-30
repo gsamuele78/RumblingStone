@@ -87,7 +87,8 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-30 | … | R-265 (resta aperto): il torrione di vedetta di ARC-08 (storia, tre vie, salita… | Fase 2 della Scena 4 sul testo approvato dal DM il 26/12; Fase 1 coi tornanti: cengia di roccia sotto i tratti dritti, 187,5 m, pattuglia 63 round; mappe appro… |
-| 2026-12-30 | … | R-409…R-417: nodi per il lavoro dell'ordine del repo che non ne aveva uno (cont… |  |
+| 2026-12-30 | … | R-409…R-417: nodi per il lavoro dell'ordine del repo che non ne aveva uno (cont… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
+| 2026-12-30 | … | R-409: eccezione «lotto di Visti» in `--diff-nodo` (al massimo 10 nodi, prove r… | 🟡 15 test nuovi verdi; il passo in `piano.yml` è non bloccante; sul piano vero `--appesi` trova 10 piani aperti senza nodo e 32 nodi provati senza Visto; non a… |
 | 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-304, mutazioni con `mutmut` 3.10.0 (canale unstable, fuori CI) su formule e p… | 🟡 358 mutanti, sopravvissuti da 131 a 21; il nodo resta aperto: Jfs legge il rapporto, e R-302 si chiude prima |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-382: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-151: cronologia di ADR-0164 nei file dell'ARC-09, Azarr Kul in Fase 3 al Day… | 🟡 Il nodo resta aperto finché il controllo delle voci non gira da main dal 4 gennaio 2027; aperti il convoglio da Dauth, il +190 e l'EL delle scene a livello 13 |
-| 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 649 voci, l'ultima MS-0649 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 650 voci, l'ultima MS-0650 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

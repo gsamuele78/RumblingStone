@@ -152,7 +152,19 @@ jobs:
                 extra=(--main "$RUNNER_TEMP/main.md")
               fi ;;
           esac
-          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo" "${extra[@]}"
+          # R-409: con righe «Visto-lotto: R-nnn · k/n» nel corpo la PR è un lotto di Visti (ADR-0161);
+          # il comando rilancia i criteri di ogni nodo e confronta l'esito con la riga.
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo" --corpo "$RUNNER_TEMP/corpo.txt" "${extra[@]}"
+      - name: Il lavoro appeso (testing dal 2026-12-30)
+        # canale: testing dal 2026-12-30 (R-409). Piani aperti senza nodo, e nodi coi criteri veri e la
+        # PR unita senza Visto: avvisa e non boccia. Ultimo passo, perché esegue i criteri di più nodi.
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]')
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/piano_ripresa.py --appesi --check
 
   visto:
     name: Visto al merge

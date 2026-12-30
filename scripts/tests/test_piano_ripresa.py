@@ -1935,6 +1935,189 @@ class CollocaCompleto(unittest.TestCase):
         if d["avviso"]:
             warnings.warn("R-139 (completo): " + d["avviso"], stacklevel=1)  # un avviso, non un errore
 
+
+# ---------------------------------------------------------------- R-409: lotto di Visti e --appesi
+
+def nodo_lotto(i, casella=" ", visto="", criteri=(("x", "prova", "true"),), extra=""):
+    righe = [f"- [{casella}] **{i}** Titolo {i}",
+             f"  - Padre: A · Resp: thread · Dip: — · Dal: 2026-12-01{extra}" + (f" · Visto: {visto}" if visto else ""),
+             "  - Chiusura: fatto.", "  - Misura: `true`"]
+    if criteri:
+        righe.append("  - Criteri:")
+        righe += [f"    - [{m}] {t}" + (f" · `{c}`" if c else "") for m, t, c in criteri]
+    return "\n".join(righe) + "\n"
+
+
+def piano_lotto(*nodi):
+    return "**Schema**: 1\n\n## Ondata A\n\nIntroduzione.\n\n" + "\n".join(nodi)
+
+
+VISTO = "#77 · abcdef12 · 2026-12-02 · chi"
+APERTO = (" ", "prova", "true")
+
+
+class LottoVisti(unittest.TestCase):
+    """R-409: un lotto di Visti passa solo se ogni nodo cambia soltanto casella, Visto e caselle provate."""
+
+    def prova(self, base, testa, righe=("Visto-lotto: R-001 · 1/1",), nodo="R-410"):
+        with tempfile.TemporaryDirectory() as d:
+            radice = Path(d)
+            (radice / "plans").mkdir()
+            (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testa, encoding="utf-8")
+            (radice / "base.md").write_text(base, encoding="utf-8")
+            (radice / "corpo.txt").write_text(f"Nodo: {nodo}\n\n" + "\n".join(righe) + "\n", encoding="utf-8")
+            return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--diff-nodo", str(radice / "base.md"),
+                                   str(radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"), nodo, "--corpo",
+                                   str(radice / "corpo.txt")], capture_output=True, text=True, timeout=60)
+
+    def base(self, **kw):
+        kw.setdefault("criteri", (APERTO,))
+        return piano_lotto(nodo_lotto("R-001", **kw), nodo_lotto("R-410", criteri=()))
+
+    def dopo(self, **kw):
+        kw.setdefault("casella", "x")
+        kw.setdefault("visto", VISTO)
+        return piano_lotto(nodo_lotto("R-001", **kw), nodo_lotto("R-410", criteri=()))
+
+    def boccia(self, r, frase):
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn(frase, r.stdout)
+
+    def test_lotto_visti_ammesso_fino_a_dieci_nodi(self):
+        ids = [f"R-{n:03d}" for n in range(1, 11)]
+        base = piano_lotto(*[nodo_lotto(i, criteri=(APERTO,)) for i in ids], nodo_lotto("R-410", criteri=()))
+        testa = piano_lotto(*[nodo_lotto(i, "x", VISTO) for i in ids], nodo_lotto("R-410", "~", criteri=()))
+        r = self.prova(base, testa, [f"Visto-lotto: {i} · 1/1" for i in ids])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("lotto di Visti: 10 nodi", r.stdout)
+
+    def test_lotto_visti_oltre_dieci_nodi(self):
+        ids = [f"R-{n:03d}" for n in range(1, 12)]
+        base = piano_lotto(*[nodo_lotto(i, criteri=(APERTO,)) for i in ids])
+        testa = piano_lotto(*[nodo_lotto(i, "x", VISTO) for i in ids])
+        self.boccia(self.prova(base, testa, [f"Visto-lotto: {i} · 1/1" for i in ids]), "al massimo 10")
+
+    def test_lotto_visti_senza_dichiarazione_il_cancello_resta(self):
+        self.boccia(self.prova(self.base(), self.dopo(), righe=()), "R-001 cambiato")
+
+    def test_lotto_visti_vuole_il_nodo_del_lotto(self):
+        self.boccia(self.prova(self.base(), self.dopo(), nodo="R-002"), "Nodo: R-410")
+
+    def test_lotto_visti_vietato_cambiare_testo_campi_e_righe(self):
+        buona = self.dopo()
+        varianti = {
+            "titolo": buona.replace("Titolo R-001", "Altro titolo"),
+            "campo": buona.replace("Resp: thread", "Resp: altri", 1),
+            "ordine": buona.replace("Padre: A ·", "Padre: A · Ordine: 3 ·", 1),
+            "chiusura": buona.replace("Chiusura: fatto.", "Chiusura: quasi.", 1),
+            "testo del criterio": buona.replace("[x] prova", "[x] altra prova", 1),
+            "comando del criterio": buona.replace("· `true`\n", "· `true && true`\n", 1),
+            "intestazione": buona.replace("Introduzione.", "Introduzione cambiata."),
+            "riga aggiunta": buona.replace("  - Misura: `true`\n", "  - Misura: `true`\n  - Nota: x\n", 1),
+        }
+        for nome, testa in varianti.items():
+            with self.subTest(nome):
+                self.assertNotEqual(testa, buona)
+                self.boccia(self.prova(self.base(), testa), "lotto di Visti")
+
+    def test_lotto_visti_vietato_aggiungere_o_togliere_nodi(self):
+        self.boccia(self.prova(self.base(), self.dopo() + "\n" + nodo_lotto("R-003")), "lotto di Visti")
+        con = self.base() + "\n" + nodo_lotto("R-003")
+        self.boccia(self.prova(con, self.dopo()), "lotto di Visti")
+
+    def test_lotto_visti_vietato_senza_casella_o_senza_visto(self):
+        self.boccia(self.prova(self.base(), self.dopo(casella=" ")), "R-001")
+        self.boccia(self.prova(self.base(), self.dopo(visto="")), "Visto")
+        self.boccia(self.prova(self.base(), self.dopo(visto="a occhio")), "Visto")
+        self.boccia(self.prova(self.base(casella="!"), self.dopo()), "R-001")
+
+    def test_lotto_visti_vietata_la_prova_che_fallisce(self):
+        c = (("x", "prova", "false"),)
+        self.boccia(self.prova(self.base(criteri=((" ", "prova", "false"),)), self.dopo(criteri=c)), "non passa")
+
+    def test_lotto_visti_vietato_il_criterio_senza_comando(self):
+        base = self.base(criteri=(APERTO, (" ", "a parole", "")))
+        testa = self.dopo(criteri=(("x", "prova", "true"), ("x", "a parole", "")))
+        self.boccia(self.prova(base, testa, ["Visto-lotto: R-001 · 2/2"]), "senza comando")
+        self.boccia(self.prova(self.base(criteri=()), self.dopo(criteri=()), ["Visto-lotto: R-001 · 0/0"]), "non ha «Criteri:»")
+
+    def test_lotto_visti_vietato_il_criterio_lasciato_vuoto(self):
+        testa = self.dopo(criteri=(APERTO,))
+        self.boccia(self.prova(self.base(), testa), "non è spuntato")
+
+    def test_lotto_visti_vietato_esito_mancante_o_diverso(self):
+        self.boccia(self.prova(self.base(), self.dopo(), ["Visto-lotto: R-002 · 1/1"]), "manca la riga «Visto-lotto: R-001")
+        self.boccia(self.prova(self.base(), self.dopo(), ["Visto-lotto: R-001 · 2/2"]), "la CI misura 1/1")
+        self.boccia(self.prova(self.base(), self.dopo(), ["Visto-lotto: R-001 · 1/1", "Visto-lotto: R-002 · 1/1"]),
+                    "R-002 non cambia")
+        self.boccia(self.prova(self.base(), self.dopo(), ["Visto-lotto: R-001 ok"]), "Visto-lotto")
+
+
+class Appesi(unittest.TestCase):
+    """R-409: --appesi elenca i piani aperti senza nodo e i nodi provati, con PR unita, senza Visto."""
+
+    def radice(self, d, piano, indice="", trailer=()):
+        radice = Path(d)
+        (radice / "plans").mkdir()
+        (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(piano, encoding="utf-8")
+        (radice / "plans" / "INDEX.md").write_text("| Piano | Ambito | Stato |\n|---|---|---|\n" + indice, encoding="utf-8")
+        _git(radice, "init", "-q")
+        _git(radice, "add", "-A")
+        self.assertEqual(_git(radice, "commit", "-qm", "piano").returncode, 0)
+        for i in trailer:
+            self.assertEqual(_git(radice, "commit", "-qm", f"lavoro\n\nNodo: {i}", "--allow-empty").returncode, 0)
+        return radice
+
+    def corri(self, piano, *args, **kw):
+        with tempfile.TemporaryDirectory() as d:
+            self.radice(d, piano, **kw)
+            return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--appesi", *args],
+                                  capture_output=True, text=True, timeout=60)
+
+    def test_appesi_elenca_i_piani_aperti_senza_nodo(self):
+        riga = "| [{n}]({n}.md) | a | {s} |\n"
+        indice = "".join(riga.format(n=n, s=s) for n, s in (
+            ("PIANO-ORFANO", "🟡 in corso"), ("PIANO-CITATO-2026-10", "🔵 pianificato"),
+            ("PIANO-CHIUSO", "✅ completo, ex 🟡"), ("PIANO-CITATO-LUNGO", "🟡 aperto")))
+        piano = piano_lotto(nodo_lotto("R-001", extra=" · Fonte: PIANO-CITATO-LUNGO e PIANO-CITATO"))
+        r = self.corri(piano, indice=indice)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Piani aperti senza un nodo che li citi: 1", r.stdout)
+        self.assertIn("1. PIANO-ORFANO", r.stdout)
+
+    def test_appesi_conta_i_nodi_provati_con_pr_unita_senza_visto(self):
+        piano = piano_lotto(
+            nodo_lotto("R-001", criteri=(APERTO,)),                                  # conta
+            nodo_lotto("R-002", criteri=((" ", "no", "false"),)),                    # prova rossa
+            nodo_lotto("R-003", criteri=((" ", "a parole", ""),)),                   # non verificabile
+            nodo_lotto("R-004", criteri=()),                                         # senza criteri
+            nodo_lotto("R-005", "x", VISTO),                                         # ha il Visto
+            nodo_lotto("R-006"),                                                     # nessuna PR
+            nodo_lotto("R-007", extra=" · Resta-aperto: manca il collaudo"),         # motivo scritto
+            nodo_lotto("R-008", criteri=((" ", "sé stesso", "python3 scripts/piano_ripresa.py --appesi --check"),)))
+        tr = ("R-001", "R-002", "R-003", "R-004", "R-005", "R-007", "R-008")
+        r = self.corri(piano, "--check", trailer=tr)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("senza Visto né motivo: 1", r.stdout)
+        self.assertIn("1. R-001", r.stdout)
+        for i in ("R-002", "R-003", "R-004", "R-005", "R-006", "R-008"):
+            self.assertNotIn(i, r.stdout)
+        self.assertIn("con il motivo scritto: 1", r.stdout)
+
+    def test_appesi_check_esce_0_senza_arretrati(self):
+        piano = piano_lotto(nodo_lotto("R-007", extra=" · Resta-aperto: manca il collaudo"), nodo_lotto("R-006"))
+        r = self.corri(piano, "--check", trailer=("R-007",))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_appesi_senza_git_non_passa_in_silenzio(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "plans").mkdir()
+            (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(piano_lotto(nodo_lotto("R-001")), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--appesi", "--check"], capture_output=True,
+                               text=True, timeout=60, env={**os.environ, "GIT_CEILING_DIRECTORIES": str(Path(d).parent)})
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("non misurato", r.stderr)
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -8108,3 +8108,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `piano_ripresa.py --check` integro con 327 punti; i criteri dei nove nodi sono falsi alla nascita.
 - **Questioni aperte:** il numero MS è provvisorio, si assegna al via.
 - **Numero:** MS-0649.
+
+### MS-0650 · 2026-12-30 · I Visti arretrati si firmano a lotti, con la prova rilanciata dalla CI
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-409
+- **Temi:** lotto di visti diff-nodo appesi piani senza nodo visti arretrati criteri rilanciati piano.yml resta-aperto
+- **Origine:** nodo R-409; l'eccezione l'ha approvata il coordinatore.
+- **Testo:** una PR con «Nodo: R-410» e una riga `Visto-lotto: R-nnn · k/n` per nodo può firmare fino a 10 nodi. La CI rilancia i criteri e confronta il conto. `piano_ripresa.py --appesi` elenca i piani aperti senza nodo e i nodi provati con PR unita senza Visto; il campo `Resta-aperto:` tiene il motivo di chi resta aperto.
+- **Decisioni:** la prova si rilancia in CI e non si accetta dichiarata; i nodi con un criterio senza comando o senza criteri restano a una PR ciascuno; il lotto non ammette `Ordine`, `Card` o `Milestone` sui nodi firmati.
+- **Misura:** `--appesi` sul piano del 30/12: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili. In fila 714 secondi, con i comandi distinti in parallelo su 4 core circa 150.
+- **Questioni aperte:** il criterio di R-410 è `--appesi --check` e `stato_compito` chiude un criterio a 120 secondi; un nodo ha un criterio (`misura_stampa --tutti --check`) che da solo li supera. `diff_nodo` senza lotto non confronta le righe dei criteri degli altri nodi. Il numero MS è provvisorio.
+- **Numero:** MS-0650.
