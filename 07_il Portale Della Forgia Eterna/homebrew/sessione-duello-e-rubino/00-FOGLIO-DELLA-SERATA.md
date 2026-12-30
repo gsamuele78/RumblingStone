@@ -4,6 +4,8 @@
 
 **Si comincia così.** Leggi «Dove siamo», in testa al volume; descrivi il colpo di Artemis, già contato; fissa dove sta ognuno, poi iniziativa. Skullcrusher entra a **230 pf**, soglia di fuga **112**; le posizioni restano, re compreso; solo Tordek parte sul camminamento, accanto a Thorik, con tre round suoi `[CANONE — DM 2026-12-12, 19:24]` `[CANONE — DM 2026-12-12, 17:32]`. Al primo turno del drago la Presenza (Volontà CD 26, Thorik non tira) si tira prima di risolvere l'attacco `[CANONE — DM 2026-11-27, serata-30-11 n. 3]`. Il resto si decide al tavolo: regia, §1.
 
+**Vatore.** Alla ripresa compare sul camminamento, un passaggio breve: `ARC07-DEF-4` Scena 9, «Se tornano in volo».
+
 **Le scene possibili, nell'ordine**
 
 - **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago ha −2.

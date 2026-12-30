@@ -99,6 +99,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 **Si comincia così.** Leggi «Dove siamo», in testa al volume; descrivi il colpo di Artemis, già contato; fissa dove sta ognuno, poi iniziativa. Skullcrusher entra a **230 pf**, soglia di fuga **112**; le posizioni restano, re compreso; solo Tordek parte sul camminamento, accanto a Thorik, con tre round suoi. Al primo turno del drago la Presenza (Volontà CD 26, Thorik non tira) si tira prima di risolvere l'attacco. Il resto si decide al tavolo: regia, §1.
 
+**Vatore.** Alla ripresa compare sul camminamento, un passaggio breve: «Il Viaggio a 1.000 Anni fa» Scena 9, «Se tornano in volo».
+
 **Le scene possibili, nell'ordine**
 
 - **Il duello, ripreso a metà** (cap. III Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago ha −2.
@@ -286,6 +288,7 @@ ne tiene la stessa copia.
 | | Com'è |
 |---|---|
 | **Il duello** | già avanzato: Skullcrusher entra a **230 pf**, soglia di fuga **112** |
+| **Vatore** | compare alla ripresa sul camminamento, un passaggio breve: «Il Viaggio a 1.000 Anni fa» Scena 9, «Se tornano in volo» |
 | **Le posizioni** | quelle dell'immagine M7-B: i PG nel cortile, il drago in V1 con 230 pf rimasti, il re con circa 20 pf in meno per un attacco del drago subito prima; solo Tordek cambia: sul camminamento, accanto a Thorik, con tre round suoi |
 | **Il round in corso, e chi ha già agito** | da decidere al tavolo: a) un round nuovo, e nessuno ha ancora agito; b) si riprende il round interrotto, e chi aveva già agito aspetta  |
 | **Il primo turno del drago** | da decidere al tavolo: a) non l'ha ancora fatto, e lo fa adesso; b) l'ha fatto nella serata di prova, e la Presenza è già tirata  |
