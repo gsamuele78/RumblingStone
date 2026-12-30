@@ -133,7 +133,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
 | SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
 | SCENA 4 | la colonna, il primo sguardo | LotR lead | 8 |
-| SCENA 4 | la colonna, il conto | Salvatore lead | 8 |
+| SCENA 4 | la colonna, il conto | Salvatore lead | 7 |
 | SCENA 4 | la colonna, i comandi | Game of Thrones lead | 9 |
 | SCENA 4 | la colonna, l'ombra | Tolkien lead | 6 |
 | SCENA 5 | la Sala del Trono Ancestrale | Casa di Davide lead | 8 |

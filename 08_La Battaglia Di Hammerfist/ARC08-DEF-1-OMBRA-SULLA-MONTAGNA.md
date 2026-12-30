@@ -984,26 +984,29 @@ via».
 > girano, sette che dormono in tre tende. I pregen escono dal foglio 4 e arrivano
 > dalla riga 37, con la parete finita e il dirupo sempre a ovest, a sinistra: chi va oltre quel bordo cade per 60 m (20d6, «Il ciglio»).
 
-**I conti da tenere insieme** (solo per il DM; le regole sono più sotto). Gli orologi sono due, e partono in
-momenti diversi: la salita dal primo eroe che attacca la parete, l'allarme dal primo corno.
+**I conti da tenere insieme** (solo per il DM; le regole sono più sotto). L'orologio è uno: il **round 1** è
+quello del primo allarme, e lo tiene il d10. Finché nessuno dà l'allarme, l'orologio è fermo.
 
-| Round | La salita, chi va in testa | L'allarme, sul d10 |
-|---|---|---|
-| **1** | fuori: Scalare | suona il corno, e risponde l'ululato se la pattuglia è viva; i due scout arrivano all'imbocco |
-| **2** | fuori | i due gridano, e la pattuglia li sente. Pattuglia viva: è l'ultimo round buono perché Dara lasci la cima |
-| **4** | fuori, a +12. Dal 4 all'8 la guardia viola è vicina: con un'armatura pesante lassù, il d20 | se la pattuglia era sul foglio 4, è all'imbocco fra il 2 e il 4 |
-| **5** | il piano rotto e il ragno | |
-| **6** | dentro: Equilibrio, e si è in cima | pattuglia viva: ultimo round per essere all'imbocco. Pattuglia morta: ultimo round buono perché Dara lasci la cima |
-| **7** | prima prova di Osservare di Dara, una a round fino all'11 | la pattuglia tappa l'imbocco |
-| **10** | | arrivano gli orchi. Pattuglia morta: ultimo round per essere sulla cengia |
-| **11** | l'ultima delle cinque prove | gli orchi attaccano |
-| **se il corno ha suonato in Fase 1** | può non essere ancora cominciata | il round 1 è quello del corno sul sentiero: la colonna lo sente e risponde subito, e il d10 avanza da lì. Niente ululato e niente round 7: valgono il 10 e l'11 |
+| Round | Allarme e arrivi | La pattuglia, se è viva | Chi sta in cima al torrione |
+|---|---|---|---|
+| **1** | suona il corno, e la colonna risponde; gli orchi partono | risponde con l'ululato; i due scout arrivano all'imbocco | può contare |
+| **2** | | i due gridano, e lei li sente. Se era sul foglio 4, tappa l'imbocco fra il 2 e il 4 | pattuglia viva: ultimo round per partire |
+| **3-5** | | sale | pattuglia morta: può ancora contare |
+| **6** | | ultimo round per passare l'imbocco prima di lei | pattuglia morta: ultimo round per partire |
+| **7** | | tappa l'imbocco | |
+| **10** | gli orchi sono sul crinale; ultimo round per essere sulla cengia | | |
+| **11** | gli orchi attaccano | | |
 
-| Si conta a parte | Cresce | Scatta |
-|---|---|---|
-| **le tacche** della torre | una prova di salita fallita di 5 o più, troppo peso, uno scontro sulla torre | alla **terza** crolla il piano rotto |
-| **i richiami** | una prova fallita sul muro o dietro la cinta, il sasso della cengia, ogni tacca, il ragno vivo dopo il primo round, la guardia viola che sente | al **secondo** gli scout si svegliano, e Dara ha una prova sola |
-| **il d4 della pattuglia**, un tiro solo | se il DM non sa dove l'ha lasciata | con **4** è già sul foglio 4 |
+Se il corno ha suonato in Fase 1, il round 1 è quello: la colonna lo sente anche dal sentiero, e l'orologio
+non riparte. Niente ululato e niente round 7: valgono il 10 e l'11.
+
+A parte si contano:
+
+- **i passi di salita**, uno a round, da quando il primo eroe attacca la parete: dal 1° al 4° fuori, il 5° sul
+  piano rotto col ragno, il 6° dentro fino in cima. Dal passo dopo, Dara conta;
+- **le tacche** della torre: alla **terza** crolla il piano rotto;
+- **i richiami**: al **secondo** gli scout si svegliano, e Dara ha una prova sola;
+- **il d4 della pattuglia**, un tiro solo, se il DM non sa dove l'ha lasciata: con **4** è già sul foglio 4.
 
 > **Read-aloud (LotR lead) — il torrione.** *Il torrione è un dente di pietra
 > tondo, spezzato a mezza altezza, più vecchio di qualunque nome che gli si dia. La
@@ -1069,11 +1072,10 @@ Dalla cima, a **+18 m**, si conta l'armata nemica (Fase 3).
 > giù per la parete, da solo, e finisce nell'erba.*
 
 1. **Fuori, fino a +12**, sulla parete ovest, che dalle tende non si vede: Scalare **CD 12**, quattro
-   round. Il primo cala una delle due corde avute al Cancello: per gli altri **CD 5**.
-2. **Sul piano rotto**, a +12, un round: c'è **un ragno** (CA 14, 4 pf; morso +4, 1d4−2 e veleno, Tempra
+   passi di salita (un passo dura un round). Il primo cala una delle due corde avute al Cancello: per gli altri **CD 5**.
+2. **Sul piano rotto**, a +12, il quinto passo: c'è **un ragno** (CA 14, 4 pf; morso +4, 1d4−2 e veleno, Tempra
    CD 10, 1d3 For).
-3. **Dentro, fino a +18:** sui mozziconi di scala, Equilibrio **CD 10** a testa, un altro round (dentro,
-   due in tutto). In cima c'è posto per due.
+3. **Dentro, fino a +18:** sui mozziconi di scala, Equilibrio **CD 10** a testa, il sesto passo. In cima c'è posto per due.
 
 Se una prova fallisce di meno di 5, si resta lì e si riprova il round dopo. La penalità d'armatura è già nei bonus di Scalare ed Equilibrio delle schede.
 
@@ -1105,7 +1107,7 @@ aspetta sta al piede della torre, e in cima restano in due.
 
 - Ogni tacca fa cadere un sasso, e il sasso è un richiamo.
 - Il ragno, se è ancora vivo dopo il primo round.
-- **La guardia viola**, se sente. È vicina al piede della torre, in M12, dal 4° all'8° round: se lassù c'è un'armatura
+- **La guardia viola**, se sente. È vicina al piede della torre, in M12, dal 4° all'8° passo di salita: se lassù c'è un'armatura
   pesante, il DM tira un d20 per tutta la squadra, e con **9 o più** sente.
 
 | Richiami | Che cosa succede | Quanto osserva Dara dalla cima |
@@ -1127,7 +1129,7 @@ precipita con loro. Chi è in cima resta lassù, con l'orda intorno.
 
 **Dara e Nala, per esempio.** Dara sale e cala la corda a Nala. Sul piano rotto il ragno esce dalla
 tela, e Dara lo uccide al primo colpo: nessun richiamo. La guardia viola passa,
-ma sono leggere: non si tira. Al sesto round Dara è in cima, con la viola sotto, e
+ma sono leggere: non si tira. Al sesto passo Dara è in cima, con la viola sotto, e
 ha 5 round per contare l'armata.
 
 **Al tavolo** (solo per il DM; ⚠️ = regola di casa). Leggeri sono Dara, Nala e
@@ -1137,7 +1139,7 @@ quelle qui sopra.
 
 *Per arrivarci*
 
-| Punto | Casella | Round buoni, nel giro di 20 |
+| Punto | Casella | Momenti buoni nel giro delle guardie, che ne conta 20, uno a round |
 |---|---|---|
 | **A1** | L21 | 4-19 |
 | **A2** | L17 | 9-19 |
@@ -1146,7 +1148,7 @@ quelle qui sopra.
 | **C2** | da S8 a Q10, poi Q9-O9 dietro la torre | 1-7 e 14-20 |
 
 - **Contare i giri** è una prova sola, e vale per l'avvicinamento e per la
-  salita. Chi aspetta il round buono lo fa al coperto.
+  salita. Chi aspetta il momento buono lo fa al coperto.
 - **Quanto ci si mette**, al passo furtivo e senza le attese, fino alla parete
   ovest (M12). Per A e B: Yrsa 10 round, Dara 17, Harbek 19, Nala 20. Per C: Yrsa
   20, Harbek 25, Nala 26, Dara 28, Borin 30.
@@ -1162,8 +1164,8 @@ quelle qui sopra.
 
 - **La torre** è rotonda, 6 m di diametro. A +6 resta metà pavimento, a +12 il 30%. In
   cima i merli danno copertura quasi totale, ma solo da sud-ovest.
-- **Fuori**: 3 m a round con due azioni di movimento, a mani libere (Yrsa sale in
-  tre round). Se nessuno incalza si prende 10: a Dara e a Nala basta anche senza
+- **Fuori**: con due azioni di movimento, a mani libere, si salgono 3 m a round.
+  Yrsa, che ha velocità 9 m, ne sale 4,5: a +12 è in tre round invece di quattro. Se nessuno incalza si prende 10: a Dara e a Nala basta anche senza
   corda, con la corda basta a tutti. Chi fallisce di 5 o più cade, 1d6 ogni 3 m `[SRD: Climb]`.
 - **Dentro**: chi fallisce di 5 o più, se non è legato, cade sul piano a +12 (2d6).
   Chi arriva in cima fissa lì la seconda corda per gli altri. Col ragno morto si può
@@ -1177,7 +1179,7 @@ quelle qui sopra.
 - **La guardia viola** è il segnalino 8 della mappa e parte da P18; la verde è il 7 e parte da
   R19. Se nessuno conta le ronde, il suo giro
   comincia insieme alla salita; chi le conta parte quando è appena passata, e i sei
-  round ci stanno tutti. Il suo d20 si tira una volta sola, e il bonus è già nel conto.
+  passi ci stanno tutti. Il suo d20 si tira una volta sola, e il bonus è già nel conto.
 - **La guardia che viene** è al piede della torre in due round e guarda in su per
   un round (⚠️). Chi è dentro, da sotto non si vede. Chi è sulla parete sta fermo e
   tira Nascondersi contro Osservare +2, −1 ogni 3 m: le sporgenze valgono da riparo
@@ -1454,13 +1456,12 @@ grosso dell'orda sono hobgoblin, e la prova si tira a +18.
 Con **Osservare 20 o più** (30 senza cannocchiale):
 
 > **Read-aloud (Salvatore lead) — la colonna, il conto.** *Poi l'occhio si
-> abitua. Sotto le lance ci sono uomini che non sono uomini: hobgoblin, e
-> orchi in testa e sul ripiano. Le sagome ai fianchi sono lupi con un goblin
-> in groppa, e sugli stendardi c'è una mano rossa. La massa si divide in
-> blocchi. Blocchi di cento, in quadrato, che tengono passo e distanze anche
-> dove la strada è rotta. Novecento, forse qualcuno di più: tre per ogni
-> nano di Hammerfist. Verso il fondo, prima dei carri, otto figure sporgono
-> sopra le file dalla cintura in su.*
+> abitua. Sotto le lance ci sono hobgoblin, e orchi in testa e sul
+> ripiano. Le sagome ai fianchi sono lupi con un goblin in groppa, e sugli
+> stendardi c'è una mano rossa. La massa si divide in blocchi. Blocchi di
+> cento, in quadrato, che tengono passo e distanze anche dove la strada è
+> rotta. Novecento, forse qualcuno di più. Verso il fondo, prima dei carri,
+> otto figure sporgono sopra le file dalla cintura in su.*
 
 Con **Osservare 25 o più** (35 senza cannocchiale; è l'«Intelligence completa»):
 
@@ -1547,12 +1548,14 @@ Chi è sulla cengia alla fine del round 10 ha un round di vantaggio, e gli orchi
 vanno al suo stesso passo: è salvo senza tirare. Questo vale se la pattuglia è morta, o
 se il corno è suonato in Fase 1. Se è viva e sale da 90 m, tappa l'imbocco al round 7:
 per arrivarci prima bisogna esserci entro la fine del **6**, e al 7 decide l'iniziativa.
+I round si contano compreso quello in cui si parte: Dara, che ci mette 5 round, parte al
+6 ed è all'imbocco alla fine del 10, oppure parte al 2 e ci arriva alla fine del 6.
 
 | Da dove | Ci mette | Parte al più tardi, pattuglia morta | Parte al più tardi, pattuglia viva |
 |---|---|---|---|
 | il fuoco degli scout | 1 round | round **10** | round **6** |
 | il piede del torrione | 2 round; 3 Borin e Harbek, in armatura pesante | **9**; **8** Borin e Harbek | **5**; **4** Borin e Harbek |
-| la cima del torrione (Dara) | 3 per scendere di fretta (dentro uno, senza ritirare Equilibrio; fuori due, Scalare CD 12 con −5, o CD 5 con la corda), più 2 | **6** | **2** |
+| la cima del torrione (Dara) | 3 per scendere di fretta (dentro uno, senza ritirare Equilibrio; fuori due, Scalare CD 12 con −5, o CD 5 con la corda), più i 2 dal piede del torrione all'imbocco: **5** in tutto | **6** | **2** |
 
 Chi passa l'imbocco in tempo trova comunque la pattuglia più in basso, perché la strada è
 una: valgono i ripari della Fase 1. Se lo vedono, i worg si mettono di traverso lì dove
@@ -2520,25 +2523,36 @@ Sessione 2. Fino ad allora la scheda resta al DM.
    davanti al torrione è già passata: la colonna è di nuovo ferma sulla strada, più
    a nord, nello stesso ordine della MAPPA 1A-3 B. Ha 76 fuochi, nessuna tenda,
    sentinelle a coppie tutto intorno, e novecento paia d'occhi.
-2. **La prova.** Chi scende tira Nascondersi, **CD 12**, e Muoversi
-   Silenziosamente, **CD 13**; basta che uno fallisca. Borin, Harbek e Yrsa tirano a
-   −5. L'*invisibilità* dà il suo +20 a Nascondersi in movimento. Le CD sono
-   Osservare +2 e Ascoltare +3 di sentinelle che prendono 10, hobgoblin regolari
-   come gli scout (A.3). Se il DM le vuole combattenti di 4° con Allerta e i gradi
-   massimi, hanno +4 e tutte e due le CD sono **14**: lo dichiara prima che scendano.<!-- apparato -->
+2. **Prima che scendano**, il DM lo dice: è difficile, e se va male costa la
+   ricognizione. Se scende anche solo uno fra Borin, Harbek e Yrsa, l'allarme è quasi
+   certo.
+3. **La prova.** Chi scende tira Nascondersi, **CD 12**, e Muoversi
+   Silenziosamente, **CD 13**; basta che uno fallisca. Il −5 di Borin, Harbek e Yrsa è
+   il bonus della scheda, già finito: non si toglie una seconda volta, e a loro
+   servono 17 e 18 sul dado. L'*invisibilità* dà il suo +20 a Nascondersi in movimento,
+   e al rumore non toglie niente. Le CD sono Osservare +2 e Ascoltare +3 di sentinelle
+   che prendono 10, hobgoblin regolari come gli scout (A.3). Se il DM le vuole
+   combattenti di 4° con Allerta e i gradi massimi, hanno +4 e tutte e due le CD sono
+   **14**: lo dichiara prima che scendano.<!-- apparato -->
    `[INFERRED — Le sentinelle della colonna sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`<!-- /apparato -->
-3. **Se riescono tutti**, il DM legge il box qui sotto. Tornano non visti, con la
-   stessa cosa che dà il gradino 30: il drago e il suo cavaliere. Non dà leve, e la
-   ricognizione resta com'era.
 4. **Se uno fallisce**, la colonna dà l'allarme. La ricognizione diventa «visti ma
    via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del
    ritorno. Il gradino di Dara resta quello che ha tirato.
+5. **Se riescono tutti**, il DM legge il box:
 
 > **Read-aloud (Tolkien lead) — la colonna, di notte.** *La strada è una fila di
 > fuochi bassi, e attorno a ogni fuoco dormono in dieci, sotto il cielo. Poi c'è
-> un pezzo di prato dove nessuno si è messo. Ci sta steso un drago nero, lungo
+> un pezzo di prato dove nessuno si è messo. Lì giace un drago nero, lungo
 > come una nave, e respira piano. Accanto, un hobgoblin in armatura nera veglia
 > in piedi vicino a una sella grande quanto un carro.*
+
+Tornano non visti, con la stessa cosa che dà il gradino 30: il drago e il suo
+cavaliere. Non dà leve, e la ricognizione resta com'era.
+
+**Se colpiscono il drago**, si può: è a terra. Al primo colpo si alza in volo,
+risponde una volta e se ne va, e la colonna dà l'allarme (punto 4). La leva del
+drago ferito si guadagna solo nella Scena 7.<!-- apparato -->
+`[INFERRED — Di notte il drago a terra si alza al primo colpo, risponde una volta e se ne va, senza dare la leva della Scena 7?; base: «I nemici in una riga» (risponde una volta, poi se ne va) e la Scena 7, dove la leva nasce dall'attacco davanti alle mura; per la notte il testo non dice niente]`<!-- /apparato -->
 
 <!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico -->
 
