@@ -737,13 +737,14 @@ Gli oggetti sono a grandezza vera; la mappa è il tratto di pendio dove si
 gioca il duello col sergente e la retroguardia. Le quattro squadre lavorano
 lungo duecento metri di pendio, una per cantiere. Il nord è in alto, verso
 le mura; il pendio scende a sud, verso la valle e la cresta di Grimjaw, a
-400 m fuori mappa.
+400 m fuori mappa. La riga 01 è la sponda esterna del fossato: la cinta, alta
+12 m, sta 6 m più a nord, fuori mappa.
 
 ```
 MAPPA 1D: Il pendio sotto le mura
 12 col × 12 righe · 1,5 m
 COLONNE:  A B C D E F G H I J K L
-01 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰
+01 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 02 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 03 🌲 🟩 🟩 🪵 🪵 🪵 🪵 🪵 🟩 🟩 🟩 🌲
 04 🟩 💀 💀 🟩 🟩 🟩 🟩 🟩 🟩 💀 💀 🟩
@@ -755,7 +756,7 @@ COLONNE:  A B C D E F G H I J K L
 10 🟩 🟩 🌾 🌾 🟩 🟩 🟫 🟩 🌾 🌾 🟩 🟩
 11 🟩 🔴 🌾 🌾 🟩 ⚫ 🟫 🟩 🌾 🌾 🔴 🟩
 12 🌲 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟩 🟩 🟩 🌲
-LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa verso sud · 🪵 pino abbattuto, 7,5 m di tronco, terreno difficile · 💀 fossa a metà, 3 × 1,5 m: un cantiere · 🪨 la frana, legata con le corde: 4d6 su F7-G12, Riflessi CD 15 dimezza · 🌲 pino · 🌾 boscaglia, occultamento 20% · 🔵 gli eroi · 🔴 lupi e hobgoblin · ⚫ il sergente
+LEGENDA · 🟦 la sponda del fossato, largo 6 m, Nuotare CD 15: la cinta è sull'altra riva, fuori mappa · 🟫 il sentiero · 🟩 il pendio, in discesa verso sud · 🪵 pino abbattuto, 7,5 m di tronco, terreno difficile · 💀 fossa a metà, 3 × 1,5 m: un cantiere · 🪨 la frana, legata con le corde: 4d6 su F7-G12, Riflessi CD 15 dimezza · 🌲 pino · 🌾 boscaglia, occultamento 20% · 🔵 gli eroi · 🔴 lupi e hobgoblin · ⚫ il sergente
 @north N
 @mark 1 ; B5 ; Borin e la Guardia del Cancello
 @mark 2 ; J5 ; Dara e i balestrieri
@@ -777,7 +778,7 @@ LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa
 @path Verso la cresta (400 m a sud) ; F7 F9 G10 G12 ; #8a5a2b
 @tipo tattica esterno
 @luogo Hammerfist, pendio sotto le mura
-@quota 595 m ; s.l.m., il piede della cinta
+@quota 595 m ; s.l.m., la sponda esterna del fossato
 @dislivello +75 m ; sulla piana, che comincia 300 m più a sud
 ```
 
