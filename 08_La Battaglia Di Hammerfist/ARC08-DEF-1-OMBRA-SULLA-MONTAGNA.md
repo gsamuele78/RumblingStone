@@ -1546,6 +1546,33 @@ sa che la mano rossa sul petto è il simbolo dei chierici di Tiamat, e che sono
 loro a lanciare il fuoco. È informazione: la leva viene ai presagi (Scena 9). Se
 fallisce, gli eroi sanno delle tonache e basta.
 
+#### Il cannocchiale: dove punta, che cosa vede
+
+Il cannocchiale è di Dara; chi lo ha in mano usa questa tabella. In ogni round
+il giocatore può dire dove guarda. Il gradino è il migliore tiro fatto fin lì,
+come sopra: cambiare bersaglio non costa niente. Mostra l'immagine di quella
+casella e leggi, del box di quel gradino, le frasi che parlano di lì. Se non
+dice dove guarda, leggi i box in fila e mostra le immagini nello stesso ordine.
+
+| Guarda | Senza prova | 20 (senza cannocchiale 30) | 25 (35) | 30 (40) | Immagine |
+|---|---|---|---|---|---|
+| la testa | polvere, lance, sagome a quattro zampe | worg con un goblin in groppa, orchi | niente di più | niente di più | la colonna larga; dal 20 le file e gli stendardi |
+| il centro | stendardi nella polvere | blocchi di cento, la mano rossa: novecento | l'orog con la benda, le armature nere, il gigante a tre teste | niente di più | la colonna larga; dal 20 le file; dal 25 il comando |
+| la coda | teli dei carri, bestie | otto figure dalla cintura in su | le catapulte, le tonache | niente di più | la colonna larga; dal 20 i giganti; dal 25 le macchine d'assedio |
+| il cielo | il drago nero, lungo come una nave | niente di più | niente di più | la mandibola, la sella, il cavaliere che conta i reparti | il drago da lontano; al 30 il cavaliere sul drago |
+| il fianco | una banda seduta, voltata da questa parte | cinquanta orchi armati, di guardia al torrione | niente di più | niente di più | gli orchi di guardia |
+
+**Senza tiri gli eroi sanno già** che è un esercito in marcia verso nord, che ha
+lupi, carri e un drago, e che qualcuno tiene d'occhio il torrione. I gradini
+aggiungono numeri e nomi.
+
+**Di notte** (la colonna ferma, `MAPPA 1A-3` B) si vede solo quello che i fuochi
+illuminano: senza prova i fuochi; dal 20 si contano, 76, e le sagome sedute; dal
+25 il cerchio dei fuochi più fitti, dove stanno i comandi; stendardi e cavaliere
+no. La scurovisione non aiuta: arriva a 18 m, 36 per chi ha il doppio.<!-- apparato -->
+`[INFERRED — Le CD del cannocchiale restano 20, 25 e 30 senza penalità di distanza?; base: adattamento dichiarato. La regola toglie 1 ogni 3 m (SRD, Spot) e il cannocchiale raddoppia solo la grandezza apparente: a 400 m sarebbe −133, con lo strumento circa −66, e nessuno vedrebbe niente]`
+`[INFERRED — Che cosa si vede per zona, e di notte, segue questa tabella?; base: le frasi sono quelle dei box; la notte usa i fuochi contati dalle sentinelle (Scena 3); il doppio della scurovisione è quello di chi ne ha 36 m]`<!-- /apparato -->
+
 **Le rotte.** Chi guarda la valle dal torrione vede anche il pendio davanti
 al Cancello, segnato dalle orme dei worg: è da lì che salirà
 l'avanguardia. Non serve una prova, e non dà una leva: dice ai giocatori dove
