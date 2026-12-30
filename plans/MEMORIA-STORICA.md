@@ -8095,7 +8095,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la cengia di roccia sotto i tratti dritti, da confermare a Jfs; costo doppio della salita e bonus degli spiazzi coi tornanti; dove passa oggi la strada dei carretti; minuti dell'avvicinamento; lettura a freddo della Fase 2.
 - **Numero:** MS-0648.
 
-### MS-0652 · 2026-12-30 · Il lavoro appeso del repo ha i suoi nodi (R-409…R-417)
+### MS-0649 · 2026-12-30 · Il lavoro appeso del repo ha i suoi nodi (R-409…R-417)
 
 - **Data:** 2026-12-30
 - **PR:** —
@@ -8107,4 +8107,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** milestone `continuo` per tutti; niente nella v1.2.0; la cancellazione dei rami resta fuori e aspetta un sì di Jfs che li nomini.
 - **Misura:** `piano_ripresa.py --check` integro con 327 punti; i criteri dei nove nodi sono falsi alla nascita.
 - **Questioni aperte:** il numero MS è provvisorio, si assegna al via.
-- **Numero:** MS-0652.
+- **Numero:** MS-0649.
