@@ -2556,6 +2556,15 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 1. **Quanti reparti nemici toccano il fronte**: 3, 4 o 6. Ognuno attacca una volta a round.
 2. **Il morale dei nani**: +5, il tetto, se il Re ha fatto il discorso; +3 se la serata è andata peggio.
 
+**Il morale a +3, e come si evita.** Scende a +3 o meno se il Re non fa il
+discorso al round 1, o se la paura del drago e il panico lo erodono. Si evita
+facendo il discorso. Se al contatto è +3 o meno, il Re spende **da sé** la
+prima *Chiamata alle Armi* (conta fra le tre del giorno), senza usare l'azione:
+il morale torna a +5 per 5 round. `[INFERRED — La Chiamata alle Armi scatta da
+sola al contatto quando il morale è +3 o meno?; base: scelta del coordinatore
+del 2026-12-30; la scheda del Re dice già che spende la prima Chiamata se vede
+arrivare l'assalto]`
+
 | Reparti nemici sul fronte | Che cosa succede |
 |---|---|
 | **3** | il fronte tiene |
