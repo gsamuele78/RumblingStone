@@ -864,14 +864,11 @@ torre. Mandare avanti i due leggeri è la strada sicura, muoversi tutti insieme 
 
 ##### Se le guardie sentono
 
-Una guardia viene a guardare («La guardia che viene», in «Se succede») quando (⚠️):
+- **I richiami** (⚠️): una prova fallita su A o C, le guardie che si accorgono di qualcosa, il sasso di B, Scalare o Equilibrio falliti di 5 o più, il ragno vivo dopo il primo round; ogni volta una guardia viene a guardare («La guardia che viene», in «Se succede»); se non trova nessuno se ne va, se trova qualcuno grida, e gli scout attaccano col sergente.
+- **Il crollo** (⚠️): se sul piano rotto salgono in più di due, o in più di uno in armatura pesante, i topi scappano giù per il muro e alla fine del round il piano cede: chi riesce in Riflessi **CD 15** resta aggrappato, gli altri cadono sul moncone a +6 (2d6), il fracasso è un richiamo, e chi è in cima scende solo con la corda.
 
-- fallisce una prova su A o C, o le guardie si accorgono di qualcosa; cade il sasso di B;
-- sulla torre una prova di Scalare o di Equilibrio fallisce di 5 o più.
-
-Se non trova nessuno se ne va. Se trova qualcuno grida: gli scout si svegliano e attaccano col sergente
-(«Gli scout sotto il torrione»), ed è uno **scontro aperto**. In cima Dara ha **cinque prove**, **una
-sola** se c'è stato uno scontro aperto.
+L'attacco degli scout («Gli scout sotto il torrione») è uno **scontro aperto**. In cima Dara ha **cinque
+prove**, **una sola** se ce n'è stato uno.
 
 ##### La salita (15-20 minuti)
 
@@ -896,7 +893,7 @@ DM dice anche questo:
 1. **Fuori, fino a +12**, sulla parete ovest, che dalle tende non si vede: Scalare **CD 12**, quattro
    round. Il primo cala una delle due corde avute al Cancello: per gli altri **CD 5**.
 2. **Sul piano rotto**, a +12: **un ragno** (CA 14, 4 pf; morso +4, 1d4−2 e veleno, Tempra CD 10, 1d3 For).
-   Regge due eroi, uno solo in armatura pesante: se sono di più si sale a coppie.
+   Regge due eroi, uno solo in armatura pesante: se sono di più si sale a coppie, o c'è il crollo.
 3. **Dentro, fino a +18:** Equilibrio **CD 10** a testa, un round. In cima c'è posto per due.
 
 Se una prova fallisce di meno di 5 si resta lì e si riprova; di 5 o più si cade, fuori 1d6 ogni 3 m, dentro
@@ -927,6 +924,7 @@ Base dei numeri: SRD 3.5, riletto il 2026-12-26: *Climb*, *Balance*, *Listen* (+
 `[INFERRED — Un tiro solo per squadra, CD 21 e 18 (d20 5+ e 9+ con un'armatura pesante), niente «prendere 10», e la sporgenza sotto la cengia?; base: scelte del coordinatore per la richiesta del DM di un avvicinamento non facile, con più vie; SRD, prendere 10: non si può se minacciati o distratti; la sporgenza non è disegnata]`
 `[INFERRED — La guardia di ronda sente chi è in armatura pesante a CD 12, con un d20 solo?; base: SRD, Listen: 5, uno in armatura media che cammina piano, più la distanza e l'altezza; sta entro 7,5 m da M12 (MAPPA 1A-2); scelta del coordinatore]`
 `[INFERRED — Nessun conto dei richiami: a ogni errore una guardia viene a guardare, e se trova qualcuno è scontro aperto?; base: taglio chiesto dal coordinatore il 2026-12-30, da approvare dal DM; la prova della guardia c'era già in «Se succede»; una prova sola dopo lo scontro aperto è del DM, P16]`
+`[INFERRED — Il piano rotto crolla alla fine del round in cui porta più di due eroi, o più di un'armatura pesante?; base: variante chiesta dal coordinatore il 2026-12-30, da approvare dal DM; la soglia, Riflessi CD 15, il moncone a +6 e la corda sono della versione coi richiami da 0 a 3, dove il troppo peso era un richiamo e il crollo il terzo; che cada subito viene da «Gli orchi sulla torre»]`
 `[INFERRED — In armatura pesante si sale solo con corda, armatura tolta o issati, e issare non chiede una prova né tempo in più?; base: scelta del coordinatore del 2026-12-30; SRD, Climb: con la corda si issa fino al doppio del carico massimo; For 14 di Nala 158 kg, For 16 di Dara 208, un nano armato 120-140 kg; il tempo l'SRD non lo dà]`
 Conto dell'armatura pesante: per prova, riesce o cade (fallisce di 5): fuori Borin 40 e 40 su cento, Harbek 30 e 50, Yrsa 50 e 30; dentro 30 e 50 per tutti. Quattro prove fuori (tre Yrsa, velocità 9 m) e una dentro: 2,3, 0,7 e 9,2 su cento. Penalità 6 fra armatura e scudo: Scalare senza, Borin −1 +6, Harbek −3 +6, Yrsa +1 +6; Equilibrio −5 +6.
 <!-- /apparato -->
