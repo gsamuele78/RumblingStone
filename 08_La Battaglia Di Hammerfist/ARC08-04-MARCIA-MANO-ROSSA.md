@@ -75,13 +75,14 @@ in contatto con la pattuglia dei worg e con la squadra alla base `[CANONE —
 DM 2026-12-30, gli orchi di guardia al torrione: il ruolo e i contatti]`; 300 hobgoblin in tre blocchi di
 cento; 66 di comando e riserva (Grimjaw, Gorthak, guardia nera, capitano
 minore e veterani); 233 veterani e sergenti in due blocchi; 45 fra War
-Adepts, Warpriests e shamani; 8 giganti e 2 ettin; il parco d'assedio in
-coda. Altri 30 worg battono i fianchi in sei pattuglie, e Fauci di Palude
+Adepts, Warpriests e shamani; 8 giganti e 2 ettin; il parco d'assedio,
+davanti ai veterani che chiudono la marcia. Altri 30 worg battono i fianchi in sei pattuglie, e Fauci di Palude
 vola col suo cavaliere sul fianco ovest, sopra i cinquanta orchi
 `[CANONE — DM 2026-12-30, orda in marcia: orchi di fianco, riserva di veterani e drago in volo]`
 `[INFERRED — in che ordine marcia la colonna?; base: il §2 dice solo
-«compatta, worg in avanscoperta», il parco in coda viene dalla disposizione
-del 22/10]`.
+«compatta, worg in avanscoperta»; scelta del coordinatore del 2026-12-30:
+il parco sta dove lo mette la mappa approvata dal DM, con le catapulte 55 m
+oltre la metà della colonna, e i veterani fanno da retroguardia]`.
 
 **Come ci stanno, in 300 × 18 m.** Dieci in fila, 1,8 m a testa e 2 m fra una fila
 e l'altra. Dalla testa:
@@ -92,10 +93,10 @@ e l'altra. Dalla testa:
 | 100 orchi | 10 da 10 | 20 m |
 | 300 hobgoblin, tre blocchi | 30 da 10 | 60 m |
 | 66 di comando e riserva | 7 da 10 | 16 m |
-| 233 veterani e sergenti, due blocchi | 24 da 10 | 48 m |
 | 45 chierici e incantatori | 5 da 9 | 10 m |
 | 8 giganti e 2 ettin | 3 da 4 | 15 m |
 | parco: ariete, 4 catapulte a due a due, 9 carri a tre a tre, guastatori, ogre | 8 | 61 m |
+| 233 veterani e sergenti, due blocchi | 24 da 10 | 48 m |
 | dieci stacchi fra reparti e blocchi | | 60 m |
 
 In tutto 302 m. Fuori dalla strada restano i cinquanta orchi, i trenta worg dei
