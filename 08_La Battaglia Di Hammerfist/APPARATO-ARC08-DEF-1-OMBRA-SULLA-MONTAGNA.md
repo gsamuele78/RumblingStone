@@ -134,7 +134,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | la colonna, il cavaliere | Tolkien lead | 6 |
 | SCENA 4 | il torrione, la risposta dai tornanti (solo se la pattuglia è viva) | Salvatore lead | 4 |
 | SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
-| SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
+| SCENA 4 | round 10 (di notte 14), gli orchi sul crinale | Salvatore lead | 6 |
 | SCENA 5 | la Sala del Trono Ancestrale | Casa di Davide lead | 8 |
 | SCENA 6 | il cortile interno | Mercer lead | 7 |
 | SCENA 7 | le mura, il drago | Tolkien lead | 8 |
