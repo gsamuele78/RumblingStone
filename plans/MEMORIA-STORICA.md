@@ -8109,7 +8109,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
 - **Numero:** MS-0649.
 
-### MS-???? · 2026-12-30 · Cannocchiale, Scena 4 e sabotaggio di notte (bozza in attesa di Jfs)
+### MS-0652 · 2026-12-30 · Cannocchiale, Scena 4 e sabotaggio di notte (bozza in attesa di Jfs)
 
 - **Data:** 2026-12-30
 - **PR:** —
@@ -8120,5 +8120,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** il cannocchiale ingrandisce dieci volte e chiede una prova per zona. La discesa di notte ha una via sola di 530 m a sud della colonna, con la coppia di sentinelle A alle catapulte e la B al carro. Gli orchi di guardia stanno a circa +28 m sul versante est; la cengia dei pregen sale a ovest.
 - **Decisioni:** tre regole della Scena 4 tolte (card di Jfs); vale la panoramica per la quota del ripiano (coordinatore); la via diritta si toglie (coordinatore).
 - **Misura:** con invisibilità 48% il carro e 23% carro e una catapulta, 24% e 12% con la squadra viva; senza, 26% e 7%, 7% e 2%. Lettore a freddo: un rosso, corretto. INFERRED aperti a 228.
-- **Questioni aperte:** in attesa di Jfs: box «ripiano più basso della torre», sentiero degli orchi, cinque bande da dieci, ripari, squadra di notte; la proposta sulle date della sosta non è applicata.
-- **Numero:** MS-????.
+- **Ondate:** card di Jfs del 30/12: di giorno 15, 5, 5 e 25 orchi ai round 10, 20, 27 e 35; di notte 5, 5, 15 e 25. La simulazione dice che quattro pregen battono i primi 15 entro il round 15.
+- **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la proposta sulle date della sosta non è applicata.
+- **Numero:** MS-0652.

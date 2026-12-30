@@ -806,22 +806,30 @@ frana portò via metà della strada, e il gelo l'ha aperto dal lato di nord-est.
 
 ##### Chi tiene d'occhio il torrione
 
-Cinquanta orchi seduti sul ripiano, a circa 240 m, controllano che nessuno lo usi. Sono in contatto con
-la pattuglia dei worg e con la squadra del sergente, alla base. Restano lì anche quando la colonna è
-passata, finché non si è accampata; la notte dopo sono ancora sul ripiano, e la mattina la raggiungono.<!-- apparato -->
-`[CANONE — DM 2026-12-30, gli orchi di guardia al torrione: controllano che non sia usato, in contatto con la pattuglia dei worg e con la squadra alla base]`<!-- /apparato -->
+Cinquanta orchi fanno la guardia al sentiero che sale a gomiti dalla strada al torrione, sul versante est,
+e controllano che nessuno lo usi. Di giorno stanno a quattro posti, contati lungo il sentiero:
 
-Ci salgono a piedi dal versante est, per un sentiero solo che parte dalla strada, di fronte al torrione, e
-lo tengono loro.<!-- apparato -->
-`[INFERRED — Gli orchi arrivano da un sentiero sul versante est, diverso dalla cengia dei pregen?; base: proposta del foglio del sabotaggio; la strada passa a circa 35 m dal ripiano]`<!-- /apparato -->
+| Posto | Metri dal torrione | Di giorno | Di notte (vegliano) |
+|---|---|---|---|
+| il primo ripiano | 120 (di notte 165) | **15** | 5 (2) |
+| il secondo | 232 | **5** | 5 (2) |
+| il pianoro di mezzo | 318 | **5** | 15 (2) |
+| in basso, verso la colonna | 412 | **25** | 25 (4) |
+
+Il gruppo da quindici di giorno sta in alto, da dove arriva al torrione per primo; la notte scende a
+dormire sul pianoro, e su restano cinque orchi, a 165 m, fuori dalla via di chi scende. Sono in contatto con la pattuglia dei worg e con la squadra
+del sergente, alla base. Restano ai posti anche quando la colonna è passata, finché non si è accampata; la
+notte dopo sono ancora lì, e la mattina la raggiungono.<!-- apparato -->
+`[CANONE — DM 2026-12-30, gli orchi di guardia al torrione: controllano che non sia usato, in contatto con la pattuglia dei worg e con la squadra alla base]`
+`[CANONE — DM 2026-12-30, card «Col sentiero a gomiti i 50 orchi non possono più arrivare tutti al Torrione al round 10»: a ondate; di giorno 15, 5, 5 e 25, il gruppo da 15 a 120 m; di notte 5, 5, 15 e 25]`
+`[INFERRED — Il sentiero è lungo 495 m e i posti stanno a 165, 232, 318 e 412 m?; base: foglio del sabotaggio, da confermare sulla mappa; il posto a 120 m di giorno è della card]`<!-- /apparato -->
 
 A ogni giro un goblin della pattuglia passa dal fuoco. Ogni mezz'ora uno scout sposta uno **straccio
 rosso** accanto al fuoco, e gli orchi guardano quello; di notte sono due colpi di lanterna. L'allarme è il
 **corno**, e lo sentono tutti.
 
-Di notte sono **cinque bande da dieci**, senza fuochi: in ognuna due vegliano e otto dormono, e le coppie
-si danno il cambio ogni due ore.<!-- apparato -->
-`[INFERRED — Cinque bande da dieci, due svegli a banda?; base: proposta; il testo dice solo «svegli a turno»]`<!-- /apparato -->
+Di notte non accendono fuochi, e chi veglia si dà il cambio ogni due ore.<!-- apparato -->
+`[INFERRED — Due svegli nei primi tre posti e quattro in quello in basso?; base: foglio del sabotaggio; il testo diceva solo «svegli a turno»]`<!-- /apparato -->
 
 **Se qualcuno non risponde più** se ne accorgono in un momento solo: **quando Dara ha fatto l'ultima
 prova di Osservare**, cioè l'ultimo sguardo che vuole o che può fare.
@@ -840,7 +848,7 @@ cambia: la colonna trova un posto vuoto.
 `[INFERRED — Il goblin passa dal fuoco a ogni giro, e lo straccio rosso, o due colpi di lanterna, è il segnale ogni mezz'ora?; base: scelta del thread; nessun file dà un segnale fra scout e colonna oltre al corno]`
 `[INFERRED — Se ne accorgono tutti nello stesso momento, dopo l'ultima prova di Dara, invece che con 95 round, 1d6 × 10 o 1d6 × 50?; base: scelta del coordinatore del 2026-12-30, un orologio alla volta, da confermare a Jfs]`
 `[INFERRED — Il sergente suona il corno anche se trova morta la pattuglia, e non se i corpi sono spariti?; base: scelta del coordinatore del 2026-12-30; il corno del 25/12 vale per lo scontro, e questo è un caso in più]`
-`[INFERRED — Gli orchi restano sul ripiano finché la colonna non si è accampata, e ripartono la mattina dopo?; base: scelta del coordinatore del 2026-12-30: la colonna passa in 5 minuti, troppo pochi per una guardia; il DM li dà stanziati vicino al torrione; la notte serve a «Scendere alla colonna» (§8)]`
+`[INFERRED — Gli orchi restano ai posti finché la colonna non si è accampata, e ripartono la mattina dopo?; base: scelta del coordinatore del 2026-12-30: la colonna passa in 5 minuti, troppo pochi per una guardia; il DM li dà stanziati vicino al torrione; la notte serve a «Scendere alla colonna» (§8)]`
 <!-- /apparato -->
 <!-- storico -->Fino al 2026-12-30 il momento lo dava un dado o un conto: 1d6 × 10 round con la squadra zittita, 95 con la pattuglia morta, 1d6 × 50 con tutte e due; e la pattuglia poteva essere già sul foglio 4, con 1d4.<!-- /storico -->
 
@@ -1069,7 +1077,7 @@ Borin (+2) e Ragnhild (+1) non arrivano a 25. Sul ripiano, dove il bersaglio son
 prescelto: Dara tira a **+22**, 90%. Altrove no, perché il grosso dell'orda sono hobgoblin.<!-- apparato -->
 Le probabilità sono di una prova: 21 più il bonus meno la CD, per 5. I bonus sono di A.6. Il cannocchiale ce l'ha solo Dara (`ARC08-01`, `ARC08-02`, `ARC08-15`).
 `[INFERRED — Il cannocchiale di Dara è un pezzo nanico ×10, non magico, e non dà bonus a Osservare?; base: il DM il 2026-12-30 ha chiesto uno strumento tarato bene e un tiro «importante e necessario»; il ×10 è del coordinatore; SRD, Spyglass: ×2]`
-`[INFERRED — Le CD sono 25, 30 e 35 con la distanza già dentro, uguali per tutte le zone?; base: CD di partenza 12, 17 e 22, più 13; SRD, Spot: −1 ogni 3 m, e a ×10 i 400 m valgono 40 m, cioè −13 (dividere la distanza per l'ingrandimento non è nell'SRD). Scala delle CD, PHB Table 4-3 (p. 64, pagina citata a memoria): 10 media, 15 dura, 20 impegnativa, 25 formidabile, 30 eroica, 40 quasi impossibile. A occhio nudo sarebbe −133. Il ripiano è a 240 m e il fuoco degli scout a meno di 30: lì la CD resta 25 per avere una scala sola]`
+`[INFERRED — Le CD sono 25, 30 e 35 con la distanza già dentro, uguali per tutte le zone?; base: CD di partenza 12, 17 e 22, più 13; SRD, Spot: −1 ogni 3 m, e a ×10 i 400 m valgono 40 m, cioè −13 (dividere la distanza per l'ingrandimento non è nell'SRD). Scala delle CD, PHB Table 4-3 (p. 64, pagina citata a memoria): 10 media, 15 dura, 20 impegnativa, 25 formidabile, 30 eroica, 40 quasi impossibile. A occhio nudo sarebbe −133. Il ripiano degli orchi è più vicino, entro 120 m e il fuoco degli scout a meno di 30: lì la CD resta 25 per avere una scala sola]`
 `[INFERRED — Vista Lontana di Dara non abbassa queste CD?; base: scelta del modulo; ARC08-02 dice che dimezza la penalità di distanza a Osservare: a ×10 sarebbe −6 invece di −13, e Dara farebbe 25, 30 e 35 con 100, 80 e 55 su cento]`
 `[INFERRED — Una prova sola per zona, senza ritentare e senza prendere 10 o 20?; base: scelta di scena del coordinatore, 2026-12-30; SRD, Spot: si può ritentare con un'azione di movimento; SRD, Checks without Rolls: non si prende 10 se minacciati o distratti, e prendere 20 vuole 20 tentativi]`<!-- /apparato -->
 <!-- storico -->Fino al 2026-12-30 il cannocchiale era ×20, le soglie 20, 25 e 30, e di cinque prove valeva la migliore: Dara arrivava quasi sempre a 25 e 19 volte su 20 a 30. Prima ancora era ×2, e senza strumento si tirava a 30, 35 e 40.<!-- /storico -->
@@ -1077,7 +1085,7 @@ Le probabilità sono di una prova: 21 più il bonus meno la CD, per 5. I bonus s
 **La colonna.** È in marcia verso nord: chi guarda dalla torre la vede andare da destra a sinistra. È
 lunga circa 300 m e larga 18, senza una tenda: i worg in testa e sui fianchi, poi orchi, hobgoblin, il
 comando a metà, i veterani, i chierici, i giganti, e in coda i carri e le catapulte. Cinquanta dei
-centocinquanta orchi stanno fermi sul ripiano, di guardia. Alle mura arriva il Giorno 1.
+centocinquanta orchi stanno fermi di guardia lungo il sentiero del torrione. Alle mura arriva il Giorno 1.
 
 **Per il DM.** A 6 m per round la colonna passa davanti al torrione in **50 round, 5 minuti**: quando
 Dara arriva in cima è lì, a metà del passaggio, e nei cinque round di Osservare si sposta di 30 m. Marcia
@@ -1086,7 +1094,7 @@ veterani (48), 5 di tonache (10), 3 di giganti (15), poi 61 m di macchine e carr
 worg di testa e gli stacchi.<!-- apparato -->
 `[INFERRED — La colonna è lunga circa 300 m e passa in 5 minuti, al momento giusto per Dara?; base: scelta del coordinatore del 2026-12-30: vale la mappa approvata dal DM; SRD, Walk: 6 m a round; il conto delle file è in ARC08-04 §2]`<!-- /apparato -->
 
-**Il drago, di giorno.** Fauci vola sopra i cinquanta orchi, a circa 240 m dal torrione. Si vede a occhio;
+**Il drago, di giorno.** Fauci vola sopra gli orchi di guardia, a circa 240 m dal torrione. Si vede a occhio;
 il 35 serve per la mandibola, la sella e il cavaliere. Al corno non accorre: Grimjaw lo tiene per
 l'assedio. Se gli eroi lo colpiscono: «Se succede».
 
@@ -1179,7 +1187,7 @@ L'ultima riga della tabella delle zone è il segnale della guardia: il DM descri
 **non lo spiega**. Dopo l'ultima prova si legge comunque, senza tiri, la riga di «Chi tiene d'occhio il
 torrione».<!-- apparato -->
 `[INFERRED — I vantaggi per zona sono questi, la leva del Giorno 1 sta nel centro a 30, e testa e cielo danno solo una notizia?; base: sono le leve già scritte in §7 e §8 e la «ragione che regge» della Scena 5; prima la leva veniva da un 25 qualunque; per testa e cielo nessun file dà una leva]`
-`[INFERRED — Dalla cima si vedono lo straccio spostato e gli orchi che guardano prima lui e poi la torre?; base: scelta del coordinatore del 2026-12-30: i giocatori capiscono la guardia da un segnale; il fuoco è a meno di 30 m dalla torre (MAPPA 1A-2), gli orchi a 240, col cannocchiale]`
+`[INFERRED — Dalla cima si vedono lo straccio spostato e gli orchi che guardano prima lui e poi la torre?; base: scelta del coordinatore del 2026-12-30: i giocatori capiscono la guardia da un segnale; il fuoco è a meno di 30 m dalla torre (MAPPA 1A-2), gli orchi del primo ripiano entro 120 m]`
 `[INFERRED — L'ultimo carro dei viveri ha una ruota lenta e resta indietro già di giorno?; base: scelta del coordinatore del 2026-12-30: di notte è fermo oltre l'ultima coppia di sentinelle, e il motivo si deve vedere; nessun file lo dice, e i box non cambiano]`<!-- /apparato -->
 
 **Di notte** (la colonna ferma, `MAPPA 1A-3` B) si vede solo quello che i fuochi illuminano, con le stesse
@@ -1237,16 +1245,19 @@ scaveranno.
 
 Comincia al primo corno, del sergente, del capo pattuglia o della colonna: è il **round 1**. Il DM mette un
 d10 sull'1 e lo avanza a ogni round, dicendo il numero ad alta voce `[CANONE — DM 2026-12-25]`. Non conta
-altro. Gli orchi non si combattono: si scende.
+altro. Chi resta in cima può battersi coi primi orchi, e dietro ne salgono altri.
 
 | Round | Se la pattuglia è **viva** | Gli orchi |
 |---|---|---|
-| **1** | dai tornanti risponde un ululato: lo sentono tutti, e il DM legge il box | la colonna risponde al corno, e partono in cinquanta |
+| **1** | dai tornanti risponde un ululato: lo sentono tutti, e il DM legge il box | la colonna risponde al corno, e i quattro posti si muovono |
 | **7** | tappa l'imbocco: due worg affiancati, il capo dietro, i goblin che tirano (EL 9). Caduti due goblin, l'ultimo fugge | |
-| **10** | | sono sul crinale, dal lato est (EL 14) |
+| **10** | | i quindici del primo ripiano sono sul crinale, dal sentiero (EL 11) |
 | **11** | | attaccano |
+| **20** | | ne arrivano altri cinque (EL 8) |
+| **27** | | altri cinque (EL 8) |
+| **35** | | gli ultimi venticinque (EL 12) |
 
-Se il corno ha suonato lungo il sentiero, in Fase 1, la pattuglia era già lì: valgono solo il 10 e l'11.
+Se il corno ha suonato lungo il sentiero, in Fase 1, la pattuglia era già lì: valgono solo le righe degli orchi.
 
 > **Read-aloud (Salvatore lead) — il torrione, la risposta dai tornanti (solo se la pattuglia è viva).** *Da sotto,
 > dalla parte dei tornanti, risponde un ululato. È lungo, e la montagna lo rimanda
@@ -1262,7 +1273,7 @@ Se il corno ha suonato lungo il sentiero, in Fase 1, la pattuglia era già lì: 
 
 > **Read-aloud (Salvatore lead) — round 10, gli orchi sul crinale.** *Il rumore
 > arriva dalla roccia, prima ai piedi che alle orecchie: un battere sordo,
-> fitto, che non rallenta. Poi, dal ripiano che guarda la strada, arrivano gli elmi, uno
+> fitto, che non rallenta. Poi, dal sentiero sotto di voi, arrivano gli elmi, uno
 > accanto all'altro, e sotto gli elmi le zanne, e le lame ricurve tenute a due
 > mani. La prima fila è già sul crinale, e dietro continuano ad arrivare. Che
 > fate?*
@@ -1270,10 +1281,9 @@ Se il corno ha suonato lungo il sentiero, in Fase 1, la pattuglia era già lì: 
 <!-- apparato -->
 `[INFERRED — Se Dara e la pattuglia arrivano all'imbocco nello stesso round, decide l'iniziativa?; base: SRD, il round si gioca in ordine d'iniziativa; dalla cima all'imbocco Dara ci mette cinque round; scelta del coordinatore, da dire a Jfs]`
 `[INFERRED — La pattuglia arriva al round 7?; base: scelta del coordinatore, da confermare a Jfs; un round per sentire e girarsi, poi sei di salita: 90 m fra pattuglia e scout (card del 2026-11-25); worg 15 m (A.2), 60 m di corsa solo in piano; in salita 15 m a round col doppio movimento (SRD, Steep Slope); il foglio 4 è lungo circa 45 m, cioè tre round al massimo, quattro col primo]`
-`[CANONE — DM 2026-12-30, orda in marcia: cinquanta orchi di fianco, a circa 240 m dal torrione; il conto: orco in cotta di maglia (Bestiario, orco-regular-warrior4-cr3), 6 m, 24 m di corsa: in dieci round fa 240 m, e la strada è a 400 m dal torrione. Il decimo round è del DM]`
-`[INFERRED — I cinquanta orchi si muovono solo al corno della colonna, e i dieci round si contano da quando l'avviso arriva lì?; base: «Dopo l'allarme» conta già dal corno, o dall'arrivo del goblin; il goblin che corre alla colonna attraversa il ripiano, e se bastasse lui gli orchi partirebbero prima; il corno si sente a 400 m senza prova]`
-`[INFERRED — Gli orchi siedono su un ripiano a circa +28 m, sul versante est, e il pendio fino al torrione è dolce?; base: la panoramica approvata dal DM, circa 40 m di salita in 270; 240 m a 24 m di corsa per round fanno dieci round (SRD, pendio dolce: nessun costo in più); la penalità di distanza a Osservare non cambia]`
-EL 14: cinquanta GS 3 fanno 14,3 col conto di A.2.
+`[INFERRED — Sui gomiti gli orchi fanno 12 m a round?; base: velocità 6 m in cotta di maglia (orco-regular-warrior4-cr3), doppio movimento; SRD, Run: si corre solo in linea retta; 120, 232, 318 e 412 m danno i round 10, 20, 27 e 35]`
+`[INFERRED — I posti di guardia si muovono solo al corno della colonna, e i round si contano da quando l'avviso arriva lì?; base: «Dopo l'allarme» conta già dal corno, o dall'arrivo del goblin; il goblin che corre alla colonna attraversa il ripiano, e se bastasse lui gli orchi partirebbero prima; il corno si sente a 400 m senza prova]`
+EL col conto di A.2: quindici GS 3 fanno 10,8, cinque 7,6, venticinque 12,3.
 `[INFERRED — I worg rispondono con un ululato già al primo corno o al primo grido, e lo sentono tutti senza prova?; base: richiesta del coordinatore, 25/12; il corno si sente alla colonna, a 400 m, senza prova; CD 20 è quella della battaglia a 90 m (card «pattuglia e scout»; SRD, Listen), 8 quella dal foglio 4; 15 m a round in salita sono 5 punti in meno, dal round 2]`
 <!-- /apparato -->
 <!-- storico -->Fino al 2026-12-25 la pattuglia arrivava al round 6, e in 1-4 round se era in cima: si contava la sola salita.<!-- /storico -->
@@ -1296,7 +1306,7 @@ visto si ferma o combatte.<!-- apparato -->
 
 **Chi è ancora sul crinale** quando arrivano. In campo aperto lo circondano in
 otto, e otto orchi tolgono a Nala o a Dara circa 50 pf a round, a Borin 20,
-a Yrsa 5. Lì vincere è quasi impossibile; sganciarsi si può, in tre passi:
+a Yrsa 5. Coi primi quindici si può combattere; le altre ondate arrivano ai round 20, 27 e 35. Sganciarsi si può, in tre passi:
 
 1. **Arrivare all'imbocco.** Con la *ritirata* (SRD, 12 m, round intero) il
    primo quadretto non provoca. Dall'imbocco in giù gli orchi stanno in fila:
@@ -1470,7 +1480,7 @@ Senza lo sperone il capo, 18 m più avanti, vede il gruppo da metà dei punti de
 - **Gli orchi sulla torre.** Salgono in troppi: il piano rotto si stacca e precipita con loro, e chi è in
   cima resta lassù con l'orda intorno. La cima non salva.<!-- apparato --> `[CANONE — DM 2026-12-26, gli orchi sul torrione]`<!-- /apparato -->
 - **Se un goblin o uno scout arriva alla colonna senza che suoni un corno**, il round 1 è quello in cui
-  arriva: gli orchi aspettano l'ordine. Un worg al galoppo dal crinale ci mette 7 round.
+  arriva: gli orchi aspettano l'ordine. Un worg al galoppo dal crinale, tagliando dritto per il pendio, ci mette 7 round.
 
 **Il drago colpito dal torrione.** Risponde una volta sola: in circa **tre round** è alla cima e da 30 m
 soffia in linea su chi l'ha colpito, 16d4 acido, Riflessi **CD 29** dimezza. Chi è entro 90 m tira anche
@@ -2384,7 +2394,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
    sotto la tabella dei bersagli.
 3. **La via.** Ce n'è una: dal torrione giù per il versante est, a sud della colonna, fino alle
    catapulte e al carro. Sono **530 m**, circa **9 minuti** all'andata e altrettanti al ritorno, per la
-   stessa strada. Passa lontano dagli orchi di guardia, e con loro non si tira. Se la squadra al piede
+   stessa strada. Il posto di guardia più vicino resta a una quarantina di metri, e con gli orchi non si tira. Se la squadra al piede
    del torrione è **viva**, all'uscita c'è una prova in più: Nascondersi **CD 12** e Muoversi
    Silenziosamente **CD 13** a testa.
 
@@ -2418,8 +2428,8 @@ per distinguere il cavaliere, serviva Osservare 35. La ricognizione resta com'er
 
 **La squadra di notte.** Il sergente e i suoi stanno al fuoco, a sud-est del torrione, con la pattuglia dei
 worg: uno veglia col suo goblin, le bestie sono sciolte. Se la squadra è stata zittita al mattino, al
-torrione non c'è nessuno, e sul ripiano le coppie vegliano con **+2**.<!-- apparato -->
-`[INFERRED — Di notte la squadra e la pattuglia sono al fuoco, e senza di loro gli orchi vegliano con +2?; base: proposta; il testo dice solo che un goblin della pattuglia passa dal fuoco a ogni giro]`<!-- /apparato -->
+torrione non c'è nessuno, e ai posti chi veglia ha **+2**.<!-- apparato -->
+`[INFERRED — Di notte la squadra e la pattuglia sono al fuoco, e senza di loro chi veglia ai posti ha +2?; base: proposta; il testo dice solo che un goblin della pattuglia passa dal fuoco a ogni giro]`<!-- /apparato -->
 
 **Il carro dei viveri e le catapulte** `[CANONE — DM 2026-12-30, card «Se di notte i PG scendono alla colonna ferma, cosa possono sabotare?»]`.
 Il **carro dei viveri** è l'ultimo della fila. Una ruota gira storta già da giorni, ed è rimasto indietro:

@@ -69,8 +69,8 @@ ovest, sopra i cinquanta orchi di guardia al Torrione.
 **Ordine di marcia, dalla testa alla coda** (circa 300 m, larga 18; una
 casella per creatura sulla MAPPA 1A-3): 20 worg e cavalieri goblin in
 avanscoperta; 150 orchi, clan per clan, cento sulla strada e cinquanta
-fuori dalla colonna, fermi sul ripiano a circa 240 m dal Torrione, anche
-dopo che la colonna è passata, finché non si è accampata: controllano che il Torrione non sia usato, e sono
+fuori dalla colonna, di guardia a quattro posti lungo il sentiero che sale al Torrione (di giorno 15, 5, 5 e 25,
+dal più alto), anche dopo che la colonna è passata, finché non si è accampata: controllano che il Torrione non sia usato, e sono
 in contatto con la pattuglia dei worg e con la squadra alla base `[CANONE —
 DM 2026-12-30, gli orchi di guardia al torrione: il ruolo e i contatti]`; 300 hobgoblin in tre blocchi di
 cento; 66 di comando e riserva (Grimjaw, Gorthak, guardia nera, capitano
