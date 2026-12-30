@@ -19,6 +19,20 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [1.2.0] - 2026-12-30
 
+### Cosa porta la 1.2.0, e cosa no
+
+La milestone «Regole complete: 3.5, SRD e PF1e» ha i suoi criteri in `plans/milestone.json`. Le misure qui sotto sono del 30/12.
+
+- `misura_plugin_regole.py --check` copre tutte le righe delle aree dichiarate e trova giuste tutte quelle verificabili: D&D 3.5 791 su 791, Pathfinder 1e 1059 su 1059 (ADR-0121).
+- `verifica_scheda.py` dà 0 violazioni sulle 130 schede di `Bestiario/` e gira fra i controlli richiesti su `main`.
+
+Cosa la 1.2.0 **non** promette:
+
+- 68 righe delle schede, in 40 file, restano non verificabili: la fonte legale non le prova o il lettore non le legge ancora. Il lavoro è il nodo R-322, sulla 1.6.0.
+- Quattro armi Pathfinder dei libri oltre il Core non hanno il nome italiano nel lessico e non si verificano (id rifle, mindrender, nuclear resonator, stun baton).
+- Le regole nuove contro i gap trovati dopo il congelamento della milestone vanno nelle release successive.
+- Il contenuto di gioco non è coperto dal versionamento.
+
 ### Corretto
 
 - ARC-07, piano della Terra: la battuta di Moradin prima della partenza non anticipa più il Tempio, il guardiano e i Cristalli Viventi, e il box dell'orizzonte descrive solo ciò che si vede dalle piattaforme (oceano e Tempio compaiono alla Scena 6). Booklet della serata e volume dell'arco sono aggiornati nei sorgenti `.hb.md`.

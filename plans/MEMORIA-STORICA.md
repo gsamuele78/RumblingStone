@@ -8136,3 +8136,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `--appesi` sul piano del 30/12 prima dei nodi: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili; 714 s in fila, circa 150 s in parallelo su 4 core. `--appesi --senza-prove`: 79 nodi in meno di 1 s. Violazioni anti-stallo: da 1 a 0.
 - **Questioni aperte:** il job `lotto` di `piano.yml` non è fra i controlli richiesti dal ruleset di `main`, quindi la prova è ripetuta in `ci.yml`; il corpo della PR si legge all'evento; `diff_nodo` senza lotto non confronta i criteri degli altri nodi; un criterio (`misura_stampa --tutti --check`) da solo supera i 120 s.
 - **Numero:** MS-0651.
+
+### MS-0652 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
+
+- **Data:** 2026-12-30
+- **PR:** #1167
+- **ADR:** ADR-0076
+- **Nodo:** R-420
+- **Temi:** rilascio 1.2.0 adozioni in attesa generatore lotto K incontro composizione gruppo note di rilascio
+- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGFa58o3TCbfpX1x8M8Fhyjt), avanti con la 1.2.0; la scelta sul lotto K è la card D5 del 13/11.
+- **Testo:** con `## [1.2.0]` nel CHANGELOG, `adozioni_in_attesa.py --check` esce 1 sulla voce `generatore-lotto-k` e ferma «Validate skills & scripts». La voce passa a «da adottare» e il lotto diventa il nodo R-420.
+- **Decisioni:** il lotto si apre soltanto, il codice non entra nella 1.2.0.
+- **Misura:** prima, `--check` esce 1 sulla bozza di rilascio; dopo, 0.
+- **Questioni aperte:** il numero MS è provvisorio: l'ARC-08 ha prenotati MS-0652…0654.
+- **Numero:** MS-0652.
