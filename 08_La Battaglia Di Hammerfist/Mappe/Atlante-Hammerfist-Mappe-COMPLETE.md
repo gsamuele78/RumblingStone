@@ -1171,7 +1171,7 @@ This map shows MOMENT BEFORE. Next map (4 Unified) shows DURING charge + aerial 
 **Tipo:** Epic cinematic dual-front  
 **Scala:** Strategic overview  
   ⚠️ **Vista strategica — NON è una griglia di combattimento.**
-**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A: cuneo ai round 1-5; urto al 6 in sella `[CANONE — DM 2026-12-30, card «arieti»: urto al round 6]`, all'8 a piedi; ali al 7 e al 10; Thorik contro Gorthak 6-10, a piedi 8-12, e logoramento 11-17, a piedi 13-17 `[INFERRED — A piedi Thorik ingaggia Gorthak ai round 8-12, e la convergenza finisce al 12?; base: scelta del coordinatore del 2026-12-30: prima del round 8 Thorik non è sulla linea, e lo scontro tiene i suoi cinque round]`; picchiata e presa di Thorik 18-20, duello 21-23 `[CANONE — DM 2026-10-19, D9]`)
+**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A: cuneo ai round 1-5; urto al 6 in sella `[CANONE — DM 2026-12-30, card «arieti»: urto al round 6]`, all'8 a piedi; ali al 7 e al 10; Thorik contro Gorthak 6-10, a piedi 8-12, e logoramento 11-17, a piedi 13-17 `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]`; picchiata e presa di Thorik 18-20, duello 21-23 `[CANONE — DM 2026-10-19, D9]`)
 
 **Descrizione Scenario:**
 Vista cinematografica captures TWO simultaneous battles integrated:

@@ -2152,7 +2152,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 > - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
 > - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
-> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[INFERRED — A piedi Thorik ingaggia Gorthak ai round 8-12, e la convergenza finisce al 12?; base: scelta del coordinatore del 2026-12-30: prima del round 8 Thorik non è sulla linea, e lo scontro tiene i suoi cinque round]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
 > - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
 
 <!-- storico -->
@@ -2615,6 +2615,9 @@ Al round 1, finito il discorso del Re, ogni giocatore sceglie per il suo PG se s
 | **in volo**, solo coi suoi mezzi | round **6** | arriva con gli arieti e resta fuori dalla mischia | è un bersaglio in aria, fra i gufi |
 
 `[INFERRED — Chi vola arriva al 6 insieme agli arieti?; base: la bozza della variante lo fa arrivare con loro; il round è quello dell'urto di questa guida]` Gli arieti non volano, e nessuno presta ali: il DM lo dice prima di chiedere.
+
+All'urto ogni giocatore sceglie il bersaglio del suo PG e del suo ariete, fra quelli che raggiunge in linea
+retta `[SRD: Charge]` `[CANONE — DM 2026-12-30, sì di Jfs: l'ariete ha la sua scheda, il bersaglio lo sceglie ogni giocatore]`.
 
 ```
 ARIETE DA GUERRA (il rinoceronte dell'SRD rifatto ad ariete):
