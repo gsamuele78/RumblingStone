@@ -1230,7 +1230,7 @@ scaveranno.
 |---|---|
 | **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono | niente. Vale «Eliminazione silenziosa» (§7) |
 | **Visti ma via**: un goblin scappa sul worg, uno scout o il sergente torna alla colonna, o un corno suona dopo che Dara ha contato | l'allarme arriva alla colonna: subito, se è un corno; in 7 round dal crinale, se è un goblin al galoppo (400 m a 60). Niente «Eliminazione silenziosa»; nella Scena 8 i lupi arrivano con **fronte due dal round 1** |
-| **Scontro aperto**, nessuno fugge e nessun corno suona | nessun costo per l'assedio, ma dal torrione Dara ha 2 round invece di 5: una prova sola |
+| **Scontro aperto**, nessuno fugge e nessun corno suona | nessun costo per l'assedio, ma dal torrione Dara ha una prova sola invece di cinque |
 | **Allarme, e niente vista**: un corno suona prima che Dara arrivi in cima | la riga «Ricognizione» di `ARC08-10` §5.1 è «fallito»: +50 rinforzi all'orda nel finale |
 
 #### La fuga
@@ -2377,8 +2377,8 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 **Scendere alla colonna**
 
-1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, più a
-   nord del torrione, come sul foglio del sabotaggio: 76 fuochi, nessuna tenda, sentinelle a coppie.
+1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, a est
+   del torrione, con la testa verso nord e la coda a sud-est, come sul foglio del sabotaggio: 76 fuochi, nessuna tenda, sentinelle a coppie.
 2. **Prima che scendano**, il DM lo dice: è difficile, e se va male costa la ricognizione. **Per il DM**: col
    gruppo intero, senza *silenzio*, riesce meno di una volta su cento. Per la squadra piccola i conti sono
    sotto la tabella dei bersagli.
@@ -2395,7 +2395,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 4. **La prova delle sentinelle**, una volta per ogni coppia: la coppia A alle catapulte, la coppia B al
    carro. Si tira dove la via entra nei 18 m: più in là, al buio, le sentinelle non vedono. Entro i 18 m
    chi non è invisibile può provare Nascondersi solo dietro un riparo. Ognuno tira Nascondersi **CD 12** e Muoversi
-   Silenziosamente **CD 13**; basta che uno fallisca, ed è l'allarme. Dara e Nala passano sempre, Ragnhild una volta su
+   Silenziosamente **CD 13**; basta che uno fallisca, ed è l'allarme. Le CD sono fisse: le sentinelle prendono 10. Dara e Nala passano sempre, Ragnhild una volta su
    quattro; Borin, Harbek e Yrsa vogliono 17 e 18 sul dado (il −5 è già nel bonus). L'*invisibilità* dà +20
    a Nascondersi in movimento, e al rumore non toglie niente; nel *silenzio* si tira solo Nascondersi. Se il
    DM vuole sentinelle più attente, tutte e due le CD sono **14**: lo dichiara prima che scendano.<!-- apparato -->
@@ -2413,7 +2413,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 > come una nave, e respira piano. Accanto, un hobgoblin in armatura nera veglia
 > in piedi vicino a una sella grande quanto un carro.*
 
-Tornano non visti, e hanno visto il drago e il suo cavaliere da vicino: dal torrione,
+Tornano non visti, e hanno visto il drago e il suo cavaliere di persona: dal torrione,
 per distinguere il cavaliere, serviva Osservare 35. La ricognizione resta com'era.
 
 **La squadra di notte.** Il sergente e i suoi stanno al fuoco, a sud-est del torrione, con la pattuglia dei
