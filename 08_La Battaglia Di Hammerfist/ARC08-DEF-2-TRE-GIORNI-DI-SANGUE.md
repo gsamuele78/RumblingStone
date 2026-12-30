@@ -959,7 +959,7 @@ nominano loro, il DM conferma.
 
    | Leva | Quando vale |
    |---|---|
-   | Osservare di Dara 25 o più | il Giorno 1, a ogni round, ogni giocatore vede il primo reparto del mazzo del suo settore |
+   | Dara ha visto il comando, al centro della colonna (Osservare 30 o più) | il Giorno 1, a ogni round, ogni giocatore vede il primo reparto del mazzo del suo settore |
    | la ricognizione «pulita» | la carta **I giganti** non si gioca il Giorno 1 |
    | il prigioniero ha parlato | +2 a colpire nei primi 3 round del duello con Gorthak, per chi lo sfida |
    | il presagio di Nala | +2 al primo attacco del duello con Gorthak. Col prigioniero si somma: il primo attacco ha +4 |

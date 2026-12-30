@@ -167,7 +167,7 @@ segreto:
 
 | Segreto | Lo rompe | Chi lancia ottiene | Il modulo va avanti così |
 |---|---|---|---|
-| quanti sono (Scena 4) | *comunione* | sì e no: «sono più di settecento?» sì | Dara li conta lo stesso: la domanda non dà i comandanti né le catapulte |
+| quanti sono (Scena 4) | *comunione* | sì e no: «sono più di settecento?» sì | Dara può contarli lo stesso: la domanda non dà i comandanti né le catapulte |
 | che l'avanguardia salirà il pomeriggio del Giorno −1 (Scena 8) | *comunione*, o Nala che origlia gli scout (Scena 4) | sì | le squadre sono sul pendio comunque: le trappole vanno scavate |
 | il drago e il suo cavaliere (Scena 4) | *comunione* | sì | il drago si mostra all'alba del Giorno −1 come scritto |
 | il piano di Grimjaw per l'assedio | *comunione* | sì e no, e nient'altro | il mazzo dell'orda resta segreto: lo pesca il DM (`ARC08-19` §4) |
@@ -199,7 +199,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | salire il torrione | fuori, fino a +12: Scalare **CD 12**, quattro round (**CD 5** con la corda); dentro, fino a +18: Equilibrio **CD 10**. In armatura pesante è quasi impossibile senza corda, senza farsi issare o senza toglierla: si dice prima del tiro | Scena 4, Fase 2 |
 | avvicinarsi agli scout | Nascondersi e Muoversi Silenziosamente contrapposti (+2/+3; il sergente +1/+1) | Scena 4, Fase 2 |
 | capire gli ordini dell'orda (Nala) | Ascoltare **CD 15**, entro 9 m | Scena 4, Fase 2 |
-| contare l'orda (Dara, col cannocchiale) | Osservare a gradini: **20 / 25 / 30**, distanza già compresa; a occhio nudo si vede solo la massa, senza prova | Scena 4, Fase 3 |
+| guardare l'orda (Dara, col cannocchiale ×10) | Osservare **CD 25 / 30 / 35**, distanza già dentro: una prova per zona, che non si ripete, senza prendere 10 né 20; a occhio nudo si vede solo la massa, senza prova | Scena 4, Fase 3 |
 | i simboli dei chierici (Harbek) | Conoscenze (religione) **CD 23** | Scena 4, Fase 3 |
 | far parlare un prigioniero | Intimidire **CD 23** (scelta del modulo: nell'SRD è contrapposta) | Scena 4 |
 | convincere il Consiglio | Diplomazia **CD 18** | Scena 5 |
@@ -306,7 +306,7 @@ drago muove il morale; l'avanguardia porta le trappole.
 >   tiro solo, si usa il più basso dei due bonus del pregen contro il più alto
 >   della pattuglia. Resta 3.5: è solo un modo di tirare meno.
 > - **La distanza**: la penalità è la stessa nei due sistemi, −1 ogni 3 m
->   (10 piedi) all'Osservare. Per contare un esercito non si applica (Scena 4).
+>   (10 piedi) all'Osservare. Per l'orda vista col cannocchiale è già dentro le CD (Scena 4).
 > - **Il fiuto** (*scent*) è identico: 9 m, 18 m se il vento porta l'odore alla
 >   creatura, 4,5 m se lo porta via.
 > - **La battaglia campale** non è né 3.5 né PF1e: è il libretto della
@@ -621,7 +621,7 @@ che non si contano; una decina per salire in due sul torrione; cinque di vista; 
 sappia di essere stata contata.
 **Si conta una cosa sola**, in fuga: il **d10**, dal primo corno. Prima niente: la pattuglia si incrocia in
 due punti fissi.<!-- apparato -->
-`[INFERRED — Un contatore solo, il d10 in fuga?; base: taglio chiesto dal coordinatore il 2026-12-30, da approvare dal DM; prima c'erano anche i richiami al torrione, da 0 a 3, e prima ancora tacche, giri di 20 e di 63 round, 95 round, 1d6 × 10, 1d6 × 50 e il d4 della pattuglia]`<!-- /apparato -->
+`[CANONE — DM 2026-12-30, card «Togli tutte e tre», Scena 4: un contatore solo, il d10 in fuga]` Prima c'erano anche i richiami al torrione, da 0 a 3, e prima ancora tacche, giri di 20 e di 63 round, 95 round, 1d6 × 10, 1d6 × 50 e il d4 della pattuglia.<!-- /apparato -->
 
 Giocano i quattro eroi scelti; gli altri due restano alla rocca, e tornano
 sul pendio nella Scena 8.
@@ -814,7 +814,7 @@ rosso** accanto al fuoco, e gli orchi guardano quello; di notte sono due colpi d
 **corno**, e lo sentono tutti.
 
 **Se qualcuno non risponde più** se ne accorgono in un momento solo: **quando Dara ha fatto l'ultima
-prova di Osservare**.
+prova di Osservare**, cioè l'ultimo sguardo che vuole o che può fare.
 
 | Chi non può più parlare né suonare | Che cosa vedono gli eroi in quel momento | Poi |
 |---|---|---|
@@ -923,8 +923,8 @@ Base dei numeri: SRD 3.5, riletto il 2026-12-26: *Climb*, *Balance*, *Listen* (+
 `[INFERRED — Conoscenze (storia) o Sapere bardico a CD 20 per sapere a che cosa serviva la torre?; base: SRD, Knowledge, 20-30 per le domande difficili; Ragnhild ha +23 e riesce sempre, Nala ha +10]`
 `[INFERRED — Un tiro solo per squadra, CD 21 e 18 (d20 5+ e 9+ con un'armatura pesante), niente «prendere 10», e la sporgenza sotto la cengia?; base: scelte del coordinatore per la richiesta del DM di un avvicinamento non facile, con più vie; SRD, prendere 10: non si può se minacciati o distratti; la sporgenza non è disegnata]`
 `[INFERRED — La guardia di ronda sente chi è in armatura pesante a CD 12, con un d20 solo?; base: SRD, Listen: 5, uno in armatura media che cammina piano, più la distanza e l'altezza; sta entro 7,5 m da M12 (MAPPA 1A-2); scelta del coordinatore]`
-`[INFERRED — Nessun conto dei richiami: a ogni errore una guardia viene a guardare, e se trova qualcuno è scontro aperto?; base: taglio chiesto dal coordinatore il 2026-12-30, da approvare dal DM; la prova della guardia c'era già in «Se succede»; una prova sola dopo lo scontro aperto è del DM, P16]`
-`[INFERRED — Il piano rotto crolla alla fine del round in cui porta più di due eroi, o più di un'armatura pesante?; base: variante chiesta dal coordinatore il 2026-12-30, da approvare dal DM; la soglia, Riflessi CD 15, il moncone a +6 e la corda sono della versione coi richiami da 0 a 3, dove il troppo peso era un richiamo e il crollo il terzo; che cada subito viene da «Gli orchi sulla torre»]`
+`[CANONE — DM 2026-12-30, card «Togli tutte e tre», Scena 4: nessun conto dei richiami, a ogni errore una guardia viene a guardare]` Se trova qualcuno è scontro aperto; la prova della guardia c'era già in «Se succede»; una prova sola dopo lo scontro aperto è del DM, P16.
+`[CANONE — DM 2026-12-30, card «Togli tutte e tre», Scena 4: il piano rotto crolla alla fine del round in cui porta più di due eroi, o più di un'armatura pesante]` La soglia di peso, il tiro per restare aggrappati, il moncone a +6 e la corda sono della versione coi richiami da 0 a 3, dove il troppo peso era un richiamo e il crollo il terzo; che cada subito viene da «Gli orchi sulla torre».
 `[INFERRED — In armatura pesante si sale solo con corda, armatura tolta o issati, e issare non chiede una prova né tempo in più?; base: scelta del coordinatore del 2026-12-30; SRD, Climb: con la corda si issa fino al doppio del carico massimo; For 14 di Nala 158 kg, For 16 di Dara 208, un nano armato 120-140 kg; il tempo l'SRD non lo dà]`
 Conto dell'armatura pesante: per prova, riesce o cade (fallisce di 5): fuori Borin 40 e 40 su cento, Harbek 30 e 50, Yrsa 50 e 30; dentro 30 e 50 per tutti. Quattro prove fuori (tre Yrsa, velocità 9 m) e una dentro: 2,3, 0,7 e 9,2 su cento. Penalità 6 fra armatura e scudo: Scalare senza, Borin −1 +6, Harbek −3 +6, Yrsa +1 +6; Equilibrio −5 +6.
 <!-- /apparato -->
@@ -1033,19 +1033,36 @@ dorme mai». È la leva contro Gorthak (§7).
 > strategica a 3 m per quadretto, con la tabella delle forze. È una mappa da
 > guardare, non da giocare.
 
-**Il tempo.** Dalla cima Dara tira Osservare **cinque volte**, una a round, e vale la migliore; dopo
-uno scontro aperto **una volta sola** `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`.
-Se intanto suona il corno conta solo il d10: il DM dice l'ultimo round buono per partire, e il giocatore
-sceglie, contare ancora o scendere.
+**Il tempo.** Dalla cima Dara ha **cinque sguardi**, uno a round, ognuno su una zona diversa; dopo uno
+scontro aperto, o con lo scontro in corso, **uno solo** `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`,
+e il giocatore sceglie dove guardare. Se intanto suona il corno conta solo il d10: il DM dice l'ultimo round
+buono per partire, e il giocatore sceglie, un altro sguardo o scendere. Dara «ha contato» quando ha fatto
+almeno uno sguardo, riuscito o no.
 
-**Il cannocchiale.** È di Dara, un pezzo nanico di famiglia, **×20**, non magico (⚠️). Va appoggiato a un
-merlo. Ogni sguardo è un'azione di round completo, e prende **un settore alla volta**. La strada è a
-400 m. Le soglie di Osservare sono **20**, **25** e **30**, e la penalità della distanza è già dentro: il
-DM non sottrae niente. Dara tira a +18: con una prova sola fa 20 quasi sempre, 25 sette volte su dieci e 30
-poco meno di una su due; con cinque, il 25 è quasi certo e il 30 riesce 19 volte su 20. **Senza cannocchiale
-si vede solo la massa**: il primo box, e nessuna prova.<!-- apparato -->
-`[INFERRED — Il cannocchiale di Dara è un pezzo nanico ×20, non magico?; base: proposta approvata in bozza dal DM il 2026-12-30 («mi piacciono le idee»), da confermare con il pacchetto prima della PR]`
-`[INFERRED — Le soglie 20, 25 e 30 hanno già dentro la distanza, e a occhio nudo non si tira?; base: adattamento dichiarato. SRD, Spyglass: ×2; SRD, Spot: −1 ogni 3 m. Dividere la penalità per l'ingrandimento non è nell'SRD: a ×20 i 400 m valgono 20 m, cioè circa −7, e per Dara circa −3, perché Vista Lontana la dimezza (ARC08-02); a occhio nudo sarebbe −133, e nessuno conta niente]`<!-- /apparato -->
+**Il cannocchiale.** È di Dara, un pezzo nanico di famiglia, **×10**, non magico (⚠️), e va appoggiato a un
+merlo. Avvicina quello che si guarda, e a Osservare **non dà bonus**. Ogni sguardo è un'azione di round
+completo su **una zona**. **Senza cannocchiale si vede solo la massa**: il primo box e la colonna «senza
+prova» della tabella, e nessun tiro.
+
+**La prova.** Osservare, **CD 25, 30 o 35**. La strada è a 400 m e la penalità della distanza è già dentro: il DM
+non sottrae niente. **Una prova sola per zona**: riuscita o fallita, lì non si ritira, nemmeno passando il
+cannocchiale a un altro. **Non si prende 10 né 20** (⚠️): sotto ci sono le guardie, e la colonna cammina.
+
+| Chi guarda | Osservare | fa 25 | fa 30 | fa 35 |
+|---|---|---|---|---|
+| **Dara** | +18 | 70% | 45% | 20% |
+| **Yrsa** | +16 | 60% | 35% | 10% |
+| **Nala** | +15 | 55% | 30% | 5% |
+| Harbek | +6 | 10% | mai | mai |
+
+Borin (+2) e Ragnhild (+1) non arrivano a 25. Sul ripiano, dove il bersaglio sono gli orchi, vale il nemico
+prescelto: Dara tira a **+22**, 90%. Altrove no, perché il grosso dell'orda sono hobgoblin.<!-- apparato -->
+Le probabilità sono di una prova: 21 più il bonus meno la CD, per 5. I bonus sono di A.6. Il cannocchiale ce l'ha solo Dara (`ARC08-01`, `ARC08-02`, `ARC08-15`).
+`[INFERRED — Il cannocchiale di Dara è un pezzo nanico ×10, non magico, e non dà bonus a Osservare?; base: il DM il 2026-12-30 ha chiesto uno strumento tarato bene e un tiro «importante e necessario»; il ×10 è del coordinatore; SRD, Spyglass: ×2]`
+`[INFERRED — Le CD sono 25, 30 e 35 con la distanza già dentro, uguali per tutte le zone?; base: CD di partenza 12, 17 e 22, più 13; SRD, Spot: −1 ogni 3 m, e a ×10 i 400 m valgono 40 m, cioè −13 (dividere la distanza per l'ingrandimento non è nell'SRD). Scala delle CD, PHB Table 4-3 (p. 64, pagina citata a memoria): 10 media, 15 dura, 20 impegnativa, 25 formidabile, 30 eroica, 40 quasi impossibile. A occhio nudo sarebbe −133. Il ripiano è a 240 m e il fuoco degli scout a meno di 30: lì la CD resta 25 per avere una scala sola]`
+`[INFERRED — Vista Lontana di Dara non abbassa queste CD?; base: scelta del modulo; ARC08-02 dice che dimezza la penalità di distanza a Osservare: a ×10 sarebbe −6 invece di −13, e Dara farebbe 25, 30 e 35 con 100, 80 e 55 su cento]`
+`[INFERRED — Una prova sola per zona, senza ritentare e senza prendere 10 o 20?; base: scelta di scena del coordinatore, 2026-12-30; SRD, Spot: si può ritentare con un'azione di movimento; SRD, Checks without Rolls: non si prende 10 se minacciati o distratti, e prendere 20 vuole 20 tentativi]`<!-- /apparato -->
+<!-- storico -->Fino al 2026-12-30 il cannocchiale era ×20, le soglie 20, 25 e 30, e di cinque prove valeva la migliore: Dara arrivava quasi sempre a 25 e 19 volte su 20 a 30. Prima ancora era ×2, e senza strumento si tirava a 30, 35 e 40.<!-- /storico -->
 
 **La colonna.** È in marcia verso nord: chi guarda dalla torre la vede andare da destra a sinistra. È
 lunga circa 300 m e larga 18, senza una tenda: i worg in testa e sui fianchi, poi orchi, hobgoblin, il
@@ -1060,15 +1077,14 @@ worg di testa e gli stacchi.<!-- apparato -->
 `[INFERRED — La colonna è lunga circa 300 m e passa in 5 minuti, al momento giusto per Dara?; base: scelta del coordinatore del 2026-12-30: vale la mappa approvata dal DM; SRD, Walk: 6 m a round; il conto delle file è in ARC08-04 §2]`<!-- /apparato -->
 
 **Il drago, di giorno.** Fauci vola sopra i cinquanta orchi, a circa 240 m dal torrione. Si vede a occhio;
-il 30 serve per la mandibola, la sella e il cavaliere. Al corno non accorre: Grimjaw lo tiene per
+il 35 serve per la mandibola, la sella e il cavaliere. Al corno non accorre: Grimjaw lo tiene per
 l'assedio. Se gli eroi lo colpiscono: «Se succede».
 
-**I gradini.** Il primo sguardo si legge appena Dara è in cima, senza prova. Gli
-altri box si leggono alla prima prova che raggiunge la soglia: se una prova ne
-passa due o tre insieme, si leggono in fila, dal più basso. Una prova che
-non sale oltre il gradino già raggiunto non aggiunge niente. Il
-nemico prescelto di Dara contro gli orchi vale solo per contare gli orchi: il
-grosso dell'orda sono hobgoblin, e la prova si tira a +18.
+**I gradini.** Il primo box si legge appena Dara è in cima, senza prova, e basta per giocare: un esercito in
+marcia verso nord, coi lupi, i carri e un drago, e una banda voltata verso la torre. Gli altri tre box vanno
+per zona: a ogni prova riuscita il DM legge **solo le frasi della zona guardata**, dal gradino più basso a
+quello raggiunto (la tabella sotto i box). Se la prova fallisce, o in quella zona
+non c'è altro da vedere, il DM dice che di lì non si distingue di più, e si passa a un'altra zona.
 
 > **Read-aloud (LotR lead) — la colonna, il primo sguardo.** *Sotto il
 > crinale la strada si muove. Una colonna la riempie da un ciglio all'altro e
@@ -1081,7 +1097,7 @@ grosso dell'orda sono hobgoblin, e la prova si tira a +18.
 > più su della cima della torre, vola un drago nero, lungo come una nave. Va e
 > viene ad ali ferme, e dove passa la banda si stringe.*
 
-Con **Osservare 20 o più**:
+Con **Osservare 25 o più**, le frasi della zona guardata:
 
 > **Read-aloud (Salvatore lead) — la colonna, il conto.** *Poi l'occhio si
 > abitua. Sotto le lance ci sono hobgoblin, e orchi in testa e sul
@@ -1091,7 +1107,7 @@ Con **Osservare 20 o più**:
 > rotta. Novecento, forse qualcuno di più. Verso il fondo, prima dei carri,
 > otto figure sporgono sopra le file dalla cintura in su.*
 
-Con **Osservare 25 o più** (è l'«Intelligence completa»):
+Con **Osservare 30 o più** (al centro è l'«Intelligence completa»):
 
 > **Read-aloud (Game of Thrones lead) — la colonna, i comandi.** *A metà della
 > colonna gli stendardi sono più fitti, e davanti agli stendardi cammina un orog
@@ -1103,7 +1119,7 @@ Con **Osservare 25 o più** (è l'«Intelligence completa»):
 > arrancano le catapulte. E fra gli stendardi e i carri, in un reparto solo,
 > marciano uomini in tonaca con una mano rossa dipinta sul petto.*
 
-Con **Osservare 30 o più**:
+Con **Osservare 35 o più**, guardando il cielo:
 
 > **Read-aloud (Tolkien lead) — la colonna, il cavaliere.** *Il drago vira sopra
 > il ripiano, e mostra il fianco. La testa è stretta in alto e larga in basso,
@@ -1112,7 +1128,7 @@ Con **Osservare 30 o più**:
 > stendardo dalla mano rossa. L'hobgoblin conta i reparti a braccio teso, uno per
 > uno, come un pastore al cancello.*
 
-**Harbek e i chierici.** Serve il gradino 25, che ha raggiunto Dara: Harbek non
+**Harbek e i chierici.** Serve la coda a 30, che ha raggiunto Dara: Harbek non
 tira Osservare. Se è in cima con lei, Dara gli passa il cannocchiale; se è rimasto
 giù, Dara gli descrive le tonache quando scende. Nei due casi tira una volta sola
 Conoscenze (religione) **CD 23**, col suo +8: gli serve 15 o più. Se riesce,
@@ -1122,29 +1138,46 @@ fallisce, gli eroi sanno delle tonache e basta.
 
 #### Il cannocchiale: dove punta, che cosa vede
 
-In ogni round chi ha in mano il cannocchiale dice dove guarda. Il gradino è il migliore tiro fatto fin lì.
-Mostra l'immagine di quella casella e leggi, del box di quel gradino, le frasi che parlano di lì. Se non
-dice dove guarda, leggi i box in fila e mostra le immagini nello stesso ordine.
+In ogni round chi ha in mano il cannocchiale dice dove guarda, e tira. Mostra l'immagine di quella casella e
+leggi, dei box, le frasi che parlano di lì. Se il giocatore non sa da dove cominciare, l'ordine è centro,
+coda, ripiano, cielo, testa.
 
-| Guarda | A occhio nudo | 20 | 25 | 30 | Immagine |
+| Guarda | A occhio nudo, senza prova | 25 | 30 | 35 | Immagine |
 |---|---|---|---|---|---|
-| la testa | polvere, lance, sagome a quattro zampe | worg con un goblin in groppa, orchi | niente di più | niente di più | la colonna larga; dal 20 le file e gli stendardi |
-| il centro | stendardi nella polvere | blocchi di cento, la mano rossa: novecento | l'orog con la benda, le armature nere, il gigante a tre teste | niente di più | la colonna larga; dal 20 le file; dal 25 il comando |
-| la coda | teli dei carri, bestie | otto figure dalla cintura in su. L'ultimo carro ha una ruota che gira storta, e resta indietro di qualche passo | le catapulte, le tonache | niente di più | la colonna larga; dal 20 i giganti; dal 25 le macchine d'assedio |
-| il cielo | il drago nero, lungo come una nave | niente di più | niente di più | la mandibola, la sella, il cavaliere che conta i reparti | il drago da lontano; al 30 il cavaliere sul drago |
+| la testa | polvere, lance, sagome a quattro zampe | worg con un goblin in groppa, orchi | niente di più | niente di più | la colonna larga; dal 25 le file e gli stendardi |
+| il centro | stendardi nella polvere | blocchi di cento, la mano rossa: novecento | l'orog con la benda, le armature nere, il gigante a tre teste | niente di più | la colonna larga; dal 25 le file; dal 30 il comando |
+| la coda | teli dei carri, bestie | otto figure dalla cintura in su. L'ultimo carro ha una ruota che gira storta, e resta indietro di qualche passo | le catapulte, le tonache | niente di più | la colonna larga; dal 25 i giganti; dal 30 le macchine d'assedio |
+| il cielo | il drago nero, lungo come una nave | niente di più | niente di più | la mandibola, la sella, il cavaliere che conta i reparti | il drago da lontano; al 35 il cavaliere sul drago |
 | il ripiano e il fuoco degli scout | una banda seduta, voltata da questa parte. Sotto la torre, accanto al fuoco, uno straccio rosso su un bastone | uno scout sfila lo straccio e lo ripianta tre passi più in là. Sul ripiano due orchi si alzano, guardano lo straccio, guardano la torre, si risiedono | niente di più | niente di più | gli orchi di guardia |
 
-L'ultima riga è il segnale della guardia: il DM descrive quello che c'è scritto e **non lo spiega**. Se
-nessuno guarda lì, lo dice alla prima prova che arriva a 20. Dopo l'ultima prova si legge la riga di «Chi
-tiene d'occhio il torrione».<!-- apparato -->
+**Che cosa ci guadagnano.** Per il DM: ai giocatori lo dice il gioco, quando ci arrivano.
+
+| Sguardo riuscito | A che cosa serve |
+|---|---|
+| **centro, 25** | il numero che il Re chiede al tramonto (Scena 5). Nessuna leva |
+| **centro, 30** | l'«Intelligence completa», la leva del Giorno 1 (§7). Il gigante a tre teste è anche una ragione che regge per tenere il Re lontano dal Cancello, senza Diplomazia (Scena 5) |
+| **coda, 25** | il carro con la ruota storta: è il bersaglio di chi scende di notte (§8, −1 AU all'orda) |
+| **coda, 30** | le catapulte, l'altro bersaglio di notte (§8, 15 PF in meno al Muro Est per ognuna), e le tonache per Harbek |
+| **ripiano, 25** | sanno di essere sorvegliati **prima** dell'ultimo sguardo, quando i nemici si accorgono di chi non risponde: possono smettere di guardare e ripartire |
+| **testa, 25** | solo una notizia: davanti a tutti ci sono i lupi, gli stessi che salgono per primi sul pendio (Scena 8) |
+| **cielo, 35** | solo una notizia: la mandibola e il cavaliere, due giorni prima delle mura (Scena 7) |
+
+Chi non guarda in un posto, o lì fallisce, perde il vantaggio e la serata va avanti: il drago lo vedono tutti
+alla Scena 7, e di notte si può scendere anche senza aver scelto il bersaglio dalla torre.
+
+L'ultima riga della tabella delle zone è il segnale della guardia: il DM descrive quello che c'è scritto e
+**non lo spiega**. Dopo l'ultima prova si legge comunque, senza tiri, la riga di «Chi tiene d'occhio il
+torrione».<!-- apparato -->
+`[INFERRED — I vantaggi per zona sono questi, la leva del Giorno 1 sta nel centro a 30, e testa e cielo danno solo una notizia?; base: sono le leve già scritte in §7 e §8 e la «ragione che regge» della Scena 5; prima la leva veniva da un 25 qualunque; per testa e cielo nessun file dà una leva]`
 `[INFERRED — Dalla cima si vedono lo straccio spostato e gli orchi che guardano prima lui e poi la torre?; base: scelta del coordinatore del 2026-12-30: i giocatori capiscono la guardia da un segnale; il fuoco è a meno di 30 m dalla torre (MAPPA 1A-2), gli orchi a 240, col cannocchiale]`
 `[INFERRED — L'ultimo carro dei viveri ha una ruota lenta e resta indietro già di giorno?; base: scelta del coordinatore del 2026-12-30: di notte è fermo oltre l'ultima coppia di sentinelle, e il motivo si deve vedere; nessun file lo dice, e i box non cambiano]`<!-- /apparato -->
 
-**Di notte** (la colonna ferma, `MAPPA 1A-3` B) si vede solo quello che i fuochi
-illuminano: a occhio nudo i fuochi; dal 20 si contano, 76, e le sagome sedute; dal
-25 il cerchio dei fuochi più fitti, dove stanno i comandi; stendardi e cavaliere
-no. La scurovisione non aiuta: arriva a 18 m, 36 per chi ha il doppio.<!-- apparato -->
-`[INFERRED — Che cosa si vede per zona, e di notte, segue questa tabella?; base: le frasi sono quelle dei box; la notte usa i fuochi contati dalle sentinelle (Scena 3); il doppio della scurovisione è quello di chi ne ha 36 m]`<!-- /apparato -->
+**Di notte** (la colonna ferma, `MAPPA 1A-3` B) si vede solo quello che i fuochi illuminano, con le stesse
+regole. A occhio nudo, i fuochi. Il **centro** a 25 dà il conto, 76 fuochi con le sagome sedute attorno; a 30 il
+cerchio dei fuochi più fitti, dove stanno i comandi, e vale la stessa leva. La testa a 25 dà altri fuochi e
+altre sagome; coda, cielo e ripiano sono al buio, e lì non si tira. La scurovisione non aiuta: arriva a
+18 m, 36 per chi ha il doppio.<!-- apparato -->
+`[INFERRED — Che cosa si vede per zona, e di notte, segue questa tabella?; base: le frasi sono quelle dei box; la notte usa i fuochi contati dalle sentinelle (Scena 3), e in coda non ci sono fuochi (§8); il doppio della scurovisione è quello di chi ne ha 36 m]`<!-- /apparato -->
 
 **Le rotte.** Chi guarda la valle dal torrione vede anche il pendio davanti
 al Cancello, segnato dalle orme dei worg: è da lì che salirà
@@ -1650,10 +1683,10 @@ coi fatti: le baliste lo colpiscono e non succede niente.
 > soffio cade su una torre di vedetta abbandonata, e la torre si scioglie in un
 > fumo che morde la gola. Non ha bisogno di parlare. Che fate?*
 
-**La mandibola** è un segno: dal torrione l'ha già vista chi ha fatto 30, qui la vedono
+**La mandibola** è un segno: dal torrione l'ha già vista chi ha guardato il cielo e fatto 35, qui la vedono
 tutti, e si raccoglie il Giorno 3, quando Fauci
 resta fermo in aria un round intero a fauci spalancate (`ARC08-DEF-2`, Scena 6,
-round 3) `[CANONE — DM 2026-12-23: il drago ha la bocca più larga del normale, e si vede dalla prima apparizione, che è questa, alle mura; dal torrione serve Osservare 30]`.
+round 3) `[CANONE — DM 2026-12-23: il drago ha la bocca più larga del normale, e si vede dalla prima apparizione, che è questa, alle mura]`.<!-- storico --> Dal torrione il DM aveva messo Osservare 30; è 35 dal 2026-12-30, con la nuova taratura del cannocchiale (Scena 4, Fase 3).<!-- /storico -->
 Adesso il DM non la commenta. Se un giocatore chiede, la risposta è *«Sì. È
 così.»* A 60 m i denti non si distinguono: si vedono solo se il drago scende a
 30 m a rispondere a un colpo (sotto, «La risposta»), e a bocca chiusa quelli di
@@ -2255,7 +2288,8 @@ Poi il DM compila la scheda, ad alta voce, coi giocatori.
 SESSIONE 1 · L'OMBRA SULLA MONTAGNA · RISULTATI
 
 RICOGNIZIONE        pulito □   visti ma via □   scontro aperto □   allarme □
-DARA, OSSERVARE     <20 □    20-24 □    25-29 □    30+ □
+SGUARDI RIUSCITI    centro 25 □  30 □    coda 25 □  30 □    ripiano 25 □
+                    testa 25 □    cielo 35 □
 PRIGIONIERO HA PARLATO □      SERGENTE MORTO O PRESO NELLA 1A □
 CONSIGLIO           due reparti scambiati □    evacuazione □
                     il Re al Cancello il Giorno 1 □
@@ -2280,9 +2314,9 @@ da **+1**; le leve di morale si sommano, tetto ±5, sui dadi ±2.
 
 | Esito della serata | Leva nell'assedio (libretto) | Riga di `ARC08-10` §5 |
 |---|---|---|
-| 1A · Osservare 25 o più (l'«Intelligence completa») | il Giorno 1, ogni giocatore vede all'inizio di ogni round il primo reparto del mazzo del suo settore | `ARC08-10` §5.1 Ricognizione «pieno» |
-| 1A · Osservare 20-24 | nessuna | `ARC08-10` §5.1 Ricognizione «parziale» |
-| 1A · Osservare sotto 20, senza allarme | nessuna | `ARC08-10` §5.1 Ricognizione «parziale» («fallito» vuole l'allarme; le righe non elencate valgono «parziale», `ARC08-10` §5.5) |
+| 1A · il centro della colonna, Osservare 30 o più (l'«Intelligence completa») | il Giorno 1, ogni giocatore vede all'inizio di ogni round il primo reparto del mazzo del suo settore | `ARC08-10` §5.1 Ricognizione «pieno» |
+| 1A · il centro, Osservare 25-29 | nessuna: il Re ha il suo numero (Scena 5) | `ARC08-10` §5.1 Ricognizione «parziale» |
+| 1A · il centro sotto 25, o mai guardato, senza allarme | nessuna | `ARC08-10` §5.1 Ricognizione «parziale» («fallito» vuole l'allarme; le righe non elencate valgono «parziale», `ARC08-10` §5.5) |
 | 1A · allarme, e nessuna vista | nella Scena 8 i lupi hanno fronte due dal round 1 | `ARC08-10` §5.1 Ricognizione «fallito» (+50 rinforzi nel finale) |
 | 1A · «visti ma via» | nella Scena 8 i lupi hanno fronte due dal round 1 | |
 | 1A · «pulito» («Eliminazione silenziosa») | la carta **I giganti** non si gioca il Giorno 1 | |
@@ -2368,8 +2402,8 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 5. **Se uno fallisce**, qui o con gli orchi, la colonna dà l'allarme. La ricognizione diventa «visti ma
    via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del
    ritorno. Se la ricognizione era già «visti ma via», «scontro aperto» o «allarme, e
-   niente vista», resta quello che era. Vale sempre la prova migliore di Osservare
-   che Dara ha tirato dal torrione: la leva della vista (§7) non cambia.
+   niente vista», resta quello che era. Vale sempre quello che Dara ha visto dal
+   torrione: la leva della vista (§7) non cambia.
 6. **Se riescono tutti**, il DM legge il box:
 
 > **Read-aloud (Tolkien lead) — la colonna, di notte.** *La strada è una fila di
@@ -2379,7 +2413,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 > in piedi vicino a una sella grande quanto un carro.*
 
 Tornano non visti, e hanno visto il drago e il suo cavaliere da vicino: dal torrione,
-per distinguere il cavaliere, serviva Osservare 30. La ricognizione resta com'era.
+per distinguere il cavaliere, serviva Osservare 35. La ricognizione resta com'era.
 
 **Il carro dei viveri e le catapulte** `[CANONE — DM 2026-12-30, card «Se di notte i PG scendono alla colonna ferma, cosa possono sabotare?»]`.
 Il **carro dei viveri** è l'ultimo della fila. Una ruota gira storta già da giorni, ed è rimasto indietro:
@@ -2572,7 +2606,7 @@ giocatori in `ARC08-15`. <!-- apparato -->Il conto delle abilità, grado per gra
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
 | **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
-| **Dara** | 102 | 20 | +5 | **+20** (+24 contro gli orchi, +22 contro i giganti `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`; +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
+| **Dara** | 102 | 20 | +5 | **+20** (+24 contro gli orchi, +22 contro i giganti `[CANONE — DM 2026-12-25, card «Dara: quanto vale il suo bonus contro gli orchi»]`; +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+22 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale nanico ×10, l'unico del gruppo | Comune, Nanico, Gigante |
 | **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |

@@ -373,7 +373,7 @@ Per chi viene da Pathfinder: Ascoltare e Osservare corrispondono a Percezione, L
 | *Ascia da Mano +2* | 2 |
 | *Amuleto dell'Armatura Naturale +1* | 1 |
 | *Mantello Elfico* | 1 |
-| Cannocchiale nanico di famiglia, ×20, non magico. Lo appoggi a un merlo: ogni sguardo ti prende un'azione di round completo e copre un settore solo. Di notte mostra soltanto quello che è illuminato | 1 |
+| Cannocchiale nanico di famiglia, ×10, non magico. Non aggiunge niente a Osservare: avvicina quello che a occhio nudo è solo una macchia. Lo appoggi a un merlo: ogni sguardo ti prende un'azione di round completo e copre un settore solo. Di notte mostra soltanto quello che è illuminato | 1 |
 
 #### Capacità speciali
 

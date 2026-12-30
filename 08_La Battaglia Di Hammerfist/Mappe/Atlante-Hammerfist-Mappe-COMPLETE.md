@@ -166,10 +166,10 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 ```
 
 **Prove Chiave:**
-- **Dara Osservare CD 20:** Conta forze nemiche accurate (900 unità)
-- **Dara Sopravvivenza CD 22:** Identifica rotte approccio nemiche
+- **Dara Osservare CD 25 / 30 / 35**, col cannocchiale, una prova per zona: vedi la MAPPA 1A-3
+- **Rotte d'approccio nemiche:** si vedono dalla cima, senza prova
 - **Nala Nascondersi CD 22:** Infiltra camp hobgoblin, origliare ordini
-- **Harbek Conoscenze Religione CD 18:** Riconosce simboli draconici chierici
+- **Harbek Conoscenze (religione) CD 23:** Riconosce simboli draconici chierici
 
 **Ricompense Successo:**
 - Intelligence completa: +2 Iniziativa massa nani
@@ -205,13 +205,13 @@ Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 300 
 | 9 | Worg sui fianchi, sei pattuglie da 5 | 30 |
 | 10 | Fauci di Palude col cavaliere, in volo sul fianco ovest, sopra i cinquanta orchi | 1 |
 
-**Intelligence Ottenibile** (Dara, Osservare, cinque round dalla cima):
+**Intelligence Ottenibile** (Dara, Osservare, cinque sguardi dalla cima, uno per zona, senza ripetere):
 - **Senza prova:** la colonna in marcia, e il drago in volo sopra gli orchi del ripiano
-- **Sotto 20:** la massa, senza numeri: «sembrano migliaia»
-- **CD 20:** il conto, novecento forse qualcuno di più, i blocchi di cento, gli otto giganti
-- **CD 25:** i comandi (Grimjaw e Gorthak in mezzo alla colonna) e i chierici di Tiamat
-- **CD 30:** la mandibola del drago, la sella e il cavaliere
-- La distanza è già dentro le CD; senza cannocchiale si vede solo la massa, senza prova
+- **Sotto 25:** la massa, senza numeri: «sembrano migliaia»
+- **CD 25:** al centro il conto, novecento forse qualcuno di più, e i blocchi di cento; in coda gli otto giganti e il carro con la ruota storta; in testa i worg e gli orchi; sul ripiano gli orchi che guardano lo straccio
+- **CD 30:** al centro i comandi (Grimjaw e Gorthak); in coda le catapulte e i chierici di Tiamat
+- **CD 35:** in cielo la mandibola del drago, la sella e il cavaliere
+- Il cannocchiale è ×10 e la distanza è già dentro le CD; senza cannocchiale si vede solo la massa, senza prova
 
 ---
 

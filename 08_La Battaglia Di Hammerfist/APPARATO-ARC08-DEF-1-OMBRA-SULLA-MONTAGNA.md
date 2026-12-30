@@ -46,9 +46,9 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Conoscenze (storia) o Sapere bardico a | 20 |
 | SCENA 4 | Un tiro solo per squadra | 21 |
 | SCENA 4 | chi è in armatura pesante a | 12 |
-| SCENA 4 | la soglia, Riflessi | 15 |
 | SCENA 4 | Entro 9 m dal fuoco, Ascoltare | 15 |
 | SCENA 4 | Intimidire | 23 |
+| SCENA 4 | Osservare | 25 |
 | SCENA 4 | tira una volta sola Conoscenze (religione) | 23 |
 | SCENA 4 | tira una volta sola Conoscenze (religione), alternativa | 20 |
 | SCENA 4 | con −5, o | 5 |

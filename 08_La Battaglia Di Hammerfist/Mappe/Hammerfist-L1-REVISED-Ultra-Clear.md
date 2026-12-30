@@ -210,9 +210,9 @@ ALTEZZA TOTALE: 18 m
 3. Il timing sulle guardie è sotto (RONDA).
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
-1. Dara ha **cinque round**: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
-2. Col cannocchiale (×20) la distanza è già dentro le soglie; senza si vede solo la massa, senza prova. Nessun bonus per l'altezza.
-3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** la mandibola, la sella e il cavaliere (il drago si vede senza prova).
+1. Dara ha **cinque sguardi**, uno a round, ognuno su una zona diversa: testa, centro, coda, cielo, ripiano. Una prova per zona, che non si ripete, senza prendere 10 né 20. Dopo uno scontro aperto, uno sguardo solo.
+2. Col cannocchiale (×10, senza bonus a Osservare) la distanza è già dentro le soglie; senza si vede solo la massa, senza prova. Nessun bonus per l'altezza.
+3. Gradini: **25** il conto al centro (novecento), i giganti in coda; **30** i comandi al centro (Grimjaw, Gorthak), le catapulte e i chierici di Tiamat in coda; **35** in cielo la mandibola, la sella e il cavaliere (il drago si vede senza prova).
 
 **FASE 4 - USCITA:**
 - **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono.
@@ -231,7 +231,7 @@ ALTEZZA TOTALE: 18 m
 **Torre → Campo:**
 - Bordo sud della torre (Q13) → fuoco (X25): 12 quadretti (18 m)
 - Bordo sud della torre (Q13) → tenda 1 (U21): 8 quadretti (12 m)
-- Torre → campo nemico: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3).
+- Torre → campo nemico: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza, e la penalità di distanza è già dentro le CD (master, Scena 4, Fase 3).
 
 **Dirupo → salita:**
 - Ciglio (J) → M12: 3 quadretti (4,5 m), passando il fossato K-L. ATTENZIONE: qualunque spinta a ovest è una caduta di 60 m.
@@ -265,7 +265,7 @@ ALTEZZA TOTALE: 18 m
 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
-| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale solo da sud-ovest; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
+| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale solo da sud-ovest; *Osservare* a gradini 25 / 30 / 35, senza bonus d'altezza |
 | Dirupo Ovest ⛰ | colonne A-J, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
 | Cengia 🟤 | colonne I-J, sotto il ciglio | percorso B; **Equilibrio CD 10**; caduta a metà (B1) |
 | Fossato ⬇ | colonne K-L, righe 12-28 | nasconde: chi è dentro non si vede |
@@ -282,7 +282,7 @@ ALTEZZA TOTALE: 18 m
 
 - **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (Y24); **2 Guardie** in pattuglia (verde da R19, viola da P18, giro di 20 round); **7 dormienti** in 3 tende (U21-V22, U24-V25, W28-X29). Con tre pregen, sei più il sergente.
 - **Avvicinamento**: le tre vie A, B e C, con i punti A1, A2, B1, C1 e C2 della SEQUENZA. Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulla ronda**.
-- **Osservazione dalla cima** (Dara): cinque round, una prova a round, gradini 20 / 25 / 30 come nel master; due round e una prova sola dopo uno scontro aperto.
+- **Osservazione dalla cima** (Dara): cinque sguardi, una prova per zona, gradini 25 / 30 / 35 come nel master; due round e una prova sola dopo uno scontro aperto.
 - **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso il campo e, se ha un'azione, suona il corno. ⚠ **Corno → 50 orchi in 10 round**: si scappa, non si combatte.
 - **Il prigioniero**: Intimidire CD 23 (scelta del modulo); dice da dove sale l'avanguardia e come combatte Gorthak.
 
@@ -291,7 +291,7 @@ ALTEZZA TOTALE: 18 m
 | Stato | Trigger | Cosa cambia | Effetto |
 |---|---|---|---|
 | A — Avvicinamento (righe 37→parete ovest) | prove contrapposte e tiri ai punti | i PG si posizionano; chi non sale resta al riparo | nessun allarme |
-| B — Scalata + osservazione | timing della ronda | Dara sale (6 round: 4 fuori, 2 dentro), cinque round di Osservare | gradino 20 / 25 / 30 |
+| B — Scalata + osservazione | timing della ronda | Dara sale (6 round: 4 fuori, 2 dentro), cinque sguardi, uno a round | gradino 25 / 30 / 35, zona per zona |
 | C — Pulito | nessuno li vede, o i corpi spariscono | ritiro giù per la cengia | «Eliminazione silenziosa» |
 | C' — Scontro | i PG ingaggiano | il sergente fugge sotto i 25 pf | se suona dopo il conto «visti ma via», prima «allarme, e niente vista» |
 
@@ -437,16 +437,16 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal fossato, è la MAPPA 1 REVISED di `Hammerfist-L2-REVISED-Ultra-Clear.md`: all'alba l'orda sale dagli accampamenti dell'assedio, a 500 m-1 km dalle mura, per la strada a tornanti e si schiera lì.
 
-### 🎯 INTELLIGENCE A SOGLIE (Dara, Osservare — cinque round dalla cima):
+### 🎯 INTELLIGENCE A SOGLIE (Dara, Osservare — cinque sguardi dalla cima, uno per zona):
 
 > Le prove e gli esiti sono quelli del master, Scena 4, Fase 3 (`../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`),
 > coi suoi box: le soglie della prima stesura sono superate.
 
-- **Sotto 20:** la massa, senza numeri: «sembrano migliaia».
-- **CD 20:** il conto, novecento, e gli otto giganti dietro i carri.
-- **CD 25:** i comandi, cioè Grimjaw alla tenda nera, Gorthak fra le catapulte, i chierici di Tiamat; è l'«Intelligence completa», la leva del Giorno 1.
-- **CD 30:** la mandibola, la sella e il cavaliere (il drago si vede senza prova).
-- Col cannocchiale (×20) la distanza è già dentro le soglie; senza si vede solo la massa. Le rotte d'approccio, il pendio davanti al Cancello, si vedono senza prova.
+- **Sotto 25:** la massa, senza numeri: «sembrano migliaia».
+- **CD 25:** al centro il conto, novecento; in coda gli otto giganti; in testa i worg e gli orchi; sul ripiano gli orchi di guardia.
+- **CD 30:** al centro i comandi, cioè Grimjaw e Gorthak: è l'«Intelligence completa», la leva del Giorno 1; in coda le catapulte e i chierici di Tiamat.
+- **CD 35:** in cielo la mandibola, la sella e il cavaliere (il drago si vede senza prova).
+- Col cannocchiale (×10, senza bonus a Osservare) la distanza è già dentro le soglie; senza si vede solo la massa. Le rotte d'approccio, il pendio davanti al Cancello, si vedono senza prova.
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE
 - **Ambiente:** mappa d'intelligence — nessun terreno giocato; la pattuglia perimetrale worg (rotta tratteggiata) è l'unico elemento dinamico che può sorprendere osservatori troppo vicini. La piana è aperta: chi scende al campo di notte è visto (DEF-1, Scena 4).
