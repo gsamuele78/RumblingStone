@@ -2568,10 +2568,8 @@ discorso, o col Re fuori gioco, si è a +4, +2 o 0 secondo com'è andata la
 ritirata, e +1 se i PG distruggono un'unità d'élite (`ARC08-02` §4).
 `[INFERRED — Il +2 della ritirata in formazione si somma al +2 della scheda del reparto?; base: ARC08-10 §5.3 distingue «+2», «senza bonus» e «shaken», quindi si legge sopra il morale di partenza]`
 
-**La Chiamata alle Armi.** Il morale al contatto è +3 o meno quando il discorso
-non c'è stato, o quando la paura del drago e il panico l'hanno eroso.
-Se al contatto è +3 o meno, e il Re è cosciente ed entro
-60 m (`ARC08-02` §2), spende **da sé** la prima *Chiamata alle Armi* (conta fra
+**La Chiamata alle Armi.** Se al contatto il morale è +3 o meno (in pratica +2 o
+0), e il Re è cosciente ed entro 60 m (`ARC08-02` §2), spende **da sé** la prima *Chiamata alle Armi* (conta fra
 le tre del giorno), senza usare l'azione: per 5 round i nani hanno +5 a colpire
 e ai TS contro la paura. L'AU usa quel +5 al posto del morale; la DU no, e resta
 col morale che c'è. `[INFERRED — La Chiamata alle Armi scatta da sola al
@@ -2580,19 +2578,23 @@ coordinatore del 2026-12-30: il Re parte in retroguardia e avanza con la
 colonna; la sua scheda dice già che spende la prima Chiamata se vede arrivare
 l'assalto]` Se il Re è fuori gioco (`ARC08-10` §5.3), niente Chiamata.
 
-Contro reparti di hobgoblin guerrieri (`ARC08-02` §5) il fronte tiene quasi
-sempre. Si fa duro solo col morale a 0, cioè dopo una rotta e senza discorso.
+Degli hobgoblin, i guerrieri sono cinque reparti: con sei sul fronte ce n'è
+almeno uno d'altro tipo. La fanteria (`ARC08-02` §5) è più dura, e contro di lei
+il fronte soffre già a +2.
 
 Quante volte su 100 i due reparti d'élite sono ancora in piedi (6 PFU o più) quattro round dopo l'urto:
 
-| Morale | 3 reparti | 4 reparti | 6 reparti |
-|---|---|---|---|
-| **+5** o **+4** | 100 | 100 | 100 |
-| **+2** | 100 | 100 | 97 |
-| **0** | 93 | 86 | 48 |
-| **0**, con la Chiamata | 95 | 88 | 51 |
+| Contro | Morale | 3 reparti | 4 reparti | 6 reparti |
+|---|---|---|---|---|
+| guerrieri | **+5** o **+4** | 100 | 100 | 100 |
+| guerrieri | **+2** | 100 | 100 | 97 |
+| guerrieri | **0** | 93 | 86 | 48 |
+| guerrieri | **0**, con la Chiamata | 95 | 88 | 51 |
+| fanteria | **+5** o **+4** | 100 | 100 | 98 o più |
+| fanteria | **+2** | 94 | 86 | 50 |
+| fanteria | **0** | 72 | 53 | 11 |
 
-`[INFERRED — Queste percentuali bastano per tarare il fronte?; base: plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py, 20.000 prove, senza ali né PG; hobgoblin guerrieri con morale +1: col −6 della MAPPA 4, fuori dalla scala ±5, il fronte terrebbe sempre]`
+`[INFERRED — Queste percentuali bastano per tarare il fronte?; base: plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py, 20.000 prove, senza ali né PG; ogni riga con tutti i reparti dello stesso tipo, guerrieri a morale +1 e fanteria a +2: col −6 della MAPPA 4, fuori dalla scala ±5, il fronte terrebbe sempre]`
 
 **Se il fronte cede.** Un reparto a 5 PFU o meno è in rotta: non attacca e ha −2 alla DU. `[INFERRED — Regola di casa: va bene la rotta a 5 PFU, con −2 alla DU?; base: non è in ARC08-02 §4; è la soglia usata nella simulazione qui sopra]` Quando sono in rotta tutti e due, oppure uno è distrutto e l'altro è sotto i 5 PFU, il DM ricorda al tavolo quello che ha ancora in mano:
 
@@ -2605,7 +2607,7 @@ Il morale di un reparto non passa mai +5: a +5, per colpire serve solo Comandare
 
 #### **L'ariete da guerra e chi lo monta**
 
-Al round 1, finito il discorso del Re, ogni giocatore sceglie per il suo PG se salire in sella: vale anche per Thorik `[CANONE — DM 2026-12-23: i nani possono caricare in groppa agli arieti, se i giocatori lo scelgono]`. Gli arieti sono venti per i due reparti d'élite, più uno per ogni PG che monta `[INFERRED — Nelle stalle ci sono fino a quattro arieti in più, uno per PG?; base: la bozza della variante montata]`. I due reparti vanno in sella in ogni caso `[INFERRED — I due reparti d'élite montano senza che nessuno scelga?; base: la card «arieti» del 30/12 mette il cuneo in sella]`; un PG in sella, al round 18, è già smontato.
+Al round 1, finito il discorso del Re, ogni giocatore sceglie per il suo PG se salire in sella: vale anche per Thorik `[CANONE — DM 2026-12-23: i nani possono caricare in groppa agli arieti, se i giocatori lo scelgono]`. Gli arieti sono venti per i due reparti d'élite, più uno per ogni PG che monta `[INFERRED — Nelle stalle ci sono fino a quattro arieti in più, uno per PG?; base: la bozza della variante montata]`. I due reparti vanno in sella in ogni caso `[INFERRED — I due reparti d'élite montano senza che nessuno scelga?; base: la card «arieti» del 30/12 mette il cuneo in sella]`; un PG in sella, al round 18, è già smontato `[INFERRED — Al round 18 chi ha caricato in sella è a piedi?; base: la presa di Fauci è scritta per Thorik a piedi]`.
 
 | Il PG va… | È sulla linea | Che cosa guadagna | Che cosa rischia |
 |---|---|---|---|
