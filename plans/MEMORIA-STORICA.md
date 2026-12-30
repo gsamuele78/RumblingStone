@@ -8080,3 +8080,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** cinque box di `ARC07-DEF-1` letti alla cieca. Al primo giro il testo nuovo è scelto 1 volta su 5, perché aveva spostato dei fatti; al secondo, coi fatti rimessi, 3 su 4. Pilastro riconosciuto in 2 box su 5 sia prima sia dopo, controlli 1 su 3. `validate_prosa.py` e `ciclo_prosa.py misura` a zero prima e dopo. Terzo giro, dopo il rilievo del DM su Moradin che anticipa gli incontri: i fatti futuri dati per certi scendono da 8-9 a 6-7 nella versione lunga senza anticipazioni, e restano 9-10 se si allunga soltanto; il box lungo vince 3 su 3 solo per l'orizzonte. Il difetto è nel master (§2 contro §4 e §5), non nelle skill locali. Quarto giro: lo script sulle anticipazioni dà 2 segnali giusti sul testo vecchio, 0 sul nuovo e 2 falsi negli altri sette master; l'oceano che non si può vedere lo trovano 3 lettori su 3, il modo di dire inventato 2 su 3. La prima stesura delle due regole superava di 374 token il contesto da 32.768 del banco locale (`test_i_casi_veri_stanno_in_32k`, rosso in CI): accorciate, il limite resta e il margine è di pochi token. R-387 deve liberare spazio prima di aggiungere.
 - **Questioni aperte:** il voto del DM sul contratto di Artemis e sul ritorno alla Sala (secondo giro). La voce per pilastro non ha ancora una prova a favore: la dà o la nega R-391. Tinte 02, 03 e 05 incerte. Le incoerenze di canone sono in R-395.
 - **Numero:** MS-0647.
+
+### MS-0648 · 2026-12-30 · La barra della prossima versione nel README
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** —
+- **Temi:** readme barra rilascio milestone avanzamento cruscotto piano_ripresa
+- **Origine:** richiesta del DM (Jfs, 30/12): una barra che segni quanto manca alla prossima release.
+- **Testo:** la barra si calcola dai nodi del piano per la versione più bassa senza `## [X.Y.Z]` in `CHANGELOG.md`, sta in testa al README e nel cruscotto, e la scrive `--aggiorna-readme` (stesso job «readme»). La riga dice che i nodi fatti non bastano: la prontezza la misura `milestone_pronte.py`. Scartato il badge `github/milestones/progress-percent` di shields.io, che conta issue e PR chiuse.
+- **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
+- **Questioni aperte:** nessuna.
+- **Numero:** MS-0648.
