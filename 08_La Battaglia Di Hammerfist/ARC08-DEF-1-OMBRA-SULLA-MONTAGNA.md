@@ -2345,7 +2345,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
    | Via | Quanto ci vuole, in silenzio | Gli orchi |
    |---|---|---|
-   | **diritta**, dal ripiano alla strada: 400 m | **circa 7 minuti** all'andata, **più di 9** al ritorno | **una prova sola**, all'andata: il più impacciato tira il peggiore fra Nascondersi e Muoversi Silenziosamente, contro un d20 del DM **+1**, distanza già contata. Se perde, gli orchi avvisano la colonna: vale il punto 5 |
+   | **diritta**, dal torrione alla strada, passando accanto al ripiano: 400 m | **circa 7 minuti** all'andata, **più di 9** al ritorno | **una prova sola**, all'andata: il più impacciato tira il peggiore fra Nascondersi e Muoversi Silenziosamente, contro un d20 del DM **+1**, distanza già contata. Se perde, gli orchi avvisano la colonna: vale il punto 5 |
    | **larga**, a nord del ripiano, dietro il crinale: 800 m | **circa 13 minuti** all'andata, **16** al ritorno | non li si incontra, e non si tira |
 
    Se la colonna è più a nord, ogni 100 m in più sono altri 2 minuti scarsi.<!-- apparato -->
