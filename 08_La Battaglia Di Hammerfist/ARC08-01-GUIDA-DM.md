@@ -2146,11 +2146,18 @@ RESA DEI CONTI FINALE (Round 12-15)
 > - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
-> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: il cuneo scende il pendio; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto sulla linea ⚔ della riga 37. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
+> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 60 m in linea retta contro 140 m di strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
 > - **Round 11-17**: logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
+> - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[INFERRED — A piedi, anche lo strafing e lo scontro fra Thorik e Gorthak si spostano con l'urto?; base: oggi sono scritti dal round 6, quando a piedi non c'è ancora contatto; finché il DM non decide, restano lì]`
+> - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
+
+<!-- storico -->
+*Dal 2026-10-19 al 2026-12-30 l'urto era al round 6 per tutto il cuneo, a piedi, e le ali arrivavano con lui.*
+<!-- /storico -->
 
 ### **OBIETTIVO:**
 I Rumbling Stones guidano l'assalto finale fuori dalle caverne, coordinando con gli alleati aerei (gufi giganti + druido orso + bardo tempeste) per sconfiggere definitivamente l'esercito della Mano Rossa.
@@ -2526,6 +2533,54 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 - **Le tre unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, Guardia del Re +2 entro 9 m da Re Thorek, discorso +4: si sommano sulla scala, ma il tetto è +5), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
 - **Impatto Psicologico:** Nemici devono TS Volontà CD 20 o Panicked
 - **Breakthrough:** Linee nemiche si spezzano istantaneamente
+
+#### **Scheda del fronte: la carica, in sella e a piedi**
+
+*Per il DM. Vale fra l'urto e il round 17, col regolamento di massa di `ARC08-02` §4.*
+
+| | In sella | Senza arieti |
+|---|---|---|
+| **Chi urta per primo** | 2 reparti di nani d'élite sugli arieti | gli stessi 2 reparti, a piedi |
+| **Discesa** | 45 m a round, dritti sul prato | 27 m a round, sulla strada larga 6 m |
+| **Le ali** (veterani) partono | round 1 | round 2 |
+| **Urto del cuneo** | **round 6** | **round 8** (9 se perde il passo ai gomiti) |
+| **Arrivo delle ali** | **round 7** | **round 10** (11) |
+
+- **Gli arieti sul prato.** Cavalcare **CD 10**; chi fallisce inciampa `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti, Cavalcare CD 10, urto al round 6]`. `[INFERRED — Che cosa costa l'inciampo a un reparto: un solo tiro per reparto, e chi fallisce arriva al round 7 senza il +2 della carica?; base: la card dice solo che inciampa; un nano d'élite non ha gradi in Cavalcare]`
+- **La linea hobgoblin** resta dov'è, in tutte e due le versioni `[CANONE — DM 2026-12-30, card «linea hobgoblin»: resta dov'è]`.
+- **I nostri.** Reparto d'élite: AU +9, DU 20, **12 PFU** (`ARC08-02` §6). Re Thorek è in retroguardia: la sua Guardia del Re (entro 9 m) all'inizio non vale per chi urta.
+- **L'orda in campo.** 334: 100 hobgoblin (50 d'élite), 200 orchi, 20 incantatori, 8 giganti, 2 ettin, 4 capitani su worg. `[INFERRED — I ~70 «altre élite» della tabella «Chi è ancora in campo» restano fuori dalla carica, e dove finiscono?; base: conto del coordinatore per i 900 dell'avanguardia, 500 caduti prima + 100 nella carica + 300 in rotta; con 334 in campo ne mancano 66, circa quei 70]`
+
+**Due valori che il DM regola**, prima dell'urto o mentre si gioca:
+
+1. **Quanti reparti nemici toccano il fronte**: 3, 4 o 6. Ognuno attacca una volta a round.
+2. **Il morale dei nani**: +5, il tetto, se il Re ha fatto il discorso; +3 se la serata è andata peggio.
+
+| Reparti nemici sul fronte | Che cosa succede |
+|---|---|
+| **3** | il fronte tiene |
+| **4** | tiene, con perdite |
+| **6** | cede, se il morale è +3 o se si va a piedi; in sella e a +5 di solito regge ancora |
+
+Quante volte su 100 i due reparti d'élite sono ancora in piedi (6 PFU o più) quattro round dopo l'urto, cioè al round 10 in sella e al 12 a piedi:
+
+| Morale | Versione | 3 reparti | 4 reparti | 6 reparti |
+|---|---|---|---|---|
+| **+5** | in sella | 99,7 | 98,8 | 86,6 |
+| **+5** | a piedi | 97,7 | 90,3 | 56,7 |
+| **+3** | in sella | 96,8 | 88,3 | 55,0 |
+| **+3** | a piedi | 84,5 | 61,5 | 17,6 |
+
+`[INFERRED — Queste percentuali bastano per tarare il fronte?; base: stima di simulazione, 4.000 prove a caso, senza PG né inciampi; hobgoblin coi numeri dell'assedio (AU 13, DU 23, 10 PFU), riserva nemica che entra ai round 8-10]`
+
+**Se il fronte cede.** Un reparto a 5 PFU o meno è in rotta: non attacca e ha −2 alla DU. Quando sono in rotta tutti e due, oppure uno è distrutto e l'altro è sotto i 5 PFU, il DM ricorda al tavolo quello che ha ancora in mano:
+
+- **Guardia del Re** (`ARC08-02` §6): se il Re avanza a 9 m da un reparto d'élite, +2 al morale, su AU e DU.
+- **Il discorso del Re** (+4), se non l'ha ancora fatto.
+- **Chiamata alle Armi** (`ARC08-02` §2, 3 al giorno, azione standard): +5 di morale ad attacchi e TS contro la paura, per 5 round, ai nani entro 60 m.
+- **Comandare Unità** (`ARC08-02` §4): un PG accanto al reparto, Carisma **CD 15**, +2 all'AU del prossimo attacco.
+
+Il morale di un reparto non passa mai +5: a +5, per colpire serve solo Comandare Unità. Riserve di nani non ce ne sono: se il DM fa accorrere qualcuno dalle mura lo racconta, senza numeri.
 
 
 <div style="page-break-before:always"></div>

@@ -1154,7 +1154,7 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
 - **Signal Charge:** Thorik Aegis-Fang raise high → Blaze divine light
 
 **Vantaggio Carica Downhill:**
-- **Velocity:** +50% movement (90 nani reach 100m in 2 round instead 3)
+- **Velocità:** 45 m a round in sella, 27 m a piedi; urto al round 6 in sella, all'8 a piedi (guida § Incontro 4C, «Scheda del fronte»)
 - **Impact:** +2 damage all charge attacks (Momentum)
 - **Morale:** +2 aggiuntivo (bonus di circostanza psicologico da carica in discesa)
 - **Enemy Penalty:** -2 AC caught off-guard (Retreat mentality)
@@ -1171,7 +1171,7 @@ This map shows MOMENT BEFORE. Next map (4 Unified) shows DURING charge + aerial 
 **Tipo:** Epic cinematic dual-front  
 **Scala:** Strategic overview  
   ⚠️ **Vista strategica — NON è una griglia di combattimento.**
-**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A `[CANONE — DM 2026-10-19, D9]`: cuneo ai round 1-5, urto al 6, logoramento 11-17, picchiata e presa di Thorik 18-20, duello 21-23)
+**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A `[CANONE — DM 2026-10-19, D9]`: cuneo ai round 1-5, urto al 6 in sella e all'8 a piedi, ali al 7 e al 10, logoramento 11-17, picchiata e presa di Thorik 18-20, duello 21-23)
 
 **Descrizione Scenario:**
 Vista cinematografica captures TWO simultaneous battles integrated:
