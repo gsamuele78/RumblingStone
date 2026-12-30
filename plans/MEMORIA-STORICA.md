@@ -8095,44 +8095,30 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la cengia di roccia sotto i tratti dritti, da confermare a Jfs; costo doppio della salita e bonus degli spiazzi coi tornanti; dove passa oggi la strada dei carretti; minuti dell'avvicinamento; lettura a freddo della Fase 2.
 - **Numero:** MS-0648.
 
-### MS-0649 · 2026-12-30 · Il lavoro appeso del repo ha i suoi nodi (R-409…R-417)
+### MS-0649 · 2026-12-30 · Fauci riconosce solo l'ascia, Vatore si vede anche dalle mura
 
 - **Data:** 2026-12-30
 - **PR:** —
 - **ADR:** —
-- **Nodo:** nuovo
-- **Temi:** ordine del repo nodi piani fermi visti arretrati rami pr vecchie barra release controlli ci
-- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj), accettato l'ordine del repo con nodi, milestone e release dove c'entrano.
-- **Testo:** nove nodi nuovi. I piani che ne avevano già uno restano su R-008, R-049, R-056, R-071, R-073. Il resoconto del mattino diceva che fra i piani fermi solo STANDARD-STAMPA era citato nel piano master: era sbagliato, R-071 e R-073 ne coprono altri.
-- **Decisioni:** milestone `continuo` per tutti; niente nella v1.2.0; la cancellazione dei rami resta fuori e aspetta un sì di Jfs che li nomini.
-- **Misura:** `piano_ripresa.py --check` integro con 327 punti; i criteri dei nove nodi sono falsi alla nascita.
-- **Questioni aperte:** il numero MS è provvisorio, si assegna al via.
+- **Nodo:** R-385
+- **Temi:** conseguenze lunga gittata fauci ascia thorik vatore sal mura tenda resurrezione mille anni ricorda eco debito radice censimento arc-07 arc-08 arc-09
+- **Origine:** richiesta di Jfs del 26/12 sulle conseguenze a lunga gittata («devono davvero essere testate e misurate […] e altre non devono essere perse»), thread «Censire le conseguenze a lunga gittata»; card su Fauci e risposta «per le risposte consigliato ok» dello stesso giorno.
+- **Testo:** il censimento del 26/12 ha trovato 247 conseguenze uniche, di cui 145 create e mai riscosse e 34 contraddittorie. Questa PR ne chiude due. Fauci riconosce l'ascia di Thorik e non il gruppo, in ARC07-CONSEGUENZE-ECHI, ARC07-DEF-4, nei due file di ARC-08, nella regia della notte e nel riporto della Forgia; il ramo «ucciso» di ARC08-DEF-2 è allineato. La Scena 9 di ARC07-DEF-4 dà a Vatore un passaggio anche quando il gruppo torna in volo senza passare dalla tenda: chi è sulle mura lo vede fra i merli, per un round. La soglia di quella scena passa da 112 a 137 perché il riquadro nuovo conta nella lettura. La scena della degustazione di ARC-09 (P2C) ha un riquadro «Ricorda» che riporta l'incontro del 372.
+- **Decisioni:** Fauci «solo l'ascia (canone del 20/10)», card di Jfs del 26/12; Vatore sulle mura con un passaggio breve, rito di Hella il Giorno 25 e Nimon's Gap caduta il Giorno 20, «consigliate» accettate da Jfs il 26/12 (il calendario va in una PR sua, R-382).
+- **Misura:** prima, la frase «vi ha visti e riconosciuti» o «Fauci vi riconosce» stava nei master; dopo, il comando del criterio a di R-385 non trova niente. Riquadro «Ricorda» in lettura a freddo: 3 su 4 dopo due giri, e i ritocchi successivi non sono stati riletti. Il formato «torna in / viene da», provato sugli echi, è stato letto per intero 0 volte su 3 e non è entrato.
+- **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
 - **Numero:** MS-0649.
 
-### MS-0650 · 2026-12-30 · I Visti arretrati si firmano a lotti, con la prova rilanciata dalla CI
+### MS-0650 · 2026-12-30 · Il lavoro appeso ha i suoi nodi, i Visti si firmano a lotti e le milestone non vanno in stallo
 
 - **Data:** 2026-12-30
 - **PR:** —
-- **ADR:** ADR-0161
-- **Nodo:** R-409
-- **Temi:** lotto di visti diff-nodo appesi piani senza nodo visti arretrati criteri rilanciati piano.yml resta-aperto
-- **Origine:** nodo R-409; l'eccezione l'ha approvata il coordinatore.
-- **Testo:** una PR con «Nodo: R-410» e una riga `Visto-lotto: R-nnn · k/n` per nodo può firmare fino a 10 nodi. La CI rilancia i criteri e confronta il conto. `piano_ripresa.py --appesi` elenca i piani aperti senza nodo e i nodi provati con PR unita senza Visto; il campo `Resta-aperto:` tiene il motivo di chi resta aperto.
-- **Decisioni:** la prova si rilancia in CI e non si accetta dichiarata; i nodi con un criterio senza comando o senza criteri restano a una PR ciascuno; il lotto non ammette `Ordine`, `Card` o `Milestone` sui nodi firmati. Il coordinatore ha poi ammesso nel lotto anche `Resta-aperto:` (comando, esito, che cosa manca; la CI rilancia il comando e boccia se passa), dentro lo stesso tetto di 10; un nodo che resta aperto non scende dal totale di `--appesi` e `--rientro`.
-- **Misura:** `--appesi` sul piano del 30/12: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili. In fila 714 secondi, con i comandi distinti in parallelo su 4 core circa 150.
-- **Questioni aperte:** il criterio di R-410 è `--appesi --check` e `stato_compito` chiude un criterio a 120 secondi; un nodo ha un criterio (`misura_stampa --tutti --check`) che da solo li supera. `diff_nodo` senza lotto non confronta le righe dei criteri degli altri nodi. Il job «Lotto di Visti, prove rilanciate» non è fra i controlli richiesti dal ruleset di `main` (letto il 30/12: cinque job di `ci.yml`), quindi la prova è ripetuta nell'ultimo passo di «Validate skills & scripts» in `ci.yml`, che è richiesto. Il corpo si legge all'evento: se cambia senza un nuovo push, va rilanciata la CI. Il numero MS è provvisorio.
+- **ADR:** ADR-0161, ADR-0205
+- **Nodo:** nuovo
+- **Temi:** ordine del repo nodi R-409 R-418 lotto di visti diff-nodo appesi resta-aperto piani senza nodo milestone stallo spostato blocca-release R-322 v1.6.0 barra release rami
+- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj), ordine del repo accettato con nodi, milestone e release; regola anti-stallo di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).
+- **Testo:** nodi nuovi R-409…R-418. Una PR con «Nodo: R-410» firma fino a 10 nodi fra righe `Visto-lotto:` e `Resta-aperto-lotto:`, e la CI rilancia i criteri. `--appesi` elenca il lavoro fermo. `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta: R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319.
+- **Decisioni:** milestone `continuo` per i nodi dell'ordine; la prova si rilancia in CI e non si accetta dichiarata; il lotto è ammesso dal coordinatore con «Resta-aperto:» (comando ed esito) dentro il tetto di 10; un nodo a metà si divide; un `[!]` non ferma la release salvo `Blocca-release: sì`; due spostamenti riportano il nodo a Jfs; la cancellazione dei rami non è compresa. Corretto il resoconto del mattino: fra i piani fermi non era citato nel piano master solo STANDARD-STAMPA.
+- **Misura:** `--appesi` sul piano del 30/12 prima dei nodi: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili; 714 s in fila, circa 150 s in parallelo su 4 core. `--appesi --senza-prove`: 79 nodi in meno di 1 s. Violazioni anti-stallo: da 1 a 0.
+- **Questioni aperte:** il job `lotto` di `piano.yml` non è fra i controlli richiesti dal ruleset di `main`, quindi la prova è ripetuta in `ci.yml`; il corpo della PR si legge all'evento; `diff_nodo` senza lotto non confronta i criteri degli altri nodi; un criterio (`misura_stampa --tutti --check`) da solo supera i 120 s.
 - **Numero:** MS-0650.
-
-### MS-0651 · 2026-12-30 · Un nodo non aspetta una release successiva alla sua
-
-- **Data:** 2026-12-30
-- **PR:** —
-- **ADR:** ADR-0205
-- **Nodo:** R-418
-- **Temi:** milestone stallo dipendenza release spostato blocca-release R-322 R-319 v1.6.0 appesi senza prove R-410
-- **Origine:** regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).
-- **Testo:** `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta. R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319. Il criterio di R-410 usa `--appesi --check --senza-prove`, che non esegue niente e conta più nodi del conto con le prove.
-- **Decisioni:** se una parte è finita e l'altra aspetta il nodo si divide, coi criteri interi; un `[!]` non ferma la release salvo `Blocca-release: sì`; due spostamenti riportano il nodo a Jfs.
-- **Misura:** violazioni di `--check` sul piano del 30/12: prima 1 (R-322), dopo 0. `--appesi --senza-prove`: 79 nodi in meno di un secondo, contro i 32 provati.
-- **Questioni aperte:** i nodi con prova rossa vogliono un `Resta-aperto:` ciascuno e il lotto di Visti non lo ammette, quindi una PR per nodo. Il numero MS è provvisorio.
-- **Numero:** MS-0651.

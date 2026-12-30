@@ -1494,7 +1494,7 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-416** I rami senza una PR aperta hanno un esito scritto: recuperare o superato (32 rami)
   - Padre: F · Resp: `general-purpose` in sola lettura, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
-  - Chiusura: Il file degli esiti, `ESITI.md` nella cartella `rami-2026-12-30` degli esperimenti (da creare), dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami.
+  - Chiusura: Il file degli esiti, `ESITI.md` nella cartella `rami-2026-12-30` degli esperimenti (da creare), dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami. `campaign-group-rumblingstone-dm-gianfranco` l'ha cancellato Jfs il 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGKRseL7D2gdMNAGY9vA8RUB): la voce fra i «morti» di `plans/rami-di-gruppo.json` resta e prende la nota «cancellato».
   - Misura: `ls plans/esperimenti`; rami con un esito sul totale, oggi 0 su 32.
   - Criteri:
     - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
@@ -2388,8 +2388,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
-- [ ] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
-  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
+- [x] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
+  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0 · Visto: #1007 · f15a665f · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
   - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
   - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
@@ -2825,6 +2825,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-385** Le conseguenze a lunga gittata si censiscono, si provano e hanno una scena che le riscuote, a partire dal debito della radice
+  - Padre: B · Canale: unstable · Resp: `custode-canone`, `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: richiesta di Jfs del 26/12, thread «Censire le conseguenze a lunga gittata» · Budget: 12 · Milestone: v1.6.0
+  - Chiusura: (1) Fauci riconosce solo l'ascia di Thorik nei master e nelle tabelle di riporto (card di Jfs del 26/12). (2) La scena del debito e le contraddizioni di peso 3 si scrivono dopo le card di Jfs.
+  - Misura: censimento del 26/12, 247 conseguenze uniche, 145 create e mai riscosse, 34 contraddittorie, prova del formato «torna in / viene da» 0 su 3 per intero (`non verificabile`: lettura una tantum, dati fuori dal repo).
+  - Limiti: il censimento è una lettura una tantum e non ha un controllo automatico; le copie `.hb.md` si allineano alla prossima rigenerazione dei booklet.
+  - Criteri:
+    - [x] a. nessun master o tabella di ARC-07 e ARC-08 dice che Fauci riconosce il gruppo · `! grep -rn "vi ha visti e riconosciuti\|Fauci \*\*vi riconosce" --include=*.md --exclude=*.hb.md --exclude-dir=_ARCHIVIO "07_il Portale Della Forgia Eterna" "08_La Battaglia Di Hammerfist"`
+    - [ ] b. la scena del debito è approvata da Jfs · `non verificabile: la prova è la scelta di Jfs`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
@@ -2892,13 +2902,13 @@ Richiesta di Jfs del 2026-12-28: le skill non impongono più una voce sola a ogn
 [PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md); qui ci sono ordine, dipendenze e prove.
 Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (ARC-08 al 14°).
 
-- [ ] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
-  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo
+- [x] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
+  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo · Visto: #1155 · c1a3394d · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: piano, nodi e registri sono su main, con l'esito della prova e le pagine prima e dopo.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0; cinque box: al giro 1 il testo nuovo è scelto 1 volta su 5, al giro 2, coi fatti rimessi, 3 su 4; pilastro riconosciuto in 2 su 5 prima e dopo. Moradin e l'orizzonte nuovi, approvati da Jfs, sono in `ARC07-DEF-1`.
   - Criteri:
     - [x] a. l'esito è scritto, con i limiti · `test -s plans/esperimenti/riforma-drammaturgia-2026-12-28/ESITO.md`
-    - [ ] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
+    - [x] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
   - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo
