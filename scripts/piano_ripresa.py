@@ -109,6 +109,10 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
+`--aggiorna-readme` scrive due blocchi: il cruscotto (`piano:inizio/fine` in docs/reference/LAVORO-RIMASTO.md) e la barra
+della prossima versione (`release:inizio/fine` in README.md), cioè la più bassa con nodi nel piano e senza `## [X.Y.Z]` nel
+CHANGELOG; `--check-readme` li controlla tutti e due (esce 2 se manca un marcatore, e allora non scrive niente).
+
 `--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile,
 un TSV senza righe di dati o un JSON che non sia una lista di stringhe esce 2.
 
