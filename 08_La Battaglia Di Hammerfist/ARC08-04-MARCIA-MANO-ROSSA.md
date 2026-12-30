@@ -81,7 +81,7 @@ vola col suo cavaliere sul fianco ovest, sopra i cinquanta orchi
 `[CANONE — DM 2026-12-30, orda in marcia: orchi di fianco, riserva di veterani e drago in volo]`
 `[INFERRED — in che ordine marcia la colonna?; base: il §2 dice solo
 «compatta, worg in avanscoperta»; scelta del coordinatore del 2026-12-30:
-l'ordine è quello della MAPPA 1A-3 e del foglio della coda approvati dal DM]`.
+l'ordine è quello della MAPPA 1A-3]`.
 
 **Come ci stanno, in 300 × 18 m.** Dieci in fila, 1,8 m a testa e 2 m fra una fila
 e l'altra. Dalla testa:

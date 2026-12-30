@@ -2400,7 +2400,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 Per i giocatori: [la sosta vista dal Torrione](Mappe/orda-dal-torrione/notte-torrione-giocatori.svg). È la carta per
 preparare il colpo, con quello che hanno visto di giorno: di notte dal Torrione si vedono solo i fuochi, e la si
-dà a chi di giorno ha guardato la coda. Se di giorno hanno scoperto gli orchi sul ripiano, dai invece
+dà a chi di giorno ha distinto le catapulte (coda, 30). Se di giorno hanno scoperto gli orchi sul ripiano, dai invece
 [la stessa con gli orchi](Mappe/orda-dal-torrione/notte-torrione-giocatori-orchi.svg).
 
 1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, poco

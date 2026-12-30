@@ -7,8 +7,8 @@ Sei fogli da tavolo per ARC-08. Sono disegni, non griglie tattiche: un quadretto
 | `panoramica-giorno-DM.svg` | DM | la colonna in marcia e gli orchi sul sentiero, coi round d'arrivo |
 | `panoramica-giorno-giocatori.svg` | giocatori | la stessa vista, senza numeri degli orchi |
 | `notte-torrione-DM.svg` | DM | la sosta di notte, la via del sabotaggio e le prove |
-| `notte-torrione-giocatori.svg` | giocatori | la sosta vista dal Torrione |
-| `notte-torrione-giocatori-orchi.svg` | giocatori | la stessa, dopo che il cannocchiale ha scoperto gli orchi |
+| `notte-torrione-giocatori.svg` | giocatori | la carta per preparare il colpo, con quello che si è visto di giorno |
+| `notte-torrione-giocatori-orchi.svg` | giocatori | la stessa, se di giorno si sono scoperti gli orchi sul ripiano |
 | `notte-coda-DM.svg` | DM | la coda della colonna: sentinelle, catapulte, carro dei viveri |
 
 ## Il sentiero degli orchi
