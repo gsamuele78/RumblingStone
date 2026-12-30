@@ -63,7 +63,7 @@ trova il successivo 20 m più in alto.
 
 | Ripiano | Sulla piana | s.l.m. | Cosa c'è |
 |---|---|---|---|
-| Piana e bivacchi | 0 m | 520 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | di notte i fuochi dell'orda, lungo la strada, a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m) |
+| Piana e bivacchi | 0 m | 520 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | i bivacchi dell'orda (fuochi, senza tende) a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m) |
 | Fronte sud e cortile esterno | +80 m | 600 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | cancello, torri, bastioni G1 e G2, la cinta sud; la soglia del cancello è la quota di riferimento |
 | Cortile interno | +100 m | 620 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | oltre la Porta Interna, in cima alla scarpa di 20 m |
 | Torri nord e cittadella | +120 m | 640 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | i bastioni B1 e B2 contro la roccia; dietro il portale dell'atrio una scala interna sale di 20 m alla cittadella (da +100 a +120) |
@@ -825,7 +825,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @quota 600 m ; s.l.m., la soglia del cancello
 @dislivello +80 m ; sulla piana, che comincia alla riga 101
 @path Giganti su per la strada fino al gomito M35 (100 m dalle mura) ; W72 M73 AW54 M35 ; #8c2fb8
-@zone A101-BH108 ; La piana a 520 m s.l.m.: i fuochi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
+@zone A101-BH108 ; La piana a 520 m s.l.m.: i bivacchi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
 @zone AW16 ; Primo gomito della strada, 50 m dalle mura
 @zone M35 ; Secondo gomito, 100 m dalle mura: qui si fermano i giganti, che tirano già da 180 m
 ```
@@ -833,7 +833,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 ### 📍 POSIZIONI CHIAVE (fronte fortezza in alto, righe 01-09):
 - **Mura sud + torri** (righe 01-02, col N-AU = 102 m): Torre Ovest N-P, Bastione G1 Y-AC, Bastione G2 AF-AJ, Torre Est AS-AU; griglia di precisione in MAPPA 2A REVISED
 - **Cancello** AD02-AE02 · **Ponte levatoio** AD03-AE04 · **Fossato** col L-AW, righe 03-04, al piede del muro (6 m, Nuotare CD 15) · **Pendio** da riga 05 a riga 100, ~27%, 80 m di dislivello (fuori strada metà velocità; prato, sterpi 🌿, massi 🪨, pini 🌲) · **Strada a tornanti** 🟫 larga 6 m, al 15%, gomiti AW16 (50 m dalle mura), M35 (100 m), AW54, M73, AD90
-- Ogni fascia nemica: vedi tabella FORZE nel companion (identica alla MAPPA 1A-3 REVISED di L1, vista opposta)
+- Ogni fascia nemica: vedi tabella FORZE nel companion (stessi numeri della MAPPA 1A-3 REVISED di L1: lì l'orda marcia, qui è schierata)
 
 ## MAPPA 3 REVISED: MOVIMENTI E FASI DELL'ASSALTO (overlay sulla stessa griglia)
 
@@ -853,7 +853,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 - **Risultato atteso:** Cancello a 120 PF a fine Giorno 1 (−80 in tutto), 20% breccia Muro Est, 30-40 nani KO, 50+ orchi e 30+ hobgoblin KO
 
 **FASE 3 — PRESSIONE CONTINUA (round 11-15 + notte):**
-- Di notte l'orda si ritira ai bivacchi della piana, fuochi lungo la strada, a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m); restano sul pendio solo pattuglie e i giganti, che costruiscono la **rampa di macerie** verso la breccia; gli adepti salgono la strada a bombardare a turni
+- Di notte l'orda si ritira ai bivacchi della piana, a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m); restano sul pendio solo pattuglie e i giganti, che costruiscono la **rampa di macerie** verso la breccia; gli adepti salgono la strada a bombardare a turni
 - Nani riparano (+20 pf al cancello per notte); Giorno 2: Grimjaw guida l'assalto alla breccia
 - Il seguito strutturale è nel blocco 🔄 EVOLUZIONE della MAPPA 2A REVISED (stati B/C/D) e nella MAPPA 4 REVISED sotto
 
