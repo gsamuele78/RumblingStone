@@ -8109,7 +8109,21 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
 - **Numero:** MS-0649.
 
-### MS-0650 · 2026-12-30 · Il lavoro appeso ha i suoi nodi, i Visti si firmano a lotti e le milestone non vanno in stallo
+### MS-0650 · 2026-12-30 · R-346: l'orda di Hammerfist è in marcia, non accampata
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** hammerfist arc08 mappe 1a3 colonna marcia bivacco fuochi danni m4 contratti
+- **Origine:** il DM il 29/12 boccia l'accampamento: l'orda è in marcia, al massimo si vedono dei fuochi.
+- **Testo:** la MAPPA 1A-3 di `Hammerfist-L1` diventa «La colonna in marcia verso Hammerfist» (94×112, 3 m per casella, una casella una creatura, 900; 76 fuochi di notte; segni per tipo, catapulte e ariete a 6 m, 50 orchi di fianco a circa 240 m, drago in volo); la nuova 1A-3 B è la sosta di notte coi fuochi. Contratti `HF-1A3` e `HF-1A3B`. Nelle note di `Hammerfist-L2` del Giorno 1 i bivacchi prendono il posto degli accampamenti.
+- **Misura:** 900 è la somma di `ARC08-04-MARCIA-MANO-ROSSA.md` §2.
+- **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Il 30/12 il DM sceglie: orchi di fianco a 240 m, drago in volo sopra la colonna, marcia lenta, i 66 sono guardia, capitano e veterani. Aperto: strada con tornanti e quote, e un ripiano per i 50 orchi. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
+- **Numero:** MS-0650, provvisorio fino all'unione su main.
+
+### MS-0651 · 2026-12-30 · Il lavoro appeso ha i suoi nodi, i Visti si firmano a lotti e le milestone non vanno in stallo
 
 - **Data:** 2026-12-30
 - **PR:** —
@@ -8117,8 +8131,8 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** nuovo
 - **Temi:** ordine del repo nodi R-409 R-418 lotto di visti diff-nodo appesi resta-aperto piani senza nodo milestone stallo spostato blocca-release R-322 v1.6.0 barra release rami
 - **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj), ordine del repo accettato con nodi, milestone e release; regola anti-stallo di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).
-- **Testo:** nodi nuovi R-409…R-418. Una PR con «Nodo: R-410» firma fino a 10 nodi fra righe `Visto-lotto:` e `Resta-aperto-lotto:`, e la CI rilancia i criteri. `--appesi` elenca il lavoro fermo. `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta: R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319.
+- **Testo:** nodi nuovi R-409…R-419 (R-419 è il test a tempo di `test_mcp_sola_lettura` che cade con 4 processi in parallelo e passa da solo). Una PR con «Nodo: R-410» firma fino a 10 nodi fra righe `Visto-lotto:` e `Resta-aperto-lotto:`, e la CI rilancia i criteri. `--appesi` elenca il lavoro fermo. `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta: R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319.
 - **Decisioni:** milestone `continuo` per i nodi dell'ordine; la prova si rilancia in CI e non si accetta dichiarata; il lotto è ammesso dal coordinatore con «Resta-aperto:» (comando ed esito) dentro il tetto di 10; un nodo a metà si divide; un `[!]` non ferma la release salvo `Blocca-release: sì`; due spostamenti riportano il nodo a Jfs; la cancellazione dei rami non è compresa. Corretto il resoconto del mattino: fra i piani fermi non era citato nel piano master solo STANDARD-STAMPA.
 - **Misura:** `--appesi` sul piano del 30/12 prima dei nodi: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili; 714 s in fila, circa 150 s in parallelo su 4 core. `--appesi --senza-prove`: 79 nodi in meno di 1 s. Violazioni anti-stallo: da 1 a 0.
 - **Questioni aperte:** il job `lotto` di `piano.yml` non è fra i controlli richiesti dal ruleset di `main`, quindi la prova è ripetuta in `ci.yml`; il corpo della PR si legge all'evento; `diff_nodo` senza lotto non confronta i criteri degli altri nodi; un criterio (`misura_stampa --tutti --check`) da solo supera i 120 s.
-- **Numero:** MS-0650.
+- **Numero:** MS-0651.

@@ -1516,6 +1516,14 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
     - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
     - [ ] la regola è nell'ADR · `grep -qi 'stallo' plans/adr/ADR-0205-*.md`
 
+- [ ] **R-419** Il test a tempo dei segnali ai server MCP non cade sotto carico
+  - Padre: G · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-30 · Fonte: suite completa del 30/12 con `-n 4`: 3 sottocasi rossi di `test_sigterm_e_sighup_fermano_i_tool_di_ogni_server` («il nipote è ancora vivo»), 52 passati col file da solo · Milestone: continuo
+  - Chiusura: l'attesa del test regge una macchina carica senza nascondere un processo che resta vivo; il commento della correzione cita il nodo. Il test non si salta e non si mette in quarantena.
+  - Misura: `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`; la suite intera con `-n 4`, 3 sottocasi rossi il 30/12.
+  - Criteri:
+    - [ ] la correzione cita il nodo · `grep -q 'R-419' scripts/tests/test_mcp_sola_lettura.py`
+    - [ ] il file passa con 4 processi · `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`
+
 ## 9. Ondata G · Questo piano e la sua misura
 
 - [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
