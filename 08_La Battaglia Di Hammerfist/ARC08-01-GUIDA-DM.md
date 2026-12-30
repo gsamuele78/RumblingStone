@@ -313,7 +313,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *LM Umanoide Medio (Goblinoide)*
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22; 21 senza scudo
+**CA:** 21 (+1 Des, +9 armatura, +1 deflessione), contatto 12, colto alla sprovvista 20; in sella tiene la lancia a due mani e non usa lo scudo `[CANONE — DM 2026-12-30, card «Due mani, niente scudo»]` (col solo scudo imbracciato e un'arma a una mano: 23)
 **PF:** 104 (11d10+44)
 **TS:** Tempra +15, Riflessi +6, Volontà +6 (Tempra: Gue 5, Cos 4, GN 4, Car 2; Riflessi: Gue 2, Des 1, GN 1, Car 2; Volontà: Gue 2, Sag 1, GN 1, Car 2. Guardia Nera = Blackguard SRD, Tempra buona, Riflessi e Volontà deboli)
 

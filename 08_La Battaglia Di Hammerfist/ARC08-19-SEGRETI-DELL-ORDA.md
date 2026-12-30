@@ -317,7 +317,7 @@ magie*: d20 + 7. A terra: morso +34 (2d8+10), artigli, ali e coda +31. Sotto
 ~230 pf se ne va.
 
 **Sulla mappa · il cavaliere**, hobgoblin Guerriero 7 / Guardia Nera 4, GS 11
-`[CANONE — DM 2026-12-23, card «cavaliere di Fauci»]`: CA 23, 21 senza scudo; 104
+`[CANONE — DM 2026-12-23, card «cavaliere di Fauci»]`: CA 21 in sella, con la lancia a due mani e senza scudo `[CANONE — DM 2026-12-30, card «Due mani, niente scudo»]`; 104
 pf; Tempra +15, Riflessi +6, Volontà +6. *Lancia da cavaliere +1* +17/+12/+7
 (1d8+7, ×3). In carica, con due mani, *forza del toro* e Punire il Bene: +21,
 3d8+66 (critico 5d8+110) con Attacco Poderoso a −3; +24, 3d8+48 senza. Aura di

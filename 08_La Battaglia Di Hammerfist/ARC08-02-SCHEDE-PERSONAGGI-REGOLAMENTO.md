@@ -207,7 +207,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 **LM Umanoide Medio (Goblinoide)**
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22; 21 senza scudo
+**CA:** 21 (+1 Des, +9 armatura, +1 deflessione), contatto 12, colto alla sprovvista 20; in sella tiene la lancia a due mani e non usa lo scudo `[CANONE — DM 2026-12-30, card «Due mani, niente scudo»]` (col solo scudo imbracciato e un'arma a una mano: 23)
 **PF:** 104 (11d10+44)
 **TS:** Tempra +15, Riflessi +6, Volontà +6 (Tempra: Gue 5, Cos 4, GN 4, Car 2; Riflessi: Gue 2, Des 1, GN 1, Car 2; Volontà: Gue 2, Sag 1, GN 1, Car 2. Guardia Nera = Blackguard SRD, Tempra buona, Riflessi e Volontà deboli)
 
@@ -247,6 +247,7 @@ era (errata B5, ARC08-02): Punire il Bene 1/giorno +2, Attacco Furtivo +1d6 a GN
 era (prima stesura, ARC08-01): Punire il Bene 2/giorno +10 ai danni, Aura di Disperazione a GN 2°.
 Boost log: ricostruzione di classe (Gue 6/GN 4) — GS 10 → 10 — tornano aura e furtivo in modo legale, e i conti sull'SRD.
 Boost log: 2026-12-23 — Guerriero 7/Guardia Nera 4 (scelta del DM) — GS 10 → 11 — CA 23 invariata, PF 95 → 104, BAB +10 → +11, lancia +17/+12/+7, carica in sella +21 (3d8+66, critico 5d8+110). Aperti: pozione contro il fuoco; esito del duello con Skullcrusher.
+Boost log: 2026-12-30 — correzione, non un potenziamento: CA in sella 23 → 21, perché la lancia a due mani non lascia lo scudo (card del DM).
 <!-- /storico -->
 
 ---

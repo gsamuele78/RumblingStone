@@ -380,7 +380,7 @@ sono quelle del manuale o delle schede.
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
 | orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano fra i suoi e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
-| il cavaliere | 1 | 23 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
+| il cavaliere | 1 | 21 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
 | hobgoblin della diversione | 7 | 19 | 43 | spada lunga +10/+5 (1d8+2) | mai |
 | giganti delle colline (sulla strada, non sul campo) | 8 | 20 | 102 | macigno (la carta) | non si combattono: Dara può fermare un macigno (Scena 2) |
@@ -2883,12 +2883,12 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   +18/+18/+13/+8. Le prime due colpiscono la CA 32 con 14 o più (35%), la 36
   con 18 o più (15%), la 40 solo col 20 naturale. Se la Presenza l'ha presa, −2 a tutto
   dal round 2.
-- **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
-  (lo stesso tiro: senza Grazia del Gatto, −1 di distanza) colpisce con 4: con Tiro Rapido
-  (+17/+17/+12/+7) fa circa 24 danni a round, 19 se è scossa, e gliene servono
-  cinque o sei. Da sola, tirando a lui dal round 1, lo mette giù prima della
-  carica del round 6 circa 53 volte su 100 se è scossa, 24 se c'è anche
-  l'*oscurità*; col *colpo infuocato* di Harbek 91, e 72 con l'*oscurità*
+- **Oppure il cavaliere**: CA 21 (in sella tiene la lancia a due mani, niente scudo), 104 pf, a cavallo della spalla. Con +19
+  (lo stesso tiro: senza Grazia del Gatto, −1 di distanza) colpisce con 2: con Tiro Rapido
+  (+17/+17/+12/+7) fa circa 28 danni a round, 24 se è scossa, e gliene servono
+  quattro o cinque. Da sola, tirando a lui dal round 1, lo mette giù prima della
+  carica del round 6 circa 82 volte su 100 se è scossa, 48 se c'è anche
+  l'*oscurità*; col *colpo infuocato* di Harbek 98, e 88 con l'*oscurità*
   (conto sui cinque round prima della carica, con Dara scossa nei quattro casi). Se il cavaliere è morto o fuori combattimento prima del
   round 6, la carica non ha la lancia: Fauci passa sulla piattaforma e
   basta. Legato alla sella, non cade: resta lì finché il drago vola.
@@ -3908,7 +3908,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
-**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
+**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **21** in sella, senza scudo, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) `[CANONE — DM 2026-12-30, card «Due mani, niente scudo»]` · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
 
 **A.7 · Bugbear assassino** (×8)<!-- apparato --> · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`<!-- /apparato --> · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 
