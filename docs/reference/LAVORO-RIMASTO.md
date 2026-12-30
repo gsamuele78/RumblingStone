@@ -9,7 +9,9 @@ Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](..
 Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 317 punti, 27.1% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+Registro del lavoro rimasto: 318 punti, 27.0% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+
+**Prossima versione: v1.2.0** `██████████████████░░` 94% · 33 nodi fatti su 35 · aperti: R-292, R-322. Nodi fatti non vuol dire release pronta: i [criteri](../../plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.
 
 ```mermaid
 graph LR
@@ -17,7 +19,7 @@ graph LR
   B["B · Piattaforma<br/>4/46"]:::incorso
   C["C · Contesto<br/>2/8"]:::incorso
   D["D · Milestone e rilascio<br/>54/95"]:::incorso
-  E["E · ARC-08 e gioco<br/>2/37"]:::incorso
+  E["E · ARC-08 e gioco<br/>2/38"]:::incorso
   F["F · Casi in sospeso e disciplina<br/>4/27"]:::incorso
   G["G · Questo piano e la sua misura<br/>2/7"]:::incorso
   H["H · Documentazione e README a ogni rilascio di piattaforma<br/>2/10"]:::incorso
@@ -34,7 +36,7 @@ graph LR
 | B · Piattaforma | 4/46 | iniziata |
 | C · Contesto | 2/8 | iniziata |
 | D · Milestone e rilascio | 54/95 | iniziata |
-| E · ARC-08 e gioco | 2/37 | iniziata |
+| E · ARC-08 e gioco | 2/38 | iniziata |
 | F · Casi in sospeso e disciplina | 4/27 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 2/10 | iniziata |
