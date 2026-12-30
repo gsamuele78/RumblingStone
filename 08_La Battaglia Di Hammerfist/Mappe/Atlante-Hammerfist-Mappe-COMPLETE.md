@@ -1119,7 +1119,7 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
 - **Fortezza Base:** +80 m sulla piana (600 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`)
 - **Cancello Principale:** Exit controllato nani (Ripreso Sessione 3 controffensiva)
 - **Pendenza:** ~27% sul pendio, 15% sulla strada a tornanti (120 m in pianta = ~30 m di quota, dalle mura alla linea hobgoblin a ~570 m)
-- **Vantaggio:** Gravity assist carica (Velocity +50%, Impact damage +2)
+- **Vantaggio:** Gravity assist carica (Velocity +50%; +2 al tiro per colpire, nessun bonus ai danni: SRD)
 
 **CENTRO - CAMPO BATTAGLIA:**
 - **Distanza:** 120 metri horizontal
@@ -1155,8 +1155,8 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
 
 **Vantaggio Carica Downhill:**
 - **Velocità:** 45 m a round in sella, 27 m a piedi; urto al round 6 in sella, all'8 a piedi (guida § Incontro 4C, «Scheda del fronte»)
-- **Impact:** +2 damage all charge attacks (Momentum)
-- **Morale:** +2 aggiuntivo (bonus di circostanza psicologico da carica in discesa)
+- **Impact:** carica +2 al tiro per colpire e nessun bonus ai danni (SRD), altura +1
+- **Morale:** nessun bonus in più per la discesa; i bonus morali non si sommano, vale il più alto (SRD)
 - **Enemy Penalty:** -2 AC caught off-guard (Retreat mentality)
 
 **Countdown Charge:**
@@ -1171,7 +1171,7 @@ This map shows MOMENT BEFORE. Next map (4 Unified) shows DURING charge + aerial 
 **Tipo:** Epic cinematic dual-front  
 **Scala:** Strategic overview  
   ⚠️ **Vista strategica — NON è una griglia di combattimento.**
-**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A `[CANONE — DM 2026-10-19, D9]`: cuneo ai round 1-5, urto al 6 in sella e all'8 a piedi, ali al 7 e al 10, logoramento 11-17, picchiata e presa di Thorik 18-20, duello 21-23)
+**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A: cuneo ai round 1-5; urto al 6 in sella `[CANONE — DM 2026-12-30, card «arieti»: urto al round 6]`, all'8 a piedi; ali al 7 e al 10; Thorik contro Gorthak 6-10, a piedi 8-12, e logoramento 11-17, a piedi 13-17 `[INFERRED — A piedi Thorik ingaggia Gorthak ai round 8-12, e la convergenza finisce al 12?; base: scelta del coordinatore del 2026-12-30: prima del round 8 Thorik non è sulla linea, e lo scontro tiene i suoi cinque round]`; picchiata e presa di Thorik 18-20, duello 21-23 `[CANONE — DM 2026-10-19, D9]`)
 
 **Descrizione Scenario:**
 Vista cinematografica captures TWO simultaneous battles integrated:

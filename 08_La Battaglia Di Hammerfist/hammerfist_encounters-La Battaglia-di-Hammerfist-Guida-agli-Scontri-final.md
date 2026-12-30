@@ -983,11 +983,11 @@ RESA DEI CONTI FINALE (Round 12-15)
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
 > - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 60 m in linea retta contro 140 m di strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak.
-> - **Round 11-17**: logoramento, in aria e a terra. Fauci non fugge.
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8; ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak.
+> - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
 > - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
-> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[INFERRED — A piedi, anche lo strafing e lo scontro fra Thorik e Gorthak si spostano con l'urto?; base: oggi sono scritti dal round 6, quando a piedi non c'è ancora contatto; finché il DM non decide, restano lì]`
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[INFERRED — A piedi Thorik ingaggia Gorthak ai round 8-12, e la convergenza finisce al 12?; base: scelta del coordinatore del 2026-12-30: prima del round 8 Thorik non è sulla linea, e lo scontro tiene i suoi cinque round]` `[INFERRED — A piedi, anche lo strafing si sposta con l'urto?; base: oggi è scritto dal round 6, quando a piedi non c'è ancora contatto; finché il DM non decide, resta lì]`
 > - I numeri della carica, e che cosa fare se il fronte cede: `ARC08-01-GUIDA-DM.md`, Incontro 4C, «Scheda del fronte».
 
 <!-- storico -->
@@ -1197,20 +1197,21 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 - **Unità Rotte:** 200+ orchi tentano fuga disorganizzata
 - **Resistenza:** Solo élite hobgoblin mantengono formazione
 
-### **FASE 3: LA CARICA NANICA FINALE (Round 4-10)**
+### **FASE 3: LA CARICA NANICA FINALE (Round 4-10, a piedi 4-12)**
 
 #### **"BARUK KHAZAD! KHAZAD AI-MENU!"**
 
 **FORMAZIONE DELLA CARICA EPICA:**
 ```
-CARICA NANICA DEVASTANTE (Round 4-10)
+CARICA NANICA DEVASTANTE (Round 4-10, a piedi 4-12)
            VISTA DALL'ALTO
 
          🏰 HAMMERFIST 🏰
               ⬇️⬇️⬇️
 
          FORMAZIONE A CUNEO
-    [GUERRIERO-👑] RE THOREK [👑]
+   [RE THOREK 👑] RETROGUARDIA
+          [GUERRIERO-👑]
       /                    \
    [MONACO]                [DRUIDO]
     /                        \
@@ -1233,7 +1234,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 #### **BONUS CUMULATIVI DELLA CARICA:**
 
 **BONUS DELLA CARICA** *(regole SRD e regolamento di massa, `ARC08-02` §4)*:
-- **Morale: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Nel regolamento di massa il morale di un'unità va da −5 a +5.
+- **Morale, per il singolo nano: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Per un'unità, nel regolamento di massa, i modificatori invece si sommano, da −5 a +5.
 - **Benedizione di Moradin:** +4 sacro, solo se un incantesimo la dà davvero (`ARC08-02` §4, «Incantesimi di supporto»): senza l'incantesimo il +4 non c'è (SRD, i bonus vengono da una fonte).
 - **Carica:** +2 al tiro per colpire (SRD); nessun bonus ai danni.
 - **Terreno in discesa:** +1 al tiro per colpire dall'altura (SRD).
@@ -1247,11 +1248,11 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 > *"La carica nanica colpisce le linee nemiche come una valanga di ferro e vendetta. Il suono è assordante: cento asce che trovano simultaneamente i loro bersagli, scudi che spezzano ossa, grida di terrore che si mescolano ai canti di guerra nanici. Gli hobgoblin, già demoralizzati dai fulmini e dalle frecce, non hanno nemmeno il tempo di alzare le lance prima di essere travolti dalla furia nanica."*
 
 **MECCANICHE:**
-- **Le tre unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, Guardia del Re +2 entro 9 m da Re Thorek, discorso +4: si sommano sulla scala, ma il tetto è +5), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
+- **Le due unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, discorso +4: si sommano sulla scala, ma il tetto è +5; la Guardia del Re, +2 entro 9 m da Re Thorek, all'urto non conta, perché il Re è in retroguardia), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
 - **Impatto Psicologico:** Nemici devono TS Volontà CD 20 o Panicked
 - **Breakthrough:** Linee nemiche si spezzano istantaneamente
 
-#### **ROUND 11-17: LA RESA DEI CONTI A TERRA**
+#### **ROUND 11-17 (A PIEDI, 13-17): LA RESA DEI CONTI A TERRA**
 
 **ULTIMI SCONTRI ÉLITE:**
 
