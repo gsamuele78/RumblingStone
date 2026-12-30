@@ -816,6 +816,10 @@ e controllano che nessuno lo usi. Di giorno stanno a quattro posti, contati lung
 | il pianoro di mezzo | 318 | **5** | 15 (2) |
 | in basso, verso la colonna | 412 | **25** | 25 (4) |
 
+![L'orda dal Torrione, di giorno: il sentiero degli orchi](Mappe/orda-dal-torrione/panoramica-giorno-DM.svg)
+
+La stessa vista senza i numeri degli orchi, per i giocatori: [panoramica per il tavolo](Mappe/orda-dal-torrione/panoramica-giorno-giocatori.svg).
+
 Il gruppo da quindici di giorno sta in alto, da dove arriva al torrione per primo; la notte scende a
 dormire sul pianoro, e su restano cinque orchi, a 165 m, fuori dalla via di chi scende. Sono in contatto con la pattuglia dei worg e con la squadra
 del sergente, alla base. Restano ai posti anche quando la colonna è passata, finché non si è accampata; la
@@ -2386,6 +2390,13 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 | **qualcuno non vuole più giocare il pregen** | passa al capitano («Libretto» §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 **Scendere alla colonna**
+
+![La sosta di notte e la via del sabotaggio](Mappe/orda-dal-torrione/notte-torrione-DM.svg)
+
+![La coda della colonna: sentinelle, catapulte, carro dei viveri](Mappe/orda-dal-torrione/notte-coda-DM.svg)
+
+Per i giocatori: [la sosta vista dal Torrione](Mappe/orda-dal-torrione/notte-torrione-giocatori.svg) e, dopo che il cannocchiale ha scoperto
+gli orchi, [la stessa con gli orchi](Mappe/orda-dal-torrione/notte-torrione-giocatori-orchi.svg).
 
 1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, poco
    oltre il torrione, a est, con la testa verso nord e la coda a sud-est, come sul foglio del sabotaggio: 76 fuochi, nessuna tenda, sentinelle a coppie.
