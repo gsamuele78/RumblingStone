@@ -2439,27 +2439,27 @@
   {
    "type": "🔴",
    "rect": [
-    50,
+    49,
     102,
-    7,
+    8,
     1
    ]
   },
   {
    "type": "🔴",
    "rect": [
-    51,
+    50,
     103,
-    4,
+    5,
     1
    ]
   },
   {
    "type": "🔴",
    "rect": [
-    52,
+    50,
     104,
-    2,
+    4,
     1
    ]
   },
@@ -2482,21 +2482,21 @@
   {
    "type": "🏗",
    "at": [
-    53,
-    99
-   ]
-  },
-  {
-   "type": "🏗",
-   "at": [
-    56,
+    55,
     100
    ]
   },
   {
    "type": "🏗",
    "at": [
-    54,
+    51,
+    99
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    50,
     101
    ]
   },
@@ -2807,8 +2807,8 @@
    "faction": "Mano Rossa",
    "token": "🔴",
    "at": [
-    53,
-    101
+    52,
+    99
    ],
    "quantity": 45,
    "name": "Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll"

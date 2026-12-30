@@ -105,7 +105,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 VISTA DAL BASSO (PG Guardano Verso Torre) ↑
 
         DIRUPO 60m ⛰️⛰️⛰️                                     
-        │││││││││                                       CAMPO HOBGOBLIN
+        │││││││││                                       POSTO HOBGOBLIN
         │││││││││                                       (400m EST →→→)
         │││││││││                                            ⬜⬜⬜
         │││││││││      🗼🗼🗼🗼                              ⬜🔥⬜
@@ -240,7 +240,7 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
 1. Dara ha **cinque round** prima che le guardie passino sotto la torre: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
 2. Nessuna penalità di distanza per contare un esercito; senza cannocchiale le CD salgono di 10. Nessun bonus per l'altezza.
-3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** la palude e il drago.
+3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** l'ombra del drago sopra la colonna.
 
 **FASE 4 - USCITA:**
 - **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono.
@@ -258,8 +258,8 @@ TEMPO SCALATA: 6 rounds @ Scalare CD 12
 **Torre → Campo Hobgoblin:**
 - Torre Base (Col 15, Row 11) → Fuoco Campo (Col 23, Row 25): 22m (15 quadrati)
 
-**Torre Top → Campo Nemico (400m EST):**
-- From Torre (Col 15) to Enemy Camp: 400m EST (off-map)
+**Torre Top → colonna nemica (400m EST):**
+- From Torre (Col 15) to the marching column: 400m EST (off-map)
 - Dara usa Osservare dalla cima, senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3)
 
 **Dirupo → Torre:**
@@ -317,7 +317,7 @@ Round 81-100: Col 25, Row 25 (ricomincia)
 - **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (col 23, riga 26); **2 Guardie** in pattuglia (loop orario/antiorario, 2 min/giro, pattern round-per-round nel file); **7 dormienti** in 3 tende. Con tre pregen, sei più il sergente.
 - **Avvicinamento furtivo**: Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulle pattuglie**.
 - **Osservazione dalla cima** (Dara): cinque round, una prova a round, gradini 20 / 25 / 30 come nel master; due round e una prova sola dopo uno scontro aperto.
-- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso il campo e, se ha un'azione, suona il corno. ⚠ **Corno → 50 orchi in 10 round**: si scappa, non si combatte.
+- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso la colonna e, se ha un'azione, suona il corno. ⚠ **Corno → 50 orchi in 10 round**: si scappa, non si combatte.
 - **Il prigioniero**: Intimidire CD 23 (scelta del modulo); dice da dove sale l'avanguardia e come combatte Gorthak.
 
 ### 🔄 EVOLUZIONE (companion T5b, consolidato dalle 4 fasi)
@@ -361,8 +361,8 @@ invisibili. In cima al foglio 4 si arriva al Torrione (MAPPA 1A-2).
 **SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map02_mappa-1a-3-revised-la-colonna-in-marcia-verso-ha.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 210 m × 336 m (70 colonne × 112 righe · **3 m/quadretto**, mappa strategica: `@tipo strategica`)
 **Contratto:** `fortezza-json/HF-1A3-campo-mano-rossa.json`
-**Dove sta:** la strada della piana a 520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`. Il Torrione la guarda da circa 400 m a ovest, 60 m più in alto. La colonna sale verso nord, verso Hammerfist. **Nessun accampamento:** quando si ferma, restano i fuochi (MAPPA 1A-3 REVISED B, in fondo al file).
-  ⚠️ Vista strategica: serve all'intelligence e alla regia, **NON al combattimento a quadretti**. Una casella è una creatura, a passo di marcia.
+**Dove sta:** la strada della piana a 520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`. Il Torrione la guarda da circa 400 m a ovest, 60 m più in alto. La colonna sale verso nord, verso Hammerfist. **Nessun accampamento** `[CANONE — DM 2026-12-29, orda in marcia, al massimo fuochi]`: quando si ferma, restano i fuochi (MAPPA 1A-3 REVISED B, in fondo al file).
+  ⚠️ Vista strategica: serve all'intelligence e alla regia, **NON al combattimento a quadretti**. Una casella è una creatura, a passo di marcia, salvo le 4 catapulte.
 **Incontro:** nessuno, osservazione (Dara col cannocchiale, Incontro 1A FASE 3)
 **Quando si usa:** Sessione 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4, Fase 3)
 
@@ -472,12 +472,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 97 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 98 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 99 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🏗 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-100 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 📦 🔴 🔴 🏗 🔴 📦 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-101 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 📦 🔴 🔴 🔴 🏗 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-102 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 📦 📦 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-103 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 📦 🔴 📦 🔴 🔴 🔴 📦 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-104 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 📦 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-105 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+100 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 📦 🏗 🔴 🔴 🔴 📦 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+101 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 📦 🔴 🔴 🏗 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+102 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🏗 🔴 🔴 🔴 📦 📦 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+103 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🔴 📦 🔴 📦 🔴 🔴 🔴 📦 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+104 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 📦 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+105 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 106 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 107 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
 108 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
@@ -512,7 +512,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AR80 ; Veterani e sergenti, secondo blocco, 117
 @mark 11 ; BE89 ; War Adepts 20, Doom Hand Warpriests 15, shamani draconici 10
 @mark 12 ; BA95 ; Giganti delle colline 8 ed ettin 2
-@mark 13 ; BB102 ; Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll
+@mark 13 ; BA100 ; Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll
 @mark 14 ; AO9 ; Pattuglia di fianco, 5 worg
 @mark 15 ; BM25 ; Pattuglia di fianco, 5 worg
 @mark 16 ; AS53 ; Pattuglia di fianco, 5 worg
@@ -539,6 +539,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | 10 | Fauci di Palude col cavaliere | 1 | in volo sopra la colonna |
 
 L'ordine di marcia è una scelta del modulo `[INFERRED — in che ordine marcia la colonna?; base: ARC08-04 §2 dice solo «compatta, worg in avanscoperta», il parco in coda viene dalla disposizione del 22/10]`. La riserva senza nome è fatta di veterani `[INFERRED — chi sono i 66 di comando e riserva oltre a Grimjaw, Gorthak e le guardie?; base: ARC08-04 §2 dà solo il numero]`.
+
+La pattuglia e gli esploratori mandati avanti sono già contati nei reparti.
 
 La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal fossato, è la MAPPA 1 REVISED di `Hammerfist-L2-REVISED-Ultra-Clear.md`.
 
@@ -615,7 +617,7 @@ LEGENDA · 🏰 la cinta, 12 m · 🟫 il sentiero · 🟩 il pendio, in discesa
 **SVG**: `rendered/Hammerfist-L1-REVISED-Ultra-Clear_map04_mappa-1a-3-revised-b-la-colonna-ferma-per-la-not.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 210 m × 336 m (70 colonne × 112 righe · **3 m/quadretto**, mappa strategica)
 **Contratto:** `fortezza-json/HF-1A3B-bivacco.json`
-**Quando si usa:** di sera e di notte, al posto della MAPPA 1A-3: la stessa colonna, ferma dove si trova, con i fuochi lungo la strada. Niente tende e niente steccati.
+**Quando si usa:** di sera e di notte, al posto della MAPPA 1A-3: la stessa colonna durante una sosta, con i fuochi lungo la strada. Se ha continuato a marciare, la sosta è più a nord: la figura resta valida, il Torrione no. Niente tende e niente steccati.
 
 ```
 MAPPA 1A-3 REVISED B: La colonna ferma per la notte
@@ -720,12 +722,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 97 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 98 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 99 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟫 🏗 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-100 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟩 🟩 🟩 🟫 🟫 📦 🔴 🔴 🏗 🔴 📦 🔴 🔴 🟫 🔥 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-101 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 📦 🔴 🔴 🔴 🏗 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-102 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 📦 📦 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-103 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 📦 🔴 📦 🔴 🔴 🔴 📦 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-104 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 📦 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-105 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+100 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟩 🟩 🟩 🟫 🟫 📦 🏗 🔴 🔴 🔴 📦 🔴 🔴 🟫 🔥 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+101 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 📦 🔴 🔴 🏗 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+102 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🏗 🔴 🔴 🔴 📦 📦 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+103 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🔴 📦 🔴 📦 🔴 🔴 🔴 📦 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+104 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 📦 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+105 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 106 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔥 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 107 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🔥 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
 108 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
@@ -761,7 +763,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AR80 ; Veterani e sergenti, secondo blocco, 117
 @mark 11 ; BE89 ; War Adepts 20, Doom Hand Warpriests 15, shamani draconici 10
 @mark 12 ; BA95 ; Giganti delle colline 8 ed ettin 2
-@mark 13 ; BB102 ; Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll
+@mark 13 ; BA100 ; Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll
 @mark 14 ; AO9 ; Pattuglia di fianco, 5 worg
 @mark 15 ; BM25 ; Pattuglia di fianco, 5 worg
 @mark 16 ; AS53 ; Pattuglia di fianco, 5 worg

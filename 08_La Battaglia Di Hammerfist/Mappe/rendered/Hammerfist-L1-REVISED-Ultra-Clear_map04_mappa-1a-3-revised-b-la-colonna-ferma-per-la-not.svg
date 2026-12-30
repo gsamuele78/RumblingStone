@@ -2752,14 +2752,14 @@
 <use href="#pr_fire" x="1278" y="2852" width="28" height="28"/>
 <ellipse cx="1461.0" cy="2869.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_crate" x="1446" y="2852" width="28" height="28"/>
-<ellipse cx="1489.4" cy="2868.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
-<circle cx="1488.0" cy="2866.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
-<circle cx="1488.0" cy="2866.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+<ellipse cx="1489.0" cy="2869.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
+<use href="#pr_crane" x="1474" y="2852" width="28" height="28"/>
 <ellipse cx="1517.4" cy="2868.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1516.0" cy="2866.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1516.0" cy="2866.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
-<ellipse cx="1545.0" cy="2869.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
-<use href="#pr_crane" x="1530" y="2852" width="28" height="28"/>
+<ellipse cx="1545.4" cy="2868.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="1544.0" cy="2866.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="1544.0" cy="2866.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1573.4" cy="2868.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1572.0" cy="2866.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1572.0" cy="2866.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
@@ -2790,17 +2790,16 @@
 <ellipse cx="1573.4" cy="2896.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1572.0" cy="2894.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1572.0" cy="2894.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
-<ellipse cx="1601.4" cy="2896.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
-<circle cx="1600.0" cy="2894.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
-<circle cx="1600.0" cy="2894.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
-<ellipse cx="1629.0" cy="2897.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
-<use href="#pr_crane" x="1614" y="2880" width="28" height="28"/>
+<ellipse cx="1601.0" cy="2897.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
+<use href="#pr_crane" x="1586" y="2880" width="28" height="28"/>
+<ellipse cx="1629.4" cy="2896.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="1628.0" cy="2894.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="1628.0" cy="2894.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1657.4" cy="2896.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1656.0" cy="2894.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1656.0" cy="2894.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
-<ellipse cx="1461.4" cy="2924.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
-<circle cx="1460.0" cy="2922.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
-<circle cx="1460.0" cy="2922.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+<ellipse cx="1461.0" cy="2925.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
+<use href="#pr_crane" x="1446" y="2908" width="28" height="28"/>
 <ellipse cx="1489.4" cy="2924.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1488.0" cy="2922.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1488.0" cy="2922.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
@@ -2819,6 +2818,9 @@
 <circle cx="1628.0" cy="2922.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1181.0" cy="2953.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_fire" x="1166" y="2936" width="28" height="28"/>
+<ellipse cx="1433.4" cy="2952.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="1432.0" cy="2950.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="1432.0" cy="2950.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1461.0" cy="2953.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_crate" x="1446" y="2936" width="28" height="28"/>
 <ellipse cx="1489.4" cy="2952.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
@@ -2837,6 +2839,9 @@
 <circle cx="1600.0" cy="2950.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1629.0" cy="2953.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_crate" x="1614" y="2936" width="28" height="28"/>
+<ellipse cx="1461.4" cy="2980.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="1460.0" cy="2978.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="1460.0" cy="2978.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1489.4" cy="2980.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1488.0" cy="2978.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1488.0" cy="2978.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
@@ -2848,6 +2853,12 @@
 <circle cx="1544.0" cy="2978.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1573.0" cy="2981.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_crate" x="1558" y="2964" width="28" height="28"/>
+<ellipse cx="1461.4" cy="3008.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="1460.0" cy="3006.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="1460.0" cy="3006.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+<ellipse cx="1489.4" cy="3008.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
+<circle cx="1488.0" cy="3006.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
+<circle cx="1488.0" cy="3006.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
 <ellipse cx="1517.4" cy="3008.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
 <circle cx="1516.0" cy="3006.0" r="10.36" fill="url(#g_d62828)" stroke="#241c10" stroke-width="1.6"/>
 <circle cx="1516.0" cy="3006.0" r="7.959999999999999" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
@@ -3077,8 +3088,8 @@
 <text x="1636.4" y="2553" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">11</text>
 <circle cx="1524.4" cy="2717.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
 <text x="1524.4" y="2721" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">12</text>
-<circle cx="1552.4" cy="2913.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
-<text x="1552.4" y="2917" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
+<circle cx="1524.4" cy="2857.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1524.4" y="2861" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
 <circle cx="1188.4" cy="309.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
 <text x="1188.4" y="313" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">14</text>
 <circle cx="1860.4" cy="757.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
@@ -3140,7 +3151,7 @@
 <text x="68" y="3452" font-size="11" fill="#3b2e1e">BA95 — Giganti delle colline 8 ed ettin 2</text>
 <circle cx="54" cy="3463" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3466.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
-<text x="68" y="3467" font-size="11" fill="#3b2e1e">BB102 — Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll</text>
+<text x="68" y="3467" font-size="11" fill="#3b2e1e">BA100 — Parco d'assedio e genio, 45: 4 catapulte, 9 carri, serventi, guastatori, ogre, troll</text>
 <circle cx="54" cy="3478" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3481.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">14</text>
 <text x="68" y="3482" font-size="11" fill="#3b2e1e">AO9 — Pattuglia di fianco, 5 worg</text>

@@ -833,7 +833,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 ### 📍 POSIZIONI CHIAVE (fronte fortezza in alto, righe 01-09):
 - **Mura sud + torri** (righe 01-02, col N-AU = 102 m): Torre Ovest N-P, Bastione G1 Y-AC, Bastione G2 AF-AJ, Torre Est AS-AU; griglia di precisione in MAPPA 2A REVISED
 - **Cancello** AD02-AE02 · **Ponte levatoio** AD03-AE04 · **Fossato** col L-AW, righe 03-04, al piede del muro (6 m, Nuotare CD 15) · **Pendio** da riga 05 a riga 100, ~27%, 80 m di dislivello (fuori strada metà velocità; prato, sterpi 🌿, massi 🪨, pini 🌲) · **Strada a tornanti** 🟫 larga 6 m, al 15%, gomiti AW16 (50 m dalle mura), M35 (100 m), AW54, M73, AD90
-- Ogni fascia nemica: vedi tabella FORZE nel companion (identica alla MAPPA 1A-3 REVISED di L1, vista opposta)
+- Ogni fascia nemica: vedi tabella FORZE nel companion (stessi numeri della MAPPA 1A-3 REVISED di L1: lì l'orda marcia, qui è schierata)
 
 ## MAPPA 3 REVISED: MOVIMENTI E FASI DELL'ASSALTO (overlay sulla stessa griglia)
 
