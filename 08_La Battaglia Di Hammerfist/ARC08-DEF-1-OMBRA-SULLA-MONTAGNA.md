@@ -2432,6 +2432,10 @@ alle macchine lavora solo chi vede al buio, come un nano.
 Per ogni bersaglio ci sono **due tentativi**. Falliti tutti e due, quel bersaglio è perso per la notte,
 senza allarme.
 
+**I ripari**, segnati sul foglio: i massi all'uscita dal torrione, il fosso davanti alla coppia A, le botti
+davanti alla coppia B. Al carro e alle catapulte il riparo è la macchina.<!-- apparato -->
+`[INFERRED — Ci sono massi, un fosso e delle botti?; base: proposta del foglio del sabotaggio; senza riparo solo l'invisibile passa]`<!-- /apparato -->
+
 **L'ingegnere.** Nessun pregen sa disattivare congegni. Fra i quaranta Ingegneri da Guerra uno ci va, se
 glielo chiedono: **Brokk Martelcorto** (nome provvisorio). Tozzo, le dita nere di grasso, conta i raggi delle
 ruote sottovoce. Vuole vedere come sono fatte le catapulte dell'orda; dei worg ha paura, e lo dice.
