@@ -1442,10 +1442,12 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-409** Due controlli non bloccanti: un piano aperto senza nodo, e un nodo coi criteri veri e la PR unita senza Visto
   - Padre: G · Resp: `piattaforma` → `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
-  - Chiusura: `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
+  - Chiusura: `diff_nodo` ammette una PR di Visti a lotto, al massimo 10 nodi, che aggiunge solo righe Visto e caselle già provate, con accanto a ogni nodo l'esito della prova rilanciata (l'eccezione sta in ADR-0161). `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
   - Misura: `python3 scripts/piano_ripresa.py --appesi`; oggi l'opzione non esiste.
   - Criteri:
     - [ ] il comando ha i test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k appesi`
+    - [ ] il lotto di Visti ha la prova che passa e quella vietata · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k lotto_visti`
+    - [ ] l'eccezione è nell'ADR del piano · `grep -qi 'lotto di Visti' plans/adr/ADR-0161-*.md`
     - [ ] il passo è in CI · `grep -q -- '--appesi' .github/workflows/piano.yml`
 
 - [ ] **R-410** I Visti arretrati: ogni nodo finito su main ha il suo, o dice perché resta aperto
@@ -1492,8 +1494,8 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-416** I rami senza una PR aperta hanno un esito scritto: recuperare o superato (32 rami)
   - Padre: F · Resp: `general-purpose` in sola lettura, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
-  - Chiusura: `plans/esperimenti/rami-2026-12-30/ESITI.md` dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami.
-  - Misura: `ls plans/esperimenti/rami-2026-12-30/ESITI.md`; rami con un esito sul totale, oggi 0 su 32.
+  - Chiusura: Il file degli esiti, `ESITI.md` nella cartella `rami-2026-12-30` degli esperimenti (da creare), dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami.
+  - Misura: `ls plans/esperimenti`; rami con un esito sul totale, oggi 0 su 32.
   - Criteri:
     - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
 
