@@ -70,7 +70,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Ascoltare | 20 |
 | SCENA 4 | Ascoltare, alternativa | 20 |
 | SCENA 4 | Intimidire | 23 |
-| SCENA 4 | descrive le tonache, tira Conoscenze (religione) | 23 |
+| SCENA 4 | tira una volta sola Conoscenze (religione) | 23 |
 | SCENA 4 | fuori due, Scalare | 12 |
 | SCENA 4 | con −5, o | 5 |
 | SCENA 4 | al posto della Destrezza tira Equilibrio | 10 |
@@ -126,13 +126,13 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il torrione | LotR lead | 6 |
 | SCENA 4 | il torrione, dal prato | Andor lead | 6 |
 | SCENA 4 | il torrione, il piede | LotR lead | 6 |
-| SCENA 4 | il torrione, il piano rotto | Salvatore lead | 6 |
+| SCENA 4 | il torrione, il piano rotto | Salvatore lead | 7 |
 | SCENA 4 | il torrione, la risposta dai tornanti (solo se la pattuglia è viva) | Salvatore lead | 4 |
 | SCENA 4 | il torrione, i due che corrono | Mercer lead | 5 |
 | SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
 | SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
-| SCENA 4 | la colonna, il primo sguardo | LotR lead | 9 |
-| SCENA 4 | la colonna, il conto | Salvatore lead | 6 |
+| SCENA 4 | la colonna, il primo sguardo | LotR lead | 8 |
+| SCENA 4 | la colonna, il conto | Salvatore lead | 8 |
 | SCENA 4 | la colonna, i comandi | Game of Thrones lead | 8 |
 | SCENA 4 | la colonna, l'ombra | Tolkien lead | 6 |
 | SCENA 5 | la Sala del Trono Ancestrale | Casa di Davide lead | 8 |

@@ -32,7 +32,7 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 |---|---|---|---|---|---|
 | 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (quattro fogli) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
-| 3 | 1A-3 La colonna in marcia | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 70×112, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 3 | 1A-3 La colonna in marcia | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 94×112, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 4 | MAPPA 1 Disposizione Generale G1 | a✅ b✅ c✅ (DEPRECATED) | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 1 REVISED (regia, 3 m/q) | **questo file** (narrativo) + L2-REVISED (griglia) |
 | 5 | MAPPA 2A/2B/2C Fortezza (top-down/frontale/laterale) | a/b/c avevano un'unica "MAPPA 2 Unificata" (DEPRECATED) — qui riorganizzata in 3 viste | Lotto-2 ✅ (2A/2B/2C, DEPRECATED) | `Hammerfist-L2-REVISED-Ultra-Clear.md` (griglia 2A; 2B = VISTA 4, 2C = VISTA 3) | **questo file** (narrativo) + L2-REVISED (griglia 2A + viste) |
 | 6 | MAPPA 2 Schieramento Difensivo Truppe | — | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2 REVISED (tabella su coordinate 2A) | **questo file** (narrativo) + L2-REVISED (coordinate) |
@@ -179,7 +179,7 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 ---
 
 ### MAPPA 1A-3: LA COLONNA IN MARCIA
-**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 70×112, 3 m/q); di notte la 1A-3 REVISED B, la colonna ferma  
+**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 94×112, 3 m/q); di notte la 1A-3 REVISED B, la colonna ferma  
 **Immagine:** [150] `hammerfist-1a3.png`
 
 **Tipo:** Vista strategica narrativa  

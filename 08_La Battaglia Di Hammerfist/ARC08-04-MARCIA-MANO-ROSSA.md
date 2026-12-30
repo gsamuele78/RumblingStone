@@ -83,11 +83,11 @@ del 22/10]`.
 **Passo, soste e fuochi.** La marcia è lenta, di poche miglia al giorno,
 per i carri, le catapulte e la montagna `[CANONE — DM 2026-12-30, orda in
 marcia: marcia lenta]`. Di sera la colonna si ferma dove
-si trova: circa 85 fuochi lungo la strada, gente seduta a gruppi di una
+si trova: 76 fuochi lungo la strada, gente seduta a gruppi di una
 decina, venti coppie di sentinelle fuori. Niente tende e niente steccato
 `[CANONE — DM 2026-12-29, orda in marcia, al massimo fuochi]`; il numero
 di fuochi e di sentinelle è una scelta del modulo `[INFERRED — quanti
-fuochi e sentinelle ha la colonna ferma?; base: la MAPPA 1A-3 B, un fuoco
+fuochi e sentinelle ha la colonna ferma?; base: la MAPPA 1A-3 B ha 76 fuochi, uno
 ogni dieci creature circa]`. La figura
 di marcia è la MAPPA 1A-3, quella di notte la 1A-3 B.
 
