@@ -3852,7 +3852,7 @@ def _punti_curva(curva: dict, ox: float, oy: float, riga0: int) -> list:
         nx, ny = -(by - ay) / lungo, (bx - ax) / lungo
         n = max(1, int(lungo / (CELL / 2)))
         for k in range(n):
-            onda = CELL * (0.16 * math.sin(passo * 0.55 + seme) + 0.07 * math.sin(passo * 1.7 + seme / 3))
+            onda = CELL * (0.4 * math.sin(passo * 0.42 + seme) + 0.18 * math.sin(passo * 1.1 + seme / 3))
             punti.append((ax + (bx - ax) * k / n + nx * onda, ay + (by - ay) * k / n + ny * onda))
             passo += 1
     return punti + [base[-1]]
@@ -3925,6 +3925,14 @@ def _ingombri(svg: str, lato_max: float) -> list:
             box.append((float(x), float(y), float(x) + float(w), float(y) + float(h)))
     for x, y, r in re.findall(r'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)"', svg):
         box.append((float(x) - float(r), float(y) - float(r), float(x) + float(r), float(y) + float(r)))
+    for attr, testo_ in re.findall(r"<text ([^>]*)>([^<]+)</text>", svg):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', attr))
+        if "x" not in a or "y" not in a:
+            continue
+        x, y, c = float(a["x"]), float(a["y"]), float(a.get("font-size", 11))
+        w = len(testo_) * c * 0.55
+        x -= {"middle": w / 2, "end": w}.get(a.get("text-anchor"), 0)
+        box.append((x, y - c, x + w, y + c * 0.3))
     return box
 
 
