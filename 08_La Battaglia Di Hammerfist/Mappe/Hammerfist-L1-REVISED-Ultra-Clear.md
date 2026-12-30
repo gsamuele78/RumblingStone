@@ -232,7 +232,7 @@ ALTEZZA TOTALE: 18 m
 **Torre → Campo:**
 - Bordo sud della torre (Q13) → fuoco (X25): 12 quadretti (18 m)
 - Bordo sud della torre (Q13) → tenda 1 (U21): 8 quadretti (12 m)
-- Torre → campo nemico: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3).
+- Torre → colonna nemica: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3).
 
 **Dirupo → salita:**
 - Ciglio (J) → M12: 3 quadretti (4,5 m), passando il fossato K-L. ATTENZIONE: qualunque spinta a ovest è una caduta di 60 m.
