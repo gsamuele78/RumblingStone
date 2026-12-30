@@ -211,7 +211,7 @@ Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 550 
 - **CD 20:** il conto, novecento forse qualcuno di più, i blocchi di cento, gli otto giganti
 - **CD 25:** i comandi (Grimjaw e Gorthak in mezzo alla colonna) e i chierici di Tiamat
 - **CD 30:** la mandibola del drago, la sella e il cavaliere
-- Senza cannocchiale le CD salgono di 10
+- La distanza è già dentro le CD; senza cannocchiale si vede solo la massa, senza prova
 
 ---
 

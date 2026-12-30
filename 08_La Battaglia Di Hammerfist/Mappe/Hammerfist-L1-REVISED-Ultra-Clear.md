@@ -211,7 +211,7 @@ ALTEZZA TOTALE: 18 m
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
 1. Dara ha **cinque round**: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
-2. Nessuna penalità di distanza per contare un esercito; senza cannocchiale le CD salgono di 10. Nessun bonus per l'altezza.
+2. Col cannocchiale (×20) la distanza è già dentro le soglie; senza si vede solo la massa, senza prova. Nessun bonus per l'altezza.
 3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** la palude e il drago.
 
 **FASE 4 - USCITA:**
@@ -446,7 +446,7 @@ La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal
 - **CD 20:** il conto, novecento, e gli otto giganti dietro i carri.
 - **CD 25:** i comandi, cioè Grimjaw alla tenda nera, Gorthak fra le catapulte, i chierici di Tiamat; è l'«Intelligence completa», la leva del Giorno 1.
 - **CD 30:** la palude, l'ombra del drago e il suo cavaliere.
-- Nessuna penalità di distanza; senza cannocchiale le CD salgono di 10. Le rotte d'approccio, il pendio davanti al Cancello, si vedono senza prova.
+- Col cannocchiale (×20) la distanza è già dentro le soglie; senza si vede solo la massa. Le rotte d'approccio, il pendio davanti al Cancello, si vedono senza prova.
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE
 - **Ambiente:** mappa d'intelligence — nessun terreno giocato; la pattuglia perimetrale worg (rotta tratteggiata) è l'unico elemento dinamico che può sorprendere osservatori troppo vicini. La piana è aperta: chi scende al campo di notte è visto (DEF-1, Scena 4).

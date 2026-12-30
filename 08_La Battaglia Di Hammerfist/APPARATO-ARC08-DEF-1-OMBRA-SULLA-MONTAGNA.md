@@ -25,33 +25,16 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
-| SCENA 4 | la | 12 |
-| SCENA 4 | Riflessi | 15 |
-| SCENA 4 | Riflessi, alternativa | 20 |
-| SCENA 4 | Scalare | 15 |
-| SCENA 4 | Scalare, alternativa | 5 |
-| SCENA 4 | Forza | 10 |
-| SCENA 4 | a | 5 |
-| SCENA 4 | la pattuglia è viva tira Ascoltare | 10 |
-| SCENA 4 | cerca per un round, e la | 10 |
-| SCENA 4 | card del DM dà solo «Ascoltare | 10 |
-| SCENA 4 | Con Sopravvivenza | 15 |
-| SCENA 4 | Chi la studia tira Volontà | 15 |
-| SCENA 4 | ⚠️), e si afferra con | 20 |
-| SCENA 4 | ghiaia scorre, e chi fa Ascoltare | 15 |
-| SCENA 4 | Chi è sul tratto tira Riflessi | 15 |
-| SCENA 4 | Chi è sul tratto tira Riflessi, alternativa | 20 |
-| SCENA 4 | serve Equilibrio | 12 |
-| SCENA 4 | serve Equilibrio, alternativa | 15 |
+| SCENA 4 | Sopravvivenza | 15 |
 | SCENA 4 | Forza | 15 |
 | SCENA 4 | Riflessi | 20 |
-| SCENA 4 | Ascoltare +3 contro | 20 |
 | SCENA 4 | Con Conoscenze (storia) o Sapere bardico | 20 |
 | SCENA 4 | Con Conoscenze (storia) o Sapere bardico, alternativa | 21 |
 | SCENA 4 | Con Conoscenze (storia) o Sapere bardico, alternativa, alternativa | 18 |
 | SCENA 4 | Osservare | 12 |
 | SCENA 4 | tira il più impacciato | 10 |
 | SCENA 4 | cade un sasso, e serve Riflessi | 15 |
+| SCENA 4 | Riflessi | 15 |
 | SCENA 4 | fuori, Scalare scende a | 5 |
 | SCENA 4 | se riesce in una prova uguale | 10 |
 | SCENA 4 | Scalare | 12 |
@@ -74,6 +57,23 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | da 50 o più, Tempra | 15 |
 | SCENA 4 | correre in discesa | 10 |
 | SCENA 4 | parte con un forte rumore | 15 |
+| SCENA 4 | parte con un forte rumore, alternativa | 20 |
+| SCENA 4 | Scalare | 15 |
+| SCENA 4 | Scalare, alternativa | 5 |
+| SCENA 4 | Forza | 10 |
+| SCENA 4 | a | 5 |
+| SCENA 4 | la pattuglia è viva tira Ascoltare | 10 |
+| SCENA 4 | cerca per un round, e la | 10 |
+| SCENA 4 | card del DM dà solo «Ascoltare | 10 |
+| SCENA 4 | la | 12 |
+| SCENA 4 | Ascoltare | 15 |
+| SCENA 4 | Chi è sul tratto tira Riflessi | 15 |
+| SCENA 4 | Chi è sul tratto tira Riflessi, alternativa | 20 |
+| SCENA 4 | Equilibrio | 12 |
+| SCENA 4 | Equilibrio, alternativa | 15 |
+| SCENA 4 | ci si afferra con | 20 |
+| SCENA 4 | Ascoltare +3 contro | 20 |
+| SCENA 4 | Chi la studia tira Volontà | 15 |
 | SCENA 4 | Volontà +6 (+8) contro | 16 |
 | SCENA 4 | chi l'ha colpito, 16d4 acido, Riflessi | 29 |
 | SCENA 4 | entro 90 m tira anche Volontà | 25 |
