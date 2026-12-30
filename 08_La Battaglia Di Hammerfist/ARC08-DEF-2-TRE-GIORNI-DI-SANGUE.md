@@ -2751,7 +2751,7 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
   L'SRD scrive la regola sul cavallo: il DM la dice prima della scena.
 - **Nel +21 e nel +66 c'è già tutto**: carica, posizione più alta, *forza
   del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. A due mani il
-  cavaliere non usa lo scudo: nella carica la sua CA scende da 24 a 22.
+  cavaliere non usa lo scudo: in sella la sua CA è 21.
 - **Quanto colpisce**: 60 volte su 100 contro la CA 30 piena, da 65 a 80 se il
   cono ha tolto 1d4 alla sua armatura. Se Fauci porta ancora il sasso con
   l'*oscurità*, un colpo a segno su cinque va a vuoto; se il DM non lo vuole,
