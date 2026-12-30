@@ -2118,6 +2118,90 @@ class Appesi(unittest.TestCase):
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
         self.assertIn("non misurato", r.stderr)
 
+
+# ---------------------------------------------------------------- ADR-0204: le milestone non vanno in stallo
+
+REGISTRO_STALLI = json.dumps({"milestone": [{"numero": n, "versione": v, "titolo": "t", "criteri": []}
+                                            for n, v in ((2, "1.2.0"), (6, "1.6.0"), (10, "1.10.0"))]})
+
+
+def nodo_ms(i, ms, casella=" ", dip="—", extra=""):
+    if casella == "x":
+        extra += " · Visto: #1 · 2026-12-02 · prova"
+    return punto(i, casella, dip=dip).replace("Resp: Jfs", f"Padre: A · Resp: Jfs · Milestone: {ms}{extra}")
+
+
+class Stalli(unittest.TestCase):
+    def check(self, *nodi):
+        return esegui_ms("\n".join(nodi), "--check", registro=REGISTRO_STALLI)
+
+    def test_dipendenza_aperta_in_una_release_successiva_e_un_errore(self):
+        r = self.check(nodo_ms("R-001", "v1.2.0", dip="R-002"), nodo_ms("R-002", "v1.6.0"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("R-001: è su v1.2.0 ma dipende da R-002, aperto su v1.6.0", r.stdout)
+
+    def test_le_versioni_si_confrontano_come_numeri(self):
+        r = self.check(nodo_ms("R-001", "v1.6.0", dip="R-002"), nodo_ms("R-002", "v1.10.0"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+
+    def test_dipendenza_stessa_release_precedente_o_chiusa_passa(self):
+        for dip in (nodo_ms("R-002", "v1.6.0"), nodo_ms("R-002", "v1.2.0"), nodo_ms("R-002", "v1.10.0", "x")):
+            with self.subTest(dip=dip):
+                r = self.check(nodo_ms("R-001", "v1.6.0", dip="R-002"), dip)
+                self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_dipendenza_continua_e_solo_un_avviso(self):
+        r = self.check(nodo_ms("R-001", "v1.2.0", dip="R-002"), nodo_ms("R-002", "continuo"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("R-001 (v1.2.0) dipende da R-002, senza release", r.stdout)
+
+    def test_fermo_su_una_release_e_un_avviso_salvo_dichiarazione(self):
+        r = self.check(nodo_ms("R-001", "v1.2.0", "!"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("R-001 è [!] su v1.2.0: non tiene ferma la release", r.stdout)
+        r = self.check(nodo_ms("R-001", "v1.2.0", "!", extra=" · Blocca-release: sì"))
+        self.assertNotIn("non tiene ferma", r.stdout)
+
+    def test_spostato_due_volte_torna_a_jfs(self):
+        r = self.check(nodo_ms("R-001", "v1.10.0", extra=" · Spostato: v1.2.0→v1.6.0→v1.10.0"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("R-001 spostato 2 volte", r.stdout)
+        r = self.check(nodo_ms("R-001", "v1.6.0", extra=" · Spostato: v1.2.0→v1.6.0"))
+        self.assertNotIn("spostato", r.stdout)
+
+    def test_spostato_e_un_campo_a_se(self):
+        p = _carica_modulo().leggi(nodo_ms("R-001", "v1.6.0", extra=" · Spostato: v1.2.0→v1.6.0"))[0]
+        self.assertEqual((p["campi"]["Milestone"], p["campi"]["Spostato"]), ("v1.6.0", "v1.2.0→v1.6.0"))
+
+    def test_diff_nodo_ignora_uno_spostamento_aggiunto_non_uno_cancellato(self):
+        base = nodo_ms("R-001", "v1.2.0") + nodo_ms("R-002", "v1.6.0", extra=" · Spostato: v1.2.0→v1.6.0")
+        m = _carica_modulo()
+        avanti = base.replace("Milestone: v1.2.0", "Milestone: v1.6.0 · Spostato: v1.2.0→v1.6.0")
+        self.assertEqual(m.diff_nodo(base, avanti, "nuovo"), [])
+        for testa in (base.replace(" · Spostato: v1.2.0→v1.6.0", ""),
+                      base.replace("Spostato: v1.2.0→v1.6.0", "Spostato: v1.6.0→v1.10.0")):
+            self.assertEqual(m.diff_nodo(base, testa, "nuovo"), ["R-002 cambiato ma la PR dichiara nuovo"])
+
+
+class AppesiSenzaProve(unittest.TestCase):
+    """R-410: ciò che si legge senza rilanciare i criteri, più severo del conto con le prove."""
+
+    radice = Appesi.radice
+
+    def test_appesi_senza_prove_conta_anche_le_prove_rosse_e_non_esegue(self):
+        piano = piano_lotto(
+            nodo_lotto("R-001", criteri=((" ", "lenta", "touch eseguito && false"),)),
+            nodo_lotto("R-003", criteri=((" ", "a parole", ""),)),
+            nodo_lotto("R-007", extra=" · Resta-aperto: manca il collaudo"))
+        with tempfile.TemporaryDirectory() as d:
+            self.radice(d, piano, trailer=("R-001", "R-003", "R-007"))
+            r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--appesi", "--check", "--senza-prove"],
+                               capture_output=True, text=True, timeout=60)
+            self.assertFalse((Path(d) / "eseguito").exists())
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("senza Visto né motivo: 1", r.stdout)
+        self.assertIn("1. R-001", r.stdout)
+
 if __name__ == "__main__":
     unittest.main()
 

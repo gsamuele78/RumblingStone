@@ -8122,3 +8122,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `--appesi` sul piano del 30/12: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili. In fila 714 secondi, con i comandi distinti in parallelo su 4 core circa 150.
 - **Questioni aperte:** il criterio di R-410 è `--appesi --check` e `stato_compito` chiude un criterio a 120 secondi; un nodo ha un criterio (`misura_stampa --tutti --check`) che da solo li supera. `diff_nodo` senza lotto non confronta le righe dei criteri degli altri nodi. Il numero MS è provvisorio.
 - **Numero:** MS-0650.
+
+### MS-0651 · 2026-12-30 · Un nodo non aspetta una release successiva alla sua
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-418
+- **Temi:** milestone stallo dipendenza release spostato blocca-release R-322 R-319 v1.6.0 appesi senza prove R-410
+- **Origine:** regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).
+- **Testo:** `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta. R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319. Il criterio di R-410 usa `--appesi --check --senza-prove`, che non esegue niente e conta più nodi del conto con le prove.
+- **Decisioni:** se una parte è finita e l'altra aspetta il nodo si divide, coi criteri interi; un `[!]` non ferma la release salvo `Blocca-release: sì`; due spostamenti riportano il nodo a Jfs.
+- **Misura:** violazioni di `--check` sul piano del 30/12: prima 1 (R-322), dopo 0. `--appesi --senza-prove`: 79 nodi in meno di un secondo, contro i 32 provati.
+- **Questioni aperte:** i nodi con prova rossa vogliono un `Resta-aperto:` ciascuno e il lotto di Visti non lo ammette, quindi una PR per nodo. Il numero MS è provvisorio.
+- **Numero:** MS-0651.

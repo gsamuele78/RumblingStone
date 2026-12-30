@@ -9,7 +9,7 @@ Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](..
 Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 327 punti, 26.3% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+Registro del lavoro rimasto: 328 punti, 26.2% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
 
 ```mermaid
 graph LR
@@ -19,7 +19,7 @@ graph LR
   D["D · Milestone e rilascio<br/>54/95"]:::incorso
   E["E · ARC-08 e gioco<br/>2/38"]:::incorso
   F["F · Casi in sospeso e disciplina<br/>4/34"]:::incorso
-  G["G · Questo piano e la sua misura<br/>2/8"]:::incorso
+  G["G · Questo piano e la sua misura<br/>2/9"]:::incorso
   H["H · Documentazione e README a ogni rilascio di piattaforma<br/>2/11"]:::incorso
   I["I · Gli automatismi del grafo e i messaggi di rientro<br/>11/67"]:::incorso
   J["J · Drammaturgia e voce<br/>0/10"]:::aperto
@@ -36,7 +36,7 @@ graph LR
 | D · Milestone e rilascio | 54/95 | iniziata |
 | E · ARC-08 e gioco | 2/38 | iniziata |
 | F · Casi in sospeso e disciplina | 4/34 | iniziata |
-| G · Questo piano e la sua misura | 2/8 | iniziata |
+| G · Questo piano e la sua misura | 2/9 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 2/11 | iniziata |
 | I · Gli automatismi del grafo e i messaggi di rientro | 11/67 | iniziata |
 | J · Drammaturgia e voce | 0/10 | aperta |

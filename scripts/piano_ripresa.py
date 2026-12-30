@@ -167,7 +167,7 @@ STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Scheda-ok|Promozione|Ordine|Milestone|Collocato-da|Resta-aperto): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Scheda-ok|Promozione|Ordine|Milestone|Collocato-da|Resta-aperto|Spostato|Blocca-release): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -221,6 +221,28 @@ def controlla_milestone(p: dict, versioni: set[str]) -> list[str]:
     if v in versioni and p["campi"].get("Ramo", "") == "campagna":
         return [f"{i}: è del ramo campagna e non può bloccare la milestone {v} (regola 13, R-111)"]
     return []
+
+
+def _release(p: dict) -> tuple[int, ...] | None:
+    """La release del nodo come numeri confrontabili, o None se non ne ha una (continuo, da-collocare, vuoto)."""
+    m = re.fullmatch(r"v(\d+(?:\.\d+)*)", p["campi"].get("Milestone", "").strip())
+    return tuple(int(x) for x in m.group(1).split(".")) if m else None
+
+
+def stalli_milestone(punti: list[dict]) -> list[str]:
+    """ADR-0204, regola 1: un nodo non sta in una release precedente a quella di una dipendenza ancora aperta."""
+    per_id = {p["id"]: p for p in punti}
+    out = []
+    for p in punti:
+        mia = _release(p)
+        if p["stato"] == "x" or mia is None:
+            continue
+        for d in dipendenze(p):
+            altra = _release(per_id[d]) if d in per_id and per_id[d]["stato"] != "x" else None
+            if altra is not None and altra > mia:
+                out.append(f"{p['id']}: è su {p['campi']['Milestone'].strip()} ma dipende da {d}, aperto su "
+                           f"{per_id[d]['campi']['Milestone'].strip()}: la release non si chiude mai (ADR-0204)")
+    return out
 
 
 def controlla(punti: list[dict], ondate: set[str] | None = None,
@@ -286,6 +308,8 @@ def controlla(punti: list[dict], ondate: set[str] | None = None,
                 errori.append(f"{i}: è fatto ma {d} non lo è")
             elif p["stato"] == "~" and per_id[d]["stato"] != "x":
                 errori.append(f"{i}: è in corso ma {d} non è chiuso (ordine di costruzione, ADR-0161)")
+    if milestone is not None:
+        errori.extend(stalli_milestone(punti))
     # cicli sulle dipendenze (graphlib della stdlib: lo standard, senza codice nostro)
     try:
         graphlib.TopologicalSorter(
@@ -972,6 +996,29 @@ def avvisi(punti: list[dict]) -> list[str]:
     coll = [p["id"] for p in punti if p["stato"] != "x" and p["campi"].get("Milestone", "").strip() == MILESTONE_DA_COLLOCARE]
     if coll:
         out.append(f"{len(coll)} nodi con Milestone «{MILESTONE_DA_COLLOCARE}»: {', '.join(coll[:6])}{'…' if len(coll) > 6 else ''}")
+    return out + avvisi_stalli(punti)
+
+
+def avvisi_stalli(punti: list[dict]) -> list[str]:
+    """ADR-0204: ciò che può tenere ferma una release e non rompe il registro."""
+    per_id = {p["id"]: p for p in punti}
+    out = []
+    for p in punti:
+        if p["stato"] == "x":
+            continue
+        i, c = p["id"], p["campi"]
+        if _release(p) is not None:
+            v = c["Milestone"].strip()
+            for d in dipendenze(p):
+                if d in per_id and per_id[d]["stato"] != "x" and _release(per_id[d]) is None:
+                    out.append(f"{i} ({v}) dipende da {d}, senza release («{per_id[d]['campi'].get('Milestone', '').strip()}»): "
+                               "se aspetta troppo ferma la release")
+            if p["stato"] == "!" and not c.get("Blocca-release", "").strip().lower().startswith("s"):
+                out.append(f"{i} è [!] su {v}: non tiene ferma la release; alla chiusura passa alla successiva "
+                           "con «Spostato:», come limite noto")
+        volte = len(re.findall(r"→|->", c.get("Spostato", "")))
+        if volte >= 2:
+            out.append(f"{i} spostato {volte} volte di release ({c['Spostato']}): torna a Jfs, da rifare o togliere")
     return out
 
 
@@ -1416,6 +1463,15 @@ def _senza_ordine(campi: dict) -> dict:
     return {k: v for k, v in campi.items() if k not in ("Ordine", "Card", "Milestone")}
 
 
+def _solo_allungato(prima: dict, dopo: dict) -> dict:
+    """I campi di `dopo` senza «Spostato» se è la storia di `prima` più altri passi (collocazione, ADR-0204);
+    cancellarla o riscriverla resta un cambio del nodo, altrimenti «spostato due volte» si azzera in silenzio."""
+    vecchio, nuovo = prima.get("Spostato", ""), dopo.get("Spostato", "")
+    if nuovo != vecchio and nuovo.startswith(vecchio):
+        return {k: v for k, v in dopo.items() if k != "Spostato"} | ({"Spostato": vecchio} if vecchio else {})
+    return dopo
+
+
 def _contenuto(p: dict) -> tuple:
     return (p["stato"], p["titolo"], _senza_ordine(p["campi"]))
 
@@ -1436,7 +1492,7 @@ def diff_nodo(base: str, testa: str, nodo: str, main: str | None = None) -> list
             continue
         if i in a and i not in b:
             out.append(f"{i} tolto dal piano ma la PR dichiara {nodo}")
-        elif i in a and _contenuto(a[i]) != _contenuto(b[i]):
+        elif i in a and _contenuto(a[i]) != _contenuto(b[i] | {"campi": _solo_allungato(a[i]["campi"], b[i]["campi"])}):
             out.append(f"{i} cambiato ma la PR dichiara {nodo}")
     if nodo in ("nuovo", "nessuno") or nodo.startswith("nessuno"):
         out = [x for x in out if "cambiato" in x or "tolto" in x]
@@ -1579,12 +1635,13 @@ def piani_senza_nodo(indice: str, piano: str) -> list[str]:
 
 
 def nodi_appesi(testo: str, punti: list[dict], lavoro: dict[str, tuple[str, str]],
-                radice: Path) -> tuple[list[str], list[str], list[str], list[str]]:
+                radice: Path, senza_prove: bool = False) -> tuple[list[str], list[str], list[str], list[str]]:
     """Fra i nodi con una PR entrata e senza Visto: (provati senza motivo, con «Resta-aperto:», non verificabili,
     con la prova che non passa).
 
     Provato: ha «Criteri:», ognuno con un comando, e tutti passano adesso. Un nodo la cui prova è «--appesi»
-    stesso non si valuta: aspetterebbe sé stesso. Ogni comando distinto gira una volta, in parallelo sui core
+    stesso non si valuta: aspetterebbe sé stesso. Con `senza_prove` non si esegue niente e contano tutti i nodi
+    con criteri a comando: un insieme che contiene i provati, quindi il conto è più severo. Ogni comando distinto gira una volta, in parallelo sui core
     (in fila la corsa sul piano vero passava i dieci minuti)."""
     import stato_compito
 
@@ -1599,6 +1656,8 @@ def nodi_appesi(testo: str, punti: list[dict], lavoro: dict[str, tuple[str, str]
             muti.append(i)
         elif not any(RE_PROVA_DI_SE.search(c["comando"]) for c in cs):
             da_provare[i] = (dove, [c["comando"] for c in cs])
+    if senza_prove:
+        return [f"{i} ({dove})" for i, (dove, _) in da_provare.items()], motivati, muti, []
     comandi = list(dict.fromkeys(c for _, cs in da_provare.values() for c in cs))
     with ThreadPoolExecutor(os.cpu_count() or 1) as ex:
         passa = dict(zip(comandi, ex.map(lambda c: stato_compito.esegui_criterio(c, radice), comandi)))
@@ -2717,6 +2776,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="con --diff-nodo: il corpo della PR; con righe «Visto-lotto: R-nnn · k/n» vale il lotto di Visti (R-409)")
     ap.add_argument("--appesi", action="store_true",
                     help="piani aperti senza nodo e nodi provati con PR unita senza Visto (esegue i criteri; --check esce 1)")
+    ap.add_argument("--senza-prove", action="store_true",
+                    help="con --appesi: non esegue i criteri; contano tutti i nodi con criteri a comando (più severo)")
     ap.add_argument("--main", default=None, metavar="FILE",
                     help="con --diff-nodo: il piano di main; i nodi uguali a main sono arrivati da lì (riallineo, ADR-0169)")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge); registra anche l'esito di una collocazione dell'hook")
@@ -3007,11 +3068,12 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         indice = RADICE / INDICE_PIANI
         orfani = piani_senza_nodo(indice.read_text(encoding="utf-8"), testo) if indice.is_file() else []
-        veri, motivati, muti, rossi = nodi_appesi(testo, punti, lav, RADICE)
+        veri, motivati, muti, rossi = nodi_appesi(testo, punti, lav, RADICE, a.senza_prove)
         print(f"Piani aperti senza un nodo che li citi: {len(orfani)}")
         for k, x in enumerate(orfani, 1):
             print(f"  {k}. {x}")
-        print(f"Nodi coi criteri veri e PR unita, senza Visto né motivo: {len(veri)}")
+        quali = "a comando (non rilanciati)" if a.senza_prove else "veri"
+        print(f"Nodi coi criteri {quali} e PR unita, senza Visto né motivo: {len(veri)}")
         for k, x in enumerate(veri, 1):
             print(f"  {k}. {x}")
         print(f"Con PR unita e senza Visto, fuori da questo conto: con il motivo scritto: {len(motivati)}; "

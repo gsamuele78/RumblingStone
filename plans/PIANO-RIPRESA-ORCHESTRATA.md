@@ -1452,10 +1452,10 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
 
 - [ ] **R-410** I Visti arretrati: ogni nodo finito su main ha il suo, o dice perché resta aperto
   - Padre: F · Resp: `autore-documenti`, prove rilanciate prima di ogni Visto · Dip: R-409 · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
-  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. Una PR per nodo, perché la CI accetta un nodo solo per PR.
+  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. I nodi coi criteri tutti a comando si firmano a lotti, al massimo 10 per PR (ADR-0161, «lotto di Visti»); gli altri una PR per nodo.
   - Misura: `python3 scripts/piano_ripresa.py --appesi`: il conto dei nodi da firmare. Partenza del 30/12: circa 55 (22 coi criteri veri, 25 con soli criteri non verificabili, 8 senza criteri).
   - Criteri:
-    - [ ] nessun nodo coi criteri veri resta senza Visto né motivo · `python3 scripts/piano_ripresa.py --appesi --check`
+    - [ ] nessun nodo con la PR unita e i criteri a comando resta senza Visto né motivo · `python3 scripts/piano_ripresa.py --appesi --check --senza-prove`
 
 - [ ] **R-411** Piani d'infrastruttura senza nodo: ambiente, pipeline delle mappe, collaudo, resa e asset, mestiere del cartografo
   - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `cartografo` o `piattaforma` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
@@ -1506,6 +1506,15 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
   - Criteri:
     - [ ] la barra è nel README · `grep -q 'Prossima versione' README.md`
     - [ ] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+
+- [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
+  - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo
+  - Chiusura: `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta e i cicli, avvisa sui nodi `[!]`, sulle dipendenze senza release e sui nodi spostati due volte; il campo `Spostato:` registra gli spostamenti; la regola sta in ADR-0204.
+  - Misura: `python3 scripts/piano_ripresa.py --check`.
+  - Criteri:
+    - [ ] ogni caso ha il suo test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "Stalli or ciclo"`
+    - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
+    - [ ] la regola è nell'ADR · `grep -qi 'stallo' plans/adr/ADR-0204-*.md`
 
 ## 9. Ondata G · Questo piano e la sua misura
 
@@ -2452,7 +2461,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-322** Portare a zero le schede «non verificabili» che si possono provare da fonte legale, a lotti
-  - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.2.0
+  - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.6.0 · Spostato: v1.2.0→v1.6.0
   - Chiusura: ogni riga non verificabile ha una causa e una soluzione. Si chiudono i limiti del lettore e dei dati con fonte legale; dove la fonte non c'è (githyanki, orog, loxo, abishai azzurro, rocce dei giganti) la riga resta dichiarata con il motivo, per scelta di Jfs del 22/12 («opzione A»). Gli scarti si chiudono con una build legale al GS attuale, su card se cambiano i numeri.
   - Misura: `python3 scripts/verifica_scheda.py --json Bestiario` prima e dopo, violazioni 0, non verificabili in calo per causa. Lotto 1: da 86 a 80. Lotto 2: da 80 a 74. Lotto 3: da 74 a 73. Lotto 4: da 73 a 69. Lotto 5: da 69 a 67; delle 67, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga).
   - Criteri:
