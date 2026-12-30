@@ -1,11 +1,13 @@
 # L'orda vista dal Torrione: i fogli a figure
 
-Sei fogli da tavolo per ARC-08. Sono disegni, non griglie tattiche: un quadretto vale 7,5 m.
+Otto fogli da tavolo per ARC-08. Sono disegni, non griglie tattiche: un quadretto vale 7,5 m.
 
 | File | Chi lo vede | Che cosa mostra |
 |---|---|---|
 | `panoramica-giorno-DM.svg` | DM | la colonna in marcia e gli orchi sul sentiero, coi round d'arrivo |
 | `panoramica-giorno-giocatori.svg` | giocatori | la stessa vista, senza numeri degli orchi |
+| `panoramica-notte-DM.svg` | DM | la stessa vista durante la sosta, coi fuochi e gli orchi sul sentiero |
+| `panoramica-notte-giocatori.svg` | giocatori | la sosta, senza numeri degli orchi |
 | `notte-torrione-DM.svg` | DM | la sosta di notte, la via del sabotaggio e le prove |
 | `notte-torrione-giocatori.svg` | giocatori | la sosta vista dal Torrione |
 | `notte-torrione-giocatori-orchi.svg` | giocatori | la stessa, dopo che il cannocchiale ha scoperto gli orchi |
