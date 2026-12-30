@@ -17,6 +17,8 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+## [1.2.0] - 2026-12-30
+
 ### Corretto
 
 - ARC-07, piano della Terra: la battuta di Moradin prima della partenza non anticipa più il Tempio, il guardiano e i Cristalli Viventi, e il box dell'orizzonte descrive solo ciò che si vede dalle piattaforme (oceano e Tempio compaiono alla Scena 6). Booklet della serata e volume dell'arco sono aggiornati nei sorgenti `.hb.md`.
