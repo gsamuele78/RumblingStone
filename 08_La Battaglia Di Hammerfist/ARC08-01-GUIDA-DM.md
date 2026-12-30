@@ -2604,6 +2604,52 @@ Quante volte su 100 i due reparti d'élite sono ancora in piedi (6 PFU o più) q
 
 Il morale di un reparto non passa mai +5: a +5, per colpire serve solo Comandare Unità. Riserve di nani non ce ne sono: se il DM fa accorrere qualcuno dalle mura lo racconta, senza numeri.
 
+#### **L'ariete da guerra e chi lo monta**
+
+Al round 1, finito il discorso del Re, ogni giocatore sceglie per il suo PG se salire in sella: vale anche per Thorik `[CANONE — DM 2026-12-23: i nani possono caricare in groppa agli arieti, se i giocatori lo scelgono]`. Gli arieti sono venti per i due reparti d'élite, più uno per ogni PG che monta `[INFERRED — Nelle stalle ci sono fino a quattro arieti in più, uno per PG?; base: la bozza della variante montata]`. I due reparti vanno in sella in ogni caso.
+
+| Il PG va… | È sulla linea | Che cosa guadagna | Che cosa rischia |
+|---|---|---|---|
+| **in sella** | round **6**, col cuneo | la carica, e un ariete che combatte con lui | fino al 7 ha accanto solo i venti nani in sella |
+| **a piedi** | round **7**, se parte con le ali al round 1 | ha intorno i veterani | arriva a varco già aperto, o già chiuso |
+| **in volo**, solo coi suoi mezzi | round **6** | arriva con gli arieti e resta fuori dalla mischia | è un bersaglio in aria, fra i gufi |
+
+`[INFERRED — Chi vola arriva al 6 insieme agli arieti?; base: la bozza della variante lo fa arrivare con loro; il round è quello dell'urto di questa guida]` Gli arieti non volano, e nessuno presta ali: il DM lo dice prima di chiedere.
+
+```
+ARIETE DA GUERRA (il rinoceronte dell'SRD rifatto ad ariete):
+GS 4;
+N Animale Grande (spazio 3 m, portata 1,5 m), 8 DV;
+Iniz +0; Ascoltare +12, Osservare +1, visione crepuscolare;
+CA 19 (−1 taglia, +7 naturale, +3 bardatura di cuoio borchiato perfetta), contatto 9, impreparato 19;
+PF 76 (8d8+40);
+TS Temp +11, Rifl +6, Vol +3;
+Velocità 9 m; carica 18 m; corsa 45 m (Correre);
+Attacco Base +6; Lotta +18;
+Att Incornata +13 (2d6+12); in carica +15 (4d6+24, Carica Poderosa);
+For 26, Des 10, Cos 21, Int 2, Sag 13, Car 2.
+Talenti: Correre, Resistenza Fisica, Attacco Naturale Migliorato (incornata).
+```
+
+`[SRD: Rhinoceros]` per tutti i numeri, meno due cambi: la bardatura (+3 alla CA) e *Correre* al posto di *Allerta*, che toglie 2 ad Ascoltare e Osservare. `[INFERRED — Vanno bene la bardatura di cuoio borchiato perfetta e l'addestramento alla guerra?; base: la bozza della variante montata; il rinoceronte dell'SRD non ha né l'una né l'altro]` La domanda su *Correre* è nella «Scheda del fronte». Questa scheda vale solo per la carica.
+
+**Spinta**, al posto dell'incornata: prova di Forza a **+12**, **+14** in carica, contro la Forza del bersaglio. Se vince lo butta indietro di 1,5 m, e di altri 1,5 m ogni 5 punti di scarto se lo segue. Entrare nel suo spazio provoca attacchi di opportunità `[SRD: Bull Rush]`.
+
+**In sella** valgono queste regole per tutti, anche senza il talento Combattere in Sella `[SRD: Ride; Mounted Combat]`:
+
+| Che cosa | Come |
+|---|---|
+| guidare con le ginocchia, a mani libere | Cavalcare **CD 5**; se fallisce, una mano sulle redini per quel round |
+| far attaccare l'ariete e attaccare anche lui | Cavalcare **CD 10**, azione gratuita |
+| se l'ariete fa più di 1,5 m | il cavaliere ha **un solo attacco** in mischia |
+| in carica | **+2** a colpire, **−2** alla CA fino al turno dopo; danno doppio solo con la lancia da cavaliere |
+| contro chi è a piedi e più piccolo dell'ariete | **+1** a colpire in mischia; è già il +1 dell'altura, si conta una volta |
+| smontare | azione di movimento; gratuita con Cavalcare **CD 20**, a cui si toglie la penalità dell'armatura |
+| l'ariete cade o muore | Cavalcare **CD 15**, o **1d6** danni nella caduta |
+
+La discesa sul prato chiede la sua prova, CD 10: è nella «Scheda del fronte». I nani d'élite non hanno gradi in Cavalcare e tirano a **+1**, dalla Destrezza.
+
+
 
 <div style="page-break-before:always"></div>
 
