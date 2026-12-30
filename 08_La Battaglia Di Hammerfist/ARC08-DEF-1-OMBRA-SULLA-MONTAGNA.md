@@ -2409,9 +2409,9 @@ Per ogni bersaglio ci sono **due tentativi**, poi la coppia si volta e bisogna e
 glielo chiedono: **Brokk Martelcorto** (nome provvisorio). Tozzo, le dita nere di grasso, conta i raggi delle
 ruote sottovoce. Vuole vedere come sono fatte le catapulte dell'orda; dei worg ha paura, e lo dice.
 
-> *Esperto nano 4°, GS 3 (`ARC08-01`, «Ingegneri da Guerra»). Senza armatura: CA 12, pf 22, velocità 6 m,
-> Iniz +2, martello da guerra +4 (1d8+1). For 12, Des 14, Cos 14, Int 14, Sag 12, Car 8. **Disattivare
-> Congegni +10**; **Nascondersi +2, Muoversi Silenziosamente +2** (la sola Destrezza).*
+**Scheda.** Esperto nano 4°, GS 3, «Ingegneri da Guerra» di `ARC08-01`. Senza armatura: CA 12, pf 22, velocità 6 m,
+Iniz +2, martello da guerra +4 (1d8+1). For 12, Des 14, Cos 14, Int 14, Sag 12, Car 8. **Disattivare
+Congegni +10**; **Nascondersi +2, Muoversi Silenziosamente +2** (la sola Destrezza).
 
 | Chi scende | Il carro solo | Il carro e una catapulta |
 |---|---|---|
