@@ -1084,13 +1084,13 @@ Le probabilità sono di una prova: 21 più il bonus meno la CD, per 5. I bonus s
 
 **La colonna.** È in marcia verso nord: chi guarda dalla torre la vede andare da destra a sinistra. È
 lunga circa 300 m e larga 18, senza una tenda: i worg in testa e sui fianchi, poi orchi, hobgoblin, il
-comando a metà, i veterani, i chierici, i giganti, e in coda i carri e le catapulte. Cinquanta dei
+comando a metà, i chierici, i giganti, i carri e le catapulte, e in coda i veterani. Cinquanta dei
 centocinquanta orchi stanno fermi di guardia lungo il sentiero del torrione. Alle mura arriva il Giorno 1.
 
 **Per il DM.** A 6 m per round la colonna passa davanti al torrione in **50 round, 5 minuti**: quando
 Dara arriva in cima è lì, a metà del passaggio, e nei cinque round di Osservare si sposta di 30 m. Marcia
-dieci per fila: 10 file di orchi (20 m di strada), 30 di hobgoblin (60), 7 col comando (16), 24 di
-veterani (48), 5 di tonache (10), 3 di giganti (15), poi 61 m di macchine e carri; gli altri 70 m sono i
+dieci per fila: 10 file di orchi (20 m di strada), 30 di hobgoblin (60), 7 col comando (16),
+5 di tonache (10), 3 di giganti (15), 61 m di macchine e carri, poi 24 file di veterani (48); gli altri 70 m sono i
 worg di testa e gli stacchi.<!-- apparato -->
 `[INFERRED — La colonna è lunga circa 300 m e passa in 5 minuti, al momento giusto per Dara?; base: scelta del coordinatore del 2026-12-30: vale la mappa approvata dal DM; SRD, Walk: 6 m a round; il conto delle file è in ARC08-04 §2]`<!-- /apparato -->
 
@@ -1502,9 +1502,9 @@ funzionano.
 `[INFERRED — Il corpo del pregen rimasto in cima si recupera ad assedio finito?; base: il DM ha deciso che torna solo allora; scelta del coordinatore, da confermare a Jfs]`<!-- /apparato -->
 
 **Con tre eroi** cambiano solo gli scout, che sono sei. **La sosta**: la notte del Giorno −4 la colonna si è
-fermata davanti al torrione, attorno ai fuochi (MAPPA 1A-3 B); stasera si fermerà più a nord, nello stesso
-ordine.<!-- apparato -->
-`[INFERRED — La colonna ha fatto sosta davanti al torrione la notte del Giorno −4 ed è ripartita la mattina del −3?; base: le sentinelle contano i fuochi tutta la notte (Scena 3) e la mattina dal torrione la colonna è in marcia; di sera si ferma dove si trova (ARC08-04 §2); la 1A-3 B è disegnata davanti al torrione]`<!-- /apparato -->
+fermata qualche miglio più a sud, attorno ai fuochi; stasera si fermerà poco oltre il torrione,
+nell'ordine della MAPPA 1A-3 B.<!-- apparato -->
+`[CANONE — DM 2026-12-30, la sosta dell'orda: la sera del Giorno −3 poco oltre il torrione, la notte prima qualche miglio a sud]`<!-- /apparato -->
 
 ---
 
@@ -2387,8 +2387,8 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 **Scendere alla colonna**
 
-1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, a est
-   del torrione, con la testa verso nord e la coda a sud-est, come sul foglio del sabotaggio: 76 fuochi, nessuna tenda, sentinelle a coppie.
+1. **Quando.** La notte fra il Giorno −3 e il −2, dopo il Consiglio. La colonna è ferma sulla strada, poco
+   oltre il torrione, a est, con la testa verso nord e la coda a sud-est, come sul foglio del sabotaggio: 76 fuochi, nessuna tenda, sentinelle a coppie.
 2. **Prima che scendano**, il DM lo dice: è difficile, e se va male costa la ricognizione. **Per il DM**: col
    gruppo intero, senza *silenzio*, riesce meno di una volta su cento. Per la squadra piccola i conti sono
    sotto la tabella dei bersagli.

@@ -8132,5 +8132,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** tre regole della Scena 4 tolte (card di Jfs); vale la panoramica per la quota del ripiano (coordinatore); la via diritta si toglie (coordinatore).
 - **Misura:** con invisibilità 48% il carro e 23% carro e una catapulta, 24% e 12% con la squadra viva; senza, 26% e 7%, 7% e 2%. Lettore a freddo: un rosso, corretto. INFERRED aperti a 228.
 - **Ondate:** card di Jfs del 30/12: di giorno 15, 5, 5 e 25 orchi ai round 10, 20, 27 e 35; di notte 5, 5, 15 e 25. La simulazione dice che quattro pregen battono i primi 15 entro il round 15.
-- **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la proposta sulle date della sosta non è applicata.
+- **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la sosta è approvata (30/12) e applicata.
 - **Numero:** MS-0652.
