@@ -8026,3 +8026,57 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** con lo script di main falliscono 3 dei 12 test nuovi (gli altri 9 non distinguono le due versioni); dopo, 115 test del cancello con 118 sottotest e 38 di `scala_modelli` passati.
 - **Questioni aperte:** contano le chiamate negate o mai partite, perché il registro non ha un esito; il registro condiviso è scrivibile da altri thread; le riprese con SendMessage non lasciano traccia. Già su main e non toccati: una deroga vale per tutta la sessione, anche per catene successive; con trascrizione assente il controllo «Nodo:» non controlla (percorso vuoto) o ferma sempre senza storia (percorso inesistente).
 - **Numero:** MS-0643.
+
+### MS-0644 · 2026-12-26 · R-384: la deroga del cancello vale per una PR
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-384
+- **Temi:** cancello catena agenti deroga nodo ramo PR registro trascrizione gh api
+- **Origine:** questione aperta di MS-0643.
+- **Testo:** la deroga si scrive con `--deroga "motivo" --nodo R-nnn` e si lega a nodo, ramo, commit e sessione; la prima PR la consuma. Regola e limiti in ADR-0146.
+- **Decisioni:** il consumo si segna al tentativo, quindi una creazione fallita chiede una deroga nuova; la deroga non salta più il controllo «Nodo:».
+- **Misura:** prima, una deroga valeva per tutta la sessione; dopo, seconda PR fermata e 136 prove passate nel file del cancello.
+- **Questioni aperte:** registro locale scrivibile quando la trascrizione non si legge; PR via curl, script o alias non viste; sottoagenti fuori dal controllo della catena.
+- **Numero:** MS-0644.
+
+### MS-0645 · 2026-12-26 · R-268: i pericoli nelle gallerie di Zeth
+
+- **Data:** 2026-12-26
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-268
+- **Temi:** arc08 scena-5 gallerie zeth pericoli pozza fenditura scalinata soffitto-instabile playtest-simulato
+- **Origine:** due card del DM sullo schizzo delle gallerie: «Più pericoli e varietà», poi «Pericolo a est nello scontro».
+- **Testo:** nella Scena 5 di DEF-2 entrano la pozza sotto la Torre Est (terreno difficile, con un riquadro nuovo), la scalinata bagnata, la fenditura con la corda coi nodi, la strettoia, l'eco sullo Zeth-B e il soffitto instabile sotto la Torre Ovest; i rami nanici diventano scalinate. EL e ritirata del Re invariati.
+- **Decisioni:** il DM ha voluto vedere il testo prima che entrasse nel progetto e il 26/12 ha risposto «Sì, va bene» a testo e riquadro della pozza; il voto dei lettori si rifà nel giro finale. Sempre il 26/12 ha scelto le mappe senza texture per le gallerie. Scelte del coordinatore, reversibili e marcate `[INFERRED]`: il soffitto instabile sta sopra l'ogre e il puntello marcio si strappa con un'azione di movimento, senza prova; la pozza resta fra i pregen e l'ogre, che aspetta un quadretto oltre il bordo.
+- **Misura:** prova al tavolo solo simulata: giocatori 5/10 e DM 6/10 sul testo iniziale, poi 6/10 e 7/10 prima delle ultime correzioni; i giocatori restano sotto 7 perché lo scontro dura circa 2 round e la pozza pesa solo sui nani in armatura.
+- **Questioni aperte:** le ultime correzioni non hanno un voto; riquadro della pozza senza voto dei lettori (giro finale); griglia delle gallerie in lavorazione nel thread delle mappe; durata non misurata; numeri marcati `[INFERRED]` nel master.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`, nodo R-268.
+
+### MS-0646 · 2026-12-26 · R-265: il testo di Hammerfist torna con la mappa 1
+
+- **Data:** 2026-12-26
+- **PR:** #1150
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** hammerfist arc08 mappa1 giganti masso drago adepti fanteria cancello ariete scala gittata
+- **Origine:** confronto fra il testo e la mappa 1 approvata; il DM ha risposto «Sì, tutti e sei» sulla card del 26/12. Fonte: `/mnt/project-files/arc08-6-gennaio/hf1/DIVERGENZE-HF1.md`.
+- **Testo:** il disegno resta fermo e il testo lo segue. I giganti partono fuori tiro e sulla mappa tirano solo da 180 m, mentre la carta a reparti si gioca ancora al round 2. Il masso fa 2d6+8 ovunque. Il drago scende a 35 m davanti alla Torre Ovest. La fanteria all'alba è a 85-130 m. Gli adepti avanzano fino a circa 190 m per la palla di fuoco e usano il raggio rovente a 12 m. Il cancello cade il Giorno 3, ma non al primo colpo, e il ritmo di -80 al giorno resta con l'ariete che batte quando Gorthak non duella. Scala 1,5 m anche per la mappa 1; l'ariete è portato da due troll, come già deciso. Nella vecchia guida agli scontri cambia solo il danno del masso.
+- **Misura:** nella mappa gli adepti sono a 256 m; a incantatore di 6° la palla di fuoco arriva a 192 m e il raggio rovente a 12 m (SRD). Il drago da 45 m dista 32-35 m dalla cima della torre, con un soffio in linea di 30 m; da 35 m dista 25-28 m. Orchi in testa a 85-90 m, hobgoblin a 104-111, veterani a 125-132.
+- **Questioni aperte:** la MAPPA 1 nel repo (`Hammerfist-L2`) è ancora a 3 m per quadretto col gomito M35, finché non entra la tavola approvata a 1,5 m. SRD dà 2d6+7 al masso, il DM ha scelto 2d6+8 (Forza 27 della scheda). Palla di Fuoco degli adepti portata a 6d6 (stregoni di 6°): scelta del coordinatore, reversibile, da dire a Jfs. Legende di `Hammerfist-L2` (testo, legenda della MAPPA 1 e tre SVG, tre righe ciascuno) e dell'Atlante allineate nella stessa PR.
+- **Numero:** MS-0646.
+
+### MS-0647 · 2026-12-28 · R-386: il piano sulla drammaturgia e la prova su ARC-07
+
+- **Data:** 2026-12-28
+- **PR:** #1155
+- **ADR:** —
+- **Nodo:** R-386
+- **Temi:** drammaturgia pilastri voce salvatore tinta tavolozza etichette bozza definitiva traduttese arc07 moradin rogue-one acume
+- **Origine:** richieste e risposte del DM in chat del 2026-12-28.
+- **Testo:** il DM approva il piano: la voce segue il pilastro che guida la scena, ogni arco ha una tinta, la bozza mostra le etichette e la definitiva le toglie. Box d'apertura fermo a 8-12 righe. ARC-08 è guerra con contrappunto d'indagine e famiglia «l'impostore». Sì allo scontro che non si vince, uno per arco al massimo, e alle due regole nuove dell'indagine. Il Moradin del terzo giro è bocciato: anticipa ancora e suona tradotto; l'orizzonte mostrava un oceano nascosto dalla foresta. I due testi rifatti sono approvati e stanno in `ARC07-DEF-1`; oceano e Tempio si vedono solo dalla Scena 6. I lotti sono i nodi R-387…R-395, ondata J; R-385 era già preso su un altro ramo. Su richiesta del DM due regole entrano subito nella skill, prima di R-387: ciò che un box descrive si vede, si sente o si odora da dove stanno i PG (suoni e odori solo se la scena li ha), e niente modi di dire inventati.
+- **Misura:** cinque box di `ARC07-DEF-1` letti alla cieca. Al primo giro il testo nuovo è scelto 1 volta su 5, perché aveva spostato dei fatti; al secondo, coi fatti rimessi, 3 su 4. Pilastro riconosciuto in 2 box su 5 sia prima sia dopo, controlli 1 su 3. `validate_prosa.py` e `ciclo_prosa.py misura` a zero prima e dopo. Terzo giro, dopo il rilievo del DM su Moradin che anticipa gli incontri: i fatti futuri dati per certi scendono da 8-9 a 6-7 nella versione lunga senza anticipazioni, e restano 9-10 se si allunga soltanto; il box lungo vince 3 su 3 solo per l'orizzonte. Il difetto è nel master (§2 contro §4 e §5), non nelle skill locali. Quarto giro: lo script sulle anticipazioni dà 2 segnali giusti sul testo vecchio, 0 sul nuovo e 2 falsi negli altri sette master; l'oceano che non si può vedere lo trovano 3 lettori su 3, il modo di dire inventato 2 su 3. La prima stesura delle due regole superava di 374 token il contesto da 32.768 del banco locale (`test_i_casi_veri_stanno_in_32k`, rosso in CI): accorciate, il limite resta e il margine è di pochi token. R-387 deve liberare spazio prima di aggiungere.
+- **Questioni aperte:** il voto del DM sul contratto di Artemis e sul ritorno alla Sala (secondo giro). La voce per pilastro non ha ancora una prova a favore: la dà o la nega R-391. Tinte 02, 03 e 05 incerte. Le incoerenze di canone sono in R-395.
+- **Numero:** MS-0647.

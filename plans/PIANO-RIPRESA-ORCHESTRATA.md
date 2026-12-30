@@ -37,7 +37,7 @@ Ogni punto ha cinque campi obbligatori, più `Padre` (obbligatorio) e `Visto` (o
 | `Dal` | la data in cui il punto è diventato aperto, per misurarne l'età |
 | `Chiusura` | la frase che dice quando è fatto, in modo che due persone concordino |
 | `Misura` | un comando in backtick che lo prova, oppure `non verificabile:` col motivo |
-| `Padre` | dove sta il punto nell'albero: una ondata (A-H) o un altro punto. Un punto senza padre è orfano e `--check` lo rifiuta |
+| `Padre` | dove sta il punto nell'albero: una ondata (A-J) o un altro punto. Un punto senza padre è orfano e `--check` lo rifiuta |
 | `Visto` | solo sui `[x]`: `#PR o SHA · data · chi`. Senza una prova (numero di PR o SHA) il punto non vale come chiuso |
 | `Card` | sui `[!]` che attendono Jfs: l'id della card aperta. Senza card il punto non è fermo, è dimenticato, e `--rientro` lo dice |
 | `Thread` | facoltativo: il titolo del thread che porta il punto, perché `--thread` possa trovare i thread non agganciati |
@@ -98,6 +98,7 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 | G | Questo piano e la sua misura | questo thread | `autore-documenti` |
 | I | Automatismi del grafo e messaggi di rientro | thread dell'ondata G, poi la routine del lunedì | `sviluppatore`, `custode-memoria`, `autore-documenti` |
 | H | Documentazione e README a ogni rilascio di piattaforma | thread di rilascio, poi ogni rilascio | `sviluppatore` (controlli nuovi), `piattaforma`, `autore-documenti` |
+| J | Drammaturgia e voce: la voce segue il pilastro guida, le tinte degli archi, la stampa in bozza | un thread per lotto, da `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL` | `autore-documenti` (norme), `integratore-dm` e `impaginatore` (stampa), `autore-prosa-gioco`, `lettore-a-freddo` |
 
 La sequenza che Jfs ha concordato il 2/12 sta nel campo `Ordine:` e `--ordine` la stampa per intero. La fase A (da 1) è il bootstrap: chiudere con il Visto R-090, R-093, R-100, R-101 e R-119, poi R-136 e le prove R-125, R-126 e R-127. La fase B (da 10) è R-137 (ritiro dei passi CI), R-138 (EarlRagnar78), R-140 (thread), R-139 (`--colloca`), R-128..R-131, R-081, R-133 e R-134. La fase C (da 30) segue le ondate: R-004, R-005, R-006, R-030, R-048, R-057, R-059, il lotto A, il contesto, Serena, la piattaforma e ARC-08. I nodi nuovi di B dipendono da R-127, così non partono prima della prova a freddo. Un nodo con `Ordine` che non è pronto dice quale dipendenza lo ferma.
 
@@ -832,6 +833,15 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] la guida esiste e ha la sezione dei limiti · `grep -q '^## I limiti' docs/how-to/GUIDA-PLUGIN-DI-DM.md`
     - [ ] ogni chiave di integrazioni.toml ha un commento con esempio · `python3 scripts/dm.py integrazioni --check-commenti`
+
+- [ ] **R-268** Le gallerie di Zeth della Scena 5 di DEF-2: i pericoli nelle gallerie e le mappe HF-6 rifatte
+  - Padre: R-265 · Milestone: continuo · Canale: unstable · Resp: thread dell'arco con `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, poi `cartografo` · Dip: — · Dal: 2026-12-26 · Fonte: card di Jfs 25/12 e 26/12 («Più pericoli e varietà», «Pericolo a est nello scontro», «Sì, va bene»); R-286 rimanda qui le mappe HF-6 · Budget: 20
+  - Chiusura: la Scena 5 di `ARC08-DEF-2` ha i pericoli nelle gallerie approvati dal DM e le mappe delle gallerie (HF-6) sono rifatte sul tracciato nuovo.
+  - Misura: `grep -c "pozza" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"` da 0 su main a un valore maggiore di 0; `python3 scripts/validate_modules.py` esce 0.
+  - Criteri:
+    - [ ] la Scena 5 ha la pozza sotto la Torre Est · `grep -q "pozza sotto la Torre Est" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
+    - [ ] il master passa i controlli di modulo · `python3 scripts/validate_modules.py`
+    - [ ] le mappe HF-6 delle gallerie sono rifatte · `non verificabile: aspettano l'approvazione del DM`
 
 - [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
@@ -2713,6 +2723,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. la memoria ha la riga delle voci del gruppo quando il file c'è · `python3 -m pytest -q scripts/tests/test_memoria.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-384** La deroga del cancello della catena vale per un nodo, un ramo e una PR
+  - Padre: B · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-381 · Dal: 2026-12-26 · Fonte: questione aperta di R-381 (MS-0643) · Budget: 10 · Milestone: v1.6.0
+  - Chiusura: `--deroga "motivo" --nodo R-nnn` lega la deroga al nodo, al ramo e al commit; la prima PR la consuma e dopo passano i soli push di correzione di quella PR. La regola intera e i limiti sono in ADR-0146, nota del 26/12.
+  - Misura: `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k prima_pr_passa`; su a937821b (R-381) una deroga valeva per tutta la sessione, anche per catene successive, dopo la seconda PR è fermata.
+  - Criteri:
+    - [x] a. la prima PR passa e la seconda è bloccata · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k prima_pr_passa`
+    - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
@@ -2758,8 +2777,8 @@ Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del
 | R-119..R-122 | campo `Canale` e controllo in `--check`, `--promozioni` e `--proponi`, job `promozioni` di `piano.yml` | `test_canali_si_sale_di_uno`, `test_promozione_unstable_testing_per_urgenza`, `test_promozione_ferma_per_blocchi_e_sotto_aperto`, `test_promozione_a_stable_vuole_corse_e_visto_di_jfs`, `test_proponi_scrive_solo_il_nodo_e_non_due_volte` | nessuna promozione è avvenuta: i nodi sono aperti, e non c'è un controllo che vieti un tag fuori da main oltre a quello già in `release.yml` |
 | R-106, R-108 | niente | | le deroghe come nodi e la coda di merge generata restano da fare |
 
-- [ ] **R-363** Il controllo «italiano, non traduttese» sulla prosa dei booklet: lettori a freddo con una regola fissata prima della prova
-  - Padre: B · Canale: unstable · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: richieste di Jfs del 24/12 (misurare e ridurre l'inglese tradotto; standard solo se la misura migliora davvero) · Budget: 10 · Thread: Portare a zero le schede non verificabili · Milestone: v1.5.0
+- [x] **R-363** Il controllo «italiano, non traduttese» sulla prosa dei booklet: lettori a freddo con una regola fissata prima della prova
+  - Padre: B · Canale: unstable · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-24 · Fonte: richieste di Jfs del 24/12 (misurare e ridurre l'inglese tradotto; standard solo se la misura migliora davvero) · Budget: 10 · Thread: Portare a zero le schede non verificabili · Milestone: v1.5.0 · Visto: #1111 · 6e5ffd7a · 2026-12-25 · azione piano
   - Chiusura: l'esito della regola a due lettori sui read-aloud delle serate 1-2 (superata, bocciata o non valutabile) è scritto nel nodo e nella memoria storica. Il nodo non adotta uno standard da sé.
   - Misura: densità di frasi segnate per 1.000 parole prima e dopo nello stesso giro, due giri, e scelte di tre giudici ciechi su 20 coppie. non verificabile: la fanno agenti lettori, non un comando del repo.
   - Regola provata e bocciata, «basta un lettore» (frase segnata se la segna almeno uno dei quattro): sul testo congelato del libretto campale la densità per 1.000 parole cala da 14,3 a 10,4 (-27%) nel primo giro e da 19,2 a 15,7 (-18%) nel secondo, sotto la soglia del 50%. I tre giudici ciechi scelgono la nuova 15, 14 e 15 volte su 20 nel primo giro, 12, 14 e 13 nel secondo, sotto le 14 richieste. Esito: non passa.
@@ -2773,6 +2792,91 @@ Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del
   - Criteri:
     - [x] la regola, le soglie e la perdita sono scritte nel nodo prima della prova · `grep -q 'fissata il 24/12 alle 19:59 UTC' plans/PIANO-RIPRESA-ORCHESTRATA.md`
     - [x] l'esito sui read-aloud delle serate 1-2 è scritto qui: non valutabile, nessuno standard · `grep -q 'La prova non si fa e non si ritenta' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+## 9-septies. Ondata J · Drammaturgia e voce
+
+Richiesta di Jfs del 2026-12-28: le skill non impongono più una voce sola a ogni scena. Il dettaglio dei lotti sta in
+[PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md); qui ci sono ordine, dipendenze e prove.
+Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (ARC-08 al 14°).
+
+- [ ] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
+  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo
+  - Chiusura: piano, nodi e registri sono su main, con l'esito della prova e le pagine prima e dopo.
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0; cinque box: al giro 1 il testo nuovo è scelto 1 volta su 5, al giro 2, coi fatti rimessi, 3 su 4; pilastro riconosciuto in 2 su 5 prima e dopo. Moradin e l'orizzonte nuovi, approvati da Jfs, sono in `ARC07-DEF-1`.
+  - Criteri:
+    - [x] a. l'esito è scritto, con i limiti · `test -s plans/esperimenti/riforma-drammaturgia-2026-12-28/ESITO.md`
+    - [ ] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
+  - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo
+  - Chiusura: le righe 1-5, 3-bis, 3-ter, 11-14 e 17-19 di §6 sono nelle skill (17-19: il box non anticipa, da qui arriva?, niente modi di dire inventati; la 18 e la 19 ci sono dal 2026-12-28), con *Voice* su nove profili e *Resa* sui sette che hanno una voce. Se R-391 dà torto alle voci nuove, si annulla. Prima di aggiungere testo si libera spazio: i references obbligatori più il caso di prova devono stare in 32.768 token (`test_i_casi_veri_stanno_in_32k`), e dal 2026-12-28 il margine è di pochi token.
+  - Misura: `grep -c 'Voice\*\*' skills/rumblingstone-narrative-style/references/style-pillars.md`, oggi 0.
+  - Criteri:
+    - [ ] a. nessuna norma viva impone una voce sola · `! grep -rq 'always Salvatore' skills/rumblingstone-narrative-style/references/style-pillars.md`
+    - [ ] b. skill e registro delle norme in ordine · `python3 scripts/validate_skills.py && python3 scripts/validate_norme_editoriali.py`
+
+- [ ] **R-388** L3: `misura_craft` conta tutte le etichette dei pilastri, la stampa le toglie tutte, e `--tavolozza` controlla che le tinte ruotino
+  - Padre: J · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §3 e §8 · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: una lista sola di etichette, letta da `misura_craft.py` e da `dmcore/testo.py`; un test per ogni forma e per ogni riga della tabella di `--tavolozza`; `--anticipazioni` avvisa quando un box nomina ciò che entra in scena dopo.
+  - Misura: oggi la stampa lascia passare le 11 etichette del *Drappo*, e `misura_craft` non conta le forme «Game of Thrones lead» e «lead: …»; le 13 parentesi che non sono etichette devono restare.
+  - Criteri:
+    - [ ] a. la tavolozza si controlla da riga di comando · `python3 scripts/misura_craft.py --tavolozza`
+    - [ ] b. le prove delle etichette sono verdi · `python3 -m pytest -q scripts/tests -k 'etichett and pilastr'`
+    - [ ] c. il controllo sulle anticipazioni si lancia da riga di comando · `python3 scripts/misura_craft.py --anticipazioni "07_il Portale Della Forgia Eterna/ARC07-DEF-1-PIANO-TERRA-TERROS.md"`
+
+- [ ] **R-389** L3-bis: due stampe, la bozza con le etichette e la definitiva che le toglie tutte
+  - Padre: J · Canale: unstable · Resp: `integratore-dm`, poi `impaginatore` e `autore-documenti` · Dip: R-388 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §3-bis · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: `dm.py volume … --stampa --bozza` stampa le etichette con «BOZZA» su ogni pagina; senza opzione esce la definitiva, uguale a quella di prima fuori dal *Drappo*.
+  - Misura: `python3 scripts/validate_corredo.py --stampa` e le quattro prove di §3-bis; un volume di ARC-07 compilato nei due modi e guardato da Jfs.
+  - Criteri:
+    - [ ] a. l'opzione esiste · `python3 scripts/export_booklet_typst.py --help | grep -q -- --bozza`
+    - [ ] b. Jfs ha guardato i due PDF · `non verificabile: scelta di Jfs`
+
+- [ ] **R-390** L2: la tavolozza degli archi è in `state.md` §7.T, e un gruppo nuovo la trova vuota da riempire
+  - Padre: J · Ramo: campagna · Resp: `sincronizzatore-giocato`, poi `autore-documenti` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §5 · Budget: 10 · Milestone: continuo
+  - Chiusura: la tabella di §5 è sul ramo di gruppo col diff confermato da Jfs (ADR-0007); `state-blank.md` e `varieta-fra-archi.md` sono su main.
+  - Misura: `grep -c '§7.T' campaign/templates/state-blank.md`, oggi 0.
+  - Criteri:
+    - [ ] a. il modello ha la sezione · `grep -q '§7.T' campaign/templates/state-blank.md`
+    - [ ] b. Jfs ha confermato le tinte, prima di tutto 02, 03 e 05 · `non verificabile: scelta di Jfs`
+
+- [ ] **R-391** L4: il pilota su ARC-07 dice se le voci nuove si sentono e piacciono
+  - Padre: J · Resp: `autore-prosa-gioco`, `lettore-a-freddo`, voto di Jfs · Dip: R-387, R-389 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §8, L4 · Budget: 20 · Milestone: continuo
+  - Chiusura: Jfs ha votato i due box rimasti (contratto di Artemis, ritorno alla Sala) e 3-5 coppie nuove alla cieca, scritte da zero con le righe *Voice*; l'esito dice se R-387 resta o si annulla.
+  - Misura: non verificabile: la fanno lettori e il voto di Jfs. Soglia: pilastro riconosciuto dalla maggioranza di almeno tre lettori in 3 casi su 5; la prova del 28/12, con un lettore, è a 2 su 5.
+  - Criteri:
+    - [ ] a. voto di Jfs scritto nel nodo · `non verificabile: scelta di Jfs`
+    - [ ] b. nessun fatto cambiato nei box nuovi · `non verificabile: lo elenca un lettore a freddo, o misura_fedelta_nli.py dove c'è torch`
+
+- [ ] **R-392** L4-bis: lo scontro che non si vince diventa un tipo di scena, provato in ARC08-DEF-3
+  - Padre: J · Resp: `autore-master`, `regolista`, `autore-documenti` · Dip: R-387 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6-quater, D5 · Budget: 20 · Milestone: continuo
+  - Chiusura: gli otto punti del formato sono compilati su una scena vera, e la norma entra nella skill nella stessa PR; al massimo uno per arco.
+  - Misura: `python3 scripts/validate_norme_editoriali.py`; dry-run con almeno un esito in cui il gruppo ottiene l'obiettivo e uno in cui lo perde, tutti e due giocabili; EL e `Boost log:` dichiarati.
+  - Criteri:
+    - [ ] a. la norma è registrata · `python3 scripts/validate_norme_editoriali.py`
+    - [ ] b. il dry-run è scritto · `non verificabile: lo fa rumblingstone-playtest, che lascia un file con la data`
+
+- [ ] **R-393** L5: i master nuovi nascono con tinta, scheda di chi scrive e matrice delle scelte
+  - Padre: J · Resp: `autore-master`, `lettore-a-freddo` · Dip: R-391 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §8, L5 · Budget: 40 · Milestone: continuo
+  - Chiusura: il primo master nuovo dopo R-391 passa il ciclo di ADR-0075 con tinta, scheda e matrice; nessuna riscrittura in blocco degli archi giocati. Se R-391 boccia le voci, il nodo si chiude come superato.
+  - Misura: non verificabile: dipende dal voto di R-391 e dal master che il suo piano aprirà per primo.
+  - Criteri:
+    - [ ] a. il master ha superato lettore e playtester a freddo · `non verificabile: due rapporti datati, come vuole ADR-0075`
+
+- [ ] **R-394** Le due regole nuove dell'indagine: «so che cosa sta per fare» e l'osservazione gratuita del primo round
+  - Padre: J · Resp: `autore-documenti` con `regolista` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6-ter, D6 · Budget: 10 · Milestone: continuo
+  - Chiusura: le due regole sono in `registro-e-ricompense.md` §5, distinte fra loro, e la prima scena che le usa è indicata in `PIANO-INDAGINE-E-DEDUZIONE.md`.
+  - Misura: `grep -rl Acume 0*/ 10-stand-alone/ campaign/`, il 28/12 nessun file di gioco.
+  - Criteri:
+    - [ ] a. la quarta scelta è scritta · `grep -q 'so che cosa sta per fare' skills/rumblingstone-indagine/references/registro-e-ricompense.md`
+    - [ ] b. la CD 15 dei due dettagli in più è provata al tavolo · `non verificabile: lo dice una serata giocata`
+
+- [ ] **R-395** Le incoerenze di canone trovate preparando il piano hanno un piano loro
+  - Padre: J · Ramo: campagna · Resp: `custode-canone`, poi `autore-documenti`; le scelte sono di Jfs · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §9 · Budget: 10 · Milestone: continuo
+  - Chiusura: gli otto punti di §9 (Fauci, Regiarix, livelli, stato degli archi, il capo della Scala d'Ossa) sono chiusi o portati a Jfs con una card, senza doppioni di R-040, R-042 e R-151.
+  - Misura: non verificabile: gli esiti sono scelte di Jfs. Punti aperti in §9 il 28/12: otto.
+  - Criteri:
+    - [ ] a. ogni punto di §9 ha un esito o una card · `non verificabile: scelte di Jfs`
 
 ## 9-quinquies. Sei difese del sistema (approvate da Jfs il 2/12, perimetro chiuso)
 
