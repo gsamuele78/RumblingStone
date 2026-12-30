@@ -819,6 +819,10 @@ A ogni giro un goblin della pattuglia passa dal fuoco. Ogni mezz'ora uno scout s
 rosso** accanto al fuoco, e gli orchi guardano quello; di notte sono due colpi di lanterna. L'allarme è il
 **corno**, e lo sentono tutti.
 
+Di notte sono **cinque bande da dieci**, senza fuochi: in ognuna due vegliano e otto dormono, e le coppie
+si danno il cambio ogni due ore.<!-- apparato -->
+`[INFERRED — Cinque bande da dieci, due svegli a banda?; base: proposta; il testo dice solo «svegli a turno»]`<!-- /apparato -->
+
 **Se qualcuno non risponde più** se ne accorgono in un momento solo: **quando Dara ha fatto l'ultima
 prova di Osservare**, cioè l'ultimo sguardo che vuole o che può fare.
 
