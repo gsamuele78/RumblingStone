@@ -2320,6 +2320,8 @@ da **+1**; le leve di morale si sommano, tetto ±5, sui dadi ±2.
 | 1B-2 · Diplomazia CD 16 (Nala fra le truppe) | morale **+1** all'alba del Giorno 1 | |
 | 1B-2 · Intimidire CD 20 (Borin) | round 1 del Giorno 1: −1 AU all'orda in tutti i settori | |
 | 1B-2 · Sapienza Magica CD 22, *rune di potere*, o un incantesimo di 3° o più | +1 al bianco nel settore di chi lo fa, round 1 del Giorno 1 | |
+| 4 · il carro dei viveri sabotato di notte | round 1 del Giorno 1: −1 AU all'orda (non si somma a Intimidire) | |
+| 4 · le catapulte sabotate di notte | il Giorno 2 il Muro Est perde 15 PF in meno per catapulta | |
 | 1C · la Presenza del drago | morale **−1** | |
 | 1C · Attaccare, con almeno 1 danno effettivo (oltre RD 10/magia o RI 22) `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «1C · Attaccare, con un colpo a segno», dal P16 del 2026-11-04<!-- /storico --> | morale **+2** (netto +1); il drago soffia sulla postazione | |
 | 1C · Rispondere con la magia (3° o più, visibile) | morale **+1** (netto 0); l'incantesimo è speso per la Scena 8 | |
