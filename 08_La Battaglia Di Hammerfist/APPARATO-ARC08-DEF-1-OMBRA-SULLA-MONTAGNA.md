@@ -11,7 +11,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | **Re Thorek Hammerfist** | SCENA 3 | sapere quanti sono prima che lo sappiano le mura. E tenere il Cancello di persona, il primo giorno: lo dirà al Consiglio (Scena 5) | frasi corte, i nomi di casato invece dei nomi. Non chiede: assegna |
 | le sentinelle | SCENA 3 | — | a scatti, uno sopra l'altro, finché il Re alza la mano |
 | i capitani | SCENA 3 | — | parlano di pietra, di frecce e di turni, mai di paura |
-| **il sergente** | SCENA 4 | tornare al campo con qualcosa da dire, e salire sul pendio con l'avanguardia, dove gli hanno promesso un reparto suo | parla goblin e un comune duro; dà gli ordini in due parole |
+| **il sergente** | SCENA 4 | tornare alla colonna con qualcosa da dire, e salire sul pendio con l'avanguardia, dove gli hanno promesso un reparto suo | parla goblin e un comune duro; dà gli ordini in due parole |
 | **Grimjaw** | SCENA 4 | che l'orda arrivi alle mura come un esercito e non come una massa; e Hammerfist, intera | non lo si sente, stasera: da 400 m si vede solo che gli altri tacciono quando parla |
 | **Gorthak il Trifronte** | SCENA 4 | il Cancello. Le tre teste non sono d'accordo su nient'altro | tre voci in gigante che litigano: la sinistra ruggisce, quella al centro ghigna, la destra sta zitta e guarda |
 | **Fauci di Palude** | SCENA 4 | stasera, che Hammerfist abbia paura. Domani, il resto | non parla con i nani. Non ne ha bisogno |
@@ -131,10 +131,10 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il torrione, i due che corrono | Mercer lead | 5 |
 | SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |
 | SCENA 4 | round 10, gli orchi sul crinale | Salvatore lead | 6 |
-| SCENA 4 | il campo, il primo sguardo | LotR lead | 5 |
-| SCENA 4 | il campo, il conto | Salvatore lead | 5 |
-| SCENA 4 | il campo, i comandi | Game of Thrones lead | 6 |
-| SCENA 4 | il campo, la palude | Tolkien lead | 6 |
+| SCENA 4 | la colonna, il primo sguardo | LotR lead | 9 |
+| SCENA 4 | la colonna, il conto | Salvatore lead | 6 |
+| SCENA 4 | la colonna, i comandi | Game of Thrones lead | 8 |
+| SCENA 4 | la colonna, l'ombra | Tolkien lead | 6 |
 | SCENA 5 | la Sala del Trono Ancestrale | Casa di Davide lead | 8 |
 | SCENA 6 | il cortile interno | Mercer lead | 7 |
 | SCENA 7 | le mura, il drago | Tolkien lead | 8 |

@@ -66,6 +66,31 @@ in avanscoperta (sono loro che la pattuglia di ricognizione del
 flashback incontra — vedi §3) e Fauci di Palude in ricognizione aerea
 periodica sopra la colonna.
 
+**Ordine di marcia, dalla testa alla coda** (circa 550 m di strada, una
+casella per creatura sulla MAPPA 1A-3): 20 worg e cavalieri goblin in
+avanscoperta; 150 orchi, clan per clan, cento sulla strada e cinquanta di
+fianco a circa 240 m dal Torrione; 300 hobgoblin in tre blocchi di
+cento; 66 di comando e riserva (Grimjaw, Gorthak, guardia nera, capitano
+minore e veterani); 233 veterani e sergenti in due blocchi; 45 fra War
+Adepts, Warpriests e shamani; 8 giganti e 2 ettin; il parco d'assedio in
+coda. Altri 30 worg battono i fianchi in sei pattuglie, e Fauci di Palude
+vola sopra la colonna col suo cavaliere `[CANONE — DM 2026-12-30, orda in
+marcia: orchi di fianco, riserva di veterani e drago in volo]`
+`[INFERRED — in che ordine marcia la colonna?; base: il §2 dice solo
+«compatta, worg in avanscoperta», il parco in coda viene dalla disposizione
+del 22/10]`.
+
+**Passo, soste e fuochi.** La marcia è lenta, di poche miglia al giorno,
+per i carri, le catapulte e la montagna `[CANONE — DM 2026-12-30, orda in
+marcia: marcia lenta]`. Di sera la colonna si ferma dove
+si trova: circa 85 fuochi lungo la strada, gente seduta a gruppi di una
+decina, venti coppie di sentinelle fuori. Niente tende e niente steccato
+`[CANONE — DM 2026-12-29, orda in marcia, al massimo fuochi]`; il numero
+di fuochi e di sentinelle è una scelta del modulo `[INFERRED — quanti
+fuochi e sentinelle ha la colonna ferma?; base: la MAPPA 1A-3 B, un fuoco
+ogni dieci creature circa]`. La figura
+di marcia è la MAPPA 1A-3, quella di notte la 1A-3 B.
+
 ## 3. Opportunità di interferenza — gruppo di ricognizione (D6)
 
 Il flashback dei pregen "Eroi di Hammerfist" (Borin Giuraferro, Dara
@@ -83,6 +108,8 @@ visivo, piano ARC-08 A8; griglie ultra-clear di 1A-1, 1A-2 e 1A-3 in
 - **MAPPA 1A-2 — Il Torrione di Vedetta**: osservazione (+ combattimento
   opzionale) di un avamposto avanzato di 10 Hobgoblin — conferma
   numeri e tempistiche della colonna prima che raggiunga Hammerfist.
+- **MAPPA 1A-3 — La colonna in marcia**: la vista strategica di quello
+  che Dara conta dalla cima del Torrione.
 
 Gli esiti di questa ricognizione (successo pieno / parziale / fallito)
 sono materia della **tabella di conversione flashback→bonus** (D9,
