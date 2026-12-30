@@ -1263,6 +1263,9 @@ altro. Chi resta in cima può battersi coi primi orchi, e dietro ne salgono altr
 
 Se il corno ha suonato lungo il sentiero, in Fase 1, la pattuglia era già lì: valgono solo le righe degli orchi.
 
+La tabella è quella di giorno. **Di notte** cambiano le righe degli orchi: cinque al round 14 (EL 8), cinque al
+20 (EL 8), quindici al 27 (EL 11), gli ultimi venticinque al 35 (EL 12) `[INFERRED — Di notte la prima ondata arriva al round 14?; base: di notte il primo posto è a 165 m, 12 m a round; la card delle ondate del 30/12 dà i posti 5, 5, 15, 25]`.
+
 > **Read-aloud (Salvatore lead) — il torrione, la risposta dai tornanti (solo se la pattuglia è viva).** *Da sotto,
 > dalla parte dei tornanti, risponde un ululato. È lungo, e la montagna lo rimanda
 > indietro prima che sia finito. Poi un sasso rotola, batte due volte contro la
@@ -1275,7 +1278,7 @@ Se il corno ha suonato lungo il sentiero, in Fase 1, la pattuglia era già lì: 
 > non si passa più. Dietro, all'orecchio dell'ultimo goblin, dondola una piuma
 > rossa. Che fate?*
 
-> **Read-aloud (Salvatore lead) — round 10, gli orchi sul crinale.** *Il rumore
+> **Read-aloud (Salvatore lead) — round 10 (di notte 14), gli orchi sul crinale.** *Il rumore
 > arriva dalla roccia, prima ai piedi che alle orecchie: un battere sordo,
 > fitto, che non rallenta. Poi, dal sentiero sotto di voi, arrivano gli elmi, uno
 > accanto all'altro, e sotto gli elmi le zanne, e le lame ricurve tenute a due
