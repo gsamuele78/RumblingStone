@@ -315,7 +315,7 @@ MURA ESTERNE - VISTA DALL'ALTO (200m x 150m)
 - **Posizione:** Nascosta, si muove tra le sezioni
 - **Round 1:** Ghost Sound per simulare rinforzi in arrivo (Volontà CD 16 negare)
 - **Round 2:** Inspire Courage (+2 morale a 20 alleati)
-- **Round 3:** Silent Image di draghi alleati (Volontà CD 17 negare)
+- **Round 3:** Silent Image di draghi alleati (Volontà CD 15 negare)
 
 #### **FASE 2: L'ASSALTO DIRETTO (Round 4-8)**
 
