@@ -8342,11 +8342,38 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** ADR-0204.
 - **Numero:** MS-0665.
 
-### MS-???? · 2026-12-31 · R-440: ogni immagine e mappa parte da una base approvata
+### MS-0666 · 2026-12-31 · I pregen partono dal 14° pulito e a Hammerfist non salgono
 
 - **Data:** 2026-12-31
 - **PR:** —
-- **ADR:** ADR-0207 (proposta; numero provvisorio)
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc07 arc08 arc09 px livello 14 salto rubino hammerfist pregen registro
+- **Origine:** i testi davano per arrivo 104.999 PX al 13° e, dopo la battaglia, il 15° al primo riposo (card del 1/12, MS-0462).
+- **Testo:** scelta del DM del 31/12: nel salto del Rubino Thorik, Tordek e Artemis partono dal 14° pulito, 91.000 PX (Hella resta a 91.066 nel registro di gruppo); Hammerfist dà 1.371 a testa e nessuno sale; il 15° arriva a regola dentro l'ARC-09. Sostituisce il passo del 15° di MS-0462.
+- **Misura:** 91.000 + 1.371 = 92.371; soglia del 15° a 105.000.
+- **Rimandi:** MS-0462, `campaign/REGISTRO-PX.md` sul ramo di gruppo.
+- **Numero:** MS-0666.
+
+### MS-0667 · 2026-12-31 · R-398: il livello epico 3.5 e le errata ELH
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0206
+- **Nodo:** R-398
+- **Temi:** epico oggetti magici classi di prestigio incantesimi errata elh estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** tre difetti di lettura di R-292 corretti (trattino U+2011, separatore delle migliaia, glifo Symbol). Create Living Vault resta ai valori SRD: l'errata è in notazione 3.0. Le contraddizioni della fonte stanno nel campo discorde.
+- **Misura:** oggetti epici da 0 a 120; progressioni da 0 a 21; CD di incantesimi che non tornano da 6 a 1; errata.toml 25/25.
+- **Questioni aperte:** Create Living Vault, Epic Dwarven Defender (Trap Sense), lista talenti Epic Psychic Warrior.
+- **Rimandi:** R-398, ADR-0206.
+- **Numero:** MS-0667.
+
+### MS-0668 · 2026-12-31 · R-440: ogni immagine e mappa parte da una base approvata
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207 (proposta)
 - **Nodo:** R-440
 - **Temi:** immagini mappe basi approvate stile uniforme registro procedura prove provenienza
 - **Origine:** richiesta di Jfs del 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb).
@@ -8355,4 +8382,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** id mancanti per la carta di gioco e per alcune mappe; le due vedute a canone sono solo sul ramo `claude/r396-vedute-canone`.
 - **Rimandi:** R-299, R-396, MS-0617.
 - **Conferma:** il 31/12 13:09:57 UTC Jfs approva il foglio delle candidate (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz) e chiede mani e dita corrette e niente glitch: cancello bloccante in GUIDA-IMMAGINI §9.4, il ritocco locale sul Klein non è provato.
-- **Numero:** MS-????, lo assegna il coordinatore.
+- **Numero:** MS-0668.
