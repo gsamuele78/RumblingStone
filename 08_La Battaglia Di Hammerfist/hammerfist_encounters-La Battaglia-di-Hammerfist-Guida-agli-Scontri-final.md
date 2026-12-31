@@ -86,7 +86,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NEMICI:** quelli di `ARC08-DEF-1`, Scena 4; numeri completi nella sua Appendice A.
 - **Pattuglia:** 3 goblin cavalcatori di worg e 3 worg (EL 9).
 - **Scout:** 9 hobgoblin regolari, 6 con tre pregen (`Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`, GS 2), e il sergente (`Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`, GS 6); EL circa 9.
-- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato, con due veterani di scorta (Appendice A.4-bis).
+- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato (Appendice A.4-bis); EL circa 10. I due veterani entrano solo nella Scena 8.
 - **Colonna principale:** visibile ma troppo lontana per scontro diretto.
 
 ### **OBIETTIVI TATTICI PER PNG:**
