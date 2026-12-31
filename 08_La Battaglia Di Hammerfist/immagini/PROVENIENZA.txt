@@ -77,8 +77,8 @@ ritratti/bugbear-assassino.jpg · Google Gemini, app, modello non dichiarato · 
 originali/bugbear-assassino-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
   sha256 73c27dfa5d222e3422299ea54850d0c579f3f5e5a6a78421cc34c63b5901b4aa
 
-Mezzi busti di Gorthak e del capitano: ritaglio 2:3 in locale dal ritratto
-adottato, senza ridipingere. Il capitano ha un ritaglio nuovo, scelto dal DM
+Mezzi busti di Gorthak (ritaglio 2:3) e del capitano (ritaglio 4:5): ritagliati in
+locale dal ritratto adottato, senza ridipingere. Il capitano ha un ritaglio nuovo, scelto dal DM
 il 31 dicembre 2026; quello di Gorthak resta com'era, per scelta del DM.
 ritratti/gorthak-il-trifronte-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
   sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
@@ -159,8 +159,11 @@ ritratti/yrsa-portastendardo.jpg · Google Gemini, modello non dichiarato · Ter
   sha256 del file nel repo 65e5241bc1d8f25bd0b7fbc23cebe74c808d371ac581bef1394297e9a0e8ce74
 
 ALLEATI
-ritratti/dana-forgiapietra.jpg
-  Google Gemini (modello non dichiarato), 31/12/2026; prompt in campaign/ai-media-prompts/PROMPT-ADOTTATI.md.
-  Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · Jfs (generato), Claude (ritocco in locale)
-  Seconda immagine (veste sopra la corazza), con la figura incappucciata in fondo a sinistra ripresa dalla prima.
-  sha256 ee5ec7ce5782f6af86ceff8eb70e820695aa61f8076e5b84c62bad6e1ec3680d
+originali/dana-forgiapietra-gemini-1.jpg · il file arrivato dal DM, byte per byte: prima versione, ne viene la figura incappucciata in fondo a sinistra · il file porta un manifesto C2PA che nomina Google, firma non verificata
+  sha256 del file nel repo fb6b3d84296dd37a0a2c09e7551893137c681e24c65a33dec79db239793b6b1c
+originali/dana-forgiapietra-gemini-2.jpg · il file arrivato dal DM, byte per byte: seconda versione, base dell'immagine adottata · il file porta un manifesto C2PA che nomina Google, firma non verificata
+  sha256 del file nel repo 7d28205f3c06c96e45a7937fc40c7939c36d87516e10ebbc67e9583188b98b67
+ritratti/dana-forgiapietra.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  seconda immagine (veste sopra la corazza), con la figura incappucciata ripresa dalla prima; prompt in campaign/ai-media-prompts/PROMPT-ADOTTATI.md
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo ee5ec7ce5782f6af86ceff8eb70e820695aa61f8076e5b84c62bad6e1ec3680d

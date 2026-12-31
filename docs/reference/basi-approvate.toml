@@ -763,13 +763,13 @@ titolo = "Dana Forgiapietra"
 file = "08_La Battaglia Di Hammerfist/immagini/ritratti/dana-forgiapietra.jpg"
 sha256 = "ee5ec7ce5782f6af86ceff8eb70e820695aa61f8076e5b84c62bad6e1ec3680d"
 nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/dana-forgiapietra.jpg"
-sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt; 08_La Battaglia Di Hammerfist/immagini/originali/dana-forgiapietra-gemini-1.jpg e -2.jpg"
 approvata_il = "2026-12-31"
 messaggio = "Jfs 31/12 17:34:00 UTC: «adotta»"
 stato = "approvata"
 congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
 modificabile = ["posa e fondo di una scena nuova"]
 generazione = {modello = "Google Gemini; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
-mancano = ["seme"]
+mancano = ["seme", "modello"]
 origine = "generata con Gemini dal DM su prompt nostro"
 licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"

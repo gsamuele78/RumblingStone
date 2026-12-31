@@ -250,7 +250,7 @@ Edit this image. Change only the whistle: make it a small, rough whistle carved 
 
 <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin-mezzo-busto.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg` e `capitano-hobgoblin-mezzo-busto.jpg` (ritaglio 2:3 in locale, scelto dal DM il 31 dicembre 2026), sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg` e `capitano-hobgoblin-mezzo-busto.jpg` (ritaglio 4:5 in locale, scelto dal DM il 31 dicembre 2026), sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
 - Ritocco in locale: riflessi dell'armatura abbassati. Sì del DM: 31 dicembre 2026.
 
@@ -397,10 +397,11 @@ Modifica sulla stessa immagine, per la veste:
 Edit this image. Change only the robe: she wears a long dark blue and cream temple robe OVER the plate armour, open at the front so the breastplate still shows, sleeves torn at the elbows. Keep her face, braids, hands, hammer, golden light and background exactly the same.
 ```
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/dana-forgiapietra.jpg`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/dana-forgiapietra.jpg`, sorgenti `dana-forgiapietra-gemini-1.jpg` e `-2.jpg` in `originali/`.
 - Strumento: Google Gemini; modello non dichiarato. Seme: nessuno. Adottata la seconda immagine.
 - Ritocco dopo Gemini: la sola figura incappucciata in fondo a sinistra, ripresa dalla prima versione.
 - Sì del DM: 31 dicembre 2026, «adotta».
+- Differenze dal prompt: i fermagli delle trecce non hanno forma di martello e incudine; il sangue si vede su una mano sola.
 
 ## Stand-alone, Il Drappo di Tarsilia
 
