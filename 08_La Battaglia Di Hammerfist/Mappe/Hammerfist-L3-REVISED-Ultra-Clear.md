@@ -13,7 +13,7 @@
 1. **MAPPA H3-1 (3X) REVISED** — Cortile sfondato e bocca del tunnel (72×40, 1,5 m)
 2. **MAPPA 3Y REVISED** — Il Ponte Sospeso (33×27, 1,5 m)
 3. **MAPPA 3Z REVISED** — L'Incrocio Silenzioso (33×33, 1,5 m)
-4. **MAPPA 5 REVISED** — Il Cuore della Montagna (67×53, 1,5 m)
+4. **MAPPA 5** — Il Cuore della Montagna (67×53, 1,5 m)
 5. **MAPPA 4X REVISED** — Quote e vantaggi della carica (tabella)
 6. **MAPPA 4 REVISED** — Battaglia Finale terrestre+aerea (60×68, 3 m, regia)
 
@@ -636,8 +636,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ---
 
-## MAPPA 5 REVISED: IL CUORE DELLA MONTAGNA - ULTRA CHIARA
-**SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map04_mappa-5-revised-il-cuore-della-montagna-ultima-r.svg` (rigenerare dopo ogni modifica)
+## MAPPA 5: IL CUORE DELLA MONTAGNA - ULTRA CHIARA
+**SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map04_mappa-5-il-cuore-della-montagna-ultima-resistenz.svg` (rigenerare dopo ogni modifica)
 **Dimensioni:** 100m × 80m (67 colonne × 53 righe, 1,5 m/quadretto; soffitto a 40 m)
 **Pareti:** ⛰ roccia viva; la muratura 🏰 è solo ai lati della Porta di Mithral (AE05 e AJ05), come in CM-1 di `ARC07-MAPPE-DEFINITIVO.md` (#281, 2026-10-23)
 **Incontro:** Incontri 3A/3B — ultima resistenza a ondate + APPARIZIONE DEI RUMBLING STONES (round 9-10, come la guida)
@@ -648,7 +648,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 ### VISTA 1: GRIGLIA COMPLETA CON COORDINATE (67×53)
 
 ```
-MAPPA 5 REVISED: Il Cuore della Montagna (ultima resistenza)
+MAPPA 5: Il Cuore della Montagna (ultima resistenza)
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF AG AH AI AJ AK AL AM AN AO AP AQ AR AS AT AU AV AW AX AY AZ BA BB BC BD BE BF BG BH BI BJ BK BL BM BN BO
 01 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🟫 🟫 ⚫ 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 02 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🔴 🔴 🔴 🔴 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰

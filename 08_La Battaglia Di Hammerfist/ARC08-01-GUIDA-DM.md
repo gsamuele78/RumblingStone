@@ -1551,13 +1551,13 @@ Abilità chiave: Artigianato (ingegneria) +12, Disattivare Congegni +10.
 <div style="page-break-before:always"></div>
 
 **MAPPA 3A: LA CAVERNA SACRA**
-> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m — questa scena è lo stato A)
+> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 (67×53, 1,5 m — questa scena è lo stato A)
 
 CUORE DELLA MONTAGNA (scala 1:800, ogni carattere = 5m)
                     NORD ↑
 
 ## **MAPPA 5: IL CUORE DELLA MONTAGNA (SESSIONE 3)**
-> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m: altare, statue, ondate, apparizione round 9-10)
+> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 (67×53, 1,5 m: altare, statue, ondate, apparizione round 9-10)
 *Il santuario finale dove i nani superstiti fanno la loro ultima resistenza.*
 
 ```
@@ -1627,7 +1627,7 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 I PNG sopravvissuti devono proteggere Re Thorek avvelenato e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
 
 ### **MAPPA: IL CUORE DELLA MONTAGNA**
-> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m)
+> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 (67×53, 1,5 m)
 
 ```
 IL CUORE DELLA MONTAGNA - CAVERNA SACRA (100m x 80m)
@@ -1821,7 +1821,7 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 <div style="page-break-before:always"></div>
 
 **MAPPA 3B: LA SVOLTA**
-> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED, stato F "La Svolta" (post-apparizione)
+> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5, stato F "La Svolta" (post-apparizione)
 ```
 DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
                     NORD ↑
@@ -1949,7 +1949,7 @@ I giocatori prendono controllo dei loro veri PG (Rumbling Stones) e ribaltano im
 > - **I numeri dei nemici, uno contro uno**: orchi berserker = `Bestiario/mostri/orco-berserk-barbaro2-cr2.md` (GS 2, CA 15, pf 23, grande ascia +7, 1d12+6; in ira CA 13, pf 27, +9, 1d12+9); hobgoblin = `Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md` (GS 2, CA 19, pf 23, spada lunga +6, 1d8+1); il loro sergente = `Bestiario/mostri/hobgoblin-sergente-cr5.md` (GS 5, CA 21, pf 37, spada lunga +9, 1d8+4). Le guardie orog di Grimjaw = `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md` (GS 7, CA 21, pf 45, ascia bipenne +1 +14/+9, 1d12+12; immuni alla paura finché Grimjaw vive) e, come unità di massa, `ARC08-02` §5, «OROG GUARDIE NERE» (PFU 13, DU 21, AU +14, 1d12+7). I bugbear = `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md` (GS 9, CA 20, pf 58, morning star +11, 1d8+3, furtivo +4d6). I gufi dei ranger, nella Sessione 4 = `Bestiario/mostri/gufo-gigante-celestiale-cr6.md` (GS 6, CA 16, pf 52, 2 artigli +11, 1d6+4) `[CANONE — DM 2026-10-19, D10]`. <!-- storico -->fino al 2026-11-20 CA 13, pf 27, grande ascia +9 (1d12+9): i numeri in ira dell'export PCGen<!-- /storico -->
 
 ### **MAPPA: LA TRASFORMAZIONE**
-> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED, stato F (controffensiva)
+> 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5, stato F (controffensiva)
 
 ```
 DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
