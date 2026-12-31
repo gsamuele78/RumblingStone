@@ -1,10 +1,10 @@
 # La scaramuccia al ponte: il foglio del DM
 
 > **Per chi**: il DM della battaglia di prova (6 gennaio). I giocatori hanno
-> il fascicolo dei giocatori; questo non lo leggono.
-> **Regole**: sono tutte nel fascicolo dei giocatori, e le parole sono le stesse. Leggetelo
+> il loro fascicolo; questo non lo leggono.
+> **Regole**: sono tutte nel fascicolo dei giocatori, con le stesse parole. Leggetelo
 > prima di questo.
-> **Fuori dal canone**: ponte, carro e banda sono inventati per la prova. Il
+> **Fuori dal canone**: ponte, carro e briganti sono inventati per la prova. Il
 > luogo non dice niente della battaglia vera, e nessun esito passa alla campagna.
 > **Stato**: proposta, manca la prova al tavolo.
 
@@ -17,21 +17,21 @@
 - dal fascicolo dei giocatori, le pagine 1-3 in quattro copie (le regole);
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
-- il foglio a parte della mappa, solo fronte, in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
-  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro tondi col nome e un simbolo, uno per eroe. Il tondo col carro stasera non serve;
+- la mappa del ponte e i segnalini da ritagliare, su fogli a parte, solo fronte e in orizzontale. I segnalini sono due quadrati per i reparti di nani, tre
+  cerchi per le bande (due di Tagliaborse e una di Mazzieri) e quattro tondi col nome e un simbolo, uno per eroe. Il tondo col carro stasera non serve;
 - le quattro pagine degli eroi, una per giocatore: Yrsa, Harbek, Dara, Nala. Servono anche per la battaglia dopo.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
-uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo per voi.
+uno da quattro. Per voi uno da venti facce. Questo fascicolo si stampa solo per voi.
 
 **Al tavolo**, in quest'ordine:
 
-1. Fate mettere i segnalini come nel disegno del fascicolo dei giocatori. Voi mettete due
-   Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
+1. Fate mettere i segnalini come nel disegno del fascicolo dei giocatori. Voi mettete i due
+   cerchi dei Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
 2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 23 briganti in quattro round.
-3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi», segnando sulla mappa i caduti e i soldati persi
-   mentre legge. Poi rimettete tutto com'era.
+3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi». Mentre legge, segnate sulla mappa i caduti e i soldati
+   persi. Poi rimettete tutto com'era.
 
 **La scaletta.** I minuti sono stime a tavolino, da correggere con quelli che
 annotate alla fine.
@@ -49,42 +49,42 @@ annotate alla fine.
 
 ## 2. I briganti
 
-A ogni round dite ai giocatori **difesa** e **assalto**. La **difesa** è il
-numero a cui deve arrivare il dado rosso, l'**assalto** quello del bianco.
+A ogni round dite ai giocatori due numeri: quello **per colpirli**, a cui devono arrivare col dado
+rosso, e quello **per difendersi**, a cui devono arrivare col bianco.
 
-| Reparto | Quanti cerchi | Briganti in ognuno | Difesa | Assalto |
+| Banda | Quante | Briganti in ognuna | Per colpirli | Per difendersi |
 |---|---|---|---|---|
 | **Tagliaborse** | 2 | 11 | **20** | **30** |
 | **Mazzieri** | 1 | 10 | **22** | **34** |
 
-**Il conto di ogni cerchio lo tenete voi**, sotto gli occhi di tutti: a matita,
-sulla mappa, accanto al cerchio, il numero di briganti che restano. I giocatori
-anneriscono una casella per ogni caduto, in una fila sola: è il totale.
+**Il conto di ogni banda lo tenete voi**, sotto gli occhi di tutti: scrivete a matita
+sulla mappa, accanto al cerchio, quanti briganti ne restano. I giocatori
+barrano una casella per ogni caduto, in una fila sola: è il totale.
 
-Se un colpo fa cadere più briganti di quanti ne restano nel cerchio, contano solo
-quelli che c'erano: ditelo, e fate annerire le caselle giuste.
+Se cadono più briganti di quanti ne restavano nella banda, contano solo
+quelli che c'erano: ditelo, e fate barrare le caselle giuste.
 
-**Servono anche i Mazzieri.** I due cerchi di Tagliaborse fanno 22 briganti, e ne servono 23. Chi li
-abbatte tutti e due deve ancora far cadere almeno un Mazziere.
+**Servono anche i Mazzieri.** Le due bande di Tagliaborse fanno 22 briganti, e ne servono 23. Chi le
+abbatte tutte e due deve ancora far cadere almeno un Mazziere.
 
-**Le due cose del posto.** Il paiolo e il parapetto rotto si usano una volta ciascuno in tutta la
-battaglia, e a farlo è un eroe, al posto del suo gesto.
+**Il paiolo e la spinta nel fiume** si usano una volta sola in tutta la
+battaglia, e costano l'azione di un eroe.
 
-- **Il paiolo**: togliete **2** briganti dal cerchio scelto. In questo round quel cerchio non attacca,
-  e contro di lui non si tira il bianco.
-- **Il parapetto rotto**: solo contro il cerchio di sinistra. L'eroe tira il rosso e somma il numero di
-  Combattere. Se supera la difesa di 5 o più, cioè se arriva a **25** coi Tagliaborse e a **27** coi
-  Mazzieri, togliete **4** briganti. Se no, nessuno, e l'eroe è ferito: −2 se Combatte nel round dopo. Non tocca a voi suggerirlo; se alla fine del
-  round 2 nessuno ne ha parlato, indicate il paiolo e il parapetto sulla mappa e rileggete le due
+- **Rovesciare il paiolo**: togliete **2** briganti dalla banda scelta. In questo round quella banda non attacca,
+  e contro di lei non si tira il bianco.
+- **Spingerli nel fiume**: solo contro la banda di sinistra. Il giocatore tira il rosso e somma il numero con cui
+  l'eroe combatte. Se supera di almeno 5 il numero per colpirli, cioè se arriva a **25** coi Tagliaborse e a **27** coi
+  Mazzieri, togliete **4** briganti. Altrimenti non ne cade nessuno, e l'eroe è ferito: nel round dopo, se combatte, toglie 2. Non tocca a voi suggerirlo. Se alla fine del
+  round 2 nessuno ne ha parlato, indicate sulla mappa il paiolo e il punto dove manca il parapetto, e rileggete le due
   regole.
 
-**Tre regole da tenere d'occhio.** Un reparto non può Caricare due round di fila. Comandare dà **+4** ai due
-reparti, una volta sola anche se comandano in due, e lo stesso eroe non comanda due round di fila. Se un reparto
-Tiene, l'eroe di quella coppia ha **+4** a Combattere, in quel round.
+**Tre regole da tenere d'occhio.** Un reparto non può caricare per due round di fila. Quando un eroe incita i soldati, i due
+reparti sommano **4** ai loro dadi: sempre 4, anche se incitano in due. Lo stesso eroe non può incitare per due round di fila. Se un reparto
+resiste e l'eroe di quella coppia combatte, l'eroe somma altri **4** al suo dado.
 
-**Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro toglie 1 da tutti i suoi dadi, tira il rosso
-su un cerchio a scelta e un bianco per ogni cerchio ancora in piedi, tranne quello che ha appena preso il paiolo. I due eroi rimasti senza reparto fanno **un gesto solo** a round,
-alternandosi come sul foglio.
+**Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro toglie 1 da tutti i suoi dadi, attacca
+una banda a scelta e tira un bianco per ogni banda ancora in piedi, tranne quella che ha appena preso il paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,
+e si alternano come sul foglio.
 
 **Chi li guida.** Una donna col cappello di feltro, che resta sull'altra riva.
 Ha promesso la paga a gente che non ne vede da due mesi, e se torna senza carro
@@ -92,17 +92,17 @@ la volta dopo le portano via anche il cappello. Non si può sfidare.
 
 **L'unico dado vostro.** I briganti non tirano: tirano i giocatori. Voi tirate
 solo quando Harbek lancia *colpo infuocato* o *barriera di lame*: un dado da venti,
-senza sommare niente. Prima il giocatore tira il dado da quattro facce e aggiunge 1:
-tanti briganti cadono. Se il vostro dado fa **17 o più**, i caduti si dimezzano, arrotondando
-in giù: 5 diventano 2. L'altro incantesimo, la cura, non chiede dadi a voi.
+senza sommare niente. Prima il giocatore tira il dado da quattro facce: cadono tanti briganti quanti ne indica il dado, più 1.
+Se poi il vostro dado fa **17 o più**, ne cade solo la metà, arrotondata
+in giù: 5 diventano 2. Per la cura non tirate niente.
 
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
-briganti, i 23 che servono per farli scappare, l'ondata del terzo round, i nani a 7 e 5 soldati, il paiolo e il parapetto, il divieto di
-Caricare due round di fila, Comandare a +4, il +4 all'eroe quando il reparto Tiene, l'eroe
-ferito (per lui cambia solo il −2 a Combattere). Sull'ultima c'è una domanda nella pagina «Dopo la partita».
+briganti, i 23 che servono per farli scappare, l'ondata del terzo round, i reparti da 7 e 5 soldati, il paiolo e la spinta nel fiume, il divieto di
+caricare per due round di fila, il 4 che si somma quando un eroe incita, il 4 in più per l'eroe quando il reparto resiste, l'eroe
+ferito (toglie solo 2 quando combatte). Sull'ultima c'è una domanda nella pagina «Dopo la partita».
 Il +22 di Dara comprende *grazia del gatto*, solo al ponte.
 
-<!-- Traccia delle regole di prova, non si stampa. Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
+<!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è la banda, difesa è «per colpirli», assalto è «per difendervi». Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
 Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: soglia da 18 a 22, paiolo e parapetto rotto come gesti, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte. Dopo il giro 3: la coppia senza reparto fa un gesto solo a round, perché con due perdere il reparto conveniva. Dopo il giro 2, lo stesso giorno: Comandare +4, parapetto che ferisce se fallisce. Misure in sim/ponte_v4.py e sim/g6.py della cartella campale-chiarezza-2026-12-31, 500 partite per riga; scaramuccia.py modella ancora le regole di prima. Che l'eroe ferito tolga 2 anche al parapetto, e che lì il +4 di Tenere non valga, viene da ponte_v4.py.
 I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gli hobgoblin, con l'orda feroce (difesa = DU, assalto = 22 + AU, briganti in ognuno = PFU). I briganti non sono l'orda: la scelta del 25/12, orda terrificante, non li tocca, e restano un punto sotto ARC08-18 §11. Le capacità di ARC08-19 qui non si usano. Tolte il 2026-12-24 perché chiedevano troppe righe: l'ordine Copertura dei Balestrieri; preghiera di Harbek e velocità di Nala, doppioni del canto; il divieto di comandare due round di fila; il potere divino di Harbek; lo scambio di posto fra i reparti; due dei tre Mazzieri, che non entravano mai. La zattera al round 3 (un eroe va altrove), il paiolo al round 4 e la carica con i numeri cambiati sono tenuti per la battaglia media: il testo completo è nel commit bf73c23c di questo file. La grazia del gatto è già nel +22 di Dara. Il tiro contro la barriera di lame ha lo stesso numero del colpo infuocato (17, cioè d20 + 4 contro 21; col libretto sarebbe 18).
 [INFERRED — Vanno bene per la prova i numeri dei briganti, la soglia di 22 briganti in quattro round, senza tacche, e i reparti dei nani a 7 e 5 soldati?; base: AU, DU e PFU da ARC08-18 §11; ranghi ridotti da scaramuccia.py, sezione 4; soglia da ponte_v4.py]
@@ -110,15 +110,15 @@ I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gl
 
 ## 3. Le mosse, round per round
 
-**I numeri non cambiano mai**: Tagliaborse 20 e 30, Mazzieri 22 e 34.
+**I numeri non cambiano mai**: 20 e 30 coi Tagliaborse, 22 e 34 coi Mazzieri.
 
-**Quando cade un cerchio** toglietelo, e lasciate vuoto il posto fino alla fine del
+**Quando cade la prima banda** togliete il cerchio, e lasciate vuoto il posto fino alla fine del
 round. All'inizio del round dopo metteteci i Mazzieri e scrivete **10** lì accanto.
-Il cerchio rimasto resta dov'è, coi briganti che ha.
+L'altra banda resta dov'è, coi briganti che ha.
 
 ### Round 1 · Provano
 
-Due Tagliaborse: difesa **20**, assalto **30**. Seguite i sette passi del
+Due bande di Tagliaborse: **20** per colpirli, **30** per difendersi. Seguite i sette passi del
 fascicolo dei giocatori ad alta voce, uno per volta, senza fretta: chi capisce questo round ha
 capito il gioco.
 
@@ -129,10 +129,10 @@ capito il gioco.
 
 ### Round 2 · Arrivano i Mazzieri
 
-Se è caduto un cerchio entrano i Mazzieri: difesa **22**, assalto **34**. Se no, i Mazzieri restano sulla strada e i Tagliaborse attaccano come prima:
-entreranno quando cade il primo cerchio.
+Se è caduta una banda arrivano i Mazzieri: **22** per colpirli, **34** per difendersi. Altrimenti restano sulla strada, e i Tagliaborse attaccano come prima:
+arriveranno quando cade la prima banda.
 
-**Da leggere ad alta voce** quando entrano i Mazzieri, a qualunque round.
+**Da leggere ad alta voce** quando arrivano i Mazzieri, a qualunque round.
 <!-- Read-aloud (Salvatore) -->
 
 > *Le assi del ponte cambiano suono. Dietro i cappucci avanza gente pesante,
@@ -141,8 +141,8 @@ entreranno quando cade il primo cerchio.
 
 ### Round 3 · Si fanno sotto
 
-Prima degli ordini dite quante caselle mancano, e che i briganti si buttano tutti avanti (l'ondata): in questo round il reparto che
-Tiene fa cadere 2 briganti del cerchio di fronte, senza tirare.
+Prima degli ordini dite quante caselle mancano, e che i briganti si buttano tutti avanti: è l'ondata. In questo round, se un reparto
+resiste, cadono 2 briganti della banda di fronte, senza tirare.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
@@ -152,7 +152,7 @@ Tiene fa cadere 2 briganti del cerchio di fronte, senza tirare.
 ### Round 4 · L'ultimo round
 
 Dite quante caselle mancano, e che dopo questo round i quadrelli sono finiti. I
-numeri sono gli stessi. Se il paiolo è già stato usato, fermatevi a «posto di guardia» e passate a «Che
+numeri sono gli stessi. Se il paiolo l'hanno già rovesciato, leggete fino a «posto di guardia» e saltate a «Che
 fate?».
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -163,16 +163,16 @@ fate?».
 
 ## 4. Quando finisce
 
-La vittoria arriva **appena** si annerisce l'ultima casella: il round si ferma e i
-briganti non attaccano più. La sconfitta si controlla solo dopo i dadi bianchi.
+I giocatori vincono **appena** barrano l'ultima casella: il round si ferma e i
+briganti non attaccano più. Se hanno perso, lo guardate solo dopo i dadi bianchi.
 
 - **Vinta**: 23 caselle entro il quarto round. I briganti lasciano le mazze sul ponte e la donna resta un momento da
   sola, sull'altra riva, prima di voltarsi. Nessuno la insegue.
-- **Persa dopo il quarto round con meno di 23 caselle annerite**. I quadrelli sono
+- **Persa per il tempo**: il quarto round è finito e le caselle barrate sono meno di 23. I quadrelli sono
   finiti: i nani si ritirano dietro il posto di guardia e il carro se ne va
   con tre ruote.
-- **Persa sul campo**: alla fine di un round tutti e due i reparti dei nani sono senza soldati. Lo stesso
-  carro, ma con meno nani a guardarlo partire.
+- **Persa sul campo**: alla fine di un round nessuno dei due reparti ha più soldati. Il carro se ne va
+  lo stesso, con meno nani a guardarlo partire.
 
 **Quanto è incerta.** Chi sceglie sempre bene vince **97** volte su cento. Chi sceglie bene metà
 delle volte vince **67** volte su cento. Chi sceglie a caso, **25**. Le

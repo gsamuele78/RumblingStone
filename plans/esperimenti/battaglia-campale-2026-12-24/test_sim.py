@@ -193,7 +193,7 @@ def test_trappola_annulla_una_tacca_solo_giorni_1_e_2():
 
 
 def test_riserva_entra_nel_settore_che_cede():
-    cita("18", 94, "terzo reparto della schiera")
+    cita("18", 94, "terzo reparto")
     b = battaglia(); s = b.sett["Cancello"]
     b.cede(s)
     assert len(s.reparti) == 3

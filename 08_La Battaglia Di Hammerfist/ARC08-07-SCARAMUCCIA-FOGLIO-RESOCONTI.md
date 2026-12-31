@@ -1,6 +1,6 @@
 # La scaramuccia al ponte: il foglio dei resoconti
 
-<!-- Nota di lavoro, non si stampa. Per chi: il DM e i giocatori della battaglia di prova, a partita finita. Si compila sugli appunti di ARC08-06 §5, che si prendono mentre si gioca. ARC08-05 mette in campo quattro eroi (Nala, Harbek, Dara, Yrsa); le righe di Borin e Ragnhild servono se il tavolo li gioca. La seconda parte serve la battaglia media (ARC08-08, ARC08-09). Le regole di prova sono scelte del coordinatore, non canone: la traccia è in ARC08-06 e in ARC08-09 §7. Stato: proposta, manca la prova al tavolo. -->
+<!-- Nota di lavoro, non si stampa. Per chi: il DM e i giocatori della battaglia di prova, a partita finita. Si compila sugli appunti di ARC08-06 §5, che si prendono mentre si gioca. In ARC08-05 giocano quattro eroi (Nala, Harbek, Dara, Yrsa); le righe di Borin e Ragnhild servono se il tavolo li gioca. La seconda parte serve per la battaglia media (ARC08-08, ARC08-09). Le regole di prova sono scelte del coordinatore, non canone: la traccia è in ARC08-06 e in ARC08-09 §7. Stato: proposta, manca la prova al tavolo. -->
 
 <!-- pagina: una-colonna -->
 
@@ -19,7 +19,7 @@ Round 3        □ fino a 5   □ 6-9    □ 10-15   □ più di 15
 Round 4        □ fino a 5   □ 6-9    □ 10-15   □ più di 15
 ```
 
-**Dove vi siete annoiati?** Il round, chi, e che cosa stava aspettando.
+**Quando vi siete annoiati?** Scrivete in che round, chi si annoiava e che cosa stava aspettando.
 
 ```
 ______________________________________________________________________________
@@ -33,7 +33,7 @@ ______________________________________________________________________________
 ______________________________________________________________________________
 ```
 
-**Quale frase suona tradotta?** Copiatela com'è, col foglio da cui viene.
+**Quale frase suona tradotta?** Copiatela com'è, e scrivete su quale foglio sta.
 
 ```
 ______________________________________________________________________________
@@ -44,13 +44,13 @@ ______________________________________________________________________________
 
 | Eroe | La domanda | Sì | No | La scelta che ricordi |
 |---|---|---|---|---|
-| **Harbek**, chierico | Avevi una vera scelta da fare, quando sceglievi quale incantesimo consumare? | □ | □ | |
-| **Dara**, ranger | Avevi una vera scelta da fare, fra tirare tu e aiutare i reparti? | □ | □ | |
-| **Nala**, barda | Avevi una vera scelta da fare, dopo che il canto era partito? | □ | □ | |
-| **Yrsa**, portastendardo | Avevi una vera scelta da fare, o finivi sempre per Combattere? | □ | □ | |
+| **Harbek**, chierico | Avevi una vera scelta da fare, quando decidevi quale incantesimo lanciare? | □ | □ | |
+| **Dara**, ranger | Avevi una vera scelta da fare, fra combattere e incitare i soldati? | □ | □ | |
+| **Nala**, barda | Avevi una vera scelta da fare, dopo aver cantato? | □ | □ | |
+| **Yrsa**, portastendardo | Avevi una vera scelta da fare, o finivi sempre per combattere? | □ | □ | |
 
-**Una regola di prova.** L'eroe ferito ha **−2** a Combattere e non perde punti ferita. La ferita
-si è fatta sentire?
+**Una regola di prova.** L'eroe ferito toglie **2** quando combatte, e non perde punti ferita. In partita
+la ferita ha contato qualcosa?
 
 ```
 □ sì   □ no   □ nessuno è stato ferito   Perché ______________________________
@@ -75,25 +75,25 @@ Duello   □ non giocato   □ vinto   □ perso     Chi _______________________
 |---|---|---|---|---|
 | **Yrsa** | Quando si è parlato della sfida al capitano, avevi un motivo per non andarci? | □ | □ | |
 | **Harbek** | Hai dovuto pensarci, prima di spendere *muro di pietra*? | □ | □ | |
-| **Dara** | Hai mai scelto di tirare nell'altro settore, invece che nel tuo? | □ | □ | |
-| **Nala** | Andare da sola all'urgenza ti è sembrata una scelta, e non un obbligo? | □ | □ | |
+| **Dara** | Hai mai scelto di combattere nell'altro settore, invece che nel tuo? | □ | □ | |
+| **Nala** | Andare da sola all'emergenza è stata davvero una scelta? | □ | □ | |
 
-**Le due regole di prova.** Vanno tenute nella battaglia vera?
+**Due regole di prova.** Le usiamo anche nella battaglia vera?
 
 ```
 Morale di partenza 1                        □ sì   □ no   Perché ______________
 Muro di pietra e ispirare competenza        □ sì   □ no   Perché ______________
 ```
 
-**Sette casi del duello e dei reparti.** «Mai successo» vale come risposta.
+**Sette casi del duello e dei reparti.** Se non è capitato, barrate «mai».
 
 ```
 Il capitano ha dovuto girare intorno al carro: ha funzionato?   □ sì  □ no  □ mai
-In coppia, riga 5 a chi parla per primo: ha funzionato?         □ sì  □ no  □ mai
-Vinto il duello a 0 pf, rientrare al round dopo: va bene?       □ sì  □ no  □ mai
-Due passi per la pedana, il ghiaccio doppio: si è capito?       □ sì  □ no  □ mai
-Carica dal ghiaccio o fin sopra, mai attraverso: si è capito?   □ sì  □ no  □ mai
-Eroe fuori: il rosso lo tira l'altro del settore: va bene?      □ sì  □ no  □ mai
-Carro che copre solo il capitano fermo: si è capito?            □ sì  □ no  □ mai
+In coppia, chi parla per primo parte sulla riga 5: ha funzionato?   □ sì  □ no  □ mai
+Chi vince il duello ma è a 0 punti ferita torna al round dopo: va bene?   □ sì  □ no  □ mai
+Pedana e ghiaccio contano due quadretti: si è capito?   □ sì  □ no  □ mai
+La carica può partire dal ghiaccio o finirci sopra, non attraversarlo: si è capito?   □ sì  □ no  □ mai
+Se un eroe è fuori combattimento, il rosso lo tira l'altro del settore: va bene?   □ sì  □ no  □ mai
+Il carro ripara solo il capitano, e finché sta fermo: si è capito?   □ sì  □ no  □ mai
 ```
 <!-- /pagina -->

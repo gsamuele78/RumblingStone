@@ -62,7 +62,7 @@ def in_typst(markdown, blocchi):
     return typ
 
 
-CARICATO = r'#linebreak()#text(size: 8pt)[#box(width: 3mm, height: 3mm, stroke: 0.7pt, baseline: 0.4mm) caricato il round scorso]'
+CARICATO = r'#linebreak()#text(size: 8pt)[#box(width: 3mm, height: 3mm, stroke: 0.7pt, baseline: 0.4mm) avete appena caricato]'
 
 
 def ordine_vuoto(turno):
@@ -71,17 +71,17 @@ def ordine_vuoto(turno):
 
 
 def regola_ordini(blocco):
-    return re.search(r"(?m)^Caricare mai .*$", blocco).group(0)
+    return re.search(r"(?m)^Non si carica .*$", blocco).group(0)
 
 
 def foglio(testo, nome):
     """Un foglio di coppia a pagina intera, da scrivere a matita."""
     blocco = re.search(r"```\n(.*?)\n```", sezione(testo, f"## Il foglio dei {nome}"), re.S).group(1)
-    ordini = re.findall(r"(?m)^(Colpire|Caricare|Tenere) +(rosso \+ \d+|non si tira) +(bianco \+ \d+)", blocco)
-    gesti = re.search(r"GESTO(.*?)\n\n", blocco, re.S).group(1)
+    ordini = re.findall(r"(?m)^(Attaccare|Caricare|Resistere) +(rosso \+ \d+|non si tira) +(bianco \+ \d+)", blocco)
+    gesti = re.search(r"AZIONE(.*?)\n\n", blocco, re.S).group(1)
     gesti = [re.split(r" {2,}", r.strip(), maxsplit=1) for r in gesti.strip().splitlines()]
     turni = re.findall(r"(?m)^ +(\d) +\| (\w+) +\| (\w+)", blocco)
-    out = ["#set text(size: 11.5pt)\n#show table: set text(size: 11.5pt)\n#set table(inset: 5.5pt)\n", f"= Il foglio dei {nome}\n"]
+    out = ["#set text(size: 11.5pt)\n#show table: set text(size: 11.5pt)\n#set table(inset: 4.6pt)\n", f"= Il foglio dei {nome}\n"]
     if nome == "Veterani":
         chi = "Yrsa e Harbek"
     else:
@@ -89,20 +89,20 @@ def foglio(testo, nome):
     out.append(f"*{chi}.*\n")
     out.append("#table(columns: (1fr, 1fr, 1fr), [*Ordine del reparto*], [*Dado rosso*], [*Dado bianco*], "
                + " ".join(f"[{a}], [{b}], [{c}]," for a, b, c in ordini) + ")\n" + regola_ordini(blocco) + "\n")
-    out.append("#table(columns: (22mm, 1fr), [*Chi*], [*Gesto dell'eroe*], "
+    out.append("#table(columns: (22mm, 1fr), [*Chi*], [*Azione dell'eroe*], "
                + " ".join(f"[{a}], [{b}]," for a, b in gesti) + ")\n")
     if nome == "Veterani":
-        out.append("*Harbek, una volta ciascuno:* #h(2mm) #q colpo infuocato #h(4mm) #q barriera di lame #h(4mm) #q cura\n")
-    out.append("*Una volta sola, per tutti e quattro* (anneritele sui due fogli): #h(2mm) #q paiolo #h(4mm) #q parapetto rotto\n")
-    out.append("#q Nala ha cantato: da adesso +1 a tutti i dadi del reparto. \\\n#v(1mm)#q L'altro reparto è caduto: da adesso −1 a tutti i dadi del reparto.\n")
+        out.append("*Incantesimi, una volta sola ciascuno:* #h(2mm) #q colpo infuocato #h(4mm) #q barriera di lame #h(4mm) #q cura\n")
+    out.append("*Una volta sola in tutta la battaglia* (barrate la casella sui due fogli): #h(2mm) #q il paiolo #h(4mm) #q la spinta nel fiume\n")
+    out.append("#q Nala ha cantato: da adesso sommate 1 a tutti i dadi del reparto. \\\n#v(1mm)#q L'altro reparto non ha più soldati: da adesso togliete 1 da tutti i dadi del reparto.\n")
     righe = " ".join(f"[*{r}*], [{g}], [{f}], [ ], {ordine_vuoto(r)}, [ ], [ ]," for r, g, f in turni)
     out.append("#table(columns: (15mm, 17mm, 17mm, 24mm, 40mm, 1fr, 18mm), rows: (auto, 15mm, 15mm, 15mm, 15mm), "
-               "align: horizon, [*Round*], [*Guida*], [*Gesto*], [*Cerchio: dif./ass.*], [*Ordine*], "
-               f"[*Che gesto, e contro chi*], [*Soldati persi*], {righe})\nSe è annerita «caricato il round scorso», in questo round il reparto non può Caricare.\n")
+               "align: horizon, [*Round*], [*Dà l'ordine*], [*Fa l'azione*], [*Per colpirli / difendervi*], [*Ordine*], "
+               f"[*Azione, e contro chi*], [*Soldati persi*], {righe})\nSe barrate «avete appena caricato», in questo round non potete ordinare di caricare.\n")
     out.append("#grid(columns: (1fr, 1fr), gutter: 6mm,\n"
-               "table(columns: (1fr, auto), [*Rosso, sulla difesa*], [*Briganti*], [più basso], [nessuno], [da uguale a +4], [1], [+5 a +9], [2], [+10 o più], [3]),\n"
-               "table(columns: (1fr, auto), [*Bianco, sull'assalto*], [*Soldati persi*], [uguale o più alto], [nessuno], [più basso di 1-5], [1], [più basso di 6-10], [2], [11 o più], [3, eroe ferito]))\n")
-    out.append("Eroe ferito (nel prossimo round, −2 a Combattere):\n#riga\n")
+               "table(columns: (1fr, auto), [*Totale col rosso*], [*Briganti caduti*], [è più basso], [nessuno], [è uguale, o lo supera di 1-4], [1], [lo supera di 5-9], [2], [lo supera di 10 o più], [3]),\n"
+               "table(columns: (1fr, auto), [*Totale col bianco*], [*Soldati persi*], [è uguale o più alto], [nessuno], [è più basso di 1-5], [1], [è più basso di 6-10], [2], [è più basso di 11 o più], [3, eroe ferito]))\n")
+    out.append("Eroe ferito (nel round dopo toglie 2, se combatte o spinge i briganti nel fiume):\n#riga\n")
     return "#[\n" + "\n".join(out) + "\n]"
 
 
@@ -111,12 +111,12 @@ def giocatori(mappe, immagini):
     corpo = t[: t.index("## Il foglio dei Veterani")]
     disegno = lambda f, w, nota: f'#figure(image("{f}", width: {w}), caption: [{nota}], supplement: none, numbering: none)'
     blocchi = [
-        disegno(immagini["a"], "84%", "Il tavolo pronto. Cerchi: i briganti. Quadrati: i nani. Tondi col volto: dove vanno i tondi degli eroi. Il cerchio da solo, sulla riva lontana, è dove aspettano i Mazzieri."),
+        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono le bande dei briganti, i quadrati i vostri reparti. Sui volti mettete i tondi degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
         "",
-        disegno(immagini["b"], "68%", "Alla fine del round 1: restano 7 briganti a sinistra e 9 a destra, e in ogni coppia chi guidava ora fa il gesto.")
+        disegno(immagini["b"], "68%", "Alla fine del round 1: ne restano 7 a sinistra e 9 a destra, e in ogni coppia chi dava l'ordine ora fa l'azione.")
         + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventitré.",
-        "#table(columns: (1fr, 1fr, 1fr), [*Round 1*], [*Prima*], [*Dopo*], [Difesa / assalto], [], [20 / 30], [Ordine], [], [Colpire], "
-        "[Che gesto, e contro chi], [], [Combattere, sinistra], [Soldati persi], [nessuno], [uno])",
+        "#table(columns: (1fr, 1fr, 1fr), [*Round 1*], [*Prima*], [*Dopo*], [Per colpirli / difendervi], [], [20 / 30], [Ordine], [], [Attaccare], "
+        "[Azione, e contro chi], [], [Combattere, sinistra], [Soldati persi], [nessuno], [uno])",
     ]
     corpo = corpo.replace("«Il foglio dei Veterani» o «Il foglio dei\n   Balestrieri», più avanti", "«Il foglio dei Veterani» o «Il foglio dei\n   Balestrieri»")
     testo = in_typst(corpo.replace("# La scaramuccia al ponte\n", "", 1), blocchi)
@@ -124,10 +124,10 @@ def giocatori(mappe, immagini):
     tabelle = re.findall(r"(?m)((?:^\|.*\|\n)+)", dadi)
     casi = sezione(t, "## Se succede questo")
     voci = re.split(r"\n(?=- )", casi.split("\n", 1)[1].strip())
-    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Rosso + ordine (o eroe), contro la difesa.*\n\n"
-           + in_typst(tabelle[0], []) + "],\n[*Bianco + ordine, contro l'assalto.*\n\n" + in_typst(tabelle[1], []) + "])\n\n"
+    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Dado rosso: attaccate.* Sommate il bonus dell'ordine, o il numero dell'eroe, e confrontate col numero per colpirli.\n\n"
+           + in_typst(tabelle[0], []) + "],\n[*Dado bianco: vi difendete.* Sommate il bonus dell'ordine e confrontate col numero per difendervi.\n\n" + in_typst(tabelle[1], []) + "])\n\n"
            + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:3]), []) + "], [" + in_typst("\n".join(voci[3:]), []) + "])\n"
-           + "\n*Caricare*: mai due round di fila. *Tenere*: se l'eroe della coppia combatte, ha +4. *Comandare*: +4 ai due reparti, mai lo stesso eroe due round di fila. *L'ondata*, al terzo round: il reparto che Tiene fa cadere 2 briganti di fronte, senza tirare. *Paiolo* e *parapetto rotto*: una volta ciascuno in tutta la battaglia, e costano il gesto.\n")
+           + "\n*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado dell'eroe. *Incitare*: i due reparti sommano 4 a tutti i loro dadi; lo stesso eroe non può farlo per due round di fila. *L'ondata*, al terzo round: se il reparto resiste, cadono 2 briganti della banda di fronte, senza tirare. *Il paiolo* e *la spinta nel fiume*: ognuno dei due si usa una volta sola in tutta la battaglia, e costa l'azione dell'eroe.\n")
     mappa = f'#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{immagini["mappa"]}", width: 100%, height: 100%, fit: "contain")'
     seg = f'#set page(flipped: false, margin: 0mm)\n#image("{immagini["segnalini"]}", width: 210mm)'
     return "\n".join([
@@ -142,14 +142,14 @@ def master():
     t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `ponte_v4\.py` \(500 partite per riga\): manca ancora la prova al tavolo\.",
                " Sono conti al computer: manca la prova al tavolo.", t)
     annota = ("#table(columns: (1fr, 13mm, 13mm, 13mm, 13mm), rows: 9mm, [], [*Round 1*], [*Round 2*], [*Round 3*], [*Round 4*], "
-              + " ".join(f"[{r}], [], [], [], []," for r in ("Minuti", "Caselle annerite", "Veterani persi", "Balestrieri persi")) + ")\n"
+              + " ".join(f"[{r}], [], [], [], []," for r in ("Minuti", "Caselle barrate", "Veterani persi", "Balestrieri persi")) + ")\n"
               + "\n".join(f"{r}\n#riga" for r in ("Regola cercata per più di 30 secondi, quale", "Qualcuno non sapeva che cosa fare: chi e quando",
                                                    "Il calcolo sbagliato più spesso", "Ho dovuto inventare una regola: quale", "Esito, e a che round")))
     testo = in_typst(t.replace("# La scaramuccia al ponte: il foglio del DM\n", "", 1), [annota])
     r = leggi("07")
     r = r[: r.index("## La battaglia media")].split("\n", 1)[1]
     minuti = ("Data #box(width: 40mm, stroke: (bottom: 0.5pt)) Esito #box(width: 50mm, stroke: (bottom: 0.5pt)) Finita al round #q 1 #q 2 #q 3 #q 4\n\n"
-              "#table(columns: (1fr, auto, auto, auto, auto), [*Minuti*], [fino a 5], [6-9], [10-15], [più di 15], "
+              "#table(columns: (1fr, auto, auto, auto, auto), [*Minuti*], [fino a 5], [6-10], [11-20], [più di 20], "
               + " ".join(f"[{n}], [#q], [#q], [#q], [#q]," for n in ("Preparazione", "Round 1", "Round 2", "Round 3", "Round 4")) + ")")
     due = "#riga\n#riga"
     resoconto = in_typst(r, [minuti, due, due, due, "#q sì #h(3mm) #q no #h(3mm) #q nessuno è stato ferito\n\nPerché\n#riga"])
@@ -161,8 +161,8 @@ def foglio_settore(testo, nome):
     """Il foglio di un settore della battaglia media, a pagina intera."""
     b = re.search(r"```\n(.*?)\n```", sezione(testo, f"## Il foglio del {nome}"), re.S).group(1)
     reparti = [n for n in re.findall(r"([A-Z][\w']*(?: di \w+)?)  +(?:□ ){5}□", b)]
-    ordini = re.findall(r"(?m)^(Colpire|Caricare|Tenere) +(rosso \+ \d+|non si tira) +(bianco \+ \d+) +(rosso \+ \d+|non si tira) +(bianco \+ \d+)", b)
-    gesti = re.search(r"GESTO(.*?)\n\n", b, re.S).group(1)
+    ordini = re.findall(r"(?m)^(Attaccare|Caricare|Resistere) +(rosso \+ \d+|non si tira) +(bianco \+ \d+) +(rosso \+ \d+|non si tira) +(bianco \+ \d+)", b)
+    gesti = re.search(r"AZIONE(.*?)\n\n", b, re.S).group(1)
     voci = []
     for r in gesti.strip().splitlines():
         parti = re.split(r" {2,}", r.strip(), maxsplit=1)
@@ -173,28 +173,28 @@ def foglio_settore(testo, nome):
     voci = [v for v in voci if "□" not in v[1]]   # le caselle da segnare stanno sotto la tabella
     primo, secondo = ("Yrsa", "Nala") if nome == "Mulino" else ("Harbek", "Dara")
     out = ["#set text(size: 11pt)\n#show table: set text(size: 10.5pt)\n", f"= Il foglio del {nome}\n",
-           f"*{primo} e {secondo}.* #h(4mm) Le *tacche* si segnano sulla mappa, accanto al nome del settore: alla terza il settore cade.\n"]
+           f"*{primo} e {secondo}.* #h(4mm) Le *tacche* si segnano sulla mappa, accanto al nome del settore: alla terza il settore è perso.\n"]
     out.append("*Morale*, per tutti: si segna sulla mappa, col sassolino. Comincia da 1.\n")
-    out.append("*Soldati persi*, annerite una casella per ognuno: \\\n" + " #h(6mm) ".join(f"*{r}* #h(2mm) #range(6).map(i => q).join(h(1mm))" for r in reparti) + "\n")
+    out.append("*Soldati persi*, barrate una casella per ognuno: \\\n" + " #h(6mm) ".join(f"*{r}* #h(2mm) #range(6).map(i => q).join(h(1mm))" for r in reparti) + "\n")
     out.append(f"#table(columns: (1fr, 1fr, 1fr, 1fr, 1fr), [*Ordine*], [*{reparti[0]}: rosso*], [*bianco*], [*{reparti[1]}: rosso*], [*bianco*], "
                + " ".join("[" + "], [".join(o) + "]," for o in ordini) + ")\nA ogni dado dei reparti sommate il morale, da −2 a +1. " + regola_ordini(b) + "\n")
-    out.append("#table(columns: (18mm, 1fr), [*Chi*], [*Gesto dell'eroe*], " + " ".join(f"[{a}], [{t}]," for a, t in voci) + ")\n")
+    out.append("#table(columns: (18mm, 1fr), [*Chi*], [*Azione dell'eroe*], " + " ".join(f"[{a}], [{t}]," for a, t in voci) + ")\n")
     if nome == "Mulino":
         out.append("#q Nala ha cantato: da adesso +1 ai dadi dei due reparti.\n")
     else:
-        out.append("*Harbek, una volta ciascuno:* #h(2mm) #q colpo infuocato #h(3mm) #q barriera di lame #h(3mm) #q cura #h(3mm) #q muro di pietra\n")
-    occasione = re.search(r"(?m)^OCCASIONE +□ (.*)$", b).group(1)
-    out.append(f"*Occasione del posto:* #q {occasione}.\n")
+        out.append("*Incantesimi, una volta sola ciascuno:* #h(2mm) #q colpo infuocato #h(3mm) #q barriera di lame #h(3mm) #q cura #h(3mm) #q muro di pietra\n")
+    occasione = re.search(r"(?m)^UNA VOLTA +□ (.*)$", b).group(1)
+    out.append(f"*Una volta sola in tutta la battaglia:* #q {occasione}.\n")
     righe = " ".join(f"[*{r}*], [#range({4 if r < 3 else 5}).map(i => q).join(h(0.7mm))], {ordine_vuoto(r)}, [], {ordine_vuoto(r)}, []," for r in range(1, 7))
     out.append(f"#table(columns: (13mm, 28mm, 39mm, 1fr, 39mm, 1fr), rows: (auto, {', '.join(['12mm'] * 6)}), align: horizon, "
-               f"[*Round*], [*Caduti qui*], [*Ordine {primo}*], [*Gesto {primo}*], [*Ordine {secondo}*], [*Gesto {secondo}*], {righe})\n"
-               "Se le caselle del round non sono tutte annerite, una tacca, salvo che siano caduti tutti e due i cerchi" + ("" if nome == "Mulino" else " o che Harbek abbia usato il muro di pietra") + ". "
-               "Se è annerita «caricato il round scorso», quel reparto in questo round non può Caricare. "
-               + ("Contano anche i mercenari che Dara fa cadere qui.\n" if nome == "Mulino" else "Quelli che Dara fa cadere al Mulino contano al Mulino.\n"))
+               f"[*Round*], [*Caduti qui*], [*Ordine {primo}*], [*Azione {primo}*], [*Ordine {secondo}*], [*Azione {secondo}*], {righe})\n"
+               "Barrate una casella per ogni caduto. Se alla fine del round ne resta una vuota, segnate una tacca, a meno che siano cadute tutte e due le bande" + ("" if nome == "Mulino" else " o che Harbek abbia lanciato muro di pietra") + ". "
+               "Se barrate «avete appena caricato», in questo round a quel reparto non potete ordinare di caricare. "
+               + ("Contano anche i mercenari che Dara fa cadere qui.\n" if nome == "Mulino" else "I mercenari che Dara fa cadere al Mulino contano al Mulino.\n"))
     out.append("#grid(columns: (1fr, 1fr), gutter: 6mm,\n"
-               "table(columns: (1fr, auto), [*Rosso, sulla difesa*], [*Mercenari*], [più basso], [nessuno], [da uguale a +4], [1], [+5 a +9], [2], [+10 o più], [3]),\n"
-               "table(columns: (1fr, auto), [*Bianco, sull'assalto*], [*Soldati persi*], [uguale o più alto], [nessuno], [più basso di 1-5], [1], [più basso di 6-10], [2], [11 o più], [3, eroe ferito]))\n")
-    out.append("Eroe ferito (nel prossimo round, −2 a Combattere): #box(width: 1fr, stroke: (bottom: 0.5pt + luma(110)))\n")
+               "table(columns: (1fr, auto), [*Totale col rosso*], [*Mercenari caduti*], [è più basso], [nessuno], [è uguale, o lo supera di 1-4], [1], [lo supera di 5-9], [2], [lo supera di 10 o più], [3]),\n"
+               "table(columns: (1fr, auto), [*Totale col bianco*], [*Soldati persi*], [è uguale o più alto], [nessuno], [è più basso di 1-5], [1], [è più basso di 6-10], [2], [è più basso di 11 o più], [3, eroe ferito]))\n")
+    out.append("Eroe ferito (nel round dopo toglie 2, se combatte): #box(width: 1fr, stroke: (bottom: 0.5pt + luma(110)))\n")
     return "#[\n" + "\n".join(out) + "\n]"
 
 
@@ -202,9 +202,9 @@ def media_giocatori():
     t = leggi("08")
     corpo = t[: t.index("## Come si gioca il duello")].replace("# Il mulino e il granaio\n", "", 1)
     prima = ("#table(columns: (1fr, 1fr, 1fr), [*Prima*], [*La Guardia, Yrsa*], [*I Veterani, Nala*], "
-             "[Mercenari davanti], [11], [11], [Soldati], [6], [6], [Chi attacca chi], [Guardia e Yrsa: il cerchio di sinistra], [Veterani: il cerchio di destra], [Gesto], [Combattere], [cantare: +1 ai due reparti])")
+             "[Mercenari davanti], [11], [11], [Soldati], [6], [6], [Chi attacca chi], [Guardia e Yrsa: la banda di sinistra], [Veterani: la banda di destra], [Azione], [Combattere], [Cantare: +1 ai due reparti])")
     dopo = ("#table(columns: (1fr, 1fr, 1fr), [*Dopo*], [*La Guardia*], [*I Veterani*], [Mercenari davanti], [9], [10], [Soldati], [6], [5])\n\n"
-            "Sul foglio del Mulino, round 1: tre caselle annerite su quattro in «Caduti qui», un soldato annerito ai Veterani di Nala. Sulla mappa: *una tacca* su tre al Mulino.")
+            "Sul foglio del Mulino, round 1: tre caselle barrate su quattro in «Caduti qui», e una fra i soldati persi dei Veterani di Nala. Sulla mappa: *una tacca* su tre al Mulino.")
     mappa = ('#place(auto, float: true, scope: "parent", figure(image("tavolo.png", width: 56%), '
              'caption: [Il tavolo pronto. Il mulino a sinistra, il granaio a destra.], supplement: none, numbering: none))')
     # celle un filo più strette dei 6pt di pandoc: le regole devono stare nelle pagine 1-3
@@ -221,14 +221,14 @@ def media_giocatori():
     dadi = sezione(t, "## I due dadi")
     tabelle = re.findall(r"(?m)((?:^\|.*\|\n)+)", dadi)
     voci = re.split(r"\n(?=- )", sezione(t, "## Se succede questo").split("\n", 1)[1].strip())
-    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Rosso + ordine (e morale) o eroe, contro la difesa.*\n\n"
-           + in_typst(tabelle[0], []) + "],\n[*Bianco + ordine e morale, contro l'assalto.*\n\n" + in_typst(tabelle[1], []) + "])\n\n"
-           + "*Alla fine del round*, settore per settore: devono essere caduti almeno *4* mercenari nei round 1 e 2, almeno *5* dal round 3 al 6. Se sono meno, una tacca, salvo che siano caduti tutti e due i cerchi o che, al Granaio, Harbek abbia usato il muro di pietra in questo round. Alla terza il settore cade.\n\n"
-           + "*Caricare*: mai due round di fila. *Tenere*: se l'eroe del reparto combatte, ha +4. *Comandare*: +4 ai reparti del settore, mai lo stesso eroe due round di fila. "
-           + "*L'ondata*, al quinto round: il reparto che Tiene fa cadere 2 mercenari di fronte, senza tirare. *Ruota* e *barricata*: una volta ciascuna, si dicono al passo 2 e non costano il gesto.\n\n"
-           + "*Morale*: comincia da 1 e può solo scendere; ai dadi dei reparti toglie al massimo 2. −1 per un reparto senza soldati, −2 per un settore caduto, −2 per un'urgenza andata male, −1 per la sfida persa.\n\n"
-           + "*Urgenza*: ci vanno due eroi qualunque, o Nala da sola, ed è il loro gesto. Se non ci va chi serve, morale −2 subito.\n\n"
-           + "*Sfida al capitano*: una volta sola, al passo 2, con uno o due eroi, ed è il loro gesto. Vinta: a fine round se ne va e cancellate una tacca. Persa: resta, e il morale scende di 1.\n\n"
+    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Dado rosso: attaccate.* Per il reparto sommate il bonus dell'ordine e il morale, per l'eroe solo il suo numero. Confrontate col numero per colpirli.\n\n"
+           + in_typst(tabelle[0], []) + "],\n[*Dado bianco: vi difendete.* Sommate il bonus dell'ordine e il morale, e confrontate col numero per difendervi.\n\n" + in_typst(tabelle[1], []) + "])\n\n"
+           + "*Alla fine del round*, settore per settore: devono essere caduti almeno *4* mercenari nei round 1 e 2, almeno *5* dal round 3 al 6. Se sono meno, segnate una tacca, a meno che siano cadute tutte e due le bande o che, al Granaio, Harbek abbia lanciato muro di pietra in questo round. Alla terza il settore è perso.\n\n"
+           + "*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il suo eroe combatte, sommate altri 4 al dado dell'eroe. *Incitare*: i reparti del settore sommano 4 a tutti i loro dadi; lo stesso eroe non può farlo per due round di fila. "
+           + "*L'ondata*, al quinto round: se il reparto resiste, cadono 2 mercenari della banda di fronte, senza tirare. *La ruota* e *i sacchi*: ognuno dei due si usa una volta sola, lo dite al passo 2 e non costa l'azione.\n\n"
+           + "*Morale*: comincia da 1 e può solo scendere; ai dadi dei reparti toglie al massimo 2. −1 per un reparto senza soldati, −2 per un settore perso, −2 per un'emergenza andata male, −1 per la sfida persa.\n\n"
+           + "*Emergenza*: ci vanno due eroi qualunque, o Nala da sola, ed è la loro azione. Altrimenti il morale scende di 2, subito.\n\n"
+           + "*Sfida al capitano*: una volta sola, al passo 2, con uno o due eroi, ed è la loro azione. Se vincete, a fine round il capitano se ne va e cancellate una tacca. Se perdete, resta, e il morale scende di 1.\n\n"
            + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n")
     piena = lambda f: f'#pagebreak()\n#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{f}", width: 100%, height: 100%, fit: "contain")'
     return "\n".join([
@@ -246,7 +246,7 @@ def media_giocatori():
 def media_master():
     t = leggi("09")
     t = t[t.index("# Il mulino"):]
-    t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `media_v4\.py` \(4\.000 partite per riga\):\s+manca ancora la prova al tavolo\.",
+    t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `media_v\d\.py` \(4\.000 partite per riga\):\s+manca ancora la prova al tavolo\.",
                " Sono conti al computer: manca la prova al tavolo.", t)
     t = re.sub(r"Conto a tavolino, `\[GENERATO\]` da `duello_capitano\.py` \(20\.000 duelli\s+per riga\), coi", "Conti al computer, coi", t)
     for da, a in (("cinque copie di `ARC08-08`, senza le ultime tre pagine: quattro ai giocatori, una per voi", "cinque copie delle pagine 1-6 del fascicolo dei giocatori (le regole e il duello): quattro ai giocatori, una per voi. Della pagina 7 (il promemoria), due copie: una per settore"),
@@ -260,7 +260,7 @@ def media_master():
         assert n or " il fascicolo" in da, da
     annota = ("#table(columns: (1fr, 9mm, 9mm, 9mm, 9mm, 9mm, 9mm), rows: 9mm, [], [*R1*], [*R2*], [*R3*], [*R4*], [*R5*], [*R6*], "
               + " ".join(f"[{r}]," + " []," * 6 for r in ("Minuti", "Caduti Mulino", "Caduti Granaio", "Morale")) + ")\n"
-              + "\n".join(f"{r}\n#riga" for r in ("Urgenza: chi è andato", "Duello: a che round, chi, giri, esito, minuti", "Muro di pietra: a che round, è servito",
+              + "\n".join(f"{r}\n#riga" for r in ("Emergenza: chi è andato", "Duello: a che round, chi, giri, esito, minuti", "Muro di pietra: a che round, e se è servito",
                                                    "Regola cercata per più di 30 secondi, quale", "Il calcolo sbagliato più spesso", "Ho dovuto inventare una regola: quale", "Esito")))
     t = t.replace("# Il mulino e il granaio: il foglio del DM\n", "", 1)
     conduci = sezione(t, "## Il round in una pagina")      # una pagina sola, a colonna intera
@@ -273,7 +273,7 @@ def media_master():
     esito = ("Data #box(width: 35mm, stroke: (bottom: 0.5pt)) #h(3mm) Esito: #q vinta #q mezza vittoria #q persa\n\n"
              "Tacche alla fine: Mulino #q #q #q #h(4mm) Granaio #q #q #q #h(4mm) Minuti in tutto #box(width: 25mm, stroke: (bottom: 0.5pt))\n\n"
              "Duello: #q non giocato #q vinto #q perso #h(4mm) Chi #box(width: 45mm, stroke: (bottom: 0.5pt)) round #box(width: 10mm, stroke: (bottom: 0.5pt)) giri #box(width: 10mm, stroke: (bottom: 0.5pt)) minuti #box(width: 10mm, stroke: (bottom: 0.5pt))")
-    regole = ("Morale di partenza 2: #q sì #q no. Perché\n#riga\nMuro di pietra e ispirare competenza: #q sì #q no. Perché\n#riga")
+    regole = ("Morale di partenza 1: #q sì #q no. Perché\n#riga\nMuro di pietra e ispirare competenza: #q sì #q no. Perché\n#riga")
     casi = re.findall(r"(?m)^(.*?\?) +□ sì +□ no +□ mai$", r)   # le sette regole di prova, lette dal foglio
     sette = " \\\n".join(f"{c} #q sì #q no #q mai" for c in casi)
     fine = in_typst(r, [esito, regole, sette])
