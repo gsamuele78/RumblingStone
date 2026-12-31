@@ -162,7 +162,7 @@ vostro foglio. Si segnano solo lì.
    fronte: per colpirli e per difendervi. Scriveteli.
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Non c'è niente da tenere
    segreto, nemmeno al DM.
-3. **Dite e scrivete.** Uno dice l'ordine. L'altro dice l'azione e, se
+3. **Scrivete ordine e azione.** Uno dice l'ordine. L'altro dice l'azione e, se
    attacca, contro quale gruppo: sinistra o destra. Scrivete tutti e due sul foglio la vostra
    scelta. Dopo non si cambia più.
 4. **Le azioni.** Prima Yrsa o Harbek, poi Dara o Nala. Se l'eroe attacca,
@@ -172,7 +172,7 @@ vostro foglio. Si segnano solo lì.
 6. **I dadi bianchi.** Attaccano i gruppi ancora in piedi. Chi ha dato l'ordine tira un dado bianco contro il gruppo
    che il reparto ha di fronte. Se quel gruppo è caduto, o gli avete appena rovesciato addosso il paiolo, non si tira. Poi segnate i
    soldati persi.
-7. **Fine.** Se avete ancora soldati, scambiatevi i compiti e
+7. **Il conto.** Se avete ancora soldati, scambiatevi i compiti e
    ricominciate dal punto 1. Dopo il quarto round è finita.
 
 ## L'ordine: che cosa fa il reparto
@@ -292,7 +292,7 @@ scrive 7 a sinistra e 9 a destra.
 - Dara tira per i Balestrieri. Sul dado esce 12, e 12 (dado) + 19 (Attaccare) + 1 (canto) = **32**.
   Ci arriva: nessun soldato perso.
 
-**7 · Fine.** Sei caselle su 23, ne mancano 17. Le coppie si scambiano i compiti: al secondo round danno l'ordine Yrsa e Nala.
+**7 · Il conto.** Sei caselle su 23, ne mancano 17. Le coppie si scambiano i compiti: al secondo round danno l'ordine Yrsa e Nala.
 
 ```
    DOPO

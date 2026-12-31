@@ -117,7 +117,7 @@ bruciato non serve neanche a lui.
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
 | **1. Il DM parla** | Voi: i due numeri di ogni gruppo, poi il riquadro | Nessuno | | **Voi, sulla mappa**: la casella del round. Dal round 2, nei posti vuoti, un gruppo di Picchieri con **10** |
 | **2. Parlatene** | I giocatori, tutti insieme. Se c'è un'emergenza, per prima cosa chi ci va. Chi vuole usare la ruota o i sacchi lo dice adesso | Nessuno | | Con la ruota, **voi, sulla mappa**: 3 mercenari in meno. Se all'emergenza non vanno né due eroi né Nala, **i giocatori, sulla mappa**: morale −2, subito |
-| **3. Dite e scrivete** | Ogni giocatore: un ordine e un'azione. Chi ha caricato il round scorso non può caricare | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
+| **3. Scrivete ordine e azione** | Ogni giocatore: un ordine e un'azione. Chi ha caricato il round scorso non può caricare | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
 | **4. Le azioni** | Prima il Mulino, poi il Granaio. Chi canta o incita lo dice per primo | Chi combatte: **rosso** + numero dell'eroe, **+4** se il suo reparto resiste. Gli incantesimi di Harbek: qui sotto | **Per colpirli**: **20** | **Voi, sulla mappa**: i mercenari rimasti. **I giocatori, sul foglio**: i caduti nel settore |
 | **5. I dadi rossi** | Voi chiamate un reparto per volta, nell'ordine che volete: per esempio prima il Mulino, poi il Granaio | L'eroe del reparto: **rosso** + ordine + morale. Se il reparto resiste non si tira | **Per colpirli**, il gruppo di fronte: **20** | Come al passo 4 |
 | **6. I dadi bianchi** | Voi dite quali gruppi sono ancora in piedi. Anche qui chiamate i reparti nell'ordine che volete | L'eroe del reparto: **bianco** + ordine + morale. Se il suo gruppo è caduto, o l'ha travolto la ruota, non tira | **Per difendersi**, dal gruppo di fronte: **30** | **I giocatori, sul foglio**: i soldati persi, e se l'eroe è ferito |
@@ -239,13 +239,16 @@ loro, a 14 quadretti da lui.
 **Che cosa fa.** Sempre la stessa cosa: va dall'eroe **più vicino** e lo colpisce. Se
 due sono alla stessa distanza, sceglie quello con meno punti ferita.
 
-Per scegliere la riga qui sotto contate la **strada che deve fare**: i quadretti in cui deve entrare per arrivare accanto all'eroe. Il ghiaccio conta due. Esempio dalla partenza: il capitano è in colonna 16, Yrsa in colonna 2. Il carro gli chiude la strada, spigolo compreso: il capitano fa un passo di lato (colonna 16, riga 6) e poi va verso ovest sulla riga 6. Dalla colonna 16 alla 3 percorre 14 quadretti; la colonna 9 è ghiaccio e conta due: 15. Sono più di 8, e il capitano corre. In linea d'aria sarebbero 14, ma il carro lo obbliga a girare.
+**Contate la strada** fino a quell'eroe, cioè i quadretti in cui deve entrare per arrivargli accanto. Il ghiaccio conta due, il carro si aggira (spigolo compreso).
 
-- Se sono 0 o 1: fa il passo se serve, poi **due attacchi**, a **+20** e a **+15**.
-- Se sono 2, 3 o 4: si muove, poi **un attacco** a **+20**.
-- Se sono da 5 a 8: carica, **un attacco** a **+22**. Se di mezzo c'è il ghiaccio o il carro non può: corre di 8 quadretti,
-  si ferma accanto all'eroe se ci arriva, e non attacca.
-- Se sono di più: corre di 8 quadretti e non attacca.
+| Quadretti | Che cosa fa |
+|---|---|
+| **0 o 1** | fa il passo se serve, poi **due attacchi**: **+20** e **+15** |
+| **2, 3 o 4** | si muove, poi **un attacco**: **+20** |
+| **da 5 a 8** | **carica**, un attacco: **+22**. Se c'è di mezzo il ghiaccio o il carro, corre di 8, si ferma accanto all'eroe se ci arriva, e non attacca |
+| **9 o più** | corre di 8 quadretti e non attacca |
+
+**Esempio dalla partenza.** Il capitano è in colonna 16, Yrsa in colonna 2. Il carro lo obbliga a un passo di lato, poi va verso ovest sulla riga 6. Fino alla colonna 3 sono 14 quadretti, e il ghiaccio in colonna 9 ne conta due: **15**. Corre.
 
 **Ghiaccio, pedana e carico.** Il capitano non li usa e non li evita: tira
 dritto, e se la strada passa sotto il carico ci passa. Se i giocatori non ne

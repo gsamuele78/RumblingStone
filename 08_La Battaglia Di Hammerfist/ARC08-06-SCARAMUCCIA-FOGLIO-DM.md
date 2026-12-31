@@ -113,11 +113,11 @@ I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gl
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
 | **1. Il DM parla** | Voi: i due numeri di ogni gruppo, poi il riquadro | Nessuno | | **Voi, sulla mappa**: la casella del round. Se nel round prima è caduto il primo gruppo di Tagliaborse, al suo posto i Mazzieri con **10** |
 | **2. Parlatene** | I giocatori, tutti insieme. Al round 3 ricordate l'ondata | Nessuno | | |
-| **3. Dite e scrivete** | In ogni coppia uno dice l'ordine, l'altro l'azione. Un reparto non può caricare per due round di fila; un eroe non può incitare per due round di fila | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
+| **3. Scrivete ordine e azione** | In ogni coppia uno dice l'ordine, l'altro l'azione. Un reparto non può caricare per due round di fila; un eroe non può incitare per due round di fila | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
 | **4. Le azioni** | Prima Yrsa o Harbek, poi Dara o Nala | Chi combatte: **rosso** + numero dell'eroe, **+4** se il suo reparto resiste. Incantesimi, paiolo e spinta: qui sotto | **Per colpirli**: **20**, o **22** coi Mazzieri | **I giocatori, sulla mappa**: una casella per ogni caduto. **Voi, sulla mappa**: quanti briganti restano in quel gruppo |
 | **5. I dadi rossi** | Voi chiamate i Veterani, poi i Balestrieri | Chi ha dato l'ordine: **rosso** + ordine. Se il reparto resiste non si tira; al round 3 cadono 2 briganti del gruppo di fronte | **Per colpirli**, il gruppo di fronte: **20**, o **22** | Come al passo 4. Alla ventitreesima casella hanno vinto, e ci si ferma |
 | **6. I dadi bianchi** | Voi dite quali gruppi sono ancora in piedi | Chi ha dato l'ordine: **bianco** + ordine. Se il gruppo di fronte è caduto, o ha appena preso il paiolo, non tira | **Per difendersi**: **30**, o **34** | **I giocatori, sul foglio**: i soldati persi, e se l'eroe è ferito |
-| **7. Fine** | Voi: quante caselle mancano. In ogni coppia si scambiano: chi dava l'ordine farà l'azione | Nessuno | | Se nessuno dei due reparti ha più soldati, o era il quarto round, hanno perso |
+| **7. Il conto** | Voi: quante caselle mancano. In ogni coppia si scambiano: chi dava l'ordine farà l'azione | Nessuno | | Se nessuno dei due reparti ha più soldati, o era il quarto round, hanno perso |
 
 **I numeri da sommare al dado**
 

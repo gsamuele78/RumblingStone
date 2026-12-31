@@ -190,7 +190,7 @@ andare all'emergenza e sfidare il capitano Scorzanera. Il canto di Nala e gli in
    ognuno. Se è successo qualcosa, ve lo racconta adesso.
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Se c'è un'emergenza, decidete per prima cosa chi ci va.
    Se volete usare la ruota o i sacchi, ditelo adesso.
-3. **Dite e scrivete.** Prima di tirare, ognuno scrive sul foglio l'ordine, l'azione e il gruppo scelto. Dopo non si cambia più.
+3. **Scrivete ordine e azione.** Prima di tirare, ognuno scrive sul foglio l'ordine, l'azione e il gruppo scelto. Dopo non si cambia più.
 4. **Le azioni.** Comincia il Mulino, poi il Granaio. Chi canta o incita lo dice per primo.
    Chi attacca tira il suo dado rosso.
 5. **I dadi rossi.** Uno per reparto, contro il gruppo di fronte. Lo tira chi gioca l'eroe di quel reparto, anche se
@@ -402,13 +402,11 @@ eroi che duellano sono tutti fuori combattimento.
 | **Incantesimo** | fino al vostro movimento | nessuno: lanciate l'incantesimo |
 | **Mollare la fune** | restate fermi | solo il primo, dopo aver mollato la fune |
 
-Poi eseguitela in cinque passi:
+**Al vostro turno, tre passi:**
 
-1. **Muovete** il segnalino dell'eroe.
-2. **Chiedete** al DM la difesa del capitano.
-3. **Tirate** un dado da venti per ogni attacco, e sommate il numero di quell'attacco.
-4. **Confrontate**: se arrivate alla sua difesa, l'avete colpito.
-5. **Dite i danni**: per ogni colpo a segno, quelli scritti nella vostra colonna. Non si tirano.
+1. **Muovete** il segnalino dell'eroe, quanto dice la mossa.
+2. **Chiedete** al DM la difesa del capitano e **tirate** un dado da venti per ogni attacco, sommando il numero di quell'attacco.
+3. **Dite i danni** di ogni colpo arrivato alla sua difesa: quelli della vostra colonna, senza tirare.
 
 Il **20** sul dado colpisce sempre e l'**1** manca sempre, anche per il capitano. I punti ferita del
 capitano li tiene il DM. Potete anche restare fermi e non fare niente.

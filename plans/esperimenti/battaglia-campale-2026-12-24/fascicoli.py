@@ -262,7 +262,7 @@ def media_master():
     t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `media_v\d\.py` \(4\.000 partite per riga\):\s+manca ancora la prova al tavolo\.",
                " Sono calcoli fatti al computer: manca la prova al tavolo.", t)
     t = re.sub(r"Conto a tavolino, `\[GENERATO\]` da `duello_capitano\.py` \(20\.000 duelli\s+per riga\), coi", "Calcoli fatti al computer, coi", t)
-    for da, a in (("cinque copie di `ARC08-08`, senza le ultime tre pagine: quattro ai giocatori, una per voi", "cinque copie delle pagine 1-6 del fascicolo dei giocatori (le regole e il duello): quattro ai giocatori, una per voi. Della pagina 7 (il promemoria), due copie: una per settore"),
+    for da, a in (("cinque copie di `ARC08-08`, senza le ultime tre pagine: quattro ai giocatori, una per voi", "cinque copie delle pagine 1-3 del fascicolo dei giocatori (le regole): quattro ai giocatori, una per voi. Delle pagine 4-6 (emergenze e duello) una copia sola, sul tavolo. Della pagina 7 (il promemoria), due copie: una per settore"),
                   ("una copia sola delle ultime tre: il duello, il foglio del Mulino, quello del Granaio", "due copie delle pagine 8 e 9, i fogli del Mulino e del Granaio, su fogli separati: una a giocatore"),
                   ("l'ultima pagina di `ARC08-07`, la parte sul mulino e il granaio: si compila alla fine", "questo fascicolo, solo per voi: l'ultima pagina si compila alla fine"),
                   ("la mappa della battaglia e quella del duello, un A4 ciascuna", "i due fogli delle mappe, solo fronte e in orizzontale: la battaglia e il duello"),
@@ -292,8 +292,7 @@ def media_master():
     fine = in_typst(r, [esito, regole, sette])
     return "\n".join([TESTA, "= Il mulino e il granaio: il foglio del DM", "#columns(2, gutter: 6mm)[", "#set text(size: 9.4pt)\n#set par(leading: 0.48em, spacing: 0.6em)", prima, "]",
                       "#pagebreak(weak: true)", "= Il round in una pagina", "#[\n#set text(size: 9.5pt)\n#set par(leading: 0.46em, spacing: 0.6em)\n#show table: set text(size: 8.8pt)", conduci, "]",
-                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", "#set text(size: 9.5pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", dopo, "]", "#[\n#set text(size: 9.5pt)\n#show table: set text(size: 9pt)", "== 7. Note per chi prepara", prova.replace("inset: 6pt", "inset: 4pt"), "]",
-                      "#pagebreak(weak: true)", "= Dopo la battaglia", fine])
+                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", "#set text(size: 9.5pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", dopo, "]", "#pagebreak(weak: true)", "= Dopo la battaglia", fine])
 
 
 def scrivi(uscita, prefisso, immagini_in, sorgenti):
