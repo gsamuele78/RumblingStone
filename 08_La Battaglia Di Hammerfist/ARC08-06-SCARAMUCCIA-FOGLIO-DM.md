@@ -19,7 +19,7 @@
 - le quattro pagine degli eroi, una per giocatore: Yrsa, Harbek, Dara, Nala. Servono anche per la battaglia dopo.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
-uno da quattro. Per voi uno da venti facce. Questo fascicolo si stampa solo per voi.
+uno da quattro. Per voi uno da venti facce e uno da sei. Questo fascicolo si stampa solo per voi.
 
 **La carta del tempo** la prima volta non si usa: imparate prima il gioco.
 

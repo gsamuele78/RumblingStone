@@ -7,7 +7,7 @@ campagna, e alla fine gli eroi tornano interi.
 
 > **Vi servono:** il foglio del vostro settore, che è quello su cui si gioca, e la scheda da battaglia del vostro eroe (foglio 18). A testa
 > anche un dado rosso e uno bianco da venti facce; a Harbek uno da quattro; una matita per settore. **Il
-> resto si legge solo se serve**: per cominciare bastano le prime 3 pagine di questo fascicolo, una volta sola.
+> resto si legge solo se serve**: per cominciare bastano le prime 4 pagine di questo fascicolo, una volta sola.
 
 ## Che cosa cambia dalla scaramuccia
 
@@ -151,7 +151,9 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 
 | Round | Quanti ne devono cadere nel settore |
 |---|---|
-| tutti e sei | **4** |
+| 1 e 2 | **3** |
+| 3 e 4 | **4** |
+| 5 e 6 | **5**: i mercenari spingono di più |
 
 - **Se ci arrivate**, non succede niente.
 - **Se non ci arrivate**, i mercenari guadagnano terreno: **segnate una tacca**, cioè barrate sulla mappa una delle tre
@@ -184,7 +186,7 @@ andare all'emergenza e sfidare il capitano Scorzanera. Il canto di Nala e gli in
 6. **I dadi bianchi.** Attaccano i gruppi ancora in piedi. Ognuno tira un bianco per il suo
    reparto, contro il gruppo di fronte. Se è caduto, o l'ha appena travolto la ruota, non si tira.
 7. **Il conto.** Settore per settore, quanti ne sono caduti? Quelli abbattuti da Dara contano nel settore
-   dove stavano. Se sono meno di 4, segnate una tacca sulla mappa,
+   dove stavano. Se sono meno di 3 (round 1 e 2), 4 (round 3 e 4) o 5 (round 5 e 6), segnate una tacca sulla mappa,
    a meno che siano caduti tutti e due i gruppi o ci sia il muro di pietra.
 
 **Chi segna.** Sulla mappa il DM segna il round e i mercenari rimasti, voi segnate le tacche. Sul foglio voi segnate i soldati persi e i caduti nel settore.
@@ -296,8 +298,8 @@ usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa
 
 - La Guardia, a sinistra. Sul dado esce 4, e 4 + 11 + 1 del canto =
   **16**. È più basso di 20: non cade nessuno.
-- I Veterani, a destra. Sul dado esce 9, e 9 + 10 + 1 = **20**. Arriva a 20:
-  cade **1** mercenario.
+- I Veterani, a destra. Sul dado esce 8, e 8 + 10 + 1 = **19**. È più basso di
+  20: non cade nessuno.
 
 **6 · I dadi bianchi.** I due gruppi sono in piedi, e attaccano.
 
@@ -305,19 +307,19 @@ usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa
 - I Veterani. Sul dado esce 5, e 5 + 21 + 1 = **27**. È più basso di 3: perdono
   **1** soldato.
 
-**7 · Il conto.** Al Mulino sono caduti 2 + 1 = **3** mercenari. Ne servivano 4: si segna
+**7 · Il conto.** Al Mulino sono caduti solo i **2** mercenari di Yrsa. Al primo round ne servivano 3: si segna
 la **prima tacca** del Mulino.
 
 ```
    DOPO
-      (Fanti) 9                 (Fanti) 10
+      (Fanti) 9                 (Fanti) 11
 
   [ GUARDIA ]                 [ VETERANI ]
    6 soldati                   5 soldati
 
   Il foglio del Mulino
   round | caduti qui  | ordine Yrsa | azione Yrsa     | ordine Nala | azione Nala
-    1   | ■ ■ ■ □     | Attaccare   | Combattere, sin.| Attaccare   | Cantare
+    1   | ■ ■ □ □     | Attaccare   | Combattere, sin.| Attaccare   | Cantare
   Soldati persi: Veterani di Nala   ■ □ □ □ □ □
 
   Sulla mappa: tacche del Mulino   ■ □ □
@@ -509,7 +511,7 @@ round | caduti qui | ordine Yrsa   | azione Yrsa   | ordine Nala   | azione Nala
   4   |  □ □ □ □   | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4, segnate una tacca, a meno che siano caduti tutti e due i gruppi
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 3 (round 1 e 2), 4 (3 e 4) o 5 (5 e 6), segnate una tacca, a meno che siano caduti tutti e due i gruppi
          contano anche i mercenari che Dara fa cadere qui
 
 DADO ROSSO: attaccate                          DADO BIANCO: vi difendete
@@ -560,7 +562,7 @@ round | caduti qui | ordine Harbek | azione Harbek | ordine Dara   | azione Dara
   4   |  □ □ □ □   | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4, segnate una tacca, a meno che siano caduti tutti e due i gruppi o che Harbek abbia lanciato muro di pietra
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 3 (round 1 e 2), 4 (3 e 4) o 5 (5 e 6), segnate una tacca, a meno che siano caduti tutti e due i gruppi o che Harbek abbia lanciato muro di pietra
          i mercenari che Dara fa cadere al Mulino contano al Mulino
 
 DADO ROSSO: attaccate                          DADO BIANCO: vi difendete
