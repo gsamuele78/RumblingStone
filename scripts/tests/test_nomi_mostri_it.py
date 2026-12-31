@@ -65,6 +65,11 @@ class NomiMostriItaliani(unittest.TestCase):
         gia = {r["it"].lower() for r in self.righe if FONTE_EN not in r["abb"]}
         self.assertEqual({r["it"].lower() for r in self.nuove} & gia, set())
 
+    def test_nessun_mostro_nuovo_ha_gia_un_nome_italiano(self) -> None:
+        # Un mostro che il lessico nomina già (da un'altra fonte) non riceve un secondo nome.
+        gia = {r["srd35"].lower() for r in self.righe if FONTE_EN not in r["abb"]}
+        self.assertEqual({r["srd35"].lower() for r in self.nuove} & gia, set())
+
 
 if __name__ == "__main__":
     unittest.main()

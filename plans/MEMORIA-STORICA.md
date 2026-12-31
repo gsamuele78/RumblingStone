@@ -8323,7 +8323,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** lessico italiano mostri nomi manuale traduzione classi di prestigio Crystal Keep
 - **Origine:** elenchi italiani caricati da Jfs il 30/12.
 - **Testo:** nel repo solo nomi, tipo e pagina; la fonte di ogni riga dice che il nome non è ufficiale. I PDF restano fuori.
-- **Misura:** righe «mostro» in `scripts/lessico_it_35.tsv` da 31 a 92.
+- **Misura:** righe «mostro» in `scripts/lessico_it_35.tsv` da 31 a 91.
 - **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
 - **Rimandi:** R-435.
 - **Numero:** MS-0664.
