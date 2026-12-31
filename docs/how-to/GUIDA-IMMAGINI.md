@@ -463,7 +463,7 @@ voce `riferimento`.
 
 | Categoria | Base | Nota |
 |---|---|---|
-| Scena di giorno con figura | cavaliere sul drago | a canone il 31/12, sul ramo `claude/r396-vedute-canone` |
+| Scena di giorno con figura | cavaliere sul drago | da confermare: il 31/12 il DM ha bocciato il volto; non si usa come base finché non approva quello rifatto |
 | Scena notturna | orda di notte | come sopra |
 | Carta di gioco | scheda di esempio del campale | id del messaggio di approvazione mancante |
 | Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
@@ -598,11 +598,18 @@ o si ritocca.
 | Fusioni | nessuna parte del corpo si fonde con un'altra, con l'arma o con la veste |
 | Volto | volto e occhi simmetrici, a meno che la scheda chieda una cicatrice o un occhio perso |
 | Scritte | nessuna scritta o pseudo-scritta |
+| Elmi, maschere e accessori del viso | hanno spessore, un attacco e un appoggio credibili (calotta sul capo, imbottitura, sottogola) e non coprono il volto più di quanto dice la scheda |
 
 Il controllo lo fa un lettore a freddo, senza contesto, su **ritagli ingranditi**
 di ogni mano e di ogni volto. L'immagine intera non basta: un dito in più a
 quella scala non si vede. Il lettore riporta per ogni mano il numero di dita
 contate, o «non contabile».
+
+Elmi, maschere e trofei si controllano due volte: contro la scheda **prima** di
+scrivere il prompt, e sul ritaglio del volto dopo. Il caso di partenza è il
+cavaliere sul drago del 31/12: il prompt chiedeva una maschera di mandibola che
+il master non prevede, e l'osso è venuto incollato al naso. L'ha visto Jfs, non
+il cancello.
 
 Il prompt da solo non basta. Si scelgono pose che riducono il rischio (guanti
 d'arme chiusi sull'elsa, la seconda mano dietro lo scudo, niente dita

@@ -23,7 +23,9 @@ nel_repo = "08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-cavaliere-sul-d
 sorgente = "prompt positivo e negativo completi in 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt (ramo claude/r396-vedute-canone, commit 45a491973, non ancora su main)"
 approvata_il = "2026-12-31"
 messaggio = "Jfs 31/12 08:49 e 08:51 UTC: a canone (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj)"
-stato = "riferimento"
+# Da correggere: Jfs il 31/12 alle 13:31 UTC ha bocciato il volto (cmsg_019sykApdKEBBe8D8NJyiFEGPzURu4Wnfcycsbbt7YRggQ).
+# Non si usa come base finché non approva il volto rifatto.
+stato = "da_confermare"
 congelato = ["stile: olio cinematografico, luce calda da un lato, figura grande e leggibile, sfondo che sfuma nella foschia", "cavaliere: hobgoblin in piastre nere, sella bassa alla spalla del drago, lancia lunga, mano rossa"]
 modificabile = ["soggetto, posa e inquadratura di una scena nuova"]
 generazione = {modello = "FLUX 3 Image Klein base int8 (flux3-image-klein-base-int8-convrot), CLIP flux3, VAE flux2, euler/simple, 50 passi, CFG 4; Real-ESRGAN x4plus, lanczos, img2img denoise 0.30, 20 passi, CFG 4", metodo = "txt2img 1088x1088, denoise 1.0, max_shift e base_shift 2.77259, rifinitura 1536x1536", seme = "386", ritocco = "a mano: ritaglio 1236x1150 dalla colonna 300 con velatura bassa; da seme e prompt il file non si rifà"}
