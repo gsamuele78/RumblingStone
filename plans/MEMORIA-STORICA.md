@@ -8604,3 +8604,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** scena completa in P1C-Debito-della-Radice-SCENA; i file P1C e P1A vecchi portano l'avviso «superato»; il rito è la mattina del 25; il veleno CD 18 è dichiarato più forte dell'SRD; il muro del round 36 dice che cosa racchiude.
 - **Questioni aperte:** statblocchi dei drow, PE e tesoro, taratura di letalità non applicata, stato sul ramo di gruppo (eco E-07g col prezzo vecchio); quando si purifica il seme; se la luce del mattino pesa sui drow; che cosa interrompe il rito (proposta nel testo).
 - **Numero:** MS-0684.
+- **Numero:** MS-0659, provvisorio fino all'unione su main.
+
+### MS-0660 · 2026-12-31 · L'anello nello Zaino e il colpo del doppelganger
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-424
+- **Temi:** arc09 anello zaino doppelganger dauth zalkatar sonjak caccia artemis
+- **Origine:** scelte del DM del 30/12: zaino, doppelganger, legame coi drow, caccia senza anello.
+- **Testo:** traccia del DM con ascolto, colpo, difese e le due fini; vale se Artemis tiene l'anello nello zaino e la Torre non è stata giocata; le probabilità usano i tiri salvezza delle schede di carta.
+- **Questioni aperte:** statblocco del doppelganger come build legale; probabilità non collaudate al tavolo.
+- **Numero:** MS-0660, provvisorio fino all'unione su main.

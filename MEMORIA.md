@@ -98,11 +98,22 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
 | 2026-12-31 | … | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello… | ✅ dodici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
+| 2026-12-31 | … | R-382 (resta aperto): il rito del Cerchio Sacro è il Day 25 e Nimon's Gap cade… | 🟡 date allineate; la taratura sul 13° resta da fare |
+| 2026-12-31 | … | R-423 (resta aperto): il rito al Cerchio Sacro e il debito di Thorik in un file… | 🟡 scena scritta e rivista; mancano statblocchi dei drow, PE e tesoro, taratura |
+| 2026-12-31 | … | R-424 (resta aperto): l'anello nello Zaino reclamato dal doppelganger al Torneo… | 🟡 traccia scritta e rivista; mancano lo statblocco del doppelganger e il collaudo |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: ultimi ritocchi ai testi dell'ARC-08 per il 6/1 (tempi a piedi, Cavalier… | 🟡 Il nodo resta aperto: tempi a piedi e preparazione del cavaliere da provare al tavolo; il «35 sul drago non si è sorpresi» non è applicato perché alla prima… |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
+| 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: la carica di Hammerfist in sella, con gli arieti che tagliano i tornanti… | 🟡 Approvati da Jfs duello a piedi ai round 8-12 e scheda dell'ariete; da riconfermare la soglia della Chiamata alle Armi; lettore a freddo 6/10 (main 6, stesur… |
+| 2026-12-30 | … | R-265 (resta aperto): il torrione di vedetta di ARC-08 (storia, tre vie, salita… | Fase 2 della Scena 4 sul testo approvato dal DM il 26/12; Fase 1 coi tornanti: cengia di roccia sotto i tratti dritti, 187,5 m, pattuglia 63 round; mappe appro… |
+| 2026-12-30 | … | R-385 (resta aperto): Fauci riconosce solo l'ascia di Thorik; Vatore, se il gru… | 🟡 canone del DM del 26/12 applicato ai master e ai booklet di ARC-07; la scena del debito della radice aspetta il DM |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
 - **Memoria storica**: 684 voci, l'ultima MS-0684 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 661 voci, l'ultima MS-0660 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
