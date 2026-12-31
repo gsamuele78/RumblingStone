@@ -270,7 +270,7 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 | Caso | Che cosa succede |
 |---|---|
 | **Pari all'iniziativa** | tirano di nuovo il dado, senza sommare niente: il più alto va per primo |
-| **Carica e ghiaccio** | la carica può partire dal ghiaccio o finirci sopra, e l'arrivo conta due. Attraversarlo no |
+| **Carica e ghiaccio** | la carica può finire sul ghiaccio, e l’arrivo conta due. Non può partirne né attraversarlo |
 | **Carica e pedana** | la carica può finire sulla pedana, e l'arrivo conta due. Se è più lontana della carica, ci si ferma prima, senza attacco |
 | **Pedana troppo lontana** | se i quadretti non bastano per salire, l'eroe ci arriva nel turno del duello dopo |
 | **Il capitano sulla pedana** | per lui è un quadretto come gli altri: conta uno, e non gli dà il +2 |
