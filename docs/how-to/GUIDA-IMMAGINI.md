@@ -467,7 +467,8 @@ voce `riferimento`.
 | Scena notturna | orda di notte | come sopra |
 | Carta di gioco | scheda di esempio del campale | id del messaggio di approvazione mancante |
 | Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
-| Ritratto a figura intera | manca | sarà quello scelto fra Grimjaw e l'orog |
+| Ritratto a mezzo busto | Balvar Fuocospento, capofila della serie ARC-07 | taglio, luce e resa; fatti con Canva AI, con Klein il livello va dimostrato |
+| Ritratto a figura intera | manca | stile della serie ARC-07; sarà quello scelto fra Grimjaw e l'orog |
 | Veduta panoramica di giorno | manca | in rifacimento |
 | Mappe: panoramica giorno e notte, tattica di giorno, interni, percorso a fogli | vedi il registro | |
 | Mappa tattica di notte, mappa di territorio o città | manca | |
@@ -508,7 +509,7 @@ per ciò che va nel repo pubblico.
 | Ritratti e personaggi con il riferimento C0 (voto del 03/12) | resta | pari con la variante C2: nessun motivo per cambiare |
 | Riferimento col volto sfocato, denoise 0,80-1,00, ritaglio per figura, più semi, ritocco su CPU | funziona | dettaglio in §8.2 |
 | Volto intero come riferimento, sola prosa senza riquadri, un solo seme senza confronto | bocciato | dettaglio in §8.3 |
-| Stile fiammingo del Drappo per i nuovi ritratti | scartato il 31/12 | dal Drappo si prendono le correzioni tecniche, lo stile viene dal cavaliere |
+| Stile fiammingo del Drappo per i nuovi ritratti | scartato il 31/12 | dal Drappo si prendono le correzioni tecniche; per i ritratti lo stile viene dalla serie ARC-07 (messaggio del DM del 31/12), per le scene dal cavaliere |
 | Ritratti dei villain col kernel del 31/12 | non provato | preparato e non lanciato |
 
 #### Scena ambientale

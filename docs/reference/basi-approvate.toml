@@ -89,6 +89,25 @@ origine = "nostra"
 licenza = "FLUX Kommunity License v1.0 (ADR-0019 §1-ter)"
 
 [[base]]
+id = "ritratto-mezzo-busto"
+tipo = "immagine"
+categoria = "ritratto a mezzo busto"
+titolo = "Balvar Fuocospento (capofila della serie ARC-07)"
+file = "07_il Portale Della Forgia Eterna/Immagini/ritratti/balvar-fuocospento.jpg"
+sha256 = "b5423820d5e205caae602afb0aee43b5411b6cfe2ff8f146500bcd5acd73ad1e"
+nel_repo = "07_il Portale Della Forgia Eterna/Immagini/ritratti/balvar-fuocospento.jpg"
+sorgente = "07_il Portale Della Forgia Eterna/Immagini/PROMPT-RITRATTI-E-TAVOLE-ARC07.md §1 e §2; PROVENIENZA.txt nella stessa cartella delle immagini"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 13:13:53 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGL9yTrCQ89zsR11fHPbRobu): ritratti a mezzo busto usando quelli dell'ARC-07 come modello"
+stato = "riferimento"
+congelato = ["taglio dalla vita in su a tre quarti, fondo scuro, luce di torcia e forgia, resa pittorica"]
+modificabile = ["soggetto e tavolozza, secondo la fazione"]
+generazione = {modello = "Canva AI generate-image (non FLUX Klein)", metodo = "look comune del §1 più descrizione del soggetto, 832x1216"}
+mancano = ["seme", "originale a piena misura (nel repo c'è una copia 533x800)", "prova che FLUX Klein arrivi allo stesso livello"]
+origine = "nostra"
+licenza = "termini di servizio Canva"
+
+[[base]]
 id = "ritratto-figura-intera"
 tipo = "immagine"
 categoria = "ritratto a figura intera"
@@ -98,7 +117,7 @@ sha256 = ""
 nel_repo = ""
 sorgente = "/mnt/project-files/ritratti-villain-2026-12-31/SCHEDE-E-PROMPT.md"
 approvata_il = ""
-messaggio = "manca: nessun ritratto a figura intera approvato; lo sarà quello che Jfs sceglie fra Grimjaw e l'orog della guardia nera (kernel pronto, non lanciato)"
+messaggio = "manca: stile e volto si prendono dalla serie a mezzo busto dell'ARC-07 (31/12 13:13:53); nessun ritratto a figura intera approvato; lo sarà quello che Jfs sceglie fra Grimjaw e l'orog della guardia nera (kernel pronto, non lanciato)"
 stato = "manca"
 congelato = []
 modificabile = []

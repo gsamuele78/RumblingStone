@@ -2919,7 +2919,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-440** Ogni immagine e ogni mappa nuova parte da una base approvata: registro unico, prove e controllo
   - Padre: B · Canale: unstable · Resp: `art-director` con `cartografo`, poi `autore-documenti` · Dip: R-299 · Dal: 2026-12-31 · Fonte: Jfs 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb) · Budget: 20 · Milestone: v1.6.0
   - Chiusura: `docs/reference/basi-approvate.toml` è il solo registro delle basi, una di riferimento per categoria; GUIDA-IMMAGINI §9 dà procedura e prove; `scripts/basi_approvate.py --check` blocca in CI un'immagine o una mappa nuova senza `base: <id>` né `senza base: <motivo>`; il plugin di R-299 legge il registro. Decisione in ADR-0207 (proposta).
-  - Misura: `non verificabile: conteggio del 31/12 sul registro`, 22 voci e 9 categorie con un riferimento; mancano ritratto a figura intera, veduta di giorno, tattica di notte, territorio o città.
+  - Misura: `non verificabile: conteggio del 31/12 sul registro`, 23 voci e 10 categorie con un riferimento; mancano ritratto a figura intera, veduta di giorno, tattica di notte, territorio o città.
   - Criteri:
     - [x] a. il registro si legge e nessuna categoria ha due riferimenti · `python3 -c "import tomllib,collections; d=tomllib.load(open('docs/reference/basi-approvate.toml','rb')); c=collections.Counter(b['categoria'] for b in d['base'] if b['stato']=='riferimento'); assert c and max(c.values())==1"`
     - [ ] b. Jfs conferma il foglio delle candidate e `conferma_foglio` lo registra con l'id del messaggio · `non verificabile: la conferma è di Jfs`
