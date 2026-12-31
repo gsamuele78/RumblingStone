@@ -209,7 +209,7 @@ mossa. L'ordine si sceglie dopo averla sentita.
 
 | Dado | Il gruppo | Che cosa cambia per il reparto che ha di fronte | Se quel reparto resiste e non perde soldati, abbatte |
 |---|---|---|---|
-| 1 o 2 | **si lancia** | per difendervi serve **3** in più | **2** |
+| 1 o 2 | **assale** | per difendervi serve **3** in più | **2** |
 | 3 o 4 | **alza gli scudi** | per colpirli serve **5** in più, ma non a chi **carica** | **1** |
 | 5 o 6 | **punta le picche** | se il reparto **carica**, per difendervi serve **5** in più | nessuno |
 
@@ -490,7 +490,7 @@ ORDINE       Guardia                       Veterani
 Attaccare    rosso + 11   bianco + 22      rosso + 10   bianco + 21
 Caricare     rosso + 13   bianco + 20      rosso + 12   bianco + 19
 Resistere    non si tira  bianco + 26      non si tira  bianco + 27
-Il gruppo si lancia (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
+Il gruppo assale (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
 Con 3 soldati o meno togliete 2 dal dado rosso.
 
 AZIONE       Yrsa   Combattere: rosso + 23
@@ -537,7 +537,7 @@ ORDINE       Veterani                      Balestrieri
 Attaccare    rosso + 10   bianco + 21      rosso + 9    bianco + 18
 Caricare     rosso + 12   bianco + 19      rosso + 11   bianco + 16
 Resistere    non si tira  bianco + 27      non si tira  bianco + 22
-Il gruppo si lancia (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
+Il gruppo assale (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
 Con 3 soldati o meno togliete 2 dal dado rosso.
 
 AZIONE       Harbek  Combattere: rosso + 13

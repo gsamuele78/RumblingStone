@@ -75,7 +75,7 @@ battaglia, e costano l'azione di un eroe.
   round 2 nessuno ne ha parlato, indicate sulla mappa il paiolo e il punto dove manca il parapetto, e rileggete le due
   regole.
 
-**La mossa dei nemici.** A ogni round, prima che parlino, tirate un dado da sei per ogni gruppo e ditela a voce alta: **1-2 si lancia** (per difendersi 3 in più), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica, per difendersi, 5 in più). Il reparto che resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Un reparto non ripete l'ordine del round prima. Un reparto con metà soldati o meno toglie 2 dal rosso. Se un eroe incita, i due reparti sommano **4**: sempre 4, anche se incitano in due, e lo stesso eroe non può incitare due round di fila.
+**La mossa dei nemici.** A ogni round, prima che parlino, tirate un dado da sei per ogni gruppo e ditela a voce alta: **1-2 assale** (per difendersi 3 in più), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica, per difendersi, 5 in più). Il reparto che resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Un reparto non ripete l'ordine del round prima. Un reparto con metà soldati o meno toglie 2 dal rosso. Se un eroe incita, i due reparti sommano **4**: sempre 4, anche se incitano in due, e lo stesso eroe non può incitare due round di fila.
 
 **Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro attacca
 un gruppo a scelta e tira un bianco per ogni gruppo ancora in piedi, tranne quello appena investito dal paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,

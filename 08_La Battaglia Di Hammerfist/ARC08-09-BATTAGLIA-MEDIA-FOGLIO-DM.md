@@ -110,7 +110,7 @@ bruciato non serve neanche a lui.
 
 **Col rosso si attacca, col bianco si difende il proprio reparto.**
 
-**Al round 1** davanti a ogni reparto c'è un gruppo di **Fanti**: 11 mercenari, **20** per colpirli, **30** per difendersi. La **mossa** di ogni gruppo si tira con un dado da sei: **1-2 si lancia** (per difendersi 3 in più), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica, per difendersi, 5 in più). Il reparto che resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Un reparto non ripete l'ordine del round prima. Un reparto con 3 soldati o meno toglie 2 dal rosso. Gli altri numeri dei mercenari sono al §2.
+**Al round 1** davanti a ogni reparto c'è un gruppo di **Fanti**: 11 mercenari, **20** per colpirli, **30** per difendersi. La **mossa** di ogni gruppo si tira con un dado da sei: **1-2 assale** (per difendersi 3 in più), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica, per difendersi, 5 in più). Il reparto che resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Un reparto non ripete l'ordine del round prima. Un reparto con 3 soldati o meno toglie 2 dal rosso. Gli altri numeri dei mercenari sono al §2.
 
 | Passo | Chi parla | Chi tira, e che dado | A che numero arrivare | Che cosa si segna, e dove |
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
@@ -149,7 +149,7 @@ Ai dadi dei reparti si sommano anche **4** se un eroe del settore incita, per qu
 Ogni round cominciate voi: barrate sulla mappa la casella del round, mettete i Picchieri nei posti vuoti, dite i due numeri di ogni
 gruppo, leggete il riquadro.
 
-### Round 1 · Alla strada
+### Round 1 · Alla strada (tacca sotto 3 caduti)
 
 Quattro gruppi di Fanti: **20** per colpirli, **30** per difendersi. Fate i sette passi ad alta
 voce, uno per volta. Al passo 7 contate con i giocatori, settore per settore.
@@ -159,7 +159,7 @@ voce, uno per volta. Al passo 7 contate con i giocatori, settore per settore.
 > *Escono dal bosco a file di sei, e a metà dell'aia le file si aprono da sole.
 > Nessuno grida ordini. Hanno le guance scavate e gli scudi tenuti bene.*
 
-### Round 2 · Le picche
+### Round 2 · Le picche (tacca sotto 3 caduti)
 
 Si gioca come il primo.
 
@@ -169,7 +169,7 @@ Si gioca come il primo.
 > *Le picche passano sopra le spalle dei primi. Chi le porta cammina piano,
 > al passo di un tamburo che ha la pelle bagnata e suona sordo.*
 
-### Round 3 · L'emergenza: il fumo dalla stalla
+### Round 3 · L'emergenza: il fumo dalla stalla (tacca sotto 4 caduti)
 
 Leggete il riquadro **prima** che parlino degli ordini, poi dite la regola: servono due eroi, oppure
 Nala da sola. Andarci è l'azione del round, anche per Nala. Se ci va chi serve, l'emergenza riesce. Altrimenti va male: **segnate subito una tacca** in un settore, a scelta loro.
@@ -183,7 +183,7 @@ Nala da sola. Andarci è l'azione del round, anche per Nala. Se ci va chi serve,
 - **Riesce**: il ragazzo esce tirando l'ultimo mulo per la cavezza. Nessuna tacca.
 - **Va male**: esce il ragazzo, senza muli. Segnate subito una tacca.
 
-### Round 4 · Il capitano
+### Round 4 · Il capitano (tacca sotto 4 caduti)
 
 Mettete il segnalino del capitano Scorzanera sul suo cerchio al centro della mappa. Da adesso
 tutti i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Ai giocatori dite questi, già aumentati. Spiegate la sfida: si può sfidare **una volta sola**, in questo
@@ -195,7 +195,7 @@ round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 > spalla come un badile. Dice due parole a uno zoppo, gli toglie lo zaino e lo manda in
 > seconda fila. Poi guarda il mulino.*
 
-### Round 5 · Il freddo
+### Round 5 · Il freddo (tacca sotto 5 caduti)
 
 Dite che i mercenari spingono di più e che da adesso in ogni settore ne devono cadere **5**. Poi dite quante tacche ha ogni settore e, se nessuno ha ancora sfidato il capitano, che restano due
 round per farlo.
@@ -205,7 +205,7 @@ round per farlo.
 > *Il fango dell'aia comincia a indurire, e i passi fanno un rumore diverso. Un
 > picchiere si ferma, raccoglie da terra una manciata di farina e se la mette in tasca.*
 
-### Round 6 · L'ultima luce
+### Round 6 · L'ultima luce (tacca sotto 5 caduti)
 
 Dite che dopo questo round fa buio.
 
@@ -365,7 +365,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 
 | Regola di stasera | Nel libretto dell'assedio, che stasera non vale |
 |---|---|
-| A ogni round i nemici annunciano la mossa: si lanciano, alzano gli scudi, puntano le picche | non c'è |
+| A ogni round i nemici annunciano la mossa: assalgono, alzano gli scudi, puntano le picche | non c'è |
 | Un reparto con metà soldati o meno toglie **2** dal rosso | non c'è |
 | Si segna una tacca se in un settore ne cadono meno di **3** nei round 1-2, meno di **4** nei round 3-4, meno di **5** nei round 5-6; niente tacca se sono caduti tutti i gruppi | meno di 2 |
 | Niente morale: emergenza fallita o duello perso costano una tacca | il morale |

@@ -68,7 +68,7 @@ def ordine_vuoto(turno):
 
 def regola_ordini(blocco):
     """Le due righe sotto gli ordini: la mossa dei nemici e il reparto dimezzato."""
-    return " ".join(re.search(r"(?m)^Il gruppo si lancia .*\nCon .*$", blocco).group(0).split("\n"))
+    return " ".join(re.search(r"(?m)^Il gruppo assale .*\nCon .*$", blocco).group(0).split("\n"))
 
 
 def foglio(testo, nome):
