@@ -711,20 +711,20 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 4 ; AQ23 ; Ala est, piegata verso l'altare: 10 guerrieri, 4 balestrieri, 2 capi
 @mark 5 ; AE22 ; I 12 balestrieri del centro, dietro le file: sparano sopra le teste
 @mark 6 ; AH23 ; I 6 capi del centro
-@mark 7 ; AH29 ; Re Thorek XIII (8 PF, avvelenato: Guarigione CD 25 ogni round, al terzo fallimento muore)
-@mark 8 ; AG30 ; Madre Dagmar Forgiapietra (Clr 14: 20 pf, un solo Muro di Pietra)
-@mark 9 ; AK30 ; Cantitrici della Pietra (se sopravvissute) (Clr/Brd 11)
-@mark 10 ; AF29 ; Borin Giuraferro (Ftr)
-@mark 11 ; BA27 ; Dara Occhiolesto (Rgr)
-@mark 12 ; AI29 ; Harbek Runaforte (Clr)
-@mark 13 ; O27 ; Nala Cantapietre (Brd)
-@mark 14 ; AH2 ; ONDATA 1 (round 3-4): Orchi Berserker (GS 1/2 (furia +4 For))
-@mark 15 ; AH3 ; ONDATA 2 (round 5-6): Hobgoblin + Sergente (GS 1/2-1)
-@mark 16 ; AH4 ; ONDATA 3 (round 7-8): Bugbear Assassini (GS 9, furtivo +4d6)
+@mark 7 ; AH29 ; Re Thorek XIII (8 pf, avvelenato: Guarigione CD 25 ogni round, al terzo fallimento muore)
+@mark 8 ; AG30 ; Madre Dagmar Forgiapietra, detta Dana (chierica 12, cantante divina 3: 20 pf, un solo Muro di Pietra)
+@mark 9 ; AK30 ; Cantitrici della Pietra (se sopravvissute: chieriche 8, barde 4)
+@mark 10 ; AF29 ; Borin Giuraferro (guerriero)
+@mark 11 ; BA27 ; Dara Occhiolesto (ranger)
+@mark 12 ; AI29 ; Harbek Runaforte (chierico)
+@mark 13 ; O27 ; Nala Cantapietre (barda)
+@mark 14 ; AH2 ; ONDATA 1 (round 3-4): orchi berserker (GS 2, in ira +4 a Forza)
+@mark 15 ; AH3 ; ONDATA 2 (round 5-6): hobgoblin (GS 2) e il loro sergente (GS 5)
+@mark 16 ; AH4 ; ONDATA 3 (round 7-8): bugbear assassini (GS 9, furtivo +4d6)
 @mark 17 ; AH1 ; GRIMJAW + Guardie Nere orog: corno al round 11, ingresso al round 12; se Grimjaw è abbattuto, al round 12 entra il capitano minore con le dieci guardie ed esce al round 13 (posizione suggerita: AH1); se è fuggito entra lui, ferito
 @path Rotta d'assalto delle ondate (porta → schieramento) ; AH5 AH13 AH18 ; #d62828
-@path Ondata 3: bugbear in aggiramento ovest ; AF5 Y11 Y18 ; #8c2fb8
-@path Ondata 3: bugbear in aggiramento est ; AJ5 AQ11 AQ18 ; #8c2fb8
+@path Ondata 3: bugbear in aggiramento ovest ; AF5 AF6 Y11 Y18 ; #8c2fb8
+@path Ondata 3: bugbear in aggiramento est ; AI5 AI6 AP11 AP18 ; #8c2fb8
 @path Grimjaw e le guardie (round 12): dalla porta al centro dello schieramento ; AG2 AG6 AG12 AG18 ; #1a1a1a
 @zone AF26-AJ30 ; Altare di Moradin: piattaforma circolare 6 m, +3 m, pietra nera con rune d'oro
 @cartellino AH28 ; altare di Moradin | +3 m
@@ -753,14 +753,14 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Ondata | Round | Forze | Tattica |
 |---|---|---|---|
 | 1 | 3-4 | 30 Orchi Berserker (furia +4 For, −2 CA) | carica cieca sul centro dello schieramento — imbuto alla porta |
-| 2 | 5-6 | 20 Hobgoblin + Sergente (immuni paura) | muro di scudi, fiancheggiamento coordinato (+2), sergente +1 att entro 6 m |
+| 2 | 5-6 | 20 hobgoblin e il loro sergente (hanno paura come gli altri) | muro di scudi, fiancheggiamento coordinato (+2), sergente +1 di morale agli hobgoblin entro 3 m |
 | 3 | 7-8 | 15 Bugbear Assassini (`Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`: furtivo +4d6, Nascondersi +17) | aggiramento sui fianchi (rotte viola) e, con 5 di loro, dal condotto della sorgente alle spalle dell'altare; bersaglio Re Thorek — INTERROTTI dall'Apparizione (round 9-10) |
 | Finale | corno all'11, ingresso al 12 | Grimjaw + 10 Guardie Nere orog (`Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`) se vivo; altrimenti capitano hobgoblin → auto-ritirata | entra dalla porta sulla rotta nera, punta l'altare; sfida personale o ritirata strategica `[CANONE — DM 2026-10-19, D11]` |
 
 ### ✨ ROUND 9-10 — L'APPARIZIONE (climax):
 - La Sfera dorata tricolore si manifesta 3 m sopra l'altare (✨ AH27), pulsa 3 volte, ESPLODE: **Thorik, Tordek, Artemis, Hella** emergono — transizione PNG pregen → veri PG (giocatori al controllo dal round 11)
 - **Alleati:** +6 morale (da −4 a +2), cura 2d8 a tutti (`[CANONE — DM 2026-10-18]`, scheda di Dana nella guida), immunità alla paura 1h, *Rimuovi Paura* automatico
-- **Nemici:** TS Volontà CD 20 o **spaventati** 10 round (guida; l'atlante usa CD 25/scossi — usare la guida); hobgoblin −2 per 5 round; Grimjaw, quando entra al round 12, TS CD 18 o perde 1 round
+- **Nemici:** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round; i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga; Grimjaw, quando entra al round 12, fa Volontà CD 18 o perde 1 round `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 - **Area:** *Consacrazione* permanente + luce dorata (*Luce del Giorno*); le armi naniche contano come magiche +1; occhi di rubino delle 10 statue accesi
 
 ### 🌍 AMBIENTE

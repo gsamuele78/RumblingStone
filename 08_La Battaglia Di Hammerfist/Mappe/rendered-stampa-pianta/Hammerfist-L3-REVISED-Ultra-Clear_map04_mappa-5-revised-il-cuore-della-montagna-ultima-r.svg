@@ -629,12 +629,12 @@
 <path d="M984 283L984 507L984 647" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
 <path d="M984 283L984 507L984 647" fill="none" stroke="#d62828" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M984 647L980.5 640.94L987.5 640.94Z" fill="#d62828"/>
-<path d="M928 283L732 451L732 647" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M928 283L732 451L732 647" fill="none" stroke="#8c2fb8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M928 283L928 311L732 451L732 647" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
+<path d="M928 283L928 311L732 451L732 647" fill="none" stroke="#8c2fb8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M732 647L728.5 640.94L735.5 640.94Z" fill="#8c2fb8"/>
-<path d="M1040 283L1236 451L1236 647" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M1040 283L1236 451L1236 647" fill="none" stroke="#8c2fb8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1236 647L1232.5 640.94L1239.5 640.94Z" fill="#8c2fb8"/>
+<path d="M1012 283L1012 311L1208 451L1208 647" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
+<path d="M1012 283L1012 311L1208 451L1208 647" fill="none" stroke="#8c2fb8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1208 647L1204.5 640.94L1211.5 640.94Z" fill="#8c2fb8"/>
 <path d="M956 199L956 311L956 479L956 647" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
 <path d="M956 199L956 311L956 479L956 647" fill="none" stroke="#1a1a1a" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M956 647L952.5 640.94L959.5 640.94Z" fill="#1a1a1a"/>
