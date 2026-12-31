@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 10
-tipo: Medium monstrous humanoid, 10d10
+tipo: Medium monstrous humanoid, Guerriero 10
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
