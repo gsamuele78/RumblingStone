@@ -1,6 +1,6 @@
 # Il mulino e il granaio
 
-<!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Yrsa, Harbek, Dara, Nala), dopo la scaramuccia (ARC08-05) o anche senza averla giocata. Una copia a testa; i due fogli in fondo e la pagina del duello si stampano una volta sola. Le mosse del nemico stanno in ARC08-09, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, dette con altre parole: per colpirli = DU, per difendervi = 22 + AU, soldati = PFU. Le parole sono quelle del glossario del 31/12: Attaccare, Resistere, Incitare, azione, banda, emergenza. Le regole di prova sono elencate in ARC08-09 §7. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
+<!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Yrsa, Harbek, Dara, Nala), dopo la scaramuccia (ARC08-05) o anche senza averla giocata. Una copia a testa; i due fogli in fondo e la pagina del duello si stampano una volta sola. Le mosse del nemico stanno in ARC08-09, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, dette con altre parole: per colpirli = DU, per difendervi = 22 + AU, soldati = PFU. Le parole sono quelle del glossario del 31/12: Attaccare, Resistere, Incitare, azione, gruppo, emergenza. Le regole di prova sono elencate in ARC08-09 §7. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
 campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, le due mappe, i segnalini da ritagliare e
@@ -54,10 +54,10 @@ la farina. Dovete difenderli per **sei round**: poi fa buio, e i mercenari torna
 |---|---|
 | **DM** | *Dungeon Master*, la persona che conduce la serata. Racconta che cosa succede, muove i mercenari e vi dice i loro numeri |
 | **eroe** | il personaggio che giocate voi, uno a testa |
-| **reparto** | un gruppo di vostri soldati, tutti nani, che combatte insieme. Ne avete uno a testa |
-| **banda** | un gruppo di mercenari che combatte insieme |
+| **reparto** | una squadra di vostri soldati, tutti nani, che combatte insieme. Ne avete uno a testa |
+| **gruppo** | mercenari che combattono insieme: sulla mappa, un cerchio |
 | **settore** | un posto da difendere. Stasera sono due: il **Mulino** e il **Granaio** |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per una banda, più piccolo e col nome per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per un gruppo, più piccolo e col nome per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia |
 | **per colpirli** | il numero a cui dovete arrivare col dado rosso per far cadere dei mercenari |
 | **per difendervi** | il numero a cui dovete arrivare col dado bianco per non perdere soldati |
@@ -70,7 +70,7 @@ la farina. Dovete difenderli per **sei round**: poi fa buio, e i mercenari torna
 | Settore | Giocatore | Il vostro reparto | Soldati |
 |---|---|---|---|
 | **Mulino** | **Yrsa**, portastendardo | la **Guardia**, segnalino con la torre | 6 |
-| **Mulino** | **Nala**, barda | i **Veterani di Nala**, segnalino con lo scudo | 6 |
+| **Mulino** | **Nala**, bardo | i **Veterani di Nala**, segnalino con lo scudo | 6 |
 | **Granaio** | **Harbek**, chierico | i **Veterani di Harbek**, segnalino con lo scudo | 6 |
 | **Granaio** | **Dara**, ranger | i **Balestrieri**, segnalino con la balestra | 6 |
 
@@ -84,8 +84,8 @@ col vostro eroe.
 1. Mettete in mezzo la mappa della battaglia. Quella del duello resta da parte.
 2. Mettete i quattro quadrati al loro posto, come nel disegno, e sotto ognuno
    il segnalino del suo eroe. I quadrati non si spostano mai.
-3. Il DM mette un cerchio davanti a ogni quadrato: sono i **Fanti**, bande di
-   mercenari. Accanto a ognuna scrive a matita **11**, il numero dei suoi mercenari.
+3. Il DM mette un cerchio davanti a ogni quadrato: sono i **Fanti**, gruppi di
+   mercenari. Accanto a ognuno scrive a matita **11**, il numero dei suoi mercenari.
 4. Ogni settore prende il suo foglio («Il foglio del Mulino» o «Il foglio del Granaio») e una matita.
    Ognuno prende un dado **rosso** e uno **bianco** da venti facce; Harbek anche uno da quattro.
 
@@ -100,18 +100,18 @@ col vostro eroe.
 
           IL MULINO         |        |           IL GRANAIO
 
-  ( ) cerchio = banda di mercenari   [ ] quadrato = reparto di nani   < > segnalino piccolo = eroe
+  ( ) cerchio = gruppo di mercenari   [ ] quadrato = reparto di nani   < > segnalino piccolo = eroe
 ```
 
-**Chi combatte contro chi.** Ogni reparto combatte con la banda che ha di fronte.
-Una banda cade quando non ha più mercenari; fino a quel momento attacca con gli
+**Chi combatte contro chi.** Ogni reparto combatte con il gruppo che ha di fronte.
+Un gruppo cade quando non ha più mercenari; fino a quel momento attacca con gli
 stessi numeri, anche se gliene resta uno. **Vale anche per voi**: un reparto con un
 soldato solo tira come uno al completo.
 
-Quando una banda cade, il suo posto resta vuoto fino alla fine del round.
-Ogni banda caduta è sostituita, all'inizio del round dopo, da una banda di **Picchieri** (cerchio col fondo rigato). I mercenari sono tanti, e non li finirete.
+Quando un gruppo cade, il suo posto resta vuoto fino alla fine del round.
+Ogni gruppo caduto è sostituito, all'inizio del round dopo, da un gruppo di **Picchieri** (cerchio col fondo rigato). I mercenari sono tanti, e non li finirete.
 
-| Banda | Mercenari | Per colpirli | Per difendervi |
+| Gruppo | Mercenari | Per colpirli | Per difendervi |
 |---|---|---|---|
 | **Fanti** | 11 | 20 | 30 |
 | **Picchieri** | 10 | 22 | 34 |
@@ -173,13 +173,13 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 - **Se non ci arrivate**, i mercenari guadagnano terreno: **segnate una tacca**, cioè barrate sulla mappa una delle tre
   caselle di quel settore.
 
-**La tacca non si segna**, anche se ne sono caduti pochi, in due casi: se sono cadute
-tutte e due le bande del settore, oppure, al Granaio, se in questo round Harbek ha lanciato *muro di pietra*.
+**La tacca non si segna**, anche se ne sono caduti pochi, in due casi: se sono caduti
+tutti e due i gruppi del settore, oppure, al Granaio, se in questo round Harbek ha lanciato *muro di pietra*.
 
 I numeri non cambiano nemmeno quando avete perso l'altro settore e gli eroi sono tutti lì.
 
 **Un settore è perso** quando segnate la **terza tacca**, oppure quando nessuno dei suoi due
-reparti ha più soldati. I reparti rimasti si ritirano e non giocano più. Le bande che aveva davanti escono dal gioco.
+reparti ha più soldati. I reparti rimasti si ritirano e non giocano più. I gruppi che aveva davanti escono dal gioco.
 
 Dal round dopo gli eroi di quel settore passano nell'altro. Lì possono combattere, incitare i soldati,
 andare all'emergenza e sfidare il capitano nemico. Il canto di Nala e gli incantesimi di Harbek invece valgono solo nel loro settore.
@@ -188,21 +188,21 @@ andare all'emergenza e sfidare il capitano nemico. Il canto di Nala e gli incant
 
 ## Il round, passo per passo
 
-1. **Il DM parla.** Barra sulla mappa la casella del round, mette le bande nuove nei posti vuoti e dice i due numeri di
-   ognuna. Se è successo qualcosa, ve lo racconta adesso.
+1. **Il DM parla.** Barra sulla mappa la casella del round, mette i gruppi nuovi nei posti vuoti e dice i due numeri di
+   ognuno. Se è successo qualcosa, ve lo racconta adesso.
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Se c'è un'emergenza, decidete per prima cosa chi ci va.
    Se volete usare la ruota o i sacchi, ditelo adesso.
-3. **Dite e scrivete.** Prima di tirare, ognuno scrive sul foglio l'ordine, l'azione e la banda scelta. Dopo non si cambia più.
+3. **Dite e scrivete.** Prima di tirare, ognuno scrive sul foglio l'ordine, l'azione e il gruppo scelto. Dopo non si cambia più.
 4. **Le azioni.** Comincia il Mulino, poi il Granaio. Chi canta o incita lo dice per primo.
    Chi attacca tira il suo dado rosso.
-5. **I dadi rossi.** Uno per reparto, contro la banda di fronte. Lo tira chi gioca l'eroe di quel reparto, anche se
+5. **I dadi rossi.** Uno per reparto, contro il gruppo di fronte. Lo tira chi gioca l'eroe di quel reparto, anche se
    ha già tirato il rosso per l'azione: sono due tiri. Al quinto round c'è l'ondata: i mercenari si buttano tutti avanti e, se un reparto resiste,
-   cadono **2** mercenari della banda di fronte, senza tirare. Contateli fra i caduti.
-6. **I dadi bianchi.** Attaccano le bande ancora in piedi. Ognuno tira un bianco per il suo
-   reparto, contro la banda di fronte. Se è caduta, o l'ha appena travolta la ruota, non si tira.
+   cadono **2** mercenari del gruppo di fronte, senza tirare. Contateli fra i caduti.
+6. **I dadi bianchi.** Attaccano i gruppi ancora in piedi. Ognuno tira un bianco per il suo
+   reparto, contro il gruppo di fronte. Se è caduto, o l'ha appena travolto la ruota, non si tira.
 7. **Il conto.** Settore per settore, quanti ne sono caduti? Quelli abbattuti da Dara contano nel settore
    dove stavano. Se sono meno di 4, o meno di 5 dal terzo round in poi, segnate una tacca sulla mappa,
-   a meno che siano cadute tutte e due le bande o ci sia il muro di pietra. Poi abbassate il morale per i reparti e i settori
+   a meno che siano caduti tutti e due i gruppi o ci sia il muro di pietra. Poi abbassate il morale per i reparti e i settori
    persi, e per la sfida se l'avete persa: vale dal round dopo.
 
 **Chi segna.** Sulla mappa il DM segna il round e i mercenari rimasti, voi segnate le tacche e il
@@ -212,14 +212,14 @@ morale. Sul foglio voi segnate i soldati persi e i caduti nel settore.
 
 Ognuno dà un ordine solo al suo reparto, a ogni round. Ai numeri scritti qui sommate il morale.
 
-| Ordine | Che cosa fa il reparto | Guardia | Veterani | Balestrieri |
+| Ordine | Che cosa fanno i soldati | Guardia | Veterani | Balestrieri |
 |---|---|---|---|---|
-| **Attaccare** | attacca e si difende | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+21** | rosso **+9**, bianco **+18** |
-| **Caricare** | attacca con più forza, ma resta scoperto | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+19** | rosso **+11**, bianco **+16** |
-| **Resistere** | non attacca: pensa solo a difendersi | niente rosso, bianco **+26** | niente rosso, bianco **+27** | niente rosso, bianco **+22** |
+| **Attaccare** | i soldati combattono normalmente | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+21** | rosso **+9**, bianco **+18** |
+| **Caricare** | attaccano con più forza, ma restano scoperti | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+19** | rosso **+11**, bianco **+16** |
+| **Resistere** | non attaccano, pensano solo a difendersi | niente rosso, bianco **+26** | niente rosso, bianco **+27** | niente rosso, bianco **+22** |
 
 - **Non si carica per due round di fila.** Dopo una carica, nel round dopo il reparto attacca o resiste.
-- **Chi resiste aiuta il suo eroe.** Se il reparto resiste e il suo eroe combatte, sommate altri **4** al dado dell'eroe.
+- **Chi resiste aiuta il suo eroe.** Se il reparto resiste e il suo eroe combatte, sommate altri **4** al dado rosso dell'eroe.
 
 ## L'azione: che cosa fa l'eroe
 
@@ -228,7 +228,7 @@ anche nell'altro.
 
 **Tutti:**
 
-- **Combattere.** Scegliete una banda del vostro settore; Dara anche dell'altro. Tirate il dado rosso, sommate il
+- **Combattere.** Scegliete un gruppo del vostro settore; Dara anche dell'altro. Tirate il dado rosso, sommate il
   numero dell'eroe e guardate la tabella del rosso: **Yrsa +23**, **Dara +20**, **Nala +14**,
   **Harbek +13**. Se il vostro reparto resiste, sommate altri **4**.
 - **Incitare i soldati.** In questo round i reparti del vostro settore sommano **4** a tutti i loro dadi, rossi e bianchi.
@@ -243,7 +243,7 @@ anche nell'altro.
 
 **Solo Harbek**, ogni incantesimo una volta, nel Granaio:
 
-- ***Colpo infuocato*** e ***barriera di lame***. Scegliete una banda e tirate il
+- ***Colpo infuocato*** e ***barriera di lame***. Scegliete un gruppo e tirate il
   dado da quattro facce: cadono tanti mercenari quanti ne indica il dado, più 1. Poi il DM tira un
   dado da venti: con **17 o più** ne cade solo la metà, arrotondata in giù.
 - ***Cura ferite leggere di massa***. Scegliete un reparto che ha ancora soldati e
@@ -258,8 +258,8 @@ Morale, Incitare e Cantare aiutano solo i dadi dei reparti, e si sommano fra lor
 La ruota e i sacchi si usano **una volta sola in tutta la battaglia**, e **non costano l'azione**. Lo
 dice un eroe del settore mentre ne parlate, al passo 2. Dopo, barrate la casella sul foglio.
 
-- **Al Mulino, la ruota.** Si rompe il ghiaccio e la ruota riparte. Scegliete una banda del Mulino:
-  cadono subito **3** mercenari, e in questo round quella banda non attacca. Anche questi 3 contano fra i caduti.
+- **Al Mulino, la ruota.** Si rompe il ghiaccio e la ruota riparte. Scegliete un gruppo del Mulino:
+  cadono subito **3** mercenari, e in questo round quel gruppo non attacca. Anche questi 3 contano fra i caduti.
 - **Al Granaio, la barricata di sacchi.** In questo round i reparti del Granaio sommano **6** al dado bianco.
 
 **Non sapete che cosa scegliere, al primo round?** I reparti attaccano, Nala canta, gli altri eroi combattono.
@@ -272,7 +272,7 @@ Dal secondo round guardate quanti mercenari vi mancano per non segnare la tacca,
 È il primo round, giocato da altri. Leggetelo una volta con la mappa davanti. A voi
 usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa.
 
-**1 · Il DM parla.** Davanti al Mulino ci sono due bande di Fanti: 20 per colpirli,
+**1 · Il DM parla.** Davanti al Mulino ci sono due gruppi di Fanti: 20 per colpirli,
 30 per difendersi. Il morale è 1.
 
 **2 e 3 · Ne parlano, poi scrivono.** Yrsa e Nala ordinano tutte e due al reparto di
@@ -293,7 +293,7 @@ usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa
 **4 · Le azioni.**
 
 - Nala canta, senza tirare dadi. Da adesso i due reparti del Mulino sommano 1.
-- Yrsa attacca la banda di sinistra. Sul dado rosso esce 6, e 6 + 23 = **29**. Supera
+- Yrsa attacca il gruppo di sinistra. Sul dado rosso esce 6, e 6 + 23 = **29**. Supera
   20 di 9: cadono **2** mercenari. Morale e canto non si sommano, perché è un eroe.
 
 **5 · I dadi rossi.**
@@ -303,7 +303,7 @@ usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa
 - I Veterani, a destra. Sul dado esce 9, e 9 + 10 + 1 + 1 = **21**. Supera 20 di 1:
   cade **1** mercenario.
 
-**6 · I dadi bianchi.** Le due bande sono in piedi, e attaccano.
+**6 · I dadi bianchi.** I due gruppi sono in piedi, e attaccano.
 
 - La Guardia. Sul dado esce 7, e 7 + 22 + 1 + 1 = **31**. Arriva a 30: nessun soldato perso.
 - I Veterani. Sul dado esce 3, e 3 + 21 + 1 + 1 = **26**. È più basso di 4: perdono
@@ -365,13 +365,13 @@ da quel momento potete sfidarlo. In battaglia non potete attaccarlo: lo si affro
 
 ## Se succede questo
 
-- **La banda che volevate attaccare è già caduta in questo round.** Reparto o eroe,
-  attaccate l'altra banda del settore. Se sono cadute tutte e due, non si tira.
-- **Fate cadere più mercenari di quanti ne ha la banda.** Contano solo quelli che c'erano.
+- **Il gruppo che volevate attaccare è già caduto in questo round.** Reparto o eroe,
+  attaccate l'altro gruppo del settore. Se sono caduti tutti e due, non si tira.
+- **Fate cadere più mercenari di quanti ne ha il gruppo.** Contano solo quelli che c'erano.
 - **Un eroe è ferito.** Nel round dopo, se combatte, toglie 2 dal suo dado. Poi la ferita non conta più, anche se l'eroe ha fatto altro. Nel duello non conta.
   Guardate la riga della tabella: se dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. Dal round dopo, l'altro reparto del
-  settore tira un bianco per ogni banda ancora in piedi, tranne quella travolta dalla ruota, e un rosso solo, contro una banda a scelta. L'eroe rimasto senza
+  settore tira un bianco per ogni gruppo ancora in piedi, tranne quello travolto dalla ruota, e un rosso solo, contro un gruppo a scelta. L'eroe rimasto senza
   reparto continua a fare la sua azione.
 
 <!-- nuova-pagina -->
@@ -497,7 +497,7 @@ Attaccare    rosso + 11   bianco + 22      rosso + 10   bianco + 21
 Caricare     rosso + 13   bianco + 20      rosso + 12   bianco + 19
 Resistere    non si tira  bianco + 26      non si tira  bianco + 27
 Non si carica per due round di fila. Se il reparto resiste e il suo eroe combatte, sommate altri 4 al dado dell'eroe.
-Al round 5, l'ondata: se il reparto resiste, cadono 2 mercenari della banda di fronte.
+Al round 5, l'ondata: se il reparto resiste, cadono 2 mercenari del gruppo di fronte.
              a ogni dado dei reparti sommate il morale, da -2 a +1
 
 AZIONE       Yrsa   Combattere: rosso + 23
@@ -509,7 +509,7 @@ AZIONE       Yrsa   Combattere: rosso + 23
              tutte  Incitare i soldati: in questo round i due reparti del Mulino sommano 4 a tutti i loro dadi. Lo stesso eroe non può incitare per due round di fila
              Nala   □ ha cantato: da adesso i due reparti sommano 1 ai loro dadi
 
-UNA VOLTA    □ La ruota, non costa l'azione: cadono 3 mercenari di una banda, e in questo round quella banda non attacca
+UNA VOLTA    □ La ruota, non costa l'azione: cadono 3 mercenari di un gruppo, e in questo round quel gruppo non attacca
 
 round | caduti qui | ordine Yrsa   | azione Yrsa   | ordine Nala   | azione Nala
   1   |  □ □ □ □   | _____________ | _____________ | _____________ | _____________
@@ -518,7 +518,7 @@ round | caduti qui | ordine Yrsa   | azione Yrsa   | ordine Nala   | azione Nala
   4   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano cadute tutte e due le bande
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano caduti tutti e due i gruppi
          dal round 2, sotto ogni ordine:  □ avete appena caricato (in questo round non potete)
          contano anche i mercenari che Dara fa cadere qui
 
@@ -548,11 +548,11 @@ Attaccare    rosso + 10   bianco + 21      rosso + 9    bianco + 18
 Caricare     rosso + 12   bianco + 19      rosso + 11   bianco + 16
 Resistere    non si tira  bianco + 27      non si tira  bianco + 22
 Non si carica per due round di fila. Se il reparto resiste e il suo eroe combatte, sommate altri 4 al dado dell'eroe.
-Al round 5, l'ondata: se il reparto resiste, cadono 2 mercenari della banda di fronte.
+Al round 5, l'ondata: se il reparto resiste, cadono 2 mercenari del gruppo di fronte.
              a ogni dado dei reparti sommate il morale, da -2 a +1
 
 AZIONE       Harbek  Combattere: rosso + 13
-             Harbek  Colpo infuocato o barriera di lame: scegliete una banda e
+             Harbek  Colpo infuocato o barriera di lame: scegliete un gruppo e
                      tirate il dado da quattro. Cadono tanti mercenari quanti ne
                      indica il dado, più 1. Poi tira il DM: con 17 o più ne cade
                      solo la metà, arrotondata in giù
@@ -573,7 +573,7 @@ round | caduti qui | ordine Harbek | azione Harbek | ordine Dara   | azione Dara
   4   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano cadute tutte e due le bande o che Harbek abbia lanciato muro di pietra
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano caduti tutti e due i gruppi o che Harbek abbia lanciato muro di pietra
          dal round 2, sotto ogni ordine:  □ avete appena caricato (in questo round non potete)
          i mercenari che Dara fa cadere al Mulino contano al Mulino
 

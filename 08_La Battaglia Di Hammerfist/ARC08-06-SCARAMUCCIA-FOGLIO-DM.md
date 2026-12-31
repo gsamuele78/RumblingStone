@@ -18,7 +18,7 @@
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
 - la mappa del ponte e i segnalini da ritagliare, su fogli a parte, solo fronte e in orizzontale. I segnalini sono due quadrati per i reparti di nani, tre
-  cerchi per le bande (due di Tagliaborse e una di Mazzieri) e quattro segnalini più piccoli col nome, uno per eroe. Quello col carro stasera non serve;
+  cerchi per i gruppi (due di Tagliaborse e uno di Mazzieri) e quattro segnalini più piccoli col nome, uno per eroe. Quello col carro stasera non serve;
 - le quattro pagine degli eroi, una per giocatore: Yrsa, Harbek, Dara, Nala. Servono anche per la battaglia dopo.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
@@ -52,27 +52,27 @@ annotate alla fine.
 A ogni round dite ai giocatori due numeri: quello **per colpirli**, a cui devono arrivare col dado
 rosso, e quello **per difendersi**, a cui devono arrivare col bianco.
 
-| Banda | Quante | Briganti in ognuna | Per colpirli | Per difendersi |
+| Gruppo | Quanti | Briganti in ognuno | Per colpirli | Per difendersi |
 |---|---|---|---|---|
 | **Tagliaborse** | 2 | 11 | **20** | **30** |
 | **Mazzieri** | 1 | 10 | **22** | **34** |
 
-**Il conto di ogni banda lo tenete voi**, sotto gli occhi di tutti: scrivete a matita
+**Il conto di ogni gruppo lo tenete voi**, sotto gli occhi di tutti: scrivete a matita
 sulla mappa, accanto al cerchio, quanti briganti ne restano. I giocatori
 barrano una casella per ogni caduto, in una fila sola: è il totale.
 
-Se cadono più briganti di quanti ne restavano nella banda, contano solo
+Se cadono più briganti di quanti ne restavano nel gruppo, contano solo
 quelli che c'erano: ditelo, e fate barrare le caselle giuste.
 
-**Servono anche i Mazzieri.** Le due bande di Tagliaborse fanno 22 briganti, e ne servono 23. Chi le
-abbatte tutte e due deve ancora far cadere almeno un Mazziere.
+**Servono anche i Mazzieri.** I due gruppi di Tagliaborse fanno 22 briganti, e ne servono 23. Chi li
+abbatte tutti e due deve ancora far cadere almeno un Mazziere.
 
 **Il paiolo e la spinta nel fiume** si usano una volta sola in tutta la
 battaglia, e costano l'azione di un eroe.
 
-- **Rovesciare il paiolo**: togliete **2** briganti dalla banda scelta. In questo round quella banda non attacca,
-  e contro di lei non si tira il bianco.
-- **Spingerli nel fiume**: solo contro la banda di sinistra. Il giocatore tira il rosso e somma il numero con cui
+- **Rovesciare il paiolo**: togliete **2** briganti dal gruppo scelto. In questo round quel gruppo non attacca,
+  e contro quei briganti non si tira il bianco.
+- **Spingerli nel fiume**: solo contro il gruppo di sinistra. Il giocatore tira il rosso e somma il numero con cui
   l'eroe combatte. Se supera di almeno 5 il numero per colpirli, cioè se arriva a **25** coi Tagliaborse e a **27** coi
   Mazzieri, togliete **4** briganti. Altrimenti non ne cade nessuno, e l'eroe è ferito: nel round dopo, se combatte, toglie 2. Non tocca a voi suggerirlo. Se alla fine del
   round 2 nessuno ne ha parlato, indicate sulla mappa il paiolo e il punto dove manca il parapetto, e rileggete le due
@@ -80,10 +80,10 @@ battaglia, e costano l'azione di un eroe.
 
 **Tre regole da tenere d'occhio.** Un reparto non può caricare per due round di fila. Quando un eroe incita i soldati, i due
 reparti sommano **4** ai loro dadi: sempre 4, anche se incitano in due. Lo stesso eroe non può incitare per due round di fila. Se un reparto
-resiste e l'eroe di quella coppia combatte, l'eroe somma altri **4** al suo dado.
+resiste e l'eroe di quella coppia combatte, l'eroe somma altri **4** al suo dado rosso.
 
 **Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro toglie 1 da tutti i suoi dadi, attacca
-una banda a scelta e tira un bianco per ogni banda ancora in piedi, tranne quella appena investita dal paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,
+un gruppo a scelta e tira un bianco per ogni gruppo ancora in piedi, tranne quello appena investito dal paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,
 e si alternano come sul foglio.
 
 **Chi li guida.** Una donna col cappello di feltro, che resta sull'altra riva.
@@ -102,7 +102,7 @@ caricare per due round di fila, il 4 che si somma quando un eroe incita, il 4 in
 ferito (toglie solo 2 quando combatte). Sull'ultima c'è una domanda nella pagina «Dopo la partita».
 Il +22 di Dara comprende *grazia del gatto*, solo al ponte.
 
-<!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è la banda, difesa è «per colpirli», assalto è «per difendervi». Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
+<!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è il gruppo, difesa è «per colpirli», assalto è «per difendervi». Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
 Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: soglia da 18 a 22, paiolo e parapetto rotto come gesti, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte. Dopo il giro 3: la coppia senza reparto fa un gesto solo a round, perché con due perdere il reparto conveniva. Dopo il giro 2, lo stesso giorno: Comandare +4, parapetto che ferisce se fallisce. Misure in sim/ponte_v4.py e sim/g6.py della cartella campale-chiarezza-2026-12-31, 500 partite per riga; scaramuccia.py modella ancora le regole di prima. Che l'eroe ferito tolga 2 anche al parapetto, e che lì il +4 di Tenere non valga, viene da ponte_v4.py.
 I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gli hobgoblin, con l'orda feroce (difesa = DU, assalto = 22 + AU, briganti in ognuno = PFU). I briganti non sono l'orda: la scelta del 25/12, orda terrificante, non li tocca, e restano un punto sotto ARC08-18 §11. Le capacità di ARC08-19 qui non si usano. Tolte il 2026-12-24 perché chiedevano troppe righe: l'ordine Copertura dei Balestrieri; preghiera di Harbek e velocità di Nala, doppioni del canto; il divieto di comandare due round di fila; il potere divino di Harbek; lo scambio di posto fra i reparti; due dei tre Mazzieri, che non entravano mai. La zattera al round 3 (un eroe va altrove), il paiolo al round 4 e la carica con i numeri cambiati sono tenuti per la battaglia media: il testo completo è nel commit bf73c23c di questo file. La grazia del gatto è già nel +22 di Dara. Il tiro contro la barriera di lame ha lo stesso numero del colpo infuocato (17, cioè d20 + 4 contro 21; col libretto sarebbe 18).
 [INFERRED — Vanno bene per la prova i numeri dei briganti, la soglia di 22 briganti in quattro round, senza tacche, e i reparti dei nani a 7 e 5 soldati?; base: AU, DU e PFU da ARC08-18 §11; ranghi ridotti da scaramuccia.py, sezione 4; soglia da ponte_v4.py]
@@ -112,13 +112,13 @@ I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gl
 
 **I numeri non cambiano mai**: 20 e 30 coi Tagliaborse, 22 e 34 coi Mazzieri.
 
-**Quando cade la prima banda** togliete il cerchio, e lasciate vuoto il posto fino alla fine del
+**Quando cade il primo gruppo** togliete il cerchio, e lasciate vuoto il posto fino alla fine del
 round. All'inizio del round dopo metteteci i Mazzieri e scrivete **10** lì accanto.
-L'altra banda resta dov'è, coi briganti che ha.
+L'altro gruppo resta dov'è, coi briganti che ha.
 
 ### Round 1 · Provano
 
-Due bande di Tagliaborse: **20** per colpirli, **30** per difendersi. Seguite i sette passi del
+Due gruppi di Tagliaborse: **20** per colpirli, **30** per difendersi. Seguite i sette passi del
 fascicolo dei giocatori ad alta voce, uno per volta, senza fretta: chi capisce questo round ha
 capito il gioco.
 
@@ -129,8 +129,8 @@ capito il gioco.
 
 ### Round 2 · Arrivano i Mazzieri
 
-Se è caduta una banda arrivano i Mazzieri: **22** per colpirli, **34** per difendersi. Altrimenti restano sulla strada, e i Tagliaborse attaccano come prima:
-arriveranno quando cade la prima banda.
+Se è caduto un gruppo arrivano i Mazzieri: **22** per colpirli, **34** per difendersi. Altrimenti restano sulla strada, e i Tagliaborse attaccano come prima:
+arriveranno quando cade il primo gruppo.
 
 **Da leggere ad alta voce** quando arrivano i Mazzieri, a qualunque round.
 <!-- Read-aloud (Salvatore) -->
@@ -142,7 +142,7 @@ arriveranno quando cade la prima banda.
 ### Round 3 · Si fanno sotto
 
 Prima degli ordini dite quante caselle mancano, e che i briganti si buttano tutti avanti: è l'ondata. In questo round, se un reparto
-resiste, cadono 2 briganti della banda di fronte, senza tirare.
+resiste, cadono 2 briganti del gruppo di fronte, senza tirare.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
@@ -213,4 +213,4 @@ Poi, a voce, compilate insieme la pagina «Dopo la partita».
 <!-- /pagina -->
 
 <!-- storico -->
-<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, banda, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->
+<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, gruppo, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->

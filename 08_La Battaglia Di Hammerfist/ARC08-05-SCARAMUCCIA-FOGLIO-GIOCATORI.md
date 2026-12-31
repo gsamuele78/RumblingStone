@@ -1,6 +1,6 @@
 # La scaramuccia al ponte
 
-<!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Nala, Harbek, Dara, Yrsa), anche se non hanno mai giocato a niente. Una copia a testa; i due fogli in fondo si stampano una volta sola, uno per coppia. Le mosse del nemico stanno in ARC08-06, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, ridotte e dette con altre parole: per colpirli = DU, per difendervi = 22 + AU, soldati = PFU. Le parole sono quelle del glossario del 31/12: Attaccare, Resistere, Incitare, azione, banda. Nomi, simboli e posti sono quelli della mappa. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
+<!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Nala, Harbek, Dara, Yrsa), anche se non hanno mai giocato a niente. Una copia a testa; i due fogli in fondo si stampano una volta sola, uno per coppia. Le mosse del nemico stanno in ARC08-06, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, ridotte e dette con altre parole: per colpirli = DU, per difendervi = 22 + AU, soldati = PFU. Le parole sono quelle del glossario del 31/12: Attaccare, Resistere, Incitare, azione, gruppo. Nomi, simboli e posti sono quelli della mappa. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
 campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa, i segnalini da ritagliare (stanno su un foglio a parte) e
@@ -37,9 +37,9 @@ delle balestre.
 |---|---|
 | **DM** | *Dungeon Master*, la persona che conduce la serata. Racconta che cosa succede, muove i briganti e vi dice i loro numeri |
 | **eroe** | il personaggio che giocate voi, uno a testa |
-| **reparto** | un gruppo di vostri soldati, tutti nani, che combatte insieme. Ne avete due |
-| **banda** | un gruppo di briganti che combatte insieme |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per una banda, più piccolo e col nome per un eroe |
+| **reparto** | una squadra di vostri soldati, tutti nani, che combatte insieme. Ne avete due |
+| **gruppo** | briganti che combattono insieme: sulla mappa, un cerchio |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per un gruppo, più piccolo e col nome per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia. Stasera sono quattro |
 | **per colpirli** | il numero a cui dovete arrivare col dado rosso per far cadere dei briganti |
 | **per difendervi** | il numero a cui dovete arrivare col dado bianco per non perdere soldati |
@@ -53,7 +53,7 @@ Giocate a coppie, e ogni coppia ha un reparto.
 | Coppia | Il vostro reparto | Soldati |
 |---|---|---|
 | **Yrsa**, portastendardo, e **Harbek**, chierico | **Veterani**, segnalino con lo scudo | 7 |
-| **Dara**, ranger, e **Nala**, barda | **Balestrieri**, segnalino con la balestra | 5 |
+| **Dara**, ranger, e **Nala**, bardo | **Balestrieri**, segnalino con la balestra | 5 |
 
 In ogni coppia, a ogni round, uno **dà l'ordine** e l'altro **fa l'azione**.
 
@@ -74,7 +74,7 @@ round sono già stampati sul foglio della vostra coppia.
 3. Sotto ogni quadrato, sulla faccia stampata, mettete i segnalini dei vostri due eroi: a sinistra chi dà
    l'ordine, a destra chi fa l'azione. Yrsa ha lo stendardo, Harbek il simbolo, Dara l'arco, Nala il liuto.
 4. Il DM mette sul ponte i due cerchi col coltello: sono i **Tagliaborse**, due
-   bande di briganti. Nella casella bianca accanto a ognuna scrive a matita
+   gruppi di briganti. Nella casella bianca accanto a ognuno scrive a matita
    **11**, il numero dei suoi briganti. Mette poi il cerchio con la mazza, i
    **Mazzieri**, sul cerchio tratteggiato in strada: aspettano lì.
 5. Ogni coppia prende il suo foglio («Il foglio dei Veterani» o «Il foglio dei
@@ -98,25 +98,25 @@ round sono già stampati sul foglio della vostra coppia.
 
                      RIVA VICINA: LA VOSTRA
 
-  ( ) cerchio = banda di briganti   [ ] quadrato = reparto di nani   < > segnalino piccolo = eroe
+  ( ) cerchio = gruppo di briganti   [ ] quadrato = reparto di nani   < > segnalino piccolo = eroe
   : qui manca il parapetto          | parapetto intero
   ( Mazzieri ) aspettano sulla strada, e per ora non combattono
 ```
 
-**Chi combatte contro chi.** Ogni reparto combatte con la banda che ha di
-fronte: i Veterani con quella di sinistra, i Balestrieri con quella di destra. I
+**Chi combatte contro chi.** Ogni reparto combatte con il gruppo che ha di
+fronte: i Veterani con quello di sinistra, i Balestrieri con quello di destra. I
 quadrati non si spostano mai.
 
-| Banda | Briganti | Per colpirli | Per difendervi | Quando c'è |
+| Gruppo | Briganti | Per colpirli | Per difendervi | Quando c'è |
 |---|---|---|---|---|
 | **Tagliaborse**, col coltello | 11 | 20 | 30 | due, dal round 1 |
-| **Mazzieri**, con la mazza | 10 | 22 | 34 | una, quando cade la prima |
+| **Mazzieri**, con la mazza | 10 | 22 | 34 | uno, quando cade il primo |
 
-**Quando arrivano i Mazzieri.** Appena cade una banda di Tagliaborse, il suo posto
+**Quando arrivano i Mazzieri.** Appena cade un gruppo di Tagliaborse, il suo posto
 resta vuoto fino alla fine del round. All'inizio del round dopo il DM ci mette i
 Mazzieri. Succede una volta sola: se poi cadono anche loro, quel posto resta vuoto.
 
-Una banda cade quando non ha più briganti. Fino a quel momento attacca con gli
+Un gruppo cade quando non ha più briganti. Fino a quel momento attacca con gli
 stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come se fossero al completo.
 
 <!-- nuova-pagina -->
@@ -149,7 +149,7 @@ numero **per colpirli**. Per i Tagliaborse è **20**.
 
 **Dove si segna.** Per ogni brigante caduto barrate una casella della fila
 stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
-ventitré. Il DM intanto scrive accanto alla banda quanti ne restano.
+ventitré. Il DM intanto scrive accanto al gruppo quanti ne restano.
 
 Dei soldati persi tiene il conto chi ha dato l'ordine: scrive sul foglio quanti ne avete persi in quel round,
 nella colonna «Soldati persi», e barra altrettante caselle sulla scheda del reparto, in cima al
@@ -157,19 +157,19 @@ foglio. Il DM scrive sulla mappa, accanto al vostro quadrato, quanti ne restano.
 
 ## Il round, passo per passo
 
-1. **Il DM parla.** Racconta che cosa succede, e dice i due numeri della banda che avete di
+1. **Il DM parla.** Racconta che cosa succede, e dice i due numeri del gruppo che avete di
    fronte: per colpirli e per difendervi. Scriveteli.
 2. **Parlatene.** Decidete tutti insieme, ad alta voce. Non c'è niente da tenere
    segreto, nemmeno al DM.
 3. **Dite e scrivete.** Uno dice l'ordine. L'altro dice l'azione e, se
-   attacca, contro quale banda: sinistra o destra. Scrivete tutti e due sul foglio la vostra
+   attacca, contro quale gruppo: sinistra o destra. Scrivete tutti e due sul foglio la vostra
    scelta. Dopo non si cambia più.
 4. **Le azioni.** Prima Yrsa o Harbek, poi Dara o Nala. Se l'eroe attacca,
    chi lo gioca tira il dado rosso per lui: è un tiro in più, oltre a quello del reparto.
 5. **I dadi rossi.** Uno per reparto, prima i Veterani e poi i Balestrieri: lo tira chi ha dato l'ordine. Al terzo round, a questo punto, c'è l'ondata: la trovate sotto «L'ordine». Appena avete barrato
    23 caselle avete vinto, e ci si ferma qui.
-6. **I dadi bianchi.** Attaccano le bande ancora in piedi. Chi ha dato l'ordine tira un dado bianco contro la banda
-   che il reparto ha di fronte. Se quella banda è caduta, o le avete appena rovesciato addosso il paiolo, non si tira. Poi segnate i
+6. **I dadi bianchi.** Attaccano i gruppi ancora in piedi. Chi ha dato l'ordine tira un dado bianco contro il gruppo
+   che il reparto ha di fronte. Se quel gruppo è caduto, o gli avete appena rovesciato addosso il paiolo, non si tira. Poi segnate i
    soldati persi.
 7. **Fine.** Se avete ancora soldati, scambiatevi i compiti e
    ricominciate dal punto 1. Dopo il quarto round è finita.
@@ -179,17 +179,17 @@ foglio. Il DM scrive sulla mappa, accanto al vostro quadrato, quanti ne restano.
 A ogni round date al reparto un ordine solo. Il numero scritto qui si somma al dado di quel
 colore; lo ritrovate sul vostro foglio.
 
-| Ordine | Che cosa fa il reparto | Veterani | Balestrieri |
+| Ordine | Che cosa fanno i soldati | Veterani | Balestrieri |
 |---|---|---|---|
-| **Attaccare** | attacca e si difende | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+19** |
-| **Caricare** | attacca con più forza, ma resta scoperto | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+17** |
-| **Resistere** | non attacca: pensa solo a difendersi | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
+| **Attaccare** | i soldati combattono normalmente | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+19** |
+| **Caricare** | attaccano con più forza, ma restano scoperti | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+17** |
+| **Resistere** | non attaccano, pensano solo a difendersi | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
 
 - **Non si carica per due round di fila.** Dopo una carica, nel round dopo il reparto attacca o resiste.
   Vale anche se l'ordine lo dà l'altro.
 - **L'ondata, al terzo round.** I briganti si buttano tutti avanti. Se il reparto
-  resiste, cadono **2** briganti della banda di fronte, senza tirare. Barrate anche le loro caselle.
-- **Chi resiste aiuta il suo eroe.** Se il reparto resiste e il vostro eroe combatte, sommate altri **4** al dado dell'eroe.
+  resiste, cadono **2** briganti del gruppo di fronte, senza tirare. Barrate anche le loro caselle.
+- **Chi resiste aiuta il suo eroe.** Se il reparto resiste e il vostro eroe combatte, sommate altri **4** al dado rosso dell'eroe.
 
 <!-- nuova-pagina -->
 
@@ -197,7 +197,7 @@ colore; lo ritrovate sul vostro foglio.
 
 Mentre uno di voi dà l'ordine, l'altro fa una di queste azioni col proprio eroe.
 
-- **Combattere**, tutti. Scegliete una banda, anche quella che ha di fronte l'altra
+- **Combattere**, tutti. Scegliete un gruppo, anche quello che ha di fronte l'altra
   coppia. Tirate il dado rosso, sommate il numero dell'eroe e guardate la tabella
   del rosso: **Yrsa +23**, **Dara +22** (grazia del gatto, solo al ponte), **Nala +14**, **Harbek +13**. Se il vostro reparto resiste, sommate altri **4**.
 - **Incitare i soldati**, tutti. In questo round i due reparti sommano **4** a tutti i loro dadi, rossi e
@@ -205,7 +205,7 @@ Mentre uno di voi dà l'ordine, l'altro fa una di queste azioni col proprio eroe
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti sommano
   **1** a tutti i loro dadi.
 - **Lanciare un incantesimo**, solo Harbek. Ne ha tre, e ognuno si lancia una volta sola.
-  - ***Colpo infuocato*** e ***barriera di lame*** fanno la stessa cosa. Scegliete una banda e tirate il
+  - ***Colpo infuocato*** e ***barriera di lame*** fanno la stessa cosa. Scegliete un gruppo e tirate il
     dado da quattro facce: cadono tanti briganti quanti ne indica il dado, più 1. Poi il DM tira un
     dado da venti: con **17 o più** ne cade solo la metà, arrotondata in giù.
   - ***Cura ferite leggere di massa***. Scegliete un reparto, il vostro o l'altro, e tirate il dado da
@@ -213,11 +213,11 @@ Mentre uno di voi dà l'ordine, l'altro fa una di queste azioni col proprio eroe
     all'inizio: 7 i Veterani, 5 i Balestrieri. Un reparto già tolto dalla mappa non torna.
 
 **Il paiolo e la spinta nel fiume** si usano **una volta sola in tutta la battaglia**, qualunque eroe li usi.
-Costano l'azione. Dopo, barrate la casella sui due fogli.
+Costano l'azione. Dopo, barrate la casella sul vostro foglio e su quello dell'altro reparto.
 
-- **Rovesciare il paiolo** di rape bollenti. Scegliete una banda: cadono **2** briganti, e in
-  questo round quella banda non vi attacca. Non si tira niente.
-- **Spingerli nel fiume.** Solo contro la banda di **sinistra**, dove manca il parapetto.
+- **Rovesciare il paiolo** di rape bollenti. Scegliete un gruppo: cadono **2** briganti, e in
+  questo round quel gruppo non vi attacca. Non si tira niente.
+- **Spingerli nel fiume.** Solo contro il gruppo di **sinistra**, dove manca il parapetto.
   Tirate il dado rosso e sommate il numero con cui l'eroe combatte: i più alti sono quelli di Yrsa e Dara. Se
   superate di almeno **5** il numero per colpirli, cadono **4** briganti. Altrimenti non ne cade nessuno, e l'eroe
   scivola ed è **ferito**. In tutti e due i casi la spinta è usata.
@@ -231,24 +231,24 @@ Dal secondo round guardate quanti briganti mancano ai 23 e quale reparto è mess
 
 ## Se succede questo
 
-- **La banda che volevate attaccare è già caduta in questo round.** Reparto o
-  eroe, attaccate l'altra.
-- **Il reparto non ha più una banda di fronte**, perché è caduta in un round precedente.
-  Finché non ne arriva una nuova, tirate il rosso contro l'altra banda e non tirate il bianco.
-- **Fate cadere più briganti di quanti ne ha la banda.** Contano solo quelli che
+- **Il gruppo che volevate attaccare è già caduto in questo round.** Reparto o
+  eroe, attaccate l'altro.
+- **Il reparto non ha più un gruppo di fronte**, perché è caduto in un round precedente.
+  Finché non ne arriva uno nuovo, tirate il rosso contro l'altro gruppo e non tirate il bianco.
+- **Fate cadere più briganti di quanti ne ha il gruppo.** Contano solo quelli che
   c'erano.
 - **Un eroe è ferito.** Nel round dopo, se combatte, toglie 2 dal suo dado. Poi la ferita non conta
   più, anche se l'eroe ha fatto altro. Guardate la riga della tabella: se
   dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, ma da adesso
-  toglie 1 da tutti i dadi del suo reparto. Il reparto attacca una banda a scelta (se resiste, non attacca) e tira un dado bianco per ogni banda ancora in piedi, tranne quella appena investita dal paiolo. La coppia rimasta senza reparto fa **un'azione sola** a round: i due eroi si alternano, come sul foglio.
+  toglie 1 da tutti i dadi del suo reparto. Il reparto attacca un gruppo a scelta (se resiste, non attacca) e tira un dado bianco per ogni gruppo ancora in piedi, tranne quello appena investito dal paiolo. La coppia rimasta senza reparto fa **un'azione sola** a round: i due eroi si alternano, come sul foglio.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
 
 Leggetelo una volta con la mappa davanti: è il primo round, giocato da altri. A voi usciranno numeri diversi.
 
-**1 · Il DM parla.** Ci sono due bande di Tagliaborse. Per colpirli serve 20, per difendersi 30.
+**1 · Il DM parla.** Ci sono due gruppi di Tagliaborse. Per colpirli serve 20, per difendersi 30.
 
 **2 e 3 · Ne parlano, poi scrivono.** Harbek e Dara ordinano tutti e due al reparto di
 **attaccare**. Yrsa scrive **Combattere, sinistra**, Nala scrive **Cantare**.
@@ -269,22 +269,22 @@ Leggetelo una volta con la mappa davanti: è il primo round, giocato da altri. A
 
 **4 · Le azioni.**
 
-- Yrsa attacca la banda di sinistra. Sul dado rosso esce 8, e 8 + 23 = **31**. Per
+- Yrsa attacca il gruppo di sinistra. Sul dado rosso esce 8, e 8 + 23 = **31**. Per
   colpirli serviva 20: lo supera di 11. Cadono **3** briganti.
 - Nala canta. Non tira niente: da adesso i due reparti sommano 1 ai loro dadi. Il canto non
   si somma ai dadi degli eroi, quindi nemmeno al dado di Yrsa.
 
 **5 · I dadi rossi.**
 
-- Harbek tira per i Veterani, contro la banda di sinistra. Sul dado esce 11, e
+- Harbek tira per i Veterani, contro il gruppo di sinistra. Sul dado esce 11, e
   11 (dado) + 11 (Attaccare) + 1 (canto) = **23**. Supera 20 di 3: cade **1** brigante.
-- Dara tira per i Balestrieri, contro la banda di destra. Sul dado esce 14, e
+- Dara tira per i Balestrieri, contro il gruppo di destra. Sul dado esce 14, e
   14 (dado) + 10 (Attaccare) + 1 (canto) = **25**. Supera 20 di 5: cadono **2** briganti.
 
-In tutto sono 3 + 1 + 2 = **6** caselle da barrare. Accanto alle bande il DM
+In tutto sono 3 + 1 + 2 = **6** caselle da barrare. Accanto ai gruppi il DM
 scrive 7 a sinistra e 9 a destra.
 
-**6 · I dadi bianchi.** Le due bande sono ancora in piedi, e attaccano.
+**6 · I dadi bianchi.** I due gruppi sono ancora in piedi, e attaccano.
 
 - Harbek tira per i Veterani. Sul dado esce 6, e 6 (dado) + 22 (Attaccare) + 1 (canto) = **29**.
   Per difendersi serviva 30: 29 è più basso di 1. I Veterani perdono **1** soldato.
@@ -330,19 +330,19 @@ ORDINE      dado rosso         dado bianco
 Attaccare   rosso + 11         bianco + 22
 Caricare    rosso + 13         bianco + 20
 Resistere   non si tira        bianco + 28
-Non si carica per due round di fila. Se il reparto resiste e il vostro eroe combatte, sommate altri 4 al suo dado.
+Non si carica per due round di fila. Se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado rosso dell'eroe.
 
 AZIONE      Yrsa     Combattere: rosso + 23
             Harbek   Combattere: rosso + 13
             Harbek   Lanciare un incantesimo: colpo infuocato o barriera di lame (cadono tanti briganti quanti ne indica il dado da quattro, più 1), oppure la cura
             tutti    Incitare i soldati: in questo round i due reparti sommano 4 a tutti i loro dadi. Lo stesso eroe non può incitare per due round di fila
-            tutti    Rovesciare il paiolo: cadono 2 briganti di una banda, e in questo round quella banda non attacca
-            tutti    Spingerli nel fiume, solo la banda di sinistra: dado rosso + il numero di Combattere, senza il bonus di Resistere. Se superate di almeno 5 il numero per colpirli, cadono 4 briganti; altrimenti nessuno, e l'eroe è ferito
+            tutti    Rovesciare il paiolo: cadono 2 briganti di un gruppo, e in questo round quel gruppo non attacca
+            tutti    Spingerli nel fiume, solo il gruppo di sinistra: dado rosso + il numero di Combattere, senza il bonus di Resistere. Se superate di almeno 5 il numero per colpirli, cadono 4 briganti; altrimenti nessuno, e l'eroe è ferito
 
 Harbek, ogni incantesimo una volta sola. Quando lo lanciate, barrate la casella.
 □ colpo infuocato    □ barriera di lame    □ cura
 
-□ Il paiolo è usato     □ La spinta nel fiume è usata     (barrate la casella sui due fogli)
+□ Il paiolo è usato     □ La spinta nel fiume è usata     (barrate la casella anche sul foglio dell'altro reparto)
 □ Nala ha cantato: da adesso sommate 1 a tutti i dadi del reparto
 □ L'altro reparto non ha più soldati: da adesso togliete 1 da tutti i dadi del reparto
 
@@ -375,16 +375,16 @@ ORDINE      dado rosso         dado bianco
 Attaccare   rosso + 10         bianco + 19
 Caricare    rosso + 12         bianco + 17
 Resistere   non si tira        bianco + 23
-Non si carica per due round di fila. Se il reparto resiste e il vostro eroe combatte, sommate altri 4 al suo dado.
+Non si carica per due round di fila. Se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado rosso dell'eroe.
 
 AZIONE      Dara     Combattere: rosso + 22 (grazia del gatto, solo al ponte)
             Nala     Combattere: rosso + 14
             Nala     Cantare, una volta: da subito e fino alla fine i due reparti sommano 1 a tutti i loro dadi
             tutti    Incitare i soldati: in questo round i due reparti sommano 4 a tutti i loro dadi. Lo stesso eroe non può incitare per due round di fila
-            tutti    Rovesciare il paiolo: cadono 2 briganti di una banda, e in questo round quella banda non attacca
-            tutti    Spingerli nel fiume, solo la banda di sinistra: dado rosso + il numero di Combattere, senza il bonus di Resistere. Se superate di almeno 5 il numero per colpirli, cadono 4 briganti; altrimenti nessuno, e l'eroe è ferito
+            tutti    Rovesciare il paiolo: cadono 2 briganti di un gruppo, e in questo round quel gruppo non attacca
+            tutti    Spingerli nel fiume, solo il gruppo di sinistra: dado rosso + il numero di Combattere, senza il bonus di Resistere. Se superate di almeno 5 il numero per colpirli, cadono 4 briganti; altrimenti nessuno, e l'eroe è ferito
 
-□ Il paiolo è usato     □ La spinta nel fiume è usata     (barrate la casella sui due fogli)
+□ Il paiolo è usato     □ La spinta nel fiume è usata     (barrate la casella anche sul foglio dell'altro reparto)
 □ Nala ha cantato: da adesso sommate 1 a tutti i dadi del reparto
 □ L'altro reparto non ha più soldati: da adesso togliete 1 da tutti i dadi del reparto
 
@@ -407,4 +407,4 @@ Eroe ferito (nel round dopo toglie 2 se combatte o spinge i briganti nel fiume):
 <!-- /pagina -->
 
 <!-- storico -->
-<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, banda, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->
+<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, gruppo, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->

@@ -42,7 +42,7 @@ da quattro. Per voi uno da venti. Serve anche un **sassolino**, o una moneta, pe
      sono meno, si segna una tacca. Alla terza il settore è perso;
    - **il morale**: se un reparto resta senza soldati, scende di 1. Al ponte era l'altro reparto a
      togliere 1 dai suoi dadi: qui no;
-   - **i mercenari non finiscono**: al posto di ogni banda caduta, il round dopo, arrivano dei Picchieri;
+   - **i mercenari non finiscono**: al posto di ogni gruppo caduto, il round dopo, arrivano dei Picchieri;
    - **le novità**: *muro di pietra* di Harbek, *ispirare competenza* di Nala, l'emergenza, la sfida al capitano nemico,
      la ruota del Mulino e i sacchi del Granaio.
 
@@ -70,27 +70,27 @@ round 5, e dite che dopo fa buio. Segnatelo: conta come partita accorciata.
 Ai giocatori dite due numeri: quello **per colpirli**, a cui devono arrivare col dado rosso, e quello
 **per difendersi**, a cui devono arrivare col bianco. Finché il capitano nemico è in campo salgono tutti e due di 1, in tutti e due i settori.
 
-| Banda | Mercenari in ognuna | Per colpirli | Per difendersi | Col capitano in campo, già aumentati |
+| Gruppo | Mercenari in ognuno | Per colpirli | Per difendersi | Col capitano in campo, già aumentati |
 |---|---|---|---|---|
 | **Fanti** | 11 | **20** | **30** | 21 e 31 |
 | **Picchieri** | 10 | **22** | **34** | 23 e 35 |
 
-**Chi arriva.** Le prime quattro bande sono Fanti. Ogni volta che ne cade una, di
-qualunque tipo, all'inizio del round dopo il suo posto lo prende una banda di
-**Picchieri**, con **10** scritto accanto. Non finiscono. I segnalini dei Picchieri sono quattro: se serve, riusate quello di una banda già caduta.
+**Chi arriva.** I primi quattro gruppi sono Fanti. Ogni volta che ne cade uno, di
+qualunque tipo, all'inizio del round dopo il suo posto lo prende un gruppo di
+**Picchieri**, con **10** scritto accanto. Non finiscono. I segnalini dei Picchieri sono quattro: se serve, riusate quello di un gruppo già caduto.
 
 **Chi segna.** Sulla mappa voi segnate il round e i mercenari rimasti, a matita accanto a ogni
-banda; i giocatori segnano le tacche e il morale. Sul foglio i giocatori segnano i soldati persi e i
+gruppo; i giocatori segnano le tacche e il morale. Sul foglio i giocatori segnano i soldati persi e i
 caduti nel settore.
 
 **Il reparto rimasto solo.** Se in un settore un reparto resta senza soldati, l'altro tira un bianco per
-ogni banda ancora in piedi, tranne quella travolta dalla ruota, e un rosso solo, contro una banda a scelta.
+ogni gruppo ancora in piedi, tranne quello travolto dalla ruota, e un rosso solo, contro un gruppo a scelta.
 
 **La ruota e i sacchi.** Si usano una volta sola in tutta la battaglia e non costano l'azione: lo
 dice un eroe del settore al passo 2.
 
-- **La ruota del Mulino**: togliete subito **3** mercenari da una banda del Mulino, a scelta dei
-  giocatori. Contano fra i caduti. In questo round quella banda non attacca.
+- **La ruota del Mulino**: togliete subito **3** mercenari da un gruppo del Mulino, a scelta dei
+  giocatori. Contano fra i caduti. In questo round quel gruppo non attacca.
 - **La barricata di sacchi del Granaio**: in questo round i due reparti del Granaio sommano **6** al dado bianco.
 
 Se alla fine del round 2 nessuno ne ha parlato, indicate la ruota e i sacchi sulla mappa e rileggete
@@ -102,7 +102,7 @@ arrotondata in giù.
 
 **Chi li guida.** Il capitano nemico si chiama Scorzanera. Ha centoquaranta persone e un contratto che
 nessuno gli ha pagato: a ottobre ha venduto i carri, a novembre i muli. Sa benissimo di chi
-è la farina. Ha già fatto i conti: con quella del mulino arrivano a marzo, senza
+è la farina. Ha già fatto i conti: con quella del mulino arrivano a marzo; senza,
 ne seppellisce la metà. Non brucia niente e non insegue nessuno, perché un granaio
 bruciato non serve neanche a lui.
 
@@ -112,17 +112,17 @@ bruciato non serve neanche a lui.
 
 **Col rosso si attacca, col bianco si difende il proprio reparto.**
 
-**Al round 1** davanti a ogni reparto c'è una banda di **Fanti**: 11 mercenari, **20** per colpirli, **30** per difendersi. Il morale è **1**: ai dadi si somma al massimo **1**, e sotto zero si toglie al massimo **2**, qualunque sia la casella del morale sulla mappa. Gli altri numeri dei mercenari sono al §2.
+**Al round 1** davanti a ogni reparto c'è un gruppo di **Fanti**: 11 mercenari, **20** per colpirli, **30** per difendersi. Il morale è **1**: ai dadi si somma al massimo **1**, e sotto zero si toglie al massimo **2**, qualunque sia la casella del morale sulla mappa. Gli altri numeri dei mercenari sono al §2.
 
 | Passo | Chi parla | Chi tira, e che dado | A che numero arrivare | Che cosa si segna, e dove |
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
-| **1. Il DM parla** | Voi: i due numeri di ogni banda, poi il riquadro | Nessuno | | **Voi, sulla mappa**: la casella del round. Dal round 2, nei posti vuoti, una banda di Picchieri con **10** |
+| **1. Il DM parla** | Voi: i due numeri di ogni gruppo, poi il riquadro | Nessuno | | **Voi, sulla mappa**: la casella del round. Dal round 2, nei posti vuoti, un gruppo di Picchieri con **10** |
 | **2. Parlatene** | I giocatori, tutti insieme. Se c'è un'emergenza, per prima cosa chi ci va. Chi vuole usare la ruota o i sacchi lo dice adesso | Nessuno | | Con la ruota, **voi, sulla mappa**: 3 mercenari in meno. Se all'emergenza non vanno né due eroi né Nala, **i giocatori, sulla mappa**: morale −2, subito |
 | **3. Dite e scrivete** | Ogni giocatore: un ordine e un'azione. Chi ha caricato il round scorso non può caricare | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
 | **4. Le azioni** | Prima il Mulino, poi il Granaio. Chi canta o incita lo dice per primo | Chi combatte: **rosso** + numero dell'eroe, **+4** se il suo reparto resiste. Gli incantesimi di Harbek: qui sotto | **Per colpirli**: **20** | **Voi, sulla mappa**: i mercenari rimasti. **I giocatori, sul foglio**: i caduti nel settore |
-| **5. I dadi rossi** | Voi chiamate un reparto per volta, nell'ordine che volete: per esempio prima il Mulino, poi il Granaio | L'eroe del reparto: **rosso** + ordine + morale. Se il reparto resiste non si tira | **Per colpirli**, la banda di fronte: **20** | Come al passo 4 |
-| **6. I dadi bianchi** | Voi dite quali bande sono ancora in piedi. Anche qui chiamate i reparti nell'ordine che volete | L'eroe del reparto: **bianco** + ordine + morale. Se la sua banda è caduta, o l'ha travolta la ruota, non tira | **Per difendersi**, dalla banda di fronte: **30** | **I giocatori, sul foglio**: i soldati persi, e se l'eroe è ferito |
-| **7. Il conto** | Voi chiedete, settore per settore, quanti ne sono caduti. I mercenari abbattuti da Dara contano nel settore dove stavano | Nessuno | **4** caduti nel settore nei round 1 e 2; **5** dal round 3 al 6. Oppure tutte e due le bande. Col muro di pietra al Granaio non si segnano tacche | **I giocatori, sulla mappa**: se non ci arrivano, una tacca. Poi il morale: −1 per ogni reparto senza soldati e, se il settore è perso, altri −2. Se hanno perso il duello, −1 |
+| **5. I dadi rossi** | Voi chiamate un reparto per volta, nell'ordine che volete: per esempio prima il Mulino, poi il Granaio | L'eroe del reparto: **rosso** + ordine + morale. Se il reparto resiste non si tira | **Per colpirli**, il gruppo di fronte: **20** | Come al passo 4 |
+| **6. I dadi bianchi** | Voi dite quali gruppi sono ancora in piedi. Anche qui chiamate i reparti nell'ordine che volete | L'eroe del reparto: **bianco** + ordine + morale. Se il suo gruppo è caduto, o l'ha travolto la ruota, non tira | **Per difendersi**, dal gruppo di fronte: **30** | **I giocatori, sul foglio**: i soldati persi, e se l'eroe è ferito |
+| **7. Il conto** | Voi chiedete, settore per settore, quanti ne sono caduti. I mercenari abbattuti da Dara contano nel settore dove stavano | Nessuno | **4** caduti nel settore nei round 1 e 2; **5** dal round 3 al 6. Oppure tutti e due i gruppi. Col muro di pietra al Granaio non si segnano tacche | **I giocatori, sulla mappa**: se non ci arrivano, una tacca. Poi il morale: −1 per ogni reparto senza soldati e, se il settore è perso, altri −2. Se hanno perso il duello, −1 |
 
 **I numeri da sommare al dado**
 
@@ -149,11 +149,11 @@ Ai dadi dei reparti si sommano anche **4** se un eroe del settore incita, per qu
 ## 3. Le mosse, round per round
 
 Ogni round cominciate voi: barrate sulla mappa la casella del round, mettete i Picchieri nei posti vuoti, dite i due numeri di ogni
-banda, leggete il riquadro.
+gruppo, leggete il riquadro.
 
 ### Round 1 · Alla strada
 
-Quattro bande di Fanti: **20** per colpirli, **30** per difendersi. Fate i sette passi ad alta
+Quattro gruppi di Fanti: **20** per colpirli, **30** per difendersi. Fate i sette passi ad alta
 voce, uno per volta. Al passo 7 contate con i giocatori, settore per settore.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -189,7 +189,7 @@ Nala da sola. Andarci è l'azione del round, anche per Nala. Altrimenti il **mor
 
 ### Round 4 · Il capitano
 
-Mettete il segnalino del capitano nemico davanti al Mulino, fra le due bande. Da adesso
+Mettete il segnalino del capitano nemico davanti al Mulino, fra i due gruppi. Da adesso
 tutti i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Ai giocatori dite questi, già aumentati. Spiegate la sfida: si può sfidare **una volta sola**, in questo
 round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
@@ -202,7 +202,7 @@ round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 ### Round 5 · Il freddo
 
 Prima degli ordini dite che i mercenari si buttano tutti avanti: è l'ondata. In questo round, se un reparto resiste, cadono 2
-mercenari della banda di fronte, senza tirare. Poi dite quante tacche ha ogni settore e, se nessuno ha ancora sfidato il capitano, che restano due
+mercenari del gruppo di fronte, senza tirare. Poi dite quante tacche ha ogni settore e, se nessuno ha ancora sfidato il capitano, che restano due
 round per farlo.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -286,7 +286,7 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 - **Vinto con *suggestione*.** Ascolta, annuisce e si gira verso i suoi: «Basta così. È
   affari loro.» Gli altri lo guardano andare via.
 - **In tutti e due i casi di vittoria**: alla fine del round, dopo il conto, si cancella una tacca dal settore
-  non ancora perso che ne ha di più. Se ne hanno lo stesso numero sceglie il gruppo; se non ci sono tacche, niente. Il morale non
+  non ancora perso che ne ha di più. Se ne hanno lo stesso numero scelgono i giocatori; se non ci sono tacche, niente. Il morale non
   cambia. Dal round dopo il capitano non c'è più, e i numeri tornano quelli di prima: 20 e 30 coi Fanti, 22 e 34 coi Picchieri.
 - **Perso, o finiti i quattro giri.** Torna in mezzo ai suoi e resta in campo, col suo +1, fino alla fine della battaglia. Alla fine del round
   il morale scende di 1: vale dal round dopo.
@@ -322,7 +322,7 @@ rispondete: è la scelta che stiamo provando.
 - **Persa**: li hanno persi tutti e due, e ci si ferma in quel round. La farina va via sui
   carri dei mugnai. Scorzanera ne fa lasciare sei sacchi davanti alla porta.
 
-**Quanto può andare male.** Un gruppo alla prima partita, che sceglie bene metà delle volte, difende tutti e due i settori **61** volte su
+**Quanto può andare male.** Un tavolo alla prima partita, che sceglie bene metà delle volte, difende tutti e due i settori **61** volte su
 cento. Chi sceglie sempre bene ci riesce **89** volte su cento, chi sceglie a caso **23** volte su cento. Quando se ne
 perde uno, più spesso è il Granaio. Conto a tavolino, `[GENERATO]` da `media_v5.py` (4.000 partite per riga):
 manca ancora la prova al tavolo.
@@ -367,7 +367,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Il morale comincia da **1** | si parte da quello che decide la campagna |
 | ***Muro di pietra*** di Harbek: una volta sola, e in quel round nel suo settore non si segnano tacche | quest'azione non c'è |
 | ***Ispirare competenza***: Nala basta da sola dove servono due eroi | quest'azione non c'è |
-| Si segna una tacca se in un settore ne cadono meno di **4** nei round 1 e 2, meno di **5** dal round 3 al 6, anche quando l'altro settore è perso; niente tacca se sono cadute tutte le bande | meno di 2 |
+| Si segna una tacca se in un settore ne cadono meno di **4** nei round 1 e 2, meno di **5** dal round 3 al 6, anche quando l'altro settore è perso; niente tacca se sono caduti tutti i gruppi | meno di 2 |
 | Quando un eroe **incita**, i reparti del settore sommano **4** | sommano 2 |
 | Un reparto non può **caricare** per due round di fila | può |
 | Se il reparto **resiste** e il suo eroe combatte, l'eroe somma altri **4** | non c'è |
@@ -393,7 +393,7 @@ Dara qui combatte con **+20**, come nel libretto dell'assedio. Nella scaramuccia
 - si segna una tacca se in un settore ne cadono meno di **4**, o meno di **5** dal terzo round. Nel libretto la soglia è 2, qui no: con 2 la prova si vinceva quasi sempre;
 - se il duello è vinto, un eroe a 0 punti ferita torna dal round dopo, invece di restare fuori per tutto il giorno: la prova dura un giorno solo, e il suo giocatore resterebbe fermo fino alla fine.
 
-<!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è la banda, l'urgenza è l'emergenza, difesa è «per colpirli», assalto è «per difendervi». Sono scelte per la serata di prova, non canone.
+<!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è il gruppo, l'urgenza è l'emergenza, difesa è «per colpirli», assalto è «per difendervi». Sono scelte per la serata di prova, non canone.
 Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: Comandare +4, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte, soglia della tacca 4 nei round 1-3 e 5 nei round 4-6, ruota e barricata come occasioni gratuite. Misure con sim/media_v3.py della cartella campale-chiarezza-2026-12-31 (com=4, nok2, t_eroe=4, occ, gratis, ruota=3, barr=6, tardi=5), 4.000 partite per riga, intera/mezza/persa: scelte buone 100% 91/9/0, 60% 72/26/2, 0% 31/60/9; cinque round 100/93/58 intere, sette round 69/45/13. battaglia_media.py modella ancora le regole di prima, e le percentuali qui sotto sono sue.
 Dopo il giro 3: il duello perso toglie 1 di morale, perché prima sfidare non costava niente; misure con sim/media_v5.py (pen): 89/61/23. Dopo il giro 2, lo stesso giorno: il duello non protegge più il Mulino, il premio è una tacca in meno, la soglia è 5 dal round 3. Misure con sim/media_v4.py (come sopra, più da=3, noprot, premio), 4.000 partite, intera: 92/63/24. Con cinque round 99/84/46, con sette 69/35/10 (4.000 partite). Il vecchio premio di morale non serviva: si parte già dal tetto.
 Fanti = guerrieri hobgoblin, Picchieri = hobgoblin (ARC08-18 §11): difesa = DU, assalto = 22 + AU, mercenari = PFU. Il capitano ha i numeri di Bestiario/mostri/teschio-nero-commander-cr10.md senza nome, fazione e tatuaggio, già in ira (+4 For e Cos, +2 Volontà, −2 CA): CA 23−2, pf 95+20, spada lunga +1 infuocata +18/+13 → +20/+15, 1d8+8+1d6 → 1d8+10+1d6, in media 18 [CANONE — DM 2026-12-25, card «Come completiamo la scheda di Scorzanera», opzione A: spada lunga +1 infuocata e scudo]. Il test test_duello_capitano.py lega i numeri alla scheda.
@@ -412,4 +412,4 @@ Riordino del 25/12: i casi rari del duello stanno solo nella tabella del §4, il
 -->
 
 <!-- storico -->
-<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, banda, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->
+<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, gruppo, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->

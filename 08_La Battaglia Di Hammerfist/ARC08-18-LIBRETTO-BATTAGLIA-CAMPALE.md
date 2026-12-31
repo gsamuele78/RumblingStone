@@ -71,7 +71,7 @@ prendono quelli di chi non è in gioco.
 | **il Cancello** | due di Guardia del Cancello | 3 | **Borin**, guerriero | un giocatore | Yrsa; se manca anche lei, Ragnhild |
 | **le Mura** | due di veterani | 3 | **Harbek**, chierico | un giocatore | Ragnhild; se manca anche lei, Yrsa |
 | **la Torre Ovest** | due di balestrieri | 2 | **Dara**, ranger | un giocatore | resta Dara, e la muove il DM |
-| **la Torre Est** | due di veterani | 2 | **Nala**, barda | un giocatore | Ragnhild o Yrsa, quella rimasta libera |
+| **la Torre Est** | due di veterani | 2 | **Nala**, bardo | un giocatore | Ragnhild o Yrsa, quella rimasta libera |
 
 **Nel vostro gruppo** nessuno gioca Borin, quindi il Cancello lo guida Yrsa. Harbek guida le Mura, Dara la Torre Ovest, Nala la Torre
 Est. Ognuno dei quattro è mosso dal suo giocatore. All'alba Nala si trova sul bastione G1, accanto al cancello, ma in battaglia guida
@@ -177,7 +177,7 @@ al §12. Questa emergenza è inventata per l'esempio, e in battaglia non arriver
 > «È crollata una scala interna, e sotto ci sono dei feriti. Ci vogliono due
 > eroi, per questo round. Se nessuno va, il morale scende di 1.»
 
-- **Vanno Yrsa, la portastendardo, e Nala, la barda.** I feriti
+- **Vanno Yrsa, la portastendardo, e Nala, la cantastorie.** I feriti
   escono e il morale resta dov'è. Per questo round, però, il Cancello
   di Yrsa e la Torre Est di Nala fanno a meno dell'azione dell'eroe.
 - **Va solo Yrsa.** Non basta: il morale scende di 1, e
@@ -547,7 +547,7 @@ incita. I bianchi riescono tutti, ma nessuno ha attaccato: l'orda
 non ha perso PFU, e ne servivano almeno due. **Prima tacca.**
 
 **Round 2.** Il DM annuncia un'emergenza: serve un eroe, per un round. Va
-Nala, la barda, dalla Torre Est, e la risolve. Al Cancello non cambia
+Nala, la cantastorie, dalla Torre Est, e la risolve. Al Cancello non cambia
 niente: A sta davanti agli hobgoblin e B davanti ai guerrieri, e tutti e
 due hanno l'ordine di **attaccare**. Gli orchi non hanno un reparto che li
 affronta, e Yrsa sceglie di **combattere** contro di loro. Prima i rossi:
@@ -627,7 +627,7 @@ scoprirete sul campo; il numero da raggiungere ve lo dice ogni volta il DM.
 | **Lupi e goblin** | 10 | 20 | 10 | veloci, vengono dai fianchi |
 
 **Gli eroi.** Il bonus per **Combattere**, lo stesso della scheda: la
-portastendardo Yrsa **+23**, il chierico Harbek **+13**, la barda Nala **+14**,
+portastendardo Yrsa **+23**, il chierico Harbek **+13**, la cantastorie Nala **+14**,
 la ranger Dara **+20** (**+24** contro gli orchi e **+22** contro i giganti,
 suoi nemici prescelti; con *grazia del gatto* +2 a ognuno di questi numeri, e un altro +1 a colpire
 i nemici entro 9 metri),
@@ -710,7 +710,7 @@ ogni trappola finita rallenterà l'orda quando salirà. L'avanguardia della
 Mano Rossa arriva prima di sera.
 
 **Le squadre.** Yrsa, la portastendardo, guida la Guardia del Cancello; Harbek,
-il chierico, e Nala, la barda, guidano i veterani; Dara, la ranger, i
+il chierico, e Nala, la cantastorie, guidano i veterani; Dara, la ranger, i
 balestrieri. Se manca qualcun altro, vale la tabella del §1. Il fronte di ogni
 squadra di solito è di **uno**; ve lo dice il DM.
 
@@ -886,7 +886,7 @@ EROE   PF 114     punto eroe speso □     pozioni usate  nessuna
 incantesimi e usi spesi   nessuno
 
 SETTORE   tacche segnate  2     trappole usate  1     ha ceduto □
-EMERGENZE   risolte  r2 Nala (barda); r4 Yrsa e Dara (ranger)     lasciate  nessuna
+EMERGENZE   risolte  r2 Nala (bardo); r4 Yrsa e Dara (ranger)     lasciate  nessuna
 MORALE DELLA ROCCA   a fine giorno  +1     dopo la notte  +2
 ```
 

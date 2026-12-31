@@ -106,12 +106,19 @@ def foglio(testo, nome):
     return "#[\n" + "\n".join(out) + "\n]"
 
 
+def azioni(t, *altre):
+    """Le azioni dell'eroe per il promemoria: le schede dei reparti rimandano lì. Testo dal foglio dei giocatori."""
+    parti = [sezione(t, k).split("\n", 1)[1].split("**Non sapete che cosa scegliere")[0] for k in ("## L'azione: che cosa fa l'eroe", *altre)]
+    return ("\n#line(length: 100%, stroke: 0.6pt)\n*Le azioni dell'eroe*\n#v(-1mm)\n#columns(2, gutter: 7mm)[#set text(size: 9.8pt)\n#set par(leading: 0.5em, spacing: 0.65em)\n"
+            + in_typst("\n".join(parti), []) + "]\n")
+
+
 def giocatori(mappe, immagini):
     t = leggi("05")
     corpo = t[: t.index("## Il foglio dei Veterani")]
     disegno = lambda f, w, nota: f'#figure(image("{f}", width: {w}), caption: [{nota}], supplement: none, numbering: none)'
     blocchi = [
-        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono le bande dei briganti, i quadrati i vostri reparti. Sulla faccia stampata mettete i segnalini degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
+        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono i gruppi dei briganti, i quadrati i vostri reparti. Sulla faccia stampata mettete i segnalini degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
         "",
         disegno(immagini["b"], "68%", "Alla fine del round 1: ne restano 7 a sinistra e 9 a destra, e in ogni coppia chi dava l'ordine ora fa l'azione.")
         + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventitré.",
@@ -127,12 +134,13 @@ def giocatori(mappe, immagini):
     pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Dado rosso: attaccate.* Sommate il bonus dell'ordine, o il numero dell'eroe, e confrontate col numero per colpirli.\n\n"
            + in_typst(tabelle[0], []) + "],\n[*Dado bianco: vi difendete.* Sommate il bonus dell'ordine e confrontate col numero per difendervi.\n\n" + in_typst(tabelle[1], []) + "])\n\n"
            + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:3]), []) + "], [" + in_typst("\n".join(voci[3:]), []) + "])\n"
-           + "\n*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado dell'eroe. *Incitare*: i due reparti sommano 4 a tutti i loro dadi; lo stesso eroe non può farlo per due round di fila. *L'ondata*, al terzo round: se il reparto resiste, cadono 2 briganti della banda di fronte, senza tirare. *Il paiolo* e *la spinta nel fiume*: ognuno dei due si usa una volta sola in tutta la battaglia, e costa l'azione dell'eroe.\n")
+           + "\n*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado rosso dell'eroe. *L'ondata*, al terzo round: se il reparto resiste, cadono 2 briganti del gruppo di fronte, senza tirare.\n"
+           + azioni(t))
     mappa = f'#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{immagini["mappa"]}", width: 100%, height: 100%, fit: "contain")'
     seg = f'#set page(flipped: false, margin: 0mm)\n#image("{immagini["segnalini"]}", width: 210mm)'
     return "\n".join([
         TESTA, '= La scaramuccia al ponte', '#columns(2, gutter: 6mm)[', testo, ']',
-        '#pagebreak(weak: true)', '#block(stroke: 1pt, inset: 10pt, width: 100%, height: 50%)[#[', pro, ']]',
+        '#pagebreak(weak: true)', '#block(stroke: 1pt, inset: 10pt, width: 100%)[#[', pro, ']]',
         '#pagebreak()', foglio(t, "Veterani"), '#pagebreak()', foglio(t, "Balestrieri"),
         '#pagebreak()', mappa, '#pagebreak()', seg])
 
@@ -188,7 +196,7 @@ def foglio_settore(testo, nome):
     righe = " ".join(f"[*{r}*], [#range({4 if r < 3 else 5}).map(i => q).join(h(0.7mm))], {ordine_vuoto(r)}, [], {ordine_vuoto(r)}, []," for r in range(1, 7))
     out.append(f"#table(columns: (13mm, 28mm, 39mm, 1fr, 39mm, 1fr), rows: (auto, {', '.join(['12mm'] * 6)}), align: horizon, "
                f"[*Round*], [*Caduti qui*], [*Ordine {primo}*], [*Azione {primo}*], [*Ordine {secondo}*], [*Azione {secondo}*], {righe})\n"
-               "Barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano cadute tutte e due le bande" + ("" if nome == "Mulino" else " o che Harbek abbia lanciato muro di pietra") + ". "
+               "Barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano caduti tutti e due i gruppi" + ("" if nome == "Mulino" else " o che Harbek abbia lanciato muro di pietra") + ". "
                "Se barrate «avete appena caricato», in questo round a quel reparto non potete ordinare di caricare. "
                + ("Contano anche i mercenari che Dara fa cadere qui.\n" if nome == "Mulino" else "I mercenari che Dara fa cadere al Mulino contano al Mulino.\n"))
     out.append("#grid(columns: (1fr, 1fr), gutter: 6mm,\n"
@@ -202,19 +210,20 @@ def media_giocatori():
     t = leggi("08")
     corpo = t[: t.index("## Come si gioca il duello")].replace("# Il mulino e il granaio\n", "", 1)
     prima = ("#table(columns: (1fr, 1fr, 1fr), [*Prima*], [*La Guardia, Yrsa*], [*I Veterani, Nala*], "
-             "[Mercenari davanti], [11], [11], [Soldati], [6], [6], [Chi attacca chi], [Guardia e Yrsa: la banda di sinistra], [Veterani: la banda di destra], [Azione], [Combattere], [Cantare: +1 ai due reparti])")
+             "[Mercenari davanti], [11], [11], [Soldati], [6], [6], [Chi attacca chi], [Guardia e Yrsa: il gruppo di sinistra], [Veterani: il gruppo di destra], [Azione], [Combattere], [Cantare: +1 ai due reparti])")
     dopo = ("#table(columns: (1fr, 1fr, 1fr), [*Dopo*], [*La Guardia*], [*I Veterani*], [Mercenari davanti], [9], [10], [Soldati], [6], [5])\n\n"
             "Sul foglio del Mulino, round 1: tre caselle barrate su quattro in «Caduti qui», e una fra i soldati persi dei Veterani di Nala. Sulla mappa: *una tacca* su tre al Mulino.")
     mappa = ('#place(auto, float: true, scope: "parent", figure(image("tavolo.png", width: 56%), '
              'caption: [Il tavolo pronto. Il mulino a sinistra, il granaio a destra.], supplement: none, numbering: none))')
     # celle un filo più strette dei 6pt di pandoc: le regole devono stare nelle pagine 1-3
     testo = in_typst(corpo, [mappa, prima, dopo]).replace("inset: 6pt", "inset: 4.5pt")
+    testo = testo.replace("columns: 5,", "columns: (1fr, 1.25fr, 1fr, 1fr, 1fr),")  # la colonna «Che cosa fanno i soldati» ha le parole più lunghe
     subito, succede = testo.split("= Quando succede\n")      # la seconda parte comincia a pagina nuova
     subito = subito.replace("#strong[Tutti:]", "#block(sticky: true)[#strong[Tutti:]]")
     duello = "## Come si gioca il duello" + sezione(t, "## Come si gioca il duello", r"\n## Il foglio")[len("## Come si gioca il duello"):]
     modulo = ("#table(columns: (16mm, 1fr, 34mm), rows: (auto, 12mm, 12mm), align: horizon, [*Chi*], [*Punti ferita*], [*Incantesimi*], "
               "[], [], [#q colpo \\\n#q barriera], [], [], [#q #q suggestione])\n\nGiri: #q 1 #h(2mm) #q 2 #h(2mm) #q 3 #h(2mm) #q 4 #h(8mm) Ordine dei turni\n#riga")
-    duello = in_typst(duello.replace("## Come si gioca il duello", "", 1), [modulo]).replace("inset: 6pt", "inset: 4.5pt")
+    duello = in_typst(duello.replace("## Come si gioca il duello", "", 1), [modulo]).replace("inset: 6pt", "inset: 4.5pt").replace("columns: 5,", "columns: (1.3fr, 1fr, 1fr, 1fr, 1fr),")
     # le regole su una pagina, l'esempio e il foglio da compilare su quella dopo
     titolo = "#strong[Un esempio, con Yrsa da sola.]"
     regole, esempio = duello.split(titolo)
@@ -223,13 +232,14 @@ def media_giocatori():
     voci = re.split(r"\n(?=- )", sezione(t, "## Se succede questo").split("\n", 1)[1].strip())
     pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Dado rosso: attaccate.* Per il reparto sommate il bonus dell'ordine e il morale, per l'eroe solo il suo numero. Confrontate col numero per colpirli.\n\n"
            + in_typst(tabelle[0], []) + "],\n[*Dado bianco: vi difendete.* Sommate il bonus dell'ordine e il morale, e confrontate col numero per difendervi.\n\n" + in_typst(tabelle[1], []) + "])\n\n"
-           + "*Alla fine del round*, settore per settore: devono essere caduti almeno *4* mercenari nei round 1 e 2, almeno *5* dal round 3 al 6. Se sono meno, segnate una tacca, a meno che siano cadute tutte e due le bande o che, al Granaio, Harbek abbia lanciato muro di pietra in questo round. Alla terza il settore è perso.\n\n"
-           + "*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il suo eroe combatte, sommate altri 4 al dado dell'eroe. *Incitare*: i reparti del settore sommano 4 a tutti i loro dadi; lo stesso eroe non può farlo per due round di fila. "
-           + "*L'ondata*, al quinto round: se il reparto resiste, cadono 2 mercenari della banda di fronte, senza tirare. *La ruota* e *i sacchi*: ognuno dei due si usa una volta sola, lo dite al passo 2 e non costa l'azione.\n\n"
+           + "*Alla fine del round*, settore per settore: devono essere caduti almeno *4* mercenari nei round 1 e 2, almeno *5* dal round 3 al 6. Se sono meno, segnate una tacca, a meno che siano caduti tutti e due i gruppi o che, al Granaio, Harbek abbia lanciato muro di pietra in questo round. Alla terza il settore è perso.\n\n"
+           + "*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il suo eroe combatte, sommate altri 4 al dado rosso dell'eroe. "
+           + "*L'ondata*, al quinto round: se il reparto resiste, cadono 2 mercenari del gruppo di fronte, senza tirare.\n\n"
            + "*Morale*: comincia da 1 e può solo scendere; ai dadi dei reparti toglie al massimo 2. −1 per un reparto senza soldati, −2 per un settore perso, −2 per un'emergenza andata male, −1 per la sfida persa.\n\n"
            + "*Emergenza*: ci vanno due eroi qualunque, o Nala da sola, ed è la loro azione. Altrimenti il morale scende di 2, subito.\n\n"
            + "*Sfida al capitano*: una volta sola, al passo 2, con uno o due eroi, ed è la loro azione. Se vincete, a fine round il capitano se ne va e cancellate una tacca. Se perdete, resta, e il morale scende di 1.\n\n"
-           + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n")
+           + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n"
+           + azioni(t, "## Quello che potete usare qui"))
     piena = lambda f: f'#pagebreak()\n#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{f}", width: 100%, height: 100%, fit: "contain")'
     return "\n".join([
         TESTA, "= Il mulino e il granaio", "#columns(2, gutter: 6mm)[", "#set text(size: 9.6pt)\n#set par(leading: 0.5em, spacing: 0.65em)", subito, "]",

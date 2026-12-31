@@ -46,7 +46,7 @@ ______________________________________________________________________________
 |---|---|---|---|---|
 | **Harbek**, chierico | Avevate una vera scelta da fare, quando decidevate quale incantesimo lanciare? | □ | □ | |
 | **Dara**, ranger | Avevate una vera scelta da fare, fra combattere e incitare i soldati? | □ | □ | |
-| **Nala**, barda | Avevate una vera scelta da fare, dopo aver cantato? | □ | □ | |
+| **Nala**, bardo | Avevate una vera scelta da fare, dopo aver cantato? | □ | □ | |
 | **Yrsa**, portastendardo | Avevate una vera scelta da fare, o finivate sempre per combattere? | □ | □ | |
 
 **Una regola di prova.** L'eroe ferito toglie **2** quando combatte, e non perde punti ferita. In partita
