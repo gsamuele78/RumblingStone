@@ -8327,3 +8327,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
 - **Rimandi:** R-435.
 - **Numero:** MS-0664.
+
+### MS-0665 · 2026-12-31 · Campale: regole di prova corrette e «l'ondata» scelta dal DM
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-373
+- **Temi:** campale scaramuccia ponte mulino granaio ondata tenere caricare comandare morale lettori simulatore arc08
+- **Origine:** il DM ha chiesto di provare la comprensione delle regole campali con giudici ciechi e di correggere fino a problemi risolti.
+- **Testo:** Caricare mai due round di fila; Tenere dà +4 all'eroe che combatte; Comandare +4; occasioni del posto; 5 caduti dal round 3; duello senza protezione del settore. Su card del 31/12 il DM sceglie «l'ondata»: ponte round 3 con soglia 23, mulino round 5 con morale di partenza 1, chi Tiene fa cadere 2 nemici di fronte senza tirare.
+- **Misura:** simulatore, vittorie bene/metà/a caso: ponte 97/67/25 contro 94/71/29; mulino 85/53/23 contro 86/54/22 con tutte le regole del foglio. I lettori sono modelli, non persone: i voti di un lettore oscillano di un punto e il miglioramento dei disegni non è dimostrato. Nel simulatore dell'assedio Tenere è già l'ordine più scelto, e l'ondata non vi si applica.
+- **Questioni aperte:** prova al tavolo del 6/1; mappe e fascicolo di stampa restano fuori dal repo.
+- **Numero:** MS-0665, provvisorio: il coordinatore ha assegnato MS-0666 e al riallineo si torna a quello.
