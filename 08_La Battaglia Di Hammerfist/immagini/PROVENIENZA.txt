@@ -161,5 +161,6 @@ ritratti/yrsa-portastendardo.jpg · Google Gemini, modello non dichiarato · Ter
 ALLEATI
 ritratti/dana-forgiapietra.jpg
   Google Gemini (modello non dichiarato), 31/12/2026; prompt in campaign/ai-media-prompts/PROMPT-ADOTTATI.md.
+  Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · Jfs (generato), Claude (ritocco in locale)
   Seconda immagine (veste sopra la corazza), con la figura incappucciata in fondo a sinistra ripresa dalla prima.
   sha256 ee5ec7ce5782f6af86ceff8eb70e820695aa61f8076e5b84c62bad6e1ec3680d
