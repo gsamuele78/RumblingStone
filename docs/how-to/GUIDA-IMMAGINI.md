@@ -512,6 +512,31 @@ per ciò che va nel repo pubblico.
 | Stile fiammingo del Drappo per i nuovi ritratti | scartato il 31/12 | dal Drappo si prendono le correzioni tecniche; per i ritratti lo stile viene dalla serie ARC-07 (messaggio del DM del 31/12), per le scene dal cavaliere |
 | Ritratti dei villain col kernel del 31/12 | non provato | preparato e non lanciato |
 
+#### Le correzioni del Drappo nel kernel dei ritratti
+
+Richiesta di Jfs del 31/12: nei ritratti dei villain entrano tutte le correzioni
+provate sul Drappo. Il kernel parte dal solo testo, quindi alcune non si possono
+usare, e quelle già misurate neutre o peggiori restano fuori.
+
+| Correzione | Nel kernel | Motivo |
+|---|---|---|
+| Klein Base, 50 passi, CFG 4 | sì | sul distillato vince oltre lo scarto fra semi solo sulla Ruota |
+| Più semi e confronto | sì, quattro | un seme solo senza confronto è già bocciato |
+| Prompt in prosa, negativo vuoto | sì | il negativo non ha effetto |
+| Conteggi in positivo (una figura, due braccia, un'arma) | sì | non garantiscono: si ricontano sull'uscita |
+| Richiesta di niente scritte, detta in positivo | sì | non basta: si controlla al cancello 9.4 |
+| Mani descritte nel dettaglio | no | qui sono chiuse nei guanti d'arme |
+| Riquadri e colore per figura | no | una sola figura |
+| Riferimento col volto sfocato, immagine di Gemini come riferimento | no | il kernel non ha riferimenti, e dei villain non c'è un'immagine approvata |
+| Ritaglio rigenerato e reincollato, ritocco per regioni a 0,60 | dopo, sui difetti | il ritocco guadagna 0,01, dentro lo scarto fra semi |
+| Ritocco su CPU | dopo, se serve | |
+| Colore di Reinhard, colore per regioni | no | neutri |
+| Guida img2img, ReferenceLatent | no | neutri o peggiori |
+| Il migliore di otto scelto con CLIP | no | +0,022 sul Drappo, −0,004 sulla Ruota |
+| Riscrittore di prompt Qwen | no | su T4 è fallito sei volte su sei |
+| Real-ESRGAN per ingrandire | no | mai misurato |
+| Patina di tela antica | no | lo stile dei ritratti è quello della serie ARC-07 |
+
 #### Scena ambientale
 
 | Cosa | Esito | Perché, o condizione |
