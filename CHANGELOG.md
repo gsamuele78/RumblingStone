@@ -43,6 +43,7 @@ Cosa la 1.2.0 **non** promette:
 
 ### Aggiunto
 - ARC-08: la carica contro gli arieti di Hammerfist si gioca in sella, con la scheda del fronte (#1169).
+- ARC-08: ultimi ritocchi per la prova del 6 gennaio (tempi a piedi, il Cavaliere di Fauci in sella senza scudo, due box di Fauci, cartigli e riferimenti di quota) (#1171).
 - ARC-08: la marcia dell'orda su Hammerfist ha le sue mappe (in colonna e nella sosta di notte), i fogli a figure e le regole del sabotaggio notturno e del cannocchiale (#1168).
 - Mappe: la quota si legge in un cartiglio sul disegno. Con la direttiva `@cartellino` (campo `cartellini` nel JSON) ogni livello ha il suo, sul punto a cui si riferisce. Nella 1A-3 di Hammerfist il drago passa sul fianco ovest
 - Mappe: il render con i cartigli delle quote è di nuovo rapido (`validate_maps.py` da 408 s a 97 s), e sul cartiglio del cortile di Hammerfist nel 372 (M7-B), anche nella copia dei giocatori, al posto della marca «[CANONE — DM …]» ora c'è il luogo.

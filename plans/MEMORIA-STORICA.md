@@ -8209,6 +8209,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** MS-0654, #1170, #1171.
 - **Numero:** MS-0655. Questa PR entra prima della #1171, che diventa MS-0656 (ordine del coordinatore).
 
+### MS-0656 · 2026-12-30 · ARC-08: ultimi ritocchi per il 6 gennaio e Cavaliere di Fauci
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist cavaliere fauci scheda carica tempi ali drago box quote cartigli cisterne sessione4
+- **Origine:** sì del DM del 30/12 a cavaliere in sella senza scudo, ai due box di Fauci e alle scelte consigliate «se legali e fattibili».
+- **Testo:** il cavaliere in sella lascia lo scudo (CA 23), usa pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta: carica +21, 3d8+66, critico 5d8+110, TS +16/+7/+7. A piedi con la spada a due mani CA 23; in Sessione 4, senza riposo, pozioni e incantesimi sono spesi. Il drago è «quasi all'altezza della cima della torre», il cavaliere «legato alla spalla». Il cartiglio del cortile interno passa da S6 a T13, la linea hobgoblin è a «circa 570 m», le cisterne dicono rispetto a che cosa è il dislivello.
+- **Questioni aperte:** la proposta «chi fa 35 sul drago non può essere sorpreso alla prima comparsa» non è applicata: nella Scena 7 il drago non attacca per primo, quindi la regola non avrebbe effetto. Il +2 di formazione sul morale e la soglia della Chiamata restano come scelti dal coordinatore.
+- **Numero:** MS-0656, provvisorio fino all'unione su main.
+
 ### MS-0657 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
 
 - **Data:** 2026-12-30
@@ -8220,5 +8232,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** con `## [1.2.0]` nel CHANGELOG, `adozioni_in_attesa.py --check` esce 1 sulla voce `generatore-lotto-k` e ferma «Validate skills & scripts». La voce passa a «da adottare» e il lotto diventa il nodo R-420.
 - **Decisioni:** il lotto si apre soltanto, il codice non entra nella 1.2.0.
 - **Misura:** prima, `--check` esce 1 sulla bozza di rilascio; dopo, 0.
-- **Questioni aperte:** il numero MS è provvisorio: l'ARC-08 ha MS-0652…0655, il definitivo è MS-0657.
+- **Revisione della documentazione (R-080):** il 31/12 `--readme-adr` (197 ADR), `--readme-fatti` (36 diagrammi, 18 skill) e `documentazione_allineata.py --debito --check` passano senza lacune, prima e dopo: nessuna correzione. Letti a mano la tabella delle cartelle del README, i moduli autonomi, il blocco del piano e la sezione sulle milestone: niente di superato trovato.
+- **Questioni aperte:** nessuna sul rilascio; il lotto K resta da fare (R-420).
 - **Numero:** MS-0657.
