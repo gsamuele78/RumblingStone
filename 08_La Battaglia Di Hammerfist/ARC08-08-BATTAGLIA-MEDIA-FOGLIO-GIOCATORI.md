@@ -377,7 +377,7 @@ da quel momento potete sfidarlo. In battaglia non potete attaccarlo: lo si affro
 ## Come si gioca il duello
 
 Prendete la mappa del duello. I numeri ai margini sono le colonne e le righe. Un quadretto conta uno
-anche in diagonale.
+anche in diagonale. Nel duello non ci sono colpi critici né attacchi gratuiti contro chi si allontana.
 
 **Il duello dura quattro turni.** In ogni turno del duello gli eroi e il capitano Scorzanera agiscono una volta a testa. **Vincete** se entro la
 fine del quarto lo abbattete o lo mandate via. **Perdete** se dopo il quarto è ancora lì, o se gli
