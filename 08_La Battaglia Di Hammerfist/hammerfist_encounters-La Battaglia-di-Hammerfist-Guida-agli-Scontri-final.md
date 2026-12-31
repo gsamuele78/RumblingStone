@@ -39,7 +39,7 @@ MOVIMENTO E POSIZIONE:
 # **SESSIONE 1: L'OMBRA SULLA MONTAGNA**
 
 ## **INCONTRO 1A: LA RICOGNIZIONE INIZIALE**
-*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A; 3.600 PE, da ricalcolare: erano sul 12)*
+*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A)*
 
 ### **OBIETTIVO:**
 I PNG devono raccogliere intelligence sull'esercito nemico che si avvicina, identificare le minacce principali e tornare con informazioni vitali.
