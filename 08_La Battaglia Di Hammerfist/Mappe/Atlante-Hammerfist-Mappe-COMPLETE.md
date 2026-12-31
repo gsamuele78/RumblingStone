@@ -1071,9 +1071,7 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 
 **Ondata 1 (Round 3-4, come la guida): 30 ORCHI BERSERKER**
 - Charge tunnel → altare (Reckless)
-- **Effetto Apparizione PG (round 9-10, su chi è ancora in campo):** TS Volontà CD 20 o spaventati per 10 round (guida, «Effetti dell'Apparizione»)
-  - Shaken: -2 all rolls (Morale broken)
-  - Panico: 5 flee back tunnel
+- **Effetto Apparizione PG (round 9-10, su chi è ancora in campo):** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso `[CANONE — DM 2026-10-03, D38]`
 
 **Ondata 2 (Round 5-6, come la guida): 20 HOBGOBLIN E IL LORO SERGENTE**
 - Disciplinati, advance formazioni shield wall
@@ -1099,7 +1097,7 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 
 **Effetti Meccanici Immediati:**
 - **Nani:** cura 2d8 pf a tutti `[CANONE — DM 2026-10-18]`, immuni alla paura 1 ora; +4 di morale entro 30 m solo con l'Aura della Forgia Eterna di Thorik
-- **Nemici:** TS Volontà CD 20 o spaventati per 10 round (guida, «Effetti dell'Apparizione»)
+- **Nemici:** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso `[CANONE — DM 2026-10-03, D38]`
 - **PG:** Full HP, tutti buff attivi, surprise round vs nemici
 
 **Transizione:** Da PNG giocabili (Borin/Dara/Harbek/Nala) → Veri PG (Thorik/Tordek/Artemis/Hella)
