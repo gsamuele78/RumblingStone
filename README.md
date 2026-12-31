@@ -20,7 +20,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [Piani](plans/INDEX.md) ·
 [Changelog](CHANGELOG.md)
 
-Avanzamento · <!-- release:inizio -->**Prossima versione: v1.3.0** `█████████░░░░░░░░░░░` 46% · 6 nodi fatti su 13 · aperti: R-228, R-033, R-245, R-397, R-434, R-435, R-421 ([elenco](docs/reference/LAVORO-RIMASTO.md)). Nodi fatti non vuol dire release pronta: i [criteri](plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.<!-- release:fine -->
+Avanzamento · <!-- release:inizio -->**Prossima versione: v1.3.0** `██████████░░░░░░░░░░` 53% · 7 nodi fatti su 13 · aperti: R-228, R-033, R-245, R-397, R-434, R-435 ([elenco](docs/reference/LAVORO-RIMASTO.md)). Nodi fatti non vuol dire release pronta: i [criteri](plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.<!-- release:fine -->
 
 </div>
 
@@ -71,7 +71,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
 | 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM; i plugin di `dm.py` si accendono da `integrazioni.toml`, con l'esempio in [`plugin-esempio/`](plugin-esempio/) e i plugin veri in [`plugins/`](plugins/); l'interfaccia locale senza Foundry sta in [`interfacce/`](interfacce/locale/__init__.py) | [`converters/`](converters/) |
 | 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
-| 🧭 | Piani, 199 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 200 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
