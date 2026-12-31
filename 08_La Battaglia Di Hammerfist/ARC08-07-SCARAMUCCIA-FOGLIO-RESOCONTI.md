@@ -49,7 +49,7 @@ ______________________________________________________________________________
 | **Nala**, barda | Avevi una vera scelta da fare, dopo che il canto era partito? | □ | □ | |
 | **Yrsa**, portastendardo | Avevi una vera scelta da fare, o finivi sempre per Combattere? | □ | □ | |
 
-**Una regola di prova.** L'eroe ferito ha **−2** a Combattere e non subisce danni. La ferita
+**Una regola di prova.** L'eroe ferito ha **−2** a Combattere e non perde punti ferita. La ferita
 si è fatta sentire?
 
 ```
@@ -81,7 +81,7 @@ Duello   □ non giocato   □ vinto   □ perso     Chi _______________________
 **Le due regole di prova.** Vanno tenute nella battaglia vera?
 
 ```
-Morale di partenza 2                        □ sì   □ no   Perché ______________
+Morale di partenza 1                        □ sì   □ no   Perché ______________
 Muro di pietra e ispirare competenza        □ sì   □ no   Perché ______________
 ```
 

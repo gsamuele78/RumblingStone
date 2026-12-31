@@ -18,7 +18,7 @@
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
 - il foglio a parte della mappa, solo fronte, in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
-  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni col nome e un simbolo, uno per eroe. Il tondo col carro stasera non serve;
+  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro tondi col nome e un simbolo, uno per eroe. Il tondo col carro stasera non serve;
 - le quattro pagine degli eroi, una per giocatore: Yrsa, Harbek, Dara, Nala. Servono anche per la battaglia dopo.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
@@ -30,7 +30,7 @@ uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo pe
    Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
 2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 23 briganti in quattro round.
-3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
+3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi», segnando sulla mappa i caduti e i soldati persi
    mentre legge. Poi rimettete tutto com'era.
 
 **La scaletta.** I minuti sono stime a tavolino, da correggere con quelli che
@@ -99,7 +99,7 @@ in giù: 5 diventano 2. L'altro incantesimo, la cura, non chiede dadi a voi.
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
 briganti, i 23 che servono per farli scappare, l'ondata del terzo round, i nani a 7 e 5 soldati, il paiolo e il parapetto, il divieto di
 Caricare due round di fila, Comandare a +4, il +4 all'eroe quando il reparto Tiene, l'eroe
-ferito che non subisce danni. Sull'ultima c'è una domanda nella pagina «Dopo la partita».
+ferito (per lui cambia solo il −2 a Combattere). Sull'ultima c'è una domanda nella pagina «Dopo la partita».
 Il +22 di Dara comprende *grazia del gatto*, solo al ponte.
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.

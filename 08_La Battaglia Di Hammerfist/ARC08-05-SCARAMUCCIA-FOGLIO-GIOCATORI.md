@@ -40,7 +40,7 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 | **DM** | *Dungeon Master*, la persona che conduce la serata. Racconta che cosa succede, muove i briganti e vi dice i loro numeri |
 | **eroe** | il personaggio che giocate voi, uno a testa |
 | **reparto** | un gruppo di soldati che si muove e combatte insieme. Voi ne avete due, di nani |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto di nani, cerchio per un reparto di briganti, esagono col nome per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto di nani, cerchio per un reparto di briganti, tondo col nome per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia. Stasera sono quattro |
 | **attacco** | quanto un reparto o un eroe è bravo a colpire |
 | **difesa** | quanto un reparto è difficile da colpire |
@@ -76,7 +76,7 @@ Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte.
 2. Mettete i due quadrati ai piedi del ponte: i **Veterani a sinistra**, i
    **Balestrieri a destra**.
-3. Sotto ogni quadrato, sui volti stampati, mettete i due esagoni della coppia: a sinistra chi guida,
+3. Sotto ogni quadrato, sui volti stampati, mettete i due tondi della coppia: a sinistra chi guida,
    a destra chi fa il gesto. Yrsa ha lo stendardo, Harbek il simbolo, Dara l'arco, Nala il liuto.
 4. Il DM mette sul ponte due cerchi col coltello: sono i **Tagliaborse**, due
    reparti di briganti. Nella casella bianca accanto a ognuno scrive a matita
@@ -103,7 +103,7 @@ Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 
                      RIVA VICINA: LA VOSTRA
 
-  ( ) cerchio = briganti   [ ] quadrato = nani   < > esagono = eroe
+  ( ) cerchio = briganti   [ ] quadrato = nani   < > tondo = eroe
   : parapetto rotto        | parapetto intero
   ( Mazzieri ) aspettano sulla strada, e per ora non combattono
 ```
@@ -157,8 +157,9 @@ all'**assalto** dei briganti. I Tagliaborse hanno assalto **30**.
 stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
 ventitré. Il DM intanto scrive quanti briganti restano, accanto al cerchio.
 
-I soldati persi si segnano due volte. Chi guida scrive sul foglio quanti ne ha persi in quel round,
-nella colonna «Soldati persi». Il DM scrive sulla mappa quanti ne restano, accanto al vostro quadrato.
+I soldati persi si segnano in tre posti. Chi guida scrive sul foglio quanti ne ha persi in quel round,
+nella colonna «Soldati persi», e annerisce altrettante caselle sulla scheda del reparto, in cima al
+foglio. Il DM scrive sulla mappa quanti ne restano, accanto al vostro quadrato.
 
 ## Il round, passo per passo
 
@@ -171,7 +172,7 @@ nella colonna «Soldati persi». Il DM scrive sulla mappa quanti ne restano, acc
    scelta sul foglio, e non si cambia più.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
    tira il dado rosso della coppia una volta in più: un tiro a parte da quello del reparto.
-5. **I dadi rossi.** Uno per reparto, li tira chi guida. Al terzo round, qui, c'è l'ondata dei briganti (sta sotto «L'ordine»). Appena le caselle dei
+5. **I dadi rossi.** Uno per reparto, li tira chi guida: prima i Veterani, poi i Balestrieri. Al terzo round, qui, c'è l'ondata dei briganti (sta sotto «L'ordine»). Appena le caselle dei
    briganti sono 23, avete vinto e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Chi guida tira un bianco contro il cerchio
    del suo reparto. Se quel cerchio è caduto, o ha appena preso il paiolo, non si tira. Poi segnate i

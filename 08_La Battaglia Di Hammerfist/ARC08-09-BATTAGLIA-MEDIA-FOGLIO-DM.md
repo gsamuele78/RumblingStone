@@ -113,7 +113,7 @@ bruciato non serve neanche a lui.
 
 **Il rosso colpisce, il bianco difende il proprio reparto.**
 
-**Al round 1** davanti a ogni reparto c'è un cerchio di **Fanti**: 11 mercenari, difesa **20**, assalto **30**. Il morale è **1**: ai dadi si somma al massimo **+2**, e sotto zero si toglie al massimo **−2**, qualunque casella segni la mappa. Gli altri numeri dei mercenari sono al §2.
+**Al round 1** davanti a ogni reparto c'è un cerchio di **Fanti**: 11 mercenari, difesa **20**, assalto **30**. Il morale è **1**: ai dadi si somma al massimo **+1**, e sotto zero si toglie al massimo **−2**, qualunque casella segni la mappa. Gli altri numeri dei mercenari sono al §2.
 
 | Passo | Chi parla | Chi tira, e che dado | A che numero arrivare | Che cosa si segna, e dove |
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
