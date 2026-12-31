@@ -46,11 +46,11 @@ cedono tutti i settori, per quel giorno è finita.
 | **reparto** | una decina di soldati nani, o poco più. Ha tre numeri: AU, DU e PFU |
 | **AU** | quanto è bravo ad attaccare |
 | **DU** | quanto è difficile da colpire |
-| **PFU** | i suoi punti ferita: ogni PFU è un soldato. A zero il reparto è distrutto |
+| **PFU** | i punti ferita di un reparto: ogni PFU è un soldato. A zero il reparto è distrutto. I punti ferita degli eroi e dei comandanti si scrivono invece **PF** |
 | **schiera** | un gruppo di nemici: per l'orda è quello che per voi è il reparto, con gli stessi tre numeri |
 | **settore** | il pezzo di fortezza che difendi: il Cancello, le Mura, la Torre Ovest o la Torre Est |
 | **fronte** | quante schiere nemiche possono attaccarti nello stesso momento |
-| **tiro salvezza** | il tiro di chi cerca di salvarsi da un incantesimo: d20 + un bonus. Se arriva alla **CD**, il numero scritto accanto all'incantesimo, l'effetto si riduce o svanisce |
+| **tiro salvezza** | il tiro di chi cerca di salvarsi da un incantesimo: d20 + un bonus. Se arriva alla **classe di difficoltà (CD)**, il numero scritto accanto all'incantesimo, l'effetto si riduce o svanisce |
 | **round** | un minuto di battaglia. Un giorno d'assedio ne ha cinque, il terzo giorno quattro |
 | **round di combattimento** | quello solito, da sei secondi. Serve nei duelli sulla mappa e per la durata degli incantesimi: dieci fanno un round di battaglia |
 
@@ -93,7 +93,7 @@ reparti aspettano nel cortile esterno, due di balestrieri e uno di veterani.
 Quando un settore cede, scegliete insieme quale mandare lì. Si unisce subito ai
 reparti di quel settore, come terzo reparto, e il morale sale di 2; a
 combattere, però, comincia il giorno dopo, insieme a tutti gli altri (§7).
-Gli altri due aspettano la breccia dopo.
+Gli altri due reparti di riserva aspettano la breccia dopo.
 
 ---
 
@@ -119,7 +119,7 @@ nemici: è il numero per colpirli. Per Yrsa tiri d20 + il suo bonus d'attacco, c
 
 **Poi si passa al bianco.** Adesso attaccano loro, ma a tirare sei
 sempre tu. Tiri d20 + la DU del tuo reparto, e devi arrivare al numero
-per difenderti: 22 + l'AU dei nemici, che qui fa 22 + 9 = **31**.
+per difenderti: 22 + l'AU dei nemici, che qui è 22 + 9 = **31**.
 
 - Esce 4: 4 + 22 = **26** contro 31. È più
   basso di 5: il tuo reparto perde **1 PFU**.
@@ -151,20 +151,20 @@ il rosso di prima diventa 8 + 11 + 2 = **21** e toglie 1 PFU; il bianco
 diventa 4 + 22 + 2 = **28**, più basso di 3, e perdi comunque 1 PFU.
 
 Un incantesimo funziona così. Harbek, il chierico, lancia *colpo
-infuocato* su una schiera di hobgoblin e tira 1d4+1: se esce 3, sono
-4 PFU. Il DM fa il tiro salvezza della schiera, d20 + 4 contro la CD
-21 di Harbek. Con 9 fa 13, non basta, e gli hobgoblin perdono tutti
-e **4** i PFU; con 17 avrebbe fatto 21, e ne avrebbero persi **2**.
+infuocato* su una schiera di hobgoblin e tira 1d4+1: se esce 3, sono 4
+PFU. Il DM fa il tiro salvezza della schiera, d20 + 4 contro la CD 21 di
+Harbek. Se il d20 esce 9, il tiro fa 13: non basta, e gli hobgoblin
+perdono tutti e **4** i PFU. Se esce 17, fa 21, e ne perdono solo **2**.
 
 **Il morale.** È un numero solo per tutta la rocca, e si somma ai dadi dei reparti. Se
 la Guardia attacca con morale +1, il suo rosso passa da 19 a **20**: per arrivare ai 21
 dei guerrieri manca ancora 1. Con morale +2 sarebbe **21**, e ci arriva: i guerrieri
 perdono 1 PFU. Al tiro di Yrsa, la portastendardo, il morale invece non si somma.
 
-**Le tacche e la breccia.** A fine round conti i PFU che i tuoi reparti e il tuo
-eroe hanno tolto all'orda. Se sono meno di 2, segni **una tacca** contro il tuo
-settore (§7). Alla terza il settore cede, e il morale scende di 2: se era +1 va a
-−1, e finché resta lì tutti i reparti della rocca, non solo i tuoi, tirano con −1.
+**Le tacche e la breccia.** A fine round conti i PFU che i tuoi reparti e il tuo eroe
+hanno tolto all'orda. Se sono meno di 2, segni **una tacca** contro il tuo settore
+(§7). Alla terza il settore cede, e il morale scende di 2: se era +1 va a −1. Finché
+il morale resta a −1, tutti i reparti della rocca, non solo i tuoi, tirano con −1.
 
 **Prova tu.** Due reparti di Guardia, due schiere di
 guerrieri, morale +1. Gioca tre round e segna le tacche.
@@ -191,7 +191,7 @@ l'azione dell'eroe, e guarda quanti PFU togli.
 ### Gradino 4 · I comandanti e la sfida
 
 Ogni tanto l'orda manda avanti uno dei suoi capi, e un eroe può **sfidarlo**
-sulla mappa (§5). Un esempio con numeri tondi: il comandante ha 80 punti ferita.
+sulla mappa (§5). Un esempio con numeri tondi: il comandante ha 80 PF.
 
 - Lo porti a 39. È sotto la metà, e **fugge** ferito. Per oggi non si fa più
   vedere, e il morale sale di 2.
@@ -314,13 +314,13 @@ round il reparto non tira il rosso, e al suo bianco non si sommano né il 4 di R
 A ogni round il tuo eroe fa **una** di queste azioni. Se
 va a un'emergenza (§12), fa quella e rinuncia all'azione.
 
-- **Combattere.** Tiri d20 + il **miglior bonus d'attacco** della tua
-  scheda contro la DU di una schiera nemica del tuo settore, e leggi il
-  risultato nella colonna del rosso (§3). È un tiro solo contro una
-  schiera sola, anche se sulla mappa l'eroe avrebbe più attacchi. Dara,
-  la ranger, ha l'arco e può tirare anche contro una schiera del Cancello
-  o delle Mura, ma non della Torre Est: i PFU che toglie lì contano per
-  le tacche di quel settore, non del suo. I bonus degli eroi sono al §11.
+- **Combattere.** Tiri d20 + il **miglior bonus d'attacco** della tua scheda
+  contro la DU di una schiera nemica del tuo settore, e leggi il risultato
+  nella colonna del rosso (§3). È un tiro solo contro una schiera sola, anche
+  se sulla mappa l'eroe avrebbe più attacchi. Dara, la ranger, ha l'arco e può
+  tirare anche contro una schiera del Cancello o delle Mura, ma non della Torre
+  Est. In quel caso i PFU che toglie contano per le tacche del Cancello o delle
+  Mura, non per quelle della Torre Ovest. I bonus degli eroi sono al §11.
 - **Incitare.** L'eroe non attacca: gira fra i suoi, li chiama per
   nome, tiene salde le file. In quel round sommi **2** a tutti i dadi
   dei suoi reparti, rossi e bianchi. Vale anche per il terzo reparto,
@@ -351,14 +351,14 @@ va a un'emergenza (§12), fa quella e rinuncia all'azione.
 ### La sfida
 
 Il duello si gioca sulla mappa con le regole normali, per tutti i round di combattimento che servono: finché il comandante
-fugge o cade, oppure cadete o vi ritirate voi. In certi duelli, se la serata è in ritardo, il DM può fermarlo dopo il quinto
-round di combattimento, e allora vale come perso. Lungo o corto, nella battaglia dei reparti occupa **un round solo**: in
-quel round i tuoi reparti tirano senza di te, e contro il settore dove si combatte il duello non si segnano tacche.
+fugge o cade, oppure gli eroi cadono o si ritirano. In certi duelli, se la serata è in ritardo, il DM può fermarlo dopo il
+quinto round di combattimento, e allora vale come perso. Lungo o corto, nella battaglia dei reparti occupa **un round solo**:
+in quel round i tuoi reparti tirano senza di te, e contro il settore dove si combatte il duello non si segnano tacche.
 
-- **Il comandante fugge**, ferito, quando scende sotto la metà dei punti
-  ferita. Per quel giorno non torna.
-- **Il comandante è abbattuto** se lo porti a 0 punti ferita o meno prima che
-  riesca a fuggire. Non torna più per tutto l'assedio.
+- **Il comandante fugge**, ferito, quando scende
+  sotto la metà dei PF. Per quel giorno non torna.
+- **Il comandante è abbattuto** se lo porti a 0 PF o meno prima
+  che riesca a fuggire. Non torna più per tutto l'assedio.
 - In tutti e due i casi il morale della rocca sale di **2**, una volta per
   duello.
 - **Il duello è perso** se l'eroe cade o si ritira. Il comandante resta
@@ -372,17 +372,17 @@ Subisce **3d6 danni**, da segnare sulla sua scheda, e nel round dopo ha **−2**
 d20 se sceglie Combattere. Se fa un'altra azione, il −2 si perde. Quando l'eroe è
 lontano per un'emergenza, i bianchi del suo settore non lo feriscono.
 
-A zero punti ferita l'eroe esce dalla battaglia per il resto del giorno,
-e i suoi reparti combattono senza la sua azione. Una cura può rimetterlo
-in piedi, ma nella battaglia dei reparti rientra solo il giorno dopo.
+A 0 PF l'eroe esce dalla battaglia per il resto del giorno, e i suoi
+reparti combattono senza la sua azione. Una cura può rimetterlo in
+piedi, ma nella battaglia dei reparti rientra solo il giorno dopo.
 
-**Se l'eroe muore** (a −10 pf o meno; da −1 a −9 è morente, e una cura lo ferma), resta morto fino alla fine dell'assedio: prima di allora non
-lo riporta in vita nemmeno *rianimare morti*. Tu continui da subito col capitano del §9 (modo C), nello stesso settore.
+**Se l'eroe muore** (a −10 PF o meno; da −1 a −9 è morente, e una cura lo ferma), resta morto fino alla fine dell'assedio: prima di allora
+non lo riporta in vita nemmeno *rianimare morti*. Tu continui da subito col **luogotenente** del §9 (modo C), nello stesso settore.
 
 ### Gli altri poteri della scheda
 
 **Gli incantesimi di 1° e 2° livello** non costano l'azione: in un round puoi
-lanciarne uno e fare lo stesso la tua azione. Nella battaglia dei reparti,
+lanciarne uno e fare comunque la tua azione. Nella battaglia dei reparti,
 però, quasi nessuno ha effetto: guarda l'ultima colonna della tua carta.
 
 **I poteri che valgono solo per l'eroe** contano in base a quanto durano.
@@ -394,12 +394,12 @@ però, quasi nessuno ha effetto: guarda l'ultima colonna della tua carta.
   Dara ne dura cinque.
 - **Meno di dieci**: nella battaglia dei reparti non vale.
 
-**Il punto eroe.** Ne avete uno a testa per tutto l'assedio, dall'alba del primo
-giorno. Sul pendio non si usa ancora. Quando siete sulla mappa si spende come
-dice la carta. Nel round di battaglia serve a due cose sole.
+**Il punto eroe.** Ogni eroe ne ha uno per tutto l'assedio, dall'alba del
+primo giorno. Sul pendio non si usa ancora. Quando sei sulla mappa lo
+spendi come dice la carta. Nel round di battaglia serve a due cose sole.
 
-- Se l'eroe **combatte**, aggiunge +8 al d20 se lo dichiari prima di tirare, +4
-  se lo dichiari dopo; oppure tiri di nuovo il dado e tieni il secondo risultato.
+- Se l'eroe **combatte**, aggiunge +8 al d20 se lo dichiari prima di tirare, +4 se lo dichiari
+  dopo; oppure tiri di nuovo il dado e tieni il secondo risultato, anche se è più basso.
 - Se l'azione è un **incantesimo**, ti fa riavere
   l'incantesimo o l'uso del canto che hai appena speso.
 
@@ -480,8 +480,8 @@ lo dice il DM.
 
 - ogni reparto ancora vivo **recupera 1 PFU**, mai oltre il suo massimo;
 - i reparti distrutti non tornano;
-- gli eroi dormono, e recuperano punti ferita e incantesimi come dopo ogni
-  notte di sonno;
+- gli eroi dormono, e recuperano PF e
+  incantesimi come dopo ogni notte di sonno;
 - il morale sale di 1 se quel giorno d'assedio nessun settore ha ceduto;
 - le tacche si cancellano, e finiscono gli aiuti che duravano tutto il giorno.
 
@@ -515,11 +515,11 @@ All'inizio della giornata scegliete insieme un modo solo per tutti, di norma il
 nei combattimenti sulla mappa, e la battaglia dei reparti la racconta il DM,
 senza tiri.
 
-La prima eccezione è per chi non vuole un eroe già pronto, o ha perso il suo: gioca **il capitano** (modo C), che guida **tre** reparti
-dello stesso tipo, senza scheda e senza azione. Chi ha perso l'eroe ne guida **due** al massimo. Il capitano sta nel settore dell'eroe
-che avresti guidato e ha lo stesso tipo di reparti; se l'eroe l'hai perso, prendi i reparti che gli restano. Se quell'eroe è vivo, il DM
-lo tiene nelle retrovie. Nella ricognizione il capitano guida due esploratori nani, con **+8** alle prove di gruppo. La seconda è per
-chi preferisce giocare **l'orda**: pesca i nemici dal mazzo, decide dove attaccano e dà voce ai loro capi, ma i limiti li fissa il DM.
+La prima eccezione è per chi non vuole un eroe già pronto, o ha perso il suo: gioca **il luogotenente** (modo C), un nano che guida **tre** reparti
+dello stesso tipo, senza scheda e senza azione. Se il giocatore ha perso l'eroe, i reparti sono **due** al massimo. Il luogotenente sta nel settore
+dell'eroe che quel giocatore avrebbe guidato e ha lo stesso tipo di reparti; se l'eroe è morto, prende i reparti che gli restavano. Se quell'eroe è
+vivo, il DM lo tiene nelle retrovie. Nella ricognizione il luogotenente guida due esploratori nani, con **+8** alle prove di gruppo. La seconda è
+per chi preferisce giocare **l'orda**: pesca i nemici dal mazzo, decide dove attaccano e dà voce ai loro capi, ma i limiti li fissa il DM.
 
 **Due eroi nello stesso settore, ognuno coi suoi
 reparti.** Ognuno dà ordini solo ai suoi, e il fronte si
@@ -546,11 +546,11 @@ sono intatte: **+1** al rosso, **+2** al bianco. Davanti ci sono tre schiere:
 incita. I bianchi riescono tutti, ma nessuno ha attaccato: l'orda
 non ha perso PFU, e ne servivano almeno due. **Prima tacca.**
 
-**Round 2.** Il DM annuncia un'emergenza: serve un eroe, per un round.
-Va Nala, la barda, dalla Torre Est, e la risolve. Al Cancello non cambia
+**Round 2.** Il DM annuncia un'emergenza: serve un eroe, per un round. Va
+Nala, la barda, dalla Torre Est, e la risolve. Al Cancello non cambia
 niente: A sta davanti agli hobgoblin e B davanti ai guerrieri, e tutti e
-due hanno l'ordine di **attaccare**. Davanti agli orchi non c'è nessuno,
-e Yrsa sceglie di **combattere** contro di loro. Prima i rossi:
+due hanno l'ordine di **attaccare**. Gli orchi non hanno un reparto che li
+affronta, e Yrsa sceglie di **combattere** contro di loro. Prima i rossi:
 
 | Chi tira | Conto | Contro | Esito |
 |---|---|---|---|
@@ -665,12 +665,12 @@ ne arrivano due, e per una delle due servono due eroi. Ogni volta il DM dice:
 
 **Chi va.** Lo decidete insieme nel round in cui il DM la annuncia, e lo
 scrivete al posto dell'azione: dopo non si può più partire. Vanno solo gli
-eroi che guidano un settore, non il capitano né gli eroi che il DM tiene
+eroi che guidano un settore, non il luogotenente né gli eroi che il DM tiene
 schierati (§1). L'eroe è via da subito e fino alla fine dell'emergenza: se
-dura due round, salta due azioni e non può andare a un'altra. I suoi
-reparti combattono lo stesso, con gli ordini che dai tu, e contro il
-settore si possono segnare tacche come in ogni altro round. Non conta come
-un settore rimasto senza eroi: il tiro del capitano del re (§9) non si fa.
+dura due round, salta due azioni e non può andare a un'altra. I suoi reparti
+combattono lo stesso, con gli ordini che dai tu, e contro il settore si
+possono segnare tacche come in ogni altro round. Non conta come un settore
+rimasto senza eroi: il tiro del capitano del re (§9) non si fa.
 
 **Come finisce.**
 
@@ -733,9 +733,9 @@ quello **della ritirata**: nessuno scava, l'orda attacca come sempre, e quando
 il round finisce la battaglia è finita. Una squadra da sola non si ritira.
 Un numero massimo di round non c'è.
 
-**La squadra travolta.** Alla terza tacca, o a 0 PFU, la squadra fugge. L'orda
-trova e disfa le mezze trappole scavate dalla squadra. L'eroe torna alle mura con i
-punti ferita che gli restano.
+**La squadra travolta.** Alla terza tacca, o a 0 PFU, la
+squadra fugge. L'orda trova e disfa le mezze trappole scavate
+dalla squadra. L'eroe torna alle mura con i PF che gli restano.
 
 **La retroguardia.** Nel round della ritirata un eroe può restare
 indietro a coprire gli altri: in quel round nessuna squadra è travolta,
@@ -749,9 +749,9 @@ contro la CD dell'incantesimo. Se lo fallisce, per quel round non attacca e
 contro la tua squadra non si segna la tacca. *Immagine silenziosa* ha CD 15;
 *affascinare*, nella battaglia dei reparti, ha CD **18**.
 
-**Sfidare un ufficiale.** Se fra i nemici c'è un ufficiale che si può sfidare,
-ve lo dice il DM. Valgono le regole della sfida (§5), con una differenza: che
-fugga o che muoia, il morale della rocca non cambia.
+**Sfidare un comandante.** Se fra i nemici c'è un comandante che si può sfidare,
+ve lo dice il DM. Valgono le regole della sfida (§5), con una differenza: sul
+pendio, che il comandante fugga o che muoia, il morale della rocca non cambia.
 
 **Che cosa vale sul pendio.**
 
@@ -767,23 +767,23 @@ fugga o che muoia, il morale della rocca non cambia.
 | le emergenze | **no** |
 | il punto eroe | **no** |
 
-**Che cosa vi resta per l'assedio.** Le trappole: ognuna annulla una
-tacca del primo o del secondo giorno, nel settore che volete. Se il
-pendio non l'avete giocato, cominciate con zero. I guastatori invece no:
+**Che cosa vi resta per l'assedio.** Le trappole: ognuna annulla una tacca del
+primo o del secondo giorno, nel settore che volete. Se il pendio non l'avete
+giocato, cominciate con zero. I guastatori, invece, all'assedio non partecipano:
 travolti o illesi, non fanno parte dei reparti che difenderanno le mura.
 
-**La notte dopo il pendio** gli eroi recuperano punti ferita, incantesimi e
-canto (§8), ma il morale non sale di 1: quello vale solo per i giorni d'assedio.
+**La notte dopo il pendio** gli eroi recuperano PF, incantesimi e canto
+(§8), ma il morale non sale di 1: quello vale solo per i giorni d'assedio.
 
-**In tre o in cinque.** In tre, il capitano guida la quarta squadra, senza eroe.
-In cinque, il quinto giocatore guida una squadra di veterani, anche questa senza
-eroe, che scava e non combatte.
+**In tre o in cinque.** In tre, un luogotenente guida la quarta
+squadra, senza eroe. In cinque, il quinto giocatore guida una squadra
+di veterani, anche questa senza eroe, che scava e non combatte.
 
 <!-- pagina: una-colonna -->
 
 ## 14. Il foglio dei reparti
 
-Sul foglio barrate una casella per ogni PFU perso: le caselle in
+Sul foglio barra una casella per ogni PFU perso: le caselle in
 più restano vuote. Le trappole sono di tutti: ognuno le riporta
 tutte sul suo foglio, e quando se ne spende una la barrate tutti.
 
@@ -802,12 +802,12 @@ PFU   □ □ □ □ □ □ □ □ □ □ □ □
 ordine   r1 ______  r2 ______  r3 ______  r4 ______  r5 ______
 contro   r1 ______  r2 ______  r3 ______  r4 ______  r5 ______
 
-REPARTO 3 (riserva o capitano) ______________   AU ___   DU ___
+REPARTO 3 (riserva o luogotenente) ___________   AU ___   DU ___
 PFU   □ □ □ □ □ □ □ □ □ □ □ □
 ordine   r1 ______  r2 ______  r3 ______  r4 ______  r5 ______
 contro   r1 ______  r2 ______  r3 ______  r4 ______  r5 ______
 
-EROE ______________   punti ferita ____   ferito: −2 se poi combatte □
+EROE ______________   PF ____   ferito: −2 se poi combatte □
 azione o emergenza   r1 ______  r2 ______  r3 ______  r4 ______  r5 ______
 
 TACCHE        Giorno 1 □ □ □    Giorno 2 □ □ □    Giorno 3 □ □ □
@@ -840,7 +840,7 @@ PFU   ■ ■ ■ ■ ■ □ □ □ □ □ □ □
 ordine   r1 Resistere  r2 Attaccare  r3 Attaccare  r4 Attaccare  r5 Attaccare
 contro   r1 G          r2 G          r3 G, O       r4 G          r5 G, H
 
-EROE  Yrsa         punti ferita 114      ferito: −2 se poi combatte □
+EROE  Yrsa         PF 114      ferito: −2 se poi combatte □
 azione   r1 Incitare  r2 Combattere  r3 Incitare  r4 EMERGENZA  r5 Combattere
 
 TACCHE        Giorno 1 ■ ■ □    Giorno 2 □ □ □    Giorno 3 □ □ □
@@ -865,7 +865,7 @@ REPARTO                PFU a fine giorno   PFU dopo la notte   distrutto
 2 ___________________        ____                ____              □
 3 ___________________        ____                ____              □
 
-EROE   punti ferita ____   punto eroe speso □   pozioni usate _______
+EROE   PF ____   punto eroe speso □   pozioni usate _______
 incantesimi e usi spesi _____________________________________________
 
 SETTORE   tacche segnate ___   trappole usate ___   ha ceduto □
@@ -882,7 +882,7 @@ REPARTO                PFU a fine giorno   PFU dopo la notte   distrutto
 1 Guardia A                   11                  12               □
 2 Guardia B                    7                   8               □
 
-EROE   punti ferita 114     punto eroe speso □     pozioni usate  nessuna
+EROE   PF 114     punto eroe speso □     pozioni usate  nessuna
 incantesimi e usi spesi   nessuno
 
 SETTORE   tacche segnate  2     trappole usate  1     ha ceduto □

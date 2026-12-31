@@ -111,7 +111,7 @@ def giocatori(mappe, immagini):
     corpo = t[: t.index("## Il foglio dei Veterani")]
     disegno = lambda f, w, nota: f'#figure(image("{f}", width: {w}), caption: [{nota}], supplement: none, numbering: none)'
     blocchi = [
-        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono le bande dei briganti, i quadrati i vostri reparti. Sui volti mettete i tondi degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
+        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono le bande dei briganti, i quadrati i vostri reparti. Sui volti mettete i segnalini degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
         "",
         disegno(immagini["b"], "68%", "Alla fine del round 1: ne restano 7 a sinistra e 9 a destra, e in ogni coppia chi dava l'ordine ora fa l'azione.")
         + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventitré.",
@@ -140,7 +140,7 @@ def giocatori(mappe, immagini):
 def master():
     t = leggi("06")
     t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `ponte_v4\.py` \(500 partite per riga\): manca ancora la prova al tavolo\.",
-               " Sono conti al computer: manca la prova al tavolo.", t)
+               " Sono calcoli fatti al computer: manca la prova al tavolo.", t)
     annota = ("#table(columns: (1fr, 13mm, 13mm, 13mm, 13mm), rows: 9mm, [], [*Round 1*], [*Round 2*], [*Round 3*], [*Round 4*], "
               + " ".join(f"[{r}], [], [], [], []," for r in ("Minuti", "Caselle barrate", "Veterani persi", "Balestrieri persi")) + ")\n"
               + "\n".join(f"{r}\n#riga" for r in ("Regola cercata per più di 30 secondi, quale", "Qualcuno non sapeva che cosa fare: chi e quando",
@@ -188,7 +188,7 @@ def foglio_settore(testo, nome):
     righe = " ".join(f"[*{r}*], [#range({4 if r < 3 else 5}).map(i => q).join(h(0.7mm))], {ordine_vuoto(r)}, [], {ordine_vuoto(r)}, []," for r in range(1, 7))
     out.append(f"#table(columns: (13mm, 28mm, 39mm, 1fr, 39mm, 1fr), rows: (auto, {', '.join(['12mm'] * 6)}), align: horizon, "
                f"[*Round*], [*Caduti qui*], [*Ordine {primo}*], [*Azione {primo}*], [*Ordine {secondo}*], [*Azione {secondo}*], {righe})\n"
-               "Barrate una casella per ogni caduto. Se alla fine del round ne resta una vuota, segnate una tacca, a meno che siano cadute tutte e due le bande" + ("" if nome == "Mulino" else " o che Harbek abbia lanciato muro di pietra") + ". "
+               "Barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano cadute tutte e due le bande" + ("" if nome == "Mulino" else " o che Harbek abbia lanciato muro di pietra") + ". "
                "Se barrate «avete appena caricato», in questo round a quel reparto non potete ordinare di caricare. "
                + ("Contano anche i mercenari che Dara fa cadere qui.\n" if nome == "Mulino" else "I mercenari che Dara fa cadere al Mulino contano al Mulino.\n"))
     out.append("#grid(columns: (1fr, 1fr), gutter: 6mm,\n"
@@ -247,8 +247,8 @@ def media_master():
     t = leggi("09")
     t = t[t.index("# Il mulino"):]
     t = re.sub(r" Conto a\s+tavolino, `\[GENERATO\]` da `media_v\d\.py` \(4\.000 partite per riga\):\s+manca ancora la prova al tavolo\.",
-               " Sono conti al computer: manca la prova al tavolo.", t)
-    t = re.sub(r"Conto a tavolino, `\[GENERATO\]` da `duello_capitano\.py` \(20\.000 duelli\s+per riga\), coi", "Conti al computer, coi", t)
+               " Sono calcoli fatti al computer: manca la prova al tavolo.", t)
+    t = re.sub(r"Conto a tavolino, `\[GENERATO\]` da `duello_capitano\.py` \(20\.000 duelli\s+per riga\), coi", "Calcoli fatti al computer, coi", t)
     for da, a in (("cinque copie di `ARC08-08`, senza le ultime tre pagine: quattro ai giocatori, una per voi", "cinque copie delle pagine 1-6 del fascicolo dei giocatori (le regole e il duello): quattro ai giocatori, una per voi. Della pagina 7 (il promemoria), due copie: una per settore"),
                   ("una copia sola delle ultime tre: il duello, il foglio del Mulino, quello del Granaio", "due copie delle pagine 8 e 9, i fogli del Mulino e del Granaio, su fogli separati: una a giocatore"),
                   ("l'ultima pagina di `ARC08-07`, la parte sul mulino e il granaio: si compila alla fine", "questo fascicolo, solo per voi: l'ultima pagina si compila alla fine"),

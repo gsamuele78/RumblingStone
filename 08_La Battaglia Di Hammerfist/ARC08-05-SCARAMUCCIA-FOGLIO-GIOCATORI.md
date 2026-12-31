@@ -24,12 +24,12 @@ una matita. Ogni coppia usa un dado rosso e uno bianco da venti facce e uno da q
 > sull'altra riva, un fischio. Gliene risponde un secondo, più vicino. Il
 > cuoco posa il mestolo e comincia a contare i quadrelli.*
 
-Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
+Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo. I quadrelli sono i dardi
+delle balestre.
 
 - **Vincete** appena cade il **ventitreesimo brigante**: gli altri scappano, e il round finisce lì.
 - **Perdete** se alla fine di un round nessuno dei due reparti ha più soldati. Perdete anche se
-  dopo il quarto round i briganti caduti sono meno di 23: avete finito i quadrelli, i dardi delle
-  balestre.
+  dopo il quarto round i briganti caduti sono meno di 23: avete finito i quadrelli.
 
 ## Le parole di stasera
 
@@ -39,7 +39,7 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 | **eroe** | il personaggio che giocate voi, uno a testa |
 | **reparto** | un gruppo di vostri soldati, tutti nani, che combatte insieme. Ne avete due |
 | **banda** | un gruppo di briganti che combatte insieme |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per una banda, tondo col nome per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per una banda, più piccolo e col nome per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia. Stasera sono quattro |
 | **per colpirli** | il numero a cui dovete arrivare col dado rosso per far cadere dei briganti |
 | **per difendervi** | il numero a cui dovete arrivare col dado bianco per non perdere soldati |
@@ -71,7 +71,7 @@ round sono già stampati sul foglio della vostra coppia.
 1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte.
 2. Mettete i due quadrati ai piedi del ponte: i **Veterani a sinistra**, i
    **Balestrieri a destra**.
-3. Sotto ogni quadrato, sui volti stampati, mettete i due tondi della coppia: a sinistra chi dà
+3. Sotto ogni quadrato, sui volti stampati, mettete i segnalini dei vostri due eroi: a sinistra chi dà
    l'ordine, a destra chi fa l'azione. Yrsa ha lo stendardo, Harbek il simbolo, Dara l'arco, Nala il liuto.
 4. Il DM mette sul ponte i due cerchi col coltello: sono i **Tagliaborse**, due
    bande di briganti. Nella casella bianca accanto a ognuna scrive a matita
@@ -98,7 +98,7 @@ round sono già stampati sul foglio della vostra coppia.
 
                      RIVA VICINA: LA VOSTRA
 
-  ( ) cerchio = banda di briganti   [ ] quadrato = reparto di nani   < > tondo = eroe
+  ( ) cerchio = banda di briganti   [ ] quadrato = reparto di nani   < > segnalino piccolo = eroe
   : qui manca il parapetto          | parapetto intero
   ( Mazzieri ) aspettano sulla strada, e per ora non combattono
 ```
@@ -269,16 +269,16 @@ Leggetelo una volta con la mappa davanti: è il primo round, giocato da altri. A
 
 **4 · Le azioni.**
 
-- Yrsa attacca la banda di sinistra. Il dado rosso fa 8, e 8 + 23 = **31**. Per
+- Yrsa attacca la banda di sinistra. Sul dado rosso esce 8, e 8 + 23 = **31**. Per
   colpirli serviva 20: lo supera di 11. Cadono **3** briganti.
 - Nala canta. Non tira niente: da adesso i due reparti sommano 1 ai loro dadi. Yrsa no,
   perché è un eroe.
 
 **5 · I dadi rossi.**
 
-- Harbek tira per i Veterani, contro la banda di sinistra. Il dado fa 11, e
+- Harbek tira per i Veterani, contro la banda di sinistra. Sul dado esce 11, e
   11 (dado) + 11 (Attaccare) + 1 (canto) = **23**. Supera 20 di 3: cade **1** brigante.
-- Dara tira per i Balestrieri, contro la banda di destra. Il dado fa 14, e
+- Dara tira per i Balestrieri, contro la banda di destra. Sul dado esce 14, e
   14 (dado) + 10 (Attaccare) + 1 (canto) = **25**. Supera 20 di 5: cadono **2** briganti.
 
 In tutto sono 3 + 1 + 2 = **6** caselle da barrare. Accanto alle bande il DM
@@ -286,9 +286,9 @@ scrive 7 a sinistra e 9 a destra.
 
 **6 · I dadi bianchi.** Le due bande sono ancora in piedi, e attaccano.
 
-- Harbek tira per i Veterani. Il dado fa 6, e 6 (dado) + 22 (Attaccare) + 1 (canto) = **29**.
+- Harbek tira per i Veterani. Sul dado esce 6, e 6 (dado) + 22 (Attaccare) + 1 (canto) = **29**.
   Per difendersi serviva 30: 29 è più basso di 1. I Veterani perdono **1** soldato.
-- Dara tira per i Balestrieri. Il dado fa 12, e 12 (dado) + 19 (Attaccare) + 1 (canto) = **32**.
+- Dara tira per i Balestrieri. Sul dado esce 12, e 12 (dado) + 19 (Attaccare) + 1 (canto) = **32**.
   Ci arriva: nessun soldato perso.
 
 **7 · Fine.** Sei caselle su 23, ne mancano 17. Le coppie si scambiano i compiti: al secondo round danno l'ordine Yrsa e Nala.

@@ -40,14 +40,14 @@ ______________________________________________________________________________
 ______________________________________________________________________________
 ```
 
-**Avevi una vera scelta da fare?** Risponde chi giocava l'eroe.
+**Avevate una vera scelta da fare?** Risponde chi giocava l'eroe.
 
-| Eroe | La domanda | Sì | No | La scelta che ricordi |
+| Eroe | La domanda | Sì | No | La scelta che ricordate |
 |---|---|---|---|---|
-| **Harbek**, chierico | Avevi una vera scelta da fare, quando decidevi quale incantesimo lanciare? | □ | □ | |
-| **Dara**, ranger | Avevi una vera scelta da fare, fra combattere e incitare i soldati? | □ | □ | |
-| **Nala**, barda | Avevi una vera scelta da fare, dopo aver cantato? | □ | □ | |
-| **Yrsa**, portastendardo | Avevi una vera scelta da fare, o finivi sempre per combattere? | □ | □ | |
+| **Harbek**, chierico | Avevate una vera scelta da fare, quando decidevate quale incantesimo lanciare? | □ | □ | |
+| **Dara**, ranger | Avevate una vera scelta da fare, fra combattere e incitare i soldati? | □ | □ | |
+| **Nala**, barda | Avevate una vera scelta da fare, dopo aver cantato? | □ | □ | |
+| **Yrsa**, portastendardo | Avevate una vera scelta da fare, o finivate sempre per combattere? | □ | □ | |
 
 **Una regola di prova.** L'eroe ferito toglie **2** quando combatte, e non perde punti ferita. In partita
 la ferita ha contato qualcosa?
@@ -73,9 +73,9 @@ Duello   □ non giocato   □ vinto   □ perso     Chi _______________________
 
 | Eroe | La domanda | Sì | No | Perché |
 |---|---|---|---|---|
-| **Yrsa** | Quando si è parlato della sfida al capitano, avevi un motivo per non andarci? | □ | □ | |
-| **Harbek** | Hai dovuto pensarci, prima di spendere *muro di pietra*? | □ | □ | |
-| **Dara** | Hai mai scelto di combattere nell'altro settore, invece che nel tuo? | □ | □ | |
+| **Yrsa** | Quando si è parlato della sfida al capitano nemico, avevate un motivo per non andarci? | □ | □ | |
+| **Harbek** | Avete dovuto pensarci, prima di lanciare *muro di pietra*? | □ | □ | |
+| **Dara** | Avete mai scelto di combattere nell'altro settore, invece che nel vostro? | □ | □ | |
 | **Nala** | Andare da sola all'emergenza è stata davvero una scelta? | □ | □ | |
 
 **Due regole di prova.** Le usiamo anche nella battaglia vera?
@@ -88,12 +88,12 @@ Muro di pietra e ispirare competenza        □ sì   □ no   Perché _________
 **Sette casi del duello e dei reparti.** Se non è capitato, barrate «mai».
 
 ```
-Il capitano ha dovuto girare intorno al carro: ha funzionato?   □ sì  □ no  □ mai
+Il capitano nemico ha dovuto girare intorno al carro: ha funzionato?   □ sì  □ no  □ mai
 In coppia, chi parla per primo parte sulla riga 5: ha funzionato?   □ sì  □ no  □ mai
 Chi vince il duello ma è a 0 punti ferita torna al round dopo: va bene?   □ sì  □ no  □ mai
 Pedana e ghiaccio contano due quadretti: si è capito?   □ sì  □ no  □ mai
 La carica può partire dal ghiaccio o finirci sopra, non attraversarlo: si è capito?   □ sì  □ no  □ mai
 Se un eroe è fuori combattimento, il rosso lo tira l'altro del settore: va bene?   □ sì  □ no  □ mai
-Il carro ripara solo il capitano, e finché sta fermo: si è capito?   □ sì  □ no  □ mai
+Il carro ripara solo il capitano nemico, e finché sta fermo: si è capito?   □ sì  □ no  □ mai
 ```
 <!-- /pagina -->

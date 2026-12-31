@@ -18,7 +18,7 @@
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
 - la mappa del ponte e i segnalini da ritagliare, su fogli a parte, solo fronte e in orizzontale. I segnalini sono due quadrati per i reparti di nani, tre
-  cerchi per le bande (due di Tagliaborse e una di Mazzieri) e quattro tondi col nome e un simbolo, uno per eroe. Il tondo col carro stasera non serve;
+  cerchi per le bande (due di Tagliaborse e una di Mazzieri) e quattro segnalini più piccoli col nome, uno per eroe. Quello col carro stasera non serve;
 - le quattro pagine degli eroi, una per giocatore: Yrsa, Harbek, Dara, Nala. Servono anche per la battaglia dopo.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
@@ -38,7 +38,7 @@ annotate alla fine.
 
 | Che cosa | Minuti (stima) |
 |---|---|
-| segnalini, box, obiettivo, chi siete | 5-8 |
+| segnalini, riquadro da leggere, obiettivo, chi siete | 5-8 |
 | il round d'esempio, letto coi segnalini | 5-8 |
 | round 1, un passo per volta | 10-15 |
 | round 2 | 7-10 |
@@ -93,7 +93,7 @@ la volta dopo le portano via anche il cappello. Non si può sfidare.
 **L'unico dado vostro.** I briganti non tirano: tirano i giocatori. Voi tirate
 solo quando Harbek lancia *colpo infuocato* o *barriera di lame*: un dado da venti,
 senza sommare niente. Prima il giocatore tira il dado da quattro facce: cadono tanti briganti quanti ne indica il dado, più 1.
-Se poi il vostro dado fa **17 o più**, ne cade solo la metà, arrotondata
+Se poi sul vostro dado esce **17 o più**, ne cade solo la metà, arrotondata
 in giù: 5 diventano 2. Per la cura non tirate niente.
 
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
@@ -151,7 +151,7 @@ resiste, cadono 2 briganti della banda di fronte, senza tirare.
 
 ### Round 4 · L'ultimo round
 
-Dite quante caselle mancano, e che dopo questo round i quadrelli sono finiti. I
+Dite quante caselle mancano, e che dopo questo round i quadrelli, i dardi delle balestre, sono finiti. I
 numeri sono gli stessi. Se il paiolo l'hanno già rovesciato, leggete fino a «posto di guardia» e saltate a «Che
 fate?».
 
@@ -172,10 +172,10 @@ briganti non attaccano più. Se hanno perso, lo guardate solo dopo i dadi bianch
   finiti: i nani si ritirano dietro il posto di guardia e il carro se ne va
   con tre ruote.
 - **Persa sul campo**: alla fine di un round nessuno dei due reparti ha più soldati. Il carro se ne va
-  lo stesso, con meno nani a guardarlo partire.
+  lo stesso, con meno nani a vederlo partire.
 
-**Quanto è incerta.** Chi sceglie sempre bene vince **97** volte su cento. Chi sceglie bene metà
-delle volte vince **67** volte su cento. Chi sceglie a caso, **25**. Le
+**Quanto può andare male.** Chi sceglie sempre bene vince **97** volte su cento. Chi sceglie bene metà
+delle volte vince **67** volte su cento. Chi sceglie a caso vince **25** volte su cento. Le
 vittorie arrivano al terzo o al quarto round, e si perde quasi sempre perché il tempo scade. Conto a
 tavolino, `[GENERATO]` da `ponte_v4.py` (500 partite per riga): manca ancora la prova al tavolo.
 
@@ -204,9 +204,9 @@ Esito, e a che round  _____________________________________________
 **Tre domande alla fine**, prima che si alzino. Ognuno scrive la sua risposta da
 solo.
 
-1. Le tre cose che ricordi della battaglia.
-2. Il momento in cui ti sei annoiato. «Mai» va bene.
-3. Una regola che non hai capito e hai fatto finta di averla capita.
+1. Le tre cose che ricordate della battaglia.
+2. Il momento in cui vi siete annoiati. «Mai» va bene.
+3. Una regola che avete fatto finta di capire.
 
 Poi, a voce, compilate insieme la pagina «Dopo la partita».
 

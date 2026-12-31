@@ -23,7 +23,7 @@ Se non l'avete giocata, saltate questa tabella.
 | **I numeri** | quelli del ponte | sono altri: guardate solo i fogli del Mulino e del Granaio |
 | **Incitare** | 4 in più ai due reparti | 4 in più solo ai reparti del **vostro settore** |
 | **Quello che trovate lì** | il paiolo e la spinta nel fiume costano l'azione | la ruota e i sacchi non la costano |
-| **Di nuovo** | | le tacche, il morale, un'emergenza, la sfida al capitano |
+| **Di nuovo** | | le tacche, il morale, un'emergenza, la sfida al capitano nemico |
 
 I due dadi, le loro tabelle e i tre ordini funzionano come prima.
 
@@ -39,7 +39,7 @@ I due dadi, le loro tabelle e i tre ordini funzionano come prima.
 >
 > *Dal bosco, in fondo alla strada, arriva odore di cinghie bagnate. Poi il
 > rumore: stivali, tanti, a passo di gente che la marcia l'ha fatta per mestiere.
-> Al granaio smettono di caricare i sacchi.*
+> Al granaio smettono di portar via i sacchi.*
 
 Voi difendete il mulino e il granaio. Una compagnia di mercenari senza paga vuole
 la farina. Dovete difenderli per **sei round**: poi fa buio, e i mercenari tornano nel bosco.
@@ -57,7 +57,7 @@ la farina. Dovete difenderli per **sei round**: poi fa buio, e i mercenari torna
 | **reparto** | un gruppo di vostri soldati, tutti nani, che combatte insieme. Ne avete uno a testa |
 | **banda** | un gruppo di mercenari che combatte insieme |
 | **settore** | un posto da difendere. Stasera sono due: il **Mulino** e il **Granaio** |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per una banda, esagono per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per una banda, più piccolo e col nome per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia |
 | **per colpirli** | il numero a cui dovete arrivare col dado rosso per far cadere dei mercenari |
 | **per difendervi** | il numero a cui dovete arrivare col dado bianco per non perdere soldati |
@@ -83,7 +83,7 @@ col vostro eroe.
 
 1. Mettete in mezzo la mappa della battaglia. Quella del duello resta da parte.
 2. Mettete i quattro quadrati al loro posto, come nel disegno, e sotto ognuno
-   l'esagono del suo eroe. I quadrati non si spostano mai.
+   il segnalino del suo eroe. I quadrati non si spostano mai.
 3. Il DM mette un cerchio davanti a ogni quadrato: sono i **Fanti**, bande di
    mercenari. Accanto a ognuna scrive a matita **11**, il numero dei suoi mercenari.
 4. Ogni settore prende il suo foglio («Il foglio del Mulino» o «Il foglio del Granaio») e una matita.
@@ -100,7 +100,7 @@ col vostro eroe.
 
           IL MULINO         |        |           IL GRANAIO
 
-  ( ) cerchio = banda di mercenari   [ ] quadrato = reparto di nani   < > esagono = eroe
+  ( ) cerchio = banda di mercenari   [ ] quadrato = reparto di nani   < > segnalino piccolo = eroe
 ```
 
 **Chi combatte contro chi.** Ogni reparto combatte con la banda che ha di fronte.
@@ -109,15 +109,14 @@ stessi numeri, anche se gliene resta uno. **Vale anche per voi**: un reparto con
 soldato solo tira come uno al completo.
 
 Quando una banda cade, il suo posto resta vuoto fino alla fine del round.
-All'inizio del round dopo, nello stesso posto, ne arriva una di **Picchieri** (cerchio col fondo rigato):
-se ne cadono due, ne arrivano due. I mercenari sono tanti, e non li finirete.
+Ogni banda caduta è sostituita, all'inizio del round dopo, da una banda di **Picchieri** (cerchio col fondo rigato). I mercenari sono tanti, e non li finirete.
 
 | Banda | Mercenari | Per colpirli | Per difendervi |
 |---|---|---|---|
 | **Fanti** | 11 | 20 | 30 |
 | **Picchieri** | 10 | 22 | 34 |
 
-Quando arriva il capitano, tutti e due i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Il DM
+Quando arriva il capitano nemico, tutti e due i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Il DM
 ve li dice già aumentati: non aggiungete altro.
 
 <!-- nuova-pagina -->
@@ -158,7 +157,7 @@ Stasera il morale può solo scendere. Sotto lo zero si toglie dai dadi, ma **mai
 | un vostro reparto resta senza soldati | −1 per ogni reparto |
 | perdete un settore | −2, oltre ai −1 dei suoi reparti rimasti senza soldati |
 | un'emergenza va male | −2, subito: vale già in questo round |
-| perdete la sfida al capitano | −1 |
+| perdete la sfida al capitano nemico | −1 |
 
 ## Le tacche: quando un settore è perso
 
@@ -183,7 +182,7 @@ I numeri non cambiano nemmeno quando avete perso l'altro settore e gli eroi sono
 reparti ha più soldati. I reparti rimasti si ritirano e non giocano più. Le bande che aveva davanti escono dal gioco.
 
 Dal round dopo gli eroi di quel settore passano nell'altro. Lì possono combattere, incitare i soldati,
-andare all'emergenza e sfidare il capitano. Il canto di Nala e gli incantesimi di Harbek invece valgono solo nel loro settore.
+andare all'emergenza e sfidare il capitano nemico. Il canto di Nala e gli incantesimi di Harbek invece valgono solo nel loro settore.
 
 <!-- nuova-pagina -->
 
@@ -294,20 +293,20 @@ usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa
 **4 · Le azioni.**
 
 - Nala canta, senza tirare dadi. Da adesso i due reparti del Mulino sommano 1.
-- Yrsa attacca la banda di sinistra. Il dado rosso fa 6, e 6 + 23 = **29**. Supera
+- Yrsa attacca la banda di sinistra. Sul dado rosso esce 6, e 6 + 23 = **29**. Supera
   20 di 9: cadono **2** mercenari. Morale e canto non si sommano, perché è un eroe.
 
 **5 · I dadi rossi.**
 
-- La Guardia, a sinistra. Il dado fa 4, e 4 + 11 + 1 del morale + 1 del canto =
+- La Guardia, a sinistra. Sul dado esce 4, e 4 + 11 + 1 del morale + 1 del canto =
   **17**. È più basso di 20: non cade nessuno.
-- I Veterani, a destra. Il dado fa 9, e 9 + 10 + 1 + 1 = **21**. Supera 20 di 1:
+- I Veterani, a destra. Sul dado esce 9, e 9 + 10 + 1 + 1 = **21**. Supera 20 di 1:
   cade **1** mercenario.
 
 **6 · I dadi bianchi.** Le due bande sono in piedi, e attaccano.
 
-- La Guardia. Il dado fa 7, e 7 + 22 + 1 + 1 = **31**. Arriva a 30: nessun soldato perso.
-- I Veterani. Il dado fa 3, e 3 + 21 + 1 + 1 = **26**. È più basso di 4: perdono
+- La Guardia. Sul dado esce 7, e 7 + 22 + 1 + 1 = **31**. Arriva a 30: nessun soldato perso.
+- I Veterani. Sul dado esce 3, e 3 + 21 + 1 + 1 = **26**. È più basso di 4: perdono
   **1** soldato.
 
 **7 · Il conto.** Al Mulino sono caduti 2 + 1 = **3** mercenari. Ne servivano 4: si segna
@@ -332,7 +331,7 @@ la **prima tacca** del Mulino. Il morale resta 1, e il sassolino non si muove.
 
 # Quando succede
 
-Questa parte si legge quando serve: ve lo dice il DM, quando c'è un'emergenza e quando arriva il capitano.
+Questa parte si legge quando serve: ve lo dice il DM, quando c'è un'emergenza e quando arriva il capitano nemico.
 
 ## L'emergenza
 
@@ -341,10 +340,10 @@ di dare gli ordini, decidete tutti insieme **chi ci va**.
 
 - Servono **due eroi**, di qualunque settore. Oppure va **Nala da sola**: usa
   *ispirare competenza* e fa lavorare insieme la gente del posto.
-- Andarci **è l'azione** di quel round, anche per Nala: chi va non ne fa altre e non può sfidare il capitano. Al suo reparto dà l'ordine lo stesso.
+- Andarci **è l'azione** di quel round, anche per Nala: chi va non ne fa altre e non può sfidare il capitano nemico. Il suo reparto riceve comunque l'ordine scritto.
 - Se vanno due eroi, o Nala, l'emergenza si risolve: non si tira niente. Altrimenti il morale scende di 2, subito.
 
-## La sfida al capitano
+## La sfida al capitano nemico
 
 I mercenari hanno un capitano. Finché è in campo, i numeri per colpirli e per difendervi sono più alti di 1:
 il DM ve li dice già aumentati, non aggiungete altro. Vi dice lui quando arriva il capitano, e
@@ -352,11 +351,11 @@ da quel momento potete sfidarlo. In battaglia non potete attaccarlo: lo si affro
 
 - Potete sfidarlo **una volta sola** in tutta la battaglia, entro il sesto round. Lo dite mentre ne
   parlate, al passo 2, e ci mandate
-  **uno o due eroi**, di qualunque settore. La sfida è la loro azione di quel round; al loro reparto
-  danno l'ordine lo stesso.
+  **uno o due eroi**, di qualunque settore. La sfida è la loro azione di quel round; il loro reparto
+  riceve comunque l'ordine scritto.
 - Il duello si gioca al passo 4, prima delle altre azioni, sull'altra mappa. Le tacche si contano come sempre, anche in quel round.
 - **Se un eroe finisce fuori combattimento**, il suo reparto combatte lo stesso. In quel round il dado
-  rosso del reparto lo tira l'altro eroe del settore; il bianco, ancora il giocatore dell'eroe caduto. Se nel settore nessun
+  rosso del reparto lo tira l'altro eroe del settore; il bianco lo tira sempre il giocatore dell'eroe caduto. Se nel settore nessun
   eroe è in piedi, il reparto tira solo il bianco.
 - **Se vincete**, il capitano lascia il campo alla fine di quel round; fino ad allora i numeri restano più alti di 1.
   Alla fine del round, dopo il conto, cancellate **una tacca** dal settore non ancora perso che ne ha di più. Se ne hanno lo stesso numero scegliete voi; se non ce ne sono, niente. Un eroe
@@ -382,7 +381,7 @@ da quel momento potete sfidarlo. In battaglia non potete attaccarlo: lo si affro
 Prendete la mappa del duello. I numeri ai margini sono le colonne e le righe. Un quadretto conta uno
 anche in diagonale.
 
-**Avete quattro giri.** In ogni giro gli eroi e il capitano giocano un turno a testa. **Vincete** se entro la
+**Avete quattro giri.** In ogni giro gli eroi e il capitano nemico giocano un turno a testa. **Vincete** se entro la
 fine del quarto lo abbattete o lo mandate via. **Perdete** se dopo il quarto è ancora lì, o se gli
 eroi che duellano sono tutti fuori combattimento.
 
@@ -407,7 +406,7 @@ eroi che duellano sono tutti fuori combattimento.
 
 Poi fatela, in cinque passi:
 
-1. **Muovete** l'esagono.
+1. **Muovete** il segnalino dell'eroe.
 2. **Chiedete** al DM la difesa del capitano.
 3. **Tirate** un dado da venti per ogni attacco, e sommate il numero di quell'attacco.
 4. **Confrontate**: se arrivate alla sua difesa, l'avete colpito.
@@ -439,7 +438,7 @@ capitano si salva, il DM tira un dado da venti.
 |---|---|---|---|
 | **Harbek**, *colpo infuocato* | una | 42 danni; 21 se si salva | con 17 o più |
 | **Harbek**, *barriera di lame* | una | 42 danni; nessuno se si salva | con 18 o più |
-| **Nala**, *suggestione* | due, entro 9 quadretti | se non si salva se ne va, e avete vinto | con 9 o più |
+| **Nala**, *suggestione* | due, entro 9 quadretti | se non si salva, se ne va: avete vinto | con 9 o più |
 
 Quelli di Harbek arrivano a qualunque distanza. Per frecce e incantesimi ogni quadretto conta uno,
 anche sul ghiaccio e sulla pedana.
@@ -451,7 +450,7 @@ dell'eroe è un colpo, e ogni colpo fa **18** danni.
 **Il luogo:**
 
 - **Ghiaccio e pedana.** Un quadretto di ghiaccio o di pedana conta due, anche di corsa. Una carica può finire sul
-  ghiaccio, ma non attraversarlo. Dalla pedana sommate **2** a ogni attacco contro chi sta sotto.
+  ghiaccio, ma non attraversarlo. Chi sta sulla pedana somma **2** a ogni attacco contro chi sta sotto.
 - **Il carico appeso.** Sono sacchi in una rete, larga due quadretti e lunga quattro. Chi è
   accanto al palo può mollare la fune, **una volta** in tutto il duello: resta fermo, molla la fune e poi fa un attacco solo, il primo. Alla partenza siete già accanto al palo. Chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a terra.
 - **Il carro.** Non ci si passa, nemmeno tagliando lo spigolo. Finché il capitano non si è mosso, il carro lo ripara
@@ -470,8 +469,8 @@ capitano in colonna 16, riga 5, e comincia lui, perché ha l'iniziativa più alt
 - **Giro 2, il capitano.** Entra nel ghiaccio, in colonna 9, riga 6, ed è accanto a lei. Il DM dice: un
   attacco solo, sommate 20. Tira Harbek: 15 + 20 = **35**, la difesa di Yrsa è 32. Colpita: 18 danni, da 114 scende a **96**.
 - **Giro 2, Yrsa.** Il DM dice difesa **21**. È già accanto: sceglie **Tutti gli attacchi**, e somma il
-  2 della pedana. Il dado fa 6: 6 + 23 + 2 = **31**, colpito. Fa 4: 4 + 18 + 2 = **24**, colpito.
-  Fa 3: 3 + 13 + 2 = **18**, mancato. Due colpi da 15: «**30** danni», e il DM li toglie.
+  2 della pedana. Sul dado esce 6: 6 + 23 + 2 = **31**, colpito. Esce 4: 4 + 18 + 2 = **24**, colpito.
+  Esce 3: 3 + 13 + 2 = **18**, mancato. Due colpi da 15: «**30** danni», e il DM li toglie.
 
 ```
 IL DUELLO                giri   □ 1   □ 2   □ 3   □ 4
@@ -519,7 +518,7 @@ round | caduti qui | ordine Yrsa   | azione Yrsa   | ordine Nala   | azione Nala
   4   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne resta una vuota, segnate una tacca, a meno che siano cadute tutte e due le bande
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano cadute tutte e due le bande
          dal round 2, sotto ogni ordine:  □ avete appena caricato (in questo round non potete)
          contano anche i mercenari che Dara fa cadere qui
 
@@ -574,7 +573,7 @@ round | caduti qui | ordine Harbek | azione Harbek | ordine Dara   | azione Dara
   4   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne resta una vuota, segnate una tacca, a meno che siano cadute tutte e due le bande o che Harbek abbia lanciato muro di pietra
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 dal terzo round in poi), segnate una tacca, a meno che siano cadute tutte e due le bande o che Harbek abbia lanciato muro di pietra
          dal round 2, sotto ogni ordine:  □ avete appena caricato (in questo round non potete)
          i mercenari che Dara fa cadere al Mulino contano al Mulino
 
