@@ -8427,16 +8427,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** R-400.
 - **Numero:** MS-0671.
 
-### MS-0673 · 2026-12-31 · Ritratto di Dana e due mezzi busti a canone
+### MS-0673 · 2026-12-31 · Ritratto di Dana e sette mezzi busti a canone
 
 - **Data:** 2026-12-31
 - **PR:** —
 - **ADR:** ADR-0207
 - **Nodo:** R-396
 - **Temi:** ritratti alleati mezzo busto immagini basi approvate provenienza
-- **Origine:** Jfs il 31/12: «adotta» per Dana; per i mezzi busti «gorthak lascialo cosi» e il ritaglio nuovo del capitano.
-- **Testo:** entra il ritratto di Dana con prompt, provenienza e richiamo nella scheda. Rientrano solo i mezzi busti di Gorthak (com'era) e del capitano (ritaglio nuovo): gli altri cinque, tolti prima di #1188, restano fuori finché il DM non li conferma.
-- **Misura:** ritratti alleati da 0 a 1 su 6; mezzi busti a canone da 0 a 2 su 7.
-- **Questioni aperte:** cinque mezzi busti (Grimjaw, guardia nera, sergente, berserk, bugbear); cinque ritratti di alleati.
+- **Origine:** Jfs il 31/12: «adotta» per Dana; per i mezzi busti «gorthak lascialo cosi» e il ritaglio nuovo del capitano; per gli altri cinque «Sì, tutti e cinque» (card delle 21:37:45 UTC, cmsg_019sykApdKEBBe8D8NJyiFEGGu86uKke9Me99ZcG6seJaS).
+- **Testo:** entra il ritratto di Dana con prompt, provenienza e richiamo nella scheda. Rientrano i sette mezzi busti tolti prima di #1188: Gorthak com'era, il capitano con un ritaglio nuovo, Grimjaw, guardia nera, sergente, berserk e bugbear confermati con la card. Prima di rimetterli, volti e mani ricontrollati su ritagli ingranditi, senza difetti bloccanti.
+- **Misura:** ritratti alleati da 0 a 1 su 6; mezzi busti a canone da 0 a 7 su 7.
+- **Questioni aperte:** cinque ritratti di alleati.
 - **Rimandi:** R-396, #1188.
 - **Numero:** MS-0673.
