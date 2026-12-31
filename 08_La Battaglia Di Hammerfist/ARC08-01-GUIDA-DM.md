@@ -1852,7 +1852,7 @@ Nel momento più buio, i veri PG emergono. La loro apparizione terrorizza i nemi
    - Effetto *Remove Fear* automatico su tutti gli alleati
 
 2. **TERRORE NEMICO:**
-   - Tutti gli orchi devono superare TS Volontà CD 20 o essere *spaventati* per 10 round
+   - Gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta *scosso* `[CANONE — DM 2026-10-03, D38]`
    - Gli hobgoblin subiscono -2 a tutti i tiri per 5 round
    - Grimjaw non è ancora nella caverna: quando entra, al round 12, la luce lo investe, e deve superare TS CD 18 o perdere 1 round per lo shock `[CANONE — DM 2026-10-19, D11]`
 
