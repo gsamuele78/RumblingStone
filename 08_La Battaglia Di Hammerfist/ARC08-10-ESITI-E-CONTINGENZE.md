@@ -176,9 +176,9 @@ qualitativa (nessun valore duplicato, per non divergere).
 
 | Esito del duello P5 (Skullcrusher) | Effetto su Fauci a Hammerfist (sintesi — valori nella tabella B4) |
 |---|---|
-| **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto |
+| **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto; riconosce l'ascia di Thorik dai racconti di famiglia |
 | **Skullcrusher ferito grave** (fugge) | **−1 uso del soffio** (il primo soffio a cono indisponibile; prima linea a CD ridotta) `[INFERRED — Che cosa toglie il «−1 uso» ora che con Shape Breath il cono non è più 1/giorno?; base: la tabella B4 è scritta per il cono 1/giorno di prima; il cono di 15 m torna ogni 1d4+1 round]` |
-| **Skullcrusher fuggito** (quasi illeso) | Fauci **vi riconosce** (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
+| **Skullcrusher fuggito** (quasi illeso) | Fauci **riconosce l'ascia di Thorik**, non il gruppo (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
 | **Ferite ancestrali segnate (N≤3)** | I portatori d'artefatto scelgono **+N al colpire** *oppure* **+Nd6 danni** contro Fauci; cicatrice fisica su un'ala = **−Volare** + bonus a colpirlo in volo |
 | **Gancio inverso — Aegis Fang** | Quando Fauci entra in scena, Aegis Fang "canta" → **Thorik +2 di circostanza** contro Fauci e preavviso del primo soffio |
 
@@ -200,7 +200,7 @@ Il cavaliere di Fauci (Guerriero 7 / Guardia Nera 4, scheda in `ARC08-02`
 disarcionato e col drago lontano, combatte fino alla morte. Lo si
 interroga solo se lo prendono vivo: incosciente, legato, o con un
 incantesimo. È una Guardia Nera e non parla per paura: servono *charme*,
-*dominare* o *zona di verità*, e il suo TS Volontà è +6 (scheda).
+*dominare* o *zona di verità*, e il suo TS Volontà è +7 (scheda).
 
 **Tre cose che sa:**
 
@@ -226,7 +226,7 @@ prosegue il modulo)* <!-- norma: skills/rumblingstone-module-standard/references
 |---|---|---|---|
 | **Fauci in fuga, dov'è** | Lo *scrutare* di Hella (SRD): Fauci tira Volontà +20 contro la CD della sua scheda. L'hanno visto da vicino (nessun modificatore di conoscenza); con una **scaglia** strappata in battaglia il TS ha −10 (parte del corpo, SRD) | Lo vede ferito e a terra, nelle montagne meridionali; il posto i file non lo descrivono `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | La carta S2 (§6.3) si può anticipare: i PG lo cacciano prima di Rethmar, e se lo uccidono vale il ramo «ucciso» di §4 (−1 drago a Rethmar) `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` |
 | **Tornerà?** | La **Corona** di Thorik: *comunione* una volta al mese da un Nodo (`campaign/state.md` del ramo di gruppo, Corona di Adamantio) | Moradin risponde sì o no, una domanda per livello dell'incantatore (SRD); il livello della comunione della Corona i file non lo danno `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | Se chiedono del ritorno, la risposta segue la carta S2 (§6.3): se il DM la tiene nel mazzo, è «sì», se l'ha tolta è «no». Il modulo non cambia; il tavolo sa che il conto è aperto |
-| **Che cosa sa il cavaliere** | *Zona di verità*, *charme*, *dominare*, *parlare con i morti* se è caduto | Le tre cose qui sopra; con *parlare con i morti* risponde col TS Volontà +6 (SRD) | Nessuna scena nuova: le tre risposte agganciano §4 e §6.3 |
+| **Che cosa sa il cavaliere** | *Zona di verità*, *charme*, *dominare*, *parlare con i morti* se è caduto | Le tre cose qui sopra; con *parlare con i morti* risponde col TS Volontà +7 (SRD) | Nessuna scena nuova: le tre risposte agganciano §4 e §6.3 |
 
 ---
 
@@ -256,7 +256,7 @@ maturati e si applicano al finale.
 | Obiettivo | Pieno | Parziale | Fallito |
 |---|---|---|---|
 | **Breccia contenuta** (Assedio Mura) | La fortezza regge più a lungo → **1 incontro del finale a −1 CR** (meno nemici filtrati all'interno) | Breccia rallentata → mezzo bonus (−1 CR a un solo round) | Breccia aperta subito → il finale inizia con **+1 ondata** |
-| **Comandanti nemici logorati** (Grimjaw / Gorthak fuggiti feriti o abbattuti durante l'assedio) | Grimjaw e/o Gorthak arrivano al finale **feriti**: −20% pf iniziali, −2 morale all'orda. Gorthak abbattuto al finale manca, e per lui il −20% non vale; Grimjaw abbattuto, la guardia lo riporta al campo, e al finale c'è, curato (−20% pf) o rianimato con un livello in meno `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`; come il suo −3 sta col −2 è in `ARC08-DEF-2`, §0-bis, «I bonus». ⚠️ **Grimjaw abbattuto nell'assedio manca alla 3A**: all'ondata finale, al round 12, entra al suo posto il **capitano hobgoblin** (`Bestiario/mostri/hobgoblin-captain-cr8.md`) con le dieci guardie nere, non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral; il duello fra Thorik e Grimjaw non si gioca `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»; card «Sessione 3 senza Grimjaw»]` | Uno solo dei due logorato | Entrambi freschi al finale |
+| **Comandanti nemici logorati** (Grimjaw / Gorthak fuggiti feriti o abbattuti durante l'assedio) | Grimjaw e/o Gorthak arrivano al finale **feriti**: −20% pf iniziali, −2 morale all'orda. Gorthak abbattuto al finale manca, e per lui il −20% non vale; Grimjaw abbattuto, la guardia lo riporta fra i suoi, e al finale c'è, curato (−20% pf) o rianimato con un livello in meno `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`; come il suo −3 sta col −2 è in `ARC08-DEF-2`, §0-bis, «I bonus». ⚠️ **Grimjaw abbattuto nell'assedio manca alla 3A**: all'ondata finale, al round 12, entra al suo posto il **capitano hobgoblin** (`Bestiario/mostri/hobgoblin-captain-cr8.md`) con le dieci guardie nere, non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral; il duello fra Thorik e Grimjaw non si gioca `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»; card «Sessione 3 senza Grimjaw»]` | Uno solo dei due logorato | Entrambi freschi al finale |
 | **Cantitrici della Pietra protette** (Soffio del Drago) | Le Cantitrici sopravvivono → nel finale forniscono **Cura Ferite Gravi di Massa 1/incontro** + Ispirare Coraggio ai 90 | Metà Cantitrici → un solo uso di cura | Cantitrici perse → nessun supporto divino di massa nel finale |
 
 ### 5.3 Sessione 3a — Ultima Resistenza (pregen, fino al passaggio di testimone)

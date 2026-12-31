@@ -39,7 +39,7 @@ MOVIMENTO E POSIZIONE:
 # **SESSIONE 1: L'OMBRA SULLA MONTAGNA**
 
 ## **INCONTRO 1A: LA RICOGNIZIONE INIZIALE**
-*Livello di Sfida: 12 (3.600 PE)*
+*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A)*
 
 ### **OBIETTIVO:**
 I PNG devono raccogliere intelligence sull'esercito nemico che si avvicina, identificare le minacce principali e tornare con informazioni vitali.
@@ -83,10 +83,11 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 - **Harbek (T):** Posizione centrale, può lanciare buff/debuff
 - **Nala (N):** Nascoste tra le rocce, pronta per infiltrazione
 
-**NEMICI:**
-- **Pattuglia Avanzata:** 5 Orchi (CR 1) + 1 Sergente Orco (CR 3)
-- **Scouts Hobgoblin:** 3 Hobgoblin (CR 1) con cavalcature worg
-- **Campo Principale:** Visibile ma troppo lontano per scontro diretto
+**NEMICI:** quelli di `ARC08-DEF-1`, Scena 4; numeri completi nella sua Appendice A.
+- **Pattuglia:** 3 goblin cavalcatori di worg e 3 worg (EL 9).
+- **Scout:** 9 hobgoblin regolari, 6 con tre pregen (`Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`, GS 2), e il sergente (`Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`, GS 6); EL circa 9.
+- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato (Appendice A.4-bis); EL circa 10. I due veterani entrano solo nella Scena 8.
+- **Colonna principale:** visibile ma troppo lontana per scontro diretto.
 
 ### **OBIETTIVI TATTICI PER PNG:**
 
@@ -108,7 +109,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NALA CANTAPIETRE:**
 - **Azione Primaria:** Infiltrarsi per ascoltare piani nemici (Nascondersi CD 22)
 - **Azione Secondaria:** Creare diversivi con Ghost Sound se necessario
-- **Test Chiave:** Linguaggi CD 15 per comprendere dialetto orchesco
+- **Test Chiave:** Linguaggi CD 15 per capire il goblin che parlano
 
 ### **EVENTI DINAMICI:**
 
@@ -218,7 +219,7 @@ BASTIONI DI HAMMERFEST (150m x 100m)
 - **Attività 2:** Preparare Vie di Fuga (Cercare CD 16)
   - *Successo:* 3 tunnel di emergenza disponibili se necessaria ritirata
   - *Fallimento:* 1 tunnel crollato, opzioni ridotte
-- **Test di Sfida:** Infiltrarsi nel campo nemico per sabotaggio preliminare
+- **Test di Sfida:** Infiltrarsi nella colonna ferma di notte, per sabotaggio preliminare
 
 ### **EVENTI COLLABORATIVI:**
 I PNG possono scegliere di lavorare insieme per bonus aggiuntivi:
@@ -314,7 +315,7 @@ MURA ESTERNE - VISTA DALL'ALTO (200m x 150m)
 - **Posizione:** Nascosta, si muove tra le sezioni
 - **Round 1:** Ghost Sound per simulare rinforzi in arrivo (Volontà CD 16 negare)
 - **Round 2:** Inspire Courage (+2 morale a 20 alleati)
-- **Round 3:** Silent Image di draghi alleati (Volontà CD 17 negare)
+- **Round 3:** Silent Image di draghi alleati (Volontà CD 15 negare)
 
 #### **FASE 2: L'ASSALTO DIRETTO (Round 4-8)**
 
@@ -557,11 +558,8 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 
 **NALA CANTAPIETRE - "L'Inganno Disperato"**
 - **Posizione:** Tunnel di fuga (non nell'area)
-- **Round 1:** Silent Image di un altro drago che attacca dai fianchi
-  - Fauci di Palude deve TS Volontà CD 17 o essere distratto (-2 att)
-- **Round 2:** Shatter sulla sella del cavaliere hobgoblin
-  - Danni alla cavalcatura: 5d6 sonori, possibile caduta del cavaliere
-- **Round 3:** Inspire Courage (+2 morale) su tutti i sopravvissuti
+- **Round 1:** Ispirare Coraggio: +2 ai TS contro la paura per chi la sente
+- **Round 2:** *Immagine Silenziosa*: un secondo drago sul fianco. Numeri ed effetto in `ARC08-DEF-2`, Scena 6, «Nala» (*Frantumare* sulla sella non serve: la sella non è fragile)
 
 #### **FASE 3: L'IMPATTO E LE CONSEGUENZE (Round 4-6)**
 
@@ -981,11 +979,18 @@ RESA DEI CONTI FINALE (Round 12-15)
 > - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
-> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: il cuneo scende il pendio; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto sulla linea ⚔ della riga 37. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak.
-> - **Round 11-17**: logoramento, in aria e a terra. Fauci non fugge.
+> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak.
+> - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - I numeri della carica, e che cosa fare se il fronte cede: `ARC08-01-GUIDA-DM.md`, Incontro 4C, «Scheda del fronte».
+
+<!-- storico -->
+*Dal 2026-10-19 al 2026-12-30 l'urto era al round 6 per tutto il cuneo, a piedi, e le ali arrivavano con lui.*
+<!-- /storico -->
 
 ### **OBIETTIVO:**
 I Rumbling Stones guidano l'assalto finale fuori dalle caverne, coordinando con gli alleati aerei (gufi giganti + druido orso + bardo tempeste) per sconfiggere definitivamente l'esercito della Mano Rossa.
@@ -1190,20 +1195,21 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 - **Unità Rotte:** 200+ orchi tentano fuga disorganizzata
 - **Resistenza:** Solo élite hobgoblin mantengono formazione
 
-### **FASE 3: LA CARICA NANICA FINALE (Round 4-10)**
+### **FASE 3: LA CARICA NANICA FINALE (Round 4-10, a piedi 4-12)**
 
 #### **"BARUK KHAZAD! KHAZAD AI-MENU!"**
 
 **FORMAZIONE DELLA CARICA EPICA:**
 ```
-CARICA NANICA DEVASTANTE (Round 4-10)
+CARICA NANICA DEVASTANTE (Round 4-10, a piedi 4-12)
            VISTA DALL'ALTO
 
          🏰 HAMMERFIST 🏰
               ⬇️⬇️⬇️
 
          FORMAZIONE A CUNEO
-    [GUERRIERO-👑] RE THOREK [👑]
+   [RE THOREK 👑] RETROGUARDIA
+          [GUERRIERO-👑]
       /                    \
    [MONACO]                [DRUIDO]
     /                        \
@@ -1226,7 +1232,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 #### **BONUS CUMULATIVI DELLA CARICA:**
 
 **BONUS DELLA CARICA** *(regole SRD e regolamento di massa, `ARC08-02` §4)*:
-- **Morale: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Nel regolamento di massa il morale di un'unità va da −5 a +5.
+- **Morale, per il singolo nano: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Per un'unità, nel regolamento di massa, i modificatori invece si sommano, da −5 a +5.
 - **Benedizione di Moradin:** +4 sacro, solo se un incantesimo la dà davvero (`ARC08-02` §4, «Incantesimi di supporto»): senza l'incantesimo il +4 non c'è (SRD, i bonus vengono da una fonte).
 - **Carica:** +2 al tiro per colpire (SRD); nessun bonus ai danni.
 - **Terreno in discesa:** +1 al tiro per colpire dall'altura (SRD).
@@ -1234,17 +1240,17 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 **TOTALE:** +7 al primo attacco con morale, carica e altura; +11 con la benedizione sacra.
 - **Comandare un'unità:** un PG adiacente, prova di Carisma CD 15, +2 all'AU per il prossimo attacco (`ARC08-02` §4).
 
-#### **ROUND 6: L'IMPATTO DEVASTANTE**
+#### **ROUND 6 (A PIEDI, ROUND 8): L'IMPATTO DEVASTANTE**
 
 **DESCRIZIONE CINEMATICA:**
 > *"La carica nanica colpisce le linee nemiche come una valanga di ferro e vendetta. Il suono è assordante: cento asce che trovano simultaneamente i loro bersagli, scudi che spezzano ossa, grida di terrore che si mescolano ai canti di guerra nanici. Gli hobgoblin, già demoralizzati dai fulmini e dalle frecce, non hanno nemmeno il tempo di alzare le lance prima di essere travolti dalla furia nanica."*
 
 **MECCANICHE:**
-- **Le tre unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, Guardia del Re +2 entro 9 m da Re Thorek, discorso +4: si sommano sulla scala, ma il tetto è +5), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
+- **Le due unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, discorso +4: si sommano sulla scala, ma il tetto è +5; la Guardia del Re, +2 entro 9 m da Re Thorek, all'urto non conta, perché il Re è in retroguardia), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
 - **Impatto Psicologico:** Nemici devono TS Volontà CD 20 o Panicked
-- **Breakthrough:** Linee nemiche si spezzano istantaneamente
+- **Breakthrough:** un reparto nemico si spezza quando perde i suoi PFU (guida, § 4C, «Scheda del fronte»)
 
-#### **ROUND 11-17: LA RESA DEI CONTI A TERRA**
+#### **ROUND 11-17 (A PIEDI, 13-17): LA RESA DEI CONTI A TERRA**
 
 **ULTIMI SCONTRI ÉLITE:**
 

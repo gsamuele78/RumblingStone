@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
-| 2026-12-26 | … | R-308: ricerca su cosa GitHub o strumenti diffusi coprono di piano, sveglia, in… | 🟡 266 funzioni, una riga ciascuna con la fonte del blocco; 11 blocchi su 30 «nessuna trovata» senza query registrate; nessuna sostituzione proposta, nessuno sc… |
-| 2026-12-26 | … | Visto di R-309 dopo il merge della PR #1138 | ✅ R-309 chiuso; nessun altro nodo toccato |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-304, mutazioni con `mutmut` 3.10.0 (canale unstable, fuori CI) su formule e p… | 🟡 358 mutanti, sopravvissuti da 131 a 21; il nodo resta aperto: Jfs legge il rapporto, e R-302 si chiude prima |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-382: nodo nuovo per la taratura al 13° degli scontri del Rituale e delle miss… | 🟡 Il nodo è aperto: qui è solo misurato, nessun file dell'arco 09 cambia |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-151: cronologia di ADR-0164 nei file dell'ARC-09, Azarr Kul in Fase 3 al Day… | 🟡 Il nodo resta aperto finché il controllo delle voci non gira da main dal 4 gennaio 2027; aperti il convoglio da Dauth, il +190 e l'EL delle scene a livello 13 |
-| 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
-| 2026-12-26 | … | R-309: nomi e firme degli hook dei plugin controllati da `dm.py doctor` e dal t… | Prove dei plugin: da 5 rosse a 70 passate; `integrazioni --check` esce 0 con 6 plugin. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme |
-| 2026-12-26 | … | R-383: il riallineo del ramo di gruppo non dà più il falso rosso di S7 sulla da… | 🟡 Sul riallineo vero S7 passa da esito 1 a 0; il nodo resta aperto finché la correzione non è su main |
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
+| 2026-12-31 | … | R-292: le regole mancanti diventano dodici nodi ordinati per difficoltà (R-397…… | 🟡 Solo nodi e documenti, nessun dato dei plugin cambia; ADR in proposta |
+| 2026-12-31 | … | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |
+| 2026-12-31 | … | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello… | ✅ tredici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
+| 2026-12-31 | … | R-435: nomi italiani 3.5 dei mostri, solo coppie univoche riviste a mano, con l… | 🟡 mostri nel lessico da 31 a 91; restano 3 coppie dubbie, 48 gruppi non univoci e le classi di prestigio senza abbinamento inglese |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: ultimi ritocchi ai testi dell'ARC-08 per il 6/1 (tempi a piedi, Cavalier… | 🟡 Il nodo resta aperto: tempi a piedi e preparazione del cavaliere da provare al tavolo; il «35 sul drago non si è sorpresi» non è applicato perché alla prima… |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
+| 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: la carica di Hammerfist in sella, con gli arieti che tagliano i tornanti… | 🟡 Approvati da Jfs duello a piedi ai round 8-12 e scheda dell'ariete; da riconfermare la soglia della Chiamata alle Armi; lettore a freddo 6/10 (main 6, stesur… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 647 voci, l'ultima MS-0647 del 2026-12-28 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 664 voci, l'ultima MS-0664 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

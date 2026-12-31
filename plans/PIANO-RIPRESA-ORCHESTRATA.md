@@ -1242,6 +1242,158 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] la prova R-373 è chiusa · `grep -q "^- \[x\] \*\*R-373\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
+- [ ] **R-396** Vedute dell'orda in marcia su Hammerfist, dal torrione e dagli spalti, con la sua mappa tattica (ARC-08)
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread delle immagini ambientali con `cartografo`, `art-director`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 26/12 e 29/12 nel thread (il coordinatore lo chiamava R-386, numero già preso dalla #1155) · Budget: 60
+  - Chiusura: Jfs approva le vedute di un'orda di circa 900 creature in marcia verso Hammerfist, senza accampamento (al massimo fuochi), e la disposizione e le mappe dell'orda usate per disegnarle dicono la stessa cosa.
+  - Misura: non verificabile: l'approvazione è di Jfs e le immagini restano fuori dal repo finché non arriva.
+  - Limiti: la resa è su Kaggle, un lancio ogni 4 ore per tutto il progetto; nei prompt nessun titolo, nome o disegno riconoscibile del film citato da Jfs, che vale solo come effetto di massa.
+  - Criteri:
+    - [ ] a. disposizione dell'orda in marcia, senza accampamento, controllata sul master e sulle mappe di ARC-08 · `non verificabile: confronto di lettura con il master`
+    - [ ] b. mappe tattiche dell'orda rifatte dove dicono accampamento o una disposizione diversa · `non verificabile: scelta di Jfs sulla mappa`
+    - [ ] c. due o tre vedute dal punto di tiro del personaggio sul torrione, con le figure contate e i difetti scritti · `non verificabile: scelta di Jfs sulle immagini`
+    - [ ] d. una veduta dagli spalti all'alba del Giorno 1, con i reparti fra 60 e 300 m · `non verificabile: scelta di Jfs sulle immagini`
+
+### ARC-09: dal Cerchio a Dauth (richiesta di Jfs del 30/12)
+
+- [ ] **R-422** L'arco 09 approvato il 30/12 è completo e giocabile: rito, anello, Dauth, Sonjak, anime, regia, mappe e handout
+  - Padre: E · Canale: unstable · Resp: coordinatore, poi `autore-documenti` · Dip: R-423, R-424, R-425, R-426, R-427, R-428, R-429, R-430, R-431, R-432, R-433 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: gli undici nodi figli sono chiusi.
+  - Misura: non verificabile: oggi mancano gli undici figli.
+  - Criteri:
+    - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
+    - [ ] nessun figlio resta aperto · `non verificabile: la prova sono i Visti di R-423…R-433`
+
+- [ ] **R-423** Il rito al Cerchio Sacro e il debito di Thorik si giocano da un file solo, senza i testi vecchi che lo contraddicono
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr); canone del 30/12 censito in R-385 · Budget: 40 · Milestone: v1.6.0
+  - Chiusura: scena, visione della candela, zona senza magia, veleno e ondate stanno in `P1C-Debito-della-Radice-SCENA`; i due file P1C vecchi, la timeline P1A, il QUICKSTART §8.5 e le mappe non dicono il contrario; lo stato del debito va sul ramo di gruppo (`sincronizzatore-giocato`).
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca gli statblocchi legali dei drow, PE e tesoro, la mappa con sette o otto pietre decisa, le conseguenze riportate in P1A e nello stato, la lettura a freddo e la scelta di Jfs sulla taratura.
+  - Criteri:
+    - [ ] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [ ] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [ ] mastini, assassino e Borin non sono più nelle ondate del Cerchio · `! grep -ni "mastin\|assassin\|Borin" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-424** L'anello nello Zaino viene reclamato dal doppelganger al Torneo di Dauth, con un colpo che si può giocare e smascherare
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 25 · Milestone: v1.6.0
+  - Chiusura: `P2B-Torneo-DAUTH-ANELLO-RECLAMATO` ha ascolto, colpo, difese e le tre fini, con lo statblocco del doppelganger come build legale e il rimando dalla Torre.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); oggi manca la lettura a freddo e il collaudo delle probabilità di ascolto.
+  - Criteri:
+    - [ ] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [ ] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-425** Sotto Dauth il pozzo, le scosse, il balor vincolato e la Pietra Chiara si giocano al Giorno 33, con il ritorno dopo Rethmar
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 35 · Milestone: v1.6.0
+  - Chiusura: `P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH` ha le tre scosse, il ponte, il patto, i tre round di fuga e la scelta con i suoi costi; il riferimento del Torneo, la Carta C e gli HOOKS rimandano lì.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca lo statblocco degli scavatori drow, la riga del balor dal Bestiario, il prezzo della Pietra Chiara sul manuale, la regola di chi appeso fallisce Arrampicarsi, quanta gente in meno arriva a Rethmar, box, PE, tesoro e lettura a freddo.
+  - Criteri:
+    - [ ] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] la caduta dal ponte ha la sua regola · `grep -qi "cade dal ponte\|caduta dal ponte" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-426** Sonjak sceglie fra Lolth e Zuggtmoy sul destino di Xilthra, e tutte e due le schede sono pronte
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: il bivio dei Giorni 35-37 è in `Sonjak.md`; la Matrona fungina ha una scheda ricalcolata con `Boost log:` dentro APL+4; Xilthra è la figlia nella sua scheda e nel sabotaggio dei campi.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca la scheda della Matrona, il modello fungino verificato, i due indizi prima di Rethmar nel testo, il sabotaggio dei campi aggiornato e la lettura a freddo.
+  - Criteri:
+    - [ ] la Matrona ha il suo Boost log · `grep -qi "Boost log" Bestiario/villain/Sonjak/*[Mm]atrona*.md`
+    - [ ] Xilthra figlia è nella sua scheda · `grep -qi "figlia" Bestiario/villain/xilthra-velssin-cr13.md`
+    - [ ] il sabotaggio dei campi lo dice · `grep -qi "figlia di Sonjak" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P3-Sabotaggio-Campi-Drow-TESTO.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-427** Le anime tenute da Lolth si liberano con una missione di una notte, con incontri montati e il prezzo del ritorno
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti`, con `cartografo` · Dip: R-423 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: `P1C-Anime-di-Lolth-QUEST` ha i tre passaggi con statblocchi, mappa, box, tempo limite, costo del richiamo e la parte del giocatore il cui PG è morto.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca gli incontri montati dagli statblocchi SRD, la mappa, i box, PE e tesoro e la lettura a freddo.
+  - Criteri:
+    - [ ] la missione c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Anime-di-Lolth-QUEST.md"`
+    - [ ] ha la sua mappa · `ls "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Mappe"/*Anime* | grep -q .`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Anime-di-Lolth-QUEST.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-428** La regia dell'arco 09 ha un calendario solo: due convogli, scene calme fra i colpi e nessun file che si contraddice
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, poi `autore-documenti` e `lettore-a-freddo` · Dip: R-423, R-425, R-382 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: HOOKS, QUICKSTART, riferimento di Dauth e subquest dicono gli stessi giorni (33 lance e mercenari, 36 feriti e civili); Witchcross ha un giorno solo; il titolo di P1C dice 25; ADR-0164 è aggiornato e la questione del convoglio lasciata aperta in R-151 risulta chiusa (due convogli); le tre regole di regia entrano se Jfs le approva. Scrive l'origine rigiocabile dei 300 nani di Dauth: le Shining Axes, compagnia mercenaria di RHoD («Mercenary Gold», contratto di Lord Jarmaath), diventate 300 nella campagna; la paga recuperata è un fatto giocato e sta solo sul ramo di gruppo. Le cifre degli scenari di Rethmar sono quelle di Armate-CALCOLI §6 (card di Jfs del 10/12, R-242): ARMATE-SYNC §3, RETHMAR-STRUTTURA, SINCRONIZZAZIONE e la prosa di `state.md` rimandano lì. Le date dei file P1C e di Nimon's Gap restano a R-382.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca l'allineamento di Witchcross, del titolo di P1C, dei box d'arrivo, dell'ADR-0164 e la risposta di Jfs sulle tre regole di regia.
+  - Criteri:
+    - [ ] il secondo convoglio è scritto negli HOOKS · `grep -q "Secondo convoglio" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md"`
+    - [ ] nessun rito al Giorno 21 nei file P1C · `! grep -n "Giorno 21\|Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md"`
+    - [ ] rimandi e documenti in pari · `python3 scripts/verifica_rimandi.py && python3 scripts/validate_docs.py`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-429** Le scene nuove dell'arco 09 hanno mappe e handout pronti per il tavolo
+  - Padre: R-422 · Canale: unstable · Resp: `cartografo`, `autore-prosa-gioco`, `impaginatore`, poi `lettore-a-freddo` · Dip: R-423, R-424, R-425, R-426, R-427 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: Cerchio Sacro, pozzo e caverna col ponte, piazza del tempio e la Rete hanno la mappa a griglia e il render; i box dei biglietti del round 15 e il sogno sono handout stampabili.
+  - Misura: non verificabile: oggi manca tutte le mappe nuove e gli handout.
+  - Criteri:
+    - [ ] le mappe passano il controllo · `python3 scripts/validate_maps.py`
+    - [ ] c'è la mappa del pozzo · `ls "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Mappe"/*[Pp]ozzo* | grep -q .`
+    - [ ] ci sono gli handout del Cerchio · `ls "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Immagini-Handout" | grep -qi "cerchio"`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-430** Witchcross: il Giorno 24 Hella può portare via la gente, e all'assedio si vede se l'ha fatto
+  - Padre: R-422 · Canale: unstable · Resp: `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:10Z (cmsg_019sykApdKEBBe8D8NJyiFEGFVjdJnDL8uzdQLryUJmkGN), sulle tre bozze · Budget: 15 · Milestone: v1.6.0
+  - Chiusura: la scena è in HOOKS-Hella, la mappa P1B non parla più di Nimon's Gap, il costo per il gruppo e il numero dei Servitori in meno hanno una fonte o una scelta di Jfs, e l'esito entra nell'assedio.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; prezzo e Servitori sono scritti (sì di Jfs 30/12: scorta al posto dei campi, 22 invece di 45); oggi manca l'esito nel file dell'assedio.
+  - Criteri:
+    - [ ] la scena c'è · `grep -q "Witchcross: portare via la gente" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-Hella-SacredForest.md"`
+    - [ ] nessuna domanda aperta nella scena · `! grep -q "INFERRED — Quanto costa" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-Hella-SacredForest.md"`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-431** La Cerimonia delle 100 Asce ha la variante col Re morto, e le 150 lance vengono dai clan scappati prima dell'assedio
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:10Z (cmsg_019sykApdKEBBe8D8NJyiFEGFVjdJnDL8uzdQLryUJmkGN), sulle tre bozze · Budget: 15 · Milestone: v1.6.0
+  - Chiusura: la Cerimonia ha il §7-bis; ARC08-10, Khorn, la subquest di Dauth e le Armate dicono che col Re morto non partono né le lance né i 30; i due flussi D10 (300 mercenari, 150 lance) restano; il raduno dei clan sta nei giorni di marcia di Khorn (appoggio: RHoD, introduzione, Hammerfist Holds, «Clan Muster»).
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; favore e raduno dei clan sono scritti (sì di Jfs 30/12); oggi mancano i box di Tempestas e Lythiel coerenti nelle date e il Visto.
+  - Criteri:
+    - [ ] la variante c'è · `grep -q "Se Re Thorek è morto" "08_La Battaglia Di Hammerfist/Cerimonia-delle-100-Asce.md"`
+    - [ ] ARC08-10 non parla più di CD +2 sulle lance · `! grep -q "CD Diplomazia +2" "08_La Battaglia Di Hammerfist/ARC08-10-ESITI-E-CONTINGENZE.md"`
+    - [ ] moduli validi · `python3 scripts/validate_modules.py`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-432** Thorik non ha più una promessa obbligata sulla difesa di Rethmar
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:10Z (cmsg_019sykApdKEBBe8D8NJyiFEGFVjdJnDL8uzdQLryUJmkGN), sulle tre bozze · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: state.md §5, Ushgar e il dossier del DM rigenerato non la citano; che cosa rischia Thorik firmando con Ushgar è deciso.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca che cosa rischia Thorik con Ushgar e il dossier rigenerato.
+  - Criteri:
+    - [ ] la riga è tolta da state.md · `! grep -q "Aegis Fang as proxy" campaign/state.md`
+    - [ ] e dal dossier · `! grep -q "Aegis Fang as proxy" campaign/DM-DOSSIER.hb.md`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-433** Il Giorno 32 Tordek può salvare Durgan, e le Shining Axes lo seguono a Rethmar
+  - Padre: R-422 · Canale: unstable · Resp: `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGGEchGLcrq6gVguGDLG6Ta1, cmsg_019sykApdKEBBe8D8NJyiFEG9GBuK94csYbziFPe89o4b8, cmsg_019sykApdKEBBe8D8NJyiFEGRQt3YBF6NBz2XPFBFBGRUT) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: la scena del salvataggio, il giuramento di Durgan, la paga e i tre esiti stanno nel finale del Torneo; la Porta 4 da monaco 9 ha la sua riga; il Giorno 32 sta in due serate senza tagliare scelte; le somme di Rethmar dicono il ramo di mezzo.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; scena, paga ed esiti sono scritti (sì di Jfs 30/12); il drago è uno solo e il riparo è a 36 m con le macerie (Jfs 30/12, cmsg_019sykApdKEBBe8D8NJyiFEGSb7K9EyGs4cUKyHaoJV2CW); la Porta 4 per Durgan è di Jfs (cmsg_019sykApdKEBBe8D8NJyiFEG9GBuK94csYbziFPe89o4b8), manca la lettura a freddo.
+  - Criteri:
+    - [ ] la scena è nel finale · `grep -q "Durgan" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-Tordek-PARTE3-Giorno3-Finale-e-Invasione.md"`
+    - [ ] la compagnia è nella scheda di Durgan · `grep -q "Bracieri Gemelli" Bestiario/png/dauth-commander-mercenari-nani-cr12.md`
+    - [ ] moduli e bestiario validi · `python3 scripts/validate_modules.py && python3 scripts/validate_bestiario.py`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+- [ ] **R-436** Le date di Lythiel e Tempestas, Witchcross e le cifre delle orde dicono una cosa sola
+  - Padre: E · Canale: unstable · Resp: `custode-canone`, poi `autore-documenti` e `lettore-a-freddo` · Dip: — · Dal: 2026-12-31 · Fonte: difetti trovati nella revisione dell'ARC-09, coordinatore 31/12 · Budget: 8 · Milestone: v1.6.0
+  - Chiusura: HOOKS-Hella usa le date della Cerimonia e del riferimento degli hook; `state.md` mette la caduta di Witchcross verso il Day 35; ARMATE-SYNC riporta le cifre di CALCOLI §6.
+  - Misura: su main c31f7d89 HOOKS-Hella manda Lythiel via il Giorno 20 e Tempestas arriva il 22, contro la Cerimonia al 21; `state.md` dà Witchcross sotto minaccia ai Day 22-25; ARMATE-SYNC ha un Worst con un'orda più piccola del Baseline.
+  - Limiti: non tocca lo stato di Hella, che su main resta quello di prima del rito di resurrezione (regola del DM del 27/11: il giocato sta sul ramo di gruppo). I trigger dei cinque scenari di ARMATE-SYNC seguono le definizioni di CALCOLI §6.
+  - Criteri:
+    - [ ] Lythiel parte il Giorno 22 · `grep -q "Giorno 22 vola via" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-Hella-SacredForest.md"`
+    - [ ] Witchcross cade verso il Day 35 · `grep -q "Falls around Day 35" campaign/state.md`
+    - [ ] le orde vecchie non ci sono più · `! grep -nE "~7\.400 \||~5\.800 \|" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ARMATE-SYNC.md"`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): cieco fatto, chiusa senza unione (MS-0283)
@@ -1422,6 +1574,103 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [x] `campaign/ai-media-prompts/` è un albero per arco con indice generato e controllato · `python3 scripts/indice_prompt.py --check`
     - [x] i test dello strumento passano · `python3 -m pytest scripts/tests/test_indice_prompt.py -q`
     - [x] i rimandi nei due sensi fra albero, archi e Bestiario tornano · `python3 scripts/verifica_rimandi.py --check`
+
+### Ordine del repo (richiesta di Jfs del 30/12)
+
+Il lavoro entrava su main senza chiudere il suo nodo, e alcuni piani non avevano un nodo che li portasse a chiusura.
+I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-073.
+
+- [ ] **R-409** Due controlli non bloccanti: un piano aperto senza nodo, e un nodo coi criteri veri e la PR unita senza Visto
+  - Padre: G · Resp: `piattaforma` → `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: `diff_nodo` ammette una PR di Visti a lotto, al massimo 10 nodi, che aggiunge solo righe Visto e caselle già provate, oppure «Resta-aperto:» con la prova che non passa e che cosa manca, con accanto a ogni nodo l'esito della prova rilanciata (l'eccezione sta in ADR-0161). `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
+  - Misura: `python3 scripts/piano_ripresa.py --appesi`; oggi l'opzione non esiste.
+  - Criteri:
+    - [ ] il comando ha i test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k appesi`
+    - [ ] il lotto di Visti ha la prova che passa e quella vietata · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k lotto_visti`
+    - [ ] l'eccezione è nell'ADR del piano · `grep -qi 'lotto di Visti' plans/adr/ADR-0161-*.md`
+    - [ ] il passo è in CI · `grep -q -- '--appesi' .github/workflows/piano.yml`
+
+- [ ] **R-410** I Visti arretrati: ogni nodo finito su main ha il suo, o dice perché resta aperto
+  - Padre: F · Resp: `autore-documenti`, prove rilanciate prima di ogni Visto · Dip: R-409 · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. I nodi coi criteri tutti a comando si firmano a lotti, al massimo 10 per PR contando anche i «Resta-aperto:» (ADR-0161, «lotto di Visti»); gli altri una PR per nodo.
+  - Misura: `python3 scripts/piano_ripresa.py --appesi`: il conto dei nodi da firmare. Partenza del 30/12: circa 55 (22 coi criteri veri, 25 con soli criteri non verificabili, 8 senza criteri).
+  - Criteri:
+    - [ ] nessun nodo con la PR unita e i criteri a comando resta senza Visto né motivo · `python3 scripts/piano_ripresa.py --appesi --check --senza-prove`
+
+- [ ] **R-411** Piani d'infrastruttura senza nodo: ambiente, pipeline delle mappe, collaudo, resa e asset, mestiere del cartografo
+  - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `cartografo` o `piattaforma` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ognuno dei cinque piani è chiuso in `plans/INDEX.md`, assorbito in un nodo che lo dice, o fermo (⏸) con scritto che cosa lo tiene.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle cinque righe di `plans/INDEX.md`; oggi 0 su 5 chiuse o ferme.
+  - Criteri:
+    - [ ] nessuna delle cinque righe è ancora aperta · `! grep -E '^\| \[(PIANO-AMBIENTE-RIPRODUCIBILE|PIANO-INTEGRAZIONE-PIPELINE-MAPPE-3-MODALITA|PIANO-COLLAUDO-E-GENERAZIONE-MAPPE|PIANO-RESA-E-ASSET-DELLE-MAPPE|RICERCA-MESTIERE-CARTOGRAFO-E-ILLUSTRATORE)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-AMBIENTE-RIPRODUCIBILE|PIANO-INTEGRAZIONE-PIPELINE-MAPPE-3-MODALITA|PIANO-COLLAUDO-E-GENERAZIONE-MAPPE|PIANO-RESA-E-ASSET-DELLE-MAPPE|RICERCA-MESTIERE-CARTOGRAFO-E-ILLUSTRATORE)\]' plans/INDEX.md) -ge 5`
+
+- [ ] **R-412** Piani di metodo e di testo senza nodo: banchi, secondo lettore, archi senza testo, marcature, qualità misurabile, schede dei prompt
+  - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ognuno dei sei è chiuso, assorbito o fermo (⏸) col motivo. Il testo di gioco che ne esce passa da `autore-prosa-gioco`.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle sei righe di `plans/INDEX.md`; oggi 0 su 6.
+  - Criteri:
+    - [ ] nessuna delle sei righe è ancora aperta · `! grep -E '^\| \[(PIANO-PORTARE-IL-MESTIERE-DEI-BANCHI|PIANO-CODA-DEL-SECONDO-LETTORE|RICERCA-ARCHI-SENZA-TESTO|RICERCA-MARCATURE-INFERRED|RICERCA-QUALITA-MISURABILE|RICERCA-SCHEDE-PROMPT)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-PORTARE-IL-MESTIERE-DEI-BANCHI|PIANO-CODA-DEL-SECONDO-LETTORE|RICERCA-ARCHI-SENZA-TESTO|RICERCA-MARCATURE-INFERRED|RICERCA-QUALITA-MISURABILE|RICERCA-SCHEDE-PROMPT)\]' plans/INDEX.md) -ge 6`
+
+- [!] **R-413** Il piano del Drappo di Tarsilia: le voci che restano aspettano una serata giocata
+  - Padre: F · Resp: Jfs per la prova, poi thread «Chiusura piano…» · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; 15 caselle aperte nel piano · Milestone: continuo
+  - Chiusura: Dopo una prova al tavolo il piano si chiude o taglia le voci che non servono.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato della riga in `plans/INDEX.md`.
+  - Criteri:
+    - [ ] la riga non è più aperta · `! grep -E '^\| \[(PIANO-DRAPPO-DI-TARSILIA)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-DRAPPO-DI-TARSILIA)\]' plans/INDEX.md) -ge 1`
+
+- [!] **R-414** Piani mai avviati: vendibilità, marcatura degli incontri, pipeline ibride. Si parcheggiano o si avviano
+  - Padre: F · Resp: Jfs sceglie su card, più avanti · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; le prove sulle pipeline ibride stanno in R-288 · Milestone: continuo
+  - Chiusura: Jfs ha detto per ciascuno se si parcheggia o si avvia, e `plans/INDEX.md` lo dice.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle tre righe di `plans/INDEX.md`.
+  - Criteri:
+    - [ ] le tre righe dicono ferme o avviate · `! grep -E '^\| \[(PIANO-VENDIBILITA|PIANO-MARCATURA-DEGLI-INCONTRI|PIANO-PIPELINE-IBRIDE)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-VENDIBILITA|PIANO-MARCATURA-DEGLI-INCONTRI|PIANO-PIPELINE-IBRIDE)\]' plans/INDEX.md) -ge 3`
+
+- [ ] **R-415** Le PR vecchie si riallineano e si uniscono, o si chiudono: #711 #712 #715 #718 #957 #963 #1044
+  - Padre: F · Resp: coordinatore per l'ordine e il sì alle chiusure · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; `PIANO-RIPRESA-PR-ABBANDONATE.md` · Milestone: continuo
+  - Chiusura: Nessuna delle sette è aperta. Si chiude senza unire solo ciò il cui contenuto è già su main (sì di Jfs del 5/12) o ciò che Jfs nomina.
+  - Misura: `gh api` sullo stato delle sette; oggi 7 aperte.
+  - Criteri:
+    - [ ] le sette non sono più aperte · `for n in 711 712 715 718 957 963 1044; do test "$(gh api repos/gsamuele78/RumblingStone/pulls/$n --jq .state)" = closed || exit 1; done`
+
+- [ ] **R-416** I rami senza una PR aperta hanno un esito scritto: recuperare o superato (32 rami)
+  - Padre: F · Resp: `general-purpose` in sola lettura, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Il file degli esiti, `ESITI.md` nella cartella `rami-2026-12-30` degli esperimenti (da creare), dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami. `campaign-group-rumblingstone-dm-gianfranco` l'ha cancellato Jfs il 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGKRseL7D2gdMNAGY9vA8RUB): la voce fra i «morti» di `plans/rami-di-gruppo.json` resta e prende la nota «cancellato».
+  - Misura: `ls plans/esperimenti`; rami con un esito sul totale, oggi 0 su 32.
+  - Criteri:
+    - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
+
+- [ ] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
+  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
+  - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
+  - Criteri:
+    - [x] la barra è nel README · `grep -q 'Prossima versione' README.md`
+    - [x] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+
+- [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
+  - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo
+  - Chiusura: `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta e i cicli, avvisa sui nodi `[!]`, sulle dipendenze senza release e sui nodi spostati due volte; il campo `Spostato:` registra gli spostamenti; la regola sta in ADR-0205.
+  - Misura: `python3 scripts/piano_ripresa.py --check`.
+  - Criteri:
+    - [ ] ogni caso ha il suo test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "Stalli or ciclo"`
+    - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
+    - [ ] la regola è nell'ADR · `grep -qi 'stallo' plans/adr/ADR-0205-*.md`
+
+- [ ] **R-419** Il test a tempo dei segnali ai server MCP non cade sotto carico
+  - Padre: G · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-30 · Fonte: suite completa del 30/12 con `-n 4`: 3 sottocasi rossi di `test_sigterm_e_sighup_fermano_i_tool_di_ogni_server` («il nipote è ancora vivo»), 52 passati col file da solo · Milestone: continuo
+  - Chiusura: l'attesa del test regge una macchina carica senza nascondere un processo che resta vivo; il commento della correzione cita il nodo. Il test non si salta e non si mette in quarantena.
+  - Misura: `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`; la suite intera con `-n 4`, 3 sottocasi rossi il 30/12.
+  - Criteri:
+    - [ ] la correzione cita il nodo · `grep -q 'R-419' scripts/tests/test_mcp_sola_lettura.py`
+    - [ ] il file passa con 4 processi · `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`
+
+- [ ] **R-420** Lotto K: l'incontro tarato sulla composizione del gruppo
+  - Padre: E · Resp: `integratore-dm`, poi `regolista` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: scelta di Jfs del 13/11 sulla card D5 (parte quando la v1.2.0 è chiusa), voce `generatore-lotto-k` di `plans/adozioni-in-attesa.json` · Milestone: continuo
+  - Chiusura: `suggest_encounter` ha un'opzione che tara l'incontro sul gruppo (pressione, non contromisure), dichiara per ogni PG su cosa ha presa e si rifiuta quando non ci riesce; a parità di seme l'uscita è la stessa. Il criterio è quello di `plans/PIANO-GENERATORE-CREATURE-E-PNG.md` §10.
+  - Misura: `python3 -m pytest -q scripts/tests -k composizione`.
+  - Criteri:
+    - [ ] i tre comportamenti hanno i loro test · `python3 -m pytest -q scripts/tests -k composizione`
+    - [ ] la voce è chiusa come adottata · `grep -A12 'generatore-lotto-k' plans/adozioni-in-attesa.json | grep -q '"stato": "adottata"'`
 
 ## 9. Ondata G · Questo piano e la sua misura
 
@@ -2295,8 +2544,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
-- [ ] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
-  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
+- [x] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
+  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0 · Visto: #1007 · f15a665f · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
   - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
   - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
@@ -2368,7 +2617,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-322** Portare a zero le schede «non verificabili» che si possono provare da fonte legale, a lotti
-  - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.2.0
+  - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.6.0 · Spostato: v1.2.0→v1.6.0
   - Chiusura: ogni riga non verificabile ha una causa e una soluzione. Si chiudono i limiti del lettore e dei dati con fonte legale; dove la fonte non c'è (githyanki, orog, loxo, abishai azzurro, rocce dei giganti) la riga resta dichiarata con il motivo, per scelta di Jfs del 22/12 («opzione A»). Gli scarti si chiudono con una build legale al GS attuale, su card se cambiano i numeri.
   - Misura: `python3 scripts/verifica_scheda.py --json Bestiario` prima e dopo, violazioni 0, non verificabili in calo per causa. Lotto 1: da 86 a 80. Lotto 2: da 80 a 74. Lotto 3: da 74 a 73. Lotto 4: da 73 a 69. Lotto 5: da 69 a 67; delle 67, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga).
   - Criteri:
@@ -2541,6 +2790,127 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] il conto per nome è rimisurato prima del primo lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
     - [ ] ogni lotto riduce il divario per un tipo e un gruppo di manuali, senza testo di regole · `non verificabile: i lotti si scrivono dopo la rimisura`
+
+- [ ] **R-397** Le correzioni ai dati PF1e di R-292: bonus dei tratti, frammenti negli archetipi, conti di trappole e domini
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.3.0
+  - Chiusura: difficoltà 1, fonte PRD in cache. Gli 82 tratti senza bonus ricevono il numero che il PRD scrive, o il motivo per cui non ne ha; i 46 frammenti di livello escono da `sostituisce`; i 57 record di trappole e i 112 domini si riconciliano col PRD, libro per libro, contro i 47 più 1 e i 99 dell'audit del 20/12. Le correzioni passano dagli estrattori e non dai file scritti a mano. Lettore: `dm.py regola` (R-297).
+  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo: gli stessi conti nella PR, con ogni residuo motivato.
+  - Criteri:
+    - [ ] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
+    - [ ] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
+    - [ ] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
+
+- [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
+  - Chiusura: difficoltà 2, fonte SRD 3.5 `epic/` in cache. Gli oggetti magici epici entrano in `epico.toml` come nomi e numeri, con estrattore `--scrivi` e `--check`; la progressione delle 22 classi di prestigio epiche si confronta con le tabelle dell'SRD e le differenze si correggono. Lettore: `dm.py regola epico`.
+  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo: voci di oggetti e classi controllate, nella PR.
+  - Criteri:
+    - [ ] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
+    - [ ] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
+    - [ ] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
+
+- [ ] **R-399** Ambienti e terreni PF1e della GameMastery Guide
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
+  - Chiusura: difficoltà 2, fonte `book-gmg.db` del PRD in cache. Tabelle e pericoli entrano in `sistemi/pf1e/dati/ambienti.toml` come nomi e numeri, con la fonte per voce, dall'estrattore degli ambienti. Lettore: `dm.py regola ambienti`.
+  - Misura: `python3 scripts/dm.py regola ambienti --sistema pf1e`, il 30/12: 16 tabelle dal Core Rulebook, nessuna voce dalla GameMastery Guide. Dopo: i conti per libro nella PR.
+  - Criteri:
+    - [ ] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
+    - [ ] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
+
+- [ ] **R-400** I mostri epici 3.5 dell'SRD nelle creature base
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.5.0
+  - Chiusura: difficoltà 3, fonte SRD 3.5 `epic/` in cache. Le intestazioni di `epic-monsters-a-e.md` e `epic-monsters-g-w.md` che sono creature entrano nelle creature base come numeri; le sezioni di modello si dichiarano e restano fuori. Chiude con il lettore che le usa.
+  - Misura: `python3 scripts/sistemi.py --check`, il 30/12: 51 intestazioni su 52 assenti da `creature_base*.toml`, sezioni di modello comprese. Dopo: creature entrate ed escluse una per una, nella PR.
+  - Criteri:
+    - [ ] ogni intestazione è una creatura nei dati o un'esclusione motivata · `python3 -m pytest -q scripts/tests/test_mostri_epici.py`
+    - [ ] un lettore usa almeno una creatura epica · `python3 -m pytest -q scripts/tests/test_mostri_epici.py -k lettore`
+
+- [ ] **R-401** I requisiti di prestigio 3.5 che si riducono a nomi: divinità, lingua, regione, razza
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
+  - Chiusura: difficoltà 3, per la v1.7.0. Dalle fonti già usate (PCGen e SRD) i requisiti che sono un nome entrano in `prestigio.toml` e `verifica_scheda` li controlla; il testo dei manuali resta fuori (ADR-0126).
+  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario`, il 30/12: 875 requisiti non ridotti a numeri in 431 classi (somma di `non_verificati` in `prestigio.toml`). Dopo: il conto residuo nella PR.
+  - Criteri:
+    - [ ] i requisiti a nome sono nei dati e il conto dei non verificati cala · `python3 -m pytest -q scripts/tests/test_prestigio_requisiti_nomi.py`
+    - [ ] `verifica_scheda` li legge, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k requisito_a_nome`
+
+- [ ] **R-402** Oltre l'SRD, per nome: gli incantesimi che mancano
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
+  - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelli senza fonte restano dichiarati. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 324 nomi: Eberron 148, Forgotten Realms 126, Supplementals 50. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`
+
+- [ ] **R-403** Oltre l'SRD, per nome: le classi che mancano
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
+  - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelle senza fonte restano dichiarate. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 250 nomi: Supplementals 105, Forgotten Realms 69, Eberron 52, adventures 12, Core 11, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_classi.py`
+
+- [ ] **R-404** Oltre l'SRD, per nome: i talenti dei Forgotten Realms e di Dragonlance
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 20 · Milestone: v1.7.0
+  - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per i due gruppi, che sono piccoli. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 59 nomi: Forgotten Realms 58, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_fr_dl.py`
+
+- [ ] **R-405** Oltre l'SRD, per nome: i talenti di Eberron
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.8.0
+  - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per il solo Eberron. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 235 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_eberron.py`
+
+- [ ] **R-406** Oltre l'SRD, per nome: i talenti dei Supplementals
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.8.0
+  - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Unearthed Arcana entra al più per nome. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 282 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_supplementals.py`
+
+- [ ] **R-407** Il mitico di PF1e oltre gli incantesimi: capacità dei cammini e oggetti mitici, per nome
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12; PRD PF1e, Mythic Adventures (`book-ma.db`, OGL) · Budget: 30 · Milestone: v1.5.0
+  - Chiusura: difficoltà 2. Le capacità dei cammini e quelle universali entrano con nome, cammino e tier, gli oggetti mitici con nome e i numeri scritti. I bonus scritti dentro la prosa restano un limite.
+  - Misura: `python3 scripts/dm.py regola mitico --sistema pf1e`. Il 30/12 il lettore dà solo gli incantesimi; la fonte ha 511 voci di tipo «ability» (non tutte di cammino) e 104 oggetti, di cui 2 già nominati nei dati. Il conto per cammino va nella PR.
+  - Criteri:
+    - [ ] capacità dei cammini e oggetti mitici sono nei dati e il lettore li mostra · `python3 -m pytest -q scripts/tests/test_mitico_cammini_pf1e.py`
+
+- [ ] **R-408** Le varianti di classe di Unearthed Arcana come opzioni spente, nomi e numeri
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: scelta di Jfs del 12/11 (varianti di Unearthed Arcana come opzioni spente); richiesta di Jfs del 30/12; dati PCGen 3.5, clone in sola lettura, solo nomi e numeri (`plans/esperimenti/r292-pcgen-conti/`) · Budget: 40 · Milestone: v1.8.0
+  - Chiusura: difficoltà 4. Le varianti che PCGen trascrive entrano spente, con il manuale, e un lettore le mostra; quelle che la fonte non ha restano un limite dichiarato. Le classi di Unearthed Arcana già in `classi_manuali.toml` non si duplicano.
+  - Misura: `python3 scripts/sistemi.py --check`. Il 30/12 nessuna capacità copre le varianti di classe 3.5; il primo passo conta quante ne ha PCGen e il conto va nella PR.
+  - Criteri:
+    - [ ] le varianti sono nei dati, spente, e il lettore le mostra · `python3 -m pytest -q scripts/tests/test_varianti_ua.py`
+
+- [ ] **R-434** Errata e FAQ ufficiali di 3.5 e PF1e: elenco, confronto coi dati, schede che cambiano
+  - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: domanda di Jfs del 30/12 (errata e FAQ nelle regole), ADR-0206 · Budget: 40 · Milestone: v1.3.0
+  - Chiusura: difficoltà 3. Un elenco delle errata e delle FAQ ufficiali raggiungibili, per libro, con data e indirizzo; il confronto con i dati dei due plugin; l'elenco delle schede che cambiano, prima di toccarle. Le correzioni sono lotti successivi. Fonti fornite da Jfs il 30/12, fuori dal repo in `/mnt/project-files/errata-faq-2026-12-30/`: Main FAQ 3.5 del 30/6/2008 (fonte per la colonna FAQ; p. 48 lancia in sella, p. 73 carica in sella, p. 108 zombie), FAQ 3.0 (solo contesto), errata corrige italiana non ufficiale (solo traduzione), raccolta ufficiale delle errata (`3ECollectedErrata.zip`, 53 PDF). Fatto fra il 30 e il 31/12 in locale: errata 3.5 confrontate (tre manuali base e supplementi), 16 righe di correzione in `sistemi/dnd35/errata.toml`, applicate da `scripts/errata_srd.py`; restano le errata PF1e, il dominio Ocean e Dimensional Lock (ADR-0206). Caso di prova: combattere in sella, lancia da cavaliere e carica (FAQ Paizo del 27/3/2014, paizo.com/threads/rzs2qu2f).
+  - Misura: `python3 scripts/sistemi.py --check`. Il 30/12 nessuna fonte di errata è dichiarata; su 9 voci a campione ne mancano 6 (ADR-0206). Dopo: conto delle voci confrontate e di quelle mancanti, nella PR.
+  - Criteri:
+    - [ ] l'elenco delle errata raggiungibili è nel repo, con ciò che non si raggiunge · `python3 -m pytest -q scripts/tests/test_errata_elenco.py`
+    - [ ] il confronto coi dati dà voci e schede toccate, col caso di prova della sella · `python3 -m pytest -q scripts/tests/test_errata_confronto.py`
+
+- [ ] **R-435** Nomi italiani 3.5 dei mostri e delle classi di prestigio: abbinamento all'SRD, solo nomi e riferimento
+  - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: elenchi italiani caricati da Jfs il 30/12 · Budget: 15 · Milestone: v1.3.0
+  - Chiusura: difficoltà 2, dopo R-434. I nomi di `Scheda_Mostri.pdf` (fuori dal repo, `/mnt/project-files/nomi-italiani-35-2026-12-30/`) si abbinano alle creature dell'SRD per GS, tipo e taglia; i casi non univoci restano fuori. L'univocità non prova che la creatura sia la stessa (l'elenco è di un appassionato, del 2004, con voci 3.0): ogni coppia si controlla sul nome prima di entrare in `lessico_it_35.tsv`. Il lato inglese è `Monsters-byName` di Crystal Keep (2006-2007, fuori dal repo, `/mnt/project-files/indici-crystal-keep-2026-12-30/`), che copre anche i manuali fuori SRD; gli altri indici sono un secondo riscontro per talenti, classi, invocazioni ed equipaggiamento, mai fonte primaria. Poi si elencano le classi di prestigio di `Guida_Classi_di_Prestigio.pdf` che mancano. Nel repo entrano nomi, manuale e pagina, mai testo.
+  - Misura: `grep -c -i mostr scripts/lessico_it_35.tsv`. Prova del 30/12: 454 righe del Manuale dei Mostri lette, 117 terne GS, tipo e taglia univoche da entrambe le parti. Contro Crystal Keep: 126 terne univoche su 466 righe del Manuale dei Mostri. Ricontrollo del 30/12: i talenti di quell'indice sono già in `scripts/talenti_manuali_35.tsv`, che lo dichiara fra le fonti; le 179 voci d'indice non ritrovate includono titoli di sezione e spezzoni, e per le classi di prestigio (74 su 213) lo stesso: nessuna mancanza è dimostrata. `invocazioni.toml` tiene solo le progressioni per livello, non i nomi delle invocazioni (47 nomi del warlock su 52 non compaiono nei dati). Equipaggiamento non misurato.
+  - Lotto, partito dopo la 1.2.0: dentro ogni gruppo GS, tipo e taglia, abbinamento dei mostri per traduzione del nome, con revisione a mano di ogni coppia. Fatto il 31/12: mostri nel lessico da 31 a 91; restano fuori 3 coppie dubbie e 48 gruppi non univoci. Classi di prestigio: le 15 dell'SRD hanno già il nome, nessuna mancanza dimostrata (195 candidate della Guida senza abbinamento inglese).
+  - Criteri:
+    - [x] le coppie entrate nel lessico sono univoche, controllate sul nome e con la fonte · `python3 -m pytest -q scripts/tests/test_nomi_mostri_it.py`
+    - [ ] l'elenco delle classi di prestigio mancanti è nella PR · `non verificabile: è un elenco da leggere`
+
+- [ ] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
+  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0
+  - Chiusura: le sezioni dei GS in `skills/dnd-35-srd/references/monsters.md` sono scritte da `scripts/build_tabella_gs.py` da `creature_base*.toml`; un controllo in CI boccia la tabella quando non coincide più coi dati; le colonne dei draghi prese da fonte ignota non ci sono più.
+  - Misura: `python3 scripts/build_tabella_gs.py --check`.
+  - Criteri:
+    - [x] la tabella coincide coi dati · `python3 scripts/build_tabella_gs.py --check`
+    - [x] il generatore ha i suoi test · `python3 -m pytest -q scripts/tests/test_tabella_gs.py`
 
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale
   - Padre: B · Canale: unstable · Resp: `integratore-dm` con `cartografo` e `art-director`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t, «questo vale per ogni mappa creata e per ogni immagine generata anche utilizzando kaggle») e 07:09 (sì: plugin che estendono le API di dm.py, secondo le buone pratiche della community) · Budget: 80 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: v1.6.0
@@ -2732,6 +3102,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-385** Le conseguenze a lunga gittata si censiscono, si provano e hanno una scena che le riscuote, a partire dal debito della radice
+  - Padre: B · Canale: unstable · Resp: `custode-canone`, `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: richiesta di Jfs del 26/12, thread «Censire le conseguenze a lunga gittata» · Budget: 12 · Milestone: v1.6.0
+  - Chiusura: (1) Fauci riconosce solo l'ascia di Thorik nei master e nelle tabelle di riporto (card di Jfs del 26/12). (2) La scena del debito e le contraddizioni di peso 3 si scrivono dopo le card di Jfs.
+  - Misura: censimento del 26/12, 247 conseguenze uniche, 145 create e mai riscosse, 34 contraddittorie, prova del formato «torna in / viene da» 0 su 3 per intero (`non verificabile`: lettura una tantum, dati fuori dal repo).
+  - Limiti: il censimento è una lettura una tantum e non ha un controllo automatico; le copie `.hb.md` si allineano alla prossima rigenerazione dei booklet.
+  - Criteri:
+    - [x] a. nessun master o tabella di ARC-07 e ARC-08 dice che Fauci riconosce il gruppo · `! grep -rn "vi ha visti e riconosciuti\|Fauci \*\*vi riconosce" --include=*.md --exclude=*.hb.md --exclude-dir=_ARCHIVIO "07_il Portale Della Forgia Eterna" "08_La Battaglia Di Hammerfist"`
+    - [ ] b. la scena del debito è approvata da Jfs · `non verificabile: la prova è la scelta di Jfs`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
@@ -2799,13 +3179,13 @@ Richiesta di Jfs del 2026-12-28: le skill non impongono più una voce sola a ogn
 [PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md); qui ci sono ordine, dipendenze e prove.
 Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (ARC-08 al 14°).
 
-- [ ] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
-  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo
+- [x] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
+  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo · Visto: #1155 · c1a3394d · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: piano, nodi e registri sono su main, con l'esito della prova e le pagine prima e dopo.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0; cinque box: al giro 1 il testo nuovo è scelto 1 volta su 5, al giro 2, coi fatti rimessi, 3 su 4; pilastro riconosciuto in 2 su 5 prima e dopo. Moradin e l'orizzonte nuovi, approvati da Jfs, sono in `ARC07-DEF-1`.
   - Criteri:
     - [x] a. l'esito è scritto, con i limiti · `test -s plans/esperimenti/riforma-drammaturgia-2026-12-28/ESITO.md`
-    - [ ] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
+    - [x] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
   - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo

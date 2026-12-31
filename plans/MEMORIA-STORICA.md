@@ -8080,3 +8080,250 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** cinque box di `ARC07-DEF-1` letti alla cieca. Al primo giro il testo nuovo è scelto 1 volta su 5, perché aveva spostato dei fatti; al secondo, coi fatti rimessi, 3 su 4. Pilastro riconosciuto in 2 box su 5 sia prima sia dopo, controlli 1 su 3. `validate_prosa.py` e `ciclo_prosa.py misura` a zero prima e dopo. Terzo giro, dopo il rilievo del DM su Moradin che anticipa gli incontri: i fatti futuri dati per certi scendono da 8-9 a 6-7 nella versione lunga senza anticipazioni, e restano 9-10 se si allunga soltanto; il box lungo vince 3 su 3 solo per l'orizzonte. Il difetto è nel master (§2 contro §4 e §5), non nelle skill locali. Quarto giro: lo script sulle anticipazioni dà 2 segnali giusti sul testo vecchio, 0 sul nuovo e 2 falsi negli altri sette master; l'oceano che non si può vedere lo trovano 3 lettori su 3, il modo di dire inventato 2 su 3. La prima stesura delle due regole superava di 374 token il contesto da 32.768 del banco locale (`test_i_casi_veri_stanno_in_32k`, rosso in CI): accorciate, il limite resta e il margine è di pochi token. R-387 deve liberare spazio prima di aggiungere.
 - **Questioni aperte:** il voto del DM sul contratto di Artemis e sul ritorno alla Sala (secondo giro). La voce per pilastro non ha ancora una prova a favore: la dà o la nega R-391. Tinte 02, 03 e 05 incerte. Le incoerenze di canone sono in R-395.
 - **Numero:** MS-0647.
+
+### MS-0648 · 2026-12-30 · Il torrione di vedetta di ARC-08 e la salita coi tornanti
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** torrione vedetta arc-08 1a-2 scalata equilibrio cengia ragno richiami guardia viola orchi corda carretti torre rotonda tornanti ciglio caduta sperone quattro fogli
+- **Origine:** pagina approvata da Jfs il 26/12 (`arc08-6-gennaio/torrione-1a2/BOZZA-SCALATA.md`, cartella condivisa).
+- **Testo:** la Fase 2 della Scena 4 di ARC08-DEF-1 ha la storia della torre, tre vie per arrivarci (muro, cengia, cinta) e la salita in due tratti: fuori Scalare CD 12 in quattro round fino a +12, dentro Equilibrio CD 10 in due round fino a +18. Sostituisce la prova sola di Scalare CD 12 in sei round. Due richiami svegliano gli scout; tre tacche fanno crollare il piano rotto. Aggiornati la quick-reference, i tempi (55-75 minuti), la fuga della Fase 3, la mappa L1, il contratto HF-1A2 e l'Atlante. La mappa 1A-2 è rifatta con la torre tonda. Nella Fase 1 la strada è a tornanti, 187,5 m a griglia: dai tratti dritti si cade su una cengia di roccia, 3-5 m, 1d6, con Ascoltare CD 10 della pattuglia; dalle curve a ovest (3, 18, 27, 33, 39, 48, 51 m) e dal ponte (36 m) fino alla piana. Prima si cadeva fino alla piana ovunque. Dopo il controllo indipendente delle mappe: giro della pattuglia 63 round (era 74), primo incrocio al round 16 a 48 m, secondo in cima al round 63, pattuglia in cima da 2 a 4 round, discesa in fuga 16 round (era 18-19); A1 4-19, C1 4-5 e 7-16, guardia viola in M12 ai round 4-8, merli solo da sud-ovest, fuoco in X25-Y26. Round 7 e round 10 dell'allarme invariati.
+- **Decisioni:** torre rotonda, 6 m di diametro, e non 6 × 6; carretti tirati da muli, non carri; il passo resta senza nome; il box «il torrione» resta; se salgono gli orchi il piano rotto si stacca con loro e chi è in cima resta lassù (Jfs, 26/12); «Sul tratto sotto, con rumore» per le cadute, e con questo il disegno dei tornanti (card del 26/12). La cengia di roccia al posto del tratto di strada l'ha decisa il coordinatore lo stesso giorno, perché sulla griglia lì sotto la strada non c'è.
+- **Misura:** con i quattro pregen scelti e i giri contati, due richiami già per strada nel 36% dei casi (nessuno e uno 16 e 48); Dara e Nala da sole nel 2%. Le tabelle intere sono nella bozza, non nel master.
+- **Questioni aperte:** la cengia di roccia sotto i tratti dritti, da confermare a Jfs; costo doppio della salita e bonus degli spiazzi coi tornanti; dove passa oggi la strada dei carretti; minuti dell'avvicinamento; lettura a freddo della Fase 2.
+- **Numero:** MS-0648.
+
+### MS-0649 · 2026-12-30 · Fauci riconosce solo l'ascia, Vatore si vede anche dalle mura
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-385
+- **Temi:** conseguenze lunga gittata fauci ascia thorik vatore sal mura tenda resurrezione mille anni ricorda eco debito radice censimento arc-07 arc-08 arc-09
+- **Origine:** richiesta di Jfs del 26/12 sulle conseguenze a lunga gittata («devono davvero essere testate e misurate […] e altre non devono essere perse»), thread «Censire le conseguenze a lunga gittata»; card su Fauci e risposta «per le risposte consigliato ok» dello stesso giorno.
+- **Testo:** il censimento del 26/12 ha trovato 247 conseguenze uniche, di cui 145 create e mai riscosse e 34 contraddittorie. Questa PR ne chiude due. Fauci riconosce l'ascia di Thorik e non il gruppo, in ARC07-CONSEGUENZE-ECHI, ARC07-DEF-4, nei due file di ARC-08, nella regia della notte e nel riporto della Forgia; il ramo «ucciso» di ARC08-DEF-2 è allineato. La Scena 9 di ARC07-DEF-4 dà a Vatore un passaggio anche quando il gruppo torna in volo senza passare dalla tenda: chi è sulle mura lo vede fra i merli, per un round. La soglia di quella scena passa da 112 a 137 perché il riquadro nuovo conta nella lettura. La scena della degustazione di ARC-09 (P2C) ha un riquadro «Ricorda» che riporta l'incontro del 372.
+- **Decisioni:** Fauci «solo l'ascia (canone del 20/10)», card di Jfs del 26/12; Vatore sulle mura con un passaggio breve, rito di Hella il Giorno 25 e Nimon's Gap caduta il Giorno 20, «consigliate» accettate da Jfs il 26/12 (il calendario va in una PR sua, R-382).
+- **Misura:** prima, la frase «vi ha visti e riconosciuti» o «Fauci vi riconosce» stava nei master; dopo, il comando del criterio a di R-385 non trova niente. Riquadro «Ricorda» in lettura a freddo: 3 su 4 dopo due giri, e i ritocchi successivi non sono stati riletti. Il formato «torna in / viene da», provato sugli echi, è stato letto per intero 0 volte su 3 e non è entrato.
+- **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
+- **Numero:** MS-0649.
+
+### MS-0650 · 2026-12-30 · R-346: l'orda di Hammerfist è in marcia, non accampata
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** hammerfist arc08 mappe 1a3 colonna marcia bivacco fuochi danni m4 contratti
+- **Origine:** il DM il 29/12 boccia l'accampamento: l'orda è in marcia, al massimo si vedono dei fuochi.
+- **Testo:** la MAPPA 1A-3 di `Hammerfist-L1` diventa «La colonna in marcia verso Hammerfist» (94×112, 3 m per casella, una casella una creatura, 900; 76 fuochi di notte; segni per tipo, catapulte e ariete a 6 m, 50 orchi di fianco a circa 240 m, drago in volo); la nuova 1A-3 B è la sosta di notte coi fuochi. Contratti `HF-1A3` e `HF-1A3B`. Nelle note di `Hammerfist-L2` del Giorno 1 i bivacchi prendono il posto degli accampamenti.
+- **Misura:** 900 è la somma di `ARC08-04-MARCIA-MANO-ROSSA.md` §2.
+- **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Il 30/12 il DM sceglie: orchi di fianco a 240 m, drago in volo sopra la colonna, marcia lenta, i 66 sono guardia, capitano e veterani. Aperto: strada con tornanti e quote, e un ripiano per i 50 orchi. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
+- **Numero:** MS-0650, provvisorio fino all'unione su main.
+
+### MS-0651 · 2026-12-30 · Il lavoro appeso ha i suoi nodi, i Visti si firmano a lotti e le milestone non vanno in stallo
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0161, ADR-0205
+- **Nodo:** nuovo
+- **Temi:** ordine del repo nodi R-409 R-418 lotto di visti diff-nodo appesi resta-aperto piani senza nodo milestone stallo spostato blocca-release R-322 v1.6.0 barra release rami
+- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj), ordine del repo accettato con nodi, milestone e release; regola anti-stallo di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).
+- **Testo:** nodi nuovi R-409…R-419 (R-419 è il test a tempo di `test_mcp_sola_lettura` che cade con 4 processi in parallelo e passa da solo). Una PR con «Nodo: R-410» firma fino a 10 nodi fra righe `Visto-lotto:` e `Resta-aperto-lotto:`, e la CI rilancia i criteri. `--appesi` elenca il lavoro fermo. `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta: R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319.
+- **Decisioni:** milestone `continuo` per i nodi dell'ordine; la prova si rilancia in CI e non si accetta dichiarata; il lotto è ammesso dal coordinatore con «Resta-aperto:» (comando ed esito) dentro il tetto di 10; un nodo a metà si divide; un `[!]` non ferma la release salvo `Blocca-release: sì`; due spostamenti riportano il nodo a Jfs; la cancellazione dei rami non è compresa. Corretto il resoconto del mattino: fra i piani fermi non era citato nel piano master solo STANDARD-STAMPA.
+- **Misura:** `--appesi` sul piano del 30/12 prima dei nodi: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili; 714 s in fila, circa 150 s in parallelo su 4 core. `--appesi --senza-prove`: 79 nodi in meno di 1 s. Violazioni anti-stallo: da 1 a 0.
+- **Questioni aperte:** il job `lotto` di `piano.yml` non è fra i controlli richiesti dal ruleset di `main`, quindi la prova è ripetuta in `ci.yml`; il corpo della PR si legge all'evento; `diff_nodo` senza lotto non confronta i criteri degli altri nodi; un criterio (`misura_stampa --tutti --check`) da solo supera i 120 s.
+- **Numero:** MS-0651.
+
+### MS-0652 · 2026-12-30 · Cannocchiale, Scena 4 e sabotaggio di notte (bozza in attesa di Jfs)
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** hammerfist arc08 mappe 1a3 colonna marcia bivacco fuochi danni m4 contratti
+- **Origine:** il DM il 29/12 boccia l'accampamento: l'orda è in marcia, al massimo si vedono dei fuochi.
+- **Testo:** la MAPPA 1A-3 di `Hammerfist-L1` diventa «La colonna in marcia verso Hammerfist» (94×112, 3 m per casella, una casella una creatura, 900; 76 fuochi di notte; segni per tipo, catapulte e ariete a 6 m, 50 orchi di fianco a circa 240 m, drago in volo); la nuova 1A-3 B è la sosta di notte coi fuochi. Contratti `HF-1A3` e `HF-1A3B`. Nelle note di `Hammerfist-L2` del Giorno 1 i bivacchi prendono il posto degli accampamenti.
+- **Misura:** 900 è la somma di `ARC08-04-MARCIA-MANO-ROSSA.md` §2.
+- **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Il 30/12 il DM sceglie: orchi di fianco a 240 m, drago in volo sopra la colonna, marcia lenta, i 66 sono guardia, capitano e veterani. Aperto: strada con tornanti e quote, e un ripiano per i 50 orchi. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
+- **Numero:** MS-0650, provvisorio fino all'unione su main.
+
+- **Nodo:** R-265
+- **Temi:** arc-08 scena 4 cannocchiale dara osservare sabotaggio notturno carro catapulte orchi di guardia ripiano torrione ronda worg
+- **Origine:** messaggi di Jfs del 30/12 sul cannocchiale, sul sabotaggio e sulle mappe notturne; card «Carro dei viveri e catapulte» e «Togli tutte e tre».
+- **Testo:** il cannocchiale ingrandisce dieci volte e chiede una prova per zona. La discesa di notte ha una via sola di 530 m a sud della colonna, con la coppia di sentinelle A alle catapulte e la B al carro. Gli orchi di guardia stanno a circa +28 m sul versante est; la cengia dei pregen sale a ovest.
+- **Decisioni:** tre regole della Scena 4 tolte (card di Jfs); vale la panoramica per la quota del ripiano (coordinatore); la via diritta si toglie (coordinatore).
+- **Misura:** con invisibilità 48% il carro e 23% carro e una catapulta, 24% e 12% con la squadra viva; senza, 26% e 7%, 7% e 2%. Lettore a freddo: un rosso, corretto. INFERRED aperti a 228.
+- **Ondate:** card di Jfs del 30/12: di giorno 15, 5, 5 e 25 orchi ai round 10, 20, 27 e 35; di notte 5, 5, 15 e 25. La simulazione dice che quattro pregen battono i primi 15 entro il round 15.
+- **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la sosta è approvata (30/12) e applicata.
+- **Numero:** MS-0652.
+
+### MS-0653 · 2026-12-30 · La carica in sella con gli arieti
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** carica hammerfist arieti cavalcare tornanti linea hobgoblin scheda del fronte ariete da guerra chiamata alle armi re thorek retroguardia gorthak thorik arc-08
+- **Origine:** card di Jfs del 30/12 «arieti» (tagliano i tornanti) e «linea hobgoblin» (resta dov'è).
+- **Testo:** in `ARC08-01-GUIDA-DM.md` il cuneo scende in sella: circa 80 m sul prato contro 140 m di strada, urto al round 6, ali a piedi al round 7. Senza arieti il cuneo urta all'8 (9) e le ali al 10 (11). Re Thorek passa in retroguardia. Entrano la «Scheda del fronte» per il DM e la scheda dell'ariete da guerra con la scelta PG per PG (in sella, a piedi, in volo). Allineati la Guida agli Scontri, la mappa L3, l'Atlante e `ARC08-DEF-2`.
+- **Decisioni:** gli arieti tagliano i tornanti, con Cavalcare CD 10 e urto al round 6; la linea hobgoblin resta dov'è in tutte e due le versioni (card di Jfs del 30/12).
+- **Misura:** lettore a freddo 6 su 10 (main 6, stesura precedente 5). La baseline degli INFERRED aperti passa da 231 a 246. Le percentuali di tenuta del fronte vengono da `plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py` (20.000 prove, senza ali né PG, contro hobgoblin guerrieri AU +5, DU 17, 11 PFU): col morale +4 o +5 il fronte tiene sempre, a 0 contro sei reparti di guerrieri 48 volte su 100; contro la fanteria (AU +6, DU 18, 10 PFU) il fronte soffre già a +2 (50 su 100 con sei reparti). La prima stesura usava i numeri dell'assedio (AU 13, DU 23): l'ha fermata il custode del canone.
+- **Sì di Jfs (30/12):** duello a piedi ai round 8-12, ariete con la sua scheda e bersaglio scelto da ogni giocatore.
+- **Questioni aperte:** il morale di partenza si legge sopra il +2 di `ARC08-02` §6 (INFERRED); il −6 della MAPPA 4 è fuori dalla scala ±5 e non entra nella stima; la soglia della Chiamata alle Armi automatica: il testo dice morale +3 o meno, la domanda posta a Jfs diceva «almeno +3».
+- **Numero:** MS-0653.
+
+### MS-0654 · 2026-12-30 · Cartigli delle quote sulle mappe con più livelli
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** mappe quote cartigli cartellino dislivello arc07 arc08 cisterne tarsilia drago 1a3
+- **Origine:** il DM chiede di adottare la quota leggibile al volo in tutte le mappe con quote diverse (30/12), e approva il cartiglio per livello alle 14:43 UTC.
+- **Testo:** `@cartellino CELLA ; soggetto | +N m` mette un cartiglio sul punto, con un filo se finisce lontano; si posa sul suolo nudo, pavimento di grotta compreso. Aggiunti ad ARC-07 (piano della Terra, Cuore della Montagna), Hammerfist (ARC-08), cisterne del Giardino (3.5 e PF1e), stalle di Tarsilia. Nella 1A-3 il drago passa da BU21, quasi sopra la strada, a U79, sopra gli orchi di guardia, a circa 240 m dal Torrione come nei fogli a figure e nel DEF-1.
+- **Misura:** 82 SVG allineati; verifica della 1A-3: 0 bloccanti, 47 avvisi.
+- **Questioni aperte:** senza fonte, e quindi senza cartiglio, la volta di PF-3 e i livelli delle fucine M7-D, E, F. Gialli del controllo di canone:
+  - la 1A-3 tiene il drago a 30 m di volo, mentre il box di `ARC08-DEF-1` lo vuole «appena più su della cima della torre»: difetto già su main, sceglie il DM;
+  - nelle cisterne `@dislivello` porta dopo il `;` il nome del livello e non il riferimento;
+  - in GSC-1 il +6 della navata è riferito alla cripta;
+  - i cartellini «cortile interno» (`S6` in L3) cadono dentro la Caserma ovest, e due cartellini di L2 e L3 stanno sul margine;
+  - «570 m» è scritto senza «circa» in L3 e in HF-4.
+- **Rimandi:** `skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md`.
+- **Numero:** MS-0654, provvisorio fino all'unione su main.
+
+### MS-0655 · 2026-12-31 · Il cartiglio rallentava il render, e stampava una marca
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** mappe cartigli render prestazioni validate_maps timeout marca provenienza m7b arc07 copia giocatori
+- **Origine:** `test_sola_lettura_ammessi` fallisce sulla #1171 perché `validate_maps.py` supera i 600 s.
+- **Testo:** dalla #1170 la posa del cartiglio contava, per ogni posto candidato, tutte le caselle e tutti i riquadri: su due mappe grandi erano 65 dei 69 secondi di render. Ora `_coperture` in `scripts/render_map_svg.py` fa lo stesso conto con somme cumulate e intervalli. In più `_righe_quota` stampava sul cartiglio del cortile M7-B la marca «[CANONE — DM 2026-11-04 …]» al posto del luogo, in `ARC07-DEF-4`, `ARC07-MAPPE-DEFINITIVO` e `M7B-GIOCATORI`, che è la copia dei giocatori.
+- **Decisioni:** si toglie il costo, e nessun timeout viene alzato.
+- **Misura:** `validate_maps.py` durava 93 s prima della #1170 e 408 s su main, oltre i 600 s in CI con i processi in parallelo; dopo la correzione 97 s (tre misure fatte insieme su 4 core). 8 SVG cambiati, gli altri identici byte per byte. Prove nuove in `scripts/tests/test_composizione_mappe.py`: equivalenza col conto vecchio su 200 casi casuali, marca fuori dal cartiglio (20 passate). Nessuna mappa del pacchetto di stampa del 6 gennaio è toccata.
+- **Rimandi:** MS-0654, #1170, #1171.
+- **Numero:** MS-0655. Questa PR entra prima della #1171, che diventa MS-0656 (ordine del coordinatore).
+
+### MS-0656 · 2026-12-30 · ARC-08: ultimi ritocchi per il 6 gennaio e Cavaliere di Fauci
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist cavaliere fauci scheda carica tempi ali drago box quote cartigli cisterne sessione4
+- **Origine:** sì del DM del 30/12 a cavaliere in sella senza scudo, ai due box di Fauci e alle scelte consigliate «se legali e fattibili».
+- **Testo:** il cavaliere in sella lascia lo scudo (CA 23), usa pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta: carica +21, 3d8+66, critico 5d8+110, TS +16/+7/+7. A piedi con la spada a due mani CA 23; in Sessione 4, senza riposo, pozioni e incantesimi sono spesi. Il drago è «quasi all'altezza della cima della torre», il cavaliere «legato alla spalla». Il cartiglio del cortile interno passa da S6 a T13, la linea hobgoblin è a «circa 570 m», le cisterne dicono rispetto a che cosa è il dislivello.
+- **Questioni aperte:** la proposta «chi fa 35 sul drago non può essere sorpreso alla prima comparsa» non è applicata: nella Scena 7 il drago non attacca per primo, quindi la regola non avrebbe effetto. Il +2 di formazione sul morale e la soglia della Chiamata restano come scelti dal coordinatore.
+- **Numero:** MS-0656, provvisorio fino all'unione su main.
+
+### MS-0657 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
+
+- **Data:** 2026-12-30
+- **PR:** #1167
+- **ADR:** ADR-0076
+- **Nodo:** R-420
+- **Temi:** rilascio 1.2.0 adozioni in attesa generatore lotto K incontro composizione gruppo note di rilascio
+- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGFa58o3TCbfpX1x8M8Fhyjt), avanti con la 1.2.0; la scelta sul lotto K è la card D5 del 13/11.
+- **Testo:** con `## [1.2.0]` nel CHANGELOG, `adozioni_in_attesa.py --check` esce 1 sulla voce `generatore-lotto-k` e ferma «Validate skills & scripts». La voce passa a «da adottare» e il lotto diventa il nodo R-420.
+- **Decisioni:** il lotto si apre soltanto, il codice non entra nella 1.2.0.
+- **Misura:** prima, `--check` esce 1 sulla bozza di rilascio; dopo, 0.
+- **Revisione della documentazione (R-080):** il 31/12 `--readme-adr` (197 ADR), `--readme-fatti` (36 diagrammi, 18 skill) e `documentazione_allineata.py --debito --check` passano senza lacune, prima e dopo: nessuna correzione. Letti a mano la tabella delle cartelle del README, i moduli autonomi, il blocco del piano e la sezione sulle milestone: niente di superato trovato.
+- **Questioni aperte:** nessuna sul rilascio; il lotto K resta da fare (R-420).
+- **Numero:** MS-0657.
+
+### MS-0658 · 2026-12-30 · R-292: le regole mancanti in nodi per release e difficoltà
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-292
+- **Temi:** regole plugin dnd35 pf1e release milestone v1.2.0 difficolta epico gmg prestigio oltre-srd limiti
+- **Origine:** richiesta di Jfs del 30/12: colmare a poco a poco le regole mancanti, con nodi in ordine di difficoltà crescente distribuiti sulle release.
+- **Testo:** proposta di ADR: la v1.2.0 resta ferma ai suoi 35 nodi; ogni release successiva ha un elenco chiuso di nodi di regole; un gap trovato dopo va alla release seguente; senza fonte legale resta un limite dichiarato. Nodi R-397 (v1.3.0), R-398 e R-399 (v1.4.0), R-407 e R-400 (v1.5.0), R-401…R-404 (v1.7.0), R-405, R-406 e R-408 (v1.8.0). La v1.6.0 non riceve nodi. Il numero dell'ADR è 0204 perché 0202 è usato sul ramo `claude/project-thread-shauur-r269` e 0203 su `claude/spazio-skill-prosa`, non ancora su main.
+- **Misura:** dnd35 791/791; pf1e 1.063/1.063 coperte e 1.059 giuste; Bestiario 130 schede, 0 violazioni, 68 non verificabili; tratti PF1e 82 su 298 senza bonus; 46 frammenti di livello; trappole PF1e 57; domini 112, cioè i 99 dell'audit più 13 del druido; prestigio 3.5 875 requisiti in 431 classi. Il piano passa da 318 a 330 punti.
+- **Questioni aperte:** ok di Jfs sull'ADR; R-322 (card nella chat del progetto, proposta: spostarlo alla v1.6.0); creare le milestone v1.7.0 e v1.8.0 su GitHub dopo il merge; i conti oltre l'SRD sono del 21/12 e non rimisurati.
+- **Rimandi:** ADR-0204, `plans/esperimenti/r292-oltre-srd-nomi/misura.toml`.
+- **Numero:** MS-0658.
+
+### MS-0659 · 2026-12-31 · R-434: le errata 3.5 entrano nei dati con un passo ripetibile
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0206
+- **Nodo:** R-434
+- **Temi:** errata faq srd prd dnd35 pf1e muri ariete collane zombie druido divine-protection slashing-grace jingasa
+- **Origine:** domanda di Jfs del 30/12, se errata e FAQ ufficiali sono state considerate; il 31/12 la richiesta di completare le regole.
+- **Testo:** le copie di SRD e PRD hanno le errata solo in parte (su 9 voci a campione 3 incorporate e 6 no). Le correzioni stanno in `sistemi/dnd35/errata.toml` con documento e pagina; `scripts/errata_srd.py` le applica, gli estrattori lo richiamano e la CI controlla che siano nei dati. Le errata vincono sul testo, una FAQ cambia un numero solo su scelta di Jfs. Nessuna delle correzioni tocca l'ARC-08; la copia SRD ha Righteous Might e Divine Favor superati.
+- **Misura:** prima 0 correzioni su 16 nei dati, dopo 16 su 16.
+- **Questioni aperte:** errata PF1e; dominio Ocean; Dimensional Lock (chierico e stregone di 5° in Magic of Faerûn, 8° nell'SRD).
+- **Rimandi:** ADR-0206.
+- **Numero:** MS-0659.
+
+### MS-0660 · 2026-12-31 · L'ARC-09 entra nel piano con nodi propri
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-422
+- **Temi:** arc09 piano nodi debito radice anello balor sonjak anime regia mappe witchcross cerimonia durgan shining
+- **Origine:** richiesta del DM del 30/12 20:00Z: tutto il materiale dell'ARC-09 in bozza entra nel piano con nodi propri.
+- **Testo:** nodi R-422 (padre) e R-423…R-433 e R-436, padre E, canale unstable, release 1.6.0; le scelte del DM sui contenuti sono citate nei nodi con l'identificativo del messaggio. Il testo di gioco non è in questa PR: entra un nodo per volta.
+- **Questioni aperte:** la taratura del Cerchio Sacro è proposta e non applicata; le date di Lythiel e Tempestas, Witchcross e le cifre delle orde passano a R-436.
+- **Numero:** MS-0660, provvisorio fino all'unione su main.
+
+### MS-0661 · 2026-12-31 · La tabella dei GS dei mostri si genera dai dati
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-421
+- **Temi:** gs mostri draghi tabella skill srd generatore dati
+- **Origine:** GS scritti a mano in `skills/dnd-35-srd/references/monsters.md` diversi da quelli dell'SRD.
+- **Testo:** `scripts/build_tabella_gs.py` genera le due sezioni da `creature_base*.toml`; `--check` gira in CI nel job Riscontro SRD. Le colonne dei draghi senza fonte (taglia, resistenza agli incantesimi, soffio) sono state tolte.
+- **Questioni aperte:** il mind flayer resta segnato come non presente nell'SRD.
+- **Numero:** MS-0661, provvisorio fino all'unione su main.
+
+### MS-0662 · 2026-12-31 · Scontro 1A: EL degli scout e via i punti esperienza
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist scontro 1A scout sergente avanzato EL PE PX pregen guida scontri
+- **Origine:** la Guida agli Scontri portava «3.600 PE, da ricalcolare» e metteva i due veterani già nella Scena 4.
+- **Testo:** con Borin o Yrsa il sergente è quello di A.4-bis, da solo (EL degli scout circa 10); i veterani entrano nella Scena 8. La riga dei 3.600 PE è tolta: `ARC08-DEF-1` §10 dice che i pregen non guadagnano PX.
+- **Misura:** EL = 2 log2 della somma di 2^(GS/2): 9 hobgoblin e sergente GS 6 = 9,4; sergente GS 7 = 9,75; con la pattuglia 11,2 e 11,4.
+- **Rimandi:** MS-0656, `ARC08-DEF-1` A.4-bis.
+- **Numero:** MS-0662.
+
+### MS-0663 · 2026-12-30 · La barra della prossima versione nel README
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** R-417
+- **Temi:** readme barra rilascio milestone avanzamento cruscotto piano_ripresa
+- **Origine:** richiesta del DM (Jfs, 30/12): una barra che segni quanto manca alla prossima release.
+- **Testo:** la barra si calcola dai nodi del piano per la versione più bassa senza `## [X.Y.Z]` in `CHANGELOG.md`, sta in testa al README e nel cruscotto, e la scrive `--aggiorna-readme` (stesso job «readme»). La riga dice che i nodi fatti non bastano: la prontezza la misura `milestone_pronte.py`. Scartato il badge `github/milestones/progress-percent` di shields.io, che conta issue e PR chiuse.
+- **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
+- **Questioni aperte:** nessuna.
+- **Numero:** MS-0663.
+
+### MS-0664 · 2026-12-31 · R-435: nomi italiani dei mostri nel lessico
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-435
+- **Temi:** lessico italiano mostri nomi manuale traduzione classi di prestigio Crystal Keep
+- **Origine:** elenchi italiani caricati da Jfs il 30/12.
+- **Testo:** nel repo solo nomi, tipo e pagina; la fonte di ogni riga dice che il nome non è ufficiale. I PDF restano fuori.
+- **Misura:** righe «mostro» in `scripts/lessico_it_35.tsv` da 31 a 91.
+- **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
+- **Rimandi:** R-435.
+- **Numero:** MS-0664.
