@@ -151,8 +151,7 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 
 | Round | Quanti ne devono cadere nel settore |
 |---|---|
-| 1, 2, 3 e 4 | **4** |
-| 5 e 6 | **5**: i mercenari spingono di più |
+| tutti e sei | **4** |
 
 - **Se ci arrivate**, non succede niente.
 - **Se non ci arrivate**, i mercenari guadagnano terreno: **segnate una tacca**, cioè barrate sulla mappa una delle tre
@@ -181,11 +180,11 @@ andare all'emergenza e sfidare il capitano Scorzanera. Il canto di Nala e gli in
 4. **Le azioni.** Comincia il Mulino, poi il Granaio. Chi canta o incita lo dice per primo.
    Chi attacca tira il suo dado rosso.
 5. **I dadi rossi.** Uno per reparto, contro il gruppo di fronte. Lo tira chi gioca l'eroe di quel reparto, anche se
-   ha già tirato il rosso per l'azione: sono due tiri. Se il gruppo si lancia e il reparto resiste, cadono subito 2 di loro: contateli fra i caduti.
+   ha già tirato il rosso per l'azione: sono due tiri. Il reparto che resiste non tira il rosso.
 6. **I dadi bianchi.** Attaccano i gruppi ancora in piedi. Ognuno tira un bianco per il suo
    reparto, contro il gruppo di fronte. Se è caduto, o l'ha appena travolto la ruota, non si tira.
 7. **Il conto.** Settore per settore, quanti ne sono caduti? Quelli abbattuti da Dara contano nel settore
-   dove stavano. Se sono meno di 4, o meno di 5 negli ultimi due round, segnate una tacca sulla mappa,
+   dove stavano. Se sono meno di 4, segnate una tacca sulla mappa,
    a meno che siano caduti tutti e due i gruppi o ci sia il muro di pietra.
 
 **Chi segna.** Sulla mappa il DM segna il round e i mercenari rimasti, voi segnate le tacche. Sul foglio voi segnate i soldati persi e i caduti nel settore.
@@ -198,7 +197,7 @@ Ognuno dà un ordine solo al suo reparto, a ogni round.
 |---|---|---|---|---|
 | **Attaccare** | i soldati combattono normalmente | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+21** | rosso **+9**, bianco **+18** |
 | **Caricare** | attaccano con più forza, ma restano scoperti | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+19** | rosso **+11**, bianco **+16** |
-| **Resistere** | non attaccano, pensano solo a difendersi | niente rosso, bianco **+26** | niente rosso, bianco **+27** | niente rosso, bianco **+22** |
+| **Resistere** | non tirano il rosso; se non perdono soldati, contrattaccano | niente rosso, bianco **+26** | niente rosso, bianco **+27** | niente rosso, bianco **+22** |
 
 
 ## La mossa dei nemici
@@ -206,13 +205,15 @@ Ognuno dà un ordine solo al suo reparto, a ogni round.
 All'inizio di ogni round il DM tira un dado da sei per ogni gruppo e dice a voce alta la sua
 mossa. L'ordine si sceglie dopo averla sentita.
 
-| Dado | Il gruppo | Che cosa succede al reparto che ha di fronte |
-|---|---|---|
-| 1 o 2 | **si lancia** | se il reparto **resiste**, cadono **2** di loro, senza tirare |
-| 3 o 4 | **alza gli scudi** | per colpirli serve **5** in più, ma non a chi **carica** |
-| 5 o 6 | **punta le picche** | se il reparto **carica**, perde **1** soldato, senza tirare |
+| Dado | Il gruppo | Che cosa cambia per il reparto che ha di fronte | Se quel reparto resiste e non perde soldati, abbatte |
+|---|---|---|---|
+| 1 o 2 | **si lancia** | per difendervi serve **3** in più | **2** |
+| 3 o 4 | **alza gli scudi** | per colpirli serve **5** in più, ma non a chi **carica** | **1** |
+| 5 o 6 | **punta le picche** | se il reparto **carica**, per difendervi serve **5** in più | nessuno |
 
 La mossa vale per i dadi del reparto. L'eroe che combatte tira come sempre.
+
+**Mai due volte di fila.** Un reparto non ripete l'ordine del round prima.
 
 **Reparto dimezzato.** Con 3 soldati o meno, il reparto toglie **2** dal dado rosso.
 
@@ -487,7 +488,7 @@ ORDINE       Guardia                       Veterani
 Attaccare    rosso + 11   bianco + 22      rosso + 10   bianco + 21
 Caricare     rosso + 13   bianco + 20      rosso + 12   bianco + 19
 Resistere    non si tira  bianco + 26      non si tira  bianco + 27
-Il gruppo si lancia (1-2): chi resiste ne abbatte 2. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica perde 1 soldato.
+Il gruppo si lancia (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
 Con 3 soldati o meno togliete 2 dal dado rosso.
 
 AZIONE       Yrsa   Combattere: rosso + 23
@@ -508,7 +509,7 @@ round | caduti qui | ordine Yrsa   | azione Yrsa   | ordine Nala   | azione Nala
   4   |  □ □ □ □   | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 negli ultimi due round), segnate una tacca, a meno che siano caduti tutti e due i gruppi
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4, segnate una tacca, a meno che siano caduti tutti e due i gruppi
          contano anche i mercenari che Dara fa cadere qui
 
 DADO ROSSO: attaccate                          DADO BIANCO: vi difendete
@@ -534,7 +535,7 @@ ORDINE       Veterani                      Balestrieri
 Attaccare    rosso + 10   bianco + 21      rosso + 9    bianco + 18
 Caricare     rosso + 12   bianco + 19      rosso + 11   bianco + 16
 Resistere    non si tira  bianco + 27      non si tira  bianco + 22
-Il gruppo si lancia (1-2): chi resiste ne abbatte 2. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica perde 1 soldato.
+Il gruppo si lancia (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
 Con 3 soldati o meno togliete 2 dal dado rosso.
 
 AZIONE       Harbek  Combattere: rosso + 13
@@ -559,7 +560,7 @@ round | caduti qui | ordine Harbek | azione Harbek | ordine Dara   | azione Dara
   4   |  □ □ □ □   | _____________ | _____________ | _____________ | _____________
   5   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
   6   |  □ □ □ □ □ | _____________ | _____________ | _____________ | _____________
-         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4 (meno di 5 negli ultimi due round), segnate una tacca, a meno che siano caduti tutti e due i gruppi o che Harbek abbia lanciato muro di pietra
+         barrate una casella per ogni caduto. Se alla fine del round ne sono caduti meno di 4, segnate una tacca, a meno che siano caduti tutti e due i gruppi o che Harbek abbia lanciato muro di pietra
          i mercenari che Dara fa cadere al Mulino contano al Mulino
 
 DADO ROSSO: attaccate                          DADO BIANCO: vi difendete

@@ -166,7 +166,7 @@ vostro foglio. Si segnano solo lì.
    scelta. Dopo non si cambia più.
 4. **Le azioni.** Prima Yrsa o Harbek, poi Dara o Nala. Se l'eroe attacca,
    chi lo gioca tira il dado rosso per lui: è un tiro in più, oltre a quello del reparto.
-5. **I dadi rossi.** Uno per reparto, prima i Veterani e poi i Balestrieri: lo tira chi ha dato l'ordine. Se il suo gruppo si lancia e il reparto resiste, cadono subito 2 di loro. Appena avete barrato
+5. **I dadi rossi.** Uno per reparto, prima i Veterani e poi i Balestrieri: lo tira chi ha dato l'ordine. Il reparto che resiste non tira il rosso. Appena avete barrato
    23 caselle avete vinto, e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i gruppi ancora in piedi. Chi ha dato l'ordine tira un dado bianco contro il gruppo
    che il reparto ha di fronte. Se quel gruppo è caduto, o gli avete appena rovesciato addosso il paiolo, non si tira. Poi segnate i
@@ -183,20 +183,22 @@ colore; lo ritrovate sul vostro foglio.
 |---|---|---|---|
 | **Attaccare** | i soldati combattono normalmente | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+19** |
 | **Caricare** | attaccano con più forza, ma restano scoperti | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+17** |
-| **Resistere** | non attaccano, pensano solo a difendersi | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
+| **Resistere** | non tirano il rosso; se non perdono soldati, contrattaccano | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
 
 ### La mossa dei nemici
 
 All'inizio di ogni round il DM tira un dado da sei per ogni gruppo e dice a voce alta la sua
 mossa. L'ordine si sceglie dopo averla sentita.
 
-| Dado | Il gruppo | Che cosa succede al reparto che ha di fronte |
-|---|---|---|
-| 1 o 2 | **si lancia** | se il reparto **resiste**, cadono **2** di loro, senza tirare |
-| 3 o 4 | **alza gli scudi** | per colpirli serve **5** in più, ma non a chi **carica** |
-| 5 o 6 | **punta le picche** | se il reparto **carica**, perde **1** soldato, senza tirare |
+| Dado | Il gruppo | Che cosa cambia per il reparto che ha di fronte | Se quel reparto resiste e non perde soldati, abbatte |
+|---|---|---|---|
+| 1 o 2 | **si lancia** | per difendervi serve **3** in più | **2** |
+| 3 o 4 | **alza gli scudi** | per colpirli serve **5** in più, ma non a chi **carica** | **1** |
+| 5 o 6 | **punta le picche** | se il reparto **carica**, per difendervi serve **5** in più | nessuno |
 
 La mossa vale per i dadi del reparto. L'eroe che combatte tira come sempre.
+
+**Mai due volte di fila.** Un reparto non ripete l'ordine del round prima.
 
 **Reparto dimezzato.** Con metà soldati o meno (Veterani con 3 o meno, Balestrieri con 2 o meno), il reparto toglie **2** dal dado rosso.
 
@@ -339,7 +341,7 @@ ORDINE      dado rosso         dado bianco
 Attaccare   rosso + 11         bianco + 22
 Caricare    rosso + 13         bianco + 20
 Resistere   non si tira        bianco + 28
-Il gruppo si lancia (1-2): chi resiste ne abbatte 2. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica perde 1 soldato.
+Il gruppo si lancia (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
 Con metà soldati o meno togliete 2 dal dado rosso.
 
 AZIONE      Yrsa     Combattere: rosso + 23
@@ -385,7 +387,7 @@ ORDINE      dado rosso         dado bianco
 Attaccare   rosso + 10         bianco + 19
 Caricare    rosso + 12         bianco + 17
 Resistere   non si tira        bianco + 23
-Il gruppo si lancia (1-2): chi resiste ne abbatte 2. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica perde 1 soldato.
+Il gruppo si lancia (1-2): per difendervi 3 in più. Alza gli scudi (3-4): per colpirli 5 in più, salvo chi carica. Punta le picche (5-6): chi carica, per difendersi, 5 in più. Chi resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Mai lo stesso ordine due round di fila.
 Con metà soldati o meno togliete 2 dal dado rosso.
 
 AZIONE      Dara     Combattere: rosso + 22 (solo al ponte)

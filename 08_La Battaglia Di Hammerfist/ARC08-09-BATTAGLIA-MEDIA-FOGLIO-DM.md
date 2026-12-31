@@ -37,7 +37,7 @@ da quattro. Per voi uno da venti.
    dalla scaramuccia», a pagina 1. Poi aggiungete a voce:
    - **i settori**: Yrsa e Nala stanno al Mulino, Harbek e Dara al Granaio. Azioni, canto e
      incantesimi valgono solo nel proprio settore; Dara può combattere anche nell'altro;
-   - **le tacche**: in ogni settore devono cadere almeno 4 mercenari a round, e 5 negli ultimi due round. Se
+   - **le tacche**: in ogni settore devono cadere almeno 4 mercenari a round. Se
      sono meno, si segna una tacca. Alla terza il settore è perso;
    - **la mossa dei nemici**: come al ponte, un dado da sei per gruppo, detta prima degli ordini;
    - **i mercenari non finiscono**: al posto di ogni gruppo caduto, il round dopo, arrivano dei Picchieri;
@@ -110,7 +110,7 @@ bruciato non serve neanche a lui.
 
 **Col rosso si attacca, col bianco si difende il proprio reparto.**
 
-**Al round 1** davanti a ogni reparto c'è un gruppo di **Fanti**: 11 mercenari, **20** per colpirli, **30** per difendersi. La **mossa** di ogni gruppo si tira con un dado da sei: **1-2 si lancia** (chi resiste ne abbatte 2), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica perde 1 soldato). Un reparto con 3 soldati o meno toglie 2 dal rosso. Gli altri numeri dei mercenari sono al §2.
+**Al round 1** davanti a ogni reparto c'è un gruppo di **Fanti**: 11 mercenari, **20** per colpirli, **30** per difendersi. La **mossa** di ogni gruppo si tira con un dado da sei: **1-2 si lancia** (per difendersi 3 in più), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica, per difendersi, 5 in più). Il reparto che resiste e non perde soldati abbatte 2 nemici (1 contro gli scudi, nessuno contro le picche). Un reparto non ripete l'ordine del round prima. Un reparto con 3 soldati o meno toglie 2 dal rosso. Gli altri numeri dei mercenari sono al §2.
 
 | Passo | Chi parla | Chi tira, e che dado | A che numero arrivare | Che cosa si segna, e dove |
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
@@ -197,7 +197,7 @@ round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
 ### Round 5 · Il freddo
 
-Dite che i mercenari spingono di più: da questo round, per non segnare una tacca, in ogni settore ne devono cadere **5**. Poi dite quante tacche ha ogni settore e, se nessuno ha ancora sfidato il capitano, che restano due
+Dite che i mercenari spingono di più e che ne servono sempre **4** per settore. Poi dite quante tacche ha ogni settore e, se nessuno ha ancora sfidato il capitano, che restano due
 round per farlo.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -332,13 +332,12 @@ Poi compilate insieme la seconda parte di `ARC08-07`.
 Qui non c'è niente da consultare mentre si gioca. Mulino, granaio e compagnia sono inventati per la prova:
 nessun esito passa alla campagna. Manca ancora la prova al tavolo.
 
-**Quanto può andare male la battaglia.** Un tavolo alla prima partita, che sceglie bene metà delle volte, difende tutti e due i settori **61** volte su
-cento. Chi sceglie sempre bene ci riesce **89** volte su cento, chi sceglie a caso **23** volte su cento. Quando se ne
-perde uno, più spesso è il Granaio. Conto a tavolino, `[GENERATO]` da `media_v5.py` (4.000 partite per riga):
-manca ancora la prova al tavolo.
+**Quanto può andare male la battaglia.** Un tavolo che sceglie bene metà delle volte difende tutti e due i settori circa **60** volte su
+cento. Chi sceglie sempre bene ci riesce circa **81** volte su cento, chi sceglie a caso **34** volte su cento. Conto a tavolino, `[GENERATO]`
+da un motore semplificato (2026-12-31): manca ancora la prova al tavolo.
 
 **Se la rigiocate** e la prima è stata troppo facile, giocate sette round; se è stata
-troppo dura, cinque: al quinto leggete il riquadro del round 6. Anche al settimo round ne devono cadere 5 per settore. A partita cominciata non toccate niente: è la misura che ci serve.
+troppo dura, cinque: al quinto leggete il riquadro del round 6. Anche al settimo round ne devono cadere 4 per settore. A partita cominciata non toccate niente: è la misura che ci serve.
 
 **Quanto può andare male il duello.** Conto a tavolino, `[GENERATO]` da `duello_capitano.py` (20.000 duelli
 per riga), coi quattro turni e le distanze della mappa. «Va avanti» vuol dire che l'eroe ignora pedana
@@ -387,7 +386,7 @@ Dara qui combatte con **+20**, come nel libretto dell'assedio. Nella scaramuccia
 
 **Due regole valgono solo nella prova del 6 gennaio**, e non passano all'assedio:
 
-- si segna una tacca se in un settore ne cadono meno di **4**, o meno di **5** negli ultimi due round. Nel libretto la soglia è 2, qui no: con 2 la prova si vinceva quasi sempre;
+- si segna una tacca se in un settore ne cadono meno di **4**, in tutti i round. Nel libretto la soglia è 2, qui no: con 2 la prova si vinceva quasi sempre;
 - se il duello è vinto, un eroe a 0 punti ferita torna dal round dopo, invece di restare fuori per tutto il giorno: la prova dura un giorno solo, e il suo giocatore resterebbe fermo fino alla fine.
 
 <!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è il gruppo, l'urgenza è l'emergenza, difesa è «per colpirli», assalto è «per difendervi». Sono scelte per la serata di prova, non canone.
