@@ -3,11 +3,12 @@
 <!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Nala, Harbek, Dara, Yrsa), anche se non hanno mai giocato a niente. Una copia a testa; i due fogli in fondo si stampano una volta sola, uno per coppia. Le mosse del nemico stanno in ARC08-06, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, ridotte e dette con altre parole: per colpirli = DU, per difendervi = 22 + AU, soldati = PFU. Le parole sono quelle del glossario del 31/12: Attaccare, Resistere, Incitare, azione, gruppo. Nomi, simboli e posti sono quelli della mappa. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
-campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, la mappa, i segnalini da ritagliare (stanno su un foglio a parte) e
-una matita. Ogni coppia usa un dado rosso e uno bianco da venti facce e uno da quattro; il DM, uno da venti.
+campagna, e alla fine gli eroi tornano interi.
 
-> **Stasera usate la pagina del vostro eroe e questi fogli. La scheda completa serve per
-> l'assedio.**
+> **Vi servono:** il foglio della vostra coppia, che è quello su cui si gioca, e la pagina del vostro eroe.
+> Per ogni coppia anche una matita, un dado rosso e uno bianco da venti facce e uno da quattro. **Il resto si
+> legge solo se serve**: questo fascicolo leggetelo una volta, prima di cominciare. La scheda completa
+> dell'eroe serve per l'assedio.
 
 ## La situazione
 
@@ -151,9 +152,8 @@ numero **per colpirli**. Per i Tagliaborse è **20**.
 stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
 ventitré. Il DM intanto scrive accanto al gruppo quanti ne restano.
 
-Dei soldati persi tiene il conto chi ha dato l'ordine: scrive sul foglio quanti ne avete persi in quel round,
-nella colonna «Soldati persi», e barra altrettante caselle sulla scheda del reparto, in cima al
-foglio. Il DM scrive sulla mappa, accanto al vostro quadrato, quanti ne restano.
+I soldati persi li segna chi ha dato l'ordine: barra una casella per ognuno sulla scheda del reparto, in cima al
+vostro foglio. Si segnano solo lì.
 
 ## Il round, passo per passo
 
@@ -199,7 +199,7 @@ Mentre uno di voi dà l'ordine, l'altro fa una di queste azioni col proprio eroe
 
 - **Combattere**, tutti. Scegliete un gruppo, anche quello che ha di fronte l'altra
   coppia. Tirate il dado rosso, sommate il numero dell'eroe e guardate la tabella
-  del rosso: **Yrsa +23**, **Dara +22** (grazia del gatto, solo al ponte), **Nala +14**, **Harbek +13**. Se il vostro reparto resiste, sommate altri **4**.
+  del rosso: **Yrsa +23**, **Dara +22** (solo al ponte), **Nala +14**, **Harbek +13**. Se il vostro reparto resiste, sommate altri **4**.
 - **Incitare i soldati**, tutti. In questo round i due reparti sommano **4** a tutti i loro dadi, rossi e
   bianchi. Se incitate in due, è sempre 4. Lo stesso eroe non può incitare per due round di fila.
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti sommano
@@ -312,9 +312,10 @@ scrive 7 a sinistra e 9 a destra.
 Il foglio dei Veterani, prima e dopo:
 
 ```
-        round | dà l'ordine | fa l'azione | per colpirli / difendervi | ordine    | azione, e contro chi | soldati persi
-prima     1   | Harbek      | Yrsa        |  ____  /  ____            | _________ | ____________________ | ____
-dopo      1   | Harbek      | Yrsa        |   20   /   30             | Attaccare | Combattere, sinistra |  1
+        round | dà l'ordine | fa l'azione | per colpirli / difendervi | ordine    | azione, e contro chi
+prima     1   | Harbek      | Yrsa        |  ____  /  ____            | _________ | ____________________
+dopo      1   | Harbek      | Yrsa        |   20   /   30             | Attaccare | Combattere, sinistra
+Soldati, prima  □ □ □ □ □ □ □     dopo  ■ □ □ □ □ □ □
 ```
 
 <!-- nuova-pagina -->
@@ -325,6 +326,8 @@ dopo      1   | Harbek      | Yrsa        |   20   /   30             | Attaccar
 
 ```
 VETERANI: Yrsa e Harbek
+
+SOLDATI     □ □ □ □ □ □ □     barrate una casella per ogni soldato che perdete
 
 ORDINE      dado rosso         dado bianco
 Attaccare   rosso + 11         bianco + 22
@@ -346,11 +349,11 @@ Harbek, ogni incantesimo una volta sola. Quando lo lanciate, barrate la casella.
 □ Nala ha cantato: da adesso sommate 1 a tutti i dadi del reparto
 □ L'altro reparto non ha più soldati: da adesso togliete 1 da tutti i dadi del reparto
 
-round | dà l'ordine | fa l'azione | per colpirli / difendervi | ordine     | azione, e contro chi     | soldati persi
-  1   | Harbek      | Yrsa        |  ____  /  ____            | __________ | ________________________ | ____
-  2   | Yrsa        | Harbek      |  ____  /  ____            | __________ | ________________________ | ____
-  3   | Harbek      | Yrsa        |  ____  /  ____            | __________ | ________________________ | ____
-  4   | Yrsa        | Harbek      |  ____  /  ____            | __________ | ________________________ | ____
+round | dà l'ordine | fa l'azione | per colpirli / difendervi | ordine     | azione, e contro chi
+  1   | Harbek      | Yrsa        |  ____  /  ____            | __________ | ________________________
+  2   | Yrsa        | Harbek      |  ____  /  ____            | __________ | ________________________
+  3   | Harbek      | Yrsa        |  ____  /  ____            | __________ | ________________________
+  4   | Yrsa        | Harbek      |  ____  /  ____            | __________ | ________________________
 dal round 2, sotto l'ordine:  □ avete appena caricato (in questo round non potete)
 
 DADO ROSSO: attaccate                        DADO BIANCO: vi difendete
@@ -371,13 +374,15 @@ Eroe ferito (nel round dopo toglie 2 se combatte o spinge i briganti nel fiume):
 ```
 BALESTRIERI: Dara e Nala
 
+SOLDATI     □ □ □ □ □     barrate una casella per ogni soldato che perdete
+
 ORDINE      dado rosso         dado bianco
 Attaccare   rosso + 10         bianco + 19
 Caricare    rosso + 12         bianco + 17
 Resistere   non si tira        bianco + 23
 Non si carica per due round di fila. Se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado rosso dell'eroe.
 
-AZIONE      Dara     Combattere: rosso + 22 (grazia del gatto, solo al ponte)
+AZIONE      Dara     Combattere: rosso + 22 (solo al ponte)
             Nala     Combattere: rosso + 14
             Nala     Cantare, una volta: da subito e fino alla fine i due reparti sommano 1 a tutti i loro dadi
             tutti    Incitare i soldati: in questo round i due reparti sommano 4 a tutti i loro dadi. Lo stesso eroe non può incitare per due round di fila
@@ -388,11 +393,11 @@ AZIONE      Dara     Combattere: rosso + 22 (grazia del gatto, solo al ponte)
 □ Nala ha cantato: da adesso sommate 1 a tutti i dadi del reparto
 □ L'altro reparto non ha più soldati: da adesso togliete 1 da tutti i dadi del reparto
 
-round | dà l'ordine | fa l'azione | per colpirli / difendervi | ordine     | azione, e contro chi     | soldati persi
-  1   | Dara        | Nala        |  ____  /  ____            | __________ | ________________________ | ____
-  2   | Nala        | Dara        |  ____  /  ____            | __________ | ________________________ | ____
-  3   | Dara        | Nala        |  ____  /  ____            | __________ | ________________________ | ____
-  4   | Nala        | Dara        |  ____  /  ____            | __________ | ________________________ | ____
+round | dà l'ordine | fa l'azione | per colpirli / difendervi | ordine     | azione, e contro chi
+  1   | Dara        | Nala        |  ____  /  ____            | __________ | ________________________
+  2   | Nala        | Dara        |  ____  /  ____            | __________ | ________________________
+  3   | Dara        | Nala        |  ____  /  ____            | __________ | ________________________
+  4   | Nala        | Dara        |  ____  /  ____            | __________ | ________________________
 dal round 2, sotto l'ordine:  □ avete appena caricato (in questo round non potete)
 
 DADO ROSSO: attaccate                        DADO BIANCO: vi difendete

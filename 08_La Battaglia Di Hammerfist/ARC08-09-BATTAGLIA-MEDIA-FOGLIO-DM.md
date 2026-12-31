@@ -4,9 +4,6 @@
 > giocatori hanno `ARC08-08`; questo non lo leggono.
 > **Regole**: sono in `ARC08-08`, con le stesse parole. Leggetelo
 > prima di questo. Qui, al §4, trovate in più solo i casi rari del duello. Il libretto dell'assedio stasera resta chiuso.
-> **Fuori dal canone**: mulino, granaio e compagnia sono inventati per la prova.
-> Nessun esito passa alla campagna.
-> **Stato**: proposta, manca la prova al tavolo.
 
 <!-- -->
 
@@ -23,10 +20,12 @@
 - la mappa della battaglia e quella del duello, un A4 ciascuna;
 - le quattro pagine degli eroi, una per giocatore, se non le hanno già dalla scaramuccia;
 - i segnalini da ritagliare: quattro quadrati per i reparti di nani, quattro cerchi di Fanti, quattro
-  di Picchieri, il capitano nemico e i quattro eroi. Quelli più piccoli, con l'iniziale, servono per il duello: la C è il capitano nemico.
+  di Picchieri, il capitano Scorzanera e i quattro eroi. Quelli più piccoli, con l'iniziale, servono per il duello: la C è Scorzanera.
 
 **Dadi:** a ogni giocatore uno da venti facce rosso e uno bianco, a Harbek anche uno
 da quattro. Per voi uno da venti. Serve anche un **sassolino**, o una moneta, per il morale.
+
+**La carta del tempo** la prima volta non si usa: imparate prima il gioco.
 
 **Al tavolo**, in quest'ordine:
 
@@ -43,7 +42,7 @@ da quattro. Per voi uno da venti. Serve anche un **sassolino**, o una moneta, pe
    - **il morale**: se un reparto resta senza soldati, scende di 1. Al ponte era l'altro reparto a
      togliere 1 dai suoi dadi: qui no;
    - **i mercenari non finiscono**: al posto di ogni gruppo caduto, il round dopo, arrivano dei Picchieri;
-   - **le novità**: *muro di pietra* di Harbek, *ispirare competenza* di Nala, l'emergenza, la sfida al capitano nemico,
+   - **le novità**: *muro di pietra* di Harbek, *ispirare competenza* di Nala, l'emergenza, la sfida al capitano Scorzanera,
      la ruota del Mulino e i sacchi del Granaio.
 
 **La scaletta.** I minuti sono stime a tavolino, da correggere con quelli che
@@ -68,7 +67,7 @@ round 5, e dite che dopo fa buio. Segnatelo: conta come partita accorciata.
 ## 2. I mercenari
 
 Ai giocatori dite due numeri: quello **per colpirli**, a cui devono arrivare col dado rosso, e quello
-**per difendersi**, a cui devono arrivare col bianco. Finché il capitano nemico è in campo salgono tutti e due di 1, in tutti e due i settori.
+**per difendersi**, a cui devono arrivare col bianco. Finché il capitano Scorzanera è in campo salgono tutti e due di 1, in tutti e due i settori.
 
 | Gruppo | Mercenari in ognuno | Per colpirli | Per difendersi | Col capitano in campo, già aumentati |
 |---|---|---|---|---|
@@ -100,7 +99,7 @@ le due regole.
 di lame*, un dado da venti, senza bonus. Con **17 o più** ne cade solo la metà,
 arrotondata in giù.
 
-**Chi li guida.** Il capitano nemico si chiama Scorzanera. Ha centoquaranta persone e un contratto che
+**Chi li guida.** Il capitano Scorzanera ha centoquaranta persone e un contratto che
 nessuno gli ha pagato: a ottobre ha venduto i carri, a novembre i muli. Sa benissimo di chi
 è la farina. Ha già fatto i conti: con quella del mulino arrivano a marzo; senza,
 ne seppellisce la metà. Non brucia niente e non insegue nessuno, perché un granaio
@@ -189,7 +188,7 @@ Nala da sola. Andarci è l'azione del round, anche per Nala. Altrimenti il **mor
 
 ### Round 4 · Il capitano
 
-Mettete il segnalino del capitano nemico davanti al Mulino, fra i due gruppi. Da adesso
+Mettete il segnalino del capitano Scorzanera davanti al Mulino, fra i due gruppi. Da adesso
 tutti i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Ai giocatori dite questi, già aumentati. Spiegate la sfida: si può sfidare **una volta sola**, in questo
 round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
@@ -223,15 +222,15 @@ Dite che dopo questo round fa buio.
 
 Si gioca al passo 4 del round in cui lo sfidano, sulla mappa del duello. In quel round
 le tacche si contano come sempre, anche al Mulino. Se **vincono gli eroi**, il capitano se ne va alla fine del round: fino ad allora il
-+1 ai numeri resta. Se **vince il capitano**, o finiscono i quattro giri, lui resta in campo fino alla fine della battaglia e il morale scende di 1.
++1 ai numeri resta. Se **vince il capitano**, o finiscono i quattro turni del duello, lui resta in campo fino alla fine della battaglia e il morale scende di 1.
 
-| Il capitano nemico, Scorzanera | |
+| Il capitano Scorzanera | |
 |---|---|
 | **Punti ferita del capitano** | 115 |
 | **Difesa** | 21; **25** contro le frecce, finché non si è mosso e sta dietro il carro |
 | **Iniziativa** | +1: tirate voi il dado da venti per lui |
 | **Movimento** | 4 quadretti |
-| **Attacchi**, spada lunga e scudo | **Fermo, o dopo un passo solo**: due attacchi nello stesso turno, il primo a **+20**, il secondo a **+15**. **Dopo un movimento**: un attacco, a **+20**. **In carica**: un attacco, a **+22** |
+| **Attacchi**, spada lunga e scudo | **Fermo, o dopo un passo solo**: due attacchi di fila, il primo a **+20**, il secondo a **+15**. **Dopo un movimento**: un attacco, a **+20**. **In carica**: un attacco, a **+22** |
 | **Danni** | 18 a ogni colpo |
 
 **Le posizioni.** Il capitano parte sulla sua casella, dietro il carro; gli eroi sulle
@@ -254,7 +253,7 @@ parlano, indicateli sulla mappa e rileggete «Il luogo» in `ARC08-08`. Non dite
 
 I suoi dadi li tirano i giocatori che non duellano: un dado per attacco, e con due attacchi
 due giocatori diversi. I numeri dei suoi attacchi li avete
-solo voi, nella tabella in cima al paragrafo: a ogni turno dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
+solo voi, nella tabella in cima al paragrafo: ogni volta che tocca a lui dite voi contro chi va, quanti attacchi fa e che cosa sommare. Se
 il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 
 **Per sapere se si salva** tirate voi un dado da venti, senza sommare niente:
@@ -272,11 +271,11 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 | **Pari all'iniziativa** | tirano di nuovo il dado, senza sommare niente: il più alto va per primo |
 | **Carica e ghiaccio** | la carica può partire dal ghiaccio o finirci sopra, e l'arrivo conta due. Attraversarlo no |
 | **Carica e pedana** | la carica può finire sulla pedana, e l'arrivo conta due. Se è più lontana della carica, ci si ferma prima, senza attacco |
-| **Pedana troppo lontana** | se i quadretti non bastano per salire, l'eroe ci arriva il turno dopo |
+| **Pedana troppo lontana** | se i quadretti non bastano per salire, l'eroe ci arriva nel turno del duello dopo |
 | **Il capitano sulla pedana** | per lui è un quadretto come gli altri: conta uno, e non gli dà il +2 |
 | **Carro e spigolo** | il carro è in colonna 15, righe 4 e 5: non ci si entra e non si taglia lo spigolo in diagonale. Vale per tutti |
 | **Carro e frecce** | la difesa **25** è il **+4** della copertura normale. Agli eroi il carro non dà copertura |
-| **Rialzarsi** | chi è a terra, eroe o capitano, nel suo turno si rialza, fa al più un passo e ha un attacco solo. L'eroe può lanciare un incantesimo al posto dell'attacco. Il capitano attacca a **+20**, e se non arriva accanto a nessuno si ferma |
+| **Rialzarsi** | chi è a terra, eroe o capitano, quando tocca a lui si rialza, fa al più un passo e ha un attacco solo. L'eroe può lanciare un incantesimo al posto dell'attacco. Il capitano attacca a **+20**, e se non arriva accanto a nessuno si ferma |
 | **Eroe a 0 punti ferita** | il suo reparto combatte lo stesso, con l'ordine scritto. Il dado rosso lo tira l'altro eroe del settore. Il bianco lo tira sempre il giocatore dell'eroe caduto. Se nel settore nessuno è in piedi, il reparto tira solo il bianco |
 
 **Come finisce.**
@@ -288,11 +287,64 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 - **In tutti e due i casi di vittoria**: alla fine del round, dopo il conto, si cancella una tacca dal settore
   non ancora perso che ne ha di più. Se ne hanno lo stesso numero scelgono i giocatori; se non ci sono tacche, niente. Il morale non
   cambia. Dal round dopo il capitano non c'è più, e i numeri tornano quelli di prima: 20 e 30 coi Fanti, 22 e 34 coi Picchieri.
-- **Perso, o finiti i quattro giri.** Torna in mezzo ai suoi e resta in campo, col suo +1, fino alla fine della battaglia. Alla fine del round
+- **Perso, o finiti i quattro turni.** Torna in mezzo ai suoi e resta in campo, col suo +1, fino alla fine della battaglia. Alla fine del round
   il morale scende di 1: vale dal round dopo.
 
-**Quanto può andare male.** Conto a tavolino, `[GENERATO]` da `duello_capitano.py` (20.000 duelli
-per riga), coi quattro giri e le distanze della mappa. «Va avanti» vuol dire che l'eroe ignora pedana
+Se vi chiedono chi mandare, non rispondete: lo decidono loro. In due è più facile, ma costa l'azione a tutti e due.
+
+## 5. Quando finisce
+
+- **Vinta**: alla fine del sesto round i due settori sono ancora loro. Il tamburo
+  smette. Sull'aia restano le picche rotte e qualche zaino vuoto.
+- **Mezza vittoria**: ne hanno perso uno. Se è il granaio, i mercenari caricano quello che
+  riescono a portare a spalla e lasciano il resto. Se è il mulino, lì passano la
+  notte al coperto, e all'alba non ci sono più.
+- **Persa**: li hanno persi tutti e due, e ci si ferma in quel round. La farina va via sui
+  carri dei mugnai. Scorzanera ne fa lasciare sei sacchi davanti alla porta.
+
+## 6. Che cosa annotare
+
+Bastano una crocetta e due parole, mentre si gioca.
+
+```
+                 round 1  round 2  round 3  round 4  round 5  round 6
+minuti           _______  _______  _______  _______  _______  _______
+caduti Mulino    _______  _______  _______  _______  _______  _______
+caduti Granaio   _______  _______  _______  _______  _______  _______
+morale           _______  _______  _______  _______  _______  _______
+
+Emergenza: chi è andato  __________________________________________
+Duello: a che round, chi, turni, esito, minuti  ____________________
+Muro di pietra: a che round, e se è servito  ______________________
+Regola cercata per più di 30 secondi, quale  ______________________
+Il calcolo che hanno sbagliato più spesso  ________________________
+Ho dovuto inventare una regola, quale  ____________________________
+Esito  ____________________________________________________________
+```
+
+**Tre domande alla fine**, prima che si alzino. Ognuno scrive la sua risposta da solo.
+
+1. Le tre cose che ricordate della battaglia.
+2. Il momento in cui vi siete annoiati. «Mai» va bene.
+3. Una regola che avete fatto finta di capire.
+
+Poi compilate insieme la seconda parte di `ARC08-07`.
+
+## 7. Note per chi prepara
+
+Qui non c'è niente da consultare mentre si gioca. Mulino, granaio e compagnia sono inventati per la prova:
+nessun esito passa alla campagna. Manca ancora la prova al tavolo.
+
+**Quanto può andare male la battaglia.** Un tavolo alla prima partita, che sceglie bene metà delle volte, difende tutti e due i settori **61** volte su
+cento. Chi sceglie sempre bene ci riesce **89** volte su cento, chi sceglie a caso **23** volte su cento. Quando se ne
+perde uno, più spesso è il Granaio. Conto a tavolino, `[GENERATO]` da `media_v5.py` (4.000 partite per riga):
+manca ancora la prova al tavolo.
+
+**Se la rigiocate** e la prima è stata troppo facile, giocate sette round; se è stata
+troppo dura, cinque: al quinto leggete il riquadro del round 6. Anche al settimo round ne devono cadere 5 per settore. A partita cominciata non toccate niente: è la misura che ci serve.
+
+**Quanto può andare male il duello.** Conto a tavolino, `[GENERATO]` da `duello_capitano.py` (20.000 duelli
+per riga), coi quattro turni e le distanze della mappa. «Va avanti» vuol dire che l'eroe ignora pedana
 e carico; il ghiaccio c'è sempre:
 
 | Da solo | Va avanti | Combatte dalla pedana | Aspetta alla fune | Senza le tre cose |
@@ -309,56 +361,7 @@ e carico; il ghiaccio c'è sempre:
 | Dara e Nala | 92% | quasi sempre: Nala alla fune |
 | le altre tre | quasi sempre | quasi sempre |
 
-In due si vince quasi di sicuro, ma costa l'azione a tutti e due. Se vi chiedono chi mandare, non
-rispondete: è la scelta che stiamo provando.
-
-## 5. Quando finisce
-
-- **Vinta**: alla fine del sesto round i due settori sono ancora loro. Il tamburo
-  smette. Sull'aia restano le picche rotte e qualche zaino vuoto.
-- **Mezza vittoria**: ne hanno perso uno. Se è il granaio, i mercenari caricano quello che
-  riescono a portare a spalla e lasciano il resto. Se è il mulino, lì passano la
-  notte al coperto, e all'alba non ci sono più.
-- **Persa**: li hanno persi tutti e due, e ci si ferma in quel round. La farina va via sui
-  carri dei mugnai. Scorzanera ne fa lasciare sei sacchi davanti alla porta.
-
-**Quanto può andare male.** Un tavolo alla prima partita, che sceglie bene metà delle volte, difende tutti e due i settori **61** volte su
-cento. Chi sceglie sempre bene ci riesce **89** volte su cento, chi sceglie a caso **23** volte su cento. Quando se ne
-perde uno, più spesso è il Granaio. Conto a tavolino, `[GENERATO]` da `media_v5.py` (4.000 partite per riga):
-manca ancora la prova al tavolo.
-
-**Se la rigiocate** e la prima è stata troppo facile, giocate sette round; se è stata
-troppo dura, cinque: al quinto leggete il riquadro del round 6. Anche al settimo round ne devono cadere 5 per settore. A partita cominciata non toccate niente: è la misura che ci serve.
-
-## 6. Che cosa annotare
-
-Bastano una crocetta e due parole, mentre si gioca.
-
-```
-                 round 1  round 2  round 3  round 4  round 5  round 6
-minuti           _______  _______  _______  _______  _______  _______
-caduti Mulino    _______  _______  _______  _______  _______  _______
-caduti Granaio   _______  _______  _______  _______  _______  _______
-morale           _______  _______  _______  _______  _______  _______
-
-Emergenza: chi è andato  __________________________________________
-Duello: a che round, chi, giri, esito, minuti  ____________________
-Muro di pietra: a che round, e se è servito  ______________________
-Regola cercata per più di 30 secondi, quale  ______________________
-Il calcolo che hanno sbagliato più spesso  ________________________
-Ho dovuto inventare una regola, quale  ____________________________
-Esito  ____________________________________________________________
-```
-
-**Tre domande alla fine**, prima che si alzino. Ognuno scrive la sua risposta da solo.
-
-1. Le tre cose che ricordate della battaglia.
-2. Il momento in cui vi siete annoiati. «Mai» va bene.
-3. Una regola che avete fatto finta di capire.
-
-Poi compilate insieme la seconda parte di `ARC08-07`.
-
-## 7. Le regole di prova
+### Le regole di prova
 
 Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete annotato.
 
@@ -378,10 +381,10 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Ogni reparto ha **6** soldati | da 9 a 12 |
 | Il canto e gli incantesimi di Harbek valgono solo nel loro settore | |
 | Il capitano dà +1 a tutti, e si sfida una volta sola | ogni comandante ha la sua scheda |
-| Il duello finisce in quattro giri, e il capitano combatte fino all'ultimo | un comandante scappa quando è sotto la metà dei punti ferita |
+| Il duello finisce in quattro turni, e il capitano combatte fino all'ultimo | un comandante scappa quando è sotto la metà dei punti ferita |
 | Nel duello: danni fissi, niente colpi critici, niente attacchi gratuiti a chi si allontana, la carica non abbassa la difesa | le regole intere |
 | Ghiaccio, pedana (+2) e carico appeso (24 danni, senza tiro) | dalla posizione più alta si ha +1 |
-| Nel duello: carica, rialzarsi ed eroe a 0 punti ferita, come nei casi rari del §4 (decisi dopo la prima lettura) | |
+| Nel duello: carica, rialzarsi ed eroe a 0 punti ferita, come nei casi rari del §4 | |
 | Harbek comincia il duello col *potere divino* già attivo (è già nei suoi numeri); Yrsa stasera non usa la sua capacità di classe *Sfida* (può duellare come gli altri) | |
 | L'eroe ferito toglie solo 2 quando combatte, e nel duello neanche quello; i danni del duello non contano più dopo | 3d6 danni e −2 |
 

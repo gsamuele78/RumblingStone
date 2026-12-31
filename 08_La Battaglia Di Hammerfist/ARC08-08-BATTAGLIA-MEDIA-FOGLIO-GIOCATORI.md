@@ -3,14 +3,12 @@
 <!-- Nota di lavoro, non si stampa. Per chi: i quattro giocatori della battaglia di prova (Yrsa, Harbek, Dara, Nala), dopo la scaramuccia (ARC08-05) o anche senza averla giocata. Una copia a testa; i due fogli in fondo e la pagina del duello si stampano una volta sola. Le mosse del nemico stanno in ARC08-09, solo per il DM: qui non se ne parla. Le regole vengono da ARC08-18, dette con altre parole: per colpirli = DU, per difendervi = 22 + AU, soldati = PFU. Le parole sono quelle del glossario del 31/12: Attaccare, Resistere, Incitare, azione, gruppo, emergenza. Le regole di prova sono elencate in ARC08-09 §7. Luogo e fatti sono inventati per la prova e non entrano nel canone della campagna. Stato: proposta, manca la prova al tavolo. -->
 
 Una battaglia di prova, da un'ora circa. Quello che succede qui non conta per la
-campagna, e alla fine gli eroi tornano interi. Vi servono questo fascicolo, le due mappe, i segnalini da ritagliare e
-una matita. Ognuno usa un dado rosso e uno bianco da venti facce, Harbek anche uno da quattro; il DM,
-uno da venti. Un sassolino segna il morale.
+campagna, e alla fine gli eroi tornano interi.
 
-**Per cominciare bastano le prime 3 pagine; il resto si legge quando succede.**
-
-> **Stasera usate la pagina del vostro eroe e questi fogli. La scheda completa serve per
-> l'assedio.**
+> **Vi servono:** il foglio del vostro settore, che è quello su cui si gioca, e la pagina del vostro eroe. A testa
+> anche un dado rosso e uno bianco da venti facce; a Harbek uno da quattro; una matita per settore. **Il
+> resto si legge solo se serve**: per cominciare bastano le prime 3 pagine di questo fascicolo, una volta sola.
+> La scheda completa dell'eroe serve per l'assedio.
 
 ## Che cosa cambia dalla scaramuccia
 
@@ -23,7 +21,7 @@ Se non l'avete giocata, saltate questa tabella.
 | **I numeri** | quelli del ponte | sono altri: guardate solo i fogli del Mulino e del Granaio |
 | **Incitare** | 4 in più ai due reparti | 4 in più solo ai reparti del **vostro settore** |
 | **Quello che trovate lì** | il paiolo e la spinta nel fiume costano l'azione | la ruota e i sacchi non la costano |
-| **Di nuovo** | | le tacche, il morale, un'emergenza, la sfida al capitano nemico |
+| **Di nuovo** | | le tacche, il morale, un'emergenza, la sfida al capitano Scorzanera |
 
 I due dadi, le loro tabelle e i tre ordini funzionano come prima.
 
@@ -116,7 +114,7 @@ Ogni gruppo caduto è sostituito, all'inizio del round dopo, da un gruppo di **P
 | **Fanti** | 11 | 20 | 30 |
 | **Picchieri** | 10 | 22 | 34 |
 
-Quando arriva il capitano nemico, tutti e due i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Il DM
+Quando arriva il capitano Scorzanera, tutti e due i numeri salgono di 1: 21 e 31 coi Fanti, 23 e 35 coi Picchieri. Il DM
 ve li dice già aumentati: non aggiungete altro.
 
 <!-- nuova-pagina -->
@@ -157,7 +155,7 @@ Stasera il morale può solo scendere. Sotto lo zero si toglie dai dadi, ma **mai
 | un vostro reparto resta senza soldati | −1 per ogni reparto |
 | perdete un settore | −2, oltre ai −1 dei suoi reparti rimasti senza soldati |
 | un'emergenza va male | −2, subito: vale già in questo round |
-| perdete la sfida al capitano nemico | −1 |
+| perdete la sfida al capitano Scorzanera | −1 |
 
 ## Le tacche: quando un settore è perso
 
@@ -182,7 +180,7 @@ I numeri non cambiano nemmeno quando avete perso l'altro settore e gli eroi sono
 reparti ha più soldati. I reparti rimasti si ritirano e non giocano più. I gruppi che aveva davanti escono dal gioco.
 
 Dal round dopo gli eroi di quel settore passano nell'altro. Lì possono combattere, incitare i soldati,
-andare all'emergenza e sfidare il capitano nemico. Il canto di Nala e gli incantesimi di Harbek invece valgono solo nel loro settore.
+andare all'emergenza e sfidare il capitano Scorzanera. Il canto di Nala e gli incantesimi di Harbek invece valgono solo nel loro settore.
 
 <!-- nuova-pagina -->
 
@@ -331,7 +329,7 @@ la **prima tacca** del Mulino. Il morale resta 1, e il sassolino non si muove.
 
 # Quando succede
 
-Questa parte si legge quando serve: ve lo dice il DM, quando c'è un'emergenza e quando arriva il capitano nemico.
+Questa parte si legge quando serve: ve lo dice il DM, quando c'è un'emergenza e quando arriva il capitano Scorzanera.
 
 ## L'emergenza
 
@@ -340,10 +338,10 @@ di dare gli ordini, decidete tutti insieme **chi ci va**.
 
 - Servono **due eroi**, di qualunque settore. Oppure va **Nala da sola**: usa
   *ispirare competenza* e fa lavorare insieme la gente del posto.
-- Andarci **è l'azione** di quel round, anche per Nala: chi va non ne fa altre e non può sfidare il capitano nemico. Il suo reparto riceve comunque l'ordine scritto.
+- Andarci **è l'azione** di quel round, anche per Nala: chi va non ne fa altre e non può sfidare il capitano Scorzanera. Il suo reparto riceve comunque l'ordine scritto.
 - Se vanno due eroi, o Nala, l'emergenza si risolve: non si tira niente. Altrimenti il morale scende di 2, subito.
 
-## La sfida al capitano nemico
+## La sfida al capitano Scorzanera
 
 I mercenari hanno un capitano. Finché è in campo, i numeri per colpirli e per difendervi sono più alti di 1:
 il DM ve li dice già aumentati, non aggiungete altro. Vi dice lui quando arriva il capitano, e
@@ -381,7 +379,7 @@ da quel momento potete sfidarlo. In battaglia non potete attaccarlo: lo si affro
 Prendete la mappa del duello. I numeri ai margini sono le colonne e le righe. Un quadretto conta uno
 anche in diagonale.
 
-**Avete quattro giri.** In ogni giro gli eroi e il capitano nemico giocano un turno a testa. **Vincete** se entro la
+**Il duello dura quattro turni.** In ogni turno del duello gli eroi e il capitano Scorzanera agiscono una volta a testa. **Vincete** se entro la
 fine del quarto lo abbattete o lo mandate via. **Perdete** se dopo il quarto è ancora lì, o se gli
 eroi che duellano sono tutti fuori combattimento.
 
@@ -393,7 +391,7 @@ eroi che duellano sono tutti fuori combattimento.
 - **Iniziativa**: ognuno tira un dado da venti e somma il suo numero. Per il capitano tira il DM. Comincia
   chi ha il totale più alto, e l'ordine resta quello per tutto il duello.
 
-**Il vostro turno.** Contate i quadretti fino al capitano, e **scegliete una mossa** sola:
+**Quando tocca a voi.** Contate i quadretti fino al capitano, e **scegliete una mossa** sola:
 
 | Mossa | Quanto vi muovete | Quanti attacchi fate |
 |---|---|---|
@@ -431,7 +429,7 @@ combattimento fino alla fine del duello.
 diagonale. L'arco di **Dara** arriva dappertutto, ma non può colpire chi le sta accanto. Entro 6 quadretti
 Dara somma 1 a ogni attacco e fa 11 danni. Allontanarsi dal capitano non costa niente.
 
-**Gli incantesimi.** Uno solo per turno. Quelli che lanciate qui non contano fra quelli della battaglia. Per sapere se il
+**Gli incantesimi.** Uno solo per turno del duello. Quelli che lanciate qui non contano fra quelli della battaglia. Per sapere se il
 capitano si salva, il DM tira un dado da venti.
 
 | Incantesimo | Quante volte | Che cosa fa | Il capitano si salva |
@@ -443,7 +441,7 @@ capitano si salva, il DM tira un dado da venti.
 Quelli di Harbek arrivano a qualunque distanza. Per frecce e incantesimi ogni quadretto conta uno,
 anche sul ghiaccio e sulla pedana.
 
-**Il turno del capitano.** Lo muove il DM, che vi dice contro chi va, quanti attacchi fa e quanto
+**Quando tocca a Scorzanera.** Lo muove il DM, che vi dice contro chi va, quanti attacchi fa e quanto
 sommare. I dadi li tirano **i giocatori che non duellano**, uno per attacco; con due attacchi li tirano due giocatori diversi. Ogni dado che arriva alla **difesa**
 dell'eroe è un colpo, e ogni colpo fa **18** danni.
 
@@ -456,28 +454,28 @@ dell'eroe è un colpo, e ogni colpo fa **18** danni.
 - **Il carro.** Non ci si passa, nemmeno tagliando lo spigolo. Finché il capitano non si è mosso, il carro lo ripara
   dalle frecce: contro l'arco la sua difesa sale da 21 a **25**.
 
-**Chi è a terra** si rialza nel suo turno: poi può fare un passo, e un attacco solo o un incantesimo.
+**Chi è a terra** si rialza quando tocca a lui: poi può fare un passo, e un attacco solo o un incantesimo.
 Finché è a terra, chi lo attacca somma **4**.
 
 **Un esempio, con Yrsa da sola.** Seguitelo sulla mappa. Yrsa è in colonna 2, riga 5; il
 capitano in colonna 16, riga 5, e comincia lui, perché ha l'iniziativa più alta.
 
-- **Giro 1, il capitano.** Gira intorno al carro e corre fino alla colonna 10, riga 6, davanti al ghiaccio. Non attacca.
-- **Giro 1, Yrsa.** Vuole la pedana, in colonna 8 sulla sua riga. Le colonne da 3 a 7
+- **Turno del duello 1, Scorzanera.** Gira intorno al carro e corre fino alla colonna 10, riga 6, davanti al ghiaccio. Non attacca.
+- **Turno del duello 1, Yrsa.** Vuole la pedana, in colonna 8 sulla sua riga. Le colonne da 3 a 7
   sono 5 quadretti, la pedana conta due: **7**. Il suo movimento è 6 e non basta. Sceglie
-  **Corsa**, che arriva a 12, e sale. Passa sotto il carico, ma nessuno molla la fune: nessun danno. Per questo turno non attacca.
-- **Giro 2, il capitano.** Entra nel ghiaccio, in colonna 9, riga 6, ed è accanto a lei. Il DM dice: un
+  **Corsa**, che arriva a 12, e sale. Passa sotto il carico, ma nessuno molla la fune: nessun danno. In questo turno non attacca.
+- **Turno del duello 2, Scorzanera.** Entra nel ghiaccio, in colonna 9, riga 6, ed è accanto a lei. Il DM dice: un
   attacco solo, sommate 20. Tira Harbek: 15 + 20 = **35**, la difesa di Yrsa è 32. Colpita: 18 danni, da 114 scende a **96**.
-- **Giro 2, Yrsa.** Il DM dice difesa **21**. È già accanto: sceglie **Tutti gli attacchi**, e somma il
+- **Turno del duello 2, Yrsa.** Il DM dice difesa **21**. È già accanto: sceglie **Tutti gli attacchi**, e somma il
   2 della pedana. Sul dado esce 6: 6 + 23 + 2 = **31**, colpito. Esce 4: 4 + 18 + 2 = **24**, colpito.
   Esce 3: 3 + 13 + 2 = **18**, mancato. Due colpi da 15: «**30** danni», e il DM li toglie.
 
 ```
-IL DUELLO                giri   □ 1   □ 2   □ 3   □ 4
+IL DUELLO    turni del duello   □ 1   □ 2   □ 3   □ 4
 Chi                 punti ferita, togliete i danni       incantesimi del duello
 ____________        _______________________________      Harbek  □ colpo  □ barriera
 ____________        _______________________________      Nala    □ □ suggestione
-Ordine dei turni    ______________________________________________
+In che ordine agite    ______________________________________________
 ```
 
 <!-- nuova-pagina -->

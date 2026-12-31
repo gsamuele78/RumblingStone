@@ -87,6 +87,8 @@ def foglio(testo, nome):
     else:
         chi = "Dara e Nala"
     out.append(f"*{chi}.*\n")
+    soldati = re.search(r"(?m)^SOLDATI +((?:□ ?)+)", blocco).group(1).count("□")
+    out.append(f"*Soldati*, barrate una casella per ognuno che perdete: #h(2mm) #range({soldati}).map(i => q).join(h(1mm))\n")
     out.append("#table(columns: (1fr, 1fr, 1fr), [*Ordine del reparto*], [*Dado rosso*], [*Dado bianco*], "
                + " ".join(f"[{a}], [{b}], [{c}]," for a, b, c in ordini) + ")\n" + regola_ordini(blocco) + "\n")
     out.append("#table(columns: (22mm, 1fr), [*Chi*], [*Azione dell'eroe*], "
@@ -95,10 +97,10 @@ def foglio(testo, nome):
         out.append("*Incantesimi, una volta sola ciascuno:* #h(2mm) #q colpo infuocato #h(4mm) #q barriera di lame #h(4mm) #q cura\n")
     out.append("*Una volta sola in tutta la battaglia* (barrate la casella sui due fogli): #h(2mm) #q il paiolo #h(4mm) #q la spinta nel fiume\n")
     out.append("#q Nala ha cantato: da adesso sommate 1 a tutti i dadi del reparto. \\\n#v(1mm)#q L'altro reparto non ha più soldati: da adesso togliete 1 da tutti i dadi del reparto.\n")
-    righe = " ".join(f"[*{r}*], [{g}], [{f}], [ ], {ordine_vuoto(r)}, [ ], [ ]," for r, g, f in turni)
-    out.append("#table(columns: (15mm, 17mm, 17mm, 24mm, 40mm, 1fr, 18mm), rows: (auto, 15mm, 15mm, 15mm, 15mm), "
+    righe = " ".join(f"[*{r}*], [{g}], [{f}], [ ], {ordine_vuoto(r)}, [ ]," for r, g, f in turni)
+    out.append("#table(columns: (15mm, 17mm, 17mm, 24mm, 40mm, 1fr), rows: (auto, 15mm, 15mm, 15mm, 15mm), "
                "align: horizon, [*Round*], [*Dà l'ordine*], [*Fa l'azione*], [*Per colpirli / difendervi*], [*Ordine*], "
-               f"[*Azione, e contro chi*], [*Soldati persi*], {righe})\nSe barrate «avete appena caricato», in questo round non potete ordinare di caricare.\n")
+               f"[*Azione, e contro chi*], {righe})\nSe barrate «avete appena caricato», in questo round non potete ordinare di caricare.\n")
     out.append("#grid(columns: (1fr, 1fr), gutter: 6mm,\n"
                "table(columns: (1fr, auto), [*Totale col rosso*], [*Briganti caduti*], [è più basso], [nessuno], [è uguale, o lo supera di 1-4], [1], [lo supera di 5-9], [2], [lo supera di 10 o più], [3]),\n"
                "table(columns: (1fr, auto), [*Totale col bianco*], [*Soldati persi*], [è uguale o più alto], [nessuno], [è più basso di 1-5], [1], [è più basso di 6-10], [2], [è più basso di 11 o più], [3, eroe ferito]))\n")
@@ -109,8 +111,11 @@ def foglio(testo, nome):
 def azioni(t, *altre):
     """Le azioni dell'eroe per il promemoria: le schede dei reparti rimandano lì. Testo dal foglio dei giocatori."""
     parti = [sezione(t, k).split("\n", 1)[1].split("**Non sapete che cosa scegliere")[0] for k in ("## L'azione: che cosa fa l'eroe", *altre)]
-    return ("\n#line(length: 100%, stroke: 0.6pt)\n*Le azioni dell'eroe*\n#v(-1mm)\n#columns(2, gutter: 7mm)[#set text(size: 9.8pt)\n#set par(leading: 0.5em, spacing: 0.65em)\n"
-            + in_typst("\n".join(parti), []) + "]\n")
+    corpo = in_typst("\n".join(parti), [])
+    for capo in ("#strong[Il paiolo e la spinta", "#strong[Solo Harbek]"):  # la seconda colonna comincia qui
+        corpo = corpo.replace(capo, "#colbreak()\n" + capo, 1)
+    return ("\n#line(length: 100%, stroke: 0.6pt)\n*Le azioni dell'eroe*\n#v(-1mm)\n#columns(2, gutter: 7mm)[#set text(size: 11.5pt)\n#set par(leading: 0.58em, spacing: 0.85em)\n"
+            + corpo + "]\n")
 
 
 def giocatori(mappe, immagini):
@@ -123,19 +128,16 @@ def giocatori(mappe, immagini):
         disegno(immagini["b"], "68%", "Alla fine del round 1: ne restano 7 a sinistra e 9 a destra, e in ogni coppia chi dava l'ordine ora fa l'azione.")
         + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventitré.",
         "#table(columns: (1fr, 1fr, 1fr), [*Round 1*], [*Prima*], [*Dopo*], [Per colpirli / difendervi], [], [20 / 30], [Ordine], [], [Attaccare], "
-        "[Azione, e contro chi], [], [Combattere, sinistra], [Soldati persi], [nessuno], [uno])",
+        "[Azione, e contro chi], [], [Combattere, sinistra], [Caselle dei soldati], [nessuna barrata], [una barrata])",
     ]
     corpo = corpo.replace("«Il foglio dei Veterani» o «Il foglio dei\n   Balestrieri», più avanti", "«Il foglio dei Veterani» o «Il foglio dei\n   Balestrieri»")
     testo = in_typst(corpo.replace("# La scaramuccia al ponte\n", "", 1), blocchi)
-    dadi = sezione(t, "## I due dadi")
-    tabelle = re.findall(r"(?m)((?:^\|.*\|\n)+)", dadi)
     casi = sezione(t, "## Se succede questo")
     voci = re.split(r"\n(?=- )", casi.split("\n", 1)[1].strip())
-    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Dado rosso: attaccate.* Sommate il bonus dell'ordine, o il numero dell'eroe, e confrontate col numero per colpirli.\n\n"
-           + in_typst(tabelle[0], []) + "],\n[*Dado bianco: vi difendete.* Sommate il bonus dell'ordine e confrontate col numero per difendervi.\n\n" + in_typst(tabelle[1], []) + "])\n\n"
-           + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:3]), []) + "], [" + in_typst("\n".join(voci[3:]), []) + "])\n"
-           + "\n*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il vostro eroe combatte, sommate altri 4 al dado rosso dell'eroe. *L'ondata*, al terzo round: se il reparto resiste, cadono 2 briganti del gruppo di fronte, senza tirare.\n"
-           + azioni(t))
+    # dadi, ordini e ondata stanno già sul foglio della coppia: qui solo quello che lì non c'è
+    pro = ("= Il promemoria: si legge solo se serve\n\n#set text(size: 10.5pt)\nGli ordini, le tabelle dei due dadi e l'ondata sono sul foglio della vostra coppia. Qui trovate le azioni degli eroi e i casi particolari.\n"
+           + azioni(t)
+           + "\n#line(length: 100%, stroke: 0.6pt)\n*Se succede questo*\n#v(-1mm)\n#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:3]), []) + "], [" + in_typst("\n".join(voci[3:]), []) + "])\n")
     mappa = f'#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{immagini["mappa"]}", width: 100%, height: 100%, fit: "contain")'
     seg = f'#set page(flipped: false, margin: 0mm)\n#image("{immagini["segnalini"]}", width: 210mm)'
     return "\n".join([
@@ -153,7 +155,10 @@ def master():
               + " ".join(f"[{r}], [], [], [], []," for r in ("Minuti", "Caselle barrate", "Veterani persi", "Balestrieri persi")) + ")\n"
               + "\n".join(f"{r}\n#riga" for r in ("Regola cercata per più di 30 secondi, quale", "Qualcuno non sapeva che cosa fare: chi e quando",
                                                    "Il calcolo sbagliato più spesso", "Ho dovuto inventare una regola: quale", "Esito, e a che round")))
-    testo = in_typst(t.replace("# La scaramuccia al ponte: il foglio del DM\n", "", 1), [annota])
+    t = t.replace("# La scaramuccia al ponte: il foglio del DM\n", "", 1)
+    conduci = sezione(t, "## Il round in una pagina")      # una pagina sola, a colonna intera, come nella battaglia
+    prima, dopo = (in_typst(p, b) for p, b in zip(t.split(conduci), ([], [annota])))
+    conduci = in_typst(conduci.split("\n", 1)[1], []).replace("inset: 6pt", "inset: 3.6pt")
     r = leggi("07")
     r = r[: r.index("## La battaglia media")].split("\n", 1)[1]
     minuti = ("Data #box(width: 40mm, stroke: (bottom: 0.5pt)) Esito #box(width: 50mm, stroke: (bottom: 0.5pt)) Finita al round #q 1 #q 2 #q 3 #q 4\n\n"
@@ -161,7 +166,9 @@ def master():
               + " ".join(f"[{n}], [#q], [#q], [#q], [#q]," for n in ("Preparazione", "Round 1", "Round 2", "Round 3", "Round 4")) + ")")
     due = "#riga\n#riga"
     resoconto = in_typst(r, [minuti, due, due, due, "#q sì #h(3mm) #q no #h(3mm) #q nessuno è stato ferito\n\nPerché\n#riga"])
-    return "\n".join([TESTA, "= La scaramuccia al ponte: il foglio del DM", "#columns(2, gutter: 6mm)[", testo, "]",
+    return "\n".join([TESTA, "= La scaramuccia al ponte: il foglio del DM", "#columns(2, gutter: 6mm)[", prima, "]",
+                      "#pagebreak(weak: true)", "= Il round in una pagina", "#[\n#set text(size: 9.5pt)\n#set par(leading: 0.46em, spacing: 0.6em)\n#show table: set text(size: 8.8pt)", conduci, "]",
+                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", dopo, "]",
                       "#pagebreak(weak: true)", "= Dopo la partita", resoconto])
 
 
@@ -222,24 +229,20 @@ def media_giocatori():
     subito = subito.replace("#strong[Tutti:]", "#block(sticky: true)[#strong[Tutti:]]")
     duello = "## Come si gioca il duello" + sezione(t, "## Come si gioca il duello", r"\n## Il foglio")[len("## Come si gioca il duello"):]
     modulo = ("#table(columns: (16mm, 1fr, 34mm), rows: (auto, 12mm, 12mm), align: horizon, [*Chi*], [*Punti ferita*], [*Incantesimi*], "
-              "[], [], [#q colpo \\\n#q barriera], [], [], [#q #q suggestione])\n\nGiri: #q 1 #h(2mm) #q 2 #h(2mm) #q 3 #h(2mm) #q 4 #h(8mm) Ordine dei turni\n#riga")
+              "[], [], [#q colpo \\\n#q barriera], [], [], [#q #q suggestione])\n\nTurni del duello: #q 1 #h(2mm) #q 2 #h(2mm) #q 3 #h(2mm) #q 4 #h(8mm) In che ordine agite\n#riga")
     duello = in_typst(duello.replace("## Come si gioca il duello", "", 1), [modulo]).replace("inset: 6pt", "inset: 4.5pt").replace("columns: 5,", "columns: (1.3fr, 1fr, 1fr, 1fr, 1fr),")
     # le regole su una pagina, l'esempio e il foglio da compilare su quella dopo
     titolo = "#strong[Un esempio, con Yrsa da sola.]"
     regole, esempio = duello.split(titolo)
-    dadi = sezione(t, "## I due dadi")
-    tabelle = re.findall(r"(?m)((?:^\|.*\|\n)+)", dadi)
     voci = re.split(r"\n(?=- )", sezione(t, "## Se succede questo").split("\n", 1)[1].strip())
-    pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Dado rosso: attaccate.* Per il reparto sommate il bonus dell'ordine e il morale, per l'eroe solo il suo numero. Confrontate col numero per colpirli.\n\n"
-           + in_typst(tabelle[0], []) + "],\n[*Dado bianco: vi difendete.* Sommate il bonus dell'ordine e il morale, e confrontate col numero per difendervi.\n\n" + in_typst(tabelle[1], []) + "])\n\n"
-           + "*Alla fine del round*, settore per settore: devono essere caduti almeno *4* mercenari nei round 1 e 2, almeno *5* dal round 3 al 6. Se sono meno, segnate una tacca, a meno che siano caduti tutti e due i gruppi o che, al Granaio, Harbek abbia lanciato muro di pietra in questo round. Alla terza il settore è perso.\n\n"
-           + "*Caricare*: mai per due round di fila. *Resistere*: se il reparto resiste e il suo eroe combatte, sommate altri 4 al dado rosso dell'eroe. "
-           + "*L'ondata*, al quinto round: se il reparto resiste, cadono 2 mercenari del gruppo di fronte, senza tirare.\n\n"
+    # dadi, ordini, ondata e tacche stanno già sul foglio del settore: qui solo quello che lì non c'è
+    pro = ("= Il promemoria: si legge solo se serve\n\n#set text(size: 10.5pt)\nGli ordini, le tabelle dei due dadi, l'ondata e le tacche sono sul foglio del vostro settore. Qui trovate le azioni degli eroi e i casi particolari.\n"
+           + azioni(t, "## Quello che potete usare qui")
+           + "\n#line(length: 100%, stroke: 0.6pt)\n"
            + "*Morale*: comincia da 1 e può solo scendere; ai dadi dei reparti toglie al massimo 2. −1 per un reparto senza soldati, −2 per un settore perso, −2 per un'emergenza andata male, −1 per la sfida persa.\n\n"
            + "*Emergenza*: ci vanno due eroi qualunque, o Nala da sola, ed è la loro azione. Altrimenti il morale scende di 2, subito.\n\n"
-           + "*Sfida al capitano*: una volta sola, al passo 2, con uno o due eroi, ed è la loro azione. Se vincete, a fine round il capitano se ne va e cancellate una tacca. Se perdete, resta, e il morale scende di 1.\n\n"
-           + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n"
-           + azioni(t, "## Quello che potete usare qui"))
+           + "*Sfida al capitano Scorzanera*: una volta sola, al passo 2, con uno o due eroi, ed è la loro azione. Se vincete, a fine round il capitano se ne va e cancellate una tacca. Se perdete, resta, e il morale scende di 1.\n\n"
+           + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n")
     piena = lambda f: f'#pagebreak()\n#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{f}", width: 100%, height: 100%, fit: "contain")'
     return "\n".join([
         TESTA, "= Il mulino e il granaio", "#columns(2, gutter: 6mm)[", "#set text(size: 9.6pt)\n#set par(leading: 0.5em, spacing: 0.65em)", subito, "]",
@@ -270,26 +273,26 @@ def media_master():
         assert n or " il fascicolo" in da, da
     annota = ("#table(columns: (1fr, 9mm, 9mm, 9mm, 9mm, 9mm, 9mm), rows: 9mm, [], [*R1*], [*R2*], [*R3*], [*R4*], [*R5*], [*R6*], "
               + " ".join(f"[{r}]," + " []," * 6 for r in ("Minuti", "Caduti Mulino", "Caduti Granaio", "Morale")) + ")\n"
-              + "\n".join(f"{r}\n#riga" for r in ("Emergenza: chi è andato", "Duello: a che round, chi, giri, esito, minuti", "Muro di pietra: a che round, e se è servito",
+              + "\n".join(f"{r}\n#riga" for r in ("Emergenza: chi è andato", "Duello: a che round, chi, turni, esito, minuti", "Muro di pietra: a che round, e se è servito",
                                                    "Regola cercata per più di 30 secondi, quale", "Il calcolo sbagliato più spesso", "Ho dovuto inventare una regola: quale", "Esito")))
     t = t.replace("# Il mulino e il granaio: il foglio del DM\n", "", 1)
     conduci = sezione(t, "## Il round in una pagina")      # una pagina sola, a colonna intera
     prima, dopo = (in_typst(p, b) for p, b in zip(t.split(conduci), ([], [annota])))
-    dopo, prova = dopo.split("== 7. Le regole di prova")      # la tabella delle regole a colonna intera
+    dopo, prova = dopo.split("== 7. Note per chi prepara")      # la tabella delle regole a colonna intera
     conduci = in_typst(conduci.split("\n", 1)[1], []).replace("inset: 6pt", "inset: 3.6pt")
     r = leggi("07")
     r = r[r.index("## La battaglia media"):].split("\n", 1)[1]
     r = r.replace("Si compila come la prima parte, sugli appunti di `ARC08-09` §6.", "Si compila subito dopo la battaglia, con quello che avete annotato.")
     esito = ("Data #box(width: 35mm, stroke: (bottom: 0.5pt)) #h(3mm) Esito: #q vinta #q mezza vittoria #q persa\n\n"
              "Tacche alla fine: Mulino #q #q #q #h(4mm) Granaio #q #q #q #h(4mm) Minuti in tutto #box(width: 25mm, stroke: (bottom: 0.5pt))\n\n"
-             "Duello: #q non giocato #q vinto #q perso #h(4mm) Chi #box(width: 45mm, stroke: (bottom: 0.5pt)) round #box(width: 10mm, stroke: (bottom: 0.5pt)) giri #box(width: 10mm, stroke: (bottom: 0.5pt)) minuti #box(width: 10mm, stroke: (bottom: 0.5pt))")
+             "Duello: #q non giocato #q vinto #q perso #h(4mm) Chi #box(width: 45mm, stroke: (bottom: 0.5pt)) round #box(width: 10mm, stroke: (bottom: 0.5pt)) turni #box(width: 10mm, stroke: (bottom: 0.5pt)) minuti #box(width: 10mm, stroke: (bottom: 0.5pt))")
     regole = ("Morale di partenza 1: #q sì #q no. Perché\n#riga\nMuro di pietra e ispirare competenza: #q sì #q no. Perché\n#riga")
     casi = re.findall(r"(?m)^(.*?\?) +□ sì +□ no +□ mai$", r)   # le sette regole di prova, lette dal foglio
     sette = " \\\n".join(f"{c} #q sì #q no #q mai" for c in casi)
     fine = in_typst(r, [esito, regole, sette])
     return "\n".join([TESTA, "= Il mulino e il granaio: il foglio del DM", "#columns(2, gutter: 6mm)[", "#set text(size: 9.4pt)\n#set par(leading: 0.48em, spacing: 0.6em)", prima, "]",
                       "#pagebreak(weak: true)", "= Il round in una pagina", "#[\n#set text(size: 9.5pt)\n#set par(leading: 0.46em, spacing: 0.6em)\n#show table: set text(size: 8.8pt)", conduci, "]",
-                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", "#set text(size: 9.5pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", dopo, "]", "#[\n#set text(size: 9.5pt)\n#show table: set text(size: 9pt)", "== 7. Le regole di prova", prova.replace("inset: 6pt", "inset: 4pt"), "]",
+                      "#pagebreak(weak: true)", "#columns(2, gutter: 6mm)[", "#set text(size: 9.5pt)\n#set par(leading: 0.48em, spacing: 0.6em)\n#show table: set text(size: 9pt)", dopo, "]", "#[\n#set text(size: 9.5pt)\n#show table: set text(size: 9pt)", "== 7. Note per chi prepara", prova.replace("inset: 6pt", "inset: 4pt"), "]",
                       "#pagebreak(weak: true)", "= Dopo la battaglia", fine])
 
 

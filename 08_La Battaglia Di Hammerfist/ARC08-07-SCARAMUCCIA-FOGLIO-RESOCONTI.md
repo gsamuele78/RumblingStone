@@ -66,14 +66,14 @@ Si compila come la prima parte, sugli appunti di `ARC08-09` §6.
 Data ____________   Esito   □ vinta   □ mezza vittoria   □ persa
 Tacche alla fine    Mulino □ □ □   Granaio □ □ □     Minuti in tutto ________
 Duello   □ non giocato   □ vinto   □ perso     Chi ___________________________
-         round ____   giri ____   minuti ____
+         round ____   turni del duello ____   minuti ____
 ```
 
 **Una domanda per eroe.** Risponde chi lo giocava.
 
 | Eroe | La domanda | Sì | No | Perché |
 |---|---|---|---|---|
-| **Yrsa** | Quando si è parlato della sfida al capitano nemico, avevate un motivo per non andarci? | □ | □ | |
+| **Yrsa** | Quando si è parlato della sfida al capitano Scorzanera, avevate un motivo per non andarci? | □ | □ | |
 | **Harbek** | Avete dovuto pensarci, prima di lanciare *muro di pietra*? | □ | □ | |
 | **Dara** | Avete mai scelto di combattere nell'altro settore, invece che nel vostro? | □ | □ | |
 | **Nala** | Andare da sola all'emergenza è stata davvero una scelta? | □ | □ | |
@@ -88,12 +88,12 @@ Muro di pietra e ispirare competenza        □ sì   □ no   Perché _________
 **Sette casi del duello e dei reparti.** Se non è capitato, barrate «mai».
 
 ```
-Il capitano nemico ha dovuto girare intorno al carro: ha funzionato?   □ sì  □ no  □ mai
+Il capitano Scorzanera ha dovuto girare intorno al carro: ha funzionato?   □ sì  □ no  □ mai
 In coppia, chi parla per primo parte sulla riga 5: ha funzionato?   □ sì  □ no  □ mai
 Chi vince il duello ma è a 0 punti ferita torna al round dopo: va bene?   □ sì  □ no  □ mai
 Pedana e ghiaccio contano due quadretti: si è capito?   □ sì  □ no  □ mai
 La carica può partire dal ghiaccio o finirci sopra, non attraversarlo: si è capito?   □ sì  □ no  □ mai
 Se un eroe è fuori combattimento, il rosso lo tira l'altro del settore: va bene?   □ sì  □ no  □ mai
-Il carro ripara solo il capitano nemico, e finché sta fermo: si è capito?   □ sì  □ no  □ mai
+Il carro ripara solo il capitano Scorzanera, e finché sta fermo: si è capito?   □ sì  □ no  □ mai
 ```
 <!-- /pagina -->
