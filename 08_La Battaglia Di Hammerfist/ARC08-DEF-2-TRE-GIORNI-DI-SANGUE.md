@@ -378,9 +378,9 @@ sono quelle del manuale o delle schede.
 | **Gorthak il Trifronte** | 1 | 25 | 202 | due stelle del mattino Grandi +21/+16/+11 (2d6+10 l'una: A.1) | sotto **101**: un round di Furia, poi fugge; a 0 pf o meno è abbattuto |
 | troll dell'ariete (10 DV) | 2 | 16 | 105 | 2 artigli +13 (1d6+7), morso +8 (1d6+3), sbranare 2d6+10; rigenerazione 5 | quando Gorthak fugge, lo seguono; se è abbattuto, per default lasciano il ponte (sotto, «La scorta») |
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
-| orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano al campo e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+| orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano fra i suoi e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
-| il cavaliere | 1 | 23 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
+| il cavaliere | 1 | 23 (20% di mancarlo) | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
 | hobgoblin della diversione | 7 | 19 | 43 | spada lunga +10/+5 (1d8+2) | mai |
 | giganti delle colline (sulla strada, non sul campo) | 8 | 20 | 102 | macigno (la carta) | non si combattono: Dara può fermare un macigno (Scena 2) |
@@ -444,13 +444,13 @@ comandante è **abbattuto**; la vittoria conta; all'ondata finale della 3A
 Grimjaw è sostituito dal capitano minore; l'orda prende −3 al morale. Chiede anche la
 riga di Gorthak, e non ne detta il contenuto. Il resto di questa voce è
 lettura delle fonti citate riga per riga, e il DM l'ha confermato il
-2026-11-27 con una differenza: Grimjaw, la sua guardia lo riporta al campo,
+2026-11-27 con una differenza: Grimjaw, la sua guardia lo riporta fra i suoi,
 e torna al finale indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.<!-- /apparato -->
 
 Gorthak o Grimjaw a 0 pf o meno è **abbattuto**, e nell'assedio non torna.
 Gorthak resta dov'è caduto, e i suoi non lo portano via
 `[CANONE — DM 2026-11-27, card «la riga di Gorthak abbattuto» e parole del DM alle 11:26 UTC]`;
-Grimjaw, lo riporta al campo la guardia nera (sotto, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per l'SRD a 0 pf è inabile,
+Grimjaw, lo riporta fra i suoi la guardia nera (sotto, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per l'SRD a 0 pf è inabile,
 da −1 a −9 è morente e a −10 è morto `[SRD: Injury and Death]`; per la
 battaglia nell'assedio i tre casi valgono uguale (chi lo vuole vivo, o lo
 vuole finire: §8); al finale per Grimjaw no (sotto, «I bonus»). La regola vale per le tabelle di Gorthak (Scena 2), per quelle di
@@ -487,9 +487,9 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»: la scheda di Bestiario/mostri/hobgoblin-captain-cr8.md; entra al round 12 con le dieci guardie (Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md), non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral con le guardie]`.
   Al finale (Sessione 4) Grimjaw c'è, indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: è
   il secondo in grado dopo il drago, e i sacerdoti guerrieri di Tiamat del
-  campo (chierici di 11° livello<!-- apparato -->, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`<!-- /apparato -->)
+  l'orda (chierici di 11° livello<!-- apparato -->, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`<!-- /apparato -->)
   lo curano se è morente o gli preparano *rianimare morti* all'alba
-  seguente, coi diamanti del campo, se è morto `[SRD: Raise Dead]`. Al finale
+  seguente, coi diamanti dell'orda, se è morto `[SRD: Raise Dead]`. Al finale
   ha con sé solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`. Sotto, «I bonus», con quanti pf e con che scheda.
   **Conseguenza**: il duello fra Thorik e Grimjaw, che chiudeva la Sessione
   3 (`ARC08-01`, «L'arrivo di Grimjaw»), non si gioca, e niente lo sostituisce: il
@@ -505,7 +505,7 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   finale Gorthak non c'è, e il suo scontro con la formazione nanica non si
   gioca<!-- apparato --> (`Bestiario/villain/Gorthak_il_Trifronte.md`: «ultimo boss a terra
   al finale se vivo»; `ARC08-01`: «se sopravvissuto»)<!-- /apparato -->. La linea del tempo
-  della Sessione 4 conta ancora su di lui ai round 6-10, e nessuno lo
+  della Sessione 4 conta ancora su di lui ai round 6-10 (a piedi 8-12), e nessuno lo
   sostituisce: la convergenza continua contro ciò che il Registro mette sulla
   linea dell'urto, e la picchiata dei round 18-20 prende Thorik lì
   `[CANONE — DM 2026-11-26, card «Thorik senza Gorthak al finale»: nessun sostituto: la convergenza continua contro ciò che il Registro mette sulla linea dell'urto, e la picchiata dei round 18-20 prende Thorik lì]`.
@@ -514,7 +514,7 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   `[CANONE — DM 2026-10-19, D10]`)<!-- /apparato -->: <!-- storico -->fino al 2026-11-27 la leggeva come
   «combatte fino alla morte sul suo corpo». Ora <!-- /storico -->è quella lealtà che lo porta
   via: al loro primo turno dopo la caduta due guardie lo sollevano e lo
-  riportano al campo, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. I due
+  riportano fra i suoi, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. I due
   troll, al loro primo turno dopo la caduta di Gorthak, lasciano il ponte senza
   il corpo, e quel giorno il cancello perde 40 pf invece di 80; se Gorthak è
   caduto il Giorno 1, il Giorno 2 tornano all'ariete
@@ -830,7 +830,7 @@ La geometria è quella della tabella MISURE della MAPPA 2A<!-- apparato -->, in 
 `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->, con le quote a gradoni<!-- apparato --> decise
 dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sulla piana,
 cortile interno a +100, bastioni nord e cittadella a +120. La torre delle campane che nel 372 stava a nord è oggi
-inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. Gli accampamenti
+inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. I bivacchi
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
 con cinque gomiti, e al secondo contando dal ponte, a circa 100 m dalle mura, si
 fermano i giganti. All'alba sono ancora in fondo al
@@ -959,7 +959,7 @@ nominano loro, il DM conferma.
 
    | Leva | Quando vale |
    |---|---|
-   | Osservare di Dara 25 o più | il Giorno 1, a ogni round, ogni giocatore vede il primo reparto del mazzo del suo settore |
+   | Dara ha visto il comando, al centro della colonna (Osservare 30 o più) | il Giorno 1, a ogni round, ogni giocatore vede il primo reparto del mazzo del suo settore |
    | la ricognizione «pulita» | la carta **I giganti** non si gioca il Giorno 1 |
    | il prigioniero ha parlato | +2 a colpire nei primi 3 round del duello con Gorthak, per chi lo sfida |
    | il presagio di Nala | +2 al primo attacco del duello con Gorthak. Col prigioniero si somma: il primo attacco ha +4 |
@@ -968,6 +968,8 @@ nominano loro, il DM conferma.
    | *scolpire pietra* o Artigianato della Preparazione | +1 al bianco in un settore scelto, il Giorno 2 |
    | Nala fra le truppe | morale +1, già nel numero di partenza |
    | Borin che fa paura all'orda | round 1 del Giorno 1: −1 AU all'orda in tutti i settori |
+   | il carro dei viveri sabotato la notte fra il Giorno −3 e il −2 (`ARC08-DEF-1` §8) | round 1 del Giorno 1: −1 AU all'orda. Non si somma a Borin che fa paura |
+   | ogni catapulta sabotata quella notte (`ARC08-DEF-1` §8) | il Giorno 2 il Muro Est perde 15 PF in meno |
    | le rune, o un incantesimo di 3° | +1 al bianco nel settore di chi l'ha fatto, round 1 del Giorno 1 |
    | le trappole | ognuna annulla una tacca del Giorno 1 o del Giorno 2, quando il gruppo lo dice |
    | il presagio di Harbek | il Giorno 1, il TS contro la palla di fuoco a +2 |
@@ -1093,7 +1095,7 @@ vale la griglia («Chi c'è sul ponte», più sotto).
 | | |
 |---|---|
 | **Aspetto** | un ettin corazzato di piastre fatte per un gigante più piccolo, con tre teste: la sinistra sfregiata, la centrale col ghigno, la destra con un occhio solo che non sta mai fermo |
-| **Vuole** | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare al campo intera |
+| **Vuole** | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare fra i suoi intera |
 | **Suona** | tre voci in gigante che si danno sulla voce. «Sfonda!» a sinistra, «Aspetta» al centro; la destra parla solo per contare |
 | **Sa** | che il cancello ha i cardini nuovi, e che i nani hanno uno sportello nel battente: la testa destra l'ha visto aprirsi ieri |
 | **Teme** | la testa centrale lo sa: che la sinistra lo faccia morire per un cancello |
@@ -1267,14 +1269,14 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 > sulle mura prima del drago. Tutti alzano la testa nello stesso momento,
 > nani e orchi, e per un istante la battaglia si ferma. Il drago viene
 > giù dalle creste con le ali chiuse, nero sul cielo bianco, col cavaliere
-> stretto al collo e lo stendardo rosso che schiocca. Non scende sui cortili.
+> legato alla spalla e lo stendardo rosso che schiocca. Non scende sui cortili.
 > Gira sopra la Torre Ovest, una volta, piano. Poi apre la bocca. Che fate?*
 
 **Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Fauci_di_Palude.md`<!-- /apparato -->. CA 36, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; al collo il cavaliere hobgoblin con lo stendardo |
+| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; legato alla spalla il cavaliere hobgoblin con lo stendardo |
 | **Vuole** | oggi, che le mura lo guardino. Il Giorno 3, un re davanti all'orda |
 | **Suona** | non parla coi nani. Il cavaliere grida gli ordini in goblin, e il drago non li ascolta |
 | **Sa** | dove sta il Re, ogni giorno: lo cerca dall'alto prima di fare qualsiasi altra cosa |
@@ -1466,9 +1468,9 @@ duelli sono tutta la battaglia dei pregen.
   sul posto, e lì beve una *cura ferite gravi*: beve solo quando è già
   fuori, perché bere accanto a un nano provoca un attacco d'opportunità
   `[SRD: Attacks of Opportunity]`. *Sotto 30*, o se cade Fauci, si ritira
-  del tutto e torna al campo.
+  del tutto e torna fra i suoi.
 - *A 0 pf o meno*: è abbattuto; al loro primo turno due guardie lo
-  sollevano e lo riportano al campo, e le altre coprono la ritirata fino
+  sollevano e lo riportano fra i suoi, e le altre coprono la ritirata fino
   alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.
   +2 alla rocca; −3 all'orda, che si segna sulla scheda della serata e per
   default nell'assedio non tocca i dadi del libretto. La sua carta si toglie subito
@@ -1851,7 +1853,7 @@ dietro la guardia, come vuole anche il «Libretto» §5: la guardia lo copre e
 resta indietro, e lì dietro beve una *cura ferite gravi* (3d8+5). **+2** al
 morale; la carta si toglie per quel giorno, e torna il Giorno 3 se il DM la
 gioca. Sotto un quarto, **30**, o se cade Fauci, si ritira del tutto e
-torna al campo. Anche allora la carta torna il Giorno 3 come dopo un
+torna fra i suoi. Anche allora la carta torna il Giorno 3 come dopo un
 ripiego, se il DM la gioca: nel settore dove è fuggito, coi pf che la notte
 gli ha lasciato (Scena 6, round 1)<!-- apparato -->
 `[INFERRED — Dopo la ritirata del tutto, sotto 30 o per la caduta di Fauci, la carta di Grimjaw torna il Giorno 3 come dopo un ripiego?; base: la card «Come rinforzo Grimjaw» del 2026-11-26 dice solo «si ritira del tutto», e la Scena 6, round 1, rimette la carta «dove è fuggito, coi pf che la notte gli ha lasciato»]`<!-- /apparato -->.
@@ -1861,7 +1863,7 @@ Fino al 2026-11-26: «Sotto metà dei suoi pf, 89, fugge (libretto §5) … La s
 
 **Se Grimjaw va a 0 pf o meno** `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`:
 è **abbattuto**, e la fuga non c'è. Al loro primo turno due guardie lo
-sollevano e lo riportano al campo, e le altre coprono la ritirata fino alla
+sollevano e lo riportano fra i suoi, e le altre coprono la ritirata fino alla
 morte; al finale della Sessione 4 torna indebolito (§0-bis, «La scorta» e
 «I bonus») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. **+2** al morale della rocca e **−3** all'orda, che si segna sulla
 scheda della serata e per default nell'assedio non tocca i dadi del libretto
@@ -2735,11 +2737,11 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
 
 | Round | Fauci e il cavaliere | Cosa possono fare i pregen |
 |---|---|---|
-| **1** | **la spirale**: un giro da 60 a 34,5 m, a sud del fossato, sul lato ovest, con una sola azione di movimento. Il soffio in linea è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate; chi arriva a 40 m può già tirare |
+| **1** | **la spirale**: un giro da 60 a 34,5 m, a sud del fossato, sul lato ovest, con una sola azione di movimento. Il soffio in linea è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo: pozioni e incantesimi li ha già presi, lontano e fuori tiro, nei quattro round prima di attaccare le Mura, fuori dal conto dei round della scena | prepararsi: incantesimi, spostarsi, azioni preparate; chi arriva a 40 m può già tirare |
 | **2** | **si ferma** in aria a 34,5 m con Fluttuare (azione di movimento), davanti a G1, a circa 27 m dal Re, e lo cerca. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m. Poi *dissolvi magie* sul Re (sotto, «Il dissolvi del round 2») | Dara tira; Nala lancia l'illusione; Harbek protegge |
 | **3** | resta nello stesso punto per un round intero, a fauci spalancate, e **prepara il cono**. È un segno di scena scelto dal DM, solo per il primo cono: *Shape Breath* non lo chiede, e colpirlo non gli fa perdere il soffio | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
 | **4** | **la picchiata e il soffio**: con Attacco in Volo scende a 45° fino a 24 m, avanza di 4,5 m in piano, soffia e risale a 31,5 m, sul bordo nord di G1. **Cono di 15 m**, 16d4 acido, Riflessi **CD 29** dimezza. Dopo un cono il soffio torna in 1d4+1 round | vedi sotto |
-| **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
+| **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco del drago. | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
 | **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 (132 di media) | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
 
 - **La lancia è del cavaliere, la carica è del drago** che lo porta. È una
@@ -2748,12 +2750,13 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
   `[SRD: Lance, Mounted Combat]` `[CANONE — DM 2026-12-23, la lancia dalla sella]`.
   L'SRD scrive la regola sul cavallo: il DM la dice prima della scena.
 - **Nel +21 e nel +66 c'è già tutto**: carica, posizione più alta, *forza
-  del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. A due mani il
-  cavaliere non usa lo scudo: nella carica la sua CA scende da 24 a 22.
+  del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. Sulla lancia c'è *arma
+  corrotta*: contro il Re ogni 20 naturale è un critico, senza conferma. A due mani il
+  cavaliere non usa lo scudo: in sella la sua CA è 23, con la *pelle coriacea*.
 - **Quanto colpisce**: 60 volte su 100 contro la CA 30 piena, da 65 a 80 se il
-  cono ha tolto 1d4 alla sua armatura. Se Fauci porta ancora il sasso con
-  l'*oscurità*, un colpo a segno su cinque va a vuoto; se il DM non lo vuole,
-  il drago lo lascia cadere al round 5.
+  cono ha tolto 1d4 alla sua armatura. Il drago lascia cadere il sasso con
+  l'*oscurità* al round 5: al cavaliere basta la *sfocatura*, e la sua lancia non
+  manca per il buio.
 - **Nessun attacco di opportunità** con le armi normali: chi sta sulla
   piattaforma arriva fino a 18 m, non al quadretto sopra.
 - **Se il cavaliere è morto o fuori combattimento** prima del round 6, il
@@ -2801,7 +2804,8 @@ contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi ogg
   soffio.
 - **Come lo sa, coi Rumbling Stones.** Conosce le tecniche dei nani e
   quello che in parte gli ha raccontato il suo avo Skullcrusher, scampato per
-  miracolo alla morte.
+  miracolo alla morte. Se nel duello Skullcrusher fu ucciso, lo sa dai racconti
+  di famiglia.
 - **Come lo sa, nel modulo senza il duello del ≈372.** Odia i nani e se lo
   aspetta; oppure lo capisce la prima volta che il soffio, o la *nebbia
   acida* nelle sessioni in cui la usa, non brucia chi ha preso.
@@ -2882,10 +2886,11 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   dal round 2.
 - **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
   (lo stesso tiro: senza Grazia del Gatto, −1 di distanza) colpisce con 4: con Tiro Rapido
-  (+17/+17/+12/+7) fa circa 24 danni a round, 19 se è scossa, e gliene servono
-  cinque o sei. Da sola, tirando a lui dal round 1, lo mette giù prima della
-  carica del round 6 circa 53 volte su 100 se è scossa, 24 se c'è anche
-  l'*oscurità*; col *colpo infuocato* di Harbek 91, e 72 con l'*oscurità*
+  (+17/+17/+12/+7) fa circa 19 danni a round con la *sfocatura*, 15 se è scossa, e
+  gliene servono sei o sette. Da sola, tirando a lui dal round 1, lo mette giù prima della
+  carica del round 6 circa 24 volte su 100 se è scossa, 31 se usa le
+  5 *frecce ricercanti*; col *colpo infuocato* di Harbek 70, e 77 con le frecce. La
+  *sfocatura* e l'*oscurità* non si sommano
   (conto sui cinque round prima della carica, con Dara scossa nei quattro casi). Se il cavaliere è morto o fuori combattimento prima del
   round 6, la carica non ha la lancia: Fauci passa sulla piattaforma e
   basta. Legato alla sella, non cade: resta lì finché il drago vola.
@@ -2954,10 +2959,10 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 
 `[CANONE — DM 2026-10-22]`. Si scrive cosa fa la maga, e cosa fa il drago.
 - **Il cavaliere.** *Palla di fuoco ritardata* (13d6, Riflessi CD 26) e
   *palla di fuoco* rapida (10d6, Riflessi CD 22) al round 1, una palla nei round dopo, centrate sulla spalla del drago: il
-  cavaliere (104 pf, Riflessi +6) ne prende in media 75 nel primo
-  round; con la rapida nei round dopo è giù 57 volte su 100 alla fine del
-  round 2, quasi sempre alla fine del 3. Se Harbek ci aggiunge il *colpo infuocato* al round 1, 67 volte su
-  100 subito e 98 alla fine del round 2. È una strada che il modulo ha già:
+  cavaliere (104 pf, Riflessi +7) ne prende in media 73 nel primo
+  round; con la rapida nei round dopo è giù 49 volte su 100 alla fine del
+  round 2, quasi sempre alla fine del 3. Se Harbek ci aggiunge il *colpo infuocato* al round 1, 60 volte su
+  100 subito e 95 alla fine del round 2. È una strada che il modulo ha già:
   senza il cavaliere la carica del round 6 non ha la lancia
   `[INFERRED — Il cavaliere ha bevuto una pozione di resistere all'energia (fuoco) 20 prima della battaglia?; base: proposta non applicata, 700 mo, LI 7, 70 minuti; con la pozione cade molto più tardi; il conto si rifà quando la pozione è decisa]`. Le due palle prendono anche
   Fauci, che è immune all'acido e non al fuoco: per lui conta la resistenza
@@ -3748,13 +3753,13 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono fare una sortita** sul campo dell'orda | il campo è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno («Libretto» §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
+| **vogliono fare una sortita** sul bivacco dell'orda | il bivacco è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno («Libretto» §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
 | **vogliono uccidere Gorthak o Grimjaw** | possono `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`. Sotto metà il comandante fugge («Libretto» §5); se i dadi lo portano a 0 pf o meno prima della fuga è abbattuto, e la vittoria conta: +2 alla rocca, −3 all'orda (si segna sulla scheda della serata, e per default nell'assedio non tocca i dadi del libretto), la sua carta si toglie subito e non torna nell'assedio; al finale Gorthak manca e Grimjaw torna indebolito (§0-bis, «Il comandante a 0 pf o meno»). Se fugge e un pregen lo insegue oltre il ponte o la rampa, quel pregen entra nell'orda da solo: il DM glielo dice, e lo lascia decidere |
-| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano. Lo finisce qualunque colpo a segno se è a 0 pf esatti, un colpo di grazia se è morente; vivo, la rocca lo tiene legato, e stasera non si interroga `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano. Lo finisce qualunque colpo a segno se è a 0 pf esatti, un colpo di grazia se è morente; vivo, la rocca lo tiene legato, e stasera non si interroga `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano fra i suoi, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **chiudono il Re al sicuro il Giorno 3** | il Re scende al cancello lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e quei round si aggiungono al suo tragitto (Scena 6, «Se i pregen lo trattengono») |
 | **esplorano il tunnel prima della ritirata** o mandano qualcuno a vederlo | il tunnel dietro la statua si apre solo spingendo la statua (Scena 7), e il Re non vuole che si apra prima del Giorno 3: chi lo apre di notte lo apre anche per l'orda. Se insistono e il Re cede, Dara in avanscoperta trova le tracce dei bugbear (Sopravvivenza CD 20 con Seguire Tracce): vale come la divinazione (§0), un'azione preparata a testa al round 1 della Scena 8 |
 | **evacuano i feriti e i civili prima** | i civili sono già al Cuore da prima dell'assedio; quanti, lo ha deciso il Consiglio della Sessione 1 (`ARC08-DEF-1`, Scena 5). I feriti restano: il tunnel non si apre (sopra), e i 90 della ritirata li comprendono già |
-| **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
+| **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il bivacco dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
 | **combattono il drago sulla piattaforma** dopo il soffio | se è atterrato su un bastione, è la mappa: 337 pf (meno i danni), gli attacchi in mischia di A.5, e se ne va sotto i ~230. Morirebbe solo coi dadi di un altro mondo, e allora vale `ARC08-02`, «Esito della battaglia»: l'orda ha un drago in meno nel finale, a Rethmar |
 | **lasciano il Re e salvano i nani** | si può: il Re ordina di lasciarlo, e lo dice sul serio. Se i pregen obbediscono, il Re muore sulla piattaforma e vale `ARC08-10` §2 |
 | **portano il Re per un'altra via** | una c'è, e al Re non serve: il corridoio della fucina (M7-D), da cui passa anche la ritirata: ci scendono i nani che hanno sbarrato la porta dell'atrio, coi due fabbri anziani `[CANONE — DM 2026-12-23]`. Per portarci la barella bisogna togliere le sbarre a un portone di 6 m con l'orda in cortile, e dietro al Re entrano gli orchi; la statua invece si richiude. Il DM lo dice prima che ci provino `[INFERRED — È il portone dell'atrio a impedire al Re la via del livello −1?; base: la H3-1 lo dà sbarrato dall'interno e largo 6 m, e gli orchi lo sfondano; l'ultimo a entrare chiude la statua (Scena 7)]`. Altre non ce ne sono. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
@@ -3905,7 +3910,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
-**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
+**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23** in sella, senza scudo, 20% di mancarlo (*sfocatura*), pf **104** · Temp +16, Rifl +7, Vol +7 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110, con *forza del toro* e *arma corrotta*: contro i buoni ogni 20 naturale è critico) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
 
 **A.7 · Bugbear assassino** (×8)<!-- apparato --> · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`<!-- /apparato --> · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 

@@ -1435,6 +1435,103 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [x] i test dello strumento passano · `python3 -m pytest scripts/tests/test_indice_prompt.py -q`
     - [x] i rimandi nei due sensi fra albero, archi e Bestiario tornano · `python3 scripts/verifica_rimandi.py --check`
 
+### Ordine del repo (richiesta di Jfs del 30/12)
+
+Il lavoro entrava su main senza chiudere il suo nodo, e alcuni piani non avevano un nodo che li portasse a chiusura.
+I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-073.
+
+- [ ] **R-409** Due controlli non bloccanti: un piano aperto senza nodo, e un nodo coi criteri veri e la PR unita senza Visto
+  - Padre: G · Resp: `piattaforma` → `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: `diff_nodo` ammette una PR di Visti a lotto, al massimo 10 nodi, che aggiunge solo righe Visto e caselle già provate, oppure «Resta-aperto:» con la prova che non passa e che cosa manca, con accanto a ogni nodo l'esito della prova rilanciata (l'eccezione sta in ADR-0161). `scripts/piano_ripresa.py --appesi` elenca le due cose con un numero per ciascuna, ha i suoi test e gira in `piano.yml` come avviso che non boccia.
+  - Misura: `python3 scripts/piano_ripresa.py --appesi`; oggi l'opzione non esiste.
+  - Criteri:
+    - [ ] il comando ha i test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k appesi`
+    - [ ] il lotto di Visti ha la prova che passa e quella vietata · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k lotto_visti`
+    - [ ] l'eccezione è nell'ADR del piano · `grep -qi 'lotto di Visti' plans/adr/ADR-0161-*.md`
+    - [ ] il passo è in CI · `grep -q -- '--appesi' .github/workflows/piano.yml`
+
+- [ ] **R-410** I Visti arretrati: ogni nodo finito su main ha il suo, o dice perché resta aperto
+  - Padre: F · Resp: `autore-documenti`, prove rilanciate prima di ogni Visto · Dip: R-409 · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ogni nodo con la PR entrata e i criteri spuntati o non verificabili ha il Visto, oppure il motivo per cui resta aperto. I nodi coi criteri tutti a comando si firmano a lotti, al massimo 10 per PR contando anche i «Resta-aperto:» (ADR-0161, «lotto di Visti»); gli altri una PR per nodo.
+  - Misura: `python3 scripts/piano_ripresa.py --appesi`: il conto dei nodi da firmare. Partenza del 30/12: circa 55 (22 coi criteri veri, 25 con soli criteri non verificabili, 8 senza criteri).
+  - Criteri:
+    - [ ] nessun nodo con la PR unita e i criteri a comando resta senza Visto né motivo · `python3 scripts/piano_ripresa.py --appesi --check --senza-prove`
+
+- [ ] **R-411** Piani d'infrastruttura senza nodo: ambiente, pipeline delle mappe, collaudo, resa e asset, mestiere del cartografo
+  - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `cartografo` o `piattaforma` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ognuno dei cinque piani è chiuso in `plans/INDEX.md`, assorbito in un nodo che lo dice, o fermo (⏸) con scritto che cosa lo tiene.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle cinque righe di `plans/INDEX.md`; oggi 0 su 5 chiuse o ferme.
+  - Criteri:
+    - [ ] nessuna delle cinque righe è ancora aperta · `! grep -E '^\| \[(PIANO-AMBIENTE-RIPRODUCIBILE|PIANO-INTEGRAZIONE-PIPELINE-MAPPE-3-MODALITA|PIANO-COLLAUDO-E-GENERAZIONE-MAPPE|PIANO-RESA-E-ASSET-DELLE-MAPPE|RICERCA-MESTIERE-CARTOGRAFO-E-ILLUSTRATORE)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-AMBIENTE-RIPRODUCIBILE|PIANO-INTEGRAZIONE-PIPELINE-MAPPE-3-MODALITA|PIANO-COLLAUDO-E-GENERAZIONE-MAPPE|PIANO-RESA-E-ASSET-DELLE-MAPPE|RICERCA-MESTIERE-CARTOGRAFO-E-ILLUSTRATORE)\]' plans/INDEX.md) -ge 5`
+
+- [ ] **R-412** Piani di metodo e di testo senza nodo: banchi, secondo lettore, archi senza testo, marcature, qualità misurabile, schede dei prompt
+  - Padre: F · Resp: thread «Chiusura piano…», uno alla volta, con `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Ognuno dei sei è chiuso, assorbito o fermo (⏸) col motivo. Il testo di gioco che ne esce passa da `autore-prosa-gioco`.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle sei righe di `plans/INDEX.md`; oggi 0 su 6.
+  - Criteri:
+    - [ ] nessuna delle sei righe è ancora aperta · `! grep -E '^\| \[(PIANO-PORTARE-IL-MESTIERE-DEI-BANCHI|PIANO-CODA-DEL-SECONDO-LETTORE|RICERCA-ARCHI-SENZA-TESTO|RICERCA-MARCATURE-INFERRED|RICERCA-QUALITA-MISURABILE|RICERCA-SCHEDE-PROMPT)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-PORTARE-IL-MESTIERE-DEI-BANCHI|PIANO-CODA-DEL-SECONDO-LETTORE|RICERCA-ARCHI-SENZA-TESTO|RICERCA-MARCATURE-INFERRED|RICERCA-QUALITA-MISURABILE|RICERCA-SCHEDE-PROMPT)\]' plans/INDEX.md) -ge 6`
+
+- [!] **R-413** Il piano del Drappo di Tarsilia: le voci che restano aspettano una serata giocata
+  - Padre: F · Resp: Jfs per la prova, poi thread «Chiusura piano…» · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; 15 caselle aperte nel piano · Milestone: continuo
+  - Chiusura: Dopo una prova al tavolo il piano si chiude o taglia le voci che non servono.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato della riga in `plans/INDEX.md`.
+  - Criteri:
+    - [ ] la riga non è più aperta · `! grep -E '^\| \[(PIANO-DRAPPO-DI-TARSILIA)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-DRAPPO-DI-TARSILIA)\]' plans/INDEX.md) -ge 1`
+
+- [!] **R-414** Piani mai avviati: vendibilità, marcatura degli incontri, pipeline ibride. Si parcheggiano o si avviano
+  - Padre: F · Resp: Jfs sceglie su card, più avanti · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; le prove sulle pipeline ibride stanno in R-288 · Milestone: continuo
+  - Chiusura: Jfs ha detto per ciascuno se si parcheggia o si avvia, e `plans/INDEX.md` lo dice.
+  - Misura: `grep -c . plans/INDEX.md` legge il file; la misura è la colonna Stato delle tre righe di `plans/INDEX.md`.
+  - Criteri:
+    - [ ] le tre righe dicono ferme o avviate · `! grep -E '^\| \[(PIANO-VENDIBILITA|PIANO-MARCATURA-DEGLI-INCONTRI|PIANO-PIPELINE-IBRIDE)\]' plans/INDEX.md | awk -F'|' '{print $4}' | grep -qE '🟡|🔵' && test $(grep -cE '^\| \[(PIANO-VENDIBILITA|PIANO-MARCATURA-DEGLI-INCONTRI|PIANO-PIPELINE-IBRIDE)\]' plans/INDEX.md) -ge 3`
+
+- [ ] **R-415** Le PR vecchie si riallineano e si uniscono, o si chiudono: #711 #712 #715 #718 #957 #963 #1044
+  - Padre: F · Resp: coordinatore per l'ordine e il sì alle chiusure · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12; `PIANO-RIPRESA-PR-ABBANDONATE.md` · Milestone: continuo
+  - Chiusura: Nessuna delle sette è aperta. Si chiude senza unire solo ciò il cui contenuto è già su main (sì di Jfs del 5/12) o ciò che Jfs nomina.
+  - Misura: `gh api` sullo stato delle sette; oggi 7 aperte.
+  - Criteri:
+    - [ ] le sette non sono più aperte · `for n in 711 712 715 718 957 963 1044; do test "$(gh api repos/gsamuele78/RumblingStone/pulls/$n --jq .state)" = closed || exit 1; done`
+
+- [ ] **R-416** I rami senza una PR aperta hanno un esito scritto: recuperare o superato (32 rami)
+  - Padre: F · Resp: `general-purpose` in sola lettura, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Il file degli esiti, `ESITI.md` nella cartella `rami-2026-12-30` degli esperimenti (da creare), dà per ogni ramo l'esito con la prova. La cancellazione non è compresa: serve un sì di Jfs che nomini i rami. `campaign-group-rumblingstone-dm-gianfranco` l'ha cancellato Jfs il 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGKRseL7D2gdMNAGY9vA8RUB): la voce fra i «morti» di `plans/rami-di-gruppo.json` resta e prende la nota «cancellato».
+  - Misura: `ls plans/esperimenti`; rami con un esito sul totale, oggi 0 su 32.
+  - Criteri:
+    - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
+
+- [ ] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
+  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+  - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
+  - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
+  - Criteri:
+    - [ ] la barra è nel README · `grep -q 'Prossima versione' README.md`
+    - [ ] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+
+- [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
+  - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo
+  - Chiusura: `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta e i cicli, avvisa sui nodi `[!]`, sulle dipendenze senza release e sui nodi spostati due volte; il campo `Spostato:` registra gli spostamenti; la regola sta in ADR-0205.
+  - Misura: `python3 scripts/piano_ripresa.py --check`.
+  - Criteri:
+    - [ ] ogni caso ha il suo test · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "Stalli or ciclo"`
+    - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
+    - [ ] la regola è nell'ADR · `grep -qi 'stallo' plans/adr/ADR-0205-*.md`
+
+- [ ] **R-419** Il test a tempo dei segnali ai server MCP non cade sotto carico
+  - Padre: G · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-30 · Fonte: suite completa del 30/12 con `-n 4`: 3 sottocasi rossi di `test_sigterm_e_sighup_fermano_i_tool_di_ogni_server` («il nipote è ancora vivo»), 52 passati col file da solo · Milestone: continuo
+  - Chiusura: l'attesa del test regge una macchina carica senza nascondere un processo che resta vivo; il commento della correzione cita il nodo. Il test non si salta e non si mette in quarantena.
+  - Misura: `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`; la suite intera con `-n 4`, 3 sottocasi rossi il 30/12.
+  - Criteri:
+    - [ ] la correzione cita il nodo · `grep -q 'R-419' scripts/tests/test_mcp_sola_lettura.py`
+    - [ ] il file passa con 4 processi · `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`
+
+- [ ] **R-420** Lotto K: l'incontro tarato sulla composizione del gruppo
+  - Padre: E · Resp: `integratore-dm`, poi `regolista` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: scelta di Jfs del 13/11 sulla card D5 (parte quando la v1.2.0 è chiusa), voce `generatore-lotto-k` di `plans/adozioni-in-attesa.json` · Milestone: continuo
+  - Chiusura: `suggest_encounter` ha un'opzione che tara l'incontro sul gruppo (pressione, non contromisure), dichiara per ogni PG su cosa ha presa e si rifiuta quando non ci riesce; a parità di seme l'uscita è la stessa. Il criterio è quello di `plans/PIANO-GENERATORE-CREATURE-E-PNG.md` §10.
+  - Misura: `python3 -m pytest -q scripts/tests -k composizione`.
+  - Criteri:
+    - [ ] i tre comportamenti hanno i loro test · `python3 -m pytest -q scripts/tests -k composizione`
+    - [ ] la voce è chiusa come adottata · `grep -A12 'generatore-lotto-k' plans/adozioni-in-attesa.json | grep -q '"stato": "adottata"'`
+
 ## 9. Ondata G · Questo piano e la sua misura
 
 - [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
@@ -2307,8 +2404,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
-- [ ] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
-  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
+- [x] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
+  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0 · Visto: #1007 · f15a665f · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
   - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
   - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
@@ -2380,7 +2477,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-322** Portare a zero le schede «non verificabili» che si possono provare da fonte legale, a lotti
-  - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.2.0
+  - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.6.0 · Spostato: v1.2.0→v1.6.0
   - Chiusura: ogni riga non verificabile ha una causa e una soluzione. Si chiudono i limiti del lettore e dei dati con fonte legale; dove la fonte non c'è (githyanki, orog, loxo, abishai azzurro, rocce dei giganti) la riga resta dichiarata con il motivo, per scelta di Jfs del 22/12 («opzione A»). Gli scarti si chiudono con una build legale al GS attuale, su card se cambiano i numeri.
   - Misura: `python3 scripts/verifica_scheda.py --json Bestiario` prima e dopo, violazioni 0, non verificabili in calo per causa. Lotto 1: da 86 a 80. Lotto 2: da 80 a 74. Lotto 3: da 74 a 73. Lotto 4: da 73 a 69. Lotto 5: da 69 a 67; delle 67, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga).
   - Criteri:
@@ -2744,6 +2841,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-385** Le conseguenze a lunga gittata si censiscono, si provano e hanno una scena che le riscuote, a partire dal debito della radice
+  - Padre: B · Canale: unstable · Resp: `custode-canone`, `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: richiesta di Jfs del 26/12, thread «Censire le conseguenze a lunga gittata» · Budget: 12 · Milestone: v1.6.0
+  - Chiusura: (1) Fauci riconosce solo l'ascia di Thorik nei master e nelle tabelle di riporto (card di Jfs del 26/12). (2) La scena del debito e le contraddizioni di peso 3 si scrivono dopo le card di Jfs.
+  - Misura: censimento del 26/12, 247 conseguenze uniche, 145 create e mai riscosse, 34 contraddittorie, prova del formato «torna in / viene da» 0 su 3 per intero (`non verificabile`: lettura una tantum, dati fuori dal repo).
+  - Limiti: il censimento è una lettura una tantum e non ha un controllo automatico; le copie `.hb.md` si allineano alla prossima rigenerazione dei booklet.
+  - Criteri:
+    - [x] a. nessun master o tabella di ARC-07 e ARC-08 dice che Fauci riconosce il gruppo · `! grep -rn "vi ha visti e riconosciuti\|Fauci \*\*vi riconosce" --include=*.md --exclude=*.hb.md --exclude-dir=_ARCHIVIO "07_il Portale Della Forgia Eterna" "08_La Battaglia Di Hammerfist"`
+    - [ ] b. la scena del debito è approvata da Jfs · `non verificabile: la prova è la scelta di Jfs`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
@@ -2811,13 +2918,13 @@ Richiesta di Jfs del 2026-12-28: le skill non impongono più una voce sola a ogn
 [PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md); qui ci sono ordine, dipendenze e prove.
 Vicini: R-363 (italiano, non traduttese), R-046 (voto cieco sul salto), R-040 (ARC-08 al 14°).
 
-- [ ] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
-  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo
+- [x] **R-386** Il piano sulla drammaturgia è nel repo e una prova su ARC-07 dice che cosa migliora
+  - Padre: J · Resp: `autore-documenti` · Dip: — · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §7-bis · Budget: 10 · Milestone: continuo · Visto: #1155 · c1a3394d · 2026-12-30 · thread «Rimettere in ordine piani, PR e rami»
   - Chiusura: piano, nodi e registri sono su main, con l'esito della prova e le pagine prima e dopo.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0; cinque box: al giro 1 il testo nuovo è scelto 1 volta su 5, al giro 2, coi fatti rimessi, 3 su 4; pilastro riconosciuto in 2 su 5 prima e dopo. Moradin e l'orizzonte nuovi, approvati da Jfs, sono in `ARC07-DEF-1`.
   - Criteri:
     - [x] a. l'esito è scritto, con i limiti · `test -s plans/esperimenti/riforma-drammaturgia-2026-12-28/ESITO.md`
-    - [ ] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
+    - [x] b. il piano è su main · `non verificabile: la prova è il Visto del merge`
 
 - [ ] **R-387** L1: la voce di una scena segue il pilastro che la guida, e i sensi sono il pavimento comune
   - Padre: J · Resp: `autore-documenti`, rilettura di `custode-canone` · Dip: R-386 · Dal: 2026-12-28 · Fonte: Jfs 28/12 in chat, `PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md` §6 e §6-bis · Budget: 20 · Milestone: continuo

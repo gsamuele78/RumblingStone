@@ -130,7 +130,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @livello BP17 ; 10,5 m
 @luogo Hammerfist, cortile interno
 @quota 620 m ; s.l.m., il cortile interno
-@dislivello 20 m ; sul cortile esterno, oltre la scarpa
+@dislivello +20 m ; sul cortile esterno, oltre la scarpa
+@cartellino T13 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AJ34 ; cortile esterno | +80 m (600 m s.l.m.)
 @deroga oggetti/fuoco-enorme ; sono incendi delle baracche ai lati della Porta Interna, non fuochi da campo: 6 × 3 m ciascuno
 @deroga oggetti/porta-enorme ; la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2
 @torretta D26-F28 ; rinforzata S ; rinforzata N
@@ -725,6 +727,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Ondata 3: bugbear in aggiramento est ; AJ5 AQ11 AQ18 ; #8c2fb8
 @path Grimjaw e le guardie (round 12): dalla porta al centro dello schieramento ; AG2 AG6 AG12 AG18 ; #1a1a1a
 @zone AF26-AJ30 ; Altare di Moradin: piattaforma circolare 6 m, +3 m, pietra nera con rune d'oro
+@cartellino AH28 ; altare di Moradin | +3 m
 @zone U12-W14 ; Pilastro della volta (4,5 m di lato)
 @zone AQ12-AS14 ; Pilastro della volta
 @zone U42-W44 ; Pilastro della volta
@@ -790,9 +793,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Quota | Chi/cosa | Meccanica |
 |---|---|---|
 | +80 m (600 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`) | Fronte sud della fortezza / cancello riconquistato, fossato e ponte (righe 01-04 della MAPPA 4) | punto di partenza della carica |
-| +80 → +50 m | Pendio di circa il 27% fra le mura e la linea hobgoblin (riga 39, ~110 m più a sud; 30 m su 110 m); la strada a tornanti larga 6 m scende al 15% e la carica la taglia di traverso sul prato | **carica in discesa:** velocità +50% (contatto in 2 round invece di 3); carica +2 al tiro per colpire e nessun bonus ai danni (SRD), altura +1; i bonus morali non si sommano, vale il più alto (guida § Carica, totale +7, +11 con la benedizione sacra); nemici in mentalità di ritirata **−2 CA** |
+| +80 → +50 m | Pendio di circa il 27% fra le mura e la linea hobgoblin (riga 39, ~110 m più a sud; 30 m su 110 m); la strada a tornanti larga 6 m scende al 15%: sul prato la tagliano solo gli arieti, chi va a piedi tiene la strada | **carica in discesa:** fino a 45 m a round in sella (di corsa), 27 m a piedi (contatto al round 6 in sella, all'8 a piedi); carica +2 al tiro per colpire e nessun bonus ai danni (SRD), altura +1; i bonus morali non si sommano, vale il più alto (guida § Carica, totale +7, +11 con la benedizione sacra); nemici in mentalità di ritirata **−2 CA** |
 | +50 → +20 m | Resti Mano Rossa (~400) schierati sul pendio, righe 39-55; la riga 68 è a circa +20 m | morale −6 dopo il Cuore della Montagna |
-| 0 m (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`) | La piana, 300 m a sud delle mura, fuori mappa; gli accampamenti dell'orda stanno a 500 m-1 km dalle mura | dove finisce la rotta |
+| 0 m (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`) | La piana, 300 m a sud delle mura, fuori mappa; i bivacchi dell'orda stanno a 500 m-1 km dalle mura | dove finisce la rotta |
 | 0-60 m (verticale) | Battaglia aerea | vedi VISTA ALTITUDINI nella MAPPA 4 REVISED |
 
 **Preparazione (read-aloud e discorso di Re Thorek):** guida § Sessione 4 — "FRATELLI! Oggi non moriamo — oggi VINCIAMO!" (+4 morale; non si somma ad altri bonus morali, vale il più alto: SRD).
@@ -902,17 +905,19 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 15 ; AJ44 ; GRIMJAW + guardie orog (solo se nel 3B ha suonato la ritirata)
 @mark 16 ; R40 ; Capitani su worg, 2 (posizione suggerita: R40-R41)
 @mark 17 ; AQ40 ; Capitani su worg, 2 (posizione suggerita: AQ40-AQ41)
-@path Carica centrale del cuneo (Thorik in punta) ; AD11 AD37 ; #1d6fd8
-@path Ala sinistra (Tordek + 30) ; Y9 Y37 ; #1d6fd8
-@path Ala destra (Hella + 2 Treant + 30) ; AI9 AI37 ; #1d6fd8
+@path Carica centrale del cuneo in sella (Thorik in punta) ; AD11 AD37 ; #1d6fd8
+@path Ala sinistra (Tordek + 30: si schiera, poi in colonna da AD05) ; AD05 AW16 Y29 Y37 ; #1d6fd8
+@path Ala destra (Hella + 2 Treant + 30: si schiera, poi in colonna da AD05) ; AD05 AW16 AI23 AI37 ; #1d6fd8
 @path Picchiata e presa di Fauci su Thorik (vendetta di sangue) ; G17 AD37 AD31 ; #8c2fb8
 @path Rotta degli orchi verso sud ; AD47 AD65 ; #d62828
 @zone N1-AU2 ; Hammerfist - fronte sud riconquistato, 102 m (600 m s.l.m., +80 m sulla piana; misure: tabella MISURE in L2)
 @zone AB30-AG32 ; Zona dove cade Thorik e atterra Fauci (round 20-21)
 @tipo strategica esterno
 @luogo Hammerfist, pendio sud
-@quota 570 m ; s.l.m., la linea hobgoblin alla riga 39
+@quota 570 m ; s.l.m. circa, la linea hobgoblin alla riga 39
 @dislivello +50 m ; sulla piana, che comincia 300 m a sud delle mura, fuori mappa
+@cartellino F3 ; fossato e cancello | +80 m (600 m s.l.m.)
+@cartellino F39 ; linea hobgoblin | +50 m (circa 570 m s.l.m.)
 ```
 
 ### 🦅 VISTA ALTITUDINI (battaglia aerea simultanea, 0-60 m):
@@ -926,10 +931,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### ⚔️ FASI (round per round):
 *La stessa linea del tempo della guida, § Incontro 4A* `[CANONE — DM 2026-10-19, D9]`:
-1. **1-3 Bastioni e apertura:** discorso del Re (round 1), il cuneo si forma; in aria i gufi aprono (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4
-2. **4-5 Discesa:** il cuneo scende il pendio (45 m/round in discesa); la Cantata di Tempestas e i fulmini di Orion
-3. **6-10 Urto e convergenza:** al round 6 il cuneo tocca la prima linea hobgoblin (rotte blu → linea ⚔ riga 37); strafing dei gufi ai round 6-8; Thorik ingaggia Gorthak
-4. **11-17 Logoramento:** gufi, fulmini e Artemis logorano Fauci in quota; a terra il cuneo spinge. Fauci non fugge
+1. **1-3 Bastioni e apertura:** discorso del Re (round 1), il cuneo si forma e le ali a piedi partono (round 1; senza arieti parte prima il cuneo, al 2, e le ali lo seguono al 4); in aria i gufi aprono (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4
+2. **4-5 Discesa:** gli arieti tagliano i tornanti sul prato, Cavalcare CD 10, e chi fallisce inciampa `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti]`; sono circa 80 m invece di 160 per la strada, **fino a 45 m a round in sella (di corsa), 27 m a piedi**; la Cantata di Tempestas e i fulmini di Orion
+3. **6-10 (a piedi 8-12) Urto e convergenza:** al round 6 gli arieti toccano la prima linea hobgoblin (rotte blu → linea ⚔ riga 37), al 7 arrivano le ali; senza arieti il cuneo urta all'8 (9 se perde il passo ai gomiti) e le ali arrivano al 10 (11), contro una linea che non si muove `[CANONE — DM 2026-12-30, card «linea hobgoblin»: resta dov'è]`. Tempi, numeri e domande aperte: guida § 4C, «Scheda del fronte»; strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto 8-10); Thorik ingaggia Gorthak ai round 6-10, a piedi 8-12 `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]`
+4. **11-17 (a piedi 13-17) Logoramento:** gufi, fulmini e Artemis logorano Fauci in quota; a terra il cuneo spinge. Fauci non fugge
 5. **18-20 La picchiata e la presa:** Fauci scende per scelta su Thorik, sulla linea ⚔ o contro Gorthak, con Attacco in Volo: morso e presa al round 18, salita con lui in bocca al 19, soffio sui compagni e caduta al 20, sulla zona ⚡ (AB30-AG32), alle spalle della punta, a circa 30 m dalla linea (scheda, «La presa di Thorik», una volta). Al round 21 atterra lì per finirlo. Tremore: Equilibrio CD 15 entro 9 m. I PG convergono in 2 round
 6. **21-23 Duello finale:** Thorik + Tordek + Artemis + Hella; Fauci a terra fa l'attacco completo (6 attacchi: morso, 2 artigli, 2 ali, coda; sospeso in volo niente ali, SRD). Se i PG volano con le pozioni, combatte in aria e non fugge. A fine round 23, la vittoria
 
@@ -953,7 +958,7 @@ Tempesta che si dissolve, gufi che atterrano presso il cancello, ~500 nemici cad
 | Stato | Trigger | Cosa cambia | Effetto |
 |---|---|---|---|
 | A — Pre-carica ("4X") | — | com'è disegnata | discorso del Re (+4 morale) |
-| B — Urto | round 4-6 | cuneo giù per il pendio e sulla linea ⚔ al round 6 | carica +2 al tiro (SRD); prima linea cede |
+| B — Urto | round 4-7 in sella, 4-10 a piedi | cuneo giù per il pendio e sulla linea ⚔ al round 6 (a piedi 8); le ali al 7 (a piedi 10) | carica +2 al tiro (SRD); prima linea cede |
 | C — La picchiata | round 18-20 | Fauci prende Thorik in bocca e lo lascia cadere nella zona ⚡ | duello finale ai round 21-23 |
 | D — Rotta | drago fuori gioco / Gorthak caduto | 400 superstiti in fuga verso sud | inseguire (100% perdite nemiche) o lasciar fuggire (80% scappa); in tutti e due i casi l'orda perde i 900 dell'avanguardia (D11) |
 | E — Vittoria ("4B") | fine round 23 | campo della memoria | epilogo agrodolce (guida § La Vittoria Agrodolce) |

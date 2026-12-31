@@ -313,15 +313,15 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *LM Umanoide Medio (Goblinoide)*
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22; 21 senza scudo
+**CA:** 23 (+1 Des, +9 armatura, +2 naturale da *pelle coriacea*, +1 deflessione), contatto 12, colto alla sprovvista 22; in sella tiene la lancia a due mani e lascia lo scudo appeso (a piedi, con la spada a due mani, 23; 25 solo se imbraccia lo scudo, e allora con la spada bastarda a una mano ha −4) `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»: in sella senza scudo, pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta]`
 **PF:** 104 (11d10+44)
-**TS:** Tempra +15, Riflessi +6, Volontà +6 (Tempra: Gue 5, Cos 4, GN 4, Car 2; Riflessi: Gue 2, Des 1, GN 1, Car 2; Volontà: Gue 2, Sag 1, GN 1, Car 2. Guardia Nera = Blackguard SRD, Tempra buona, Riflessi e Volontà deboli)
+**TS:** Tempra +16, Riflessi +7, Volontà +7. Tempra: Guerriero 5, Costituzione 4, Guardia Nera 4, Benedizione oscura (Car) 2, mantello 1. Riflessi: Guerriero 2, Destrezza 1, Guardia Nera 1, Car 2, mantello 1. Volontà: Guerriero 2, Saggezza 1, Guardia Nera 1, Car 2, mantello 1. (Guardia Nera = Blackguard SRD: Tempra buona, Riflessi e Volontà deboli.)
 
 **Velocità:** 6m (in armatura completa)
 **Attacco Base:** +11; **Lotta:** +15
 **Attacco:** *Lancia da cavaliere +1* +17 in mischia (1d8+7/x3; in carica in sella, con Carica Devastante (*Spirited Charge*, SRD), danni tripli) o *Spada bastarda +1* a due mani +16 (1d10+7/19-20)
 **Attacco Completo:** *Lancia da cavaliere +1* +17/+12/+7 in mischia (1d8+7/x3)
-**Carica in sella:** +21, 3d8+66, critico 5d8+110 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): la lancia ha critico ×3 (SRD), quindi carica ×3 e critico ×3 fanno ×5 (ogni moltiplicatore dopo il primo aggiunge il suo valore meno uno: 3 + 2), cioè 5 × (1d8+22) = 5d8+110.
+**Carica in sella:** +21, 3d8+66, critico 5d8+110, con *forza del toro* già dentro. Il +21: BAB 11, Forza 22 +6, lancia +1, Arma Focalizzata +1, carica +2, posizione più alta +1, Punire il Bene +2, Attacco Poderoso −3 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso, *arma corrotta* sulla lancia: contro i buoni ogni 20 naturale è un critico, senza conferma). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): la lancia ha critico ×3 (SRD), quindi carica ×3 e critico ×3 fanno ×5 (ogni moltiplicatore dopo il primo aggiunge il suo valore meno uno: 3 + 2), cioè 5 × (1d8+22) = 5d8+110.
 
 **Caratteristiche:** For 18, Des 13, Cos 18, Int 12, Sag 12, Car 14
 
@@ -335,15 +335,17 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *   **Comando Tattico (Str):** Fornisce +2 morale agli attacchi degli alleati hobgoblin entro 9m.
 
 **Qualità Speciali:** Aura del male, Individuazione del bene, Uso dei veleni, Benedizione oscura (il Car ai TS, già contato).
-**Incantesimi da Guardia Nera (LI 4°; 2 di 1° al giorno, CD 12):** *Incuti Paura*, *Infliggi Ferite Leggere*.
+**Incantesimi da Guardia Nera (LI 4°; due di 1° al giorno (uno è per la Saggezza 12), CD 12, e uno di 2°, CD 13):** *arma corrotta*, *incuti paura*; di 2°, *forza del toro* (4 minuti).
 
 **Talenti:** Attacco Poderoso, Incalzare, Spezzare Migliorato, Combattere in Sella, Attacco in Sella, Carica Devastante, Arma Focalizzata (lancia da cavaliere), Arma Specializzata (lancia da cavaliere) (la scheda non li elencava; i primi tre sono i requisiti della Guardia Nera).
 
-**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), e una pozione di *forza del toro* (300 mo); in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
+**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), una pozione di *pelle coriacea* +2 (300 mo, LI 3°, 30 minuti) e una di *sfocatura* (300 mo, 20% di mancarlo per 30 round), un *mantello della resistenza +1*, le pozioni bevute prima di farsi vedere; in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
 
 > **Verifica 3.5 (scelta del DM, 2026-12-23)**: Guerriero 7/Guardia Nera 4 è legale. La Guardia Nera chiede BAB +6, Nascondersi 5 e Conoscenze (religioni) 2, e il guerriero li copre; Aura di Disperazione (arriva al 3° livello di Guardia Nera) e attacco furtivo (4°) restano. BAB, TS, CA e attacchi sono ricontati sull'SRD (la Benedizione oscura somma il Car ai TS). La carica in sella usa il +1 di terreno più alto (SRD, *Combat while Mounted*), Attacco Poderoso a due mani +2 per punto (SRD), e i moltiplicatori separati dal danno originale (SRD, *Multiplying Damage*).
 
-**Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Lancia *Incuti Paura* sul primo difensore che lo vede arrivare. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
+**In Sessione 4**, se le ha già usate nella Scena 6: le due pozioni sono finite (CA 21, nessuna *sfocatura*) e *forza del toro*, *arma corrotta* e Punire il Bene sono spesi, perché non ha riposato. Una seconda dose delle pozioni costa 600 mo, se il DM la vuole.
+
+**Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Nei passaggi precedenti i difensori l'hanno già visto: prima della Scena 6, fuori dal conto dei round, lontano e fuori tiro, beve le due pozioni e lancia *forza del toro* e *arma corrotta* sulla lancia: quattro azioni standard, in quattro round; durano tutti oltre il round 6 della scena. *Incuti paura* lo tiene per un difensore con 5 DV o meno: sugli eroi non ha effetto. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
 
 <div style="page-break-before:always"></div>
 
@@ -373,7 +375,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 **Abilità:** Intimidire +16, Cavalcare +3 `[CANONE — DM 2026-12-09, card]`
 **Equipaggiamento:** *Armatura Completa Demoniaca +2* (Resistenza al Fuoco 10), *Scudo Pesante in Acciaio +1 con Spuntoni*, *Spada Bastarda Demoniaca +1*, *Mantello della Resistenza +2*, *Arco Composito Lungo Poderoso +1 (+6 For)*, *Amuleto dell'Armatura Naturale +1*, *Anello di Protezione +1* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]` e 2 *Pozioni di Cura Ferite Gravi*.
 
-**Tattiche:** Grimjaw è un comandante, non un combattente solitario. Rimane sempre protetto dalle sue Guardie Nere Orog. Usa Tattico Superiore ogni round per potenziare le sue truppe. Attiva la Furia Comandante solo quando la battaglia raggiunge il suo culmine o viene ingaggiato personalmente. La sua morte causa un crollo del morale di -3 a tutto l'esercito. *Morale* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: non combatte fino alla morte. Sotto metà dei pf (61) ripiega dietro le Guardie Nere, e lì beve una *cura ferite gravi*; sotto un quarto (30), o se cade Fauci, suona la ritirata e torna al campo. Resta solo se Thorik lo ha sfidato davanti all'esercito: lì l'arroganza è più forte della prudenza.
+**Tattiche:** Grimjaw è un comandante, non un combattente solitario. Rimane sempre protetto dalle sue Guardie Nere Orog. Usa Tattico Superiore ogni round per potenziare le sue truppe. Attiva la Furia Comandante solo quando la battaglia raggiunge il suo culmine o viene ingaggiato personalmente. La sua morte causa un crollo del morale di -3 a tutto l'esercito. *Morale* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: non combatte fino alla morte. Sotto metà dei pf (61) ripiega dietro le Guardie Nere, e lì beve una *cura ferite gravi*; sotto un quarto (30), o se cade Fauci, suona la ritirata e torna fra i suoi. Resta solo se Thorik lo ha sfidato davanti all'esercito: lì l'arroganza è più forte della prudenza.
 
 > **Fonti e verifica 3.5**: l'**orog** non è nell'SRD
 > [Private source — Monsters of Faerûn]; il **Signore della Guerra** non è
@@ -866,7 +868,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *Nota sui talenti:* sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-17).
 **Abilità:** Osservare +18, Ascoltare +18 (+22 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale nanico ×10, non magico, senza bonus a Osservare (senza, dell'orda dal crinale si vede solo la massa).
 
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
@@ -2108,7 +2110,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 > | Capitani su worg | 4, coi loro worg | strafing («4 rimanenti»); quante unità di worg riders restano, il Registro non lo dice `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Altre «élite» | ~70 | l'Atlante dà 80 fra «giganti, ettin ed élite»: tolti i 10 qui sopra ne restano 70 senza nome. Proposta: le unità di worg riders dei 4 capitani (40) e 30 sergenti hobgoblin `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Incantatori | ~20 | Atlante («20 Maghi/Chierici»): i 15 Doom Hand warpriests delle strafing e 5 war adepts `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
-> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato al campo, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato fra i suoi, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 > | Fauci di Palude e il cavaliere | 1 + 1 | `ARC08-02` §1; pf di partenza qui sotto, «FAUCI DI PALUDE» |
 >
 > Della rotta del 3B arrivano al campo solo quelli usciti dalla porta di mithral prima che si chiudesse: sono già contati nei ~400.
@@ -2146,11 +2148,18 @@ RESA DEI CONTI FINALE (Round 12-15)
 > - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
-> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: il cuneo scende il pendio; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto sulla linea ⚔ della riga 37. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
-> - **Round 11-17**: logoramento, in aria e a terra. Fauci non fugge.
+> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
+> - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
+
+<!-- storico -->
+*Dal 2026-10-19 al 2026-12-30 l'urto era al round 6 per tutto il cuneo, a piedi, e le ali arrivavano con lui.*
+<!-- /storico -->
 
 ### **OBIETTIVO:**
 I Rumbling Stones guidano l'assalto finale fuori dalle caverne, coordinando con gli alleati aerei (gufi giganti + druido orso + bardo tempeste) per sconfiggere definitivamente l'esercito della Mano Rossa.
@@ -2404,7 +2413,7 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 **FORMAZIONE "TEMPESTA DI PIUME":**
 - **4 Gufi:** Attacchi in picchiata sui giganti (priorità alta)
 - **4 Gufi:** Strafing run sulle formazioni hobgoblin
-- **3 Gufi:** Supporto aereo per l'assalto nanico
+- **3 Gufi:** Supporto aereo per l'assalto nanico (round 6-8; a piedi, round 8-10)
 
 **CAPITANO LUNAPIENA (Leader dei Ranger):**
 - **Corno del Valhalla:** Evoca 2d4 barbari di 4° livello per 1 ora
@@ -2465,14 +2474,15 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 
 **FORMAZIONE DELLA CARICA EPICA:**
 ```
-CARICA NANICA DEVASTANTE (Round 4-10)
+CARICA NANICA DEVASTANTE (Round 4-10, a piedi 4-12)
            VISTA DALL'ALTO
 
          🏰 HAMMERFIST 🏰
               ⬇️⬇️⬇️
 
          FORMAZIONE A CUNEO
-    [GUERRIERO-👑] RE THOREK [👑]
+   [RE THOREK 👑] RETROGUARDIA
+          [GUERRIERO-👑]
       /                    \
    [MONACO]                [DRUIDO]
     /                        \
@@ -2495,7 +2505,6 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 **La Formazione di Carica Nanica:**
 
 **PUNTA DEL CUNEO:**
-- **Re Thorek Hammerfist** (centro)
 - **Il PG Guerriero con Corona** (flanking destro)
 - **Il PG Monaco Distruttore** (flanking sinistro)
 
@@ -2505,6 +2514,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 - **20 Guerrieri Nanici Élite**
 
 **TERZA LINEA:**
+- **Re Thorek Hammerfist**, in retroguardia: avanza con la colonna
 - **70 Nani Veterani** in formazione stretta
 - **Il PG Druido** con evocazioni animali
 - **Il PG Warlock** che fornisce copertura magica
@@ -2512,7 +2522,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 #### **Meccaniche della Carica Epica:**
 
 **BONUS DELLA CARICA** *(regole SRD e regolamento di massa, `ARC08-02` §4)*:
-- **Morale: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Nel regolamento di massa il morale di un'unità va da −5 a +5.
+- **Morale, per il singolo nano: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Per un'unità, nel regolamento di massa, i modificatori invece si sommano, da −5 a +5.
 - **Benedizione di Moradin:** +4 sacro, solo se un incantesimo la dà davvero (`ARC08-02` §4, «Incantesimi di supporto»): senza l'incantesimo il +4 non c'è (SRD, i bonus vengono da una fonte).
 - **Carica:** +2 al tiro per colpire (SRD); nessun bonus ai danni.
 - **Terreno in discesa:** +1 al tiro per colpire dall'altura (SRD).
@@ -2523,9 +2533,128 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 > *"La carica nanica colpisce le linee nemiche come un martello divino che si abbatte su un'incudine. Gli hobgoblin, già demoralizzati dai fulmini e dalle frecce, non hanno nemmeno il tempo di alzare le lance. Il suono dell'impatto è assordante: il clangore di cento asce che trovano il loro bersaglio, lo schianto di scudi che spezzano ossa, le grida di terrore dei nemici che vedono la morte negli occhi dei nani in carica."*
 
 **MECCANICHE:**
-- **Le tre unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, Guardia del Re +2 entro 9 m da Re Thorek, discorso +4: si sommano sulla scala, ma il tetto è +5), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
+- **Le due unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, discorso +4: si sommano sulla scala, ma il tetto è +5; la Guardia del Re, +2 entro 9 m da Re Thorek, all'urto non conta, perché il Re è in retroguardia), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
 - **Impatto Psicologico:** Nemici devono TS Volontà CD 20 o Panicked
-- **Breakthrough:** Linee nemiche si spezzano istantaneamente
+- **Breakthrough:** un reparto nemico si spezza quando perde i suoi PFU (guida, § 4C, «Scheda del fronte»)
+
+#### **Scheda del fronte: la carica, in sella e a piedi**
+
+*Per il DM. Vale fra l'urto e il round 17, col regolamento di massa di `ARC08-02` §4.*
+
+Si gioca in sella; la colonna «Senza arieti» serve se il DM li ha tolti di mezzo `[INFERRED — La versione a piedi si usa solo se il DM ha tolto gli arieti?; base: la card «arieti» del 2026-12-30 mette il cuneo in sella]`. Gli arieti sono venti, dieci per reparto.
+
+**L'ariete da guerra** è il rinoceronte dell'SRD rifatto: velocità 9 m, carica 18 m, di corsa 45 m col talento Correre. Per urtare al round 6 fanno un doppio movimento o una corsa ai round 4 e 5, quanto serve per fermarsi a 18 m dalla linea, e caricano al 6: chi corre non carica nello stesso round (SRD). `[INFERRED — Va bene questo ariete, con Correre al posto di Allerta?; base: lettura nostra, dalla bozza della variante montata; non è l'ariete di Rurik del Bestiario]`
+
+| | In sella | Senza arieti |
+|---|---|---|
+| **Chi urta per primo** | 2 reparti di nani d'élite sugli arieti | gli stessi 2 reparti, a piedi |
+| **Discesa** | dritti sul prato: doppio movimento o corsa ai round 4 e 5, carica (18 m) al 6 | 27 m a round, sulla strada larga 6 m |
+| **Le ali** (veterani) partono | round 1 | round 4, dietro il cuneo |
+| **Urto del cuneo** | **round 6** | **round 8** (9 se perde il passo ai gomiti) |
+| **Arrivo delle ali** | **round 7** | **round 10** (11) |
+
+- **Gli arieti sul prato.** Cavalcare **CD 10**; chi fallisce inciampa `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti, Cavalcare CD 10, urto al round 6]`. `[INFERRED — Che cosa costa l'inciampo a un reparto: un solo tiro per reparto, e chi fallisce arriva al round 7 senza il +2 della carica?; base: la card dice solo che inciampa; un nano d'élite non ha gradi in Cavalcare]`
+- **La linea hobgoblin** resta dov'è, in tutte e due le versioni `[CANONE — DM 2026-12-30, card «linea hobgoblin»: resta dov'è]`.
+- **I nostri.** Reparto d'élite: AU +9, DU 20, **12 PFU** se sono intatti, se no quelli del Registro (`ARC08-02` §6, `ARC08-10` §5.3). Re Thorek è in retroguardia: la sua Guardia del Re (entro 9 m) all'inizio non vale per chi urta.
+- **L'orda in campo.** Circa 400: la tabella «Chi è ancora in campo», all'inizio della Sessione 4 `[CANONE — DM 2026-10-19, D13]`.
+
+**Due valori che il DM regola**, prima dell'urto o mentre si gioca:
+
+1. **Quanti reparti nemici toccano il fronte**: 3, 4 o 6. Ognuno attacca una volta a round.
+2. **Il morale dei nani**: parte da +2 (`ARC08-02` §6); `ARC08-10` §5.3 aggiunge
+   +2 se la ritirata è stata in formazione, toglie 2 dopo una rotta (e la carica
+   costa un round in più); il discorso del Re aggiunge +4. Il tetto è +5.
+
+**Che morale resta.** Col discorso si è a +5, o a +4 dopo una rotta. Senza
+discorso, o col Re fuori gioco, si è a +4, +2 o 0 secondo com'è andata la
+ritirata, e +1 se i PG distruggono un'unità d'élite (`ARC08-02` §4).
+`[INFERRED — Il +2 della ritirata in formazione si somma al +2 della scheda del reparto?; base: ARC08-10 §5.3 distingue «+2», «senza bonus» e «shaken», quindi si legge sopra il morale di partenza]`
+
+**La Chiamata alle Armi.** Se al contatto il morale è +3 o meno (in pratica +2 o
+0), e il Re è cosciente ed entro 60 m (`ARC08-02` §2), spende **da sé** la prima *Chiamata alle Armi* (conta fra
+le tre del giorno), senza usare l'azione: per 5 round i nani hanno +5 a colpire
+e ai TS contro la paura. L'AU usa quel +5 al posto del morale; la DU no, e resta
+col morale che c'è. `[INFERRED — La Chiamata alle Armi scatta da sola al
+contatto quando il morale è +3 o meno, col Re già entro 60 m?; base: scelta del
+coordinatore del 2026-12-30: il Re parte in retroguardia e avanza con la
+colonna; la sua scheda dice già che spende la prima Chiamata se vede arrivare
+l'assalto]` Se il Re è fuori gioco (`ARC08-10` §5.3), niente Chiamata.
+
+Degli hobgoblin, i guerrieri sono cinque reparti: con sei sul fronte ce n'è
+almeno uno d'altro tipo. La fanteria (`ARC08-02` §5) è più dura, e contro di lei
+il fronte soffre già a +2.
+
+Quante volte su 100 i due reparti d'élite sono ancora in piedi (6 PFU o più) quattro round dopo l'urto:
+
+| Contro | Morale | 3 reparti | 4 reparti | 6 reparti |
+|---|---|---|---|---|
+| guerrieri | **+5** o **+4** | 100 | 100 | 100 |
+| guerrieri | **+2** | 100 | 100 | 97 |
+| guerrieri | **0** | 93 | 86 | 48 |
+| guerrieri | **0**, con la Chiamata | 95 | 88 | 51 |
+| fanteria | **+5** o **+4** | 100 | 100 | 98 o più |
+| fanteria | **+2** | 94 | 86 | 50 |
+| fanteria | **0** | 72 | 53 | 11 |
+
+`[INFERRED — Queste percentuali bastano per tarare il fronte?; base: plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py, 20.000 prove, senza ali né PG; ogni riga con tutti i reparti dello stesso tipo, guerrieri a morale +1 e fanteria a +2: col −6 della MAPPA 4, fuori dalla scala ±5, il fronte terrebbe sempre]`
+
+**Se il fronte cede.** Un reparto a 5 PFU o meno è in rotta: non attacca e ha −2 alla DU. `[INFERRED — Regola di casa: va bene la rotta a 5 PFU, con −2 alla DU?; base: non è in ARC08-02 §4; è la soglia usata nella simulazione qui sopra]` Quando sono in rotta tutti e due, oppure uno è distrutto e l'altro è sotto i 5 PFU, il DM ricorda al tavolo quello che ha ancora in mano:
+
+- **Guardia del Re** (`ARC08-02` §6): se il Re avanza a 9 m da un reparto d'élite, +2 al morale, su AU e DU.
+- **Il discorso del Re** (+4), se non l'ha ancora fatto.
+- **Chiamata alle Armi** (`ARC08-02` §2, 3 al giorno, azione standard): +5 di morale ad attacchi e TS contro la paura, per 5 round, ai nani entro 60 m.
+- **Comandare Unità** (`ARC08-02` §4): un PG accanto al reparto, Carisma **CD 15**, +2 all'AU del prossimo attacco.
+
+Il morale di un reparto non passa mai +5: a +5, per colpire serve solo Comandare Unità. Riserve di nani non ce ne sono: se il DM fa accorrere qualcuno dalle mura lo racconta, senza numeri.
+
+#### **L'ariete da guerra e chi lo monta**
+
+Al round 1, finito il discorso del Re, ogni giocatore sceglie per il suo PG se salire in sella: vale anche per Thorik `[CANONE — DM 2026-12-23: i nani possono caricare in groppa agli arieti, se i giocatori lo scelgono]`. Gli arieti sono venti per i due reparti d'élite, più uno per ogni PG che monta `[INFERRED — Nelle stalle ci sono fino a quattro arieti in più, uno per PG?; base: la bozza della variante montata]`. I due reparti vanno in sella in ogni caso `[INFERRED — I due reparti d'élite montano senza che nessuno scelga?; base: la card «arieti» del 30/12 mette il cuneo in sella]`; un PG in sella, al round 18, è già smontato `[INFERRED — Al round 18 chi ha caricato in sella è a piedi?; base: la presa di Fauci è scritta per Thorik a piedi]`.
+
+| Il PG va… | È sulla linea | Che cosa guadagna | Che cosa rischia |
+|---|---|---|---|
+| **in sella** | round **6**, col cuneo | la carica, e un ariete che combatte con lui | fino al 7 ha accanto solo i venti nani in sella |
+| **a piedi** | round **7**, se parte con le ali al round 1 | ha intorno i veterani | arriva a varco già aperto, o già chiuso |
+| **in volo**, solo coi suoi mezzi | round **6** | arriva con gli arieti e resta fuori dalla mischia | è un bersaglio in aria, fra i gufi |
+
+`[INFERRED — Chi vola arriva al 6 insieme agli arieti?; base: la bozza della variante lo fa arrivare con loro; il round è quello dell'urto di questa guida]` Gli arieti non volano, e nessuno presta ali: il DM lo dice prima di chiedere.
+
+All'urto ogni giocatore sceglie il bersaglio del suo PG e del suo ariete, fra quelli che raggiunge in linea
+retta `[SRD: Charge]` `[CANONE — DM 2026-12-30, sì di Jfs: l'ariete ha la sua scheda, il bersaglio lo sceglie ogni giocatore]`.
+
+```
+ARIETE DA GUERRA (il rinoceronte dell'SRD rifatto ad ariete):
+GS 4;
+N Animale Grande (spazio 3 m, portata 1,5 m), 8 DV;
+Iniz +0; Ascoltare +12, Osservare +1, visione crepuscolare;
+CA 19 (−1 taglia, +7 naturale, +3 bardatura di cuoio borchiato perfetta), contatto 9, impreparato 19;
+PF 76 (8d8+40);
+TS Temp +11, Rifl +6, Vol +3;
+Velocità 9 m; carica 18 m; corsa 45 m (Correre);
+Attacco Base +6; Lotta +18;
+Att Incornata +13 (2d6+12); in carica +15 (4d6+24, Carica Poderosa);
+For 26, Des 10, Cos 21, Int 2, Sag 13, Car 2.
+Talenti: Correre, Resistenza Fisica, Attacco Naturale Migliorato (incornata).
+```
+
+`[SRD: Rhinoceros]` per tutti i numeri, meno due cambi: la bardatura (+3 alla CA) e *Correre* al posto di *Allerta*, che toglie 2 ad Ascoltare e Osservare. `[INFERRED — Vanno bene la bardatura di cuoio borchiato perfetta e l'addestramento alla guerra?; base: la bozza della variante montata; il rinoceronte dell'SRD non ha né l'una né l'altro]` La domanda su *Correre* è nella «Scheda del fronte». Questa scheda vale solo per la carica.
+
+**Spinta**, al posto dell'incornata: prova di Forza a **+12**, **+14** in carica, contro la Forza del bersaglio. Se vince lo butta indietro di 1,5 m, e di altri 1,5 m ogni 5 punti di scarto se lo segue. Entrare nel suo spazio provoca attacchi di opportunità `[SRD: Bull Rush]`.
+
+**In sella** valgono queste regole per tutti, anche senza il talento Combattere in Sella `[SRD: Ride; Mounted Combat]`:
+
+| Che cosa | Come |
+|---|---|
+| guidare con le ginocchia, a mani libere | Cavalcare **CD 5**; se fallisce, una mano sulle redini per quel round |
+| far attaccare l'ariete e attaccare anche lui | Cavalcare **CD 10**, azione gratuita |
+| se l'ariete fa più di 1,5 m | il cavaliere ha **un solo attacco** in mischia |
+| in carica | **+2** a colpire, **−2** alla CA fino al turno dopo; danno doppio solo con la lancia da cavaliere |
+| contro chi è a piedi e più piccolo dell'ariete | **+1** a colpire in mischia; è già il +1 dell'altura, si conta una volta |
+| smontare | azione di movimento; gratuita con Cavalcare **CD 20**, a cui si toglie la penalità dell'armatura |
+| l'ariete cade o muore | Cavalcare **CD 15**, o **1d6** danni nella caduta |
+
+La discesa sul prato chiede la sua prova, CD 10: è nella «Scheda del fronte». I nani d'élite non hanno gradi in Cavalcare e tirano a **+1**, dalla Destrezza.
+
 
 
 <div style="page-break-before:always"></div>
@@ -2568,7 +2697,7 @@ DUELLO FINALE: GORTHAK vs FORMAZIONE
 - **Testa Centrale:** Ultimo comando alle truppe rimaste
 - **Testa Destra:** Cerca vie di fuga (ormai impossibili)
 
-**SE GRIMJAW È SOPRAVVISSUTO:** (se è stato abbattuto nell'assedio e riportato al campo: pf e scheda in `ARC08-DEF-2`, §0-bis, «I bonus»)
+**SE GRIMJAW È SOPRAVVISSUTO:** (se è stato abbattuto nell'assedio e riportato fra i suoi: pf e scheda in `ARC08-DEF-2`, §0-bis, «I bonus»)
 ```
 VENDETTA DEL GENERALE
 
@@ -2735,7 +2864,7 @@ CERIMONIA DELLE ASCE - TRAMONTO
 ```
 SCALA: Ogni carattere ~ 10 metri
 PENDIO: le mura sono 80 m sopra la piana; 300 m di pendio e una strada a tornanti.
-Gli accampamenti sono sulla piana, a 500 m-1 km, fuori mappa.
+I bivacchi sono sulla piana, a 500 m-1 km, fuori mappa.
                     NORD ↑
 
 ---------------------- 300m ----------------------
