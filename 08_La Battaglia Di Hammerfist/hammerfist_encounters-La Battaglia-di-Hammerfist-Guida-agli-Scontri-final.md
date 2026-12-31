@@ -752,7 +752,7 @@ SECONDA ONDATA (Round 5-6)
 **TATTICHE HOBGOBLIN:**
 - **Formazione:** +2 CA quando almeno 2 alleati adiacenti
 - **Flanking Coordinato:** +2 att quando attaccano dai lati
-- **Comandante:** Sergente fornisce +1 att a tutti entro 6m
+- **Comandante:** il sergente dà +1 di morale agli hobgoblin entro 3 m `[CANONE — DM 2026-10-23: si allinea al Bestiario]`
 
 **SFIDE TATTICHE:**
 I PNG devono decidere se:
