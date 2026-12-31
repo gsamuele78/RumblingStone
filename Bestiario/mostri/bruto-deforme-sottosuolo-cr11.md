@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 11
-tipo: Huge giant (earth), CE
+tipo: Huge giant (earth), archetipo Gigante, Barbaro 2, CE
 taglia: Enorme
 spazio: 4,5 m
 portata: 4,5 m
@@ -14,6 +14,7 @@ pf: 172
 pf-dado: 14d8+2d12+99
 ts: Temp +18, Rifl +5, Vol +7
 attributi: For 31 Des 13 Cos 23 Int 10 Sag 12 Car 11
+sensi: scurovisione 18 m, vista crepuscolare
 velocita: 15 m (movimento veloce)
 attacchi:
   - Mischia randello enorme +20/+15 (3d8+15)
