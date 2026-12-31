@@ -1813,7 +1813,7 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 - Preparazione emotiva per assumere i Rumbling Stones
 
 **EFFETTI DELLA SFERA:**
-- Tutti i nemici nell'area: TS Volontà CD 20 o Spaventati
+- Nemici nell'area: gli orchi tirano Volontà CD 25, gli hobgoblin hanno −2 per 5 round senza tiro `[CANONE — DM 2026-10-03, D38; DM 2026-12-24]`
 - Tutti gli alleati: Recuperano 2d8 PF e +6 morale (`[CANONE — DM 2026-10-18]`, come la scheda di Dana)
 - Area sacra: Effetto Consacration permanente
 
