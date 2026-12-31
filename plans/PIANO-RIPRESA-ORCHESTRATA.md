@@ -2900,8 +2900,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: le sezioni dei GS in `skills/dnd-35-srd/references/monsters.md` sono scritte da `scripts/build_tabella_gs.py` da `creature_base*.toml`; un controllo in CI boccia la tabella quando non coincide più coi dati; le colonne dei draghi prese da fonte ignota non ci sono più.
   - Misura: `python3 scripts/build_tabella_gs.py --check`.
   - Criteri:
-    - [ ] la tabella coincide coi dati · `python3 scripts/build_tabella_gs.py --check`
-    - [ ] il generatore ha i suoi test · `python3 -m pytest -q scripts/tests/test_tabella_gs.py`
+    - [x] la tabella coincide coi dati · `python3 scripts/build_tabella_gs.py --check`
+    - [x] il generatore ha i suoi test · `python3 -m pytest -q scripts/tests/test_tabella_gs.py`
 
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale
   - Padre: B · Canale: unstable · Resp: `integratore-dm` con `cartografo` e `art-director`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t, «questo vale per ogni mappa creata e per ogni immagine generata anche utilizzando kaggle») e 07:09 (sì: plugin che estendono le API di dm.py, secondo le buone pratiche della community) · Budget: 80 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: v1.6.0
