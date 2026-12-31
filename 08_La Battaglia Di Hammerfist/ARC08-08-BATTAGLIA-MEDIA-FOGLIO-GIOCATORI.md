@@ -18,7 +18,7 @@ Se non l'avete giocata, saltate questa tabella.
 
 | | Al ponte | Adesso |
 |---|---|---|
-| **Lo scopo** | far cadere 22 briganti | reggere sei round in due posti, il Mulino e il Granaio |
+| **Lo scopo** | far cadere 23 briganti | reggere sei round in due posti, il Mulino e il Granaio |
 | **Chi fa che cosa** | uno guida, l'altro fa il gesto | ognuno ha un reparto: a ogni round dà l'ordine **e** fa il gesto |
 | **I numeri** | quelli del ponte | sono altri: guardate solo i fogli del Mulino e del Granaio |
 | **Comandare** | +4 ai due reparti | +4 solo ai reparti del **vostro settore** |
@@ -150,7 +150,7 @@ all'**assalto** dei mercenari: è nella tabella dei cerchi. I Fanti hanno assalt
 
 **Il morale** si somma a tutti i dadi dei reparti, rossi e bianchi. Si segna sulla mappa: un
 sassolino sulla casella, che spostate quando il morale cambia. Cominciate con
-morale **2**: finché resta 2, ogni reparto ha +2.
+morale **1**: finché resta 1, ogni reparto ha +1.
 
 Il morale stasera può solo scendere. Sotto lo zero si toglie dai dadi, ma **mai più di 2**, anche se il sassolino è più giù. Comandare e Cantare si sommano a parte.
 Ai dadi degli eroi il morale non si somma mai.
@@ -198,7 +198,8 @@ anche andare all'urgenza e sfidare il capitano. Il canto di Nala e gli incantesi
 3. **Dite e scrivete.** Prima di tirare, ognuno scrive sul foglio ordine, gesto e cerchio scelto. Poi non si cambia più.
 4. **I gesti.** Comincia il Mulino, poi il Granaio. Chi canta o comanda lo dice per primo.
    Chi colpisce tira il suo dado rosso.
-5. **I dadi rossi.** Uno per reparto, lo tira il suo eroe, contro il cerchio di fronte. Chi ha già
+5. **I dadi rossi.** Uno per reparto, lo tira il suo eroe, contro il cerchio di fronte. Al quinto round
+   c'è l'ondata: il reparto che Tiene fa cadere **2** mercenari di quel cerchio, senza tirare, e contano per la tacca. Chi ha già
    tirato il rosso per il gesto lo tira di nuovo per il reparto: sono due tiri.
 6. **I dadi bianchi.** Il bianco è la difesa del reparto. Attaccano i cerchi ancora in piedi, e l'eroe di ogni
    reparto tira un bianco contro il suo. Se quel cerchio è caduto, o l'ha appena travolto la ruota, non si tira.
@@ -275,7 +276,7 @@ Dal secondo round guardate quanti mercenari vi mancano per non prendere la tacca
 usciranno numeri diversi. Qui si vede il Mulino; al Granaio si fa la stessa cosa.
 
 **1 · Il DM parla.** Davanti al Mulino ci sono due reparti di Fanti: difesa 20,
-assalto 30. Il morale è 2.
+assalto 30. Il morale è 1.
 
 **2 e 3 · Ne parlano, poi scrivono.** Yrsa e Nala danno tutte e due l'ordine
 **Colpire**. Per il gesto, Yrsa scrive **Combattere, sinistra**, Nala scrive **cantare**.
@@ -300,19 +301,19 @@ assalto 30. Il morale è 2.
 
 **5 · I dadi rossi.**
 
-- La Guardia, a sinistra. Il dado fa 4, e 4 + 11 + 2 del morale + 1 del canto =
-  **18**. È sotto 20, e non cade nessuno.
-- I Veterani, a destra. Il dado fa 9, e 9 + 10 + 2 + 1 = **22**. La supera di 2:
+- La Guardia, a sinistra. Il dado fa 4, e 4 + 11 + 1 del morale + 1 del canto =
+  **17**. È sotto 20, e non cade nessuno.
+- I Veterani, a destra. Il dado fa 9, e 9 + 10 + 1 + 1 = **21**. La supera di 1:
   cade **1** mercenario.
 
 **6 · I dadi bianchi.** I due cerchi sono in piedi, e attaccano.
 
-- La Guardia. Il dado fa 7, e 7 + 22 + 2 + 1 = **32**. Arriva a 30: nessuna perdita.
-- I Veterani. Il dado fa 3, e 3 + 21 + 2 + 1 = **27**. Resta sotto di 3: cade
+- La Guardia. Il dado fa 7, e 7 + 22 + 1 + 1 = **31**. Arriva a 30: nessuna perdita.
+- I Veterani. Il dado fa 3, e 3 + 21 + 1 + 1 = **26**. Resta sotto di 4: cade
   **1** soldato.
 
 **7 · Il conto.** Al Mulino sono caduti 2 + 1 = **3** mercenari. Ne servivano 4: il
-Mulino prende la sua **prima tacca**. Il morale resta 2, e il sassolino non si muove.
+Mulino prende la sua **prima tacca**. Il morale resta 1, e il sassolino non si muove.
 
 ```
    DOPO
@@ -491,7 +492,7 @@ Ordine dei turni    ______________________________________________
 IL MULINO: Yrsa e Nala
 Le tacche si segnano sulla mappa, accanto al nome del settore. Alla terza cade.
 
-MORALE   si segna sulla mappa, col sassolino. Vale per tutti, comincia da 2
+MORALE   si segna sulla mappa, col sassolino. Vale per tutti, comincia da 1
 
 SOLDATI PERSI   Guardia            □ □ □ □ □ □          Veterani di Nala   □ □ □ □ □ □
 
@@ -500,7 +501,8 @@ Colpire      rosso + 11   bianco + 22      rosso + 10   bianco + 21
 Caricare     rosso + 13   bianco + 20      rosso + 12   bianco + 19
 Tenere       non si tira  bianco + 26      non si tira  bianco + 27
 Caricare mai due round di fila. Se il reparto tiene, il suo eroe che combatte ha +4.
-             a ogni dado dei reparti sommate il morale, da -2 a +2
+Al round 5, l'ondata: il reparto che tiene fa cadere 2 mercenari di fronte.
+             a ogni dado dei reparti sommate il morale, da -2 a +1
 
 GESTO        Yrsa   Combattere: rosso + 23
              Nala   Combattere: rosso + 14
@@ -541,7 +543,7 @@ Ferito (nel prossimo round, -2 a Combattere): ______________________
 IL GRANAIO: Harbek e Dara
 Le tacche si segnano sulla mappa, accanto al nome del settore. Alla terza cade.
 
-MORALE   si segna sulla mappa, col sassolino. Vale per tutti, comincia da 2
+MORALE   si segna sulla mappa, col sassolino. Vale per tutti, comincia da 1
 
 SOLDATI PERSI   Veterani di Harbek   □ □ □ □ □ □        Balestrieri   □ □ □ □ □ □
 
@@ -550,7 +552,8 @@ Colpire      rosso + 10   bianco + 21      rosso + 9    bianco + 18
 Caricare     rosso + 12   bianco + 19      rosso + 11   bianco + 16
 Tenere       non si tira  bianco + 27      non si tira  bianco + 22
 Caricare mai due round di fila. Se il reparto tiene, il suo eroe che combatte ha +4.
-             a ogni dado dei reparti sommate il morale, da -2 a +2
+Al round 5, l'ondata: il reparto che tiene fa cadere 2 mercenari di fronte.
+             a ogni dado dei reparti sommate il morale, da -2 a +1
 
 GESTO        Harbek  Combattere: rosso + 13
              Harbek  Colpo infuocato o barriera di lame: scegliete un cerchio,

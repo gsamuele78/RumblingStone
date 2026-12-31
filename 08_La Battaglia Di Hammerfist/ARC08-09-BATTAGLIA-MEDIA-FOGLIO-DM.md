@@ -31,7 +31,7 @@ da quattro. Per voi uno da venti. Serve anche un **sassolino**, o una moneta, pe
 **Al tavolo**, in quest'ordine:
 
 1. Fate mettere i segnalini come nel disegno di `ARC08-08`. Voi mettete i quattro
-   cerchi di Fanti e scrivete **11** a matita accanto a ognuno. Fate mettere un sassolino sul **+2** del morale.
+   cerchi di Fanti e scrivete **11** a matita accanto a ognuno. Fate mettere un sassolino sul **+1** del morale.
 2. Leggete il riquadro e dite l'obiettivo: sei round, due settori da reggere.
 3. Se non hanno appena giocato la scaramuccia, fate leggere a uno dei giocatori «Un round intero, coi
    dadi», spostando i segnalini. Se l'hanno giocata, leggete insieme la tabella «Che cosa cambia
@@ -113,7 +113,7 @@ bruciato non serve neanche a lui.
 
 **Il rosso colpisce, il bianco difende il proprio reparto.**
 
-**Al round 1** davanti a ogni reparto c'è un cerchio di **Fanti**: 11 mercenari, difesa **20**, assalto **30**. Il morale è **2**: ai dadi si somma al massimo **+2**, e sotto zero si toglie al massimo **−2**, qualunque casella segni la mappa. Gli altri numeri dei mercenari sono al §2.
+**Al round 1** davanti a ogni reparto c'è un cerchio di **Fanti**: 11 mercenari, difesa **20**, assalto **30**. Il morale è **1**: ai dadi si somma al massimo **+2**, e sotto zero si toglie al massimo **−2**, qualunque casella segni la mappa. Gli altri numeri dei mercenari sono al §2.
 
 | Passo | Chi parla | Chi tira, e che dado | A che numero arrivare | Che cosa si segna, e dove |
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
@@ -202,7 +202,8 @@ round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
 ### Round 5 · Il freddo
 
-Prima degli ordini dite quante tacche ha ogni settore e, se il capitano non è stato sfidato, che restano due
+Prima degli ordini dite che i mercenari si buttano tutti avanti (l'ondata): in questo round il reparto che Tiene fa cadere 2
+mercenari del cerchio di fronte, senza tirare. Poi dite quante tacche ha ogni settore e, se il capitano non è stato sfidato, che restano due
 round per farlo.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -365,7 +366,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 
 | Regola di stasera | Nel libretto dell'assedio, che stasera non vale |
 |---|---|
-| Il morale comincia da **2** | si parte da quello che decide la campagna |
+| Il morale comincia da **1** | si parte da quello che decide la campagna |
 | ***Muro di pietra*** di Harbek: una volta, il suo settore non prende tacche in quel round | questo gesto non c'è |
 | ***Ispirare competenza***: Nala basta da sola dove servono due eroi | questo gesto non c'è |
 | Tacca sotto i **4** caduti per settore nei round 1 e 2, e sotto i **5** dal round 3 al 6, anche quando l'altro settore è caduto; niente tacca se sono caduti tutti i cerchi | sotto i 2 |

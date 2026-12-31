@@ -29,7 +29,7 @@ uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo pe
 1. Fate mettere i segnalini come nel disegno del fascicolo dei giocatori. Voi mettete due
    Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
-2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 22 briganti in quattro round.
+2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 23 briganti in quattro round.
 3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
    mentre legge. Poi rimettete tutto com'era.
 
@@ -64,9 +64,8 @@ anneriscono una casella per ogni caduto, in una fila sola: è il totale.
 Se un colpo fa cadere più briganti di quanti ne restano nel cerchio, contano solo
 quelli che c'erano: ditelo, e fate annerire le caselle giuste.
 
-**Un cerchio di Mazzieri basta.** I due cerchi di Tagliaborse fanno 22 briganti: se cadono tutti e
-due, i giocatori hanno vinto. Se invece cadono un cerchio di Tagliaborse e i Mazzieri, i caduti sono
-21 e ne manca uno solo. Il posto dei Mazzieri resta vuoto.
+**Servono anche i Mazzieri.** I due cerchi di Tagliaborse fanno 22 briganti, e ne servono 23. Chi li
+abbatte tutti e due deve ancora far cadere almeno un Mazziere.
 
 **Le due cose del posto.** Il paiolo e il parapetto rotto si usano una volta ciascuno in tutta la
 battaglia, e a farlo è un eroe, al posto del suo gesto.
@@ -98,7 +97,7 @@ tanti briganti cadono. Se il vostro dado fa **17 o più**, i caduti si dimezzano
 in giù: 5 diventano 2. L'altro incantesimo, la cura, non chiede dadi a voi.
 
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
-briganti, i 22 che servono per farli scappare, i nani a 7 e 5 soldati, il paiolo e il parapetto, il divieto di
+briganti, i 23 che servono per farli scappare, l'ondata del terzo round, i nani a 7 e 5 soldati, il paiolo e il parapetto, il divieto di
 Caricare due round di fila, Comandare a +4, il +4 all'eroe quando il reparto Tiene, l'eroe
 ferito che non subisce danni. Sull'ultima c'è una domanda nella pagina «Dopo la partita».
 Il +22 di Dara comprende *grazia del gatto*, solo al ponte.
@@ -142,7 +141,8 @@ entreranno quando cade il primo cerchio.
 
 ### Round 3 · Si fanno sotto
 
-Si gioca come il secondo. Prima degli ordini dite quante caselle mancano.
+Prima degli ordini dite quante caselle mancano, e che i briganti si buttano tutti avanti (l'ondata): in questo round il reparto che
+Tiene fa cadere 2 briganti del cerchio di fronte, senza tirare.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
@@ -166,16 +166,16 @@ fate?».
 La vittoria arriva **appena** si annerisce l'ultima casella: il round si ferma e i
 briganti non attaccano più. La sconfitta si controlla solo dopo i dadi bianchi.
 
-- **Vinta**: 22 caselle entro il quarto round. I briganti lasciano le mazze sul ponte e la donna resta un momento da
+- **Vinta**: 23 caselle entro il quarto round. I briganti lasciano le mazze sul ponte e la donna resta un momento da
   sola, sull'altra riva, prima di voltarsi. Nessuno la insegue.
-- **Persa dopo il quarto round con meno di 22 caselle annerite**. I quadrelli sono
+- **Persa dopo il quarto round con meno di 23 caselle annerite**. I quadrelli sono
   finiti: i nani si ritirano dietro il posto di guardia e il carro se ne va
   con tre ruote.
 - **Persa sul campo**: alla fine di un round tutti e due i reparti dei nani sono senza soldati. Lo stesso
   carro, ma con meno nani a guardarlo partire.
 
-**Quanto è incerta.** Chi sceglie sempre bene vince **95** volte su cento. Chi sceglie bene metà
-delle volte vince **70** volte su cento. Chi sceglie a caso, **30**. Le
+**Quanto è incerta.** Chi sceglie sempre bene vince **97** volte su cento. Chi sceglie bene metà
+delle volte vince **67** volte su cento. Chi sceglie a caso, **25**. Le
 vittorie arrivano al terzo o al quarto round, e si perde quasi sempre perché il tempo scade. Conto a
 tavolino, `[GENERATO]` da `ponte_v4.py` (500 partite per riga): manca ancora la prova al tavolo.
 

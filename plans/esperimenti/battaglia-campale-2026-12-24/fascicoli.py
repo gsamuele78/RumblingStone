@@ -114,7 +114,7 @@ def giocatori(mappe, immagini):
         disegno(immagini["a"], "84%", "Il tavolo pronto. Cerchi: i briganti. Quadrati: i nani. Tondi col volto: dove vanno gli esagoni degli eroi. Il cerchio da solo, sulla riva lontana, è dove aspettano i Mazzieri."),
         "",
         disegno(immagini["b"], "68%", "Alla fine del round 1: restano 7 briganti a sinistra e 9 a destra, e in ogni coppia chi guidava ora fa il gesto.")
-        + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventidue.",
+        + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventitré.",
         "#table(columns: (1fr, 1fr, 1fr), [*Round 1*], [*Prima*], [*Dopo*], [Difesa / assalto], [], [20 / 30], [Ordine], [], [Colpire], "
         "[Che gesto, e contro chi], [], [Combattere, sinistra], [Soldati persi], [nessuno], [uno])",
     ]
@@ -127,7 +127,7 @@ def giocatori(mappe, immagini):
     pro = ("= Il promemoria: tenetelo davanti\n\n#set text(size: 10.5pt)\n#grid(columns: (1fr, 1fr), gutter: 7mm,\n[*Rosso + ordine (o eroe), contro la difesa.*\n\n"
            + in_typst(tabelle[0], []) + "],\n[*Bianco + ordine, contro l'assalto.*\n\n" + in_typst(tabelle[1], []) + "])\n\n"
            + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:3]), []) + "], [" + in_typst("\n".join(voci[3:]), []) + "])\n"
-           + "\n*Caricare*: mai due round di fila. *Tenere*: se l'eroe della coppia combatte, ha +4. *Comandare*: +4 ai due reparti, mai lo stesso eroe due round di fila. *Paiolo* e *parapetto rotto*: una volta ciascuno in tutta la battaglia, e costano il gesto.\n")
+           + "\n*Caricare*: mai due round di fila. *Tenere*: se l'eroe della coppia combatte, ha +4. *Comandare*: +4 ai due reparti, mai lo stesso eroe due round di fila. *L'ondata*, al terzo round: il reparto che Tiene fa cadere 2 briganti di fronte, senza tirare. *Paiolo* e *parapetto rotto*: una volta ciascuno in tutta la battaglia, e costano il gesto.\n")
     mappa = f'#set page(flipped: true, margin: 6mm, numbering: none)\n#image("{immagini["mappa"]}", width: 100%, height: 100%, fit: "contain")'
     seg = f'#set page(flipped: false, margin: 0mm)\n#image("{immagini["segnalini"]}", width: 210mm)'
     return "\n".join([
@@ -174,10 +174,10 @@ def foglio_settore(testo, nome):
     primo, secondo = ("Yrsa", "Nala") if nome == "Mulino" else ("Harbek", "Dara")
     out = ["#set text(size: 11pt)\n#show table: set text(size: 10.5pt)\n", f"= Il foglio del {nome}\n",
            f"*{primo} e {secondo}.* #h(4mm) Le *tacche* si segnano sulla mappa, accanto al nome del settore: alla terza il settore cade.\n"]
-    out.append("*Morale*, per tutti: si segna sulla mappa, col sassolino. Comincia da 2.\n")
+    out.append("*Morale*, per tutti: si segna sulla mappa, col sassolino. Comincia da 1.\n")
     out.append("*Soldati persi*, annerite una casella per ognuno: \\\n" + " #h(6mm) ".join(f"*{r}* #h(2mm) #range(6).map(i => q).join(h(1mm))" for r in reparti) + "\n")
     out.append(f"#table(columns: (1fr, 1fr, 1fr, 1fr, 1fr), [*Ordine*], [*{reparti[0]}: rosso*], [*bianco*], [*{reparti[1]}: rosso*], [*bianco*], "
-               + " ".join("[" + "], [".join(o) + "]," for o in ordini) + ")\nA ogni dado dei reparti sommate il morale, da −2 a +2. " + regola_ordini(b) + "\n")
+               + " ".join("[" + "], [".join(o) + "]," for o in ordini) + ")\nA ogni dado dei reparti sommate il morale, da −2 a +1. " + regola_ordini(b) + "\n")
     out.append("#table(columns: (18mm, 1fr), [*Chi*], [*Gesto dell'eroe*], " + " ".join(f"[{a}], [{t}]," for a, t in voci) + ")\n")
     if nome == "Mulino":
         out.append("#q Nala ha cantato: da adesso +1 ai dadi dei due reparti.\n")
@@ -225,8 +225,8 @@ def media_giocatori():
            + in_typst(tabelle[0], []) + "],\n[*Bianco + ordine e morale, contro l'assalto.*\n\n" + in_typst(tabelle[1], []) + "])\n\n"
            + "*Alla fine del round*, settore per settore: devono essere caduti almeno *4* mercenari nei round 1 e 2, almeno *5* dal round 3 al 6. Se sono meno, una tacca, salvo che siano caduti tutti e due i cerchi o che, al Granaio, Harbek abbia usato il muro di pietra in questo round. Alla terza il settore cade.\n\n"
            + "*Caricare*: mai due round di fila. *Tenere*: se l'eroe del reparto combatte, ha +4. *Comandare*: +4 ai reparti del settore, mai lo stesso eroe due round di fila. "
-           + "*Ruota* e *barricata*: una volta ciascuna, si dicono al passo 2 e non costano il gesto.\n\n"
-           + "*Morale*: comincia da 2 e può solo scendere; ai dadi dei reparti toglie al massimo 2. −1 per un reparto senza soldati, −2 per un settore caduto, −2 per un'urgenza andata male, −1 per la sfida persa.\n\n"
+           + "*L'ondata*, al quinto round: il reparto che Tiene fa cadere 2 mercenari di fronte, senza tirare. *Ruota* e *barricata*: una volta ciascuna, si dicono al passo 2 e non costano il gesto.\n\n"
+           + "*Morale*: comincia da 1 e può solo scendere; ai dadi dei reparti toglie al massimo 2. −1 per un reparto senza soldati, −2 per un settore caduto, −2 per un'urgenza andata male, −1 per la sfida persa.\n\n"
            + "*Urgenza*: ci vanno due eroi qualunque, o Nala da sola, ed è il loro gesto. Se non ci va chi serve, morale −2 subito.\n\n"
            + "*Sfida al capitano*: una volta sola, al passo 2, con uno o due eroi, ed è il loro gesto. Vinta: a fine round se ne va e cancellate una tacca. Persa: resta, e il morale scende di 1.\n\n"
            + "#grid(columns: (1fr, 1fr), gutter: 7mm, [" + in_typst("\n".join(voci[:2]), []) + "], [" + in_typst("\n".join(voci[2:]), []) + "])\n")

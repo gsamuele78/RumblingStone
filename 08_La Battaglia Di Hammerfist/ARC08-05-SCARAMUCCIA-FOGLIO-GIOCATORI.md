@@ -27,10 +27,10 @@ e un dado da venti facce per il DM.
 
 Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 
-- **Vincete** appena cade il **ventiduesimo brigante**: gli altri scappano subito,
+- **Vincete** appena cade il **ventitreesimo brigante**: gli altri scappano subito,
   e il round non si finisce.
 - **Perdete** se alla fine di un round tutti e due i reparti sono senza soldati. Perdete anche se
-  dopo il quarto round i briganti caduti sono meno di 22: avete finito i quadrelli, i dardi delle
+  dopo il quarto round i briganti caduti sono meno di 23: avete finito i quadrelli, i dardi delle
   balestre.
 
 ## Le parole di stasera
@@ -155,7 +155,7 @@ all'**assalto** dei briganti. I Tagliaborse hanno assalto **30**.
 
 **Dove si segna.** Per ogni brigante caduto barrate una casella della fila
 stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
-ventidue. Il DM intanto scrive quanti briganti restano, accanto al cerchio.
+ventitré. Il DM intanto scrive quanti briganti restano, accanto al cerchio.
 
 I soldati persi si segnano due volte. Chi guida scrive sul foglio quanti ne ha persi in quel round,
 nella colonna «Soldati persi». Il DM scrive sulla mappa quanti ne restano, accanto al vostro quadrato.
@@ -171,8 +171,8 @@ nella colonna «Soldati persi». Il DM scrive sulla mappa quanti ne restano, acc
    scelta sul foglio, e non si cambia più.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
    tira il dado rosso della coppia una volta in più: un tiro a parte da quello del reparto.
-5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
-   briganti sono 22, avete vinto e ci si ferma qui.
+5. **I dadi rossi.** Uno per reparto, li tira chi guida. Al terzo round, qui, c'è l'ondata dei briganti (sta sotto «L'ordine»). Appena le caselle dei
+   briganti sono 23, avete vinto e ci si ferma qui.
 6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Chi guida tira un bianco contro il cerchio
    del suo reparto. Se quel cerchio è caduto, o ha appena preso il paiolo, non si tira. Poi segnate i
    soldati persi.
@@ -192,6 +192,8 @@ vostro foglio trovate che cosa aggiungere al dado.
 
 - **Caricare, mai due round di fila.** Un reparto che ha caricato, nel round dopo colpisce o tiene.
   Vale anche se a guidare è l'altro.
+- **L'ondata, al terzo round.** I briganti si buttano sulle vostre armi. Il reparto
+  che Tiene fa cadere **2** briganti del cerchio di fronte, senza tirare. Contano per le caselle.
 - **Tenere aiuta l'eroe.** In quel round, se l'eroe della vostra coppia sceglie Combattere, ha **+4**.
 
 <!-- nuova-pagina -->
@@ -230,7 +232,7 @@ Può farlo qualunque eroe, e costa il gesto. Dopo, annerite la casella sui due f
 loro si sommano: +5.
 
 **Non sapete che cosa scegliere, al primo round?** I due reparti: Colpire. Yrsa: Combattere. Nala: cantare.
-Dal secondo round guardate quanti briganti mancano ai 22 e quale reparto è messo peggio.
+Dal secondo round guardate quanti briganti mancano ai 23 e quale reparto è messo peggio.
 
 ## Se succede questo
 
@@ -295,7 +297,7 @@ scrive 7 a sinistra e 9 a destra.
 - Dara tira per i Balestrieri. Il dado fa 12, e 12 (dado) + 19 (Colpire) + 1 (canto) = **32**.
   Ci arriva: nessuna perdita.
 
-**7 · Fine.** Sei caselle su 22, ne mancano 16. Harbek e Yrsa si scambiano guida e gesto, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
+**7 · Fine.** Sei caselle su 23, ne mancano 17. Harbek e Yrsa si scambiano guida e gesto, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
 
 ```
    DOPO
