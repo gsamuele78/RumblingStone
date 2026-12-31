@@ -83,7 +83,7 @@ reparti sommano **4** ai loro dadi: sempre 4, anche se incitano in due. Lo stess
 resiste e l'eroe di quella coppia combatte, l'eroe somma altri **4** al suo dado.
 
 **Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro toglie 1 da tutti i suoi dadi, attacca
-una banda a scelta e tira un bianco per ogni banda ancora in piedi, tranne quella che ha appena preso il paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,
+una banda a scelta e tira un bianco per ogni banda ancora in piedi, tranne quella appena investita dal paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,
 e si alternano come sul foglio.
 
 **Chi li guida.** Una donna col cappello di feltro, che resta sull'altra riva.

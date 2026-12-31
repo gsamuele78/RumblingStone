@@ -71,7 +71,7 @@ round sono già stampati sul foglio della vostra coppia.
 1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte.
 2. Mettete i due quadrati ai piedi del ponte: i **Veterani a sinistra**, i
    **Balestrieri a destra**.
-3. Sotto ogni quadrato, sui volti stampati, mettete i segnalini dei vostri due eroi: a sinistra chi dà
+3. Sotto ogni quadrato, sulla faccia stampata, mettete i segnalini dei vostri due eroi: a sinistra chi dà
    l'ordine, a destra chi fa l'azione. Yrsa ha lo stendardo, Harbek il simbolo, Dara l'arco, Nala il liuto.
 4. Il DM mette sul ponte i due cerchi col coltello: sono i **Tagliaborse**, due
    bande di briganti. Nella casella bianca accanto a ognuna scrive a matita
@@ -127,7 +127,7 @@ I dadi li tirate voi, sia per attaccare sia per difendervi. Il DM tira solo
 per due incantesimi di Harbek. Si fa sempre così: **tirate il dado, sommate il bonus e
 guardate se arrivate al numero che vi serve**. L'1 e il 20 sul dado non hanno niente di speciale.
 
-**Dado rosso: attaccate.** Sommate il bonus dell'ordine, o quello dell'eroe, e confrontate il totale col
+**Dado rosso: attaccate.** Per il reparto sommate il bonus dell'ordine; per l'eroe, solo il suo numero. Poi confrontate il totale col
 numero **per colpirli**. Per i Tagliaborse è **20**.
 
 | Il vostro totale col rosso | Briganti caduti |
@@ -241,7 +241,7 @@ Dal secondo round guardate quanti briganti mancano ai 23 e quale reparto è mess
   più, anche se l'eroe ha fatto altro. Guardate la riga della tabella: se
   dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, ma da adesso
-  toglie 1 da tutti i dadi del suo reparto. Il reparto attacca una banda a scelta (se resiste, non attacca) e tira un dado bianco per ogni banda ancora in piedi, tranne quella che ha appena preso il paiolo. La coppia rimasta senza reparto fa **un'azione sola** a round: i due eroi si alternano, come sul foglio.
+  toglie 1 da tutti i dadi del suo reparto. Il reparto attacca una banda a scelta (se resiste, non attacca) e tira un dado bianco per ogni banda ancora in piedi, tranne quella appena investita dal paiolo. La coppia rimasta senza reparto fa **un'azione sola** a round: i due eroi si alternano, come sul foglio.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
@@ -271,8 +271,8 @@ Leggetelo una volta con la mappa davanti: è il primo round, giocato da altri. A
 
 - Yrsa attacca la banda di sinistra. Sul dado rosso esce 8, e 8 + 23 = **31**. Per
   colpirli serviva 20: lo supera di 11. Cadono **3** briganti.
-- Nala canta. Non tira niente: da adesso i due reparti sommano 1 ai loro dadi. Yrsa no,
-  perché è un eroe.
+- Nala canta. Non tira niente: da adesso i due reparti sommano 1 ai loro dadi. Il canto non
+  si somma ai dadi degli eroi, quindi nemmeno al dado di Yrsa.
 
 **5 · I dadi rossi.**
 

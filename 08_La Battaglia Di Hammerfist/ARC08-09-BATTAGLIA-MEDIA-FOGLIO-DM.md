@@ -80,7 +80,7 @@ qualunque tipo, all'inizio del round dopo il suo posto lo prende una banda di
 **Picchieri**, con **10** scritto accanto. Non finiscono. I segnalini dei Picchieri sono quattro: se serve, riusate quello di una banda già caduta.
 
 **Chi segna.** Sulla mappa voi segnate il round e i mercenari rimasti, a matita accanto a ogni
-banda; i giocatori le tacche e il morale. Sul foglio i giocatori segnano i soldati persi e i
+banda; i giocatori segnano le tacche e il morale. Sul foglio i giocatori segnano i soldati persi e i
 caduti nel settore.
 
 **Il reparto rimasto solo.** Se in un settore un reparto resta senza soldati, l'altro tira un bianco per
@@ -180,7 +180,7 @@ Nala da sola. Andarci è l'azione del round, anche per Nala. Altrimenti il **mor
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
-> *Dalla stalla dietro il granaio viene fumo, ed è paglia. Una lanterna, nella
+> *Dalla stalla dietro il granaio esce fumo: brucia la paglia. Una lanterna, nella
 > fretta. Dentro ci sono i muli e il ragazzo che li stava slegando. Fuori, otto
 > mugnai con tre secchi si passano l'acqua tutti insieme e la versano per terra.*
 
@@ -284,7 +284,7 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
 - **Vinto con le armi.** Scorzanera cade in ginocchio, vivo. Due dei suoi lo prendono
   sotto le braccia, e nessuno li ferma.
 - **Vinto con *suggestione*.** Ascolta, annuisce e si gira verso i suoi: «Basta così. È
-  roba loro.» Gli altri lo guardano andare via.
+  affari loro.» Gli altri lo guardano andare via.
 - **In tutti e due i casi di vittoria**: alla fine del round, dopo il conto, si cancella una tacca dal settore
   non ancora perso che ne ha di più. Se ne hanno lo stesso numero sceglie il gruppo; se non ci sono tacche, niente. Il morale non
   cambia. Dal round dopo il capitano non c'è più, e i numeri tornano quelli di prima: 20 e 30 coi Fanti, 22 e 34 coi Picchieri.
@@ -390,7 +390,7 @@ Dara qui combatte con **+20**, come nel libretto dell'assedio. Nella scaramuccia
 
 **Due regole valgono solo nella prova del 6 gennaio**, e non passano all'assedio:
 
-- si segna una tacca se in un settore ne cadono meno di **4**, o meno di **5** dal terzo round, e non meno di 2: con 2 la prova si vinceva quasi sempre;
+- si segna una tacca se in un settore ne cadono meno di **4**, o meno di **5** dal terzo round. Nel libretto la soglia è 2, qui no: con 2 la prova si vinceva quasi sempre;
 - se il duello è vinto, un eroe a 0 punti ferita torna dal round dopo, invece di restare fuori per tutto il giorno: la prova dura un giorno solo, e il suo giocatore resterebbe fermo fino alla fine.
 
 <!-- Traccia delle regole di prova, non si stampa. Le parole qui sotto sono quelle di prima del glossario del 31/12: Colpire è Attaccare, Tenere è Resistere, Comandare è Incitare, il gesto è l'azione, il cerchio è la banda, l'urgenza è l'emergenza, difesa è «per colpirli», assalto è «per difendervi». Sono scelte per la serata di prova, non canone.

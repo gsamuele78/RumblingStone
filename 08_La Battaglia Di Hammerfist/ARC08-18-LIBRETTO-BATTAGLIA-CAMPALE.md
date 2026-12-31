@@ -669,8 +669,8 @@ eroi che guidano un settore, non il luogotenente né gli eroi che il DM tiene
 schierati (§1). L'eroe è via da subito e fino alla fine dell'emergenza: se
 dura due round, salta due azioni e non può andare a un'altra. I suoi reparti
 combattono lo stesso, con gli ordini che dai tu, e contro il settore si
-possono segnare tacche come in ogni altro round. Non conta come un settore
-rimasto senza eroi: il tiro del capitano del re (§9) non si fa.
+possono segnare tacche come in ogni altro round. Un settore col suo eroe in emergenza non è
+senza eroi: non si tira per il capitano del re (§9).
 
 **Come finisce.**
 

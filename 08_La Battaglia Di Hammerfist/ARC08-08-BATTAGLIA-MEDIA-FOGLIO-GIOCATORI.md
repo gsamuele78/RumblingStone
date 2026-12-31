@@ -38,7 +38,7 @@ I due dadi, le loro tabelle e i tre ordini funzionano come prima.
 > col gomito e ha riscritto.*
 >
 > *Dal bosco, in fondo alla strada, arriva odore di cinghie bagnate. Poi il
-> rumore: stivali, tanti, a passo di gente che la marcia l'ha fatta per mestiere.
+> rumore: stivali, tanti, a passo di gente che marcia per mestiere.
 > Al granaio smettono di portar via i sacchi.*
 
 Voi difendete il mulino e il granaio. Una compagnia di mercenari senza paga vuole
@@ -205,7 +205,7 @@ andare all'emergenza e sfidare il capitano nemico. Il canto di Nala e gli incant
    a meno che siano cadute tutte e due le bande o ci sia il muro di pietra. Poi abbassate il morale per i reparti e i settori
    persi, e per la sfida se l'avete persa: vale dal round dopo.
 
-**Chi segna.** Sulla mappa il DM segna il round e i mercenari rimasti, voi le tacche e il
+**Chi segna.** Sulla mappa il DM segna il round e i mercenari rimasti, voi segnate le tacche e il
 morale. Sul foglio voi segnate i soldati persi e i caduti nel settore.
 
 ## L'ordine: che cosa fa il reparto
@@ -404,7 +404,7 @@ eroi che duellano sono tutti fuori combattimento.
 | **Incantesimo** | fino al vostro movimento | nessuno: lanciate l'incantesimo |
 | **Mollare la fune** | restate fermi | solo il primo, dopo aver mollato la fune |
 
-Poi fatela, in cinque passi:
+Poi eseguitela in cinque passi:
 
 1. **Muovete** il segnalino dell'eroe.
 2. **Chiedete** al DM la difesa del capitano.
@@ -444,7 +444,7 @@ Quelli di Harbek arrivano a qualunque distanza. Per frecce e incantesimi ogni qu
 anche sul ghiaccio e sulla pedana.
 
 **Il turno del capitano.** Lo muove il DM, che vi dice contro chi va, quanti attacchi fa e quanto
-sommare. I dadi li tira **chi non duella**, uno per attacco; se gli attacchi sono due, ne tirate uno a testa. Ogni dado che arriva alla **difesa**
+sommare. I dadi li tirano **i giocatori che non duellano**, uno per attacco; con due attacchi li tirano due giocatori diversi. Ogni dado che arriva alla **difesa**
 dell'eroe è un colpo, e ogni colpo fa **18** danni.
 
 **Il luogo:**

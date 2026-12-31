@@ -111,7 +111,7 @@ def giocatori(mappe, immagini):
     corpo = t[: t.index("## Il foglio dei Veterani")]
     disegno = lambda f, w, nota: f'#figure(image("{f}", width: {w}), caption: [{nota}], supplement: none, numbering: none)'
     blocchi = [
-        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono le bande dei briganti, i quadrati i vostri reparti. Sui volti mettete i segnalini degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
+        disegno(immagini["a"], "84%", "Il tavolo pronto. I cerchi sono le bande dei briganti, i quadrati i vostri reparti. Sulla faccia stampata mettete i segnalini degli eroi. Nel cerchio da solo, sulla riva lontana, aspettano i Mazzieri."),
         "",
         disegno(immagini["b"], "68%", "Alla fine del round 1: ne restano 7 a sinistra e 9 a destra, e in ogni coppia chi dava l'ordine ora fa l'azione.")
         + "\n\nLa fila delle caselle dei briganti sta in alto sulla mappa, non su questo foglio. Prima: nessuna barrata. Dopo: sei su ventitré.",
