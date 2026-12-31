@@ -319,8 +319,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Criteri:
     - [x] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
 
-- [ ] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
-  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+- [x] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community · Visto: #1144 · 82a11a12 · 2026-12-28 · azione piano
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
   - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
   - Stato 2026-12-26: il rapporto è in `docs/audit/orchestrazione-standard.md`. Le 266 definizioni di primo livello sono nominate tutte, con una riga ciascuna in appendice e la fonte del loro blocco; per 11 blocchi su 30 la riga dice «nessuna trovata» e cita le pagine vicine lette, senza query registrate. Nessuna sostituzione proposta. Il nodo resta aperto finché non ha il Visto. MS-0640.
@@ -2794,11 +2794,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-397** Le correzioni ai dati PF1e di R-292: bonus dei tratti, frammenti negli archetipi, conti di trappole e domini
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.3.0
   - Chiusura: difficoltà 1, fonte PRD in cache. Gli 82 tratti senza bonus ricevono il numero che il PRD scrive, o il motivo per cui non ne ha; i 46 frammenti di livello escono da `sostituisce`; i 57 record di trappole e i 112 domini si riconciliano col PRD, libro per libro, contro i 47 più 1 e i 99 dell'audit del 20/12. Le correzioni passano dagli estrattori e non dai file scritti a mano. Lettore: `dm.py regola` (R-297).
-  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo: gli stessi conti nella PR, con ogni residuo motivato.
+  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo, il 31/12: senza bonus 66, tutti con motivo (37 col numero del PRD, 29 senza perché il PRD non lo scrive); frammenti 0; trappole 47 più 10 del ranger e 1 haunt; domini 115 (i 99 dell'audit, 13 del druido, 3 del Bestiary 4).
   - Criteri:
-    - [ ] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
-    - [ ] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
-    - [ ] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
+    - [x] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
+    - [x] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
+    - [x] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
 
 - [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
@@ -2895,8 +2895,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] l'elenco delle errata raggiungibili è nel repo, con ciò che non si raggiunge · `python3 -m pytest -q scripts/tests/test_errata_elenco.py`
     - [ ] il confronto coi dati dà voci e schede toccate, col caso di prova della sella · `python3 -m pytest -q scripts/tests/test_errata_confronto.py`
 
-- [ ] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
-  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0
+- [ ] **R-435** Nomi italiani 3.5 dei mostri e delle classi di prestigio: abbinamento all'SRD, solo nomi e riferimento
+  - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: elenchi italiani caricati da Jfs il 30/12 · Budget: 15 · Milestone: v1.3.0
+  - Chiusura: difficoltà 2, dopo R-434. I nomi di `Scheda_Mostri.pdf` (fuori dal repo, `/mnt/project-files/nomi-italiani-35-2026-12-30/`) si abbinano alle creature dell'SRD per GS, tipo e taglia; i casi non univoci restano fuori. L'univocità non prova che la creatura sia la stessa (l'elenco è di un appassionato, del 2004, con voci 3.0): ogni coppia si controlla sul nome prima di entrare in `lessico_it_35.tsv`. Il lato inglese è `Monsters-byName` di Crystal Keep (2006-2007, fuori dal repo, `/mnt/project-files/indici-crystal-keep-2026-12-30/`), che copre anche i manuali fuori SRD; gli altri indici sono un secondo riscontro per talenti, classi, invocazioni ed equipaggiamento, mai fonte primaria. Poi si elencano le classi di prestigio di `Guida_Classi_di_Prestigio.pdf` che mancano. Nel repo entrano nomi, manuale e pagina, mai testo.
+  - Misura: `grep -c -i mostr scripts/lessico_it_35.tsv`. Prova del 30/12: 454 righe del Manuale dei Mostri lette, 117 terne GS, tipo e taglia univoche da entrambe le parti. Contro Crystal Keep: 126 terne univoche su 466 righe del Manuale dei Mostri. Ricontrollo del 30/12: i talenti di quell'indice sono già in `scripts/talenti_manuali_35.tsv`, che lo dichiara fra le fonti; le 179 voci d'indice non ritrovate includono titoli di sezione e spezzoni, e per le classi di prestigio (74 su 213) lo stesso: nessuna mancanza è dimostrata. `invocazioni.toml` tiene solo le progressioni per livello, non i nomi delle invocazioni (47 nomi del warlock su 52 non compaiono nei dati). Equipaggiamento non misurato.
+  - Lotto, partito dopo la 1.2.0: dentro ogni gruppo GS, tipo e taglia, abbinamento dei mostri per traduzione del nome, con revisione a mano di ogni coppia. Fatto il 31/12: mostri nel lessico da 31 a 91; restano fuori 3 coppie dubbie e 48 gruppi non univoci. Classi di prestigio: le 15 dell'SRD hanno già il nome, nessuna mancanza dimostrata (195 candidate della Guida senza abbinamento inglese).
+  - Criteri:
+    - [x] le coppie entrate nel lessico sono univoche, controllate sul nome e con la fonte · `python3 -m pytest -q scripts/tests/test_nomi_mostri_it.py`
+    - [ ] l'elenco delle classi di prestigio mancanti è nella PR · `non verificabile: è un elenco da leggere`
+
+- [x] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
+  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0 · Visto: #1176 · a9552c6e · 2026-12-31 · azione piano
   - Chiusura: le sezioni dei GS in `skills/dnd-35-srd/references/monsters.md` sono scritte da `scripts/build_tabella_gs.py` da `creature_base*.toml`; un controllo in CI boccia la tabella quando non coincide più coi dati; le colonne dei draghi prese da fonte ignota non ci sono più.
   - Misura: `python3 scripts/build_tabella_gs.py --check`.
   - Criteri:
