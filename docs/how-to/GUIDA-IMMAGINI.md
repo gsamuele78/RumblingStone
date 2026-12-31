@@ -445,3 +445,114 @@ Falsi positivi osservati (prova del 2026-12-25):
 - Utente Kaggle: nei file del repo si scrive il segnaposto `UTENTE-KAGGLE`.
 - Gli script e i parametri del lancio sono in
   `plans/esperimenti/r050-drappo-ibrida/` (vedi il README lì).
+
+## 9. La base approvata: da dove parte ogni immagine e ogni mappa
+
+Richiesta di Jfs del 31/12 ([ADR-0207](../../plans/adr/ADR-0207-ogni-immagine-e-mappa-parte-da-una-base-approvata.md),
+proposta): una scena o una mappa nuova parte dalla migliore già approvata nella
+sua categoria, con le correzioni già provate, per avere uno stile uniforme.
+Immagini e mappe hanno categorie separate.
+
+### 9.1 Il registro
+
+[`docs/reference/basi-approvate.toml`](../reference/basi-approvate.toml) è
+l'unico elenco. Ogni voce dice file, data, messaggio di approvazione, modello,
+prompt, seme e parametri quando si conoscono, che cosa è congelato e che cosa si
+può cambiare; quello che manca sta in `mancano`. Ogni categoria ha al massimo una
+voce `riferimento`.
+
+| Categoria | Base | Nota |
+|---|---|---|
+| Scena di giorno con figura | cavaliere sul drago | a canone il 31/12, sul ramo `claude/r396-vedute-canone` |
+| Scena notturna | orda di notte | come sopra |
+| Carta di gioco | scheda di esempio del campale | id del messaggio di approvazione mancante |
+| Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
+| Ritratto a figura intera | manca | sarà quello scelto fra Grimjaw e l'orog |
+| Veduta panoramica di giorno | manca | in rifacimento |
+| Mappe: panoramica giorno e notte, tattica di giorno, interni, percorso a fogli | vedi il registro | |
+| Mappa tattica di notte, mappa di territorio o città | manca | |
+
+Il foglio delle candidate (`/mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg`)
+aspetta ancora la conferma di Jfs: fino ad allora la scelta di una base per
+categoria è una proposta. Una categoria che manca resta mancante: nessuna
+candidata si promuove senza il suo sì. Le immagini di terzi, compresi i token
+sotto `Bestiario/tokens/` che portano arte altrui, non sono basi né riferimenti
+per ciò che va nel repo pubblico.
+
+### 9.2 La procedura
+
+1. **Scegli la base.** Cerca nel registro la voce `riferimento` della categoria.
+   Se la categoria manca, lo si dice a Jfs, si prende lo stile della categoria più
+   vicina e il risultato resta una bozza.
+2. **Applica le correzioni note** della tabella 9.3 (e, per le figure, di §8.2 e
+   §8.4).
+3. **Cambia solo ciò che è chiesto.** Quello che la voce dichiara `congelato` non
+   si tocca. Per una mappa si parte dai dati della base (`sorgente`: contratto
+   JSON o script), non da un foglio bianco, e numeri, reparti, distanze e quote si
+   controllano sul testo dell'arco.
+4. **Confronta accanto.** Base e nuovo alla stessa dimensione, figura per figura o
+   segno per segno. Se si capisce meno della base, non si mostra. Sulle mappe a
+   griglia si lanciano anche `verifica_mappe.py` e `qualita_mappe.py`, con la
+   copia del DM separata da quella dei giocatori.
+5. **Mostra a Jfs.** Solo col suo sì il file entra nel registro; la base
+   precedente passa a `superata` e il suo file si conserva. Nella riga di
+   `PROVENIENZA.txt` si scrive `base: <id>`, oppure `senza base: <motivo>`.
+
+### 9.3 Le prove: cosa ha funzionato e cosa è stato bocciato
+
+#### Figura intera
+
+| Cosa | Esito | Perché, o condizione |
+|---|---|---|
+| Ritratti e personaggi con il riferimento C0 (voto del 03/12) | resta | pari con la variante C2: nessun motivo per cambiare |
+| Riferimento col volto sfocato, denoise 0,80-1,00, ritaglio per figura, più semi, ritocco su CPU | funziona | dettaglio in §8.2 |
+| Volto intero come riferimento, sola prosa senza riquadri, un solo seme senza confronto | bocciato | dettaglio in §8.3 |
+| Stile fiammingo del Drappo per i nuovi ritratti | scartato il 31/12 | dal Drappo si prendono le correzioni tecniche, lo stile viene dal cavaliere |
+| Ritratti dei villain col kernel del 31/12 | non provato | preparato e non lanciato |
+
+#### Scena ambientale
+
+| Cosa | Esito | Perché, o condizione |
+|---|---|---|
+| FLUX 3 Image Klein con un riquadro per oggetto, int8 su T4 | funziona | composizione corretta in 12 prove su 12 |
+| Klein 4B per mettere il mercato al centro | bocciato | 12 prove, con testo, JSON e due fasi |
+| Img2img da schizzo con denoise 0,8 | bocciato | disegno piatto |
+| Tavole ambientali C0 e C3 (voto del 03/12) | scartate | |
+| «no text» nel prompt | non basta | non toglie le pseudo-scritte |
+| Guida disegnata più prompt, denoise 0,55 | funziona | è l'orda di notte a canone |
+| Txt2img, rifinitura e ritaglio a mano | funziona | è il cavaliere a canone |
+| Vedute larghe di giorno del 31/12 | non promosse | schiere a strisce, merlatura incollata; voti 3,5-5 |
+| Vedute da vicino della colonna | difetti | volti clonati, elmi vichinghi su soldati che paiono uomini, mano degli stendardi nera |
+| Veduta d'insieme con particolari | bocciata da Jfs il 30/12 | da lontano si vede solo ciò che si vede a occhio nudo; di notte fuochi e buio |
+| Colonna che viene verso l'osservatore, di giorno | bocciata il 30/12 | passa di lato, da destra a sinistra |
+
+Ogni uscita passa da un lettore a freddo senza contesto, con domande fisse (razza
+delle figure in primo piano, segni di fazione, direzione, distanza, niente fuori
+mappa, niente cloni) e voto da dipinto di almeno 7. La scheda è in
+`/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/LETTORE-A-FREDDO.md`.
+Un lettore che non riceve la domanda sulla razza delle figure ha promosso una
+tavola con le figure sbagliate.
+
+#### Mappa
+
+| Regola o prova | Esito | Messaggio (prefisso `cmsg_019sykApdKEBBe8D8NJyiFEG`) |
+|---|---|---|
+| Orda, Torrione e drago in un solo foglio | approvata | `RxeGTJbfd6fbmqTAVPLYN2` |
+| Ciò che è stato detto perfetto non si ritocca | regola di Jfs | `MNHeV5m5zpWgubJFAweurJ` |
+| Numeri e cartelli non coprono le icone | correzione chiesta | `RxeGTJbfd6fbmqTAVPLYN2` |
+| Icone, segnalini e macchine d'assedio visibili | richiesta | `BKAUBrE959jwd88uwB26mr` |
+| Orda a 7,5 m per quadretto, in più fogli | approvata | `3JqzFbnshKDcWuvGcnHD6s` |
+| Quote a cartiglio sui dislivelli, mai inventate | approvata | `7BASqb6nQUFn7niYJ2kxoM` |
+| Il drago sta dove lo mette la sua tattica | richiesta | `3JqzFbnshKDcWuvGcnHD6s` |
+| Salita ripida dritta | bocciata: va a gradoni e gomiti | `PxaDC96MMPitUbGpkoC8Zo` |
+| Ronde in fila | bocciate: posti di guardia credibili | `9he7VKS8yDYMQBvHLsrYfG` |
+| Di notte senza ripari nominati, o con luci forti | bocciata | `9he7VKS8yDYMQBvHLsrYfG` |
+| Fogli nuovi che si capiscono meno di quelli approvati | bocciati | `YTXkWnj8zdidWgEYcEq26e` |
+| Lettere in un cerchio al posto dei segni | bocciate | `5o2ku86qM2mA6q4oqunyA6` |
+| Vedute a volo senza massa, con accampamento | bocciate: l'orda è in marcia | `JyWKPsHMw1dM6xeU87FD2B` |
+| Scala tattica 1,5 m, niente nei muri o a mezz'aria | regola di Jfs del 16/12 | id mancante |
+| Taglie Media 1, Grande 4, Enorme 9 quadretti; segnalini dorati per pregenerati e Re | approvato il 23/12 | id mancante |
+
+Nelle due panoramiche di riferimento il cartello «TESTA» copre un cartiglio di
+quota e la barra di scala tocca il cartello «CODA»: sono congelate, si segnala e
+non si corregge senza la richiesta di Jfs.

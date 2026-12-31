@@ -8313,3 +8313,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
 - **Questioni aperte:** nessuna.
 - **Numero:** MS-0663.
+
+### MS-???? · 2026-12-31 · R-440: ogni immagine e mappa parte da una base approvata
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207 (proposta; numero provvisorio)
+- **Nodo:** R-440
+- **Temi:** immagini mappe basi approvate stile uniforme registro procedura prove provenienza
+- **Origine:** richiesta di Jfs del 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb).
+- **Testo:** un solo registro in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9, senza un secondo standard accanto a §8 e a GUIDA-MAPPA-DIPINTA. Il controllo automatico è descritto in ADR-0207 e non è scritto: lo farà R-440. Il registro unisce la parte mappe preparata nella cartella condivisa (`/mnt/project-files/basi-approvate/mappe/`), che da qui in poi è una copia di lavoro.
+- **Misura:** 22 voci, 9 categorie con un riferimento; senza base ritratto a figura intera, veduta panoramica di giorno, tattica di notte, territorio o città.
+- **Questioni aperte:** conferma di Jfs sul foglio delle candidate; id mancanti per la carta di gioco e per alcune mappe; le due vedute a canone sono solo sul ramo `claude/r396-vedute-canone`.
+- **Rimandi:** R-299, R-396, MS-0617.
+- **Numero:** MS-????, lo assegna il coordinatore.
