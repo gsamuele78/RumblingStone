@@ -27,10 +27,11 @@ e un dado da venti facce per il DM.
 
 Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 
-- **Vincete** appena cade il **diciottesimo brigante**: gli altri scappano subito,
+- **Vincete** appena cade il **ventiduesimo brigante**: gli altri scappano subito,
   e il round non si finisce.
-- **Perdete** se alla fine di un round non resta un soldato a nessuno dei due reparti, oppure dopo il quarto round con meno di 18: avete finito i
-  quadrelli, i dardi delle balestre.
+- **Perdete** se alla fine di un round tutti e due i reparti sono senza soldati. Perdete anche se
+  dopo il quarto round i briganti caduti sono meno di 22: avete finito i quadrelli, i dardi delle
+  balestre.
 
 ## Le parole di stasera
 
@@ -45,7 +46,8 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 | **difesa** | quanto un reparto è difficile da colpire |
 | **assalto** | quanto picchiano forte i briganti: è il numero a cui dovete arrivare per non perdere soldati |
 | **guida** | chi, nella coppia, sceglie l'ordine del reparto e tira i suoi dadi |
-| **gesto** | quello che fa il vostro eroe, ogni round: combattere, comandare, cantare, un incantesimo |
+| **ordine** | quello che fa il reparto, ogni round: Colpire, Caricare o Tenere |
+| **gesto** | quello che fa il vostro eroe, ogni round: combattere, comandare, cantare, un incantesimo, il paiolo, il parapetto |
 | **canto** | Nala che canta (Cantare): +1 ai dadi di tutti e due i reparti, rossi e bianchi, da lì in poi |
 | **d20** | il dado da venti facce: il rosso colpisce, il bianco difende |
 
@@ -117,7 +119,7 @@ quadrati non si spostano mai.
 
 **Quando entrano i Mazzieri.** Appena cade un cerchio di Tagliaborse, il suo posto
 resta vuoto fino alla fine del round; all'inizio del round dopo il DM ci mette i
-Mazzieri. Succede una volta sola: quando cade l'altro cerchio di Tagliaborse, il suo posto resta vuoto. 
+Mazzieri. Succede una volta sola: se poi cadono anche i Mazzieri, quel posto resta vuoto.
 
 Un cerchio cade quando non ha più briganti. Fino a quel momento attacca con gli
 stessi numeri, anche se gliene resta uno. **Lo stesso vale per i vostri reparti**: con un soldato solo tirano come se fossero al completo.
@@ -153,9 +155,10 @@ all'**assalto** dei briganti. I Tagliaborse hanno assalto **30**.
 
 **Dove si segna.** Per ogni brigante caduto barrate una casella della fila
 stampata in alto sulla mappa. La fila è una per tutti, e le caselle sono
-diciotto. Il DM intanto
-corregge il numero accanto al cerchio. Per ogni soldato perso il DM corregge il
-numero stampato nel quadrato del vostro reparto.
+ventidue. Il DM intanto scrive quanti briganti restano, accanto al cerchio.
+
+I soldati persi si segnano due volte. Chi guida scrive sul foglio quanti ne ha persi in quel round,
+nella colonna «Soldati persi». Il DM scrive sulla mappa quanti ne restano, accanto al vostro quadrato.
 
 ## Il round, passo per passo
 
@@ -169,9 +172,10 @@ numero stampato nel quadrato del vostro reparto.
 4. **I gesti.** Prima Yrsa o Harbek, poi Dara o Nala. Chi fa il gesto, se colpisce,
    tira il dado rosso della coppia una volta in più: un tiro a parte da quello del reparto.
 5. **I dadi rossi.** Uno per reparto, li tira chi guida. Appena le caselle dei
-   briganti sono 18, avete vinto e ci si ferma qui.
-6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Ogni reparto tira un bianco contro il suo
-   cerchio; se quel cerchio è caduto, non tira. Il DM corregge i soldati persi.
+   briganti sono 22, avete vinto e ci si ferma qui.
+6. **I dadi bianchi.** Attaccano i cerchi ancora in piedi. Chi guida tira un bianco contro il cerchio
+   del suo reparto. Se quel cerchio è caduto, o ha appena preso il paiolo, non si tira. Poi segnate i
+   soldati persi.
 7. **Fine.** Se avete ancora soldati, scambiate guida e gesto e si
    ricomincia dal punto 1. Dopo il quarto round è finita.
 
@@ -184,7 +188,11 @@ vostro foglio trovate che cosa aggiungere al dado.
 |---|---|---|---|
 | **Colpire** | si attacca e ci si difende | rosso **+11**, bianco **+22** | rosso **+10**, bianco **+19** |
 | **Caricare** | si attacca meglio, ci si difende peggio | rosso **+13**, bianco **+20** | rosso **+12**, bianco **+17** |
-| **Tenere** | ci si difende e basta | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
+| **Tenere** | ci si difende e basta; l'eroe combatte meglio | niente rosso, bianco **+28** | niente rosso, bianco **+23** |
+
+- **Caricare, mai due round di fila.** Un reparto che ha caricato, nel round dopo colpisce o tiene.
+  Vale anche se a guidare è l'altro.
+- **Tenere aiuta l'eroe.** In quel round, se l'eroe della vostra coppia sceglie Combattere, ha **+4**.
 
 <!-- nuova-pagina -->
 
@@ -194,7 +202,7 @@ Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
 
 - **Combattere**, tutti. L'eroe attacca un cerchio a scelta, anche quello
   dell'altra coppia. Tira il dado rosso, somma il suo numero e guarda la tabella
-  del rosso: **Yrsa +23**, **Dara +22** (con la grazia del gatto), **Nala +14**, **Harbek +13**.
+  del rosso: **Yrsa +23**, **Dara +22**, **Nala +14**, **Harbek +13**. Se il suo reparto tiene, **+4**.
 - **Comandare**, tutti. I due reparti hanno **+2** ai dadi, rossi e bianchi, per
   questo round. Se comandano in due, è sempre +2.
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti hanno
@@ -204,14 +212,26 @@ Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
     dado da quattro facce e aggiungete 1: tanti briganti cadono. Poi il DM tira un
     dado da venti facce: con **17 o più** ne cade solo la metà, arrotondata in giù.
   - ***Cura ferite leggere di massa***. Scegliete un reparto, il vostro o l'altro, e tirate il dado da
-    quattro facce: tornano in piedi altrettanti soldati. Il DM aggiunge
-    un soldato per ognuno, senza andare oltre i soldati di partenza: il resto si perde. Un reparto già tolto dalla mappa non torna.
+    quattro facce: tornano in piedi altrettanti soldati, ma mai più di quelli che aveva
+    all'inizio: 7 i Veterani, 5 i Balestrieri. Un reparto già tolto dalla mappa non torna.
+
+**Due cose del posto** si usano **una volta sola in tutta la battaglia**, una volta per tutti e quattro.
+Può farlo qualunque eroe, e costa il gesto. Dopo, annerite la casella sui due fogli.
+
+- **Il paiolo.** L'eroe rovescia il paiolo bollente. Scegliete un cerchio: cadono **2** briganti, e in
+  questo round quel cerchio non attacca. Non si tira niente.
+- **Il parapetto rotto.** L'eroe spinge i briganti giù dal ponte. Vale solo contro il cerchio di
+  **sinistra**, dove manca il parapetto. Tirate il dado rosso e sommate il numero che l'eroe usa per Combattere. Se
+  superate la difesa di **5 o più**, cadono **4** briganti nel fiume. Se no, non cade nessuno.
+  Un eroe ferito toglie 2 anche qui; il +4 di Tenere invece non vale. Riuscita o no, la spinta è usata.
 
 **Comandare e cantare aiutano solo i dadi dei reparti**, mai quelli degli eroi. Fra
 loro si sommano: +3.
 
-**Non sapete che cosa scegliere?** Per il reparto, Colpire; quando gli restano
-tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
+**Non sapete che cosa scegliere?** Per il reparto: Caricare in un round, Colpire in quello dopo.
+Se gli restano tre soldati o meno, Tenere. Per l'eroe: Combattere. Nala, la prima volta, canta.
+Harbek lancia un incantesimo, finché ne ha. Il parapetto riesce meglio a Yrsa e a Dara, che hanno i
+numeri più alti. Il paiolo serve quando un reparto è rimasto con pochi soldati.
 
 ## Se succede questo
 
@@ -223,10 +243,10 @@ tre soldati o meno, Tenere. Per l'eroe, Combattere. Nala, la prima volta, canta.
 - **Fate cadere più briganti di quanti ne ha il cerchio.** Contano solo quelli che
   c'erano.
 - **Un eroe è ferito.** Vale solo per il round dopo: se sceglie Combattere, toglie
-  2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. È ferito anche se il reparto aveva meno di 3 soldati da
-  perdere.
+  2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. Conta la riga della tabella: se
+  dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio in piedi. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
+  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio che attacca. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
@@ -276,7 +296,7 @@ scrive 7 a sinistra e 9 a destra.
 - Dara tira per i Balestrieri. Il dado fa 12, e 12 (dado) + 19 (Colpire) + 1 (canto) = **32**.
   Ci arriva: nessuna perdita.
 
-**7 · Fine.** Sei caselle su 18, ne mancano 12. Harbek e Yrsa si scambiano guida e gesto, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
+**7 · Fine.** Sei caselle su 22, ne mancano 16. Harbek e Yrsa si scambiano guida e gesto, e così Dara e Nala: al secondo round guidano Yrsa e Nala.
 
 ```
    DOPO
@@ -290,17 +310,16 @@ scrive 7 a sinistra e 9 a destra.
    guida  gesto                guida  gesto
 
   Caselle dei briganti, tutte e due le coppie
-  prima   □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □
-  dopo    ■ ■ ■ ■ ■ ■ □ □ □ □ □ □ □ □ □ □ □ □
+  prima   □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □
+  dopo    ■ ■ ■ ■ ■ ■ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □
 ```
 
 Il foglio dei Veterani, prima e dopo:
 
 ```
-        round | guida  | gesto | cerchio: dif/ass | ordine   | che gesto
-prima     1   | Harbek | Yrsa  |  ____  /  ____   | ________ | __________________
-dopo      1   | Harbek | Yrsa  |   20   /   30    | Colpire  | Combattere, sinistra
-
+        round | guida  | gesto | cerchio: dif/ass | ordine   | che gesto            | soldati persi
+prima     1   | Harbek | Yrsa  |  ____  /  ____   | ________ | ____________________ | ____
+dopo      1   | Harbek | Yrsa  |   20   /   30    | Colpire  | Combattere, sinistra |  1
 ```
 
 <!-- nuova-pagina -->
@@ -316,23 +335,28 @@ ORDINE      dado rosso         dado bianco
 Colpire     rosso + 11         bianco + 22
 Caricare    rosso + 13         bianco + 20
 Tenere      non si tira        bianco + 28
+Caricare mai due round di fila. Se il reparto tiene, l'eroe che combatte ha +4.
 
 GESTO       Yrsa     Combattere: rosso + 23
             Harbek   Combattere: rosso + 13
             Harbek   colpo infuocato o barriera di lame (dado da quattro + 1), cura
             tutti    Comandare: +2 ai dadi dei due reparti, questo round
+            tutti    Paiolo, una volta per tutti: 2 briganti di un cerchio cadono, e in questo round non attacca
+            tutti    Parapetto rotto, una volta per tutti: solo il cerchio di sinistra, rosso + il numero di Combattere. Se supera la difesa di 5 o più, cadono 4 briganti
 
 Harbek, una volta ciascuno. Annerite quando lo usate.
 □ colpo infuocato    □ barriera di lame    □ cura
 
+□ Il paiolo è usato     □ Il parapetto è usato     (anneriteli sui due fogli)
 □ Nala ha cantato: da adesso + 1 a tutti i dadi del reparto
 □ L'altro reparto è caduto: da adesso − 1 a tutti i dadi del reparto
 
-round | guida  | gesto | cerchio: dif/ass | ordine     | che gesto, e contro chi
-  1   | Harbek | Yrsa   |  ____  /  ____   | __________ | _______________________
-  2   | Yrsa   | Harbek |  ____  /  ____   | __________ | _______________________
-  3   | Harbek | Yrsa   |  ____  /  ____   | __________ | _______________________
-  4   | Yrsa   | Harbek |  ____  /  ____   | __________ | _______________________
+round | guida  | gesto | cerchio: dif/ass | ordine     | che gesto, e contro chi | soldati persi
+  1   | Harbek | Yrsa   |  ____  /  ____   | __________ | _______________________ | ____
+  2   | Yrsa   | Harbek |  ____  /  ____   | __________ | _______________________ | ____
+  3   | Harbek | Yrsa   |  ____  /  ____   | __________ | _______________________ | ____
+  4   | Yrsa   | Harbek |  ____  /  ____   | __________ | _______________________ | ____
+dal round 2, accanto all'ordine:  □ caricato il round scorso (allora adesso niente Caricare)
 
 IL ROSSO, sulla difesa        IL BIANCO, sull'assalto
 più basso        nessuno      uguale o più alto    nessuna perdita
@@ -356,20 +380,25 @@ ORDINE      dado rosso         dado bianco
 Colpire     rosso + 10         bianco + 19
 Caricare    rosso + 12         bianco + 17
 Tenere      non si tira        bianco + 23
+Caricare mai due round di fila. Se il reparto tiene, l'eroe che combatte ha +4.
 
 GESTO       Dara     Combattere: rosso + 22
             Nala     Combattere: rosso + 14
             Nala     cantare, una volta: +1 ai dadi dei due reparti, fino alla fine
             tutti    Comandare: +2 ai dadi dei due reparti, questo round
+            tutti    Paiolo, una volta per tutti: 2 briganti di un cerchio cadono, e in questo round non attacca
+            tutti    Parapetto rotto, una volta per tutti: solo il cerchio di sinistra, rosso + il numero di Combattere. Se supera la difesa di 5 o più, cadono 4 briganti
 
+□ Il paiolo è usato     □ Il parapetto è usato     (anneriteli sui due fogli)
 □ Nala ha cantato: da adesso + 1 a tutti i dadi del reparto
 □ L'altro reparto è caduto: da adesso − 1 a tutti i dadi del reparto
 
-round | guida  | gesto | cerchio: dif/ass | ordine     | che gesto, e contro chi
-  1   | Dara   | Nala   |  ____  /  ____   | __________ | _______________________
-  2   | Nala   | Dara   |  ____  /  ____   | __________ | _______________________
-  3   | Dara   | Nala   |  ____  /  ____   | __________ | _______________________
-  4   | Nala   | Dara   |  ____  /  ____   | __________ | _______________________
+round | guida  | gesto | cerchio: dif/ass | ordine     | che gesto, e contro chi | soldati persi
+  1   | Dara   | Nala   |  ____  /  ____   | __________ | _______________________ | ____
+  2   | Nala   | Dara   |  ____  /  ____   | __________ | _______________________ | ____
+  3   | Dara   | Nala   |  ____  /  ____   | __________ | _______________________ | ____
+  4   | Nala   | Dara   |  ____  /  ____   | __________ | _______________________ | ____
+dal round 2, accanto all'ordine:  □ caricato il round scorso (allora adesso niente Caricare)
 
 IL ROSSO, sulla difesa        IL BIANCO, sull'assalto
 più basso        nessuno      uguale o più alto    nessuna perdita

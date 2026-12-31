@@ -28,7 +28,7 @@ uno da quattro. Per voi uno da venti facce. Questo fascicolo lo stampate solo pe
 1. Fate mettere i segnalini come nel disegno del fascicolo dei giocatori. Voi mettete due
    Tagliaborse sul ponte, scrivete **11** a matita accanto a ognuno, e mettete il
    cerchio dei Mazzieri sulla strada, al suo posto.
-2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 18 briganti in quattro round.
+2. Leggete ad alta voce «La situazione», a pagina 1 dei giocatori, e dite l'obiettivo: 22 briganti in quattro round.
 3. Fate leggere a uno dei giocatori, ad alta voce, «Un round intero, coi dadi», spostando i segnalini
    mentre legge. Poi rimettete tutto com'era.
 
@@ -61,9 +61,25 @@ sulla mappa, accanto al cerchio, il numero di briganti che restano. I giocatori
 anneriscono una casella per ogni caduto, in una fila sola: è il totale.
 
 Se un colpo fa cadere più briganti di quanti ne restano nel cerchio, contano solo
-quelli che c'erano: ditelo, e fate annerire le caselle giuste. Di Mazzieri basta
-un cerchio: quando cade il secondo cerchio i briganti caduti sono almeno 21, e i giocatori
-hanno già vinto.
+quelli che c'erano: ditelo, e fate annerire le caselle giuste.
+
+**Un cerchio di Mazzieri basta.** I due cerchi di Tagliaborse fanno 22 briganti: se cadono tutti e
+due, i giocatori hanno vinto. Se invece cadono un cerchio di Tagliaborse e i Mazzieri, i caduti sono
+21 e ne manca uno solo. Il posto dei Mazzieri resta vuoto.
+
+**Le due cose del posto.** Il paiolo e il parapetto rotto si usano una volta ciascuno in tutta la
+battaglia, e a farlo è un eroe, al posto del suo gesto.
+
+- **Il paiolo**: togliete **2** briganti dal cerchio scelto. In questo round quel cerchio non attacca,
+  e contro di lui non si tira il bianco.
+- **Il parapetto rotto**: solo contro il cerchio di sinistra. L'eroe tira il rosso e somma il numero di
+  Combattere. Se supera la difesa di 5 o più, cioè se arriva a **25** coi Tagliaborse e a **27** coi
+  Mazzieri, togliete **4** briganti. Se no, nessuno. Non tocca a voi suggerirlo; se alla fine del
+  round 2 nessuno ne ha parlato, indicate il paiolo e il parapetto sulla mappa e rileggete le due
+  regole.
+
+**Due regole da tenere d'occhio.** Un reparto non può Caricare due round di fila. Se un reparto
+Tiene, l'eroe di quella coppia ha **+4** a Combattere, in quel round.
 
 **Chi li guida.** Una donna col cappello di feltro, che resta sull'altra riva.
 Ha promesso la paga a gente che non ne vede da due mesi, e se torna senza carro
@@ -76,12 +92,15 @@ tanti briganti cadono. Se il vostro dado fa **17 o più**, i caduti si dimezzano
 in giù: 5 diventano 2. L'altro incantesimo, la cura, non chiede dadi a voi.
 
 **Regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
-briganti, i 18 che bastano per farli scappare, i nani a 7 e 5 soldati, l'eroe
+briganti, i 22 che servono per farli scappare, i nani a 7 e 5 soldati, il paiolo e il parapetto, il divieto di
+Caricare due round di fila, il +4 all'eroe quando il reparto Tiene, l'eroe
 ferito che non subisce danni. Sull'ultima c'è una domanda nella pagina «Dopo la partita».
+Il +22 di Dara comprende già *grazia del gatto*.
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
+Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: soglia da 18 a 22, paiolo e parapetto rotto come gesti, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte. Misure in sim/ponte_v3.py e sim/g4.py della cartella campale-chiarezza-2026-12-31, 500 partite per riga; scaramuccia.py modella ancora le regole di prima. Che l'eroe ferito tolga 2 anche al parapetto, e che lì il +4 di Tenere non valga, viene da ponte_v3.py.
 I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gli hobgoblin, con l'orda feroce (difesa = DU, assalto = 22 + AU, briganti in ognuno = PFU). I briganti non sono l'orda: la scelta del 25/12, orda terrificante, non li tocca, e restano un punto sotto ARC08-18 §11. Le capacità di ARC08-19 qui non si usano. Tolte il 2026-12-24 perché chiedevano troppe righe: l'ordine Copertura dei Balestrieri; preghiera di Harbek e velocità di Nala, doppioni del canto; il divieto di comandare due round di fila; il potere divino di Harbek; lo scambio di posto fra i reparti; due dei tre Mazzieri, che non entravano mai. La zattera al round 3 (un eroe va altrove), il paiolo al round 4 e la carica con i numeri cambiati sono tenuti per la battaglia media: il testo completo è nel commit bf73c23c di questo file. La grazia del gatto è già nel +22 di Dara. Il tiro contro la barriera di lame ha lo stesso numero del colpo infuocato (17, cioè d20 + 4 contro 21; col libretto sarebbe 18).
-[INFERRED — Vanno bene per la prova i numeri dei briganti, la soglia di 18 briganti in quattro round, senza tacche, e i reparti dei nani a 7 e 5 soldati?; base: AU, DU e PFU da ARC08-18 §11; soglia e ranghi ridotti da scaramuccia.py, sezione 4]
+[INFERRED — Vanno bene per la prova i numeri dei briganti, la soglia di 22 briganti in quattro round, senza tacche, e i reparti dei nani a 7 e 5 soldati?; base: AU, DU e PFU da ARC08-18 §11; ranghi ridotti da scaramuccia.py, sezione 4; soglia da ponte_v3.py]
 [INFERRED — Nella scaramuccia l'eroe ferito prende solo il −2, senza i 3d6 danni?; base: ARC08-18 §5 «L'eroe ferito» dà 3d6 danni e −2; stasera i punti ferita degli eroi non si usano] -->
 
 ## 3. Le mosse, round per round
@@ -127,7 +146,8 @@ Si gioca come il secondo. Prima degli ordini dite quante caselle mancano.
 ### Round 4 · L'ultimo round
 
 Dite quante caselle mancano, e che dopo questo round i quadrelli sono finiti. I
-numeri sono gli stessi.
+numeri sono gli stessi. Se il paiolo è già stato usato, fermatevi a «posto di guardia» e passate a «Che
+fate?».
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
@@ -140,22 +160,21 @@ numeri sono gli stessi.
 La vittoria arriva **appena** si annerisce l'ultima casella: il round si ferma e i
 briganti non attaccano più. La sconfitta si controlla solo dopo i dadi bianchi.
 
-- **Vinta**: 18 caselle entro il quarto round. Può finire già al
-  terzo. I briganti lasciano le mazze sul ponte e la donna resta un momento da
+- **Vinta**: 22 caselle entro il quarto round. I briganti lasciano le mazze sul ponte e la donna resta un momento da
   sola, sull'altra riva, prima di voltarsi. Nessuno la insegue.
-- **Persa dopo il quarto round con meno di 18 caselle annerite**. I quadrelli sono
+- **Persa dopo il quarto round con meno di 22 caselle annerite**. I quadrelli sono
   finiti: i nani si ritirano dietro il posto di guardia e il carro se ne va
   con tre ruote.
-- **Persa sul campo**: alla fine di un round non resta un soldato a nessuno dei due reparti dei nani. Lo stesso
+- **Persa sul campo**: alla fine di un round tutti e due i reparti dei nani sono senza soldati. Lo stesso
   carro, ma con meno nani a guardarlo partire.
 
-**Quanto è incerta.** Un gruppo al primo tentativo vince circa **otto** volte su
-dieci; chi sceglie sempre bene, quasi sempre; chi sceglie a caso, quattro. Le
-vittorie arrivano al quarto round o al terzo, e si perde quasi sempre perché il tempo scade. Un reparto dei nani si perde in meno di una partita su dieci. Conto a
-tavolino, `[GENERATO]` da `scaramuccia.py` (20.000 partite per riga): manca ancora la prova al tavolo.
+**Quanto è incerta.** Chi sceglie sempre bene vince **97** volte su cento. Chi sceglie bene metà
+delle volte vince circa **due** volte su tre. Chi sceglie a caso, circa **una** su quattro. Le
+vittorie arrivano al terzo o al quarto round, e si perde quasi sempre perché il tempo scade. Conto a
+tavolino, `[GENERATO]` da `ponte_v3.py` (500 partite per riga): manca ancora la prova al tavolo.
 
-**Se la rigiocate** e la prima è stata troppo facile, servono 20 briganti; se è
-stata troppo dura, ne bastano 16. A partita cominciata non toccate niente: è la misura
+**Se la rigiocate** e la prima è stata troppo facile, servono 24 briganti; se è
+stata troppo dura, ne bastano 20. A partita cominciata non toccate niente: è la misura
 che ci serve.
 
 ## 5. Che cosa annotare
