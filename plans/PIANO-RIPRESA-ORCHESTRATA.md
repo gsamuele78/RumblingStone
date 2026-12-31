@@ -2794,11 +2794,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-397** Le correzioni ai dati PF1e di R-292: bonus dei tratti, frammenti negli archetipi, conti di trappole e domini
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.3.0
   - Chiusura: difficoltà 1, fonte PRD in cache. Gli 82 tratti senza bonus ricevono il numero che il PRD scrive, o il motivo per cui non ne ha; i 46 frammenti di livello escono da `sostituisce`; i 57 record di trappole e i 112 domini si riconciliano col PRD, libro per libro, contro i 47 più 1 e i 99 dell'audit del 20/12. Le correzioni passano dagli estrattori e non dai file scritti a mano. Lettore: `dm.py regola` (R-297).
-  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo: gli stessi conti nella PR, con ogni residuo motivato.
+  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo, il 31/12: senza bonus 66, tutti con motivo (37 col numero del PRD, 29 senza perché il PRD non lo scrive); frammenti 0; trappole 47 più 10 del ranger e 1 haunt; domini 115 (i 99 dell'audit, 13 del druido, 3 del Bestiary 4).
   - Criteri:
-    - [ ] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
-    - [ ] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
-    - [ ] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
+    - [x] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
+    - [x] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
+    - [x] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
 
 - [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
@@ -2904,8 +2904,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] le coppie entrate nel lessico sono univoche, controllate sul nome e con la fonte · `python3 -m pytest -q scripts/tests/test_nomi_mostri_it.py`
     - [ ] l'elenco delle classi di prestigio mancanti è nella PR · `non verificabile: è un elenco da leggere`
 
-- [ ] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
-  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0
+- [x] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
+  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0 · Visto: #1176 · a9552c6e · 2026-12-31 · azione piano
   - Chiusura: le sezioni dei GS in `skills/dnd-35-srd/references/monsters.md` sono scritte da `scripts/build_tabella_gs.py` da `creature_base*.toml`; un controllo in CI boccia la tabella quando non coincide più coi dati; le colonne dei draghi prese da fonte ignota non ci sono più.
   - Misura: `python3 scripts/build_tabella_gs.py --check`.
   - Criteri:
