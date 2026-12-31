@@ -26,7 +26,7 @@ I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE-ARC07.md](../../07_il%20Portale%20D
 
 ## ARC-08
 
-I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**.
+I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**. I mezzi busti di Gorthak e del capitano sono ritagli dei ritratti, confermati dal DM il 31 dicembre 2026.
 
 ### Cavaliere sul drago
 
@@ -171,9 +171,9 @@ Edit this image. Change only the head: a different, younger orog with a broader,
 
 ### Gorthak il Trifronte
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte-mezzo-busto.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg`, sorgente in `originali/`. Solo figura intera, per scelta del DM.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg` e `gorthak-il-trifronte-mezzo-busto.jpg` (ritaglio 2:3 in locale, confermato dal DM il 31 dicembre 2026), sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno. Allegato: Balvar.
 - Ritocco in locale: pelle portata al grigio-bruno, perché Gemini l'aveva lasciata rosa. Sì del DM: 31 dicembre 2026.
 
@@ -248,9 +248,9 @@ Edit this image. Change only the whistle: make it a small, rough whistle carved 
 
 ### Capitano hobgoblin
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin-mezzo-busto.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg` e `capitano-hobgoblin-mezzo-busto.jpg` (ritaglio 2:3 in locale, scelto dal DM il 31 dicembre 2026), sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
 - Ritocco in locale: riflessi dell'armatura abbassati. Sì del DM: 31 dicembre 2026.
 

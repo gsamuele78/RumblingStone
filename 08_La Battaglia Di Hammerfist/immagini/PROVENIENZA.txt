@@ -77,6 +77,16 @@ ritratti/bugbear-assassino.jpg · Google Gemini, app, modello non dichiarato · 
 originali/bugbear-assassino-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
   sha256 73c27dfa5d222e3422299ea54850d0c579f3f5e5a6a78421cc34c63b5901b4aa
 
+Mezzi busti di Gorthak e del capitano: ritaglio 2:3 in locale dal ritratto
+adottato, senza ridipingere. Il capitano ha un ritaglio nuovo, scelto dal DM
+il 31 dicembre 2026; quello di Gorthak resta com'era, per scelta del DM.
+ritratti/gorthak-il-trifronte-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo daffacae8433180823a0b11e4583eaabc9ad31be5f45258dbee80f497d60e0f2
+ritratti/capitano-hobgoblin-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo d6c3aab204817dcc75926dfbe25330e8676a90c3d83ca22a474b6f55638492b0
+
 I ritratti sono approvati dal DM il 31 dicembre 2026. Ritocchi in locale:
 armatura scurita (Grimjaw, guardia nera), pelle
 di Gorthak portata al grigio-bruno, cicatrice del sergente schiarita e occhio

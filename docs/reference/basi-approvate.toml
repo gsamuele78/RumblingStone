@@ -604,6 +604,44 @@ origine = "generata con Gemini dal DM su prompt nostro"
 licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
 
 [[base]]
+id = "ritratto-busto-gorthak"
+tipo = "immagine"
+categoria = "ritratto a mezzo busto"
+titolo = "Gorthak il Trifronte, mezzo busto"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte-mezzo-busto.jpg"
+sha256 = "daffacae8433180823a0b11e4583eaabc9ad31be5f45258dbee80f497d60e0f2"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte-mezzo-busto.jpg"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "mezzo busto confermato da Jfs il 31/12 com'era (cmsg_019sykApdKEBBe8D8NJyiFEGYAaJQMjchmT4sdPnYgzh1F); ritaglio dal ritratto adottato, senza ridipingere"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-busto-capitano"
+tipo = "immagine"
+categoria = "ritratto a mezzo busto"
+titolo = "Capitano hobgoblin, mezzo busto"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin-mezzo-busto.jpg"
+sha256 = "d6c3aab204817dcc75926dfbe25330e8676a90c3d83ca22a474b6f55638492b0"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin-mezzo-busto.jpg"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "ritaglio nuovo scelto da Jfs il 31/12 (cmsg_019sykApdKEBBe8D8NJyiFEGYAaJQMjchmT4sdPnYgzh1F), ritagliato senza ridipingere dal ritratto adottato"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
 id = "ritratto-pregen-borin"
 tipo = "immagine"
 categoria = "ritratto di pregenerato"
