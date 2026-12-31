@@ -8,7 +8,7 @@
 
 [registro]
 aggiornato = "2026-12-31"
-conferma_foglio = "in attesa: Jfs non ha ancora confermato il foglio delle candidate (/mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg); fino ad allora la scelta di una base per categoria è una proposta"
+conferma_foglio = "confermato da Jfs il 31/12 alle 13:09:57 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz), per le categorie che il foglio mostrava con un'immagine: /mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg"
 
 # Immagini
 
@@ -371,7 +371,7 @@ stato = "riferimento"
 congelato = ["torre tonda, 6 m, con i piani accanto alla pianta"]
 modificabile = ["solo ciò che Jfs chiede"]
 generazione = {}
-mancano = ["id del messaggio", "la versione esatta vista da Jfs: i file nella cartella sono stati ritoccati dopo (10:54)", "licenza"]
+mancano = ["id del messaggio", "licenza"]
 origine = "nostra"
 licenza = ""
 

@@ -472,9 +472,9 @@ voce `riferimento`.
 | Mappe: panoramica giorno e notte, tattica di giorno, interni, percorso a fogli | vedi il registro | |
 | Mappa tattica di notte, mappa di territorio o città | manca | |
 
-Il foglio delle candidate (`/mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg`)
-aspetta ancora la conferma di Jfs: fino ad allora la scelta di una base per
-categoria è una proposta. Una categoria che manca resta mancante: nessuna
+Jfs ha confermato il 31/12 il foglio delle candidate
+(`/mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg`): valgono le
+basi che il foglio mostrava con un'immagine. Una categoria che manca resta mancante: nessuna
 candidata si promuove senza il suo sì. Le immagini di terzi, compresi i token
 sotto `Bestiario/tokens/` che portano arte altrui, non sono basi né riferimenti
 per ciò che va nel repo pubblico.
@@ -494,7 +494,8 @@ per ciò che va nel repo pubblico.
    segno per segno. Se si capisce meno della base, non si mostra. Sulle mappe a
    griglia si lanciano anche `verifica_mappe.py` e `qualita_mappe.py`, con la
    copia del DM separata da quella dei giocatori.
-5. **Mostra a Jfs.** Solo col suo sì il file entra nel registro; la base
+5. **Passa il cancello di 9.4.** Un'immagine che non lo passa non si mostra.
+6. **Mostra a Jfs.** Solo col suo sì il file entra nel registro; la base
    precedente passa a `superata` e il suo file si conserva. Nella riga di
    `PROVENIENZA.txt` si scrive `base: <id>`, oppure `senza base: <motivo>`.
 
@@ -556,3 +557,30 @@ tavola con le figure sbagliate.
 Nelle due panoramiche di riferimento il cartello «TESTA» copre un cartiglio di
 quota e la barra di scala tocca il cartello «CODA»: sono congelate, si segnala e
 non si corregge senza la richiesta di Jfs.
+
+### 9.4 Il cancello prima di mostrare un'immagine con figure
+
+Richiesta di Jfs del 31/12: niente glitch, mani e dita corrette, gli umani ne
+hanno cinque. Il cancello blocca: basta un punto fallito e l'immagine si scarta
+o si ritocca.
+
+| Controllo | Passa se |
+|---|---|
+| Dita | ogni mano visibile ha il numero giusto: cinque per gli umani; per le altre razze il numero della scheda, e cinque se la scheda non lo dice |
+| Pollice e presa | il pollice sta dal lato giusto e la mano tiene davvero arma, redini o asta |
+| Arti e armi | interi, senza pezzi in più, mancanti o interrotti |
+| Fusioni | nessuna parte del corpo si fonde con un'altra, con l'arma o con la veste |
+| Volto | volto e occhi simmetrici, a meno che la scheda chieda una cicatrice o un occhio perso |
+| Scritte | nessuna scritta o pseudo-scritta |
+
+Il controllo lo fa un lettore a freddo, senza contesto, su **ritagli ingranditi**
+di ogni mano e di ogni volto. L'immagine intera non basta: un dito in più a
+quella scala non si vede. Il lettore riporta per ogni mano il numero di dita
+contate, o «non contabile».
+
+Il prompt da solo non basta. Si scelgono pose che riducono il rischio (guanti
+d'arme chiusi sull'elsa, la seconda mano dietro lo scudo, niente dita
+intrecciate) e il difetto residuo di mani e volti si corregge con un ritocco
+locale (inpainting) con la maschera disegnata sull'immagine scelta. Questo
+ritocco sul Klein non è ancora provato.
+
