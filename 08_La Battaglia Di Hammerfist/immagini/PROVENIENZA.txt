@@ -147,3 +147,9 @@ ritratti/ragnhild-mantoferro.jpg · Google Gemini, modello non dichiarato · Ter
 ritratti/yrsa-portastendardo.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
   file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
   sha256 del file nel repo 65e5241bc1d8f25bd0b7fbc23cebe74c808d371ac581bef1394297e9a0e8ce74
+
+ALLEATI
+ritratti/dana-forgiapietra.jpg
+  Google Gemini (modello non dichiarato), 31/12/2026; prompt in campaign/ai-media-prompts/PROMPT-ADOTTATI.md.
+  Seconda immagine (veste sopra la corazza), con la figura incappucciata in fondo a sinistra ripresa dalla prima.
+  sha256 ee5ec7ce5782f6af86ceff8eb70e820695aa61f8076e5b84c62bad6e1ec3680d

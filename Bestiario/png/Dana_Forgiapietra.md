@@ -1,4 +1,6 @@
 # Madre Superiora Dagmar Forgiapietra, detta Dana [RIMANDO]
+
+![Dana Forgiapietra](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/dana-forgiapietra.jpg)
 **Role**: ally (guida spirituale dei difensori, Arco 08)
 **Status**: alive; sopravvive nel default (guarisce Re Thorek al finale)
 **Location**: Hammerfist Holds, tempio di Moradin → Cuore della Montagna (finale)

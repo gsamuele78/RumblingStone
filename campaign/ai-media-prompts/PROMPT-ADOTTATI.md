@@ -368,6 +368,40 @@ ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has fou
 - Sì del DM all'ingresso nel repo: 31 dicembre 2026.
 - Difetti noti, accettati: rune decorative senza significato su armi, scudi e vesti (Borin, Harbek, Ragnhild); la corda dell'arco di Dara è disegnata in modo ambiguo.
 
+### Dana Forgiapietra
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/dana-forgiapietra.jpg" width="240"> Dana Forgiapietra
+
+Prompt, con allegato solo il ritratto di Balvar:
+
+```text
+Create a character portrait.
+
+CHARACTER: a very old dwarf woman, high priestess of a mountain fortress. Short and sturdy, with real dwarven proportions, broad shoulders, no beard. A deeply wrinkled, wise face, tired but unbroken eyes. White hair in thick braids, held by small golden clasps shaped like a hammer and an anvil.
+WEARS: full dwarven plate armour, dented and scratched, under a long cream and dark blue temple robe, open at the front, its hem torn and dusty.
+HOLDS: a heavy one-handed warhammer in the right hand, lowered at her side, head down, with a few golden sparks drifting around it. The left hand is open, palm up, with a soft warm golden light resting in it. Both hands and wrists are stained with the blood of the wounded she has been healing, not gory.
+GESTURE: she has just risen from beside a wounded soldier and turns toward us, ready to go to the next one.
+PLACE: a stone temple hall used as a field hospital at night, during a siege: blurred wounded dwarves on straw beds behind her, a great stone anvil altar in the far background, a few candles.
+DIFFERENT FROM THE OTHER PORTRAITS: a dwarf, NOT a human. No helmet, no shield, no forge fire. Colour mood: cream, dark blue and grey stone, the golden light in her palm is the strongest light and falls on her face from below.
+
+STYLE: use the attached portrait(s) ONLY as a reference for painting style, light and level of detail. Do not copy their face, race, clothes, weapons or pose. Do not reuse any figure from earlier images in this chat. Dark, realistic fantasy oil painting, rich layered brushwork, no ink outline, no cartoon, no 3D render look. Deep black shadows, low-key lighting, light sources and colours as described above. Very fine detail in skin pores, scars, scratched metal, worn leather and stitching. The background is a real place, softly out of focus, never a plain backdrop.
+
+FRAMING: vertical 2:3 portrait, one main character, seen from the waist or knees up, pose and camera as described above, head and weapons not cut off at the top, face sharp and in the upper third.
+
+ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has four fingers and one thumb, the thumb on the correct side, fingers really wrapped around what they hold. Eyes level and looking in the same direction. Weapons straight, whole and in one piece, nothing merging with the body or the armour. No text, letters, runes, watermark, signature or border.
+```
+
+Modifica sulla stessa immagine, per la veste:
+
+```text
+Edit this image. Change only the robe: she wears a long dark blue and cream temple robe OVER the plate armour, open at the front so the breastplate still shows, sleeves torn at the elbows. Keep her face, braids, hands, hammer, golden light and background exactly the same.
+```
+
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/dana-forgiapietra.jpg`.
+- Strumento: Google Gemini; modello non dichiarato. Seme: nessuno. Adottata la seconda immagine.
+- Ritocco dopo Gemini: la sola figura incappucciata in fondo a sinistra, ripresa dalla prima versione.
+- Sì del DM: 31 dicembre 2026, «adotta».
+
 ## Stand-alone, Il Drappo di Tarsilia
 
 I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE.md](../../10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini/PROMPT-RITRATTI-E-TAVOLE.md).
