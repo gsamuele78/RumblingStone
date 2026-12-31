@@ -1644,8 +1644,8 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
   - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
   - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
   - Criteri:
-    - [ ] la barra è nel README · `grep -q 'Prossima versione' README.md`
-    - [ ] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+    - [x] la barra è nel README · `grep -q 'Prossima versione' README.md`
+    - [x] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
 
 - [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
   - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo
@@ -2894,6 +2894,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] l'elenco delle errata raggiungibili è nel repo, con ciò che non si raggiunge · `python3 -m pytest -q scripts/tests/test_errata_elenco.py`
     - [ ] il confronto coi dati dà voci e schede toccate, col caso di prova della sella · `python3 -m pytest -q scripts/tests/test_errata_confronto.py`
+
+- [ ] **R-435** Nomi italiani 3.5 dei mostri e delle classi di prestigio: abbinamento all'SRD, solo nomi e riferimento
+  - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: elenchi italiani caricati da Jfs il 30/12 · Budget: 15 · Milestone: v1.3.0
+  - Chiusura: difficoltà 2, dopo R-434. I nomi di `Scheda_Mostri.pdf` (fuori dal repo, `/mnt/project-files/nomi-italiani-35-2026-12-30/`) si abbinano alle creature dell'SRD per GS, tipo e taglia; i casi non univoci restano fuori. L'univocità non prova che la creatura sia la stessa (l'elenco è di un appassionato, del 2004, con voci 3.0): ogni coppia si controlla sul nome prima di entrare in `lessico_it_35.tsv`. Il lato inglese è `Monsters-byName` di Crystal Keep (2006-2007, fuori dal repo, `/mnt/project-files/indici-crystal-keep-2026-12-30/`), che copre anche i manuali fuori SRD; gli altri indici sono un secondo riscontro per talenti, classi, invocazioni ed equipaggiamento, mai fonte primaria. Poi si elencano le classi di prestigio di `Guida_Classi_di_Prestigio.pdf` che mancano. Nel repo entrano nomi, manuale e pagina, mai testo.
+  - Misura: `grep -c -i mostr scripts/lessico_it_35.tsv`. Prova del 30/12: 454 righe del Manuale dei Mostri lette, 117 terne GS, tipo e taglia univoche da entrambe le parti. Contro Crystal Keep: 126 terne univoche su 466 righe del Manuale dei Mostri. Ricontrollo del 30/12: i talenti di quell'indice sono già in `scripts/talenti_manuali_35.tsv`, che lo dichiara fra le fonti; le 179 voci d'indice non ritrovate includono titoli di sezione e spezzoni, e per le classi di prestigio (74 su 213) lo stesso: nessuna mancanza è dimostrata. `invocazioni.toml` tiene solo le progressioni per livello, non i nomi delle invocazioni (47 nomi del warlock su 52 non compaiono nei dati). Equipaggiamento non misurato.
+  - Lotto, partito dopo la 1.2.0: dentro ogni gruppo GS, tipo e taglia, abbinamento dei mostri per traduzione del nome, con revisione a mano di ogni coppia. Fatto il 31/12: mostri nel lessico da 31 a 91; restano fuori 3 coppie dubbie e 48 gruppi non univoci. Classi di prestigio: le 15 dell'SRD hanno già il nome, nessuna mancanza dimostrata (195 candidate della Guida senza abbinamento inglese).
+  - Criteri:
+    - [x] le coppie entrate nel lessico sono univoche, controllate sul nome e con la fonte · `python3 -m pytest -q scripts/tests/test_nomi_mostri_it.py`
+    - [ ] l'elenco delle classi di prestigio mancanti è nella PR · `non verificabile: è un elenco da leggere`
 
 - [ ] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
   - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0
