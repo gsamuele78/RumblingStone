@@ -40,7 +40,7 @@ Voi difendete il carro. I briganti vogliono passare il ponte e prenderselo.
 | **DM** | *Dungeon Master*, la persona che conduce la serata. Racconta che cosa succede, muove i briganti e vi dice i loro numeri |
 | **eroe** | il personaggio che giocate voi, uno a testa |
 | **reparto** | un gruppo di soldati che si muove e combatte insieme. Voi ne avete due, di nani |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto di nani, cerchio per un reparto di briganti, tondo col volto per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto di nani, cerchio per un reparto di briganti, esagono col nome per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia. Stasera sono quattro |
 | **attacco** | quanto un reparto o un eroe è bravo a colpire |
 | **difesa** | quanto un reparto è difficile da colpire |
@@ -76,8 +76,8 @@ Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte.
 2. Mettete i due quadrati ai piedi del ponte: i **Veterani a sinistra**, i
    **Balestrieri a destra**.
-3. Sotto ogni quadrato mettete i due tondi della coppia: a sinistra chi guida,
-   a destra chi fa il gesto.
+3. Sotto ogni quadrato, sui volti stampati, mettete i due esagoni della coppia: a sinistra chi guida,
+   a destra chi fa il gesto. Yrsa ha lo stendardo, Harbek il simbolo, Dara l'arco, Nala il liuto.
 4. Il DM mette sul ponte due cerchi col coltello: sono i **Tagliaborse**, due
    reparti di briganti. Nella casella bianca accanto a ognuno scrive a matita
    **11**: sono i briganti che ha. Mette poi il cerchio con la mazza, i
@@ -103,7 +103,7 @@ Al primo round guidano **Harbek** e **Dara**, e fanno il gesto **Yrsa** e
 
                      RIVA VICINA: LA VOSTRA
 
-  ( ) cerchio = briganti   [ ] quadrato = nani   (volto) tondo = eroe
+  ( ) cerchio = briganti   [ ] quadrato = nani   < > esagono = eroe
   : parapetto rotto        | parapetto intero
   ( Mazzieri ) aspettano sulla strada, e per ora non combattono
 ```
@@ -245,7 +245,7 @@ Dal secondo round guardate quanti briganti mancano ai 22 e quale reparto è mess
   2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. Conta la riga della tabella: se
   dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio ancora in piedi, tranne quello che ha appena preso il paiolo. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
+  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio ancora in piedi, tranne quello che ha appena preso il paiolo. La coppia rimasta senza reparto fa **un gesto solo** a round: i due eroi si alternano, come sul foglio.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
@@ -336,13 +336,6 @@ Caricare    rosso + 13         bianco + 20
 Tenere      non si tira        bianco + 28
 Caricare mai due round di fila. Se il reparto tiene, l'eroe che combatte ha +4.
 
-SUL DADO, contro i Tagliaborse, senza bonus: il numero minimo che deve uscire
-                        briganti caduti: 1 / 2 / 3     soldati persi: 0 / al massimo 1 / al massimo 2
-Colpire                 9 / 14 / 19                8 / 3 / sempre
-Caricare                7 / 12 / 17                10 / 5 / sempre
-Tenere                  non si tira                2 / sempre / sempre
-Ogni bonus abbassa quel numero: con un +2, un 9 diventa 7.
-
 GESTO       Yrsa     Combattere: rosso + 23
             Harbek   Combattere: rosso + 13
             Harbek   colpo infuocato o barriera di lame (dado da quattro + 1), cura
@@ -387,13 +380,6 @@ Colpire     rosso + 10         bianco + 19
 Caricare    rosso + 12         bianco + 17
 Tenere      non si tira        bianco + 23
 Caricare mai due round di fila. Se il reparto tiene, l'eroe che combatte ha +4.
-
-SUL DADO, contro i Tagliaborse, senza bonus: il numero minimo che deve uscire
-                        briganti caduti: 1 / 2 / 3     soldati persi: 0 / al massimo 1 / al massimo 2
-Colpire                 10 / 15 / 20               11 / 6 / sempre
-Caricare                8 / 13 / 18                13 / 8 / 3
-Tenere                  non si tira                7 / 2 / sempre
-Ogni bonus abbassa quel numero: con un +2, un 9 diventa 7.
 
 GESTO       Dara     Combattere: rosso + 22 (grazia del gatto, solo al ponte)
             Nala     Combattere: rosso + 14

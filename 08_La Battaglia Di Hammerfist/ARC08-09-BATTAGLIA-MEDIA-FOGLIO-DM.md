@@ -62,14 +62,15 @@ annotate alla fine.
 | **in tutto** | **53-74** |
 
 Se dopo il terzo round siete già a 45 minuti, dite che il buio arriva prima e fermatevi
-al quinto. Segnatelo: per la misura conta come partita accorciata.
+al quinto. In quel caso, al quinto round leggete il riquadro del round 6, «L'ultima luce», al posto di quello del
+round 5, e dite che dopo fa buio. Segnatelo: per la misura conta come partita accorciata.
 
 ## 2. I mercenari
 
 La **difesa** è il numero a cui deve arrivare il dado rosso, l'**assalto** quello
 del bianco. Finché il capitano è in campo crescono tutti e due di 1, in tutti e due i settori.
 
-| Reparto | Mercenari in ognuno | Difesa | Assalto | Col capitano in campo |
+| Reparto | Mercenari in ognuno | Difesa | Assalto | Col capitano in campo, +1 già dentro |
 |---|---|---|---|---|
 | **Fanti** | 11 | **20** | **30** | 21 e 31 |
 | **Picchieri** | 10 | **22** | **34** | 23 e 35 |
@@ -122,7 +123,7 @@ bruciato non serve neanche a lui.
 | **4. I gesti** | Prima il Mulino, poi il Granaio. Chi canta o comanda lo dice per primo | Chi combatte: **rosso** + numero dell'eroe, **+4** se il suo reparto tiene. Le magie di Harbek: qui sotto | La **difesa** del cerchio: **20** | **Voi, sulla mappa**: i mercenari rimasti. **I giocatori, sul foglio**: i caduti nel settore |
 | **5. I dadi rossi** | Voi chiamate un reparto per volta. L'ordine è libero: potete fare prima il Mulino, poi il Granaio | L'eroe del reparto: **rosso** + ordine + morale. Con Tenere non si tira | La **difesa** del cerchio di fronte: **20** | Come al passo 4 |
 | **6. I dadi bianchi** | Voi dite quali cerchi sono ancora in piedi. L'ordine dei reparti è libero anche qui | L'eroe del reparto: **bianco** + ordine + morale. Se il suo cerchio è caduto, o l'ha preso la ruota, non tira | L'**assalto** del cerchio di fronte: **30** | **I giocatori, sul foglio**: i soldati persi, e se l'eroe è ferito |
-| **7. Il conto** | Voi chiedete, settore per settore, quanti sono caduti. I mercenari abbattuti da Dara contano nel settore dove stavano | Nessuno | **4** caduti nel settore nei round 1 e 2; **5** dal round 3 al 6. Oppure tutti e due i cerchi. Col muro di pietra il Granaio non prende tacche | **I giocatori, sulla mappa**: se non ci arrivano, una tacca. Poi il morale: −1 per ogni reparto senza soldati e, se il settore cade, altri −2 |
+| **7. Il conto** | Voi chiedete, settore per settore, quanti sono caduti. I mercenari abbattuti da Dara contano nel settore dove stavano | Nessuno | **4** caduti nel settore nei round 1 e 2; **5** dal round 3 al 6. Oppure tutti e due i cerchi. Col muro di pietra il Granaio non prende tacche | **I giocatori, sulla mappa**: se non ci arrivano, una tacca. Poi il morale: −1 per ogni reparto senza soldati e, se il settore cade, altri −2. Se hanno perso il duello, −1 |
 
 **I numeri da sommare al dado**
 
@@ -190,7 +191,7 @@ Nala da sola. Andarci è il gesto del round, anche per Nala. Se non ci va chi se
 ### Round 4 · Il capitano
 
 Mettete il segnalino del capitano davanti al Mulino, fra i due cerchi. Da adesso
-tutti i numeri salgono di 1. Dite la regola della sfida: si può sfidare **una volta sola**, in questo
+tutti i numeri salgono di 1: Fanti 21 e 31, Picchieri 23 e 35. Ai giocatori dite questi, col +1 già dentro. Dite la regola della sfida: si può sfidare **una volta sola**, in questo
 round o in uno dei due che restano, con uno o due eroi. Il duello è al §4.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
@@ -222,7 +223,7 @@ Dite che dopo questo round fa buio.
 
 Si gioca al passo 4 del round in cui lo sfidano, sulla mappa del duello. In quel round
 le tacche si contano come sempre, anche al Mulino. Se **vincono gli eroi**, il capitano se ne va alla fine del round: fino ad allora il
-+1 ai numeri resta. Se **vince il capitano**, o finiscono i quattro giri, resta in campo fino alla fine della battaglia.
++1 ai numeri resta. Se **vince il capitano**, o finiscono i quattro giri, resta in campo fino alla fine della battaglia e il morale scende di 1.
 
 | Il capitano Scorzanera | |
 |---|---|
@@ -288,7 +289,8 @@ il primo colpo manda fuori combattimento l'eroe, il secondo non si tira.
   ancora in piedi che ne ha di più. Se sono pari sceglie il gruppo; se non ci sono tacche, niente. Il morale non
   cambia. Dal round dopo il capitano non c'è più. Il +1 alla difesa e
   all'assalto se ne va con lui: i Fanti tornano a 20 e 30, i Picchieri a 22 e 34.
-- **Perso, o finiti i quattro giri.** Torna in mezzo ai suoi e resta in campo, col suo +1, fino alla fine della battaglia.
+- **Perso, o finiti i quattro giri.** Torna in mezzo ai suoi e resta in campo, col suo +1, fino alla fine della battaglia. Alla fine del round
+  il morale scende di 1: vale dal round dopo.
 
 **Quanto è incerto.** Conto a tavolino, `[GENERATO]` da `duello_capitano.py` (20.000 duelli
 per riga), coi quattro giri e le distanze della mappa. «Va avanti» vuol dire che l'eroe ignora pedana
@@ -321,13 +323,13 @@ rispondete: è la scelta che stiamo provando.
 - **Persa**: hanno ceduto tutti e due, e ci si ferma in quel round. La farina va via sui
   carri dei mugnai. Scorzanera ne fa lasciare sei sacchi davanti alla porta.
 
-**Quanto è incerta.** Un gruppo al primo tentativo che sceglie bene metà delle volte regge tutti e due i settori **63** volte su
-cento. Chi sceglie sempre bene ci riesce **92** volte, chi sceglie a caso **24**. Quando ne
-cade uno, più spesso è il Granaio. Conto a tavolino, `[GENERATO]` da `media_v4.py` (4.000 partite per riga):
+**Quanto è incerta.** Un gruppo al primo tentativo che sceglie bene metà delle volte regge tutti e due i settori **61** volte su
+cento. Chi sceglie sempre bene ci riesce **89** volte, chi sceglie a caso **23**. Quando ne
+cade uno, più spesso è il Granaio. Conto a tavolino, `[GENERATO]` da `media_v5.py` (4.000 partite per riga):
 manca ancora la prova al tavolo.
 
 **Se la rigiocate** e la prima è stata troppo facile, giocate sette round; se è stata
-troppo dura, cinque. Al settimo round la soglia della tacca resta 5. A partita cominciata non toccate niente: è la misura che ci serve.
+troppo dura, cinque: al quinto leggete il riquadro del round 6. Al settimo round la soglia della tacca resta 5. A partita cominciata non toccate niente: è la misura che ci serve.
 
 ## 6. Che cosa annotare
 
@@ -372,6 +374,7 @@ Valgono solo stasera. Nella battaglia vera si decide dopo, con quello che avete 
 | Se il reparto **Tiene**, il suo eroe che Combatte ha **+4** | non c'è |
 | Le occasioni del posto: la ruota al Mulino, la barricata al Granaio, una volta ciascuna | non ci sono |
 | Il duello vinto cancella una tacca, non alza il morale | il morale sale |
+| Il duello perso toglie **1** di morale | |
 | L'urgenza mancata toglie **2** di morale | toglie 1 |
 | Ogni reparto ha **6** soldati | da 9 a 12 |
 | Il canto e gli incantesimi di Harbek valgono solo nel loro settore | |
@@ -393,7 +396,7 @@ dentro *grazia del gatto*: se ve lo chiedono, stasera non ce l'ha.
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte per la serata di prova, non canone.
 Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: Comandare +4, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte, soglia della tacca 4 nei round 1-3 e 5 nei round 4-6, ruota e barricata come occasioni gratuite. Misure con sim/media_v3.py della cartella campale-chiarezza-2026-12-31 (com=4, nok2, t_eroe=4, occ, gratis, ruota=3, barr=6, tardi=5), 4.000 partite per riga, intera/mezza/persa: scelte buone 100% 91/9/0, 60% 72/26/2, 0% 31/60/9; cinque round 100/93/58 intere, sette round 69/45/13. battaglia_media.py modella ancora le regole di prima, e le percentuali qui sotto sono sue.
-Dopo il giro 2, lo stesso giorno: il duello non protegge più il Mulino, il premio è una tacca in meno, la soglia è 5 dal round 3. Misure con sim/media_v4.py (come sopra, più da=3, noprot, premio), 4.000 partite, intera: 92/63/24. Con cinque round 99/84/46, con sette 69/35/10 (4.000 partite). Il vecchio premio di morale non serviva: si parte già dal tetto.
+Dopo il giro 3: il duello perso toglie 1 di morale, perché prima sfidare non costava niente; misure con sim/media_v5.py (pen): 89/61/23. Dopo il giro 2, lo stesso giorno: il duello non protegge più il Mulino, il premio è una tacca in meno, la soglia è 5 dal round 3. Misure con sim/media_v4.py (come sopra, più da=3, noprot, premio), 4.000 partite, intera: 92/63/24. Con cinque round 99/84/46, con sette 69/35/10 (4.000 partite). Il vecchio premio di morale non serviva: si parte già dal tetto.
 Fanti = guerrieri hobgoblin, Picchieri = hobgoblin (ARC08-18 §11): difesa = DU, assalto = 22 + AU, mercenari = PFU. Il capitano ha i numeri di Bestiario/mostri/teschio-nero-commander-cr10.md senza nome, fazione e tatuaggio, già in ira (+4 For e Cos, +2 Volontà, −2 CA): CA 23−2, pf 95+20, spada lunga +1 infuocata +18/+13 → +20/+15, 1d8+8+1d6 → 1d8+10+1d6, in media 18 [CANONE — DM 2026-12-25, card «Come completiamo la scheda di Scorzanera», opzione A: spada lunga +1 infuocata e scudo]. Il test test_duello_capitano.py lega i numeri alla scheda.
 Perché la Sfida di Yrsa resta fuori: con +18 danni vince il 100% dei duelli. Perché niente fuga sotto metà: con quella regola Yrsa, Harbek e Dara vincono il 100%. Perché la soglia 4: con quella del libretto si vince il 99% (misure in battaglia_media.txt).
 [INFERRED — Restano nella battaglia vera il morale di partenza 2 e i gesti Muro di pietra e Ispirare competenza?; base: configurazione «morale 2 + gesti» di sim.py; senza Muro la prova scende dal 74 al 60%, senza Ispirare competenza al 72%]

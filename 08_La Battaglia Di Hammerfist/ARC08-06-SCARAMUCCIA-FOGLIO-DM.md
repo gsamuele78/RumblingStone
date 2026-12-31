@@ -18,7 +18,7 @@
 - la pagina 4, il promemoria, in due copie: una per coppia;
 - le pagine 5 e 6, i fogli delle due coppie, in una copia, su due fogli separati;
 - il foglio a parte della mappa, solo fronte, in orizzontale: la mappa del ponte e i segnalini da ritagliare, due quadrati di nani, tre
-  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro tondi con il volto, uno per eroe;
+  cerchi di briganti (due Tagliaborse e un Mazzieri), quattro esagoni col nome e un simbolo, uno per eroe. Il tondo col carro stasera non serve;
 - le quattro pagine degli eroi, una per giocatore: Yrsa, Harbek, Dara, Nala. Servono anche per la battaglia dopo.
 
 **Dadi:** per ogni coppia uno da venti facce rosso, uno da venti facce bianco e
@@ -84,7 +84,8 @@ reparti, una volta sola anche se comandano in due, e lo stesso eroe non comanda 
 Tiene, l'eroe di quella coppia ha **+4** a Combattere, in quel round.
 
 **Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro toglie 1 da tutti i suoi dadi, tira il rosso
-su un cerchio a scelta e un bianco per ogni cerchio ancora in piedi, tranne quello che ha appena preso il paiolo.
+su un cerchio a scelta e un bianco per ogni cerchio ancora in piedi, tranne quello che ha appena preso il paiolo. I due eroi rimasti senza reparto fanno **un gesto solo** a round,
+alternandosi come sul foglio.
 
 **Chi li guida.** Una donna col cappello di feltro, che resta sull'altra riva.
 Ha promesso la paga a gente che non ne vede da due mesi, e se torna senza carro
@@ -103,7 +104,7 @@ ferito che non subisce danni. Sull'ultima c'è una domanda nella pagina «Dopo l
 Il +22 di Dara comprende *grazia del gatto*, solo al ponte.
 
 <!-- Traccia delle regole di prova, non si stampa. Sono scelte del coordinatore per la serata di prova, non canone: il DM non le ha ancora decise.
-Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: soglia da 18 a 22, paiolo e parapetto rotto come gesti, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte. Dopo il giro 2, lo stesso giorno: Comandare +4, parapetto che ferisce se fallisce. Misure in sim/ponte_v4.py e sim/g6.py della cartella campale-chiarezza-2026-12-31, 500 partite per riga; scaramuccia.py modella ancora le regole di prima. Che l'eroe ferito tolga 2 anche al parapetto, e che lì il +4 di Tenere non valga, viene da ponte_v4.py.
+Cambiate il 2026-12-31 dopo il giro 1 dei lettori ciechi: soglia da 18 a 22, paiolo e parapetto rotto come gesti, Caricare mai due round di fila, Tenere +4 all'eroe che Combatte. Dopo il giro 3: la coppia senza reparto fa un gesto solo a round, perché con due perdere il reparto conveniva. Dopo il giro 2, lo stesso giorno: Comandare +4, parapetto che ferisce se fallisce. Misure in sim/ponte_v4.py e sim/g6.py della cartella campale-chiarezza-2026-12-31, 500 partite per riga; scaramuccia.py modella ancora le regole di prima. Che l'eroe ferito tolga 2 anche al parapetto, e che lì il +4 di Tenere non valga, viene da ponte_v4.py.
 I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gli hobgoblin, con l'orda feroce (difesa = DU, assalto = 22 + AU, briganti in ognuno = PFU). I briganti non sono l'orda: la scelta del 25/12, orda terrificante, non li tocca, e restano un punto sotto ARC08-18 §11. Le capacità di ARC08-19 qui non si usano. Tolte il 2026-12-24 perché chiedevano troppe righe: l'ordine Copertura dei Balestrieri; preghiera di Harbek e velocità di Nala, doppioni del canto; il divieto di comandare due round di fila; il potere divino di Harbek; lo scambio di posto fra i reparti; due dei tre Mazzieri, che non entravano mai. La zattera al round 3 (un eroe va altrove), il paiolo al round 4 e la carica con i numeri cambiati sono tenuti per la battaglia media: il testo completo è nel commit bf73c23c di questo file. La grazia del gatto è già nel +22 di Dara. Il tiro contro la barriera di lame ha lo stesso numero del colpo infuocato (17, cioè d20 + 4 contro 21; col libretto sarebbe 18).
 [INFERRED — Vanno bene per la prova i numeri dei briganti, la soglia di 22 briganti in quattro round, senza tacche, e i reparti dei nani a 7 e 5 soldati?; base: AU, DU e PFU da ARC08-18 §11; ranghi ridotti da scaramuccia.py, sezione 4; soglia da ponte_v4.py]
 [INFERRED — Nella scaramuccia l'eroe ferito prende solo il −2, senza i 3d6 danni?; base: ARC08-18 §5 «L'eroe ferito» dà 3d6 danni e −2; stasera i punti ferita degli eroi non si usano] -->
