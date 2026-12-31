@@ -71,17 +71,13 @@ battaglia, e costano l'azione di un eroe.
 
 - **Rovesciare il paiolo**: togliete **2** briganti dal gruppo scelto. In questo round quel gruppo non attacca,
   e contro quei briganti non si tira il bianco.
-- **Spingerli nel fiume**: solo contro il gruppo di sinistra. Il giocatore tira il rosso e somma il numero con cui
-  l'eroe combatte. Se supera di almeno 5 il numero per colpirli, cioè se arriva a **25** coi Tagliaborse e a **27** coi
-  Mazzieri, togliete **4** briganti. Altrimenti non ne cade nessuno, e l'eroe è ferito: nel round dopo, se combatte, toglie 2. Non tocca a voi suggerirlo. Se alla fine del
+- **Spingerli nel fiume**: solo contro il gruppo di sinistra. Il giocatore tira il rosso senza aggiunte: con **7 o più** togliete **4** briganti. Altrimenti non ne cade nessuno, e l'eroe è ferito: nel round dopo, se combatte, toglie 2. Non tocca a voi suggerirlo. Se alla fine del
   round 2 nessuno ne ha parlato, indicate sulla mappa il paiolo e il punto dove manca il parapetto, e rileggete le due
   regole.
 
-**Tre regole da tenere d'occhio.** Un reparto non può caricare per due round di fila. Quando un eroe incita i soldati, i due
-reparti sommano **4** ai loro dadi: sempre 4, anche se incitano in due. Lo stesso eroe non può incitare per due round di fila. Se un reparto
-resiste e l'eroe di quella coppia combatte, l'eroe somma altri **4** al suo dado rosso.
+**La mossa dei nemici.** A ogni round, prima che parlino, tirate un dado da sei per ogni gruppo e ditela a voce alta: **1-2 si lancia** (chi resiste ne abbatte 2), **3-4 alza gli scudi** (per colpirli 5 in più, salvo chi carica), **5-6 punta le picche** (chi carica perde 1 soldato). Un reparto con metà soldati o meno toglie 2 dal rosso. Se un eroe incita, i due reparti sommano **4**: sempre 4, anche se incitano in due, e lo stesso eroe non può incitare due round di fila.
 
-**Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro toglie 1 da tutti i suoi dadi, attacca
+**Il reparto rimasto solo.** Se un reparto resta senza soldati, l'altro attacca
 un gruppo a scelta e tira un bianco per ogni gruppo ancora in piedi, tranne quello appena investito dal paiolo. I due eroi rimasti senza reparto fanno **un'azione sola** a round,
 e si alternano come sul foglio.
 
@@ -111,11 +107,11 @@ I numeri dei Tagliaborse sono quelli dei guerrieri hobgoblin, i Mazzieri sono gl
 
 | Passo | Chi parla | Chi tira, e che dado | A che numero arrivare | Che cosa si segna, e dove |
 |:---------|:-------------------|:-------------------|:---------------|:----------------------|
-| **1. Il DM parla** | Voi: i due numeri di ogni gruppo, poi il riquadro | Nessuno | | **Voi, sulla mappa**: la casella del round. Se nel round prima è caduto il primo gruppo di Tagliaborse, al suo posto i Mazzieri con **10** |
-| **2. Parlatene** | I giocatori, tutti insieme. Al round 3 ricordate l'ondata | Nessuno | | |
-| **3. Scrivete ordine e azione** | In ogni coppia uno dice l'ordine, l'altro l'azione. Un reparto non può caricare per due round di fila; un eroe non può incitare per due round di fila | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
-| **4. Le azioni** | Prima Yrsa o Harbek, poi Dara o Nala | Chi combatte: **rosso** + numero dell'eroe, **+4** se il suo reparto resiste. Incantesimi, paiolo e spinta: qui sotto | **Per colpirli**: **20**, o **22** coi Mazzieri | **I giocatori, sulla mappa**: una casella per ogni caduto. **Voi, sulla mappa**: quanti briganti restano in quel gruppo |
-| **5. I dadi rossi** | Voi chiamate i Veterani, poi i Balestrieri | Chi ha dato l'ordine: **rosso** + ordine. Se il reparto resiste non si tira; al round 3 cadono 2 briganti del gruppo di fronte | **Per colpirli**, il gruppo di fronte: **20**, o **22** | Come al passo 4. Alla ventitreesima casella hanno vinto, e ci si ferma |
+| **1. Il DM parla** | Voi: i due numeri di ogni gruppo, poi il riquadro | Nessuno | | **Voi, sulla mappa**: la casella del round. Tirate la mossa di ogni gruppo. Se nel round prima è caduto il primo gruppo di Tagliaborse, al suo posto i Mazzieri con **10** |
+| **2. Parlatene** | I giocatori, tutti insieme | Nessuno | | |
+| **3. Scrivete ordine e azione** | In ogni coppia uno dice l'ordine, l'altro l'azione. Un eroe non può incitare per due round di fila | Nessuno | | **I giocatori, sul foglio**: ordine e azione |
+| **4. Le azioni** | Prima Yrsa o Harbek, poi Dara o Nala | Chi combatte: **rosso** + numero dell'eroe. Incantesimi, paiolo e spinta: qui sotto | **Per colpirli**: **20**, o **22** coi Mazzieri | **I giocatori, sulla mappa**: una casella per ogni caduto. **Voi, sulla mappa**: quanti briganti restano in quel gruppo |
+| **5. I dadi rossi** | Voi chiamate i Veterani, poi i Balestrieri | Chi ha dato l'ordine: **rosso** + ordine. Aggiungete la mossa del gruppo. Se il reparto resiste non si tira | **Per colpirli**, il gruppo di fronte: **20**, o **22** | Come al passo 4. Alla ventitreesima casella hanno vinto, e ci si ferma |
 | **6. I dadi bianchi** | Voi dite quali gruppi sono ancora in piedi | Chi ha dato l'ordine: **bianco** + ordine. Se il gruppo di fronte è caduto, o ha appena preso il paiolo, non tira | **Per difendersi**: **30**, o **34** | **I giocatori, sul foglio**: i soldati persi, e se l'eroe è ferito |
 | **7. Il conto** | Voi: quante caselle mancano. In ogni coppia si scambiano: chi dava l'ordine farà l'azione | Nessuno | | Se nessuno dei due reparti ha più soldati, o era il quarto round, hanno perso |
 
@@ -139,7 +135,7 @@ Ai dadi dei due reparti si sommano anche **4** se un eroe incita, per quel round
 
 **Gli incantesimi di Harbek**, una volta ciascuno. *Colpo infuocato* e *barriera di lame*: lui tira il dado da quattro, e cadono tanti briganti quanti ne indica il dado, più 1; poi voi tirate un dado da venti, e con **17 o più** ne cade solo la metà, arrotondata in giù. *Cura*: lui tira il dado da quattro, e un reparto che ha ancora soldati ne recupera altrettanti, mai più di 7 i Veterani e di 5 i Balestrieri.
 
-**I due aiuti**, una volta ciascuno, al posto dell'azione. *Il paiolo*: 2 briganti in meno in un gruppo, che in questo round non attacca. *La spinta nel fiume*, solo contro il gruppo di sinistra: rosso + numero dell'eroe, senza il 4 di Resistere. Con **25** (**27** coi Mazzieri) cadono 4 briganti; altrimenti nessuno, e l'eroe è ferito.
+**I due aiuti**, una volta ciascuno, al posto dell'azione. *Il paiolo*: 2 briganti in meno in un gruppo, che in questo round non attacca. *La spinta nel fiume*, solo contro il gruppo di sinistra: il rosso senza aggiunte. Con **7 o più** cadono 4 briganti; altrimenti nessuno, e l'eroe è ferito.
 
 ## 3. Le mosse, round per round
 
@@ -174,8 +170,7 @@ arriveranno quando cade il primo gruppo.
 
 ### Round 3 · Si fanno sotto
 
-Prima degli ordini dite quante caselle mancano, e che i briganti si buttano tutti avanti: è l'ondata. In questo round, se un reparto
-resiste, cadono 2 briganti del gruppo di fronte, senza tirare.
+Prima degli ordini dite quante caselle mancano.
 
 **Da leggere ad alta voce.** <!-- Read-aloud (Salvatore) -->
 
@@ -240,8 +235,7 @@ Qui non c'è niente da consultare mentre si gioca. Ponte, carro e briganti sono 
 luogo non dice niente della battaglia vera, e nessun esito passa alla campagna. Manca ancora la prova al tavolo.
 
 **Le regole di prova.** Valgono solo stasera, non nella battaglia vera: i numeri dei
-briganti, i 23 che servono per farli scappare, l'ondata del terzo round, i reparti da 7 e 5 soldati, il paiolo e la spinta nel fiume, il divieto di
-caricare per due round di fila, il 4 che si somma quando un eroe incita, il 4 in più per l'eroe quando il reparto resiste, l'eroe
+briganti, i 23 che servono per farli scappare, le mosse dei nemici, i reparti da 7 e 5 soldati, il paiolo e la spinta nel fiume, il 4 che si somma quando un eroe incita, l'eroe
 ferito (toglie solo 2 quando combatte). Sull'ultima c'è una domanda nella pagina «Dopo la partita».
 Il +22 di Dara comprende *grazia del gatto*, solo al ponte.
 

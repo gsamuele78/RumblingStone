@@ -81,7 +81,7 @@ Duello   □ non giocato   □ vinto   □ perso     Chi _______________________
 **Due regole di prova.** Le usiamo anche nella battaglia vera?
 
 ```
-Morale di partenza 1                        □ sì   □ no   Perché ______________
+La mossa dei nemici: si è capita?            □ sì  □ no   Perché ______________
 Muro di pietra e ispirare competenza        □ sì   □ no   Perché ______________
 ```
 
