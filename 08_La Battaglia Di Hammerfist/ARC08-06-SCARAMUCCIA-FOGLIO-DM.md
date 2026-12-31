@@ -211,3 +211,6 @@ solo.
 Poi, a voce, compilate insieme la pagina «Dopo la partita».
 
 <!-- /pagina -->
+
+<!-- storico -->
+<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, banda, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->

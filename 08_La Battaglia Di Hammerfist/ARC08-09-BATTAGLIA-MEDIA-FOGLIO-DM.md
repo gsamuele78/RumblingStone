@@ -410,3 +410,6 @@ Perché la Sfida di Yrsa resta fuori: con +18 danni vince il 100% dei duelli. Pe
 [INFERRED — Copertura del carro: solo per il capitano finché non si muove, come nel test test_il_carro_copre_finche_il_capitano_non_si_muove; base: scelta di prova, nessuna fonte SRD.]
 Riordino del 25/12: i casi rari del duello stanno solo nella tabella del §4, il foglio dei giocatori ha il turno in cinque passi e un esempio. Il ghiaccio si attraversa contando due, ma non di carica: «non si attraversa», entrato il 25/12 in ARC08-08, contraddiceva il conto del §4 (il capitano ci corre sopra) e `costo` in duello_capitano.py.
 -->
+
+<!-- storico -->
+<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, banda, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->

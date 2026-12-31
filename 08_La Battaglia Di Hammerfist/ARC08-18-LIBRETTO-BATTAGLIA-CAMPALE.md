@@ -949,3 +949,6 @@ oppure rinforza un altro settore, e lì sceglie Combattere o Incitare (§7).
 annunciata, e finché dura l'eroe non fa altre azioni (§12).
 
 <!-- /pagina -->
+
+<!-- storico -->
+<!-- 2026-12-31 (R-373): parole riscritte in italiano nativo su richiesta del DM (Resistere, Attaccare, azione, Incitare, banda, schiera). Regole e numeri invariati. La storia completa è in plans/MEMORIA-STORICA.md. -->
