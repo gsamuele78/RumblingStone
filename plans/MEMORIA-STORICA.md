@@ -8195,7 +8195,21 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** `skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md`.
 - **Numero:** MS-0654, provvisorio fino all'unione su main.
 
-### MS-0655 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
+### MS-0655 · 2026-12-31 · Il cartiglio rallentava il render, e stampava una marca
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** mappe cartigli render prestazioni validate_maps timeout marca provenienza m7b arc07 copia giocatori
+- **Origine:** `test_sola_lettura_ammessi` fallisce sulla #1171 perché `validate_maps.py` supera i 600 s.
+- **Testo:** dalla #1170 la posa del cartiglio contava, per ogni posto candidato, tutte le caselle e tutti i riquadri: su due mappe grandi erano 65 dei 69 secondi di render. Ora `_coperture` in `scripts/render_map_svg.py` fa lo stesso conto con somme cumulate e intervalli. In più `_righe_quota` stampava sul cartiglio del cortile M7-B la marca «[CANONE — DM 2026-11-04 …]» al posto del luogo, in `ARC07-DEF-4`, `ARC07-MAPPE-DEFINITIVO` e `M7B-GIOCATORI`, che è la copia dei giocatori.
+- **Decisioni:** si toglie il costo, e nessun timeout viene alzato.
+- **Misura:** `validate_maps.py` durava 93 s prima della #1170 e 408 s su main, oltre i 600 s in CI con i processi in parallelo; dopo la correzione 97 s (tre misure fatte insieme su 4 core). 8 SVG cambiati, gli altri identici byte per byte. Prove nuove in `scripts/tests/test_composizione_mappe.py`: equivalenza col conto vecchio su 200 casi casuali, marca fuori dal cartiglio (20 passate). Nessuna mappa del pacchetto di stampa del 6 gennaio è toccata.
+- **Rimandi:** MS-0654, #1170, #1171.
+- **Numero:** MS-0655. Questa PR entra prima della #1171, che diventa MS-0656 (ordine del coordinatore).
+
+### MS-0657 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
 
 - **Data:** 2026-12-30
 - **PR:** #1167
@@ -8206,5 +8220,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** con `## [1.2.0]` nel CHANGELOG, `adozioni_in_attesa.py --check` esce 1 sulla voce `generatore-lotto-k` e ferma «Validate skills & scripts». La voce passa a «da adottare» e il lotto diventa il nodo R-420.
 - **Decisioni:** il lotto si apre soltanto, il codice non entra nella 1.2.0.
 - **Misura:** prima, `--check` esce 1 sulla bozza di rilascio; dopo, 0.
-- **Questioni aperte:** il numero MS è provvisorio: l'ARC-08 ha MS-0652…0655, il definitivo è MS-0656.
-- **Numero:** MS-0655.
+- **Questioni aperte:** il numero MS è provvisorio: l'ARC-08 ha MS-0652…0655, il definitivo è MS-0657.
+- **Numero:** MS-0657.
