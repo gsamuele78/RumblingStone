@@ -518,6 +518,51 @@ class TestFiguraSuPaginaCompilata(unittest.TestCase):
         self.assertGreater(salto, 16.5)
 
 
+class TestTavola(unittest.TestCase):
+    """Regola mista (card del DM, 31/12): un'immagine grande va a tutta pagina,
+    su doppia pagina se la piega non tocca il soggetto, altrimenti ruotata.
+    La scelta la scrive l'autore con `<!-- tavola: ... -->`."""
+
+    SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000">'
+           '<rect width="1500" height="1000" fill="#963"/></svg>')
+
+    def _typ(self, modo: str) -> str:
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            (Path(d) / "v.svg").write_text(self.SVG, encoding="utf-8")
+            return md_to_typ(f"<!-- tavola: {modo} -->\n\n![L'orda](v.svg)\n", base=Path(d))
+
+    def test_la_direttiva_fa_una_tavola(self):
+        for modo in ("pagina", "doppia", "ruotata"):
+            out = self._typ(modo)
+            self.assertIn("#tavola(", out)
+            self.assertIn(f'"{modo}"', out)
+            self.assertNotIn("#figura(", out)
+
+    def test_la_direttiva_non_va_in_stampa(self):
+        self.assertNotIn("tavola:", self._typ("pagina"))
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_pagine_compilate(self):
+        """pagina e ruotata: una pagina loro; doppia: due, a partire da una pari."""
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            cartella = Path(d)
+            (cartella / "v.svg").write_text(self.SVG, encoding="utf-8")
+            rel = "/" + cartella.relative_to(REPO).as_posix()
+            for modo, attesa in (("pagina", 3), ("ruotata", 3), ("doppia", 4)):
+                (cartella / "p.typ").write_text(
+                    '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#set page(paper: "a4", margin: 2cm, columns: 2)\n'
+                    'prima\n'
+                    f'#tavola("{rel}/v.svg", "{modo}")\n'
+                    'dopo #context [#metadata(here().page()) <dopo>]\n',
+                    encoding="utf-8")
+                pagina = int(typst_motore.valuta(
+                    cartella / "p.typ", "query(<dopo>).first().value", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages"))
+                self.assertEqual(pagina, attesa, modo)
+
+
 class TestCapolettera(unittest.TestCase):
 
     def test_solo_su_un_paragrafo_abbastanza_lungo(self):

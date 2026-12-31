@@ -288,7 +288,8 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
     """Le pagine dalla 2 in poi senza il piè di pagina del tema (ADR-0197).
 
     La prima è l'eccezione: non deve averlo (`pie_in_prima_pagina`).
-    Restano fuori per scelta l'A5, che non ha il fregio, e i booklet fatti solo
+    Restano fuori per scelta le tavole, cioè le pagine che sono tutta immagine
+    (regola mista, 31/12), l'A5, che non ha il fregio, e i booklet fatti solo
     di schede o di carte, che hanno un modello loro."""
     capitoli = manifest.get("chapters", [])
     if formato == "a5" or (capitoli and all(c.get("layout") in ("schede", "carte") for c in capitoli)):
@@ -297,12 +298,24 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
     senza = []
     with pymupdf.open(pdf) as doc:
         for n, pagina in enumerate(doc, 1):
-            if n > 1 and not any(
+            if n > 1 and not _tavola(pagina) and not any(
                     d.get("color") and tuple(round(c * 255) for c in d["color"]) == ORO_PIE
                     and d["rect"].y0 > pagina.rect.height - 70 and d["rect"].width > 200
                     for d in pagina.get_drawings()):
                 senza.append(n)
     return senza
+
+
+def _tavola(pagina) -> bool:
+    """La pagina è coperta per intero da un'immagine (`#tavola` del tema)."""
+    foglio = pagina.rect
+    for info in pagina.get_image_info():
+        x0, y0, x1, y1 = info["bbox"]
+        largo = min(x1, foglio.width) - max(x0, 0)
+        alto = min(y1, foglio.height) - max(y0, 0)
+        if largo > 0.98 * foglio.width and alto > 0.98 * foglio.height:
+            return True
+    return False
 
 
 def pie_in_prima_pagina(doc) -> list[str]:
