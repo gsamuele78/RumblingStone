@@ -202,9 +202,9 @@ Ogni coppia ne fa uno per round, e lo sceglie chi fa il gesto.
 
 - **Combattere**, tutti. L'eroe attacca un cerchio a scelta, anche quello
   dell'altra coppia. Tira il dado rosso, somma il suo numero e guarda la tabella
-  del rosso: **Yrsa +23**, **Dara +22**, **Nala +14**, **Harbek +13**. Se il suo reparto tiene, **+4**.
-- **Comandare**, tutti. I due reparti hanno **+2** ai dadi, rossi e bianchi, per
-  questo round. Se comandano in due, è sempre +2.
+  del rosso: **Yrsa +23**, **Dara +22** (grazia del gatto, solo al ponte), **Nala +14**, **Harbek +13**. Se il suo reparto tiene, **+4**.
+- **Comandare**, tutti. I due reparti hanno **+4** ai dadi, rossi e bianchi, per
+  questo round. Se comandano in due, è sempre +4. Lo stesso eroe non comanda due round di fila.
 - **Cantare**, solo Nala, una volta. Da subito e fino alla fine i due reparti hanno
   **+1** ai dadi, rossi e bianchi.
 - **Lanciare un incantesimo**, solo Harbek. Ne ha tre, una volta ciascuno.
@@ -222,16 +222,15 @@ Può farlo qualunque eroe, e costa il gesto. Dopo, annerite la casella sui due f
   questo round quel cerchio non attacca. Non si tira niente.
 - **Il parapetto rotto.** L'eroe spinge i briganti giù dal ponte. Vale solo contro il cerchio di
   **sinistra**, dove manca il parapetto. Tirate il dado rosso e sommate il numero che l'eroe usa per Combattere. Se
-  superate la difesa di **5 o più**, cadono **4** briganti nel fiume. Se no, non cade nessuno.
+  superate la difesa di **5 o più**, cadono **4** briganti nel fiume. Se no, non cade nessuno, e l'eroe
+  scivola ed è **ferito**. Yrsa e Dara hanno i numeri più alti.
   Un eroe ferito toglie 2 anche qui; il +4 di Tenere invece non vale. Riuscita o no, la spinta è usata.
 
 **Comandare e cantare aiutano solo i dadi dei reparti**, mai quelli degli eroi. Fra
-loro si sommano: +3.
+loro si sommano: +5.
 
-**Non sapete che cosa scegliere?** Per il reparto: Caricare in un round, Colpire in quello dopo.
-Se gli restano tre soldati o meno, Tenere. Per l'eroe: Combattere. Nala, la prima volta, canta.
-Harbek lancia un incantesimo, finché ne ha. Il parapetto riesce meglio a Yrsa e a Dara, che hanno i
-numeri più alti. Il paiolo serve quando un reparto è rimasto con pochi soldati.
+**Non sapete che cosa scegliere, al primo round?** I due reparti: Colpire. Yrsa: Combattere. Nala: cantare.
+Dal secondo round guardate quanti briganti mancano ai 22 e quale reparto è messo peggio.
 
 ## Se succede questo
 
@@ -246,7 +245,7 @@ numeri più alti. Il paiolo serve quando un reparto è rimasto con pochi soldati
   2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. Conta la riga della tabella: se
   dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. L'altra coppia continua come prima, uno guida e l'altro fa il
-  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio che attacca. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
+  gesto. Da adesso il reparto che resta toglie 1 da tutti i suoi dadi, attacca un cerchio a scelta (con Tenere non attacca) e tira un bianco per ogni cerchio ancora in piedi, tranne quello che ha appena preso il paiolo. I due eroi della coppia rimasta senza reparto fanno il gesto tutti e due, a ogni round.
 <!-- nuova-pagina -->
 
 ## Un round intero, coi dadi
@@ -337,12 +336,19 @@ Caricare    rosso + 13         bianco + 20
 Tenere      non si tira        bianco + 28
 Caricare mai due round di fila. Se il reparto tiene, l'eroe che combatte ha +4.
 
+SUL DADO, contro i Tagliaborse, senza bonus: il numero minimo che deve uscire
+                        briganti caduti: 1 / 2 / 3     soldati persi: 0 / al massimo 1 / al massimo 2
+Colpire                 9 / 14 / 19                8 / 3 / sempre
+Caricare                7 / 12 / 17                10 / 5 / sempre
+Tenere                  non si tira                2 / sempre / sempre
+Ogni bonus abbassa quel numero: con un +2, un 9 diventa 7.
+
 GESTO       Yrsa     Combattere: rosso + 23
             Harbek   Combattere: rosso + 13
             Harbek   colpo infuocato o barriera di lame (dado da quattro + 1), cura
-            tutti    Comandare: +2 ai dadi dei due reparti, questo round
+            tutti    Comandare: +4 ai dadi dei due reparti, questo round. Lo stesso eroe non comanda due round di fila
             tutti    Paiolo, una volta per tutti: 2 briganti di un cerchio cadono, e in questo round non attacca
-            tutti    Parapetto rotto, una volta per tutti: solo il cerchio di sinistra, rosso + il numero di Combattere. Se supera la difesa di 5 o più, cadono 4 briganti
+            tutti    Parapetto rotto, una volta per tutti: solo il cerchio di sinistra, rosso + il numero di Combattere. Se supera la difesa di 5 o più, cadono 4 briganti; se no, l'eroe è ferito
 
 Harbek, una volta ciascuno. Annerite quando lo usate.
 □ colpo infuocato    □ barriera di lame    □ cura
@@ -382,12 +388,19 @@ Caricare    rosso + 12         bianco + 17
 Tenere      non si tira        bianco + 23
 Caricare mai due round di fila. Se il reparto tiene, l'eroe che combatte ha +4.
 
-GESTO       Dara     Combattere: rosso + 22
+SUL DADO, contro i Tagliaborse, senza bonus: il numero minimo che deve uscire
+                        briganti caduti: 1 / 2 / 3     soldati persi: 0 / al massimo 1 / al massimo 2
+Colpire                 10 / 15 / 20               11 / 6 / sempre
+Caricare                8 / 13 / 18                13 / 8 / 3
+Tenere                  non si tira                7 / 2 / sempre
+Ogni bonus abbassa quel numero: con un +2, un 9 diventa 7.
+
+GESTO       Dara     Combattere: rosso + 22 (grazia del gatto, solo al ponte)
             Nala     Combattere: rosso + 14
             Nala     cantare, una volta: +1 ai dadi dei due reparti, fino alla fine
-            tutti    Comandare: +2 ai dadi dei due reparti, questo round
+            tutti    Comandare: +4 ai dadi dei due reparti, questo round. Lo stesso eroe non comanda due round di fila
             tutti    Paiolo, una volta per tutti: 2 briganti di un cerchio cadono, e in questo round non attacca
-            tutti    Parapetto rotto, una volta per tutti: solo il cerchio di sinistra, rosso + il numero di Combattere. Se supera la difesa di 5 o più, cadono 4 briganti
+            tutti    Parapetto rotto, una volta per tutti: solo il cerchio di sinistra, rosso + il numero di Combattere. Se supera la difesa di 5 o più, cadono 4 briganti; se no, l'eroe è ferito
 
 □ Il paiolo è usato     □ Il parapetto è usato     (anneriteli sui due fogli)
 □ Nala ha cantato: da adesso + 1 a tutti i dadi del reparto

@@ -19,7 +19,7 @@ Se non l'avete giocata, saltate questa tabella.
 | **Lo scopo** | far cadere 22 briganti | reggere sei round in due posti, il Mulino e il Granaio |
 | **Chi fa che cosa** | uno guida, l'altro fa il gesto | ognuno ha un reparto: a ogni round dà l'ordine **e** fa il gesto |
 | **I numeri** | quelli del ponte | sono altri: guardate solo i fogli del Mulino e del Granaio |
-| **Comandare** | +2 ai due reparti | **+4** ai reparti del vostro settore, e mai due round di fila |
+| **Comandare** | +4 ai due reparti | +4 solo ai reparti del **vostro settore** |
 | **Il posto** | paiolo e parapetto costano il gesto | la ruota e i sacchi non costano niente |
 | **Di nuovo** | | le tacche, il morale, un'urgenza, la sfida al capitano |
 
@@ -107,8 +107,14 @@ stessi numeri, anche se gliene resta uno. **Vale anche per voi**: un reparto con
 soldato solo tira come uno al completo.
 
 Quando un cerchio cade, il suo posto resta vuoto fino alla fine del round.
-All'inizio del round dopo il DM ce ne mette un altro, un **Picchiere** (fondo rigato,
-più duro dei Fanti): entrano così, uno alla volta. I mercenari sono tanti, e non li finirete.
+All'inizio del round dopo il DM ce ne mette un altro, di **Picchieri** (fondo rigato): entrano così, uno alla volta. I mercenari sono tanti, e non li finirete.
+
+| Cerchio | Mercenari | Difesa | Assalto |
+|---|---|---|---|
+| **Fanti** | 11 | 20 | 30 |
+| **Picchieri** | 10 | 22 | 34 |
+
+Quando arriva il capitano, difesa e assalto dei mercenari salgono di 1.
 
 <!-- nuova-pagina -->
 
@@ -119,7 +125,7 @@ due magie di Harbek. Si fa sempre così: **tirate il dado, sommate il numero scr
 sul dado non hanno niente di speciale.
 
 **Il dado rosso colpisce.** Reparto: rosso + numero dell'ordine + morale. Eroe: rosso + il suo numero, senza morale. Dovete arrivare alla
-**difesa** dei mercenari, che vi dice il DM. I Fanti hanno difesa **20**.
+**difesa** dei mercenari: è nella tabella dei cerchi. I Fanti hanno difesa **20**.
 
 | Il totale del rosso | Quanti mercenari cadono |
 |---|---|
@@ -129,7 +135,7 @@ sul dado non hanno niente di speciale.
 | la supera di 10 o più | **3** |
 
 **Il dado bianco difende.** Bianco + il numero del vostro ordine, più il morale. Dovete arrivare
-all'**assalto** dei mercenari, che vi dice il DM. I Fanti hanno assalto **30**.
+all'**assalto** dei mercenari: è nella tabella dei cerchi. I Fanti hanno assalto **30**.
 
 | Il totale del bianco | Quanti soldati perdete |
 |---|---|
@@ -142,8 +148,7 @@ all'**assalto** dei mercenari, che vi dice il DM. I Fanti hanno assalto **30**.
 sassolino sulla casella, che spostate quando il morale cambia. Cominciate con
 morale **2**: finché resta 2, ogni reparto ha +2.
 
-Il morale dà **al massimo +2** e toglie **al massimo 2**. Il sassolino però può andare oltre. Se è sul 4 e
-poi scendete di 2, siete ancora a 2: non avete perso niente. Comandare e Cantare si sommano a parte.
+Il morale stasera può solo scendere. Sotto lo zero si toglie dai dadi, ma **mai più di 2**, anche se il sassolino è più giù. Comandare e Cantare si sommano a parte.
 Ai dadi degli eroi il morale non si somma mai.
 
 | Che cosa succede | Il morale |
@@ -151,7 +156,6 @@ Ai dadi degli eroi il morale non si somma mai.
 | un vostro reparto resta senza soldati | −1 per ogni reparto |
 | un settore cade | −2, oltre ai −1 dei suoi reparti rimasti senza soldati |
 | un'urgenza va male | −2, subito: vale già in questo round |
-| il capitano dei mercenari perde il duello | +2 |
 
 ## Le tacche: quando cade un settore
 
@@ -160,12 +164,15 @@ Alla fine di ogni round contate, settore per settore, quanti mercenari sono cadu
 
 | Round | Quanti ne devono cadere nel settore |
 |---|---|
-| 1, 2 e 3 | **4** |
-| 4, 5 e 6 | **5**: cala la luce, e i mercenari spingono di più |
+| 1 e 2 | **4** |
+| 3, 4, 5 e 6 | **5**: i mercenari spingono di più |
 
-- **Ci arrivate**, oppure i due cerchi davanti al settore sono caduti tutti e due: non succede niente.
+- **Ci arrivate**: non succede niente.
 - **Non ci arrivate**: i mercenari guadagnano terreno, e quel settore prende **una tacca**. Annerite una delle sue tre
   caselle sulla mappa.
+
+**Quando non si prende la tacca**, anche se ne sono caduti pochi: i due cerchi del settore sono caduti
+tutti e due, oppure, al Granaio, Harbek ha usato il *muro di pietra* in questo round.
 
 I numeri non cambiano se l'altro settore è caduto e gli eroi sono tutti lì.
 
@@ -191,8 +198,8 @@ anche andare all'urgenza e sfidare il capitano. Il canto di Nala e gli incantesi
 6. **I dadi bianchi.** Il bianco è la difesa del reparto. Attaccano i cerchi ancora in piedi, e l'eroe di ogni
    reparto tira un bianco contro il suo. Se quel cerchio è caduto, o l'ha appena travolto la ruota, non si tira.
 7. **Il conto.** Settore per settore: quanti sono caduti? I mercenari abbattuti da Dara contano nel settore
-   dove stavano. Se sono meno di 4, o meno di 5 dal quarto round in poi, una tacca sulla mappa,
-   salvo che siano caduti tutti e due i cerchi. Poi spostate il sassolino del morale per i reparti e i settori
+   dove stavano. Se sono meno di 4, o meno di 5 dal terzo round in poi, una tacca sulla mappa,
+   salvo che siano caduti tutti e due i cerchi o che ci sia il muro di pietra. Poi spostate il sassolino del morale per i reparti e i settori
    persi: vale dal round dopo.
 
 **Chi segna.** Sulla mappa il DM segna il round e i mercenari rimasti, voi le tacche e il
@@ -252,10 +259,8 @@ dichiara un eroe del settore mentre ne parlate, al passo 2. Dopo, annerite la ca
   cadono **3** mercenari, subito, e in questo round quel cerchio non attacca. I 3 caduti contano per la tacca.
 - **Al Granaio, la barricata di sacchi.** In questo round i reparti del Granaio hanno **+6** al dado bianco.
 
-**Non sapete che cosa scegliere?** Per il reparto: Caricare in un round, Colpire in quello dopo. Se gli
-restano due soldati o meno, Tenere. Per l'eroe: Combattere. Nala, la prima volta, canta; poi può
-Comandare un round sì e uno no. Harbek lancia un incantesimo, finché ne ha, e tiene il muro di pietra per quando il
-Granaio ha già due tacche. Le occasioni usatele quando temete di prendere una tacca o di perdere un reparto.
+**Non sapete che cosa scegliere, al primo round?** I reparti: Colpire. Nala: cantare. Gli altri eroi: Combattere.
+Dal secondo round guardate quanti mercenari vi mancano per non prendere la tacca, e quale reparto è messo peggio.
 
 <!-- nuova-pagina -->
 
@@ -280,11 +285,12 @@ capitano non è un cerchio: in battaglia non lo si colpisce, lo si affronta solo
   parlate (passo 2),
   con **uno o due eroi**, di qualunque settore. La sfida è il gesto di quel round; l'ordine
   al suo reparto chi va lo dà lo stesso.
-- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. In quel round il **Mulino non prende tacche**, chiunque sfidi il capitano.
+- Il duello si gioca al passo 4, prima degli altri gesti, sull'altra mappa. Le tacche si contano come sempre, anche in quel round.
 - **Se un eroe finisce fuori combattimento**, il suo reparto combatte lo stesso. In quel round il dado
   rosso del reparto lo tira l'altro eroe del settore. Il bianco lo tira ancora il giocatore dell'eroe caduto. Se nel settore nessun
   eroe è in piedi, il reparto tira solo il bianco.
-- **Se lo vincete**, il capitano lascia il campo alla fine di quel round: fino ad allora il suo +1 resta. Il morale sale di 2, dal round dopo. Un eroe
+- **Se lo vincete**, il capitano lascia il campo alla fine di quel round: fino ad allora il suo +1 resta.
+  Alla fine del round, dopo il conto, cancellate **una tacca** dal settore ancora in piedi che ne ha di più. Se ne hanno lo stesso numero scegliete voi; se non ce ne sono, niente. Un eroe
   fuori combattimento torna con i suoi dal round dopo, e il danno del duello finisce lì.
 - **Se lo perdete**, il capitano resta in campo fino alla fine della battaglia. Gli eroi tornano al
   loro posto, e quello che hanno subìto nel duello finisce lì.
@@ -297,7 +303,7 @@ capitano non è un cerchio: in battaglia non lo si colpisce, lo si affronta solo
 - **Un eroe è ferito.** Nel round dopo, se Combatte, toglie 2 dal totale. Poi la ferita passa, anche se l'eroe ha fatto altro. Nel duello non conta.
   Vale la riga della tabella: se dice 3 soldati, l'eroe è ferito anche quando al reparto ne restavano solo uno o due.
 - **Un reparto resta senza soldati.** Togliete il quadrato. Dal round dopo, l'altro reparto del
-  settore tira un bianco per ogni cerchio che attacca, e il rosso su un cerchio solo, a scelta. L'eroe rimasto senza
+  settore tira un bianco per ogni cerchio ancora in piedi, tranne quello che ha preso la ruota, e il rosso su un cerchio solo, a scelta. L'eroe rimasto senza
   reparto continua a fare il suo gesto.
 
 <!-- nuova-pagina -->
@@ -390,7 +396,7 @@ eroi che duellano sono tutti fuori combattimento.
 | **Carica** (non con l'arco) | in linea retta, da due quadretti fino al doppio del movimento | solo il primo, con +2 |
 | **Corsa** | fino al doppio del movimento | nessuno |
 | **Incantesimo** | fino al vostro movimento | nessuno: lanciate l'incantesimo |
-| **Mollare la fune** | niente | solo il primo |
+| **Mollare la fune** | niente: non vi muovete; mollate la fune e poi fate ancora il vostro primo attacco | solo il primo |
 
 Poi fatela, in cinque passi:
 
@@ -440,8 +446,7 @@ dell'eroe è un colpo, e ogni colpo fa **18** danni.
 - **Ghiaccio e pedana.** Entrarci conta due quadretti, anche di corsa. Una carica può finire sul
   ghiaccio, ma non attraversarlo. Dalla pedana avete **+2** a ogni attacco contro chi sta sotto.
 - **Il carico appeso.** È un carico di sacchi in una rete larga due quadretti e lunga quattro. Chi è
-  accanto al palo può mollare la fune, **una volta** in tutto il duello; alla partenza ci siete già
-  accanto. Chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a terra.
+  accanto al palo può mollare la fune, **una volta** in tutto il duello: non vi muovete; mollate la fune e poi fate ancora il vostro primo attacco. Alla partenza siete già accanto al palo. Chi è nei quadretti segnati, amico o nemico, prende **24** danni e cade a terra.
 - **Il carro.** Non ci si passa, nemmeno tagliando lo spigolo. Finché il capitano non si è mosso, il carro lo ripara
   dalle frecce: contro l'arco la sua difesa sale da 21 a **25**.
 
@@ -488,6 +493,16 @@ Tenere       non si tira  bianco + 26      non si tira  bianco + 27
 Caricare mai due round di fila. Se il reparto tiene, il suo eroe che combatte ha +4.
              a ogni dado dei reparti sommate il morale, da -2 a +2
 
+SUL DADO, contro i Fanti, senza bonus: il numero minimo che deve uscire
+                        mercenari caduti: 1 / 2 / 3     soldati persi: 0 / al massimo 1 / al massimo 2
+Guardia, Colpire        9 / 14 / 19                8 / 3 / sempre
+Guardia, Caricare       7 / 12 / 17                10 / 5 / sempre
+Guardia, Tenere         non si tira                4 / sempre / sempre
+Veterani, Colpire       10 / 15 / 20               9 / 4 / sempre
+Veterani, Caricare      8 / 13 / 18                11 / 6 / sempre
+Veterani, Tenere        non si tira                3 / sempre / sempre
+Ogni bonus abbassa quel numero: con un +2, un 9 diventa 7.
+
 GESTO        Yrsa   Combattere: rosso + 23
              Nala   Combattere: rosso + 14
              Nala   Cantare, una volta: +1 ai dadi dei due reparti, rossi e
@@ -502,7 +517,7 @@ OCCASIONE    □ La ruota, una volta, senza spendere il gesto: 3 mercenari di un
 round | caduti qui | ordine Yrsa | gesto Yrsa    | ordine Nala | gesto Nala
   1   |  □ □ □ □   | ___________ | _____________ | ___________ | _____________
   2   |  □ □ □ □   | ___________ | _____________ | ___________ | _____________
-  3   |  □ □ □ □   | ___________ | _____________ | ___________ | _____________
+  3   |  □ □ □ □ □ | ___________ | _____________ | ___________ | _____________
   4   |  □ □ □ □ □ | ___________ | _____________ | ___________ | _____________
   5   |  □ □ □ □ □ | ___________ | _____________ | ___________ | _____________
   6   |  □ □ □ □ □ | ___________ | _____________ | ___________ | _____________
@@ -538,6 +553,16 @@ Tenere       non si tira  bianco + 27      non si tira  bianco + 22
 Caricare mai due round di fila. Se il reparto tiene, il suo eroe che combatte ha +4.
              a ogni dado dei reparti sommate il morale, da -2 a +2
 
+SUL DADO, contro i Fanti, senza bonus: il numero minimo che deve uscire
+                        mercenari caduti: 1 / 2 / 3     soldati persi: 0 / al massimo 1 / al massimo 2
+Veterani, Colpire       10 / 15 / 20               9 / 4 / sempre
+Veterani, Caricare      8 / 13 / 18                11 / 6 / sempre
+Veterani, Tenere        non si tira                3 / sempre / sempre
+Balestrieri, Colpire    11 / 16 / 21               12 / 7 / 2
+Balestrieri, Caricare   9 / 14 / 19                14 / 9 / 4
+Balestrieri, Tenere     non si tira                8 / 3 / sempre
+Ogni bonus abbassa quel numero: con un +2, un 9 diventa 7. Oltre il 20 ci arrivate solo con un bonus.
+
 GESTO        Harbek  Combattere: rosso + 13
              Harbek  Colpo infuocato o barriera di lame: scegliete un cerchio,
                      cadono tanti mercenari quanti dice il dado da quattro, più 1.
@@ -545,7 +570,7 @@ GESTO        Harbek  Combattere: rosso + 13
                      quei mercenari, arrotondata in giù
              Harbek  Cura: in un reparto che ha ancora soldati ne tornano in piedi
                      quanti dice il dado da quattro, fino a 6
-             Harbek  Muro di pietra: in questo round il Granaio non prende tacche
+             Harbek  Muro di pietra: in questo round il Granaio non prende tacche, qualunque sia il conto
              Dara    Combattere: rosso + 20, anche al Mulino
              tutti   Comandare: +4 ai dadi dei due reparti. Lo stesso eroe non comanda due round di fila
              Harbek  una volta ciascuno:  □ colpo infuocato   □ barriera di lame
@@ -556,11 +581,11 @@ OCCASIONE    □ La barricata di sacchi, una volta, senza spendere il gesto: in 
 round | caduti qui | ordine Harbek | gesto Harbek  | ordine Dara | gesto Dara
   1   |  □ □ □ □   | _____________ | _____________ | ___________ | ___________
   2   |  □ □ □ □   | _____________ | _____________ | ___________ | ___________
-  3   |  □ □ □ □   | _____________ | _____________ | ___________ | ___________
+  3   |  □ □ □ □ □ | _____________ | _____________ | ___________ | ___________
   4   |  □ □ □ □ □ | _____________ | _____________ | ___________ | ___________
   5   |  □ □ □ □ □ | _____________ | _____________ | ___________ | ___________
   6   |  □ □ □ □ □ | _____________ | _____________ | ___________ | ___________
-         una tacca se le caselle del round non sono tutte annerite, salvo che siano caduti tutti e due i cerchi
+         una tacca se le caselle del round non sono tutte annerite, salvo che siano caduti tutti e due i cerchi o che Harbek abbia usato il muro di pietra
          dal round 2, sotto ogni ordine:  □ caricato il round scorso (allora adesso niente Caricare)
          quelli che Dara fa cadere al Mulino contano al Mulino
 
