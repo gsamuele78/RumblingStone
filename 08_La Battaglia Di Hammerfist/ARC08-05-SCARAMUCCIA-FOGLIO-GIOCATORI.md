@@ -40,7 +40,7 @@ delle balestre.
 | **eroe** | il personaggio che giocate voi, uno a testa |
 | **reparto** | una squadra di vostri soldati, tutti nani, che combatte insieme. Ne avete due |
 | **gruppo** | briganti che combattono insieme: sulla mappa, un cerchio |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per un gruppo, più piccolo e col nome per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per un gruppo, più piccolo e col ritratto per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia. Stasera sono quattro |
 | **per colpirli** | il numero a cui dovete arrivare col dado rosso per far cadere dei briganti |
 | **per difendervi** | il numero a cui dovete arrivare col dado bianco per non perdere soldati |
@@ -69,15 +69,16 @@ round sono già stampati sul foglio della vostra coppia.
 
 ## Preparate il tavolo
 
-1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte.
-2. Mettete i due quadrati ai piedi del ponte: i **Veterani a sinistra**, i
-   **Balestrieri a destra**.
-3. Sotto ogni quadrato, sulla faccia stampata, mettete i segnalini dei vostri due eroi: a sinistra chi dà
-   l'ordine, a destra chi fa l'azione. Yrsa ha lo stendardo, Harbek il simbolo, Dara l'arco, Nala il liuto.
-4. Il DM mette sul ponte i due cerchi col coltello: sono i **Tagliaborse**, due
-   gruppi di briganti. Nella casella bianca accanto a ognuno scrive a matita
-   **11**, il numero dei suoi briganti. Mette poi il cerchio con la mazza, i
-   **Mazzieri**, sul cerchio tratteggiato in strada: aspettano lì.
+1. Mettete la mappa in mezzo, con la vostra riva dalla vostra parte. La mappa ha
+   già disegnati reparti, gruppi ed eroi: i segnalini servono per chi vuole
+   muoverli e toglierli, e si appoggiano sopra il loro disegno.
+2. Il quadrato dei **Veterani** va a sinistra ai piedi del ponte, quello dei
+   **Balestrieri** a destra.
+3. Sotto ogni quadrato stanno i due eroi della coppia, col loro ritratto: a
+   sinistra chi dà l'ordine, a destra chi fa l'azione.
+4. Il DM scrive a matita **11** nella casella bianca accanto a ogni gruppo di
+   **Tagliaborse**, i cerchi col coltello: è il numero dei suoi briganti. I
+   **Mazzieri**, il cerchio con la mazza, aspettano in strada.
 5. Ogni coppia prende il suo foglio («Il foglio dei Veterani» o «Il foglio dei
    Balestrieri», più avanti), una matita,
    un dado **rosso** e uno **bianco** da venti facce e un dado da quattro facce.

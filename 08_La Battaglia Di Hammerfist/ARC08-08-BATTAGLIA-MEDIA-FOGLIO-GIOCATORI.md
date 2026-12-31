@@ -55,7 +55,7 @@ la farina. Dovete difenderli per **sei round**: poi fa buio, e i mercenari torna
 | **reparto** | una squadra di vostri soldati, tutti nani, che combatte insieme. Ne avete uno a testa |
 | **gruppo** | mercenari che combattono insieme: sulla mappa, un cerchio |
 | **settore** | un posto da difendere. Stasera sono due: il **Mulino** e il **Granaio** |
-| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per un gruppo, più piccolo e col nome per un eroe |
+| **segnalino** | il pezzo di carta che sta sulla mappa: quadrato per un reparto, cerchio per un gruppo, più piccolo e col ritratto per un eroe |
 | **round** | un giro di gioco: tutti fanno la loro parte, poi si ricomincia |
 | **per colpirli** | il numero a cui dovete arrivare col dado rosso per far cadere dei mercenari |
 | **per difendervi** | il numero a cui dovete arrivare col dado bianco per non perdere soldati |
