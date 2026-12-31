@@ -375,6 +375,9 @@ jobs:
       - name: Sistemi di gioco — plugin e capacità
         run: python scripts/sistemi.py --check
 
+      - name: Errata ufficiali — ogni correzione è nei dati (ADR-0206)
+        run: python scripts/errata_srd.py
+
       # R-358: il banco d'invarianza di ADR-0111 era rimasto rosso settimane senza
       # che nessuno lo lanciasse. Dodici uscite, circa 6 s. È rosso anche quando la
       # differenza viene da una modifica legittima a schede, moduli o sessioni:
@@ -1017,6 +1020,12 @@ jobs:
         env:
           RUMBLINGSTONE_SRD_CACHE: ${{ runner.temp }}/srd
         run: python plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
+
+      # R-421: la tabella dei GS di monsters.md è quella generata dai dati, e i
+      # quattro valori dichiarati nel generatore stanno nell'SRD.
+      - name: Tabella dei GS dei mostri (--check)
+        if: env.SRD_RETE_ASSENTE != '1'
+        run: python scripts/build_tabella_gs.py --check --srd "$RUNNER_TEMP"/srd/srd-v3.5-md-*
 
   # ADR-0110, canale STABLE (bloccante da subito, su richiesta del DM dopo la
   # misura 13/40 → 40/40): i nomi dei talenti nelle schede sono quelli della
