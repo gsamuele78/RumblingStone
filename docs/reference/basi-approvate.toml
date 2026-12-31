@@ -16,19 +16,36 @@ conferma_foglio = "confermato da Jfs il 31/12 alle 13:09:57 UTC (cmsg_019sykApdK
 id = "scena-giorno-con-figura"
 tipo = "immagine"
 categoria = "scena di giorno con figura"
-titolo = "Il cavaliere sul drago"
+titolo = "Il cavaliere sul drago (Gemini)"
+file = "/mnt/project-files/basi-approvate/cavaliere-sul-drago/cavaliere-sul-drago-gemini-originale.jpg"
+sha256 = "18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/originali/hammerfist-s1-cavaliere-sul-drago-gemini.jpg e la copia webp accanto (ramo claude/r396-vedute-canone, commit 2158afe6f, non ancora su main)"
+sorgente = "il file stesso; il testo usato è in 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt (stesso ramo)"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 14:02 UTC, con l'allegato: «o alla fine lo adottiamo vedi tu»; adozione disposta dal coordinatore"
+stato = "riferimento"
+congelato = ["l'immagine intera: non si ritocca", "stile: olio cinematografico, luce calda radente, figura grande e leggibile, schiere che sfumano nella polvere"]
+modificabile = ["soggetto, posa e inquadratura di una scena nuova", "pelle degli hobgoblin: bruno-rossastra, viso arancio, non verde"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", metodo = "un testo solo, lungo e dettagliato, con i divieti in coda", seme = "non impostabile", ritocco = "nessuno"}
+mancano = ["modello", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google (30/07/2026) e Prohibited Use Policy; C2PA e SynthID nel file"
+
+[[base]]
+id = "scena-giorno-con-figura-klein"
+tipo = "immagine"
+categoria = "scena di giorno con figura"
+titolo = "Il cavaliere sul drago, prova Klein bocciata"
 file = "/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/scelte-v3/01-cannocchiale-cavaliere-ritaglio.png"
 sha256 = "dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe"
-nel_repo = "08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-cavaliere-sul-drago.webp (ramo claude/r396-vedute-canone, commit 45a491973, non ancora su main)"
-sorgente = "prompt positivo e negativo completi in 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt (ramo claude/r396-vedute-canone, commit 45a491973, non ancora su main)"
-approvata_il = "2026-12-31"
-messaggio = "Jfs 31/12 08:49 e 08:51 UTC: a canone (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj)"
-# Da correggere: Jfs il 31/12 alle 13:31 UTC ha bocciato il volto (cmsg_019sykApdKEBBe8D8NJyiFEGPzURu4Wnfcycsbbt7YRggQ).
-# Non si usa come base finché non approva il volto rifatto.
-stato = "da_confermare"
-congelato = ["stile: olio cinematografico, luce calda da un lato, figura grande e leggibile, sfondo che sfuma nella foschia", "cavaliere: hobgoblin in piastre nere, sella bassa alla spalla del drago, lancia lunga, mano rossa"]
-modificabile = ["soggetto, posa e inquadratura di una scena nuova"]
-generazione = {modello = "FLUX 3 Image Klein base int8 (flux3-image-klein-base-int8-convrot), CLIP flux3, VAE flux2, euler/simple, 50 passi, CFG 4; Real-ESRGAN x4plus, lanczos, img2img denoise 0.30, 20 passi, CFG 4", metodo = "txt2img 1088x1088, denoise 1.0, max_shift e base_shift 2.77259, rifinitura 1536x1536", seme = "386", ritocco = "a mano: ritaglio 1236x1150 dalla colonna 300 con velatura bassa; da seme e prompt il file non si rifà"}
+nel_repo = ""
+sorgente = "/mnt/project-files/ritratti-villain-2026-12-31/PROMPT-CAVALIERE-SUL-DRAGO.md, parte 1"
+approvata_il = ""
+messaggio = "bocciata da Jfs il 31/12 alle 13:31 UTC per il volto (cmsg_019sykApdKEBBe8D8NJyiFEGPzURu4Wnfcycsbbt7YRggQ)"
+stato = "superata"
+congelato = []
+modificabile = []
+generazione = {modello = "FLUX 3 Image Klein base int8", metodo = "txt2img 1088x1088, rifinitura 1536x1536", seme = "386", ritocco = "ritaglio e velatura a mano"}
 mancano = []
 origine = "nostra"
 licenza = "FLUX Kommunity License v1.0 (ADR-0019 §1-ter)"

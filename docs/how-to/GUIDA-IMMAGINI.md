@@ -463,8 +463,8 @@ voce `riferimento`.
 
 | Categoria | Base | Nota |
 |---|---|---|
-| Scena di giorno con figura | cavaliere sul drago | da confermare: il 31/12 il DM ha bocciato il volto; non si usa come base finché non approva quello rifatto |
-| Scena notturna | orda di notte | come sopra |
+| Scena di giorno con figura | cavaliere sul drago, versione Gemini | scelta dal DM il 31/12; congelata; la prova Klein è superata |
+| Scena notturna | orda di notte | a canone dal 31/12 |
 | Carta di gioco | scheda di esempio del campale | id del messaggio di approvazione mancante |
 | Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
 | Ritratto a mezzo busto | Balvar Fuocospento, capofila della serie ARC-07 | taglio, luce e resa; fatti con Canva AI, con Klein il livello va dimostrato |
@@ -547,11 +547,17 @@ usare, e quelle già misurate neutre o peggiori restano fuori.
 | Tavole ambientali C0 e C3 (voto del 03/12) | scartate | |
 | «no text» nel prompt | non basta | non toglie le pseudo-scritte |
 | Guida disegnata più prompt, denoise 0,55 | funziona | è l'orda di notte a canone |
-| Txt2img, rifinitura e ritaglio a mano | funziona | è il cavaliere a canone |
+| Txt2img Klein, rifinitura e ritaglio a mano (cavaliere, 31/12) | superata | volto bocciato dal DM: il testo chiedeva una maschera che la scheda non ha |
+| Gemini, un testo lungo e dettagliato in un blocco solo | funziona | sulla scena del cavaliere ha superato Klein (31/12); è la versione adottata |
 | Vedute larghe di giorno del 31/12 | non promosse | schiere a strisce, merlatura incollata; voti 3,5-5 |
 | Vedute da vicino della colonna | difetti | volti clonati, elmi vichinghi su soldati che paiono uomini, mano degli stendardi nera |
 | Veduta d'insieme con particolari | bocciata da Jfs il 30/12 | da lontano si vede solo ciò che si vede a occhio nudo; di notte fuochi e buio |
 | Colonna che viene verso l'osservatore, di giorno | bocciata il 30/12 | passa di lato, da destra a sinistra |
+
+Per una scena con figure il testo per Gemini si prepara sempre accanto al lancio
+Kaggle, con i divieti in coda perché il servizio non ha il campo negativo. Il
+seme non si imposta: il file che esce si tiene. Nei testi con hobgoblin si dice
+la pelle (bruno-rossastra, viso arancio): senza, Gemini li ha fatti verdi.
 
 Ogni uscita passa da un lettore a freddo senza contesto, con domande fisse (razza
 delle figure in primo piano, segni di fazione, direzione, distanza, niente fuori
