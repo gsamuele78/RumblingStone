@@ -20,9 +20,9 @@ Due notti dopo il Cerchio, leggi solo a lui:
 
 Il doppelganger sta dentro scene che ci sono già: il Mercato Basso, la cena delle fazioni, gli slot fra un round e l'altro. Ha la faccia di un servo o di un venditore.
 
-- *Individuazione dei pensieri* (SRD): Volontà CD 13, entro 18 m, al terzo round legge solo i pensieri di superficie. Un tiro segreto per scena (scelta del DM: la SRD dà il potere come continuo, senza tiro per scena). Contro la Volontà +8 di Artemis la riuscita è circa 1 su 5 a scena (20%); su tre scene, circa 1 su 2 (49%).
+- *Individuazione dei pensieri* (SRD): Volontà CD 14 (la SRD dà 13 con Car 13; il sicario ha Car 14, e la CD sale di 1: INFERRED, formula 12 + mod. Car), entro 18 m, al terzo round legge solo i pensieri di superficie. Un tiro segreto per scena (scelta del DM: la SRD dà il potere come continuo, senza tiro per scena). Contro la Volontà +8 di Artemis la riuscita è circa 1 su 4 a scena (25%); su tre scene, circa 6 su 10 (58%).
 - Coglie l'anello solo se Artemis ci sta pensando. Gli serve il pretesto: «Che belle mani, per non portare anelli».
-- Artemis non ha difese speciali, e l'anello nello zaino non lo protegge. Con tre scene di ascolto, il doppelganger ci riesce almeno una volta: con la Volontà +8 della carta, circa 1 su 2.
+- Artemis non ha difese speciali, e l'anello nello zaino non lo protegge. Con tre scene di ascolto, il doppelganger ci riesce almeno una volta: con la Volontà +8 della carta, circa 6 su 10 (58%).
 - Se non ci riesce ma ti serve la scena, il mandante sa già dello zaino per la voce di un drow sopravvissuto al Cerchio.
 
 **Indizi onesti:** chi supera il tiro sente un formicolio, come di qualcuno che ascolta. La stessa faccia compare in due posti lontani.
@@ -33,7 +33,7 @@ Le divisioni già scritte: la notte del Giorno 31 (agguato degli esploratori, e 
 
 **Che faccia prende: Thorik.** Tordek è in arena sotto gli occhi di tutti. Hella, ibrida di treant, non si imita. Thorik è alle mura, si sposta spesso e nessuno si stupisce se arriva di corsa.
 
-**Come lo blocca.** Gli mette una mano sulla spalla con un ago avvelenato. Artemis si fida, quindi è colto alla sprovvista. Veleno dei drow da ferita, Tempra **CD 18** come al Cerchio (la SRD dice 13: questa è la dose del mandante) ⚠ **Non SRD**. Il veleno entra solo se l'ago colpisce: contro la CA sprovvista 21 di Artemis il tiro del doppelganger (+13) riesce circa 2 volte su 3 (65%; 45% contro la CA piena di 25). Poi, se il colpo entra, Artemis fa la Tempra: con la Tempra +7 della carta succede circa 1 volta su 2, e lei sviene. Messi insieme, il veleno la mette KO circa **1 volta su 3**. Se resiste, si combatte. Scheda del doppelganger: `Bestiario/villain/doppelganger-sicario-cr11.md` (GS 11). In alternativa un oggetto monouso che immobilizza (Volontà), che però il doppelganger deve saper usare: il veleno è più semplice.
+**Come lo blocca.** Gli mette una mano sulla spalla con un ago avvelenato. Artemis si fida, quindi è colto alla sprovvista. Veleno dei drow da ferita, Tempra **CD 18** come al Cerchio (la SRD dice 13: questa è la dose del mandante) ⚠ **Non SRD**. Il veleno entra solo se l'ago colpisce: contro la CA sprovvista 21 di Artemis il tiro del doppelganger (+15) riesce circa 4 volte su 5 (80%; 55% contro la CA piena di 25). Poi, se il colpo entra, Artemis fa la Tempra: con la Tempra +7 della carta succede circa 1 volta su 2, e lei sviene. Messi insieme, il veleno la mette KO circa **2 volte su 5** (40%). Se resiste, si combatte. Scheda del doppelganger: `Bestiario/villain/doppelganger-sicario-cr11.md` (GS 11). In alternativa un oggetto monouso che immobilizza (Volontà), che però il doppelganger deve saper usare: il veleno è più semplice.
 
 **Lo zaino.** Prendere un oggetto è un'azione di movimento senza attacchi di opportunità, e quello cercato sta in cima (Manuale del DM). Il ladro deve sapere che cosa cerca, e lo sa dai pensieri.
 
