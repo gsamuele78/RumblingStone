@@ -319,8 +319,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Criteri:
     - [x] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
 
-- [ ] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
-  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+- [x] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community · Visto: #1144 · 82a11a12 · 2026-12-28 · azione piano
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
   - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
   - Stato 2026-12-26: il rapporto è in `docs/audit/orchestrazione-standard.md`. Le 266 definizioni di primo livello sono nominate tutte, con una riga ciascuna in appendice e la fonte del loro blocco; per 11 blocchi su 30 la riga dice «nessuna trovata» e cita le pagine vicine lette, senza query registrate. Nessuna sostituzione proposta. Il nodo resta aperto finché non ha il Visto. MS-0640.
@@ -1246,8 +1246,10 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: E · Ramo: campagna · Milestone: continuo
   - Resp: thread delle immagini ambientali con `cartografo`, `art-director`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 26/12 e 29/12 nel thread (il coordinatore lo chiamava R-386, numero già preso dalla #1155) · Budget: 60
   - Chiusura: Jfs approva le vedute di un'orda di circa 900 creature in marcia verso Hammerfist, senza accampamento (al massimo fuochi), e la disposizione e le mappe dell'orda usate per disegnarle dicono la stessa cosa.
-  - Misura: non verificabile: l'approvazione è di Jfs e le immagini restano fuori dal repo finché non arriva.
+  - Misura: non verificabile: l'approvazione è di Jfs. Il 31/12 Jfs ha approvato la veduta larga di notte e il cannocchiale sul cavaliere, entrate in `08_La Battaglia Di Hammerfist/immagini/`; la veduta di giorno è in un nuovo giro e il nodo resta aperto.
   - Limiti: la resa è su Kaggle, un lancio ogni 4 ore per tutto il progetto; nei prompt nessun titolo, nome o disegno riconoscibile del film citato da Jfs, che vale solo come effetto di massa.
+  - Stato 31/12: le immagini grandi seguono la «regola mista» scelta da Jfs (MS-0675); il volume di tavole di ARC-08 aspetta il parere di Jfs, e il nodo resta aperto.
+  - Stato 1/1: il volume di tavole di ARC-08 è approvato da Jfs senza i nomi, con la notte schiarita (MS-0677). Restano la veduta dalle mura e cinque ritratti di alleati.
   - Criteri:
     - [ ] a. disposizione dell'orda in marcia, senza accampamento, controllata sul master e sulle mappe di ARC-08 · `non verificabile: confronto di lettura con il master`
     - [ ] b. mappe tattiche dell'orda rifatte dove dicono accampamento o una disposizione diversa · `non verificabile: scelta di Jfs sulla mappa`
@@ -1269,11 +1271,11 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Chiusura: scena, visione della candela, zona senza magia, veleno e ondate stanno in `P1C-Debito-della-Radice-SCENA`; i due file P1C vecchi, la timeline P1A, il QUICKSTART §8.5 e le mappe non dicono il contrario; lo stato del debito va sul ramo di gruppo (`sincronizzatore-giocato`).
   - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca gli statblocchi legali dei drow, PE e tesoro, la mappa con sette o otto pietre decisa, le conseguenze riportate in P1A e nello stato, la lettura a freddo e la scelta di Jfs sulla taratura.
   - Criteri:
-    - [ ] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [x] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
     - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
-    - [ ] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [x] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
     - [ ] mastini, assassino e Borin non sono più nelle ondate del Cerchio · `! grep -ni "mastin\|assassin\|Borin" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md"`
-    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [x] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
     - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
     - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
 
@@ -1639,8 +1641,8 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
   - Criteri:
     - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
 
-- [ ] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
-  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+- [x] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
+  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo · Visto: #1178 · d841c32d · 2026-12-31 · azione piano
   - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
   - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
   - Criteri:
@@ -2794,84 +2796,100 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-397** Le correzioni ai dati PF1e di R-292: bonus dei tratti, frammenti negli archetipi, conti di trappole e domini
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.3.0
   - Chiusura: difficoltà 1, fonte PRD in cache. Gli 82 tratti senza bonus ricevono il numero che il PRD scrive, o il motivo per cui non ne ha; i 46 frammenti di livello escono da `sostituisce`; i 57 record di trappole e i 112 domini si riconciliano col PRD, libro per libro, contro i 47 più 1 e i 99 dell'audit del 20/12. Le correzioni passano dagli estrattori e non dai file scritti a mano. Lettore: `dm.py regola` (R-297).
-  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo: gli stessi conti nella PR, con ogni residuo motivato.
+  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo, il 31/12: senza bonus 66, tutti con motivo (37 col numero del PRD, 29 senza perché il PRD non lo scrive); frammenti 0; trappole 47 più 10 del ranger e 1 haunt; domini 115 (i 99 dell'audit, 13 del druido, 3 del Bestiary 4).
   - Criteri:
-    - [ ] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
-    - [ ] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
-    - [ ] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
+    - [x] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
+    - [x] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
+    - [x] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
 
 - [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte SRD 3.5 `epic/` in cache. Gli oggetti magici epici entrano in `epico.toml` come nomi e numeri, con estrattore `--scrivi` e `--check`; la progressione delle 22 classi di prestigio epiche si confronta con le tabelle dell'SRD e le differenze si correggono. Lettore: `dm.py regola epico`.
-  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo: voci di oggetti e classi controllate, nella PR.
+  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo, il 31/12: 120 oggetti, 5 tabelle prezzi, 21 progressioni (12 di prestigio e 9 solo epiche; il ventiduesimo titolo apriva una sezione); errata ELH applicate (25/25 in `errata.toml`).
   - Criteri:
-    - [ ] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
-    - [ ] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
-    - [ ] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
+    - [x] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
+    - [x] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
+    - [x] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
+
+- [ ] **R-437** Storia e regole separate nei master DEF
+  - Padre: E · Canale: unstable · Resp: `integratore-dm`, `autore-prosa-gioco`, `impaginatore`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-31 · Fonte: Jfs 31/12: DEF agnostici al sistema di regole, immagini del repo, si parte dal d20 3.5 giocato e poi PF1e · Budget: 30 · Milestone: continuo
+  - Chiusura: ADR-0208 accettata, compositore e cancello sui numeri con test, cancelli di stampa, e DEF-3 di ARC-08 diviso in storia e regole che si compone e si stampa. DEF-4 si scrive già diviso; DEF-1 e DEF-2 dopo il 6/1.
+  - Misura: `python3 scripts/componenti.py --check`; lettura a freddo di DEF-3 composto 7 su 10.
+  - Criteri:
+    - [ ] l'ADR è nel repo · `ls plans/adr/ADR-0208-*.md`
+    - [ ] le storie del repo non hanno numeri di sistema · `python3 scripts/componenti.py --check`
 
 - [ ] **R-399** Ambienti e terreni PF1e della GameMastery Guide
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte `book-gmg.db` del PRD in cache. Tabelle e pericoli entrano in `sistemi/pf1e/dati/ambienti.toml` come nomi e numeri, con la fonte per voce, dall'estrattore degli ambienti. Lettore: `dm.py regola ambienti`.
   - Misura: `python3 scripts/dm.py regola ambienti --sistema pf1e`, il 30/12: 16 tabelle dal Core Rulebook, nessuna voce dalla GameMastery Guide. Dopo: i conti per libro nella PR.
+  - Fatto il 31/12: voci da 69 a 119 (1 tabella e 49 pericoli della GameMastery Guide); le errata PF1e arrivano col secondo lotto di R-434.
   - Criteri:
-    - [ ] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
-    - [ ] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
+    - [x] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
+    - [x] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
 
 - [ ] **R-400** I mostri epici 3.5 dell'SRD nelle creature base
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.5.0
   - Chiusura: difficoltà 3, fonte SRD 3.5 `epic/` in cache. Le intestazioni di `epic-monsters-a-e.md` e `epic-monsters-g-w.md` che sono creature entrano nelle creature base come numeri; le sezioni di modello si dichiarano e restano fuori. Chiude con il lettore che le usa.
   - Misura: `python3 scripts/sistemi.py --check`, il 30/12: 51 intestazioni su 52 assenti da `creature_base*.toml`, sezioni di modello comprese. Dopo: creature entrate ed escluse una per una, nella PR.
+  - Fatto il 31/12: 45 intestazioni su 52 danno 58 creature, 7 escluse col motivo; le legge `verifica_scheda`. Aperte le tabelle per età dei draghi force e prismatici.
   - Criteri:
-    - [ ] ogni intestazione è una creatura nei dati o un'esclusione motivata · `python3 -m pytest -q scripts/tests/test_mostri_epici.py`
-    - [ ] un lettore usa almeno una creatura epica · `python3 -m pytest -q scripts/tests/test_mostri_epici.py -k lettore`
+    - [x] ogni intestazione è una creatura nei dati o un'esclusione motivata · `python3 -m pytest -q scripts/tests/test_mostri_epici.py`
+    - [x] un lettore usa almeno una creatura epica · `python3 -m pytest -q scripts/tests/test_mostri_epici.py -k lettore`
 
 - [ ] **R-401** I requisiti di prestigio 3.5 che si riducono a nomi: divinità, lingua, regione, razza
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
   - Chiusura: difficoltà 3, per la v1.7.0. Dalle fonti già usate (PCGen e SRD) i requisiti che sono un nome entrano in `prestigio.toml` e `verifica_scheda` li controlla; il testo dei manuali resta fuori (ADR-0126).
-  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario`, il 30/12: 875 requisiti non ridotti a numeri in 431 classi (somma di `non_verificati` in `prestigio.toml`). Dopo: il conto residuo nella PR.
+  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario`, il 30/12: 875 requisiti non ridotti a numeri in 431 classi (somma di `non_verificati` in `prestigio.toml`). Dopo, il 31/12: 813 requisiti non ridotti in 422 classi; nessuna violazione nuova sulle schede. Restano «una divinità qualsiasi», «N lingue», i tipi di creatura e le alternative fra regione e gradi.
   - Criteri:
-    - [ ] i requisiti a nome sono nei dati e il conto dei non verificati cala · `python3 -m pytest -q scripts/tests/test_prestigio_requisiti_nomi.py`
-    - [ ] `verifica_scheda` li legge, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k requisito_a_nome`
+    - [x] i requisiti a nome sono nei dati e il conto dei non verificati cala · `python3 -m pytest -q scripts/tests/test_prestigio_requisiti_nomi.py`
+    - [x] `verifica_scheda` li legge, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k requisito_a_nome`
 
 - [ ] **R-402** Oltre l'SRD, per nome: gli incantesimi che mancano
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
   - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelli senza fonte restano dichiarati. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 324 nomi: Eberron 148, Forgotten Realms 126, Supplementals 50. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 31/12: conto rimisurato prima del lotto, 324 nomi mancanti su 4.105; dopo, 0 mancanti. 3.929 hanno il nome confermato e 176 vengono da una fonte sola, da confermare. In `liste_incantesimi_nomi.toml` 318 voci: 143 confermate, 175 da confermare. Un livello che viene dal solo sito non fa violazione: `verifica_scheda` lo mette fra i non verificabili col motivo.
+  - Corretto il 1/1 (MS-0678): il livello dal solo sito si guarda per classe e incantesimo, non solo per nome.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`
 
 - [ ] **R-403** Oltre l'SRD, per nome: le classi che mancano
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
   - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelle senza fonte restano dichiarate. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 250 nomi: Supplementals 105, Forgotten Realms 69, Eberron 52, adventures 12, Core 11, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 31/12: conto rimisurato prima del lotto, 250 nomi mancanti su 760; dopo, 0 mancanti. 518 hanno il nome confermato e 242 restano da confermare. In `classi_nomi.toml` 248 classi: 8 confermate da due fonti, 240 dal solo sito, 39 senza numeri. Dado vita, BAB, tiri salvezza e punti abilità che vengono dal solo sito non entrano nei conti: i verificatori li danno come non verificabili, col motivo.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_classi.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_classi.py`
 
 - [ ] **R-404** Oltre l'SRD, per nome: i talenti dei Forgotten Realms e di Dragonlance
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 20 · Milestone: v1.7.0
   - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per i due gruppi, che sono piccoli. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 59 nomi: Forgotten Realms 58, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 1/1: conto rimisurato prima del lotto, 59 nomi mancanti (Forgotten Realms 58, Dragonlance 1); dopo, 0. In `talenti_nomi.toml` 59 talenti: 23 confermati da due fonti, 36 dal solo sito. Un requisito che viene dal solo sito non fa violazione; quelli che i dati PCGen scrivono uguali (`confermati_pcgen`) sì.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_fr_dl.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_fr_dl.py`
 
 - [ ] **R-405** Oltre l'SRD, per nome: i talenti di Eberron
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.8.0
   - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per il solo Eberron. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 235 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 1/1: conto rimisurato prima del lotto, 235 nomi di Eberron mancanti su 356; dopo, 0 (220 confermati, 136 da confermare). In `talenti_nomi.toml` 233 righe nuove: 97 confermate da due fonti, 136 dal solo sito. Un requisito del solo sito non fa violazione; quelli che i dati PCGen scrivono uguali (`confermati_pcgen`) sì.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_eberron.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_eberron.py`
 
 - [ ] **R-406** Oltre l'SRD, per nome: i talenti dei Supplementals
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.8.0
   - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Unearthed Arcana entra al più per nome. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 282 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 1/1: conto rimisurato prima del lotto, 280 nomi dei Supplementals mancanti su 1.982; dopo, 0 (1.766 confermati, 216 da confermare). In `talenti_nomi.toml` 280 righe nuove, 216 dal solo sito; 57 sono di Unearthed Arcana, entrato per solo nome (`solo_nome`).
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_supplementals.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_supplementals.py`
 
 - [ ] **R-407** Il mitico di PF1e oltre gli incantesimi: capacità dei cammini e oggetti mitici, per nome
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12; PRD PF1e, Mythic Adventures (`book-ma.db`, OGL) · Budget: 30 · Milestone: v1.5.0
@@ -2895,8 +2913,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] l'elenco delle errata raggiungibili è nel repo, con ciò che non si raggiunge · `python3 -m pytest -q scripts/tests/test_errata_elenco.py`
     - [ ] il confronto coi dati dà voci e schede toccate, col caso di prova della sella · `python3 -m pytest -q scripts/tests/test_errata_confronto.py`
 
-- [ ] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
-  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0
+- [ ] **R-435** Nomi italiani 3.5 dei mostri e delle classi di prestigio: abbinamento all'SRD, solo nomi e riferimento
+  - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: elenchi italiani caricati da Jfs il 30/12 · Budget: 15 · Milestone: v1.3.0
+  - Chiusura: difficoltà 2, dopo R-434. I nomi di `Scheda_Mostri.pdf` (fuori dal repo, `/mnt/project-files/nomi-italiani-35-2026-12-30/`) si abbinano alle creature dell'SRD per GS, tipo e taglia; i casi non univoci restano fuori. L'univocità non prova che la creatura sia la stessa (l'elenco è di un appassionato, del 2004, con voci 3.0): ogni coppia si controlla sul nome prima di entrare in `lessico_it_35.tsv`. Il lato inglese è `Monsters-byName` di Crystal Keep (2006-2007, fuori dal repo, `/mnt/project-files/indici-crystal-keep-2026-12-30/`), che copre anche i manuali fuori SRD; gli altri indici sono un secondo riscontro per talenti, classi, invocazioni ed equipaggiamento, mai fonte primaria. Poi si elencano le classi di prestigio di `Guida_Classi_di_Prestigio.pdf` che mancano. Nel repo entrano nomi, manuale e pagina, mai testo.
+  - Misura: `grep -c -i mostr scripts/lessico_it_35.tsv`. Prova del 30/12: 454 righe del Manuale dei Mostri lette, 117 terne GS, tipo e taglia univoche da entrambe le parti. Contro Crystal Keep: 126 terne univoche su 466 righe del Manuale dei Mostri. Ricontrollo del 30/12: i talenti di quell'indice sono già in `scripts/talenti_manuali_35.tsv`, che lo dichiara fra le fonti; le 179 voci d'indice non ritrovate includono titoli di sezione e spezzoni, e per le classi di prestigio (74 su 213) lo stesso: nessuna mancanza è dimostrata. `invocazioni.toml` tiene solo le progressioni per livello, non i nomi delle invocazioni (47 nomi del warlock su 52 non compaiono nei dati). Equipaggiamento non misurato.
+  - Lotto, partito dopo la 1.2.0: dentro ogni gruppo GS, tipo e taglia, abbinamento dei mostri per traduzione del nome, con revisione a mano di ogni coppia. Fatto il 31/12: mostri nel lessico da 31 a 91; restano fuori 3 coppie dubbie e 48 gruppi non univoci. Classi di prestigio: le 15 dell'SRD hanno già il nome, nessuna mancanza dimostrata (195 candidate della Guida senza abbinamento inglese).
+  - Criteri:
+    - [x] le coppie entrate nel lessico sono univoche, controllate sul nome e con la fonte · `python3 -m pytest -q scripts/tests/test_nomi_mostri_it.py`
+    - [ ] l'elenco delle classi di prestigio mancanti è nella PR · `non verificabile: è un elenco da leggere`
+
+- [x] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
+  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0 · Visto: #1176 · a9552c6e · 2026-12-31 · azione piano
   - Chiusura: le sezioni dei GS in `skills/dnd-35-srd/references/monsters.md` sono scritte da `scripts/build_tabella_gs.py` da `creature_base*.toml`; un controllo in CI boccia la tabella quando non coincide più coi dati; le colonne dei draghi prese da fonte ignota non ci sono più.
   - Misura: `python3 scripts/build_tabella_gs.py --check`.
   - Criteri:
@@ -2915,6 +2942,26 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] e. le immagini generate di R-050 e di ogni altro filone scrivono parametri, semi, sha256 e passi di post-elaborazione in un JSON dello stesso schema e passano dal lanciatore · `non verificabile: parte dopo il merge della #943 e di R-235`
     - [ ] f. la guida per rifare la pipeline in locale esiste e un lettore a freddo la segue fino a una mappa · `non verificabile: la prova la fa un lettore a freddo dopo la guida`
     - [ ] g. nessuna mappa dipinta e nessuna immagine esce dal repo senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione` · `non verificabile: il gate lo passa chi consegna, con l'ok di Jfs`
+
+- [ ] **R-445** Legenda della MAPPA 5 allineata al testo
+  - Padre: E · Canale: unstable · Resp: `cartografo`, poi `custode-canone` e `regolista` · Dip: — · Dal: 2026-12-31 · Fonte: lettore di DEF-3 e coordinatore, 31/12 · Budget: 8 · Milestone: v1.6.0
+  - Chiusura: legenda, rotte e titolo della MAPPA 5 dicono ciò che dicono DEF-3, il Bestiario e le decisioni del DM; lo schieramento e il testo dicono la stessa distanza dall'altare.
+  - Misura: `non verificabile: confronto a mano fra legenda, DEF-3 e canone`; DEF-3 non è ancora su main. Sulla griglia la prima fila sta a 12 m dall'altare, il canone del 30/10 dice 30.
+  - Criteri:
+    - [x] a. il titolo della mappa non ha più «REVISED» · `! grep -q "MAPPA 5 REVISED" "08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md"`
+    - [x] b. il sergente dà +1 di morale entro 3 m, come nel Bestiario · `! grep -rq "Sergente fornisce +1 att" "08_La Battaglia Di Hammerfist"`
+    - [ ] c. il DM sceglie la distanza dello schieramento e il testo la segue · `non verificabile: la scelta è di Jfs`
+
+- [ ] **R-440** Ogni immagine e ogni mappa nuova parte da una base approvata: registro unico, prove e controllo
+  - Padre: B · Canale: unstable · Resp: `art-director` con `cartografo`, poi `autore-documenti` · Dip: R-299 · Dal: 2026-12-31 · Fonte: Jfs 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb) · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: `docs/reference/basi-approvate.toml` è il solo registro delle basi, una di riferimento per categoria; GUIDA-IMMAGINI §9 dà procedura e prove; `scripts/basi_approvate.py --check` blocca in CI un'immagine o una mappa nuova senza `base: <id>` né `senza base: <motivo>`; il plugin di R-299 legge il registro. Decisione in ADR-0207 (proposta).
+  - Misura: `non verificabile: conteggio del 31/12 sul registro`, 23 voci e 10 categorie con un riferimento; mancano ritratto a figura intera, veduta di giorno, tattica di notte, territorio o città.
+  - Criteri:
+    - [x] a. il registro si legge e nessuna categoria ha due riferimenti · `python3 -c "import tomllib,collections; d=tomllib.load(open('docs/reference/basi-approvate.toml','rb')); c=collections.Counter(b['categoria'] for b in d['base'] if b['stato']=='riferimento'); assert c and max(c.values())==1"`
+    - [ ] b. Jfs conferma il foglio delle candidate e `conferma_foglio` lo registra con l'id del messaggio · `non verificabile: la conferma è di Jfs`
+    - [ ] c. il controllo esiste, con un test che lo vede fallire su una riga di PROVENIENZA senza base né motivo, su due riferimenti nella stessa categoria e su uno sha256 che non torna; le righe precedenti al nodo stanno in un elenco di esenzione chiuso · `non verificabile: lo script e i suoi test si scrivono nel nodo`
+    - [ ] d. il plugin di R-299 scrive nel suo JSON l'id della base o il motivo · `non verificabile: parte dopo R-299`
+    - [ ] e. le due vedute a canone sono su main e le loro voci puntano a percorsi che esistono · `non verificabile: aspetta la PR del ramo claude/r396-vedute-canone`
 
 - [ ] **R-288** Pipeline ibride per impaginazione e mappe: le prove che riducono la distanza dagli AP Paizo e Wizards
   - Padre: B · Canale: unstable · Resp: `impaginatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 06:29 («la community usa pipeline ibride per il layout e per le mappe: ha senso provarle?») e card risolte il 18/12 09:07-09:08 · Budget: 40 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: continuo
@@ -3069,8 +3116,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Limiti: non tocca gli scontri di Lhesper e del Palio, che non sono stati misurati uno per uno.
   - Criteri:
     - [ ] a. il Rituale dichiara la taratura sul 13° · `grep -qE "(APL|livello) 13" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md"`
-    - [ ] b. nel Rituale non c'è più il rito al Day 21 · `test "$(grep -c "Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md")" = 0`
-    - [ ] c. nessun file dell'arco fa cadere Nimon's Gap al Day 26, né conta quattro o cinque giorni dal rito alla caduta · `test "$(grep -rhE "Nimon's Gap.*(Day 26|giorni)|Day 26.*Nimon's Gap|cadono 5 giorni" --include=*.md "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
+    - [x] b. nel Rituale non c'è più il rito al Day 21 · `test "$(grep -c "Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md")" = 0`
+    - [x] c. nessun file dell'arco fa cadere Nimon's Gap al Day 26, né conta quattro o cinque giorni dal rito alla caduta · `test "$(grep -rhE "Nimon's Gap.*(Day 26|giorni)|Day 26.*Nimon's Gap|cadono 5 giorni" --include=*.md "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
     - [ ] d. le forze vecchie dell'orda sono sparite dall'assedio · `test "$(grep -rhE "~?(5[.]800|7[.]200|7[.]400)" --include="*P3-BATTAGLIA-FINALE*.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
     - [ ] e. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 

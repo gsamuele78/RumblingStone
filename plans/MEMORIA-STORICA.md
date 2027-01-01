@@ -8313,3 +8313,308 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
 - **Questioni aperte:** nessuna.
 - **Numero:** MS-0663.
+
+### MS-0664 · 2026-12-31 · R-435: nomi italiani dei mostri nel lessico
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-435
+- **Temi:** lessico italiano mostri nomi manuale traduzione classi di prestigio Crystal Keep
+- **Origine:** elenchi italiani caricati da Jfs il 30/12.
+- **Testo:** nel repo solo nomi, tipo e pagina; la fonte di ogni riga dice che il nome non è ufficiale. I PDF restano fuori.
+- **Misura:** righe «mostro» in `scripts/lessico_it_35.tsv` da 31 a 91.
+- **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
+- **Rimandi:** R-435.
+- **Numero:** MS-0664.
+
+### MS-0665 · 2026-12-31 · R-397: i dati PF1e di R-292 riconciliati col PRD
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-397
+- **Temi:** pf1e tratti archetipi trappole haunt domini prd estrattori bonus frammenti
+- **Origine:** richiesta di Jfs del 30/12 e del 31/12 (colmare i buchi delle regole).
+- **Testo:** correzioni dagli estrattori, rilette a freddo. Le dieci voci di capacità del ranger escono dalle trappole in una tabella a parte; l'haunt della GameMastery Guide sta nella sua; le liste nuove sono dichiarate come tali; tre domini del Bestiary 4 senza etichetta nel PRD.
+- **Misura:** tratti senza bonus da 82 a 66, tutti con motivo; frammenti di livello da 46 a 0; trappole da 57 a 47; domini da 112 a 115.
+- **Questioni aperte:** quali numeri dei tratti contano come bonus.
+- **Rimandi:** ADR-0204.
+- **Numero:** MS-0665.
+
+### MS-0666 · 2026-12-31 · I pregen partono dal 14° pulito e a Hammerfist non salgono
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc07 arc08 arc09 px livello 14 salto rubino hammerfist pregen registro
+- **Origine:** i testi davano per arrivo 104.999 PX al 13° e, dopo la battaglia, il 15° al primo riposo (card del 1/12, MS-0462).
+- **Testo:** scelta del DM del 31/12: nel salto del Rubino Thorik, Tordek e Artemis partono dal 14° pulito, 91.000 PX (Hella resta a 91.066 nel registro di gruppo); Hammerfist dà 1.371 a testa e nessuno sale; il 15° arriva a regola dentro l'ARC-09. Sostituisce il passo del 15° di MS-0462.
+- **Misura:** 91.000 + 1.371 = 92.371; soglia del 15° a 105.000.
+- **Rimandi:** MS-0462, `campaign/REGISTRO-PX.md` sul ramo di gruppo.
+- **Numero:** MS-0666.
+
+### MS-0667 · 2026-12-31 · R-398: il livello epico 3.5 e le errata ELH
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0206
+- **Nodo:** R-398
+- **Temi:** epico oggetti magici classi di prestigio incantesimi errata elh estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** tre difetti di lettura di R-292 corretti (trattino U+2011, separatore delle migliaia, glifo Symbol). Create Living Vault resta ai valori SRD: l'errata è in notazione 3.0. Le contraddizioni della fonte stanno nel campo discorde.
+- **Misura:** oggetti epici da 0 a 120; progressioni da 0 a 21; CD di incantesimi che non tornano da 6 a 1; errata.toml 25/25.
+- **Questioni aperte:** Create Living Vault, Epic Dwarven Defender (Trap Sense), lista talenti Epic Psychic Warrior.
+- **Rimandi:** R-398, ADR-0206.
+- **Numero:** MS-0667.
+
+### MS-0668 · 2026-12-31 · R-440: ogni immagine e mappa parte da una base approvata
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207 (proposta)
+- **Nodo:** R-440
+- **Temi:** immagini mappe basi approvate stile uniforme registro procedura prove provenienza
+- **Origine:** richiesta di Jfs del 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb).
+- **Testo:** un solo registro in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9, senza un secondo standard accanto a §8 e a GUIDA-MAPPA-DIPINTA. Il controllo automatico è descritto in ADR-0207 e non è scritto: lo farà R-440. Il registro unisce la parte mappe preparata nella cartella condivisa (`/mnt/project-files/basi-approvate/mappe/`), che da qui in poi è una copia di lavoro.
+- **Misura:** 23 voci, 10 categorie con un riferimento (il mezzo busto aggiunto il 31/12 sulla serie ARC-07, fatta con Canva: con Klein il livello è da dimostrare); senza base ritratto a figura intera, veduta panoramica di giorno, tattica di notte, territorio o città.
+- **Questioni aperte:** id mancanti per la carta di gioco e per alcune mappe; le due vedute a canone sono solo sul ramo `claude/r396-vedute-canone`.
+- **Rimandi:** R-299, R-396, MS-0617.
+- **Conferma:** il 31/12 13:09:57 UTC Jfs approva il foglio delle candidate (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz) e chiede mani e dita corrette e niente glitch: cancello bloccante in GUIDA-IMMAGINI §9.4, il ritocco locale sul Klein non è provato.
+- **Numero:** MS-0668.
+
+### MS-0669 · 2026-12-31 · R-399: ambienti PF1e della GameMastery Guide
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-399
+- **Temi:** pf1e ambienti pericoli piani gamemastery guide estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** ogni voce porta libro e sezione; dove il database non scrive il GS la voce non lo ha. Insediamenti, combattimento navale, inseguimenti, haunt, droghe e follia restano fuori dal perimetro del nodo.
+- **Misura:** voci di ambiente PF1e da 69 a 119.
+- **Questioni aperte:** errata PF1e (secondo lotto di R-434); i sistemi fuori perimetro elencati sopra.
+- **Rimandi:** R-399.
+- **Numero:** MS-0669.
+
+### MS-0670 · 2026-12-31 · R-396: vedute dell'orda e ritratti di ARC-08 a canone
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0019
+- **Nodo:** R-396
+- **Temi:** arc08 immagini orda torrione cannocchiale drago cavaliere notte flux klein provenienza
+- **Origine:** Jfs il 31/12 08:51Z (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj) mette a canone le due vedute; alle 13:31Z boccia il volto del cavaliere; alle 14:02Z manda la versione fatta con Gemini («o alla fine lo adottiamo vedi tu») e il coordinatore la adotta così com'è.
+- **Testo:** la notte è il ritaglio visto da Jfs, in webp senza perdita (FLUX 3 Image Klein Base int8, seme 386, Real-ESRGAN x4plus, rifinitura 0,30; un torrione tolto a mano). Il cavaliere è di Google Gemini (app, prompt 2 in un testo solo, non ritoccato): originale in `immagini/originali/`, webp q92 con l'IPTC riscritto. Sul prompt lungo in un testo solo Gemini ha fatto meglio di Klein su questa scena con figura. La causa del volto era nel prompt: chiedeva una maschera di mandibola che la scheda non ha.
+- **Misura:** originale 2688x1512, sha256 18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5; webp a02b7cae0baa1cc10fd612600a51abab69bde67df453ed2247bb94cc07c5f7d4; C2PA di Google LLC con SynthID nell'originale. Notte: de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6, pixel identici al PNG. Cavaliere Klein bocciato: dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe.
+- **Poi, stesso giorno:** adottate la veduta di giorno e i sette ritratti dei cattivi (Jfs 17:10:56Z) e portati nel repo i sei pregen (17:28:57Z, «le immagini dei pregen sono adottar e quindi entrano nel repo»), generati da Jfs con Gemini, prompt non conservati. La scelta supera quella precedente di tenerli fuori dal repo.
+- **Questioni aperte:** i ritratti dei sei alleati; la veduta dagli spalti. Differenze note e non corrette: nel cavaliere ala destra fuori quadro, nessuno stendardo con la mano rossa, truppa a pelle verde; nei pregen rune decorative senza significato (Borin, Harbek, Ragnhild) e corda dell'arco di Dara ambigua.
+- **Rimandi:** ADR-0019, ADR-0015.
+- **Numero:** MS-0670, assegnato dal coordinatore (MS-0669 è di R-399).
+
+### MS-0671 · 2026-12-31 · R-400: i mostri epici 3.5 nelle creature base
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-400
+- **Temi:** epico mostri creature base verifica scheda estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** nuovo file generato creature_base_epiche.toml; la CA non entra nei dati perché in 53 blocchi il totale non torna con le voci.
+- **Misura:** creature epiche da 0 a 58.
+- **Questioni aperte:** draghi force e prismatici per età; attacchi naturali secondari di Chichimec.
+- **Rimandi:** R-400.
+- **Numero:** MS-0671.
+
+### MS-0672 · 2026-12-31 · I master DEF sono indipendenti dal sistema di regole
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0208
+- **Nodo:** R-437
+- **Temi:** def storia regole edizione multisistema pf1e compositore slot schede stampa tabelle_intere indice
+- **Origine:** messaggio di Jfs del 31/12: DEF agnostici al sistema di regole, immagini quelle del repo, bilanciamento dopo, prima il 3.5 giocato e poi PF1e.
+- **Testo:** storia senza numeri di sistema più un file di regole per edizione; `componenti.py --componi` e `--storie`. In stampa una scheda che sta in una colonna non si divide (cancello in `export_booklet_typst.py`); `indice: false` e `tabelle_intere` nel manifest. La prova sulla Scena 7 di DEF-3 (tre edizioni, fra cui solo SRD) sta fuori dal repo, in `/mnt/project-files/def-storia-regole-2026-12-31/`.
+- **Misura:** due letture alla cieca, unito 6 e 7, diviso 7 e 6. Schede divise sui 29 manifest: 0. Con `tabelle_intere` forzato sugli 11 manifest di ARC-07, `fuori_margine` da 0 a 4, 7, 7, 10 e 18 su cinque volumi, invariato sugli altri sei.
+- **Poi:** DEF-3 intero diviso con uno script (101 pezzi, nessun numero perso), stampato in 28 pagine, lettura a freddo 7 su 10; cancelli `controlli_stampa` (tabelle da tre colonne a tutta pagina, titoli soli, note di lavoro).
+- **Questioni aperte:** nel testo di DEF-3 la posizione dei novanta (30 m contro 4,5-15 m) la decide Jfs; il pulitore di stampa sta fuori dal repo; il master unico di DEF-3 è ancora nella PR #970; conversione di DEF-1 e DEF-2 non fatta; `misura_stampa` non legge `tabelle_intere`.
+- **Numero:** MS-0672.
+
+### MS-0673 · 2026-12-31 · Ritratto di Dana e sette mezzi busti a canone
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207
+- **Nodo:** R-396
+- **Temi:** ritratti alleati mezzo busto immagini basi approvate provenienza
+- **Origine:** Jfs il 31/12: «adotta» per Dana; per i mezzi busti «gorthak lascialo cosi» e il ritaglio nuovo del capitano; per gli altri cinque «Sì, tutti e cinque» (card delle 21:37:45 UTC, cmsg_019sykApdKEBBe8D8NJyiFEGGu86uKke9Me99ZcG6seJaS).
+- **Testo:** entra il ritratto di Dana con prompt, provenienza e richiamo nella scheda. Rientrano i sette mezzi busti tolti prima di #1188: Gorthak com'era, il capitano con un ritaglio nuovo, Grimjaw, guardia nera, sergente, berserk e bugbear confermati con la card. Prima di rimetterli, volti e mani ricontrollati su ritagli ingranditi, senza difetti bloccanti.
+- **Misura:** ritratti alleati da 0 a 1 su 6; mezzi busti a canone da 0 a 7 su 7.
+- **Questioni aperte:** cinque ritratti di alleati.
+- **Rimandi:** R-396, #1188.
+- **Numero:** MS-0673.
+
+### MS-0674 · 2026-12-31 · R-401: requisiti di prestigio a nome
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-401
+- **Temi:** prestigio requisiti divinità lingua regione razza verifica scheda pcgen
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** entrano solo i nomi; due righe corrette a mano nel toml passano nell'estrattore; una errata (PgtF p. 75) in errata.toml.
+- **Misura:** requisiti non ridotti da 875 a 813; violazioni nuove sulle schede: 0.
+- **Questioni aperte:** divinità escluse o qualsiasi, lingue a scelta, tipi di creatura; errata PgtF p. 132 (talento).
+- **Rimandi:** R-401.
+- **Numero:** MS-0674.
+
+### MS-0675 · 2026-12-31 · R-396: regola mista per le immagini grandi
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-396
+- **Temi:** impaginazione immagini tavola doppia pagina ruotata piega stampa typst
+- **Origine:** card «Adotto questa impaginazione per le immagini grandi?», risposta di Jfs del 31/12: «Regola mista».
+- **Testo:** la direttiva `<!-- tavola: pagina|doppia|ruotata -->` prima di un'immagine la stampa senza piè né fregio; la doppia pagina si usa solo se la piega non tocca il soggetto, altrimenti la pagina è ruotata. La scelta fra le due la fa chi scrive il master.
+- **Misura:** 140 test dei booklet e del fregio passati; una prova di 8 pagine guardata a vista; nessun booklet esistente usa ancora la direttiva.
+- **Questioni aperte:** volume di tavole di ARC-08 in attesa del parere di Jfs; `08_La Battaglia Di Hammerfist/immagini/01.webp` ha le bande nere dentro il file; nessun avviso se la direttiva non è seguita da un'immagine.
+- **Rimandi:** R-396, MS-0673, docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md.
+- **Numero:** MS-0675.
+
+### MS-0676 · 2026-12-31 · R-402: gli incantesimi 3.5 oltre l'SRD, per nome
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-402
+- **Temi:** incantesimi oltre srd nomi manuali fonte secondaria da confermare verifica scheda
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e livelli, mai testo. Ogni riga dice fonti e stato. I livelli che vengono dal solo sito non fanno violazioni.
+- **Misura:** nomi mancanti da 324 a 0 su 4.105; 3.929 confermati, 176 da confermare.
+- **Questioni aperte:** la seconda fonte per i 175 da confermare.
+- **Rimandi:** R-402.
+- **Numero:** MS-0676.
+
+### MS-0677 · 2027-01-01 · R-396: volume di tavole dell'ARC-08
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-396
+- **Temi:** volume tavole immagini tutta pagina stampa notte schiarita ruotata fasce
+- **Origine:** Jfs: «Ok va bene» alla domanda «il volume va bene, e tolgo i nomi?» (01:07 UTC) e card «Quale tavola della notte metto nel volume?», «Schiarita» (01:12 UTC).
+- **Testo:** il volume sta in `ARC08-20-VOLUME-TAVOLE.md` e riproduce quello accettato da Jfs, con la sola notte schiarita: Grimjaw a pagina 1, l'orda di giorno su due pagine, le tre vedute con la didascalia, senza pagina del titolo. Il generatore è stato corretto per arrivarci: layout `tavole` nel manifest (niente titolo di capitolo, 3 mm di rifilo), `didascalia=` e `giu=` nella direttiva, altezza delle verticali ricavata dalle proporzioni. Le dieci copie `-stampa.jpg` sono ingrandite con Real-ESRGAN x4plus per la tipografia e vanno aggiunte con `git add -f` perché `.gitignore` esclude i `.jpg`.
+- **Misura:** 11 pagine di 216×303 mm, PDF/UA-1 e PDF/A-2a, circa 16 MB con copie JPEG q90 (97 MB con copie webp, che typst ricodifica). I sorgenti veri sono a 160-195 dpi, le copie di stampa a 300. `test_booklets.py` e `validate_booklets.py` verdi. `misura_stampa` era rossa in CI perché leggeva i dpi delle tavole ruotate dal riquadro (169 invece di 300): ora li legge sugli assi dell'immagine, li arrotonda prima del confronto, non conta come tagliata una doppia con didascalia e non chiede il piè ai volumi di sole tavole. Il volume ha i tetti a zero in `docs/audit/stampa-booklet.json`.
+- **Questioni aperte:** il PDF del repo non ha TrimBox e BleedBox, che la versione accettata aveva; nessuna prova di stampa su carta; restano la veduta dalle mura e cinque ritratti di alleati.
+- **Rimandi:** R-396, MS-0675.
+- **Numero:** MS-0677.
+
+### MS-0678 · 2027-01-01 · R-402: la provenienza di un livello è per classe, non per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-402
+- **Temi:** incantesimi fonte secondaria provenienza per classe verifica scheda rilievi bot sourcery
+- **Origine:** rilievi di Sourcery sulla PR #1194, arrivati dopo il merge; PR a sé decisa dal coordinatore.
+- **Testo:** un nome può stare in una lista di PCGen per una classe e avere dal solo sito il livello di un'altra: quel livello non fa violazione. Restano voluti: i nomi senza livello restano non verificabili; invocazioni e manovre stanno nelle liste come le scrive la fonte. Dal giro dopo i rilievi del bot si leggono prima che l'auto-merge scatti.
+- **Misura:** coppie classe e incantesimo che accusavano con un livello del solo sito: 2 (Ancient Knowledge e Critical Strike, spellthief), ora 0. Bestiario e moduli autonomi invariati.
+- **Questioni aperte:** «Detect Abberation» doppia il nome corretto «Detect Aberration» (refuso della fonte).
+- **Rimandi:** R-402, MS-0676.
+- **Numero:** MS-0678.
+
+### MS-0679 · 2026-12-31 · R-403: le classi 3.5 oltre l'SRD, per nome
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-403
+- **Temi:** classi prestigio oltre srd nomi manuali fonte secondaria da confermare dado vita bab tiri salvezza
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e i numeri che la fonte scrive, mai testo. I numeri che vengono dal solo sito non entrano nei conti e non fanno violazioni; PCGen non conferma nessun numero di classe.
+- **Misura:** nomi mancanti da 250 a 0 su 760; 518 confermati, 242 da confermare.
+- **Questioni aperte:** la seconda fonte per i numeri di 240 classi.
+- **Rimandi:** R-403.
+- **Numero:** MS-0679.
+
+### MS-0680 · 2027-01-01 · R-445: la legenda della MAPPA 5 dice ciò che dice il testo
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-445
+- **Temi:** mappe arc08 cuore della montagna legenda sergente apparizione schieramento 30 m
+- **Origine:** differenze trovate dal lettore di DEF-3; coordinatore, 31/12.
+- **Testo:** allineati alla mappa livelli, GS, pf e rotte delle ondate; il titolo perde «REVISED». Il sergente dà +1 di morale entro 3 m, come la scheda del Bestiario. Gli orchi all'Apparizione tirano su Volontà CD 25 anche in Guida e Atlante (D38). Terreno e pedine non si toccano. Il «30 m» dello schieramento è la distanza del vecchio anello, passata allo schieramento il 30/10: non risulta un messaggio di Jfs col numero. Due bozze dello schieramento arretrato sono scartate: a 30 m i nani chiudono la porta, a 24 m i bugbear non arrivano al Re entro il round 9.
+- **Misura:** `validate_maps` 82 SVG allineati; un secondo conto sulla griglia dà, per la mappa approvata, 42-43,5 m dalla porta al Re per chi passa accanto ai nani, su 45.
+- **Questioni aperte:** la distanza dello schieramento, al DM (proposta: tenere la mappa e scrivere 4,5-15 m).
+- **Rimandi:** R-445, MS-0042.
+- **Numero:** MS-0680.
+
+### MS-0681 · 2027-01-01 · R-404: i talenti dei Forgotten Realms e di Dragonlance, per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-404
+- **Temi:** talenti forgotten realms dragonlance oltre srd nomi pcgen requisiti fonte secondaria
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e requisiti fatti di numeri e nomi, mai testo. Un requisito del solo sito non fa violazione; vale quello che i tag PRE di PCGen scrivono uguale.
+- **Misura:** nomi mancanti da 59 a 0; 23 confermati, 36 da confermare.
+- **Questioni aperte:** la seconda fonte per i 36.
+- **Rimandi:** R-404.
+- **Numero:** MS-0681.
+
+### MS-0682 · 2026-12-31 · Il rito di Hella al Day 25, Nimon's Gap al Day 20
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-382
+- **Temi:** arc09 calendario rito cerchio sacro nimons gap giorno 25 giorno 20 orda
+- **Origine:** scelta del DM del 26/12 (rito Day 25, Nimon's Gap Day 20).
+- **Testo:** allineate le date in quattro file dell'arco 09: arrivo al Cerchio la sera del 24, rito la mattina del 25, forma elementale fino al 32, Nimon's Gap già caduta.
+- **Questioni aperte:** gli scontri prima dell'assedio non sono ancora tarati; il titolo del nodo dice 13°, ma il 31/12 il DM ha fissato il 14°. Il nodo resta aperto.
+- **Numero:** MS-0682.
+
+### MS-0683 · 2027-01-01 · R-405: i talenti di Eberron, per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-405
+- **Temi:** talenti eberron oltre srd nomi pcgen requisiti fonte secondaria indice tabelle rientrate
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e requisiti fatti di numeri e nomi, mai testo. Un requisito del solo sito non fa violazione. L'indice dei talenti ora legge anche le tabelle rientrate.
+- **Misura:** nomi di Eberron mancanti da 235 a 0 su 356; 233 righe nuove, 97 confermate e 136 da confermare.
+- **Questioni aperte:** la seconda fonte per i 136.
+- **Rimandi:** R-405.
+- **Numero:** MS-0683.
+
+### MS-0684 · 2026-12-31 · Il rito al Cerchio Sacro e il debito di Thorik in un file solo
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-423
+- **Temi:** arc09 rito cerchio sacro debito thorik custode lolth buio veleno artefatti
+- **Origine:** scelte del DM del 30/12 su prezzo, magia spenta, presenti, anello, esorcismo.
+- **Testo:** scena completa in P1C-Debito-della-Radice-SCENA; i file P1C e P1A vecchi portano l'avviso «superato»; il rito è la mattina del 25; il veleno CD 18 è dichiarato più forte dell'SRD; il muro del round 36 dice che cosa racchiude.
+- **Questioni aperte:** statblocchi dei drow, PE e tesoro, taratura di letalità non applicata, stato sul ramo di gruppo (eco E-07g col prezzo vecchio); quando si purifica il seme; se la luce del mattino pesa sui drow; che cosa interrompe il rito (proposta nel testo).
+- **Numero:** MS-0684.
+
+### MS-0685 · 2027-01-01 · R-406: i talenti dei Supplementals, per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-406
+- **Temi:** talenti supplementals oltre srd nomi unearthed arcana solo nome fonte secondaria
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** stesso estrattore di R-404, solo nomi, manuale, pagina e requisiti fatti di numeri e nomi. Di Unearthed Arcana entra il solo nome (`solo_nome`). Un requisito del solo sito non fa violazione.
+- **Misura:** nomi dei Supplementals mancanti da 280 a 0 su 1.982; 280 righe nuove, 216 da confermare, 57 di Unearthed Arcana.
+- **Questioni aperte:** la seconda fonte per i 216; nessuna riga nuova è confermata da PCGen sui requisiti.
+- **Rimandi:** R-406.
+- **Numero:** MS-0685.

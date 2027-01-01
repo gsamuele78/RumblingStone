@@ -23,7 +23,8 @@ Scopo
              lanciabile e CD (capacità `creature.incantatori`; ADR-0126, lotto 3)
     prestigio  i requisiti delle classi di prestigio: bonus di attacco base
              delle altre classi, gradi (massimo prima dell'ingresso e abilità
-             scritta), talenti, razza, allineamento, livello d'incantesimo
+             scritta), talenti, razza, allineamento, livello d'incantesimo,
+             divinità, lingua e regione dichiarate dalla scheda (R-401)
              (capacità `creature.prestigio`; ADR-0126, lotto 3-bis)
     creatura_base  dadi vita razziali e armatura naturale della creatura base
              che la fonte della scheda dichiara («SRD *Ogre* + …»), e il dado
@@ -54,6 +55,11 @@ Scopo
              («(B)», «(razziale)», «(dominio)», «(difetto)») (ADR-0126, lotto 4)
 
   Le regole sono quelle del plugin del sistema della scheda (`sistemi/<id>`).
+  Un numero o un livello che viene dal solo sito (righe di `*_nomi.toml`, salvo
+  ciò che PCGen conferma) non fa mai una violazione: va fra i non verificabili
+  col motivo (R-402–R-404).
+  Un livello di incantesimo che viene dal solo sito (righe di `*_nomi.toml`) non fa
+  mai una violazione: va fra i non verificabili col motivo (R-402).
   Un conto che il plugin non sa fare non compare: `non_verificabili` dice che
   cosa resta fuori e perché.
 
@@ -89,6 +95,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import verifica_talenti as VT  # noqa: E402
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import bonus as B  # noqa: E402
+from dmcore.sistemi import (MOTIVO_FONTE_UNICA, classe_da_confermare, classi_fuori_srd,  # noqa: E402
+                            numeri_confermati)
 from dmcore.testo import senza_storia  # noqa: E402
 
 #: campo di conformita_statblocchi → riga della scheda dove cercarlo
@@ -159,6 +167,15 @@ def _potenziamento_a_mani_nude(testo: str, mischia: str) -> int:
     return int(m.group(1))
 
 
+def _classi_dubbie(s: "L.Scheda", sistema: str) -> "list[str]":
+    """Le classi con un livello, nel tipo o nel titolo, i cui numeri vengono da una fonte sola."""
+    if sistema != "dnd35":
+        return []
+    testo = f"{s.tipo or ''}\n{s.testo.split(chr(10), 1)[0]}"
+    return [f"{n} {m.group(1)}" for n in L.T._DATI.get("classi_nomi", {}) if classe_da_confermare(L.T._DATI, n)
+            and (m := re.search(rf"(?<![\w-]){re.escape(n)}\s+(\d{{1,2}})\b", testo, re.I))]
+
+
 def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei numeri di una scheda."""
     import conformita_statblocchi as C
@@ -178,6 +195,11 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
         nv.append({"file": g["file"], "riga": None, "verifica": "numeri", "regola": "lettura",
                    "testo": "dadi vita o caratteristiche non leggibili: nessun conto parte", "fonte": "srd"})
     prestigio = _prestigio_dichiarato(L.senza_note(s.testo), s.tipo, VT.sistema_di(p, s.testo))
+    dubbie = _classi_dubbie(s, VT.sistema_di(p, s.testo))
+    perche_dubbie = f"{', '.join(dubbie)}: dado vita, BAB e tiri salvezza da {MOTIVO_FONTE_UNICA}"
+    if dubbie:
+        nv.append({"file": g["file"], "riga": _riga(s.testo, "tipo"), "verifica": "numeri",
+                   "regola": "numero.classe", "testo": perche_dubbie + ": non si contano", "fonte": "3.5 manuali"})
     for campo, (scritto, atteso, scarto) in g["scarti"].items():
         if isinstance(scarto, int) and scarto and (
                 scarto == prestigio.get(campo)
@@ -202,6 +224,8 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
             voce["nota"] = "scheda a dossier: la lettura dei numeri non è collaudata su questo formato"
         elif ignote:
             voce["nota"] = "classi che la lettura non conosce: " + ", ".join(ignote)
+        if dubbie and campo != "iniziativa":   # l'iniziativa non dipende dalla classe
+            voce["nota"] = perche_dubbie
         if g["template"]:
             voce["nota"] = f"lo scarto si spiega col template {g['template']}"
         if campo in g["come_la_fonte"]:
@@ -253,9 +277,11 @@ def _classi_it() -> "dict[str, str]":
 
 def _punti_di_classe(regole: dict, classe: str) -> "int | None":
     v = regole.get("classi", {}).get(classe)
-    if v is None:   # le classi dei manuali 3.5 fuori SRD (classi_manuali.toml)
-        m = regole.get("classi_manuali", {}).get(classe) or {}
-        return None if "punti" in (m.get("diverge") or ()) else m.get("punti")
+    if v is None:   # le classi 3.5 fuori SRD (classi_manuali.toml e classi_nomi.toml)
+        m = classi_fuori_srd(regole).get(classe) or {}
+        if "punti" in (m.get("diverge") or ()) or not numeri_confermati(m, "punti"):
+            return None
+        return m.get("punti")
     return v.get("gradi") if isinstance(v, dict) else v
 
 
@@ -515,7 +541,10 @@ def _abilita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "t
     car = {k: v for k, v in s.attributi.items() if isinstance(v, int)}
     dv = sum(g.n for g in s.gruppi)
     livelli = f.get("livelli") or {k: v for k, v in L.livelli_di_classe(s).items()}
-    ignote = f.get("classi_ignote") or []
+    ignote = list(f.get("classi_ignote") or [])
+    # senza riga dei talenti la lettura non le nomina: le classi da fonte sola si dicono lo stesso
+    gia = {x.lower() for x in ignote} | {f"{c} {n}".lower() for c, n in livelli.items()}
+    ignote += [x for x in _classi_dubbie(s, sistema) if x.lower() not in gia]
     base = {"file": rel, "riga": n_riga, "verifica": "abilita",
             "fonte": "srd" if sistema == "dnd35" else f"{sistema} prd"}
     if not dv or "Int" not in car:
@@ -637,8 +666,10 @@ def _abilita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "t
                                   + (f", aggiunti {pen} di penalità di {da_armatura}" if pen else "")
                                   + f"), il massimo è {massimo}"})
     if sconosciute:
+        dubbie = [x for x in sconosciute if classe_da_confermare(L.T._DATI, x.rpartition(" ")[0])]
         nv.append({**base, "regola": "gradi.punti", "testo": "punti abilità non calcolabili: "
-                   + ", ".join(sconosciute) + " fuori dalle regole del plugin"})
+                   + ", ".join(sconosciute) + " fuori dalle regole del plugin"
+                   + (f"; {', '.join(dubbie)}: punti abilità per livello da {MOTIVO_FONTE_UNICA}" if dubbie else "")})
         nv += [{**v, "nota": "classi che la lettura non conosce: il massimo può essere più alto"} for v in viol]
         return [], nv
     if lette and somma > punti:
@@ -727,8 +758,9 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
         return out
     liste, domini = piatta(d.get("liste", {})), piatta(d.get("domini", {}))
     dai_manuali: dict = {}
-    # I manuali da PCGen, poi gli incantesimi che PCGen non ha e dndtools sì (R-214).
-    for gruppo in ("liste_manuali", "liste_dndtools"):
+    # I manuali da PCGen, poi quelli che PCGen non ha da dndtools (R-214) e quelli
+    # che mancavano ancora per nome (R-402).
+    for gruppo in ("liste_manuali", "liste_dndtools", "liste_nomi"):
         for chiave, voci in piatta(d.get(gruppo, {})).items():
             for k, liv in voci.items():
                 if k not in liste.setdefault(chiave, {}):
@@ -737,7 +769,7 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
     # I domini dei manuali hanno un prefisso: valgono solo dove la scheda segna
     # l'incantesimo come di dominio. Senza il segno, un chierico prenderebbe per
     # buono qualunque incantesimo che uno dei 102 domini dei manuali concede.
-    for gruppo in ("domini_manuali", "domini_dndtools"):
+    for gruppo in ("domini_manuali", "domini_dndtools", "domini_nomi"):
         for chiave, voci in piatta(d.get(gruppo, {})).items():
             for k, liv in voci.items():
                 domini.setdefault("manuali:" + chiave, {}).setdefault(k, liv)
@@ -756,6 +788,53 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
 
 
 @lru_cache(maxsize=None)
+def _solo_dal_sito(sistema: str) -> "frozenset[str]":
+    """Gli incantesimi che stanno soltanto in `liste_nomi` e `domini_nomi` (R-402): i loro
+    livelli per classe vengono dal solo sito, PCGen non ne dà nessuno."""
+    import lessico_regole as LR
+    from dmcore import sistemi as S
+    d = S.dati(sistema, "creature.liste_incantesimi")
+
+    def nomi_di(*gruppi: str) -> "set[str]":
+        return {LR.norma(n) for g in gruppi for livelli in d.get(g, {}).values()
+                for voci in livelli.values() for n in voci}
+    return frozenset(nomi_di("liste_nomi", "domini_nomi")
+                     - nomi_di("liste", "liste_manuali", "liste_dndtools", "domini", "domini_manuali",
+                               "domini_dndtools"))
+
+
+@lru_cache(maxsize=None)
+def _coppie_dal_sito(sistema: str) -> "frozenset[tuple[str, str]]":
+    """Le coppie (classe, nome) il cui livello viene solo da `liste_nomi`: un nome può
+    stare in una lista di PCGen per una classe e avere dal solo sito il livello di un'altra."""
+    import lessico_regole as LR
+    from dmcore import sistemi as S
+    d = S.dati(sistema, "creature.liste_incantesimi")
+
+    def coppie(*gruppi: str) -> "set[tuple[str, str]]":
+        return {(c, LR.norma(n)) for g in gruppi for c, livelli in d.get(g, {}).items()
+                for voci in livelli.values() for n in voci}
+    vecchie = coppie("liste", "liste_manuali", "liste_dndtools")
+    nuove = coppie("liste_nomi") - vecchie
+    proprie = {c for c, _ in vecchie | nuove}
+    for classe, altre in d.get("liste_prese", {}).items():
+        if classe in proprie and classe not in altre:
+            continue          # ha una lista sua, come in `_liste`
+        nuove |= {(classe, n) for c, n in list(nuove) if c in altre and (classe, n) not in vecchie}
+    return frozenset(nuove)
+
+
+def _dal_sito(sistema: str, classi: "list[str]", k: str) -> bool:
+    """Il livello di `k` per queste classi viene solo dal sito? Con classi combinate
+    basta una fonte buona perché il giudizio resti."""
+    if k in _solo_dal_sito(sistema):
+        return True
+    liste, coppie = _liste(sistema)[0], _coppie_dal_sito(sistema)
+    return (any((c, k) in coppie for c in classi)
+            and not any(k in liste.get(c, {}) and (c, k) not in coppie for c in classi))
+
+
+@lru_cache(maxsize=None)
 def _classi_dei_manuali(sistema: str) -> "list[tuple[re.Pattern, str]]":
     """Le classi con una lista che l'SRD non ha, come le nomina una scheda: il nome
     inglese e, dove il lessico lo dà, quello italiano. Le più lunghe per prime
@@ -766,7 +845,7 @@ def _classi_dei_manuali(sistema: str) -> "list[tuple[re.Pattern, str]]":
     except S.ErroreSistemi:
         return []
     srd = set(CLASSI_INCANTATRICI.values())
-    it = {k: v.get("it") for k, v in (L.T._DATI.get("classi_manuali") or {}).items()} if sistema == "dnd35" else {}
+    it = {k: v.get("it") for k, v in classi_fuori_srd(L.T._DATI).items()} if sistema == "dnd35" else {}
     out = []
     for nome in sorted(liste, key=len, reverse=True):
         if nome in srd or len(nome) < 5 or not re.fullmatch(r"[a-z' -]+", nome):
@@ -882,8 +961,9 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
             k = LR.norma(it[k]) if k in it else k
             if k not in nomi and _forma_srd(k) in nomi:
                 k = _forma_srd(k)
+            dal_sito = _dal_sito(sistema, classe.split("+"), k)
             base = {"file": VT_rel(p), "riga": i + 1, "verifica": "incantesimi", "incantesimo": nome,
-                    "fonte": "prd" if sistema != "dnd35" else
+                    "fonte": "prd" if sistema != "dnd35" else "3.5 manuali (solo sito)" if dal_sito else
                     "3.5 manuali (PCGen)" if k in manuale else "srd"}
             if k not in nomi:
                 nv.append({**base, "regola": "incantesimo.nome", "atteso": None, "ha": None,
@@ -896,12 +976,14 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
                 suo = da_dominio
             elif suo is not None and dominio and da_dominio is not None:
                 suo = min(suo, da_dominio)
+            # ciò che viene solo dal sito non accusa la scheda
+            dove, coda = (nv, f"; classe e livello da {MOTIVO_FONTE_UNICA}") if dal_sito else (viol, "")
             if suo is None:
-                viol.append({**base, "regola": "incantesimo.lista", "atteso": f"lista {classe}", "ha": "fuori lista",
-                             "testo": f"{nomi[k]} non è nella lista {classe}"})
+                dove.append({**base, "regola": "incantesimo.lista", "atteso": f"lista {classe}", "ha": "fuori lista",
+                             "testo": f"{nomi[k]} non è nella lista {classe}{coda}"})
             elif scritto < suo:
-                viol.append({**base, "regola": "incantesimo.livello", "atteso": suo, "ha": scritto,
-                             "testo": f"{nomi[k]} è di {suo}° livello per {classe}, la scheda lo scrive al {scritto}°"})
+                dove.append({**base, "regola": "incantesimo.livello", "atteso": suo, "ha": scritto,
+                             "testo": f"{nomi[k]} è di {suo}° livello per {classe}, la scheda lo scrive al {scritto}°{coda}"})
     return viol, nv
 
 
@@ -1189,11 +1271,29 @@ def _speciali_dichiarati(testo: str, nomi: "set[str]") -> int:
     return 0
 
 
+#: «Divinità: Moradin», «Regione: Shaar»: etichetta a inizio riga o dopo «·», «|», «.», e un nome maiuscolo
+_NOME_DICHIARATO = {campo: re.compile(
+    rf"(?:^[>\s*|-]*|[.·|]\s*)\**(?i:{etichette})\**\s*:\**\s*\**"
+    r"([A-ZÀ-Ý][\w'’-]*(?: (?:of |the )*[\w'’-]+){0,3}?)\**\s*(?=$|[,;.(·|\[—])")
+    for campo, etichette in (("divinita", "divinit[aà]|deity|patrono|patron"), ("regione", "regione|region"))}
+
+
+def _nomi_dichiarati(testo: str) -> dict:
+    """Divinità, regione e riga dei linguaggi che la scheda dichiara; None se mancano o sono più d'una."""
+    righe = [r for r in testo.splitlines() if not _RIGA_DI_STORIA.match(r)]
+
+    def uno(regex) -> "str | None":
+        trovati = [m.group(1) for r in righe for m in regex.finditer(r)]
+        return trovati[0] if len(trovati) == 1 else None
+    return {**{campo: uno(regex) for campo, regex in _NOME_DICHIARATO.items()}, "linguaggi": uno(_RIGA_LINGUAGGI)}
+
+
 def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei requisiti delle classi di prestigio
     (ADR-0126, lotto 3-bis). Regole `prestigio.bab`, `.gradi.massimo`, `.gradi`,
-    `.talenti`, `.razza`, `.allineamento`, `.incantesimi`; i requisiti che non
-    si riducono a un numero vanno fra i non verificabili (`prestigio.speciali`)."""
+    `.talenti`, `.razza`, `.allineamento`, `.incantesimi`, `.divinita`,
+    `.lingue`, `.regione`; i requisiti che non si riducono a un numero o a un
+    nome vanno fra i non verificabili (`prestigio.speciali`)."""
     import lessico_regole as LR
     from dmcore import prestigio as PR
     from dmcore import sistemi as S
@@ -1217,8 +1317,10 @@ def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
         dati = None
     costruzione = S.dati(sistema, "creature.costruzione")
     di_prestigio = {**costruzione.get("prestigio", {}),
-                    **{k: v for k, v in costruzione.get("classi_manuali", {}).items() if v.get("prestigio")}}
+                    **{k: v for k, v in classi_fuori_srd(costruzione).items() if v.get("prestigio")}}
     viol, nv = [], []
+    dichiarati = _nomi_dichiarati(s.testo)
+    linguaggi_it = {k.lower(): v for k, v in (costruzione.get("linguaggi") or {}).get("nomi", {}).items()}
     for nome, n in livelli.items():
         k = nome.lower()
         en = _prestigio_en(nome, sistema) if dati else None
@@ -1250,6 +1352,7 @@ def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
             "classi_ignote": any(c in ignote or c in di_prestigio or _classi_it().get(c, c) in di_prestigio
                                  for c in livelli if c != nome),
             "speciali_dichiarati": _speciali_dichiarati(s.testo, {k, en.lower(), PR.senza_parentesi(nome)}),
+            "linguaggi_it": linguaggi_it, **dichiarati,
         }
         scarti, incerti = PR.giudica(req, fatti, sistema)
         chi = f"{nome} {n}"
