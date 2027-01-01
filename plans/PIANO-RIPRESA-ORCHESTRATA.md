@@ -1284,7 +1284,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Chiusura: `P2B-Torneo-DAUTH-ANELLO-RECLAMATO` ha ascolto, colpo, difese e le tre fini, con lo statblocco del doppelganger come build legale e il rimando dalla Torre.
   - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); oggi manca la lettura a freddo e il collaudo delle probabilità di ascolto.
   - Criteri:
-    - [ ] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [x] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
     - [ ] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
     - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
     - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`

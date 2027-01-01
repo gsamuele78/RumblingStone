@@ -33,7 +33,7 @@ Le divisioni già scritte: la notte del Giorno 31 (agguato degli esploratori, e 
 
 **Che faccia prende: Thorik.** Tordek è in arena sotto gli occhi di tutti. Hella, ibrida di treant, non si imita. Thorik è alle mura, si sposta spesso e nessuno si stupisce se arriva di corsa.
 
-**Come lo blocca.** Gli mette una mano sulla spalla con un ago avvelenato. Artemis si fida, quindi è colto alla sprovvista. Veleno dei drow da ferita, Tempra **CD 18** come al Cerchio (la SRD dice 13: questa è la dose del mandante). Se fallisce sviene. Con la Tempra +7 della carta succede circa 1 volta su 2. Se resiste, si combatte. In alternativa un oggetto monouso che immobilizza (Volontà), che però il doppelganger deve saper usare: il veleno è più semplice.
+**Come lo blocca.** Gli mette una mano sulla spalla con un ago avvelenato. Artemis si fida, quindi è colto alla sprovvista. Veleno dei drow da ferita, Tempra **CD 18** come al Cerchio (la SRD dice 13: questa è la dose del mandante) ⚠ **Non SRD**. Se fallisce sviene. Con la Tempra +7 della carta succede circa 1 volta su 2. Se resiste, si combatte. In alternativa un oggetto monouso che immobilizza (Volontà), che però il doppelganger deve saper usare: il veleno è più semplice.
 
 **Lo zaino.** Prendere un oggetto è un'azione di movimento senza attacchi di opportunità, e quello cercato sta in cima (Manuale del DM). Il ladro deve sapere che cosa cerca, e lo sa dai pensieri.
 
