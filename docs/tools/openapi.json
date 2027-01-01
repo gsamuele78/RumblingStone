@@ -25866,9 +25866,21 @@
           "description": "Foglio di partenza della lista (.pdf o .txt).",
           "type": "string"
          },
+         "contesto": {
+          "description": "Dove si usa la scheda.",
+          "enum": [
+           "hammerfist",
+           "prove"
+          ],
+          "type": "string"
+         },
          "lista": {
           "description": "Lista TOML dei dati obbligatori.",
           "type": "string"
+         },
+         "mutazioni": {
+          "description": "Misura di copertura: toglie righe e numeri uno alla volta.",
+          "type": "boolean"
          },
          "nuova": {
           "description": "Scheda da controllare (.pdf o .txt).",
@@ -25877,7 +25889,8 @@
         },
         "required": [
          "lista",
-         "nuova"
+         "nuova",
+         "contesto"
         ],
         "type": "object"
        }
@@ -25981,7 +25994,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "I dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+    "summary": "I dati e le regole di una scheda eroe, per contesto (hammerfist o prove), contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Con --mutazioni misura quante righe e numeri tolti vede. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
     "tags": [
      "nucleo"
     ],

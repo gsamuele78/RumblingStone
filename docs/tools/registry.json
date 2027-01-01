@@ -4606,7 +4606,7 @@
       "category": "C-post-session-canon",
       "language": "python",
       "invocation": "python3 scripts/verifica_dati_scheda.py",
-      "summary": "I dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+      "summary": "I dati e le regole di una scheda eroe, per contesto (hammerfist o prove), contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Con --mutazioni misura quante righe e numeri tolti vede. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
       "use_case": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -4633,6 +4633,27 @@
           "choices": null,
           "repeatable": false,
           "desc": "Scheda da controllare (.pdf o .txt)."
+        },
+        {
+          "name": "--contesto",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "hammerfist",
+            "prove"
+          ],
+          "repeatable": false,
+          "desc": "Dove si usa la scheda."
+        },
+        {
+          "name": "--mutazioni",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Misura di copertura: toglie righe e numeri uno alla volta."
         },
         {
           "name": "--base",

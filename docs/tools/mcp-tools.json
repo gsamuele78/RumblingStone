@@ -1779,7 +1779,7 @@
     },
     {
       "name": "verifica_dati_scheda",
-      "description": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»\n\nI dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+      "description": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»\n\nI dati e le regole di una scheda eroe, per contesto (hammerfist o prove), contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Con --mutazioni misura quante righe e numeri tolti vede. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
       "use_case": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»",
       "invocation": "python3 scripts/verifica_dati_scheda.py",
       "inputSchema": {
@@ -1793,6 +1793,18 @@
             "type": "string",
             "description": "Scheda da controllare (.pdf o .txt)."
           },
+          "contesto": {
+            "type": "string",
+            "description": "Dove si usa la scheda.",
+            "enum": [
+              "hammerfist",
+              "prove"
+            ]
+          },
+          "mutazioni": {
+            "type": "boolean",
+            "description": "Misura di copertura: toglie righe e numeri uno alla volta."
+          },
           "base": {
             "type": "string",
             "description": "Foglio di partenza della lista (.pdf o .txt)."
@@ -1800,7 +1812,8 @@
         },
         "required": [
           "lista",
-          "nuova"
+          "nuova",
+          "contesto"
         ],
         "additionalProperties": false
       },
