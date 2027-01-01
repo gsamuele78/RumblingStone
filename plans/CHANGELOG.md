@@ -14,7 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
-| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-268: le mappe delle gallerie di Zeth (HF-6), griglia e fogli disegnati | MS-0687 | 🟡 disegno approvato il 26/12; le copie DM e giocatori derivate dopo il sì aspettano il DM |
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-268: le mappe delle gallerie di Zeth (HF-6), griglia e fogli disegnati | MS-0690 | 🟡 disegno approvato il 26/12; le copie DM e giocatori derivate dopo il sì aspettano il DM |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: nomi dei talenti dei Supplementals | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0685 | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-423 (resta aperto): il rito al Cerchio Sacro e il debito di Thorik in un file solo | `P1C-Debito-della-Radice-SCENA.md` · MS-0684 | 🟡 scena scritta e rivista; mancano statblocchi dei drow, PE e tesoro, taratura |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-405: nomi dei talenti di Eberron | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0683 | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |
