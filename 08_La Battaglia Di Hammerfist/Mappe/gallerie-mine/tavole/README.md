@@ -22,10 +22,17 @@ misure: la sua resa a quadrotti spezza le curve.
 `approvate-26-12/` contiene i quattro disegni approvati il 26/12/2026, senza modifiche: «vanno
 bene quelle senza texture».
 
-Le copie `dm-` e `giocatori-` sono derivate dopo quel sì. La copia DM aggiunge lettere e numeri sui
-bordi, sposta qualche riquadro di testo e segna dove la galleria è accorciata («48 m in tutto fino
-al pozzo»). La copia giocatori toglie ciò che i giocatori non devono vedere. Il DM non le ha ancora
-riviste.
+Le copie `dm-` e `giocatori-` sono derivate dopo quel sì. Il tracciato delle gallerie è quello
+approvato. Cambiano queste cose.
+
+- Copia DM: lettere e numeri sui bordi e una griglia leggera; riquadri di testo spostati, legenda
+  più piccola, riquadro del muro (foglio 4) poco più in basso; i rimandi «continua: foglio 1» e, nei
+  fogli 2 e 3, il segno «la galleria continua: 48 m» e la riga «Nessun orologio».
+- Copia giocatori: tolti nemici, mina, puntelli, runa, quote, note e didascalie; lo scavo della mina
+  è disegnato come roccia grezza; il foglio 1 tiene la sola pianta dello Zeth-A; titoli e legenda
+  nuovi, e le scritte «cantina (da qui scendete)» e «la galleria continua».
+
+Il DM non le ha ancora riviste.
 
 ## Limiti
 
