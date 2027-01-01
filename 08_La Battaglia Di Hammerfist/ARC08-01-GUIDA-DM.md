@@ -1747,7 +1747,7 @@ SECONDA ONDATA (Round 5-6)
 **TATTICHE HOBGOBLIN:**
 - **Formazione:** +2 CA quando almeno 2 alleati adiacenti
 - **Flanking Coordinato:** +2 att quando attaccano dai lati
-- **Comandante:** il sergente dà +1 di morale agli hobgoblin entro 3 m `[CANONE — DM 2026-10-23: si allinea al Bestiario]`
+- **Comandante:** il sergente dà +1 di morale agli hobgoblin adiacenti, entro 3 m `[CANONE — DM 2026-10-23: si allinea al Bestiario]`
 
 **SFIDE TATTICHE:**
 I PNG devono decidere se:
@@ -1813,7 +1813,7 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 - Preparazione emotiva per assumere i Rumbling Stones
 
 **EFFETTI DELLA SFERA:**
-- Nemici nell'area: gli orchi tirano Volontà CD 25, gli hobgoblin hanno −2 per 5 round senza tiro `[CANONE — DM 2026-10-03, D38; DM 2026-12-24]`
+- Nemici: gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 - Tutti gli alleati: Recuperano 2d8 PF e +6 morale (`[CANONE — DM 2026-10-18]`, come la scheda di Dana)
 - Area sacra: Effetto Consacration permanente
 
@@ -1852,8 +1852,7 @@ Nel momento più buio, i veri PG emergono. La loro apparizione terrorizza i nemi
    - Effetto *Remove Fear* automatico su tutti gli alleati
 
 2. **TERRORE NEMICO:**
-   - Gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta *scosso* `[CANONE — DM 2026-10-03, D38]`
-   - Gli hobgoblin subiscono -2 a tutti i tiri per 5 round
+   - Gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
    - Grimjaw non è ancora nella caverna: quando entra, al round 12, la luce lo investe, e deve superare TS CD 18 o perdere 1 round per lo shock `[CANONE — DM 2026-10-19, D11]`
 
 3. **BENEDIZIONE DIVINA:**

@@ -1071,7 +1071,7 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 
 **Ondata 1 (Round 3-4, come la guida): 30 ORCHI BERSERKER**
 - Charge tunnel → altare (Reckless)
-- **Effetto Apparizione PG (round 9-10, su chi è ancora in campo):** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso `[CANONE — DM 2026-10-03, D38]`
+- **Effetto Apparizione PG (round 9-10, su chi è ancora in campo):** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 
 **Ondata 2 (Round 5-6, come la guida): 20 HOBGOBLIN E IL LORO SERGENTE**
 - Disciplinati, advance formazioni shield wall
@@ -1097,7 +1097,7 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 
 **Effetti Meccanici Immediati:**
 - **Nani:** cura 2d8 pf a tutti `[CANONE — DM 2026-10-18]`, immuni alla paura 1 ora; +4 di morale entro 30 m solo con l'Aura della Forgia Eterna di Thorik
-- **Nemici:** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso `[CANONE — DM 2026-10-03, D38]`
+- **Nemici:** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 - **PG:** Full HP, tutti buff attivi, surprise round vs nemici
 
 **Transizione:** Da PNG giocabili (Borin/Dara/Harbek/Nala) → Veri PG (Thorik/Tordek/Artemis/Hella)
