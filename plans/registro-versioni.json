@@ -24,11 +24,12 @@
       "stato": "approvata",
       "approvata_da_jfs": true,
       "link": "cmsg_019sykApdKEBBe8D8NJyiFEGFE4cjQ5mzK2fdEem9Rb43U",
-      "su_main": false,
+      "su_main": true,
       "percorso": "battaglia-campale/mappe-nuove/v11/ e stile/",
       "thread": "Manuale campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGXFAVDp8NSxyc7DktPJFNya",
-      "prossimo": "salvare i generatori in un ramo spinto"
+      "prossimo": "nessuno: è su main",
+      "pr": "#1206"
     },
     {
       "codice": "SCHEDA-REPARTO v1",
@@ -673,12 +674,13 @@
       "data": "2027-01-01",
       "stato": "bozza",
       "approvata_da_jfs": false,
-      "su_main": false,
+      "su_main": true,
       "percorso": "percorso non verificato",
       "thread": "Conseguenze",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGKGQi7iJais4PNrRTK7PfrY",
-      "prossimo": "salvare in un ramo spinto o in un bundle",
-      "a_rischio": "Nel contenitore; nessun bundle trovato"
+      "prossimo": "nessuno: è su main",
+      "a_rischio": "Nel contenitore; nessun bundle trovato",
+      "pr": "#1204"
     },
     {
       "codice": "ADR-CURVE v1",
@@ -1094,13 +1096,26 @@
       "codice": "LIBRETTO-CAMPALE v5",
       "che_cosa": "Libretto della battaglia campale, quinta versione (comparsa nella cartella il 1/1)",
       "data": "2027-01-01",
-      "stato": "bozza",
+      "stato": "superata",
       "approvata_da_jfs": false,
       "su_main": false,
       "percorso": "campale-chiarezza-2026-12-31/libretto-v5/LIBRETTO-CAMPALE-v5.pdf",
       "thread": "Chiarezza campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
-      "prossimo": "in corso"
+      "prossimo": "tenere per confronto"
+    },
+    {
+      "codice": "LIBRETTO-CAMPALE v6",
+      "che_cosa": "Libretto della battaglia campale, sesta versione",
+      "data": "2027-01-01",
+      "stato": "mostrata",
+      "approvata_da_jfs": false,
+      "su_main": false,
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v6/LIBRETTO-CAMPALE-v6.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "aspetta Jfs",
+      "aspetta_jfs": "Va bene il libretto campale v6?"
     }
   ]
 }

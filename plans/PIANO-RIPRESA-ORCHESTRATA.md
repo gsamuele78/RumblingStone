@@ -1226,6 +1226,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: R-364 · Ramo: campagna · Milestone: continuo
   - Resp: thread della battaglia campale con `lettore-a-freddo`, `cartografo` e il DM · Dip: R-367 · Dal: 2026-12-24 · Fonte: Jfs 24/12, MS-0610 · Budget: 40 · Thread: Scrivere il manuale della battaglia campale
   - Avanzamento 24/12: scaramuccia (ARC08-05..07) e battaglia media (ARC08-08, 09) lette a freddo da lettori simulati; fascicoli brevi con le mappe dentro, di 8+3 e 10+4 pagine, congelati per il 6/1 fuori dal repo (cartella di progetto `battaglia-campale/congelati-per-il-6-gennaio`); vittorie simulate della scaramuccia 74/80/86% con scelte buone al 50/60/70; regole di prova, non canone. 25/12: mappe in un booklet a parte, scaramucce A e B con simulatore, media e scaramuccia corrette dopo una prova generale simulata (MS-0633).
+  - Avanzamento 1/1/2027: lo stile di mappa v11, scelto il 25/12 per tutte le battaglie campali, è nel repo con sei mappe (`mappe/stile-v11/`, MS-0688); i libretti montano ancora lo stile precedente.
   - Chiusura: la scaramuccia ha la sua mappa disegnata, è giocata al tavolo il 6/1/2027 e il foglio dei resoconti (ARC08-07) è compilato e portato nei testi.
   - Misura: non verificabile: la prova è al tavolo; `python3 scripts/validate_maps.py` dirà se la mappa entra.
   - Criteri:
@@ -1282,12 +1283,12 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 - [ ] **R-424** L'anello nello Zaino viene reclamato dal doppelganger al Torneo di Dauth, con un colpo che si può giocare e smascherare
   - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 25 · Milestone: v1.6.0
   - Chiusura: `P2B-Torneo-DAUTH-ANELLO-RECLAMATO` ha ascolto, colpo, difese e le tre fini, con lo statblocco del doppelganger come build legale e il rimando dalla Torre.
-  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); oggi manca la lettura a freddo e il collaudo delle probabilità di ascolto.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); la lettura a freddo è fatta (come giocatore solo sul box); oggi manca il collaudo al tavolo delle probabilità di ascolto e la risposta alle domande INFERRED della scheda.
   - Criteri:
-    - [ ] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
-    - [ ] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
-    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
-    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [x] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [x] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md" Bestiario/villain/doppelganger-sicario-cr13.md`
+    - [x] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
     - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
     - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
 
@@ -2907,8 +2908,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12; PRD PF1e, Mythic Adventures (`book-ma.db`, OGL) · Budget: 30 · Milestone: v1.5.0
   - Chiusura: difficoltà 2. Le capacità dei cammini e quelle universali entrano con nome, cammino e tier, gli oggetti mitici con nome e i numeri scritti. I bonus scritti dentro la prosa restano un limite.
   - Misura: `python3 scripts/dm.py regola mitico --sistema pf1e`. Il 30/12 il lettore dà solo gli incantesimi; la fonte ha 511 voci di tipo «ability» (non tutte di cammino) e 104 oggetti, di cui 2 già nominati nei dati. Il conto per cammino va nella PR.
+  - Fatto il 1/1: 339 capacità (di base 10, universali 29, Archmage 47, Champion 51, Guardian 49, Hierophant 46, Marshal 54, Trickster 53) e 104 oggetti mitici in `mitico_cammini.toml`, generati da `estrai_mitico_cammini.py` dal PRD. I bonus scritti dentro la prosa non si estraggono.
   - Criteri:
-    - [ ] capacità dei cammini e oggetti mitici sono nei dati e il lettore li mostra · `python3 -m pytest -q scripts/tests/test_mitico_cammini_pf1e.py`
+    - [x] capacità dei cammini e oggetti mitici sono nei dati e il lettore li mostra · `python3 -m pytest -q scripts/tests/test_mitico_cammini_pf1e.py`
 
 - [ ] **R-408** Le varianti di classe di Unearthed Arcana come opzioni spente, nomi e numeri
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: scelta di Jfs del 12/11 (varianti di Unearthed Arcana come opzioni spente); richiesta di Jfs del 30/12; dati PCGen 3.5, clone in sola lettura, solo nomi e numeri (`plans/esperimenti/r292-pcgen-conti/`) · Budget: 40 · Milestone: v1.8.0

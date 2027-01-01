@@ -3,8 +3,8 @@
 
 # Registro delle versioni
 
-- **14** approvate e non su main
-- **22** aspettano Jfs
+- **13** approvate e non su main
+- **23** aspettano Jfs
 - **6** rischiano di perdersi
 
 Per indicare una versione si scrive il suo codice. Le schede dell'eroe sono `S1`,
@@ -17,7 +17,6 @@ non c'è.
 | Codice | Che cos'è | Data | Stato | Sì di Jfs | Su main | Percorso | Thread | Prossimo passo |
 |---|---|---|---|---|---|---|---|---|
 | **SCHEDA-EROE v1** | La scheda dell'eroe che ricordi, con le azioni. Non è stata identificata. Presenza su main non verificata. Booklet campale, data ignota; quale sia fra le schede S non è deciso | ignota | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGQJPznddjF7mcRCYcvAygvw`) | no | battaglia-campale/ricerca-schede-eroe/TUTTE-LE-SCHEDE-v2.pdf | Manuale campale | scrivi il codice, o «nessuna» |
-| **MAPPE-CAMPALI v11** | Lo stile delle mappe della campale | 2026-12-25 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGFE4cjQ5mzK2fdEem9Rb43U`) | no | battaglia-campale/mappe-nuove/v11/ e stile/ | Manuale campale | salvare i generatori in un ramo spinto |
 | **SCHEDA-REPARTO v1 = S5** | La scheda del reparto, con la spiegazione | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEG6V9jyAkd3FaGPPNtcFngVz`) | no | campale-chiarezza-2026-12-31/manuale/scheda-esempio.pdf | Chiarezza campale | prova in scala di grigi, poi PR |
 | **REGOLE-CAMPALE v2** | Correzioni alle regole più la carica («ondata»). Approvata su card, poi riaperta da Jfs: regole da cambiare prima del 6/1 | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEG13LUc7hHYB6jfCst346QiC`) | no (#1181) | ramo claude/project-thread-cinfel | Chiarezza campale | dire quale regola vale per il 6 |
 | **GALLERIE-ARC08 v2** | Le mappe delle gallerie di ARC-08 | 2026-12-26 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEG5JpxxdBdXKXhirtFKRQdH5`) | no | simboli-mappe/gallerie-v2/, gallerie-vere/ | Chiudere RENDER-MAPPE | PR delle mappe (nodo R-268) |
@@ -55,6 +54,7 @@ non c'è.
 - **S18** (Chiarezza campale): La forma delle sei schede di Hammerfist ti va?
 - **S23** (Chiarezza campale): Il +4 di Resistere resta fuori dalla scheda? Difendere è solo l'ordine Resistere al reparto? (in sospeso in regole.toml)
 - **S27** (Chiarezza campale): Vanno bene la S27 e le due regole nuove per le prove?
+- **LIBRETTO-CAMPALE v6** (Chiarezza campale): Va bene il libretto campale v6?
 
 ## Rischiano di perdersi
 
@@ -69,6 +69,7 @@ non c'è.
 
 | Codice | Che cos'è | Data | Stato | Sì di Jfs | Su main | Percorso | Thread | Prossimo passo |
 |---|---|---|---|---|---|---|---|---|
+| **MAPPE-CAMPALI v11** | Lo stile delle mappe della campale | 2026-12-25 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGFE4cjQ5mzK2fdEem9Rb43U`) | sì (#1206) | battaglia-campale/mappe-nuove/v11/ e stile/ | Manuale campale | nessuno: è su main |
 | **MAPPE-SCRITTE v1** | Altre mappe di ARC-08: solo scritte più leggibili. La regola delle sole scritte è richiesta di Jfs; il sì alle 12 mappe fatte è una lettura del coordinatore | 2026-12-25 | mostrata | no | no | simboli-mappe/r339-patch/, r376/ | Chiudere RENDER-MAPPE | PR o scarto |
 | **SONJAK-ANIME v1** | ARC-09: Xilthra, la missione delle anime | 2026-12-30 | mostrata | no | no | conseguenze-2026-12-26/SONJAK-DUE-PADRONE.md, ANIME-DI-LOLTH.md | Conseguenze | PR del suo nodo |
 | **STAMPA-6GEN v2** | Pacchetto del 6/1 con l'ondata, 89 fogli | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/ | Manuale campale | scelta vecchio/nuovo |
@@ -107,13 +108,14 @@ non c'è.
 | **GHIANDA v1** | Round del treant | 2027-01-01 | mostrata | no | no | percorso non verificato | Conseguenze | risposta di Jfs |
 | **RAMI-VECCHI v1** | Rami superati da cancellare | 2027-01-01 | mostrata | no | no | percorso non verificato | Mettere in ordine | risposta di Jfs |
 | **RAMI-LOCALI v1** | Altri 17 rami locali con commit su nessun remoto, molti forse superati | 2027-01-01 | bozza | no | no | percorso non verificato | Mettere in ordine | salvare in un ramo spinto o in un bundle |
-| **R424 v1** | MS-0686 (bc5beff1) e statblocco del doppelganger | 2027-01-01 | bozza | no | no | percorso non verificato | Conseguenze | salvare in un ramo spinto o in un bundle |
+| **R424 v1** | MS-0686 (bc5beff1) e statblocco del doppelganger | 2027-01-01 | bozza | no | sì (#1204) | percorso non verificato | Conseguenze | nessuno: è su main |
 | **ADR-CURVE v1** | Curve nel renderer, ADR-0202 (dd741554) | 2027-01-01 | bozza | no | no | percorso non verificato | Chiudere RENDER-MAPPE | salvare in un ramo spinto o in un bundle |
 | **COMMIT-SPARSI v1** | Commit 25a29366 e 306f0a4f (ARC-09), f07ff444 e 929d0219 (campale) | 2027-01-01 | bozza | no | no | percorso non verificato | Conseguenze | salvare in un ramo spinto o in un bundle |
 | **LIBRETTO-CAMPALE v2** | Libretto della battaglia campale, seconda versione; la sua base approvata è il libretto di 44 pagine (percorso non verificato) | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v2/LIBRETTO-CAMPALE-v2.pdf | Chiarezza campale | tenere per confronto |
 | **LIBRETTO-CAMPALE v3** | Libretto della battaglia campale, terza versione | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v3/LIBRETTO-CAMPALE-v3.pdf | Chiarezza campale | tenere per confronto |
 | **LIBRETTO-CAMPALE v4** | Libretto della battaglia campale, quarta versione | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v4/LIBRETTO-CAMPALE-v4.pdf | Chiarezza campale | tenere per confronto |
-| **LIBRETTO-CAMPALE v5** | Libretto della battaglia campale, quinta versione (comparsa nella cartella il 1/1) | 2027-01-01 | bozza | no | no | campale-chiarezza-2026-12-31/libretto-v5/LIBRETTO-CAMPALE-v5.pdf | Chiarezza campale | in corso |
+| **LIBRETTO-CAMPALE v5** | Libretto della battaglia campale, quinta versione (comparsa nella cartella il 1/1) | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v5/LIBRETTO-CAMPALE-v5.pdf | Chiarezza campale | tenere per confronto |
+| **LIBRETTO-CAMPALE v6** | Libretto della battaglia campale, sesta versione | 2027-01-01 | mostrata | no | no | campale-chiarezza-2026-12-31/libretto-v6/LIBRETTO-CAMPALE-v6.pdf | Chiarezza campale | aspetta Jfs |
 
 ## Le schede dell'eroe non in testa
 
