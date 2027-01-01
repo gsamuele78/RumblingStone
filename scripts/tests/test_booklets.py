@@ -566,6 +566,33 @@ class TestTavola(unittest.TestCase):
     def test_la_direttiva_non_va_in_stampa(self):
         self.assertNotIn("tavola:", self._typ("pagina"))
 
+    def test_didascalia_giu_e_rifilo_arrivano_al_tema(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            self._png(Path(d) / "v.png")
+            out = md_to_typ("<!-- tavola: pagina | didascalia=L'orda | giu=3.5 -->\n\n![a](v.png)\n",
+                            base=Path(d), abbondanza=3)
+        for pezzo in ('didascalia: ', "L'orda", "giu: 3.5mm", "abbondanza: 3mm"):
+            self.assertIn(pezzo, out)
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_tavole_col_rifilo_compilate(self):
+        """doppia e `giu` col rifilo compilano e non aggiungono pagine."""
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            cartella = Path(d)
+            self._png(cartella / "v.png")
+            rel = "/" + cartella.relative_to(REPO).as_posix()
+            (cartella / "p.typ").write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                f'#tavola("{rel}/v.png", "pagina", abbondanza: 3mm, giu: 3.5mm)\n'
+                f'#tavola("{rel}/v.png", "doppia", abbondanza: 3mm, didascalia: "x")\n'
+                '#context [#metadata((here().page(), page.width.mm(), page.height.mm())) <fine>]\n',
+                encoding="utf-8")
+            pagina, _, _ = typst_motore.valuta(
+                cartella / "p.typ", "query(<fine>).first().value", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+        self.assertEqual(int(pagina), 3)
+
     @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
     def test_pagine_compilate(self):
         """pagina e ruotata: una pagina loro; doppia: due, a partire da una pari."""
