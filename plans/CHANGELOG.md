@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-446 (resta aperto): registro delle versioni e dati obbligatori delle schede eroe | [ADR-0209](adr/ADR-0209-ogni-versione-ha-un-codice-e-una-riga-nel-registro.md) · MS-0686 | 🟡 registro con 77 righe e controllo in CI, liste dei sei eroi; rapporto settimanale spento, due dati in sospeso da Jfs |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: nomi dei talenti dei Supplementals | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0685 | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-423 (resta aperto): il rito al Cerchio Sacro e il debito di Thorik in un file solo | `P1C-Debito-della-Radice-SCENA.md` · MS-0684 | 🟡 scena scritta e rivista; mancano statblocchi dei drow, PE e tesoro, taratura |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-405: nomi dei talenti di Eberron | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0683 | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |
