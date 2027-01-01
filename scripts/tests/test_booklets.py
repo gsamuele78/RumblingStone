@@ -16,6 +16,8 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import zlib
+import struct
 import unittest
 from pathlib import Path
 
@@ -526,17 +528,40 @@ class TestTavola(unittest.TestCase):
     SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000">'
            '<rect width="1500" height="1000" fill="#963"/></svg>')
 
-    def _typ(self, modo: str) -> str:
+    @staticmethod
+    def _png(percorso: Path) -> None:
+        """Un PNG 3x2 tinta unita, senza dipendenze."""
+        def blocco(tipo, dati):
+            return (struct.pack(">I", len(dati)) + tipo + dati
+                    + struct.pack(">I", zlib.crc32(tipo + dati)))
+        righe = (b"\x00" + b"\x99\x66\x33" * 3) * 2
+        percorso.write_bytes(b"\x89PNG\r\n\x1a\n"
+                             + blocco(b"IHDR", struct.pack(">IIBBBBB", 3, 2, 8, 2, 0, 0, 0))
+                             + blocco(b"IDAT", zlib.compress(righe)) + blocco(b"IEND", b""))
+
+    def _typ(self, modo: str, dopo: str = "", nome: str = "v.png") -> str:
         with tempfile.TemporaryDirectory(dir=REPO) as d:
+            self._png(Path(d) / "v.png")
             (Path(d) / "v.svg").write_text(self.SVG, encoding="utf-8")
-            return md_to_typ(f"<!-- tavola: {modo} -->\n\n![L'orda](v.svg)\n", base=Path(d))
+            return md_to_typ(f"<!-- tavola: {modo} -->\n\n{dopo}![L'orda]({nome})\n", base=Path(d))
 
     def test_la_direttiva_fa_una_tavola(self):
         for modo in ("pagina", "doppia", "ruotata"):
             out = self._typ(modo)
             self.assertIn("#tavola(", out)
+            self.assertIn('/v.png"', out)
             self.assertIn(f'"{modo}"', out)
             self.assertNotIn("#figura(", out)
+
+    def test_la_direttiva_non_passa_a_un_altra_immagine(self):
+        out = self._typ("doppia", dopo="Un paragrafo in mezzo.\n\n")
+        self.assertNotIn("#tavola(", out)
+        self.assertIn("#figura(", out)
+
+    def test_un_svg_resta_una_figura(self):
+        out = self._typ("pagina", nome="v.svg")
+        self.assertNotIn("#tavola(", out)
+        self.assertIn("#figura(", out)
 
     def test_la_direttiva_non_va_in_stampa(self):
         self.assertNotIn("tavola:", self._typ("pagina"))
@@ -546,14 +571,14 @@ class TestTavola(unittest.TestCase):
         """pagina e ruotata: una pagina loro; doppia: due, a partire da una pari."""
         with tempfile.TemporaryDirectory(dir=REPO) as d:
             cartella = Path(d)
-            (cartella / "v.svg").write_text(self.SVG, encoding="utf-8")
+            self._png(cartella / "v.png")
             rel = "/" + cartella.relative_to(REPO).as_posix()
             for modo, attesa in (("pagina", 3), ("ruotata", 3), ("doppia", 4)):
                 (cartella / "p.typ").write_text(
                     '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
                     '#set page(paper: "a4", margin: 2cm, columns: 2)\n'
                     'prima\n'
-                    f'#tavola("{rel}/v.svg", "{modo}")\n'
+                    f'#tavola("{rel}/v.png", "{modo}")\n'
                     'dopo #context [#metadata(here().page()) <dopo>]\n',
                     encoding="utf-8")
                 pagina = int(typst_motore.valuta(

@@ -178,6 +178,10 @@ def _svg_di_stampa(f: Path) -> Path:
 def figura(alt: str, src: str, base: Path, pagina: bool = False, tavola: str = "") -> str:
     """`![alt](src)` → `#figura(...)`, con l'avviso se il file non c'è.
 
+    Con `tavola` (da `<!-- tavola: pagina|doppia|ruotata -->`) esce
+    `#tavola(percorso, modo)`, a tutta pagina; un SVG resta una figura, perché
+    `misura_stampa` non lo vede come immagine.
+
     Prima di questa funzione la sintassi cadeva nella regola dei link e
     l'immagine finiva stampata come **il testo dell'alt preceduto da `!`**:
     nel booklet del Palio erano tredici righe («!Stemma Oca», «!Piazza del
@@ -199,7 +203,9 @@ def figura(alt: str, src: str, base: Path, pagina: bool = False, tavola: str = "
         # correggere.
         print(f"  ⚠ immagine fuori dalla radice del repo, non stampabile: {src}", file=sys.stderr)
         return ""
-    if tavola:
+    if tavola and f.suffix.lower() == ".svg":
+        print(f"  ⚠ tavola ignorata, serve un'immagine raster: {src}", file=sys.stderr)
+    elif tavola:
         voci = [json.dumps(dentro, ensure_ascii=False), json.dumps(tavola)]
         if alt.strip():
             voci.append(f"alt: {json.dumps(alt, ensure_ascii=False)}")
@@ -917,6 +923,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             continue
 
         m_img = _IMG.fullmatch(ln.strip())
+        if tavola and m_img is None and ln.strip() and not ln.strip().startswith("<!--"):
+            print(f"  ⚠ `tavola: {tavola}` senza un'immagine subito sotto: ignorata", file=sys.stderr)
+            tavola = ""
         if m_img is not None and base is not None:
             if not tavola and not aperte and e_mappa(m_img.group(1), m_img.group(2)) \
                     and not _orizzontale(base / m_img.group(2)):

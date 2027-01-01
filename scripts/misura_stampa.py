@@ -307,7 +307,10 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
 
 
 def _tavola(pagina) -> bool:
-    """La pagina è coperta per intero da un'immagine (`#tavola` del tema)."""
+    """La pagina è coperta per intero da un'immagine (`#tavola` del tema)
+    e non porta testo: una pagina con testo sopra un'immagine piena non è una tavola."""
+    if pagina.get_text().strip():
+        return False
     foglio = pagina.rect
     for info in pagina.get_image_info():
         x0, y0, x1, y1 = info["bbox"]
@@ -392,7 +395,8 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
             # Il foglio allargato della smarginatura: un'immagine che ne esce
             # perde in stampa la parte di fuori (il ritratto di Vatore, ARC-07).
             foglio = area + (-SMARGINATURA_PT, -SMARGINATURA_PT, SMARGINATURA_PT, SMARGINATURA_PT)
-            if not foglio.contains(r):
+            # Una tavola esce dal foglio apposta: la doppia pagina è larga due fogli.
+            if not foglio.contains(r) and not _tavola(pagina):
                 tagliate.append((n, round(max(area.y0 - r.y0, r.y1 - area.y1, area.x0 - r.x0, r.x1 - area.x1))))
             dpi = min(im["width"] / (r.width / 72), im["height"] / (r.height / 72))
             # Typst rasterizza i filtri degli SVG (ombre, sfocature della

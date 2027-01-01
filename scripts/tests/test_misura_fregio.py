@@ -283,6 +283,19 @@ class TestCancelloDelPie(unittest.TestCase):
                 self.assertEqual(misura_stampa.pagine_senza_pie({"chapters": [{"layout": "carte"}]}, pdf), [])
         self.assertIn("pagine_senza_pie", misura_stampa.CON_TETTO)
 
+    def test_testo_sopra_un_immagine_piena_non_e_una_tavola(self):
+        import misura_stampa
+        with tempfile.TemporaryDirectory() as d:
+            doc = pymupdf.open()
+            pagina = doc.new_page()
+            pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 60, 85), False)
+            pix.clear_with(120)
+            pagina.insert_image(pagina.rect, pixmap=pix, keep_proportion=False)
+            self.assertTrue(misura_stampa._tavola(pagina))
+            pagina.insert_text((72, 72), "Testo")
+            self.assertFalse(misura_stampa._tavola(pagina))
+            doc.close()
+
     def test_una_tavola_non_conta(self):
         """Una pagina che è tutta immagine (la tavola, 31/12) non porta il piè."""
         import misura_stampa
