@@ -1801,6 +1801,10 @@
               "prove"
             ]
           },
+          "tutto-base": {
+            "type": "boolean",
+            "description": "Ogni frase e numero della sezione della base deve esserci (richiede --base)."
+          },
           "mutazioni": {
             "type": "boolean",
             "description": "Misura di copertura: toglie righe e numeri uno alla volta."

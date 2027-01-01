@@ -11,7 +11,7 @@ perché e il messaggio (cmsg_) che lo approva. Non giudica la leggibilità,
 l'impaginazione né se le regole sono giuste.
 
     python3 scripts/verifica_dati_scheda.py LISTA.toml SCHEDA.pdf \
-        --contesto hammerfist|prove [--base BASE.pdf] [--mutazioni]
+        --contesto hammerfist|prove [--base BASE.pdf] [--tutto-base] [--mutazioni]
 
 SCHEDA e BASE sono PDF (letti con pdftotext -layout) o .txt. Con --base si
 controlla che la lista sia quella giusta (sha256, e i dati che citano la base
@@ -19,6 +19,15 @@ come fonte ci sono) e si stampano come AVVISO i numeri della base che nella
 scheda non si trovano. Con --mutazioni si toglie dalla sezione dell'eroe una
 riga alla volta e un numero alla volta, e si conta quante mancanze il controllo
 vede: è la misura di quanto la lista copre quella scheda.
+
+Con --tutto-base non conta solo la lista: ogni frase, titolo e riga della
+sezione della base deve esserci nella scheda, tante volte quante nella base.
+Le frasi si chiudono a . ; : ! ? · • e alle righe vuote, e un titolo in maiuscole
+sta da solo; a capo, spazi, trattini
+d'a capo e maiuscole non contano. Una riscrittura vuole un [[tolto]] con
+`testo` (la frase della base), perche e approvato. [scheda] ignora è la regex
+di ciò che è solo impaginazione (piè di pagina). Vale per qualunque oggetto
+abbia una sua lista: scheda di un eroe, di un reparto, pagina di libretto.
 
 Exit: 0 tutti i dati ci sono · 1 manca un dato, o un tolto o la base non
 valgono · 2 errore d'uso (file, lista o sezione non trovati).
@@ -36,6 +45,9 @@ from pathlib import Path
 CAMPI = ("id", "codice", "base", "sha256", "approvazione", "inizio")
 CONTESTI = ("comune", "hammerfist", "prove")
 _NUMERO = re.compile(r"\+?\d+")
+_FINE_FRASE = re.compile(r"[.;:!?·•]+(?=\s|$)|\n[ \t]*\n")
+# una riga senza minuscole è un titolo: sta da sola
+_TITOLO = re.compile(r"^[^a-zà-öø-ÿ\n]*[A-ZÀ-Ö]{2}[^a-zà-öø-ÿ\n]*$", re.MULTILINE)
 _CMSG = re.compile(r"cmsg_\w+")
 _CON_SEGNO = re.compile(r"(?<![\w+])\+\d+")
 _ETICHETTA = re.compile(r"([^\W\d_]{4,})\s*:?\s+(\d+)\b")
@@ -104,7 +116,7 @@ def testo(percorso: Path) -> str:
 
 
 def sezione(grezzo: str, scheda: dict, percorso: Path) -> str:
-    """La parte dell'eroe (con le righe), preceduta dalla testata della sua pagina."""
+    """La parte che la lista descrive (con le righe), preceduta dalla testata della sua pagina."""
     m = regex(scheda["inizio"], "inizio").search(grezzo)
     if not m:
         raise ErroreUso(f"{percorso}: inizio della sezione non trovato ({scheda['inizio']})")
@@ -121,7 +133,8 @@ def sezione(grezzo: str, scheda: dict, percorso: Path) -> str:
 
 def piatto(parte: str) -> str:
     """Segni uniformati e spazi collassati: è il testo in cui si cerca."""
-    parte = parte.replace("\u2212", "-").replace("\u2019", "'").replace("\u00ad", "")
+    parte = parte.replace("\u2212", "-").replace("\u2019", "'")
+    parte = re.sub("\u00ad\\s*", "", parte)
     return " ".join(parte.split())
 
 
@@ -130,12 +143,50 @@ def assenti_in(dati: list[dict], parte: str) -> set[str]:
     return {d["id"] for d in dati if not d["_re"].search(p)}
 
 
-def mutazioni(dati: list[dict], parte: str) -> dict:
+def senza_impaginazione(parte: str, scheda: dict) -> str:
+    """Toglie ciò che dipende dalle pagine: l'ignora e le testate ripetute."""
+    if scheda.get("ignora"):
+        parte = regex(scheda["ignora"], "ignora").sub("", parte)
+    if scheda.get("testata"):
+        viste = []
+        parte = regex(scheda["testata"], "testata").sub(
+            lambda m: "" if viste else viste.append(1) or m.group(0), parte)
+    return parte
+
+
+def frase(testo_grezzo: str) -> str:
+    return piatto(testo_grezzo).casefold().strip(" .;:!?·•")
+
+
+def quante(frase_base: str, dove: str) -> int:
+    return len(re.findall(rf"(?<![\w+]){re.escape(frase_base)}(?!\w)", dove))
+
+
+def frasi_mancanti(base: str, parte: str, scheda: dict) -> dict[str, int]:
+    """Le frasi della base che nella parte compaiono meno volte che nella base."""
+    base, parte = (senza_impaginazione(t, scheda) for t in (base, parte))
+    di_base, di_parte = piatto(base).casefold(), piatto(parte).casefold()
+    mancanti = {}
+    for f in dict.fromkeys(frase(x) for x in _FINE_FRASE.split(_TITOLO.sub("\n\\g<0>\n\n", base))):
+        if re.search(r"\w", f):
+            differenza = quante(f, di_base) - quante(f, di_parte)
+            if differenza > 0:
+                mancanti[f] = differenza
+    return mancanti
+
+
+def mutazioni(dati: list[dict], parte: str, confronto: tuple[str, dict] | None = None) -> dict:
     """Toglie una riga alla volta, poi un numero alla volta: quante si vedono.
 
     Si vede quando sparisce almeno un dato in più di quelli che già mancavano.
     """
-    base = assenti_in(dati, parte)
+    def difetti(testo_scheda: str) -> set:
+        visti = assenti_in(dati, testo_scheda)
+        if confronto:
+            visti |= set(frasi_mancanti(confronto[0], testo_scheda, confronto[1]).items())
+        return visti
+
+    base = difetti(parte)
     righe = parte.split("\n")
     casi = {
         "righe": [(r.strip(), "\n".join(righe[:i] + righe[i + 1:]))
@@ -146,7 +197,7 @@ def mutazioni(dati: list[dict], parte: str) -> dict:
     }
     esito = {}
     for tipo, lista in casi.items():
-        inosservati = [cosa for cosa, mutato in lista if not assenti_in(dati, mutato) - base]
+        inosservati = [cosa for cosa, mutato in lista if not difetti(mutato) - base]
         esito[tipo] = (len(lista) - len(inosservati), len(lista), inosservati)
     return esito
 
@@ -156,25 +207,36 @@ def numeri(parte: str) -> set[str]:
     return set(_CON_SEGNO.findall(parte)) | coppie
 
 
-def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str) -> int:
+def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str,
+             tutto_base: bool = False) -> int:
     scheda, dati = lista["scheda"], lista["dato"]
     problemi: list[str] = []
     tolti: dict[str, dict] = {}
+    tolte_frasi: dict[str, dict] = {}
     for t in lista.get("tolto", []):
-        nome = t.get("dato", "?")
-        if nome not in lista["tutti"]:
+        nome = t.get("dato") or t.get("testo", "?")
+        if not t.get("testo") and nome not in lista["tutti"]:
             problemi.append(f"tolto «{nome}»: non è un dato della lista")
         elif not t.get("perche"):
             problemi.append(f"tolto «{nome}»: manca il perche")
         elif not _CMSG.search(t.get("approvato", "")):
             problemi.append(f"tolto «{nome}»: approvato non cita un messaggio cmsg_")
+        elif t.get("testo"):
+            tolte_frasi[frase(t["testo"])] = t
         else:
             tolti[nome] = t
 
-    parte = piatto(sezione(testo(nuova), scheda, nuova))
-    parte_base = None
+    righe = sezione(testo(nuova), scheda, nuova)
+    parte = piatto(righe)
+    parte_base = righe_base = None
+    # con --tutto-base la base può essere un altro foglio: allora lista e sha256 non la riguardano
+    della_lista = base is not None and (not tutto_base or base.name == Path(scheda["base"]).name)
     if base:
-        parte_base = piatto(sezione(testo(base), scheda, base))
+        righe_base = sezione(testo(base), scheda, base)
+        parte_base = piatto(righe_base)
+    if base and not della_lista:
+        print(f"{base.name} non è il foglio della lista: sha256 e dati della lista non controllati su di esso")
+    if della_lista:
         impronta = hashlib.sha256(base.read_bytes()).hexdigest()
         if impronta != scheda["sha256"]:
             problemi.append(f"sha256 della base diverso: {impronta}, la lista dice {scheda['sha256']}")
@@ -189,6 +251,13 @@ def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str) -> int:
             print(f"tolto (approvato {t['approvato']}): {d['id']}: {t['perche']}")
         else:
             problemi.append(f"MANCA {d['id']}: {d['nome']} ({d['fonte']})")
+    if tutto_base:
+        for f, n in frasi_mancanti(righe_base, righe, scheda).items():
+            if f in tolte_frasi:
+                t = tolte_frasi[f]
+                print(f"tolto (approvato {t['approvato']}): «{f}»: {t['perche']}")
+            else:
+                problemi.append(f"DALLA BASE manca{f' ({n} volte)' if n > 1 else ''}: «{f}»")
 
     approvazione = scheda.get(f"approvazione_{contesto}", scheda["approvazione"])
     if approvazione == "manca":
@@ -211,15 +280,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("nuova", type=Path, help="scheda da controllare (.pdf o .txt)")
     ap.add_argument("--contesto", required=True, choices=CONTESTI[1:], help="dove si usa la scheda")
     ap.add_argument("--base", type=Path, help="foglio di partenza della lista (.pdf o .txt)")
+    ap.add_argument("--tutto-base", action="store_true",
+                    help="ogni frase e numero della base deve esserci (richiede --base)")
     ap.add_argument("--mutazioni", action="store_true",
                     help="misura quante righe e numeri tolti il controllo vede")
     args = ap.parse_args(argv)
+    if args.tutto_base and not args.base:
+        ap.error("--tutto-base richiede --base")
     try:
         lista = carica(args.lista, args.contesto)
         if not args.mutazioni:
-            return verifica(lista, args.nuova, args.base, args.contesto)
-        parte = sezione(testo(args.nuova), lista["scheda"], args.nuova)
-        for tipo, (viste, tot, inosservati) in mutazioni(lista["dato"], parte).items():
+            return verifica(lista, args.nuova, args.base, args.contesto, args.tutto_base)
+        scheda = lista["scheda"]
+        parte = sezione(testo(args.nuova), scheda, args.nuova)
+        confronto = None
+        if args.tutto_base:
+            confronto = (sezione(testo(args.base), scheda, args.base), scheda)
+        for tipo, (viste, tot, inosservati) in mutazioni(lista["dato"], parte, confronto).items():
             print(f"{tipo}: {viste}/{tot} viste ({100 * viste // max(tot, 1)}%)")
             for cosa in inosservati[:5]:
                 print(f"  passa inosservato: {cosa[:110]}")

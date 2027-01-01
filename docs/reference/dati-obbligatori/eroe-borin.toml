@@ -16,6 +16,7 @@ include = ["regole.toml"]
 inizio = 'Scheda · Borin\b|Battaglia campale · Borin\b|\bBORIN(\s+GUERRIERO\b|\s+·)'
 fine = '\b(YRSA|HARBEK|DARA|NALA|RAGNHILD)\s+(PORTASTENDARDO|CHIERICO|RANGER|BARDO|GUERRIERO|MAGA)\b'
 testata = 'Eroi (di Hammerfist|per le prove)[^\n]*'
+ignora = 'Foglio \d+, pagina \d+'
 
 [[dato]]
 id = "settore"

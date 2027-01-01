@@ -25885,6 +25885,10 @@
          "nuova": {
           "description": "Scheda da controllare (.pdf o .txt).",
           "type": "string"
+         },
+         "tutto-base": {
+          "description": "Ogni frase e numero della sezione della base deve esserci (richiede --base).",
+          "type": "boolean"
          }
         },
         "required": [

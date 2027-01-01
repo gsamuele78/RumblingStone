@@ -16,6 +16,7 @@ include = ["regole.toml"]
 inizio = 'Scheda · Ragnhild\b|Battaglia campale · Ragnhild\b|\bRAGNHILD(\s+MAGA\b|\s+·)'
 fine = '\b(YRSA|HARBEK|DARA|NALA|BORIN)\s+(PORTASTENDARDO|CHIERICO|RANGER|BARDO|GUERRIERO|MAGA)\b'
 testata = 'Eroi (di Hammerfist|per le prove)[^\n]*'
+ignora = 'Foglio \d+, pagina \d+'
 
 [[dato]]
 id = "rep-distrutto"

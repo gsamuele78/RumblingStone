@@ -41,7 +41,7 @@ def lancia(tmp_path, nuova, tolti="", base=None, approvazione="cmsg_abc",
     lista = tmp_path / "lista.toml"
     lista.write_text(
         f'[scheda]\nid = "prova"\ncodice = "S0"\nbase = "base.txt"\nsha256 = "{sha}"\n'
-        f'approvazione = "{approvazione}"\ninizio = \'{inizio}\'\nfine = \'\\bHARBEK\\b\'\n'
+        f'approvazione = "{approvazione}"\ninizio = \'{inizio}\'\nfine = \'\\bHARBEK\\b\'\nignora = \'Foglio \\d+, pagina \\d+\'\n'
         + dati + tolti, encoding="utf-8")
     nuova_txt = tmp_path / "nuova.txt"
     nuova_txt.write_text(nuova, encoding="utf-8")
@@ -189,3 +189,77 @@ def test_le_liste_vere_sono_ben_formate(eroe, contesto):
     lista = vds.carica(LISTE / f"eroe-{eroe}.toml", contesto)
     assert vds.assenti_in(lista["dato"], "niente") == {d["id"] for d in lista["dato"]}
     assert not any("18-eroi" in d["fonte"] for d in lista["dato"])
+
+
+BASE_LUNGA = """COMBATTERE
+    +23 tirate il dado rosso. La difesa: 32 · movimento 6.
+
+    SOLO LEI
+    Non ha azioni speciali.
+    Foglio 1, pagina 1
+"""
+
+
+def tutto(tmp_path, nuova, base=BASE_LUNGA, tolti="", extra=()):
+    dati = voce("dado", "dado", "dado rosso")
+    r = lancia(tmp_path, "YRSA\n" + nuova, base="YRSA\n" + base, dati=dati, tolti=tolti,
+               extra=("--base", str(tmp_path / "base.txt"), "--tutto-base", *extra))
+    return r
+
+
+def test_tutto_base_la_base_contro_se_stessa_passa(tmp_path):
+    r = tutto(tmp_path, BASE_LUNGA)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_tutto_base_non_boccia_per_l_impaginazione(tmp_path):
+    nuova = ("COMBATTERE  +23   tirate il\n   dado rosso. La difesa: 32 · movi\u00ad\nmento 6.\n"
+             "SOLO LEI Non ha azioni speciali.")
+    r = tutto(tmp_path, nuova)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("prima, dopo", [
+    ("difesa: 32", "difesa: 31"), ("SOLO LEI", ""), ("Non ha azioni speciali.", ""),
+    ("movimento 6", "iniziativa 6"),
+])
+def test_tutto_base_boccia_numero_etichetta_titolo_e_riga(tmp_path, prima, dopo):
+    r = tutto(tmp_path, BASE_LUNGA.replace(prima, dopo))
+    assert r.returncode == 1 and "DALLA BASE" in r.stdout, r.stdout + r.stderr
+
+
+def test_tutto_base_conta_i_doppioni(tmp_path):
+    r = tutto(tmp_path, "+23 dado rosso.", base="+23 dado rosso.\n\n+23 dado rosso.")
+    assert r.returncode == 1
+
+
+def test_tutto_base_tolto_per_testo(tmp_path):
+    tolti = '[[tolto]]\ntesto = "Non ha azioni speciali"\nperche = "x"\napprovato = "cmsg_1"\n'
+    r = tutto(tmp_path, BASE_LUNGA.replace("Non ha azioni speciali.", ""), tolti=tolti)
+    assert r.returncode == 0, r.stdout + r.stderr
+    senza = '[[tolto]]\ntesto = "Non ha azioni speciali"\nperche = "x"\napprovato = "no"\n'
+    assert tutto(tmp_path, BASE_LUNGA, tolti=senza).returncode == 1
+
+
+def test_tutto_base_vuole_la_base(tmp_path):
+    r = lancia(tmp_path, "YRSA punti ferita 114 difesa 32", extra=("--tutto-base",))
+    assert r.returncode == 2
+
+
+def test_tutto_base_entra_nella_misura_di_mutazione(tmp_path):
+    r = tutto(tmp_path, BASE_LUNGA, extra=("--mutazioni",))
+    assert "numeri: 3/5" in r.stdout, r.stdout  # passano i due del piè di pagina ignorato
+
+
+def test_vale_per_un_reparto_con_un_altro_toml(tmp_path):
+    lista = tmp_path / "reparto.toml"
+    lista.write_text(
+        '[scheda]\nid = "guardia"\ncodice = "R1"\nbase = "r.txt"\nsha256 = "x"\n'
+        'approvazione = "manca"\ninizio = \'GUARDIA\'\nfine = \'VETERANI\'\n'
+        + voce("au", "Attacco", r"attaccate \+11") + voce("du", "Difesa", r"difendete \+22"),
+        encoding="utf-8")
+    scheda = tmp_path / "s.txt"
+    scheda.write_text("GUARDIA attaccate +11 vi difendete +21\nVETERANI difendete +22", encoding="utf-8")
+    r = subprocess.run([sys.executable, str(SCRIPT), str(lista), str(scheda), "--contesto", "prove"],
+                       capture_output=True, text=True)
+    assert r.returncode == 1 and "MANCA du" in r.stdout and "MANCA au" not in r.stdout

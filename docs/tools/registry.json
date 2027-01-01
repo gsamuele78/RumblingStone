@@ -4647,6 +4647,15 @@
           "desc": "Dove si usa la scheda."
         },
         {
+          "name": "--tutto-base",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ogni frase e numero della sezione della base deve esserci (richiede --base)."
+        },
+        {
           "name": "--mutazioni",
           "type": "bool",
           "required": false,
