@@ -162,6 +162,21 @@ class ProvenienzaPerClasse(_ConScheda):
         liste = V._liste("dnd35")[0]
         self.assertEqual([p for p in V._coppie_dal_sito("dnd35") if p[1] not in liste.get(p[0], {})], [])
 
+class RiconfermaSenzaClone(unittest.TestCase):
+    """Un clone PCGen assente o vuoto non deve cancellare le conferme già scritte."""
+
+    def test_si_ferma_senza_scrivere(self):
+        import importlib.util
+        import tempfile
+        p = (Path(__file__).resolve().parents[2] / "plans" / "esperimenti"
+             / "talenti-manuali-35-2026-11-12" / "estrai_talenti_nomi.py")
+        sys.path.insert(0, str(p.parent))
+        spec = importlib.util.spec_from_file_location("estrai_talenti_nomi_prova", p)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(SystemExit):
+            m.riconferma(Path(d))
+
 
 if __name__ == "__main__":
     unittest.main()

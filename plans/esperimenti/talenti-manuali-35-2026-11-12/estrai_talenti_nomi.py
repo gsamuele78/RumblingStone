@@ -176,6 +176,8 @@ def riconferma(clone: Path) -> str:
     """Il file che c'è, con `confermati_pcgen` rifatto dal clone: non servono le pagine del sito."""
     voci = tomllib.loads(ESCE.read_text(encoding="utf-8"))["talenti_nomi"]
     pre, norm = pre_pcgen(clone), _conta().norm
+    if not pre:
+        raise SystemExit(f"{clone}: nessun file dei talenti di PCGen, non riscrivo le conferme")
     for nome, v in voci.items():
         v["libro"] = v["libro"].removeprefix("3.5 ")
         v["confermati_pcgen"] = confermati(v, pre.get(norm(nome), set()))
@@ -242,12 +244,27 @@ def scrivi(voci: dict) -> str:
     return "\n".join(righe) + "\n"
 
 
+def _pubblica(dest: Path, testo: str) -> None:
+    """Scrittura atomica: un'interruzione non lascia il file a metà."""
+    temp = dest.with_name(dest.name + ".tmp")
+    temp.write_text(testo, encoding="utf-8")
+    temp.replace(dest)
+
+
 def scarica(cartella: Path, pagine: Path) -> None:
     pagine.mkdir(parents=True, exist_ok=True)
     for _, _, percorso in mancanti(cartella):
         dest = _file(pagine, percorso)
+        if "\\" in percorso or dest.resolve().parent != pagine.resolve():
+            raise SystemExit(f"percorso fuori dalla cartella delle pagine: {percorso}")
         if not dest.exists() or not dest.stat().st_size:
-            subprocess.run(["curl", "-sS", "--retry", "3", "-m", "60", "-o", str(dest), SITO + percorso], check=False)
+            temp = dest.with_name(dest.name + ".parte")
+            esito = subprocess.run(["curl", "-sSf", "--retry", "3", "-m", "60", "-o", str(temp), SITO + percorso],
+                                   check=False)
+            if esito.returncode:
+                temp.unlink(missing_ok=True)
+            else:
+                temp.replace(dest)
 
 
 def main(argv: "list[str]") -> int:
@@ -264,7 +281,7 @@ def main(argv: "list[str]") -> int:
         testo = errata_srd.applica(riconferma(clone), "sistemi/dnd35/dati/talenti_nomi.toml")
         if "--check" in argv:
             return 0 if ESCE.read_text(encoding="utf-8") == testo else 1
-        ESCE.write_text(testo, encoding="utf-8")
+        _pubblica(ESCE, testo)
         return 0
     if len(args) == 3 and args[0] == "scarica":
         scarica(Path(args[1]), Path(args[2]))
@@ -280,7 +297,7 @@ def main(argv: "list[str]") -> int:
         ok = ESCE.exists() and ESCE.read_text(encoding="utf-8") == testo
         print("✓ aggiornato" if ok else "✗ da rigenerare")
         return 0 if ok else 1
-    ESCE.write_text(testo, encoding="utf-8")
+    _pubblica(ESCE, testo)
     print(testo.splitlines()[4])
     return 0
 
