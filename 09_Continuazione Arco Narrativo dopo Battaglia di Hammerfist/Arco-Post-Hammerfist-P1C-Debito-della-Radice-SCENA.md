@@ -136,7 +136,7 @@ I tre gesti fanno parte della preghiera di Hella: nessuna azione, nessun danno. 
 
 ## Le tre ondate
 
-Il veleno dei drow: Tempra **CD 18** o si sviene per 1d4 ore (più 2d4 di Forza persa). È la dose della Mano Rossa, più forte di quella SRD (CD 13, solo svenimento). Sulla lama c'è **una dose**, consumata al primo colpo a segno. Chi è svenuto è indifeso: il colpo di grazia è un'azione di round completo, critico automatico, poi Tempra CD 10 + danni o si muore, e **provoca attacchi di opportunità**. Un compagno vicino può fermarlo.
+Il veleno dei drow: Tempra **CD 18** o si sviene per 1d4 ore (più 2d4 di Forza persa). È la dose della Mano Rossa, più forte di quella SRD (CD 13, solo svenimento). ⚠ **Non SRD** Sulla lama c'è **una dose**, consumata al primo colpo a segno. Chi è svenuto è indifeso: il colpo di grazia è un'azione di round completo, critico automatico, poi Tempra CD 10 + danni o si muore, e **provoca attacchi di opportunità**. Un compagno vicino può fermarlo.
 
 ### Fase 1: due balestre lontane
 
@@ -265,7 +265,7 @@ Alla fine del round 45, a tutti, prima della Custode. Lo riconsacra Hella, a nom
 
 **Se lo lascia: chi lo prende.** Se un compagno lo raccoglie, nelle sue mani non fa niente e continua a chiamare. Se resta a terra, un drow superstite lo porta a Sonjak, che lo vende a Zalkatar: i due già commerciano (scheda di Sonjak). Nessuno nella scena lo usa: ricompare **alla Torre Invisibile**.
 
-**Il segno prima.** Due notti dopo, un sogno gli fa capire che senza anello niente lo difende più dalla trasformazione: il box è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md`.
+**Il segno prima.** Due notti dopo, un sogno gli fa capire che senza anello niente lo difende più dalla trasformazione: il box è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md` (file in arrivo col nodo R-424).
 
 **Alla Torre.** Zalkatar usa contro di lui le ali, il Passo d'Ombra, l'Ombra di Mask e la Tempesta di Fuoco (8d6, Riflessi CD 20). Un oggetto non alza il GS secondo la 3.5, ma lo scontro diventa molto più duro (stima). Per non sterminare il gruppo: Tempesta una volta sola, invisibilità non al primo round.
 
@@ -300,7 +300,7 @@ Il veleno (CD 18) coglie Artemis una volta su due, Tordek e Thorik una volta su 
 
 ## Chi muore nel buio
 
-Chi muore nei round 36-38 muore dove nessun dio lo vede. Se il rito si completa, l'anima è libera e va dal suo dio. Se si interrompe, resta a Lolth: *resurrezione* e simili falliscono, perché l'anima non è libera di tornare. Si libera con una quest nella Rete di Lolth: `Arco-Post-Hammerfist-P1C-Anime-di-Lolth-QUEST.md` (in preparazione, nodo R-427).
+`[CANONE — DM 2026-12-30]` Chi muore nei round 36-38 muore dove nessun dio lo vede. Se il rito si completa, l'anima è libera e va dal suo dio. Se si interrompe, resta a Lolth: *resurrezione* e simili falliscono, perché l'anima non è libera di tornare. Si libera con una quest nella Rete di Lolth: `Arco-Post-Hammerfist-P1C-Anime-di-Lolth-QUEST.md` (in preparazione, nodo R-427).
 
 Non tocca le resurrezioni già giocate. Per Thorik il debito viene prima: il suo nome è della Custode, e Lolth non lo tiene.
 
