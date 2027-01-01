@@ -2149,7 +2149,7 @@ monsters:
     name: "azarr-kul-final-cr18"
     cr: 18.0
     faction: red-hand
-    role: boss-warpriest-dragonrider
+    role: boss-warpriest
     environment: any
     source_file: "Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md"
   - id: tyrgarun-blue-very-old-dragon-sky-terror-of-rethmar-9cc016

@@ -1,6 +1,6 @@
 # azarr-kul-final-cr18 [CANONE — DM 2026-05-05]
 
-**Faction**: red-hand | **Role**: boss-warpriest-dragonrider | **Environment**: any | **CR**: 18
+**Faction**: red-hand | **Role**: boss-warpriest | **Environment**: any | **CR**: 18
 
 ```statblocco
 gs: 18

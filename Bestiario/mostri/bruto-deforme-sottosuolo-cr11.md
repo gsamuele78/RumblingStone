@@ -21,6 +21,8 @@ attacchi:
   - Distanza lancio di massi +11 (3d8+15, incremento di gittata 55 m)
 ```
 
+⚠ **Non SRD**: l'archetipo Gigante è di PF1e.
+
 > correzione 3.5 da `scripts/conformita_statblocchi.py`: lotta +30 → **+34**: BAB 12 + For 31 (+10) + Enorme (+8) + **Lottare Migliorato** (+4), talento che la scheda elenca e la lotta non contava. La For 31 è confermata dall'attacco +20.
 
 

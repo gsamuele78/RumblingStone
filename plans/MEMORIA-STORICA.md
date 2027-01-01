@@ -8688,6 +8688,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 14 disegni su 14 coincidono con le cartelle autore di `game-icons-transparent` 1.0.2, copia non ufficiale sul registro npm; le pagine di game-icons.net non sono state aperte (sito bloccato dalla rete). Su main nessun altro foglio con icone senza autore nominato nel repo.
 - **Questioni aperte:** il colophon dei volumi, quando si sceglie uno stemma alternativo CC BY, va controllato a parte.
 - **Rimandi:** R-373, MS-0688.
+- **Numero:** MS-0690.
 
 ### MS-0691 · 2027-01-01 · R-245: Azarr Kul a GS 18, il gigante letto dal motore, ADR-0122 e ADR-0128 accettati
 
@@ -8701,4 +8702,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 131 schede, 0 violazioni; righe non verificabili da 71 (main) a 66, quelle sul GS da 26 a 20. Tre delle 66 vengono dalla scheda del doppelganger entrata su main (MS-0686).
 - **Questioni aperte:** i numeri di Azarr al benchmark PF valgono 16-17 e il 18 è l'etichetta di regola; 20 voci sul GS aspettano un manuale o una scelta.
 - **Rimandi:** R-245.
-- **Numero:** MS-0690.
+- **Numero:** MS-0691.

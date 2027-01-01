@@ -26,6 +26,8 @@ voci:
 fonte: derivato-SRD 3.5 dai parametri dichiarati dalla scheda (tipo=monstrous humanoid, taglia=medium, ruolo=bruto, classe=('guerriero', 10), elite=True, gs=10); derivati: ca, pf, ts. ADR-0034 — proposta da rileggere al tavolo
 ```
 
+[INFERRED — Quali classi compongono i 10 dadi vita?; base: 10d10 e i tiri salvezza del blocco, scritti come Guerriero 10]
+
 **Source**: MM Githyanki + Fighter 4 / Psi-Warrior 2 → STATBLOCCHI-EPICI §8
 **Status**: inferred — base template only; DM should finalize exact stats at the table.
 
