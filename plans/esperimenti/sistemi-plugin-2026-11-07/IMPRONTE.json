@@ -25,8 +25,8 @@
   "uscita": 0
  },
  "suggest_encounter": {
-  "byte": 2382,
-  "sha256": "71b169f2ab0172f43231607e756a36491dc397bd2eaae439d92bf9b4c454725e",
+  "byte": 2348,
+  "sha256": "f1a786a0c2bd8cd0e5aa8dd1a7fb0e0892b6f5acd0ffd08da9f2c7d48ad7ee66",
   "uscita": 0
  },
  "suggest_loot_el13": {

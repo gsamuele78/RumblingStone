@@ -74,7 +74,7 @@ nella sua scheda.
 - **Rimando dal Torneo di Dauth**: se l'anello è stato reclamato al Torneo
   (traccia `P2B-Torneo-DAUTH-ANELLO-RECLAMATO`), o è già di Zalkatar (il ladro
   riesce), o resta nello zaino e Zalkatar lo cerca alla Torre (il ladro
-  fallisce). Il sicario è in `Bestiario/villain/doppelganger-sicario-cr11.md`.
+  fallisce). Il sicario è in `Bestiario/villain/doppelganger-sicario-cr13.md`.
 
 **Morte di Artemis nella Torre**: protocollo unico (DM-QUICKSTART). La cortesia
 di Mask/Lathander (state.md §4) è **osservazione, non resurrezione**: le divinità

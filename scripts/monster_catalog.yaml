@@ -1002,13 +1002,6 @@ monsters:
     role: caster-subdolo
     environment: underdark
     source_file: "Bestiario/mostri/drow-trickster-arcano-cr11.md"
-  - id: il-sicario-doppelganger-senza-nome-nel-canone-93dc9d
-    name: "Il sicario doppelganger (senza nome nel canone)"
-    cr: 11.0
-    faction: drow-sonjak
-    role: sicario
-    environment: urbano
-    source_file: "Bestiario/villain/doppelganger-sicario-cr11.md"
   - id: parte-1b-treant-corrotto-boss-db2856
     name: "PARTE 1B: Treant Corrotto Boss"
     cr: 11.0
@@ -1051,6 +1044,13 @@ monsters:
     role: generalist
     environment: underdark
     source_file: "Bestiario/villain/Belkram/Belkram.md"
+  - id: il-sicario-doppelganger-senza-nome-nel-canone-d6461c
+    name: "Il sicario doppelganger (senza nome nel canone)"
+    cr: 13.0
+    faction: drow-sonjak
+    role: sicario
+    environment: urban
+    source_file: "Bestiario/villain/doppelganger-sicario-cr13.md"
   - id: xilthra-vel-ssin-la-matriarca-ombra-cr-13-1c27c0
     name: "Xilthra Vel'ssin, la Matriarca Ombra (CR 13)"
     cr: 13.0
