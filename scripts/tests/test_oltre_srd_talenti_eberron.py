@@ -47,6 +47,14 @@ class Eberron(unittest.TestCase):
         for nome in eb:
             self.assertEqual(T.nome_inglese("dnd35", nome), nome)
 
+    def test_nomi_puliti_e_requisiti_scritti_come_le_voci(self):
+        voci = _voci()
+        per_minuscolo = {n.lower(): n for n in voci}
+        for nome, v in voci.items():
+            self.assertTrue(nome.isprintable(), repr(nome))
+            for richiesto in v.get("talenti", []):
+                self.assertEqual(per_minuscolo.get(richiesto.lower(), richiesto), richiesto, nome)
+
     def test_nessuna_riga_porta_il_testo_dei_requisiti(self):
         ammessi = {"libro", "car", "bab", "lic", "classe", "gradi", "talenti", "capacita", "altri",
                    "non_scritti", "stato", "fonti", "confermati_pcgen"}

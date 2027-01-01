@@ -168,7 +168,7 @@ altri = 2
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 107 }, { da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 141 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 107 }]
 
-[talenti_nomi."Blessed \u0002of \u0002Vulkoor"]
+[talenti_nomi."Blessed of Vulkoor"]
 libro = "3.5 Secrets of Xen'drik"
 altri = 2
 stato = "fonte secondaria, da confermare"
@@ -709,7 +709,7 @@ fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 77 
 
 [talenti_nomi."Gatekeepers Mark"]
 libro = "3.5 Dragonmarked"
-talenti = ["Gatekeeper initiate"]
+talenti = ["Gatekeeper Initiate"]
 altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
@@ -1140,7 +1140,7 @@ fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
 
 [talenti_nomi."Mark of the Wilderness"]
 libro = "3.5 Dragonmarked"
-talenti = ["Warden initiate"]
+talenti = ["Warden Initiate"]
 altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
