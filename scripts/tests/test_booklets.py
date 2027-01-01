@@ -574,6 +574,43 @@ class TestTavola(unittest.TestCase):
         for pezzo in ('didascalia: ', "L'orda", "giu: 3.5mm", "abbondanza: 3mm"):
             self.assertIn(pezzo, out)
 
+    def test_giu_non_numerico_si_scarta(self):
+        out = self._typ("pagina | giu=alto")
+        self.assertIn("#tavola(", out)
+        self.assertNotIn("giu:", out)
+
+    def _disegna(self, chiamata: str, misure=(3000, 1000)):
+        """La prima pagina di una tavola, letta con PyMuPDF."""
+        import pymupdf
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            cartella = Path(d)
+            (cartella / "v.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="{0}" height="{1}">'
+                '<rect width="{0}" height="{1}" fill="#963"/></svg>'.format(*misure),
+                encoding="utf-8")
+            rel = "/" + cartella.relative_to(REPO).as_posix()
+            (cartella / "p.typ").write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                + chiamata.format(img=f"{rel}/v.svg") + "\n", encoding="utf-8")
+            typst_motore.compila(
+                cartella / "p.typ", cartella / "p.pdf", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+            with pymupdf.open(cartella / "p.pdf") as doc:
+                pagina = doc[0]
+                return pagina.rect, pagina.search_for("DIDA"), pagina.get_pixmap(dpi=20)
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_la_didascalia_di_una_ruotata_alta_resta_nel_foglio(self):
+        foglio, scritte, _ = self._disegna('#tavola("{img}", "ruotata", didascalia: "DIDA")',
+                                           misure=(4000, 3000))
+        self.assertTrue(scritte and all(r in foglio for r in scritte), (foglio, scritte))
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_giu_su_un_immagine_bassa_non_lascia_strisce(self):
+        _, _, mappa = self._disegna('#tavola("{img}", "pagina", giu: 20mm)')
+        self.assertNotEqual(mappa.pixel(mappa.width // 2, 1), (255, 255, 255))
+
     @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
     def test_tavole_col_rifilo_compilate(self):
         """doppia e `giu` col rifilo compilano e non aggiungono pagine."""

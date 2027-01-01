@@ -184,7 +184,8 @@ def _tavola(direttiva: str) -> dict:
     voci = {"modo": modo}
     for parte in resto:
         chiave, _, valore = (x.strip() for x in parte.partition("="))
-        if chiave in ("didascalia", "giu") and valore:
+        if chiave in ("didascalia", "giu") and valore and (
+                chiave != "giu" or re.fullmatch(r"-?\d+(\.\d+)?", valore)):
             voci[chiave] = valore
         else:
             print(f"  ⚠ `tavola`: opzione non riconosciuta «{parte}»", file=sys.stderr)

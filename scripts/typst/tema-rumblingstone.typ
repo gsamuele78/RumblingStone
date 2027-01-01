@@ -827,10 +827,13 @@
       // l'immagine tiene le sue proporzioni e la scritta sta sotto, sul fondo
       let immagine = image(percorso, width: h, alt: alt)
       let alta = measure(immagine).height
+      // un'immagine sotto il 3:2 arriva in fondo: la didascalia sale sopra di lei
+      let sotto = calc.min(alta + 10mm,
+        w - measure(block(width: h - 26mm, scritta)).height - 8mm)
       place(top + left, rotate(-90deg, reflow: true,
         block(width: h, height: w, fill: rgb("#14110f"), clip: true, {
           place(top + left, immagine)
-          place(top + left, dx: 13mm, dy: alta + 10mm, scritta)
+          place(top + left, dx: 13mm, dy: sotto, scritta)
         })))
     } else if modo == "ruotata" {
       place(top + left, rotate(-90deg, reflow: true,
@@ -846,7 +849,9 @@
         place(top + left, dy: (h - alta) / 2 + giu,
           image(percorso, width: w, height: alta, alt: alt))
       } else {
-        place(top + left, dy: giu, image(percorso, width: w, height: h, fit: "cover", alt: alt))
+        // allargata quanto serve, o `giu` lascerebbe una striscia vuota
+        place(top + left, dy: giu - calc.abs(giu),
+          image(percorso, width: w, height: h + 2 * calc.abs(giu), fit: "cover", alt: alt))
       }
       targa
     }
