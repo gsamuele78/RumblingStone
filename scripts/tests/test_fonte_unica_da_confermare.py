@@ -54,6 +54,15 @@ class ProvenienzaPerClasse(_ConScheda):
         viol, nv = self._giudica("- 0°: *Ancient Knowledge*", "Spellthief")
         self.assertEqual(viol, [])
         self.assertTrue(any(x["regola"] == "incantesimo.livello" and MOTIVO in x["testo"] for x in nv), nv)
+    def test_una_classe_che_ha_il_livello_da_una_fonte_buona_non_lascia_zittire(self):
+        # classi combinate: spellthief lo ha dal solo sito, artificer da PCGen
+        self.assertTrue(V._dal_sito("dnd35", ["spellthief"], "ancient knowledge"))
+        self.assertFalse(V._dal_sito("dnd35", ["spellthief", "artificer"], "ancient knowledge"))
+
+    def test_nessuna_coppia_dal_sito_per_una_lista_che_non_la_eredita(self):
+        liste = V._liste("dnd35")[0]
+        self.assertEqual([p for p in V._coppie_dal_sito("dnd35") if p[1] not in liste.get(p[0], {})], [])
+
 
 if __name__ == "__main__":
     unittest.main()

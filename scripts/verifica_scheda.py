@@ -789,9 +789,22 @@ def _coppie_dal_sito(sistema: str) -> "frozenset[tuple[str, str]]":
                 for voci in livelli.values() for n in voci}
     vecchie = coppie("liste", "liste_manuali", "liste_dndtools")
     nuove = coppie("liste_nomi") - vecchie
+    proprie = {c for c, _ in vecchie | nuove}
     for classe, altre in d.get("liste_prese", {}).items():
+        if classe in proprie and classe not in altre:
+            continue          # ha una lista sua, come in `_liste`
         nuove |= {(classe, n) for c, n in list(nuove) if c in altre and (classe, n) not in vecchie}
     return frozenset(nuove)
+
+
+def _dal_sito(sistema: str, classi: "list[str]", k: str) -> bool:
+    """Il livello di `k` per queste classi viene solo dal sito? Con classi combinate
+    basta una fonte buona perché il giudizio resti."""
+    if k in _solo_dal_sito(sistema):
+        return True
+    liste, coppie = _liste(sistema)[0], _coppie_dal_sito(sistema)
+    return (any((c, k) in coppie for c in classi)
+            and not any(k in liste.get(c, {}) and (c, k) not in coppie for c in classi))
 
 
 @lru_cache(maxsize=None)
@@ -921,8 +934,7 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
             k = LR.norma(it[k]) if k in it else k
             if k not in nomi and _forma_srd(k) in nomi:
                 k = _forma_srd(k)
-            dal_sito = (k in _solo_dal_sito(sistema)
-                        or any((c, k) in _coppie_dal_sito(sistema) for c in classe.split("+")))
+            dal_sito = _dal_sito(sistema, classe.split("+"), k)
             base = {"file": VT_rel(p), "riga": i + 1, "verifica": "incantesimi", "incantesimo": nome,
                     "fonte": "prd" if sistema != "dnd35" else "3.5 manuali (solo sito)" if dal_sito else
                     "3.5 manuali (PCGen)" if k in manuale else "srd"}
