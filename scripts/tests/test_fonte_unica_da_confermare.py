@@ -3,6 +3,7 @@ secondaria sola (righe di `*_nomi.toml`) non fa una violazione, a meno che PCGen
 confermi quel numero. Un caso per verificatore."""
 from __future__ import annotations
 
+import importlib.util
 import io
 import json
 import re
@@ -16,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import verifica_scheda as V  # noqa: E402
+import verifica_talenti as VT  # noqa: E402
 from dmcore import progressione as P  # noqa: E402
+from dmcore import talenti as T  # noqa: E402
 
 MOTIVO = "fonte secondaria unica, da confermare"
 
@@ -36,6 +39,13 @@ attributi: For 10 Des 10 Cos 12 Int 10 Sag 10 Car 10
 
 **Statistiche** For 10, Des 10, Cos 12, Int 10, Sag 10, Car 10 · BAB +5; Lotta +5 · **Talenti** Tempra Possente · **Abilità** Intimidire +12, Cavalcare +12, Addestrare Animali +12, Osservare +12, Ascoltare +12, Saltare +12
 """
+
+
+def _modulo(file: Path):
+    spec = importlib.util.spec_from_file_location(file.stem, file)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
 class _ConScheda(unittest.TestCase):
@@ -82,6 +92,35 @@ class Abilita(_ConScheda):
         viol, nv = V.abilita(self._scheda(SCHEDA))
         self.assertEqual(viol, [])
         self.assertTrue(any(x["regola"] == "gradi.punti" and MOTIVO in x["testo"] for x in nv), nv)
+
+
+class Estrattore(unittest.TestCase):
+    def test_pcgen_conferma_solo_il_numero_uguale(self):
+        e = _modulo(ROOT / "plans" / "esperimenti" / "talenti-manuali-35-2026-11-12" / "estrai_talenti_nomi.py")
+        numeri = {"car": {"Car": 13}, "lic": 9, "talenti": ["A", "B"]}
+        pre = {"PRESTAT:1,CHA=13", "PRECLASS:1,SPELLCASTER=7", "PREABILITY:1,CATEGORY=FEAT,A"}
+        self.assertEqual(e.confermati(numeri, pre), ["car"])
+
+
+class Talenti(unittest.TestCase):
+    def _verifica(self, nome: str):
+        d = T.dati("dnd35")["talenti"]
+        f = {"file": "x.md", "riga": 1, "sistema": "dnd35", "car": {"For": 8, "Des": 8, "Cos": 8, "Int": 8,
+             "Sag": 8, "Car": 8}, "bab": 0, "livelli": {"fighter": 1}, "dv": 1, "lic": 0, "senza_regole": [],
+             "talenti": [{"en": nome, "sistema": "dnd35", "fonte": d[nome]["libro"], "verificabile": True}]}
+        return VT.verifica(f)
+
+    def test_confermata_ma_coi_numeri_del_solo_sito(self):
+        d = T.dati("dnd35")["talenti"]
+        nome = next(n for n, v in sorted(d.items()) if v.get("stato") == "confermata" and v.get("car")
+                    and not any(x["da"] == "pcgen" for x in v["fonti"]))
+        viol, nv = self._verifica(nome)
+        self.assertEqual(viol, [])
+        self.assertTrue(any(x["regola"].startswith("car.") and MOTIVO in x["nota"] for x in nv), nv)
+
+    def test_il_numero_che_pcgen_conferma_fa_ancora_violazione(self):
+        viol, _ = self._verifica("Godsight")                 # PRESTAT:1,CHA=13 nei dati PCGen
+        self.assertIn("car.Car", [x["regola"] for x in viol])
 
 
 class Incantesimi(_ConScheda):
