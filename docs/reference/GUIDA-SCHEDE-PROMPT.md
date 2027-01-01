@@ -78,6 +78,42 @@ Scrivi che non lo sai, o marca INFERRED con domanda e base. Non inventare
 per chiudere il compito.
 ```
 
+### Brief che modifica una cosa già consegnata
+
+Quando il compito rifà una scheda, un testo o un file che Jfs ha già visto, al
+brief qui sopra si aggiungono queste sezioni. Le altre restano come sono.
+
+```markdown
+## Richiesta
+Le parole di Jfs, punto per punto e senza parafrasi, ciascun punto col suo cmsg_.
+
+## Base approvata
+File, codice, sha256 e messaggio che l'approva. Se l'approvazione non c'è,
+scrivi "manca" e chiedila prima di cambiare qualcosa.
+
+## Non si tocca
+Ciò che deve uscire uguale: dati, forma, ordine, testo. Restano di Jfs il canone
+e i tagli di testo, anche prima del merge.
+
+## Dati obbligatori
+La lista TOML in docs/reference/dati-obbligatori/. Se manca, si scrive dalla
+base prima di cambiarla.
+
+## Tagli
+Nessun tetto di parole senza la lista. Ogni dato tolto ha un "tolto perché" e
+il cmsg_ con cui Jfs lo approva.
+
+## Misura
+Almeno una che peggiora se si perde qualcosa. Parole, contrasto, Gulpease e
+voti di chi vede solo la versione nuova non bastano.
+
+## Consegna
+Una tabella richiesta → consegna, con fatto, diverso o non fatto per ogni punto;
+se la forma è diversa da quella chiesta, si dice quale. Accanto, il confronto
+con la base e l'uscita del controllo:
+python3 scripts/verifica_dati_scheda.py LISTA.toml NUOVA.pdf --base BASE.pdf
+```
+
 ## 3 · Scheda prova
 
 Ogni skill ha almeno **tre casi** in `skills/<nome>/evals/<caso>/`, nella
