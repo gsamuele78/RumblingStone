@@ -255,7 +255,7 @@ def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str,
     sospesi = lista["sospeso"]
     for d in assenti:
         if d["id"] in sospesi:
-            print(f"IN SOSPESO, regola da confermare: {d['id']}: {d['nome']}: {sospesi[d['id']]}")
+            print(f"IN SOSPESO: {d['id']}: {d['nome']}: {sospesi[d['id']]}")
         elif d["id"] in tolti:
             t = tolti[d["id"]]
             print(f"tolto (approvato {t['approvato']}): {d['id']}: {t['perche']}")

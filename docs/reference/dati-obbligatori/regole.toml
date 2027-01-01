@@ -176,7 +176,7 @@ fonte = "07-battaglia-regole-duello.pdf p4"
 nome = "Sfida al capitano Scorzanera"
 cerca = 'capitano scorzanera|sfidare il capitano|duello col capitano'
 
-# Non è un dato perso né superato: si toglie questa voce quando la regola è decisa.
+# Superato dalle regole nuove col d6; col sì di Jfs diventa un [[tolto]] col suo cmsg_.
 [[sospeso]]
 dato = "p-resistere-4"
-perche = "il libretto con le regole nuove non lo ha; chiesto al thread campale se è stato tolto apposta (1/1)"
+perche = "superato dalle regole nuove, conferma di Jfs in attesa; misura in campale-chiarezza-2026-12-31/report/yrsa-D/inventario-yrsa.md riga 8"
