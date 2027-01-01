@@ -108,7 +108,7 @@ class TestValida(unittest.TestCase):
         self.assertIn("dati-obbligatori", self.errori(voce(dati_obbligatori="scripts/tools.manifest.json")))
 
     def test_email(self):
-        self.assertIn("email", self.errori(voce(che_cosa="scrivi a tizio@esempio.it")))
+        self.assertIn("email", self.errori(voce(che_cosa="scrivi a uno@esempio.it")))
 
     def test_campo_mancante_e_campo_ignoto(self):
         v = voce(altro="x")

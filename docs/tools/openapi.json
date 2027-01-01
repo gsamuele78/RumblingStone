@@ -18942,7 +18942,7 @@
     },
     "summary": "Il registro delle versioni (R-446), accanto a lavoro_in_corso.py: una riga per versione in plans/registro-versioni.json con codice unico (NOME vN o S<n>), stato, sì di Jfs col link al messaggio, su main con la PR, percorso, thread, prossimo passo e, facoltativa, la lista dei dati obbligatori. Genera plans/REGISTRO-VERSIONI.md con in testa tre conteggi (approvate e non su main, aspettano Jfs, rischiano di perdersi). --porta-coda porta nel registro i file di /mnt/project-files/registro-versioni-coda/ (un JSON per thread). --senza-riga elenca PR in bozza, rami origin senza PR, rami locali non spinti di questo contenitore, cartelle condivise e bundle senza riga. --rapporto è il passo del lunedì, spento finché rapporto_settimanale non è true (--forza lo stampa una volta).",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
