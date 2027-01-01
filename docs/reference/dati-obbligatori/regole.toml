@@ -210,8 +210,8 @@ cerca = '\bcombattere\b'
 id = "azione-difendere"
 contesto = "comune"
 fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
-nome = "Azione Difendere"
-cerca = '\bdifendere\b'
+nome = "Difendere: sulla scheda è l'ordine Resistere al reparto"
+cerca = '\b(difendere|resistere)\b'
 
 [[dato]]
 id = "azione-comandare"
@@ -233,3 +233,7 @@ nome = "ATTACCO e DIFESA sono in alto, col numero dell'eroe"
 [[sospeso]]
 dato = "p-resistere-4"
 perche = "perso senza decisione, misurato dopo, consigliato lasciarlo fuori, decide Jfs; campale-chiarezza-2026-12-31/report/prove/res4.txt righe 1 e 2"
+
+[[sospeso]]
+dato = "azione-difendere"
+perche = "per ora nessuna regola nuova: Difendere e l'ordine Resistere al reparto; se Jfs intende un'azione dell'eroe a parte, si progetta e si misura"
