@@ -17,9 +17,11 @@ from __future__ import annotations
 import html
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -127,7 +129,10 @@ def mancanti(cartella: Path) -> "list[tuple[str, str, str, bool]]":
 
 
 def _file(pagine: Path, percorso: str) -> Path:
-    return pagine / (percorso.removesuffix("/index.html").replace("/", "__") + ".html")
+    nome = percorso.removesuffix("/index.html").replace("/", "__") + ".html"
+    if "\\" in nome:                                # diventa un nome di file nella cache
+        raise SystemExit(f"percorso inatteso nella lista: {percorso!r}")
+    return pagine / nome
 
 
 def raccogli(cartella: Path, pagine: Path) -> "dict[str, dict]":
@@ -172,7 +177,11 @@ def scarica(cartella: Path, pagine: Path) -> None:
     for _, _, percorso, _ in mancanti(cartella):
         dest = _file(pagine, percorso)
         if not dest.exists() or not dest.stat().st_size:
-            subprocess.run(["curl", "-sS", "--retry", "3", "-m", "60", "-o", str(dest), SITO + percorso], check=False)
+            r = subprocess.run(["curl", "-sS", "-f", "--retry", "3", "-m", "60", "-o", str(dest), SITO + percorso],
+                               check=False)
+            if r.returncode:
+                dest.unlink(missing_ok=True)          # niente pagine a metà nella cache
+                raise SystemExit(f"download fallito ({r.returncode}): {percorso}")
 
 
 def main(argv: "list[str]") -> int:
@@ -190,7 +199,11 @@ def main(argv: "list[str]") -> int:
         ok = ESCE.exists() and ESCE.read_text(encoding="utf-8") == testo
         print("✓ aggiornato" if ok else "✗ da rigenerare")
         return 0 if ok else 1
-    ESCE.write_text(testo, encoding="utf-8")
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=ESCE.parent, suffix=".bozza",
+                                     delete=False) as bozza:       # il file pubblicato si cambia in un colpo
+        bozza.write(testo)
+    os.chmod(bozza.name, 0o644)
+    Path(bozza.name).replace(ESCE)
     print(testo.splitlines()[3])
     return 0
 

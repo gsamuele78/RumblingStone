@@ -224,7 +224,7 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
             voce["nota"] = "scheda a dossier: la lettura dei numeri non è collaudata su questo formato"
         elif ignote:
             voce["nota"] = "classi che la lettura non conosce: " + ", ".join(ignote)
-        if dubbie:
+        if dubbie and campo != "iniziativa":   # l'iniziativa non dipende dalla classe
             voce["nota"] = perche_dubbie
         if g["template"]:
             voce["nota"] = f"lo scarto si spiega col template {g['template']}"

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -61,6 +62,11 @@ class Progressione(_ConScheda):
         self.assertEqual(viol, [])
         self.assertTrue(any(MOTIVO in (x["testo"] + x.get("nota", "")) and "bone knight" in
                             (x["testo"] + x.get("nota", "")).lower() for x in nv), nv)
+
+    def test_un_errore_che_la_classe_non_tocca_resta_violazione(self):
+        scheda = re.sub(r" · \*\*Talenti\*\*[^·\n]*", "", SCHEDA).replace("iniziativa: +0", "iniziativa: +7")
+        viol, _ = V.numeri(self._scheda(scheda))
+        self.assertEqual([x["regola"] for x in viol], ["numero.iniziativa"])
 
 
 class Scheda(_ConScheda):
