@@ -25790,8 +25790,8 @@
    "genera": [
     {
      "Car": 8,
-     "Cos": 12,
-     "Des": 12,
+     "Cos": 14,
+     "Des": 16,
      "For": 15,
      "Int": 9,
      "Sag": 10
@@ -25800,16 +25800,16 @@
      "array standard del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Int +1, Car −1",
      "un avanzamento ogni 4 livelli, contati sul GS 11 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
-     "Des 12 **derivata dalla CA di contatto** — il vincolo batte l'array",
-     "Des 12 **ricavata dall'iniziativa** — il vincolo batte l'array",
-     "Cos 12 **ricavata da pf 67 su 14 DV** — il vincolo batte l'array"
+     "Des 16 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 16 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Cos 14 **ricavata da pf 81 su 14 DV** — il vincolo batte l'array"
     ]
    ],
    "genera_senza_fonte": [
     {
      "Car": 8,
-     "Cos": 12,
-     "Des": 12,
+     "Cos": 14,
+     "Des": 16,
      "For": 15,
      "Int": 9,
      "Sag": 10
@@ -25818,9 +25818,9 @@
      "array standard del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Int +1, Car −1",
      "un avanzamento ogni 4 livelli, contati sul GS 11 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
-     "Des 12 **derivata dalla CA di contatto** — il vincolo batte l'array",
-     "Des 12 **ricavata dall'iniziativa** — il vincolo batte l'array",
-     "Cos 12 **ricavata da pf 67 su 14 DV** — il vincolo batte l'array"
+     "Des 16 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 16 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Cos 14 **ricavata da pf 81 su 14 DV** — il vincolo batte l'array"
     ]
    ],
    "giudica": {
@@ -25833,13 +25833,13 @@
       0
      ],
      "Rifl": [
-      12,
-      12,
+      15,
+      15,
       0
      ],
      "Temp": [
-      7,
-      7,
+      9,
+      9,
       0
      ],
      "Vol": [
@@ -25848,21 +25848,21 @@
       0
      ],
      "attacco": [
-      13,
-      13,
+      15,
+      15,
       0
      ],
      "iniziativa": [
-      1,
-      1,
+      7,
+      7,
       0
      ],
      "pf": [
-      67,
-      "28-106",
+      81,
+      "42-120",
       0
      ],
-     "pf_media": 67
+     "pf_media": 81
     },
     "file": "Bestiario/villain/doppelganger-sicario-cr11.md",
     "provenienza": "a mano",
@@ -25917,7 +25917,7 @@
        6
       ]
      ],
-     14,
+     28,
      "pf-dado"
     ],
     "dalla_fonte": null,
@@ -25928,38 +25928,41 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4817,
+    "senza_note": 7245,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
-     "Temp": 2
+     "Rifl": 1,
+     "Temp": 3,
+     "Vol": 1,
+     "init": 4
     },
     "template_dichiarati": [],
     "tetti_dai_ts": {
      "Cos": [
-      1,
-      "ricavata da Temp +7 (base +6)"
+      2,
+      "ricavata da Temp +9 (base +7)"
      ],
      "Des": [
-      1,
-      "ricavata da Rifl +12 (base +11)"
+      3,
+      "ricavata da Rifl +15 (base +12)"
      ],
      "Sag": [
-      2,
-      "ricavata da Vol +9 (base +7)"
+      1,
+      "ricavata da Vol +9 (base +8)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
-      12,
-      "ricavata da pf 67 su 14 DV"
+      14,
+      "ricavata da pf 81 su 14 DV"
      ],
      "des_da_iniziativa": [
-      12,
+      16,
       "ricavata dall'iniziativa"
      ],
      "des_vincolata": [
-      12,
+      16,
       "derivata dalla CA di contatto"
      ],
      "for_da_lotta": null
@@ -25967,28 +25970,28 @@
    },
    "pf_dado_corretto": null,
    "pf_dado_corretto_forzato": {
-    "bonus": "da Cos 12",
+    "bonus": "da Cos 14",
     "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
     "fascia": [
-     28,
-     106
+     42,
+     120
     ],
     "file": "Bestiario/villain/doppelganger-sicario-cr11.md",
     "legale": true,
-    "media": 67,
+    "media": 81,
     "motivo": null,
-    "nuovo": "4d8+10d6+14",
-    "pf": 67,
-    "vecchio": "4d8+4 (22, SRD) + 10d6+10 (45, media) = 67"
+    "nuovo": "4d8+10d6+28",
+    "pf": 81,
+    "vecchio": "4d8+8 (26) + 10d6+20 (55) = 81, medie, non tirate"
    },
    "scheda": {
     "attributi": {
-     "Car": 13,
-     "Cos": 12,
-     "Des": 13,
-     "For": 12,
-     "Int": 13,
-     "Sag": 14
+     "Car": 14,
+     "Cos": 14,
+     "Des": 16,
+     "For": 8,
+     "Int": 10,
+     "Sag": 12
     },
     "bab": 11,
     "composizione_nota": true,
@@ -26015,13 +26018,13 @@
     ],
     "gs": 11.0,
     "lotta": null,
-    "mischia": "pugnale +1 +13/+8/+3 (1d4+2, 19-20/x2) + attacco furtivo 5d6 (forma umanoide)",
-    "pf": 67,
+    "mischia": "pugnale +1 +15/+10/+5 (1d4, 19-20/x2; Arma Accurata usa la Des) + attacco furtivo 5d6 (forma umanoide)",
+    "pf": 81,
     "provenienza": "a mano",
     "tipo": "Medium monstrous humanoid (shapechanger), Rogue 10 (ladro, classe nonassociata) [INFERRED: la classe è una scelta di questa scheda]",
     "ts": [
-     7,
-     12,
+     9,
+     15,
      9
     ]
    }
