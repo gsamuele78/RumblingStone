@@ -8619,7 +8619,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** R-406.
 - **Numero:** MS-0685.
 
-### MS-0690 · 2027-01-01 · R-268: le mappe delle gallerie di Zeth (HF-6)
+### MS-0691 · 2027-01-01 · R-268: le mappe delle gallerie di Zeth (HF-6)
 
 - **Data:** 2027-01-01
 - **PR:** —
@@ -8631,4 +8631,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** dai rami delle torri al pozzo dello Zeth-A il disegno accorcia (22,5 e 24 m su 48) e lo segna.
 - **Questioni aperte:** il DM non ha rivisto le copie derivate; CD 12 contro 14-15 sulla scalinata; l'ogre spremuto nello Zeth-A; la corda coi nodi senza simbolo.
 - **Rimandi:** R-268, MS-0645.
-- **Numero:** MS-0690.
+- **Numero:** MS-0691.
