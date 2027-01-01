@@ -159,7 +159,7 @@ Un box a testa, **solo a quel giocatore**, su un biglietto o all'orecchio. La pu
 > *I Bracieri si raffreddano dalle nocche verso il polso: il mantice si è fermato. Il vecchio fabbro parla a mezza voce, già lontano: «Le mani sono tue. Usale». C'è ancora un po' di brace sotto le dita, poi soltanto il metallo che ticchetta.*
 
 **Artemis**
-> *L'anello ti balla sul dito. Le due mani che lo tirano da sempre, una calda e una fredda, hanno mollato insieme, e il respiro scende fino in fondo. Le ali d'ombra reggono ancora, ma attraverso vedi la cenere laggiù, e il vento comincia a passarci in mezzo.*
+> *L'anello ti balla sul dito. Le due mani che lo tirano da sempre, una calda e una fredda, hanno mollato insieme, e il respiro scende fino in fondo. Le ali d'ombra reggono ancora, ma attraverso si vede la cenere laggiù, e il vento comincia a passarci in mezzo.*
 
 Se ha già tolto l'anello, questo box non si legge: non ha né ali né anello da sentire.
 
