@@ -25827,26 +25827,6 @@
     "come_la_fonte": [],
     "decisione": null,
     "esito": {
-     "BAB": [
-      11,
-      11,
-      0
-     ],
-     "Rifl": [
-      15,
-      15,
-      0
-     ],
-     "Temp": [
-      9,
-      9,
-      0
-     ],
-     "Vol": [
-      9,
-      9,
-      0
-     ],
      "attacco": [
       15,
       15,
@@ -25856,13 +25836,7 @@
       7,
       7,
       0
-     ],
-     "pf": [
-      81,
-      "42-120",
-      0
-     ],
-     "pf_media": 81
+     ]
     },
     "file": "Bestiario/villain/doppelganger-sicario-cr11.md",
     "provenienza": "a mano",
@@ -25875,14 +25849,13 @@
     "composizione": [
      [
       {
-       "bab": 1.0,
+       "bab": 0.75,
        "buoni": [
-        "rifl",
-        "vol"
+        "rifl"
        ],
-       "dado": 8,
-       "n": 4,
-       "nome": "monstrous humanoid"
+       "dado": 6,
+       "n": 10,
+       "nome": "Rogue"
       },
       {
        "bab": 0.75,
@@ -25891,10 +25864,10 @@
        ],
        "dado": 6,
        "n": 10,
-       "nome": "Rogue"
+       "nome": "ladro"
       }
      ],
-     true
+     false
     ],
     "dadi_di_pf": [
      [
@@ -25928,7 +25901,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 7245,
+    "senza_note": 7545,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -25938,20 +25911,7 @@
      "init": 4
     },
     "template_dichiarati": [],
-    "tetti_dai_ts": {
-     "Cos": [
-      2,
-      "ricavata da Temp +9 (base +7)"
-     ],
-     "Des": [
-      3,
-      "ricavata da Rifl +15 (base +12)"
-     ],
-     "Sag": [
-      1,
-      "ricavata da Vol +9 (base +8)"
-     ]
-    },
+    "tetti_dai_ts": {},
     "vincoli": {
      "cos_da_pf": [
       14,
@@ -25969,21 +25929,7 @@
     }
    },
    "pf_dado_corretto": null,
-   "pf_dado_corretto_forzato": {
-    "bonus": "da Cos 14",
-    "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
-    "fascia": [
-     42,
-     120
-    ],
-    "file": "Bestiario/villain/doppelganger-sicario-cr11.md",
-    "legale": true,
-    "media": 81,
-    "motivo": null,
-    "nuovo": "4d8+10d6+28",
-    "pf": 81,
-    "vecchio": "4d8+8 (26) + 10d6+20 (55) = 81, medie, non tirate"
-   },
+   "pf_dado_corretto_forzato": null,
    "scheda": {
     "attributi": {
      "Car": 14,
@@ -25994,18 +25940,8 @@
      "Sag": 12
     },
     "bab": 11,
-    "composizione_nota": true,
+    "composizione_nota": false,
     "gruppi": [
-     {
-      "bab": 1.0,
-      "buoni": [
-       "rifl",
-       "vol"
-      ],
-      "dado": 8,
-      "n": 4,
-      "nome": "monstrous humanoid"
-     },
      {
       "bab": 0.75,
       "buoni": [
@@ -26014,6 +25950,15 @@
       "dado": 6,
       "n": 10,
       "nome": "Rogue"
+     },
+     {
+      "bab": 0.75,
+      "buoni": [
+       "rifl"
+      ],
+      "dado": 6,
+      "n": 10,
+      "nome": "ladro"
      }
     ],
     "gs": 11.0,
@@ -26021,7 +25966,7 @@
     "mischia": "pugnale +1 +15/+10/+5 (1d4, 19-20/x2; Arma Accurata usa la Des) + attacco furtivo 5d6 (forma umanoide)",
     "pf": 81,
     "provenienza": "a mano",
-    "tipo": "Medium monstrous humanoid (shapechanger), Rogue 10 (ladro, classe nonassociata) [INFERRED: la classe è una scelta di questa scheda]",
+    "tipo": "Medium monstrous humanoid (shapechanger), Rogue 10 (ladro, classe nonassociata) [INFERRED — domanda: ladro 10 o altra classe?; base: la traccia dice «ladro», la build è una scelta di questa scheda]",
     "ts": [
      9,
      15,
