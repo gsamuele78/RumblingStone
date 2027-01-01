@@ -166,7 +166,7 @@ estensione `.json`:
 
 Campi facoltativi: `link`, `pr`, `thread_id`, `alias`, `nota`, `aspetta_jfs`,
 `a_rischio`, `dati_obbligatori` (un `.toml` di
-`docs/reference/dati-obbligatori/`, controllato con
+`docs/reference/dati-obbligatori/`, o una lista, controllati con
 `verifica_dati_scheda.py` prima di mostrare la versione che la sostituisce).
 
 ```bash

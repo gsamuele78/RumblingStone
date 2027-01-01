@@ -65,8 +65,7 @@ DATI = "docs/reference/dati-obbligatori"
 STATI = ("bozza", "mostrata", "bocciata", "superata", "approvata")
 TESTI = ("codice", "che_cosa", "data", "stato", "percorso", "thread", "prossimo")
 BOOLEANI = ("approvata_da_jfs", "su_main")
-FACOLTATIVI = ("link", "pr", "thread_id", "dati_obbligatori", "aspetta_jfs", "a_rischio",
-               "nota", "aggiornata")
+FACOLTATIVI = ("link", "pr", "thread_id", "aspetta_jfs", "a_rischio", "nota", "aggiornata")
 IDENTITA = ("codice", "che_cosa", "data")
 CODICE = re.compile(r"^(S[1-9]\d*|[A-Z0-9]+(-[A-Z0-9]+)* v\d+)$")
 MESSAGGIO = re.compile(r"^cmsg_[A-Za-z0-9]+$")
@@ -77,6 +76,13 @@ LIVELLI = 3     # fin dove si cercano i bundle nella cartella condivisa
 
 def leggi(percorso: "Path | None" = None) -> dict:
     return json.loads((percorso or REGISTRO).read_text(encoding="utf-8"))
+
+
+def _liste(v: dict) -> "list[str]":
+    """Le liste dei dati obbligatori di una riga: un percorso o una lista di percorsi."""
+    d = v.get("dati_obbligatori")
+    d = [d] if isinstance(d, str) else d
+    return d if isinstance(d, list) and all(isinstance(x, str) and x for x in d) else []
 
 
 def valida(dati: object, radice: Path = RADICE) -> "list[str]":
@@ -101,7 +107,7 @@ def valida(dati: object, radice: Path = RADICE) -> "list[str]":
         for c in FACOLTATIVI:
             if c in v and not isinstance(v[c], str):
                 errori.append(f"{nome}: «{c}» deve essere una stringa")
-        ignoti = set(v) - set(TESTI) - set(BOOLEANI) - set(FACOLTATIVI) - {"alias"}
+        ignoti = set(v) - set(TESTI) - set(BOOLEANI) - set(FACOLTATIVI) - {"alias", "dati_obbligatori"}
         if ignoti:
             errori.append(f"{nome}: campi non previsti: {', '.join(sorted(ignoti))}")
         alias = v.get("alias", [])
@@ -132,8 +138,9 @@ def valida(dati: object, radice: Path = RADICE) -> "list[str]":
             errori.append(f"{nome}: stato «approvata» senza approvata_da_jfs")
         if v.get("su_main") is True and not PR.search(str(v.get("pr", ""))):
             errori.append(f"{nome}: su_main sì senza la PR (#NNN)")
-        dati_obb = v.get("dati_obbligatori")
-        if isinstance(dati_obb, str):
+        if "dati_obbligatori" in v and not (liste := _liste(v)):
+            errori.append(f"{nome}: dati_obbligatori vuoto o non è un percorso né una lista di percorsi")
+        for dati_obb in _liste(v):
             p = Path(dati_obb)
             if p.parent.as_posix() != DATI or p.suffix != ".toml":
                 errori.append(f"{nome}: dati_obbligatori «{dati_obb}» non è un .toml di {DATI}/")
@@ -171,7 +178,7 @@ def _tabella(voci: "list[dict]") -> "list[str]":
         si = f"sì (`{v['link']}`)" if v["approvata_da_jfs"] else "no"
         main_ = ("sì" if v["su_main"] else "no") + (f" ({v['pr']})" if v.get("pr") else "")
         che = v["che_cosa"] + (f". {v['nota']}" if v.get("nota") else "")
-        dati = f"<br>dati: `{v['dati_obbligatori']}`" if v.get("dati_obbligatori") else ""
+        dati = "".join(f"<br>dati: `{x}`" for x in _liste(v))
         out.append("| " + " | ".join([
             f"**{codice}**", L._cella(che, 300) + dati, v["data"], v["stato"], si, main_,
             L._cella(v["percorso"]), L._cella(v["thread"]), L._cella(v["prossimo"])]) + " |")

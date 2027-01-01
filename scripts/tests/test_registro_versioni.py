@@ -104,6 +104,12 @@ class TestValida(unittest.TestCase):
         e = self.errori(voce(dati_obbligatori="docs/reference/dati-obbligatori/no.toml"))
         self.assertIn("non esiste", e)
 
+    def test_dati_obbligatori_in_lista(self):
+        buona = "docs/reference/dati-obbligatori/eroe-yrsa.toml"
+        self.assertEqual(self.errori(voce(dati_obbligatori=[buona, buona.replace("yrsa", "nala")])), "")
+        self.assertIn("non esiste", self.errori(voce(dati_obbligatori=[buona, buona.replace("yrsa", "no")])))
+        self.assertIn("dati_obbligatori", self.errori(voce(dati_obbligatori=[])))
+
     def test_dati_obbligatori_fuori_posto(self):
         self.assertIn("dati-obbligatori", self.errori(voce(dati_obbligatori="scripts/tools.manifest.json")))
 

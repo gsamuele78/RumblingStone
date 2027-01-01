@@ -4,7 +4,7 @@
 # Registro delle versioni
 
 - **13** approvate e non su main
-- **20** aspettano Jfs
+- **21** aspettano Jfs
 - **6** rischiano di perdersi
 
 Per indicare una versione si scrive il suo codice. Le schede dell'eroe sono `S1`,
@@ -52,6 +52,7 @@ non c'è.
 - **GHIANDA v1** (Conseguenze): Treant al round 39 (consigliato)?
 - **RAMI-VECCHI v1** (Mettere in ordine): I rami superati li cancelli tu?
 - **S18** (Chiarezza campale): La forma delle sei schede di Hammerfist ti va?
+- **S23** (Chiarezza campale): Il +4 di Resistere resta fuori dalla scheda? Difendere è solo l'ordine Resistere al reparto? (in sospeso in regole.toml)
 
 ## Rischiano di perdersi
 
@@ -114,10 +115,10 @@ non c'è.
 | Codice | Che cos'è | Data | Stato | Sì di Jfs | Su main | Percorso | Thread | Prossimo passo |
 |---|---|---|---|---|---|---|---|---|
 | **S1** | carta dei poteri di Yrsa | 2026-12-24 | superata | no | sì (#1106) | arc08-6-gennaio/SCHEDE-DA-STAMPARE/vecchie/pacchetto-giocatori/ARC08-GIOCATORE-YRSA-STAMPA.pdf p2 (PR #1106) | Manuale campale | nessuno |
-| **S2** | foglio «Battaglia campale», sei eroi | 2026-12-25 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy`) | sì (#1125) | arc08-6-gennaio/SCHEDE-DA-STAMPARE/giocatori/ARC08-GIOCATORE-YRSA-STAMPA.pdf p7 (PR #1125) | Manuale campale | nessuno |
+| **S2** | foglio «Battaglia campale», sei eroi<br>dati: `docs/reference/dati-obbligatori/eroe-yrsa.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-harbek.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-dara.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-nala.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-borin.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-ragnhild.toml` | 2026-12-25 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy`) | sì (#1125) | arc08-6-gennaio/SCHEDE-DA-STAMPARE/giocatori/ARC08-GIOCATORE-YRSA-STAMPA.pdf p7 (PR #1125) | Manuale campale | nessuno |
 | **S3** | pagina con ritratto e numeri | 2026-12-25 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/versione-25-dicembre/14-eroe-yrsa.pdf | Manuale campale | dire se è quella che intendi |
 | **S4** | ritratto e azioni (Harbek) | 2026-12-31 | mostrata | no | no | campale-chiarezza-2026-12-31/dopo/eroi/15-eroe-harbek.pdf | Manuale campale | dire se è quella che intendi |
-| **S6** | riquadri con azioni, foglio 18. Per Jfs è «più o meno questa», mancavano gli scudetti del PG<br>dati: `docs/reference/dati-obbligatori/yrsa-campale-prove.toml` | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/18-eroi-scheda-campale.pdf | Manuale campale | dire se è quella che intendi |
+| **S6** | riquadri con azioni, foglio 18. Per Jfs è «più o meno questa», mancavano gli scudetti del PG | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/18-eroi-scheda-campale.pdf | Manuale campale | dire se è quella che intendi |
 | **S7** | come S6, Hammerfist | 2026-12-31 | mostrata | no | no | campale-chiarezza-2026-12-31/manuale/schede/schede-eroi-hammerfist-it.pdf p1 | Manuale campale | dire se è quella che intendi |
 | **S8** | pagina dell'eroe nel pacchetto | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/14-eroe-yrsa.pdf | Manuale campale | dire se è quella che intendi |
 | **S9** | tabellone con scudi (non è una scheda) | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/11-battaglia-mappa-e-duello.pdf p1 | Manuale campale | dire se è quella che intendi |
@@ -134,4 +135,4 @@ non c'è.
 | **S20** | Harbek, stessa forma di S12. Formato a soglie non capito | 2026-12-31 | bocciata | no | no | campale-chiarezza-2026-12-31/giro-carte/battaglia-harbek.pdf | Chiarezza campale | nessuno |
 | **S21** | prima versione di S6, quattro eroi | 2026-12-31 | mostrata | no | no | campale-chiarezza-2026-12-31/pacchetto-6-gennaio-da-guardare.pdf p42-43 | Chiarezza campale | dire se è quella che intendi |
 | **S22** | foglio completo: round, nemici, reparto con ordini, azioni (Harbek; quattro eroi, ponte e battaglia; stessa forma di S11) | 2026-12-31 | mostrata | no | no | campale-chiarezza-2026-12-31/giro-dadi/tutto-da-guardare.pdf p6-15, 21-30 | Chiarezza campale | dire se è quella che intendi |
-| **S23** | Scheda dell'eroe nuova, in preparazione | 2027-01-01 | bozza | no | no | percorso non verificato | Chiarezza campale | mostrarla a Jfs dopo il controllo dei dati |
+| **S23** | Scheda dell'eroe nuova, in preparazione. La scheda nuova si controlla con le liste di S2 (verifica_dati_scheda.py); due dati in sospeso: p-resistere-4 e azione-difendere<br>dati: `docs/reference/dati-obbligatori/eroe-yrsa.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-harbek.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-dara.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-nala.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-borin.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-ragnhild.toml` | 2027-01-01 | bozza | no | no | percorso non verificato | Chiarezza campale | mostrarla a Jfs dopo il controllo dei dati |

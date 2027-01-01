@@ -731,7 +731,15 @@
       "thread": "Manuale campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGXFAVDp8NSxyc7DktPJFNya",
       "prossimo": "nessuno",
-      "pr": "#1125"
+      "pr": "#1125",
+      "dati_obbligatori": [
+        "docs/reference/dati-obbligatori/eroe-yrsa.toml",
+        "docs/reference/dati-obbligatori/eroe-harbek.toml",
+        "docs/reference/dati-obbligatori/eroe-dara.toml",
+        "docs/reference/dati-obbligatori/eroe-nala.toml",
+        "docs/reference/dati-obbligatori/eroe-borin.toml",
+        "docs/reference/dati-obbligatori/eroe-ragnhild.toml"
+      ]
     },
     {
       "codice": "S3",
@@ -768,8 +776,7 @@
       "thread": "Manuale campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGXFAVDp8NSxyc7DktPJFNya",
       "prossimo": "dire se è quella che intendi",
-      "nota": "Per Jfs è «più o meno questa», mancavano gli scudetti del PG",
-      "dati_obbligatori": "docs/reference/dati-obbligatori/yrsa-campale-prove.toml"
+      "nota": "Per Jfs è «più o meno questa», mancavano gli scudetti del PG"
     },
     {
       "codice": "S7",
@@ -978,7 +985,17 @@
       "percorso": "percorso non verificato",
       "thread": "Chiarezza campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
-      "prossimo": "mostrarla a Jfs dopo il controllo dei dati"
+      "prossimo": "mostrarla a Jfs dopo il controllo dei dati",
+      "dati_obbligatori": [
+        "docs/reference/dati-obbligatori/eroe-yrsa.toml",
+        "docs/reference/dati-obbligatori/eroe-harbek.toml",
+        "docs/reference/dati-obbligatori/eroe-dara.toml",
+        "docs/reference/dati-obbligatori/eroe-nala.toml",
+        "docs/reference/dati-obbligatori/eroe-borin.toml",
+        "docs/reference/dati-obbligatori/eroe-ragnhild.toml"
+      ],
+      "aspetta_jfs": "Il +4 di Resistere resta fuori dalla scheda? Difendere è solo l'ordine Resistere al reparto? (in sospeso in regole.toml)",
+      "nota": "La scheda nuova si controlla con le liste di S2 (verifica_dati_scheda.py); due dati in sospeso: p-resistere-4 e azione-difendere"
     },
     {
       "codice": "LIBRETTO-CAMPALE v2",
