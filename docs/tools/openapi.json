@@ -18770,6 +18770,183 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/registro_versioni": {
+   "post": {
+    "operationId": "registro_versioni",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "check": {
+          "description": "Registro valido e pagina allineata, offline; esce 1.",
+          "type": "boolean"
+         },
+         "check-coda": {
+          "description": "La forma dei file in coda; esce 1.",
+          "type": "boolean"
+         },
+         "coda": {
+          "description": "La cartella della coda (default /mnt/project-files/registro-versioni-coda).",
+          "type": "string"
+         },
+         "fetch": {
+          "description": "Con --senza-riga o --rapporto: prima scarica i rami di origin.",
+          "type": "boolean"
+         },
+         "forza": {
+          "description": "Con --rapporto: stampalo anche se è spento.",
+          "type": "boolean"
+         },
+         "giorni": {
+          "description": "Cartelle condivise con data negli ultimi N giorni; 0 = tutte.",
+          "type": "integer"
+         },
+         "json": {
+          "description": "Con --senza-riga: uscita JSON.",
+          "type": "boolean"
+         },
+         "mnt": {
+          "description": "La cartella condivisa dei thread (default /mnt/project-files).",
+          "type": "string"
+         },
+         "offline": {
+          "description": "Niente rete: le PR non si leggono.",
+          "type": "boolean"
+         },
+         "porta-coda": {
+          "description": "Porta la coda nel registro e rigenera la pagina; non scrive niente se la coda ha difetti.",
+          "type": "boolean"
+         },
+         "pr-json": {
+          "description": "PR aperte da file invece della rete.",
+          "type": "string"
+         },
+         "rapporto": {
+          "description": "Il rapporto settimanale; spento di default, non scrive.",
+          "type": "boolean"
+         },
+         "senza-riga": {
+          "description": "Elenca ciò che esiste e non ha una riga.",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Il registro delle versioni (R-446), accanto a lavoro_in_corso.py: una riga per versione in plans/registro-versioni.json con codice unico (NOME vN o S<n>), stato, sì di Jfs col link al messaggio, su main con la PR, percorso, thread, prossimo passo e, facoltativa, la lista dei dati obbligatori. Genera plans/REGISTRO-VERSIONI.md con in testa tre conteggi (approvate e non su main, aspettano Jfs, rischiano di perdersi). --porta-coda porta nel registro i file di /mnt/project-files/registro-versioni-coda/ (un JSON per thread). --senza-riga elenca PR in bozza, rami origin senza PR, rami locali non spinti di questo contenitore, cartelle condivise e bundle senza riga. --rapporto è il passo del lunedì, spento finché rapporto_settimanale non è true (--forza lo stampa una volta).",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/regola_consulta": {
    "post": {
     "operationId": "regola_consulta",

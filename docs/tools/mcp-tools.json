@@ -6242,6 +6242,82 @@
       "deterministic": true
     },
     {
+      "name": "registro_versioni",
+      "description": "«Quali versioni ho approvato che non sono su main, cosa aspetta me e cosa rischia di perdersi?»\n\nIl registro delle versioni (R-446), accanto a lavoro_in_corso.py: una riga per versione in plans/registro-versioni.json con codice unico (NOME vN o S<n>), stato, sì di Jfs col link al messaggio, su main con la PR, percorso, thread, prossimo passo e, facoltativa, la lista dei dati obbligatori. Genera plans/REGISTRO-VERSIONI.md con in testa tre conteggi (approvate e non su main, aspettano Jfs, rischiano di perdersi). --porta-coda porta nel registro i file di /mnt/project-files/registro-versioni-coda/ (un JSON per thread). --senza-riga elenca PR in bozza, rami origin senza PR, rami locali non spinti di questo contenitore, cartelle condivise e bundle senza riga. --rapporto è il passo del lunedì, spento finché rapporto_settimanale non è true (--forza lo stampa una volta).",
+      "use_case": "«Quali versioni ho approvato che non sono su main, cosa aspetta me e cosa rischia di perdersi?»",
+      "invocation": "python3 scripts/registro_versioni.py [--check|--check-coda|--porta-coda|--senza-riga|--rapporto [--forza]]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "boolean",
+            "description": "Registro valido e pagina allineata, offline; esce 1."
+          },
+          "check-coda": {
+            "type": "boolean",
+            "description": "La forma dei file in coda; esce 1."
+          },
+          "porta-coda": {
+            "type": "boolean",
+            "description": "Porta la coda nel registro e rigenera la pagina; non scrive niente se la coda ha difetti."
+          },
+          "senza-riga": {
+            "type": "boolean",
+            "description": "Elenca ciò che esiste e non ha una riga."
+          },
+          "rapporto": {
+            "type": "boolean",
+            "description": "Il rapporto settimanale; spento di default, non scrive."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --rapporto: stampalo anche se è spento."
+          },
+          "coda": {
+            "type": "string",
+            "description": "La cartella della coda (default /mnt/project-files/registro-versioni-coda)."
+          },
+          "mnt": {
+            "type": "string",
+            "description": "La cartella condivisa dei thread (default /mnt/project-files)."
+          },
+          "giorni": {
+            "type": "integer",
+            "description": "Cartelle condivise con data negli ultimi N giorni; 0 = tutte."
+          },
+          "pr-json": {
+            "type": "string",
+            "description": "PR aperte da file invece della rete."
+          },
+          "offline": {
+            "type": "boolean",
+            "description": "Niente rete: le PR non si leggono."
+          },
+          "fetch": {
+            "type": "boolean",
+            "description": "Con --senza-riga o --rapporto: prima scarica i rami di origin."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Con --senza-riga: uscita JSON."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/REGISTRO-VERSIONI.md",
+        "plans/registro-versioni.json",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "ok, o rapporto spento",
+        "1": "registro o coda malformati, o pagina da rigenerare",
+        "2": "uso errato"
+      },
+      "deterministic": false
+    },
+    {
       "name": "regola_consulta",
       "description": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»\n\nConsulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
       "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
