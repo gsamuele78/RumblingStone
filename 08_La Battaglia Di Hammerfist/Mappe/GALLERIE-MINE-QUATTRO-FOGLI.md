@@ -1,7 +1,6 @@
 # GALLERIE DELLA MINA DI ARC-08: QUATTRO FOGLI
 
-> **Stato**: master delle mappe vere, allineato al disegno approvato `simboli-mappe/gallerie-v2/disegno.py` (griglia cella per cella). Ogni foglio è generato dal suo contratto JSON in `gallerie-mine/` (`compile_map_json.py`): non modificare la griglia a mano, rigenerala dal JSON. Scala 1,5 m a quadretto. Quote e misure che il testo non dà restano INFERRED. Il testo di DEF-2 non è toccato.
-> Quote e misure che il testo non dà restano INFERRED. Il testo di DEF-2 non è toccato.
+> **Stato**: master delle mappe vere, allineato al disegno approvato dal DM (griglia cella per cella). Al tavolo si usano i [fogli disegnati](gallerie-mine/tavole/README.md). Ogni foglio è generato dal suo contratto JSON in `gallerie-mine/` (`compile_map_json.py`): non modificare la griglia a mano, rigenerala dal JSON. Scala 1,5 m a quadretto. Quote e misure che il testo non dà restano INFERRED. Il testo di DEF-2 non è toccato.
 
 
 

@@ -8618,3 +8618,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i 216; nessuna riga nuova è confermata da PCGen sui requisiti.
 - **Rimandi:** R-406.
 - **Numero:** MS-0685.
+
+### MS-0687 · 2027-01-01 · R-268: le mappe delle gallerie di Zeth (HF-6)
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-268
+- **Temi:** mappe arc08 gallerie zeth HF-6 disegno curve torre ovest torre est runa
+- **Origine:** sì del DM del 26/12 al disegno senza texture.
+- **Testo:** entrano il master a griglia coi quattro contratti, i quattro disegni approvati senza modifiche e le copie DM e giocatori derivate dopo il sì. Al tavolo si usano i disegni a curve; la griglia tiene dati e misure. DEF-2 cambia solo la riga «Mappe» della Scena 5.
+- **Misura:** dai rami delle torri al pozzo dello Zeth-A il disegno accorcia (22,5 e 24 m su 48) e lo segna.
+- **Questioni aperte:** il DM non ha rivisto le copie derivate; CD 12 contro 14-15 sulla scalinata; l'ogre spremuto nello Zeth-A; la corda coi nodi senza simbolo.
+- **Rimandi:** R-268, MS-0645.
+- **Numero:** MS-0687.
