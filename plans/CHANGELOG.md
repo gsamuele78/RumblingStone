@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-245 (resta aperto): Azarr Kul a GS 18, archetipo Gigante nel motore, ADR-0122 e ADR-0128 accettati | [ADR-0122](adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) · [ADR-0128](adr/ADR-0128-ogni-scheda-dichiara-taglia-spazio-e-portata.md) · MS-0686 | 🟡 il blocco 2 passa; restano aperti i blocchi 1 e 3 e 19 schede senza GS da fonte |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: nomi dei talenti dei Supplementals | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0685 | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-423 (resta aperto): il rito al Cerchio Sacro e il debito di Thorik in un file solo | `P1C-Debito-della-Radice-SCENA.md` · MS-0684 | 🟡 scena scritta e rivista; mancano statblocchi dei drow, PE e tesoro, taratura |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-405: nomi dei talenti di Eberron | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0683 | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |
