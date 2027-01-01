@@ -517,5 +517,6 @@ def esporta(svg, base, dpi=150):
     open(base + ".pdf", "wb").write(doc.convert_to_pdf())
     doc[0].get_pixmap(dpi=dpi).save(base + ".png")
     Image.open(base + ".png").convert("L").save(base + "-grigio.png")
+    doc.close()
     os.remove(tmp)
     return base
