@@ -8676,7 +8676,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** R-446; `docs/how-to/GUIDA-LAVORO-IN-CORSO.md` §6.
 - **Numero:** MS-0689.
 
-### MS-0690 · 2027-01-01 · R-245: Azarr Kul a GS 18, il gigante letto dal motore, ADR-0122 e ADR-0128 accettati
+### MS-0690 · 2027-01-01 · R-373: gli autori delle icone sulle mappe v11
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-373
+- **Temi:** game-icons CC BY attribuzione autori mappe campali v11 sourcery
+- **Origine:** rilievo di Sourcery sulla PR 1206 e richiesta del coordinatore dell'1/1.
+- **Testo:** la riga in fondo ai fogli e `ATTRIBUZIONE.md` nominano Lorc, Delapouite, sbed, Skoll, Carl Olsen e Caro Asercion. Corretti anche la chiusura del documento in `esporta`, i selettori sconosciuti, la prova sulle sei mappe distinte e due docstring.
+- **Misura:** 14 disegni su 14 coincidono con le cartelle autore di `game-icons-transparent` 1.0.2, copia non ufficiale sul registro npm; le pagine di game-icons.net non sono state aperte (sito bloccato dalla rete). Su main nessun altro foglio con icone senza autore nominato nel repo.
+- **Questioni aperte:** il colophon dei volumi, quando si sceglie uno stemma alternativo CC BY, va controllato a parte.
+- **Rimandi:** R-373, MS-0688.
+
+### MS-0691 · 2027-01-01 · R-245: Azarr Kul a GS 18, il gigante letto dal motore, ADR-0122 e ADR-0128 accettati
 
 - **Data:** 2027-01-01
 - **PR:** —
@@ -8685,7 +8698,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** grado di sfida Azarr Kul gigante bruto deforme githyanki warpriest schede non verificabili volume taglia
 - **Origine:** Jfs il 31/12: «3 si con la consigliata» (i due ADR) e «adotta questa linea» (14° livello e Azarr Kul a 18).
 - **Testo:** Azarr Kul passa da GS 17 a 18 e la scheda cambia nome. Il motore legge l'archetipo Gigante (un grado in più); classi dichiarate per githyanki, warpriest di Tiamat e Collezionista senza toccare PF, CA e attacchi delle schede del 6/1.
-- **Misura:** 130 schede, 0 violazioni, 63 righe non verificabili, di cui 19 sul GS.
-- **Questioni aperte:** i numeri di Azarr al benchmark PF valgono 16-17 e il 18 è l'etichetta di regola; 19 schede aspettano un manuale o una scelta.
+- **Misura:** 131 schede, 0 violazioni; righe non verificabili da 71 (main) a 66, quelle sul GS da 26 a 20. Tre delle 66 vengono dalla scheda del doppelganger entrata su main (MS-0686).
+- **Questioni aperte:** i numeri di Azarr al benchmark PF valgono 16-17 e il 18 è l'etichetta di regola; 20 voci sul GS aspettano un manuale o una scelta.
 - **Rimandi:** R-245.
 - **Numero:** MS-0690.

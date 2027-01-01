@@ -97,12 +97,12 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2027-01-01 | … | R-407: capacità dei cammini e oggetti mitici di PF1e, per nome e numeri | 🟡 339 capacità e 104 oggetti; i bonus in prosa restano fuori |
 | 2027-01-01 | … | R-373 (resta aperto): lo stile di mappa v11 della battaglia campale | 🟡 sei mappe generate dal solo repo, uguali a quelle del 25/12; i libretti montano ancora lo stile precedente |
 | 2027-01-01 | … | R-446 (resta aperto): registro delle versioni e dati obbligatori delle schede e… | 🟡 registro con 77 righe e controllo in CI, liste dei sei eroi; rapporto settimanale spento, due dati in sospeso da Jfs |
-| 2027-01-01 | … | R-245 (resta aperto): Azarr Kul a GS 18, archetipo Gigante nel motore, ADR-0122… | 🟡 il blocco 2 passa; restano aperti i blocchi 1 e 3 e 19 schede senza GS da fonte |
+| 2027-01-01 | … | R-373 (resta aperto): autori delle icone sulle mappe v11 e rilievi di Sourcery | 🟡 sei autori nominati sui fogli e nel file di attribuzione; confronto su copia non ufficiale |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 690 voci, l'ultima MS-0690 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 691 voci, l'ultima MS-0691 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
