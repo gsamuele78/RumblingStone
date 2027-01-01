@@ -3,8 +3,8 @@
 
 # Registro delle versioni
 
-- **13** approvate e non su main
-- **21** aspettano Jfs
+- **14** approvate e non su main
+- **22** aspettano Jfs
 - **6** rischiano di perdersi
 
 Per indicare una versione si scrive il suo codice. Le schede dell'eroe sono `S1`,
@@ -29,6 +29,7 @@ non c'è.
 | **FUCINE-QUOTE v1** | Profondità delle fucine, Altare, Dauth | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGE9WHgWYo5EJEYydvzTqGXY`) | no | quote-mappe/fucine-quote.bundle | Chiudere RENDER-MAPPE | aprire la PR |
 | **ADR-VOLUME v1** | ADR-0122 e ADR-0128 (volume del DM, taglia sulle schede) | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGVwQEpop3ySFyPEFzp3Sqvm`) | no | ramo locale claude/r245 | Mettere in ordine | spingere il ramo (vedi C) |
 | **AZARR-GS18 v1** | Azarr Kul a GS 18 e gli scontri di ARC-09 tarati sul 14° livello | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGJqw3LfinnmebBLr32yB4V7`) | no | ramo locale claude/r245 (copia in ordine-repo-2026-12-30/rami/) | Mettere in ordine | PR al via del coordinatore |
+| **S26** | Scheda dell'eroe campale: base approvata, forma congelata | 2027-01-01 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGA4z1TAcn6MGZMo6AYgCjj9`) | no | campale-chiarezza-2026-12-31/libretto-v2/s26-hammerfist.pdf e s26-prove.pdf | Chiarezza campale | controllare e correggere i dati, integrare gesti e capacità dalle schede complete |
 
 ## Aspettano Jfs
 
@@ -53,6 +54,7 @@ non c'è.
 - **RAMI-VECCHI v1** (Mettere in ordine): I rami superati li cancelli tu?
 - **S18** (Chiarezza campale): La forma delle sei schede di Hammerfist ti va?
 - **S23** (Chiarezza campale): Il +4 di Resistere resta fuori dalla scheda? Difendere è solo l'ordine Resistere al reparto? (in sospeso in regole.toml)
+- **S27** (Chiarezza campale): Vanno bene la S27 e le due regole nuove per le prove?
 
 ## Rischiano di perdersi
 
@@ -108,7 +110,10 @@ non c'è.
 | **R424 v1** | MS-0686 (bc5beff1) e statblocco del doppelganger | 2027-01-01 | bozza | no | no | percorso non verificato | Conseguenze | salvare in un ramo spinto o in un bundle |
 | **ADR-CURVE v1** | Curve nel renderer, ADR-0202 (dd741554) | 2027-01-01 | bozza | no | no | percorso non verificato | Chiudere RENDER-MAPPE | salvare in un ramo spinto o in un bundle |
 | **COMMIT-SPARSI v1** | Commit 25a29366 e 306f0a4f (ARC-09), f07ff444 e 929d0219 (campale) | 2027-01-01 | bozza | no | no | percorso non verificato | Conseguenze | salvare in un ramo spinto o in un bundle |
-| **LIBRETTO-CAMPALE v2** | Libretto della battaglia campale in lavorazione; la sua base approvata è il libretto di 44 pagine (percorso non verificato) | 2027-01-01 | bozza | no | no | percorso non verificato | Chiarezza campale | ritrovare la base di 44 pagine e scriverne il percorso e il messaggio del sì |
+| **LIBRETTO-CAMPALE v2** | Libretto della battaglia campale, seconda versione; la sua base approvata è il libretto di 44 pagine (percorso non verificato) | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v2/LIBRETTO-CAMPALE-v2.pdf | Chiarezza campale | tenere per confronto |
+| **LIBRETTO-CAMPALE v3** | Libretto della battaglia campale, terza versione | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v3/LIBRETTO-CAMPALE-v3.pdf | Chiarezza campale | tenere per confronto |
+| **LIBRETTO-CAMPALE v4** | Libretto della battaglia campale, quarta versione | 2027-01-01 | superata | no | no | campale-chiarezza-2026-12-31/libretto-v4/LIBRETTO-CAMPALE-v4.pdf | Chiarezza campale | tenere per confronto |
+| **LIBRETTO-CAMPALE v5** | Libretto della battaglia campale, quinta versione (comparsa nella cartella il 1/1) | 2027-01-01 | bozza | no | no | campale-chiarezza-2026-12-31/libretto-v5/LIBRETTO-CAMPALE-v5.pdf | Chiarezza campale | confermare col thread che l'ha scritta |
 
 ## Le schede dell'eroe non in testa
 
@@ -136,3 +141,5 @@ non c'è.
 | **S21** | prima versione di S6, quattro eroi | 2026-12-31 | mostrata | no | no | campale-chiarezza-2026-12-31/pacchetto-6-gennaio-da-guardare.pdf p42-43 | Chiarezza campale | dire se è quella che intendi |
 | **S22** | foglio completo: round, nemici, reparto con ordini, azioni (Harbek; quattro eroi, ponte e battaglia; stessa forma di S11) | 2026-12-31 | mostrata | no | no | campale-chiarezza-2026-12-31/giro-dadi/tutto-da-guardare.pdf p6-15, 21-30 | Chiarezza campale | dire se è quella che intendi |
 | **S23** | Scheda dell'eroe nuova, in preparazione. La scheda nuova si controlla con le liste di S2 (verifica_dati_scheda.py); due dati in sospeso: p-resistere-4 e azione-difendere<br>dati: `docs/reference/dati-obbligatori/eroe-yrsa.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-harbek.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-dara.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-nala.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-borin.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-ragnhild.toml` | 2027-01-01 | bozza | no | no | percorso non verificato | Chiarezza campale | mostrarla a Jfs dopo il controllo dei dati |
+| **S25** | Scheda vecchia per Dara e Nala (a p. 1 anche Yrsa e Harbek), prima della passata sull'italiano. Il codice S24 non è mai esistito: saltato, non si usa | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/prima-italiano-31-dicembre/18-eroi-scheda-campale.pdf | Chiarezza campale | superata da S26 se Jfs non dice altro |
+| **S27** | Scheda dell'eroe con due regole nuove per le prove | 2027-01-01 | mostrata | no | no | campale-chiarezza-2026-12-31/libretto-v3/s27-hammerfist.pdf e s27-prove.pdf | Chiarezza campale | aspetta Jfs |

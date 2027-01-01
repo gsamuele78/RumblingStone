@@ -998,16 +998,91 @@
       "nota": "La scheda nuova si controlla con le liste di S2 (verifica_dati_scheda.py); due dati in sospeso: p-resistere-4 e azione-difendere"
     },
     {
+      "codice": "S25",
+      "che_cosa": "Scheda vecchia per Dara e Nala (a p. 1 anche Yrsa e Harbek), prima della passata sull'italiano",
+      "data": "2026-12-31",
+      "stato": "mostrata",
+      "approvata_da_jfs": false,
+      "su_main": false,
+      "percorso": "battaglia-campale/da-stampare-6-gennaio/prima-italiano-31-dicembre/18-eroi-scheda-campale.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "superata da S26 se Jfs non dice altro",
+      "nota": "Il codice S24 non è mai esistito: saltato, non si usa"
+    },
+    {
+      "codice": "S26",
+      "che_cosa": "Scheda dell'eroe campale: base approvata, forma congelata",
+      "data": "2027-01-01",
+      "stato": "approvata",
+      "approvata_da_jfs": true,
+      "su_main": false,
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v2/s26-hammerfist.pdf e s26-prove.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "controllare e correggere i dati, integrare gesti e capacità dalle schede complete",
+      "link": "cmsg_019sykApdKEBBe8D8NJyiFEGA4z1TAcn6MGZMo6AYgCjj9"
+    },
+    {
+      "codice": "S27",
+      "che_cosa": "Scheda dell'eroe con due regole nuove per le prove",
+      "data": "2027-01-01",
+      "stato": "mostrata",
+      "approvata_da_jfs": false,
+      "su_main": false,
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v3/s27-hammerfist.pdf e s27-prove.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "aspetta Jfs",
+      "aspetta_jfs": "Vanno bene la S27 e le due regole nuove per le prove?"
+    },
+    {
       "codice": "LIBRETTO-CAMPALE v2",
-      "che_cosa": "Libretto della battaglia campale in lavorazione; la sua base approvata è il libretto di 44 pagine (percorso non verificato)",
+      "che_cosa": "Libretto della battaglia campale, seconda versione; la sua base approvata è il libretto di 44 pagine (percorso non verificato)",
+      "data": "2027-01-01",
+      "stato": "superata",
+      "approvata_da_jfs": false,
+      "su_main": false,
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v2/LIBRETTO-CAMPALE-v2.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "tenere per confronto"
+    },
+    {
+      "codice": "LIBRETTO-CAMPALE v3",
+      "che_cosa": "Libretto della battaglia campale, terza versione",
+      "data": "2027-01-01",
+      "stato": "superata",
+      "approvata_da_jfs": false,
+      "su_main": false,
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v3/LIBRETTO-CAMPALE-v3.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "tenere per confronto"
+    },
+    {
+      "codice": "LIBRETTO-CAMPALE v4",
+      "che_cosa": "Libretto della battaglia campale, quarta versione",
+      "data": "2027-01-01",
+      "stato": "superata",
+      "approvata_da_jfs": false,
+      "su_main": false,
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v4/LIBRETTO-CAMPALE-v4.pdf",
+      "thread": "Chiarezza campale",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
+      "prossimo": "tenere per confronto"
+    },
+    {
+      "codice": "LIBRETTO-CAMPALE v5",
+      "che_cosa": "Libretto della battaglia campale, quinta versione (comparsa nella cartella il 1/1)",
       "data": "2027-01-01",
       "stato": "bozza",
       "approvata_da_jfs": false,
       "su_main": false,
-      "percorso": "percorso non verificato",
+      "percorso": "campale-chiarezza-2026-12-31/libretto-v5/LIBRETTO-CAMPALE-v5.pdf",
       "thread": "Chiarezza campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
-      "prossimo": "ritrovare la base di 44 pagine e scriverne il percorso e il messaggio del sì"
+      "prossimo": "confermare col thread che l'ha scritta"
     }
   ]
 }
