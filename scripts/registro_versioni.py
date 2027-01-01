@@ -138,7 +138,7 @@ def valida(dati: object, radice: Path = RADICE) -> "list[str]":
             errori.append(f"{nome}: stato «approvata» senza approvata_da_jfs")
         if v.get("su_main") is True and not PR.search(str(v.get("pr", ""))):
             errori.append(f"{nome}: su_main sì senza la PR (#NNN)")
-        if "dati_obbligatori" in v and not (liste := _liste(v)):
+        if "dati_obbligatori" in v and not _liste(v):
             errori.append(f"{nome}: dati_obbligatori vuoto o non è un percorso né una lista di percorsi")
         for dati_obb in _liste(v):
             p = Path(dati_obb)
