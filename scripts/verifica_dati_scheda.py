@@ -7,7 +7,8 @@ e ogni regola che la sua scheda deve dare al giocatore, con il contesto
 (comune, hammerfist, prove), la fonte e la regex che lo cerca, ancorata alla sua
 etichetta. Le regole uguali per tutti stanno in un file incluso. Un dato
 assente boccia la scheda, a meno che la lista non lo dichiari [[tolto]] con il
-perché e il messaggio (cmsg_) che lo approva. Non giudica la leggibilità,
+perché e il messaggio (cmsg_) che lo approva, o [[sospeso]] con il perché:
+una regola da confermare, stampata a ogni lancio, che non boccia. Non giudica la leggibilità,
 l'impaginazione né se le regole sono giuste.
 
     python3 scripts/verifica_dati_scheda.py LISTA.toml SCHEDA.pdf \
@@ -83,8 +84,11 @@ def carica(percorso: Path, contesto: str) -> dict:
         if v != "manca" and not _CMSG.search(v):
             raise ErroreUso(f'{percorso}: {chiave} è un id cmsg_ oppure "manca"')
     dati = list(lista.get("dato", []))
+    sospesi = list(lista.get("sospeso", []))
     for nome in scheda.get("include", []):
-        dati += toml(percorso.parent / nome).get("dato", [])
+        incluso = toml(percorso.parent / nome)
+        dati += incluso.get("dato", [])
+        sospesi += incluso.get("sospeso", [])
     richiesti = ("id", "nome", "cerca", "contesto", "fonte")
     if not dati or any(not all(d.get(c) for c in richiesti) for d in dati):
         raise ErroreUso(f"{percorso}: servono [[dato]] con {', '.join(richiesti)}")
@@ -96,7 +100,10 @@ def carica(percorso: Path, contesto: str) -> dict:
         raise ErroreUso(f"{percorso}: dati assenti o con lo stesso id nel contesto {contesto}")
     for d in dati:
         d["_re"] = regex(d["cerca"], f"dato {d['id']}", re.IGNORECASE)
+    if any(s.get("dato") not in tutti or not s.get("perche") for s in sospesi):
+        raise ErroreUso(f"{percorso}: [[sospeso]] vuole il dato di un [[dato]] e il perche")
     lista["dato"], lista["tutti"] = dati, tutti
+    lista["sospeso"] = {s["dato"]: s["perche"] for s in sospesi}
     return lista
 
 
@@ -245,8 +252,11 @@ def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str,
                      if Path(scheda["base"]).name in d["fonte"] and not d["_re"].search(parte_base)]
 
     assenti = [d for d in dati if not d["_re"].search(parte)]
+    sospesi = lista["sospeso"]
     for d in assenti:
-        if d["id"] in tolti:
+        if d["id"] in sospesi:
+            print(f"IN SOSPESO, regola da confermare: {d['id']}: {d['nome']}: {sospesi[d['id']]}")
+        elif d["id"] in tolti:
             t = tolti[d["id"]]
             print(f"tolto (approvato {t['approvato']}): {d['id']}: {t['perche']}")
         else:
@@ -270,6 +280,7 @@ def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str,
             print("AVVISO, numeri della base non trovati (non boccia): " + ", ".join(spariti))
     presenti = len(dati) - len(assenti)
     print(f"{scheda['id']} [{scheda['codice']}] {contesto}, {nuova.name}: {presenti}/{len(dati)} dati presenti, "
+          + (f"{n} in sospeso, " if (n := sum(d["id"] in sospesi for d in assenti)) else "")
           + ("BOCCIATA" if problemi else "ACCETTATA"))
     return 1 if problemi else 0
 

@@ -263,3 +263,15 @@ def test_vale_per_un_reparto_con_un_altro_toml(tmp_path):
     r = subprocess.run([sys.executable, str(SCRIPT), str(lista), str(scheda), "--contesto", "prove"],
                        capture_output=True, text=True)
     assert r.returncode == 1 and "MANCA du" in r.stdout and "MANCA au" not in r.stdout
+
+
+def test_sospeso_non_boccia_e_si_vede(tmp_path):
+    sospeso = '[[sospeso]]\ndato = "difesa"\nperche = "regola da confermare"\n'
+    r = lancia(tmp_path, "YRSA punti ferita 114", tolti=sospeso)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "IN SOSPESO" in r.stdout and "1 in sospeso" in r.stdout
+
+
+def test_sospeso_senza_perche_e_errore(tmp_path):
+    r = lancia(tmp_path, "YRSA punti ferita 114 difesa 32", tolti='[[sospeso]]\ndato = "difesa"\n')
+    assert r.returncode == 2
