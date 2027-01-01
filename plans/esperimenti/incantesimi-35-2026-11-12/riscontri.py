@@ -97,6 +97,8 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
             with zipfile.ZipFile(z) as arch:
                 for n in arch.namelist():
                     if n.lower().endswith(".pdf") and "errata" in n.lower():
+                        if arch.getinfo(n).file_size > 100_000_000:   # un'errata è di pochi MB
+                            raise SystemExit(f"{z.name}: {n} troppo grande per un'errata")
                         (Path(t) / Path(n).name).write_bytes(arch.read(n))
         err = [(f.stem, _pdf(f)) for f in sorted(Path(t).glob("*.pdf"))]
     out: dict = {}

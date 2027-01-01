@@ -109,7 +109,10 @@ def mancanti(cartella: Path) -> "list[tuple[str, str, str]]":
 
 
 def _slug(percorso: str) -> str:
-    return percorso.split("/")[-2]
+    s = percorso.split("/")[-2]
+    if "\\" in s or s in ("", ".", ".."):        # diventa un nome di file nella cache
+        raise SystemExit(f"percorso inatteso nella lista: {percorso!r}")
+    return s
 
 
 def pagina(cartella: Path, slug: str) -> str:
@@ -256,7 +259,9 @@ def main(argv: "list[str]") -> int:
         ok = ESCE.exists() and ESCE.read_text(encoding="utf-8") == testo
         print("✓ aggiornato" if ok else "✗ da rigenerare")
         return 0 if ok else 1
-    ESCE.write_text(testo, encoding="utf-8")
+    bozza = ESCE.with_name(ESCE.name + ".bozza")   # il file pubblicato si cambia in un colpo
+    bozza.write_text(testo, encoding="utf-8")
+    bozza.replace(ESCE)
     print(testo.splitlines()[3])
     return 0
 
