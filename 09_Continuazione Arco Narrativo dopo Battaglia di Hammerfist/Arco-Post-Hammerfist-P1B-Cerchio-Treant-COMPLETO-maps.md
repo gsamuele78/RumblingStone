@@ -65,12 +65,14 @@ TIMING ORDA (Day 19-25):
 MISSIONI SECONDARIE DISPONIBILI (HEX):
 - C07 + D08 + G06: Sabotare campi drow (riduce forze orda -90 combattenti)
 - G03: Salvare sopravvissuti Emberhold (20 civili nascosti)
-- E10 → H10: Scorta rifugiati a Nimon's Gap (rallenta avanzata orda)
+- E10 → Rethmar: Scorta rifugiati (Nimon's Gap è caduta il Giorno 20)
 ```
 
 ---
 
 ## ARRIVO AL CERCHIO SACRO (Day 24 Sera, ore 18:00)
+
+`[CANONE — DM 2026-12-26, R-382]` Nimon's Gap cade il Giorno 20; il rito del Cerchio è la mattina del Giorno 25.
 
 ### Mappa Cerchio Sacro Dettagliata (60m diameter = 40×40 griglia 1.5m)
 

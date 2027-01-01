@@ -173,6 +173,8 @@ SPECIALITÀ:
 
 ### Setup Mattina Day 25 (ore 08:00)
 
+`[CANONE — DM 2026-12-26, R-382]` Il rito è al Giorno 25; Nimon's Gap è caduta il Giorno 20.
+
 **After Long Rest:**
 - PG recovery completo (HP, spells, abilities)
 - **Hella Preparation:** Deve studiare rune menhir (1 ora, Knowledge Nature DC 18)
