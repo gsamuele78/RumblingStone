@@ -8605,6 +8605,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** statblocchi dei drow, PE e tesoro, taratura di letalità non applicata, stato sul ramo di gruppo (eco E-07g col prezzo vecchio); quando si purifica il seme; se la luce del mattino pesa sui drow; che cosa interrompe il rito (proposta nel testo).
 - **Numero:** MS-0684.
 
+### MS-0685 · 2027-01-01 · R-406: i talenti dei Supplementals, per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-406
+- **Temi:** talenti supplementals oltre srd nomi unearthed arcana solo nome fonte secondaria
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** stesso estrattore di R-404, solo nomi, manuale, pagina e requisiti fatti di numeri e nomi. Di Unearthed Arcana entra il solo nome (`solo_nome`). Un requisito del solo sito non fa violazione.
+- **Misura:** nomi dei Supplementals mancanti da 280 a 0 su 1.982; 280 righe nuove, 216 da confermare, 57 di Unearthed Arcana.
+- **Questioni aperte:** la seconda fonte per i 216; nessuna riga nuova è confermata da PCGen sui requisiti.
+- **Rimandi:** R-406.
+- **Numero:** MS-0685.
+
 ### MS-0686 · 2027-01-01 · L'anello nello Zaino e il colpo del doppelganger
 
 - **Data:** 2027-01-01
