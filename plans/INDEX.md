@@ -98,6 +98,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2027-01-01, R-446, ADR-0209: registro delle versioni e controllo dei dati obbligatori delle schede eroe; restano a Jfs i due dati in sospeso e il rapporto settimanale, spento; MS-0689)_
 - ⬜ _(2027-01-01, R-445: legenda della MAPPA 5 allineata al testo; resta al DM la distanza dello schieramento; MS-0680)_
 - ⬜ _(2026-12-31, R-440, ADR-0207 proposta: registro unico delle basi approvate di immagini e mappe; foglio confermato il 31/12; restano le categorie senza base e il controllo `basi_approvate.py --check`)_
 - ⬜ _(2026-12-30, ADR-0204 proposta: le regole mancanti entrano a release con un elenco chiuso, nodi R-397…R-408 e release v1.7.0 e v1.8.0 nel registro; restano a Jfs l'ok e R-322, MS-0648)_
@@ -105,7 +106,7 @@
 - ⬜ _(2026-12-26, R-151: la cronologia di ADR-0164 è nei file; restano il +190 di loxo e centauri (card a Jfs), il convoglio da Dauth Day 33 o 36, l'EL delle scene a livello 13 e il controllo delle voci da main dal 4/1/2027; MS-0635)_
 - ⬜ _(2026-12-26, R-382: aperto il nodo sugli scontri dell'arco 09 da tarare al 13°, sulle date del rito e di Nimon's Gap e sulle forze dell'orda nei file dell'assedio; MS-0637)_
 - ⬜ _(2026-12-25, R-267: Scena 4 di ARC-08 con la salita sui quattro fogli e i rinforzi del torrione in due ondate, orda a 900; restano le scelte del coordinatore e del thread da confermare, i TS del goblin in `ARC08-19`; MS-0629)_
-- ⬜ _(2026-12-24, R-364..R-374: battaglia campale ARC-08; libretto, booklet del DM, mappe e fascicoli di prova in proposta, letti solo da lettori simulati; manca la prova del 6/1/2027, MS-0608; il 25/12 mappe a parte, scaramucce A e B e libretti corretti dopo la prova generale simulata, MS-0633)_
+- ⬜ _(2026-12-24, R-364..R-374: battaglia campale ARC-08; libretto, booklet del DM, mappe e fascicoli di prova in proposta, letti solo da lettori simulati; manca la prova del 6/1/2027, MS-0608; il 25/12 mappe a parte, scaramucce A e B e libretti corretti dopo la prova generale simulata, MS-0633; il 1/1/2027 lo stile di mappa v11 entra nel repo, MS-0688; poi gli autori delle icone sui fogli, MS-0690)_
 - ⬜ _(2026-12-24, stampa dell'ARC-08: si compilano schede dei pregen, eroi del DM e handout; le serate 1 e 2 vanno in una PR a parte dopo la prova della campale del 6 gennaio; il nodo «Stampa dell'ARC-08» è da proporre, MS-0607)_
 - ⬜ _(2026-12-24, R-056: nel Drappo DM le righe sotto 7 pt passano da 29 a 0; Jfs approva le pagine; restano due riquadri che salgono sopra il testo che li precede e le mappe di Abbazia e Palio, MS-0597)_
 - ⬜ _(2026-12-24, R-356, ADR-0200 proposta: in sola lettura il server dei tool nega tutto salvo `scripts/sola_lettura.toml`, 163 → 75 tool; manca l'ok di Jfs, e i tool negati di uso comune si riammettono con la prova, MS-0591)_

@@ -1807,7 +1807,7 @@ repo scritto con altre parole.
 - **Temi:** tattiche villain sethrax torneo azarr-kul ushgar ghaurush rethmar arc09 coerenza decisioni-dm simulazione
 - **Origine:** riga del 2026-11-17 «Tattiche di villain e PNG, ARC-09 lotto 4 (Sethrax, Azarr Kul, Ushgar)» in `plans/CHANGELOG.md`
 - **Testo:** il primo round di Sethrax dopo lo smascheramento era scritto in due modi: il Bestiario e lo statblocco completo lo fanno teletrasportare al piedistallo dell'Orbe con *Psionic Dimension Door* dopo *Mental Barrier*; PARTE3 lo faceva correre a piedi. PARTE3 stessa rimanda allo statblocco. Il DM ha scelto sulla card del 15/11 la consigliata: vale il Bestiario, e PARTE3 è allineata con una riga di storico. Nello stesso lotto Azarr Kul e Ushgar sono stati misurati sul motore comune: per tutti e due la tattica scritta è la migliore di tre e non cambia; Azarr Kul ha ora una riga su cosa sa dei PG (`[INFERRED]`). Ghaurush non si misura, perché il motore non ha muri né nebbie: le sue schede hanno già una tattica che tiene conto di Hella e dell'Anello di Artemis.
-- **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-Tordek-PARTE3-Giorno3-Finale-e-Invasione.md` r.124 · `Bestiario/villain/Sethrax_il_Velato/Sethrax.md` (Round 1) · `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md` (Tattiche, Misura) · `Bestiario/villain/Ushgar_Occhio_Reso/ushgar-occhio-reso-cr13.md` (Tattiche, Misura) · `plans/esperimenti/tattiche-2026-11-15/profili_villain.py` (scontri `azarr-kul-rethmar`, `ushgar-carica`)
+- **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-Tordek-PARTE3-Giorno3-Finale-e-Invasione.md` r.124 · `Bestiario/villain/Sethrax_il_Velato/Sethrax.md` (Round 1) · `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md` (Tattiche, Misura) · `Bestiario/villain/Ushgar_Occhio_Reso/ushgar-occhio-reso-cr13.md` (Tattiche, Misura) · `plans/esperimenti/tattiche-2026-11-15/profili_villain.py` (scontri `azarr-kul-rethmar`, `ushgar-carica`)
 - **Solo qui:** la scelta non è stata misurata col simulatore: nel primo round Sethrax non attacca il party, quindi il rischio per i PG non cambia. Il teletrasporto lo espone sul piedistallo a un attacco preparato, che è l'occasione di cattura su cui conta MS-0157 per Ozyrrandion. Numeri, 20.000 prove, seme 1372, PG della carta del 05/11. Azarr Kul (pre-buff, senza Avatar, erinni e luogotenenti, contingenza della parola del ritorno): con la tattica scritta Azarr Kul è ucciso nel 30% dei casi e almeno un PG muore nel 76%; aprendo con *ferire* su Thorik è ucciso nel 52% e un PG muore nel 75%; con *ferire* su Hella al round 2 un PG muore nell'80%, ma i PG finiscono con il 58% dei pf invece del 48%. Ushgar da solo muore sempre, in 1,8 round: un PG muore nel 5% degli scontri se punta Hella, nel 2% se punta Artemis in volo, nell'1% con l'Attacco Poderoso solo contro CA 22 o meno.
 
 ### MS-0159 · 2026-11-17 · I villain senza duello di ARC-09 completano lo schema
@@ -8618,6 +8618,91 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i 216; nessuna riga nuova è confermata da PCGen sui requisiti.
 - **Rimandi:** R-406.
 - **Numero:** MS-0685.
+
+### MS-0686 · 2027-01-01 · L'anello nello Zaino e il colpo del doppelganger
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-424
+- **Temi:** arc09 anello zaino doppelganger dauth zalkatar sonjak caccia artemis
+- **Origine:** scelte del DM del 30/12: zaino, doppelganger, legame coi drow, caccia senza anello.
+- **Testo:** traccia del DM con ascolto, colpo, difese e le fini; vale se Artemis tiene l'anello nello zaino e la Torre non è stata giocata; le probabilità usano i tiri salvezza delle schede di carta. Il sicario ha la sua scheda (`Bestiario/villain/doppelganger-sicario-cr13.md`, doppelganger SRD + Ladro 10 come classe associata, GS 13) e la Torre (PARTE4-FINALE) rimanda alla traccia.
+- **Misure:** Individuazione dei pensieri CD 20: 55% a scena, circa 9 su 10 in tre scene. Colpo contro CA 21 sprovvista 17 su 20; Artemis sviene circa 4 volte su 10. Veleno CD 18 come al Cerchio (non SRD), 1d4 ore di svenimento e 2d4 di Forza.
+- **Lettura a freddo:** fatta da `lettore-a-freddo` come DM; come giocatore solo sul box. I rilievi sono corretti nel testo.
+- **Questioni aperte:** nessun collaudo al tavolo; INFERRED nella scheda: la classe (Ladro 10, la traccia dice solo «ladro»; ladro 8 darebbe GS 11) e le tre abilità di Maestria delle abilità.
+- **Numero:** MS-0686.
+
+### MS-0687 · 2027-01-01 · R-407: il mitico di PF1e oltre gli incantesimi
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204, ADR-0126
+- **Nodo:** R-407
+- **Temi:** pf1e mitico cammini capacità oggetti mitici prd
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** le capacità mitiche (cammino e tier) e gli oggetti mitici entrano per nome e numeri da book-ma.db del PRD, mai il testo. Restano fuori le voci «ability» di mostri, talenti e regole dei mostri.
+- **Misura:** 339 capacità e 104 oggetti; il lettore `dm.py regola mitico --sistema pf1e` le mostra.
+- **Questioni aperte:** i bonus scritti dentro la prosa.
+- **Rimandi:** R-407.
+- **Numero:** MS-0687.
+
+### MS-0688 · 2027-01-01 · R-373: lo stile di mappa v11 entra nel repo
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-373
+- **Temi:** battaglia campale mappe stile v11 game-icons ritratti pregen
+- **Origine:** scelta di Jfs del 25/12 (stile della mappa v11 per tutte le battaglie campali); salvataggio chiesto dal coordinatore l'1/1.
+- **Testo:** in `mappe/stile-v11/` stanno la libreria di stile e i due generatori. Le icone usate sono copiate in `icone.json` (CC BY 3.0) e i ritratti si ritagliano da quelli del repo: le mappe escono senza scaricare niente. I generatori precedenti in `mappe/` restano, perché i libretti montano quelli.
+- **Misura:** sei mappe rigenerate, 0,00% di pixel diversi oltre soglia 40 dalle versioni del 25/12.
+- **Questioni aperte:** passare i libretti a queste mappe.
+- **Rimandi:** R-373, MS-0633.
+- **Numero:** MS-0688.
+
+### MS-0689 · 2027-01-01 · R-446: registro delle versioni e dati obbligatori delle schede eroe
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0209
+- **Nodo:** R-446
+- **Temi:** registro versioni codici bozze approvate non su main schede eroe dati obbligatori campale +4 resistere difendere coda rapporto settimanale
+- **Origine:** Jfs 1/1 (rapporto di ciò che è in bozza e un modo per indicare le versioni; sì allo schema coi controlli, cmsg_019sykApdKEBBe8D8NJyiFEGApaiCN3zvYhjRspu5zM8x3); code dei thread del registro e delle bozze perse; collocazione C-a00e57bc (proposta ondata I, nodo messo in F).
+- **Testo:** le schede campali hanno perso dati perché nelle istruzioni non c'erano base approvata né elenco dei dati, le richieste di taglio avevano un tetto di parole, le misure premiavano il togliere e il lavoro era fuori da git. Controllo aggiunto: `verifica_dati_scheda.py`, liste dei sei eroi ricavate da fonti indipendenti dal foglio 18, con prova di cancellazione, `--base`/`--tutto-base` e `[[sospeso]]`. Base di forma indicata da Jfs: la scheda del reparto (cmsg_019sykApdKEBBe8D8NJyiFEGT67MDAQTeTEoh8ZBTYvedQ). Il +4 del reparto che resiste non l'aveva tolto nessuna decisione: si è perso nel passaggio al d6. «Difendere» sulla scheda è l'ordine Resistere al reparto, senza regola nuova (scelta del coordinatore, reversibile, come una azione a round e il ritorno di urgenza e duello sulla scheda). Il registro è `registro_versioni.py`, accanto a `lavoro_in_corso.py`, con coda in JSON; prima versione e inventario in `/mnt/project-files/registro-bozze-2027-01-01/`.
+- **Dati e forma:** le liste separano i dati di gioco, obbligatori per ogni scheda, dagli elementi di forma, chiesti solo alle schede dalla S26 (`forma` nel registro, `--forma`). Al foglio del 25/12 mancano la ferita -2 e i 3d6 per tutti e sei, e il tiro salvezza per Ragnhild.
+- **Misura:** col foglio approvato del 25/12 (cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy) in PDF intero: Yrsa 50/52, Harbek 50/52, Dara 48/50, Nala 46/48, Borin 48/50, Ragnhild 40/43 con le liste di allora (testa 6354af08). Con le liste del ramo, che chiedono anche la forma nuova, lo stesso foglio è bocciato: in `hammerfist` Yrsa 52/57, Harbek 52/57, Dara 50/55, Nala 48/53, Borin 50/55, Ragnhild 43/48. Registro: 77 righe, 13 approvate e non su main. Col +4, «sempre Resistere» nel mulino passa da 75,1 a 82,4 (res4.txt righe 1-2).
+- **Questioni aperte:** codice della base; conferma del +4 e della regola di «Difendere» per l'eroe, che nelle fonti non c'è; se il +4 resta fuori anche da S5; rapporto settimanale, spento; passo nell'audit del lunedì.
+- **Rimandi:** R-446; `docs/how-to/GUIDA-LAVORO-IN-CORSO.md` §6.
+- **Numero:** MS-0689.
+
+### MS-0690 · 2027-01-01 · R-373: gli autori delle icone sulle mappe v11
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-373
+- **Temi:** game-icons CC BY attribuzione autori mappe campali v11 sourcery
+- **Origine:** rilievo di Sourcery sulla PR 1206 e richiesta del coordinatore dell'1/1.
+- **Testo:** la riga in fondo ai fogli e `ATTRIBUZIONE.md` nominano Lorc, Delapouite, sbed, Skoll, Carl Olsen e Caro Asercion. Corretti anche la chiusura del documento in `esporta`, i selettori sconosciuti, la prova sulle sei mappe distinte e due docstring.
+- **Misura:** 14 disegni su 14 coincidono con le cartelle autore di `game-icons-transparent` 1.0.2, copia non ufficiale sul registro npm; le pagine di game-icons.net non sono state aperte (sito bloccato dalla rete). Su main nessun altro foglio con icone senza autore nominato nel repo.
+- **Questioni aperte:** il colophon dei volumi, quando si sceglie uno stemma alternativo CC BY, va controllato a parte.
+- **Rimandi:** R-373, MS-0688.
+- **Numero:** MS-0690.
+
+### MS-0691 · 2027-01-01 · R-245: Azarr Kul a GS 18, il gigante letto dal motore, ADR-0122 e ADR-0128 accettati
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0122, ADR-0128
+- **Nodo:** R-245
+- **Temi:** grado di sfida Azarr Kul gigante bruto deforme githyanki warpriest schede non verificabili volume taglia
+- **Origine:** Jfs il 31/12: «3 si con la consigliata» (i due ADR) e «adotta questa linea» (14° livello e Azarr Kul a 18).
+- **Testo:** Azarr Kul passa da GS 17 a 18 e la scheda cambia nome. Il motore legge l'archetipo Gigante (un grado in più); classi dichiarate per githyanki, warpriest di Tiamat e Collezionista senza toccare PF, CA e attacchi delle schede del 6/1.
+- **Misura:** 131 schede, 0 violazioni; righe non verificabili da 71 (main) a 66, quelle sul GS da 26 a 20. Tre delle 66 vengono dalla scheda del doppelganger entrata su main (MS-0686).
+- **Questioni aperte:** i numeri di Azarr al benchmark PF valgono 16-17 e il 18 è l'etichetta di regola; 20 voci sul GS aspettano un manuale o una scelta.
+- **Rimandi:** R-245.
+- **Numero:** MS-0691.
 
 ### MS-0693 · 2026-12-31 · Metri delle fucine di Hammerfist, di Terros e di Dauth sui cartigli
 

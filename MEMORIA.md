@@ -93,16 +93,16 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2027-01-01 | … | R-404: nomi dei talenti dei Forgotten Realms e di Dragonlance | 🟡 mancanti da 59 a 0; 36 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2027-01-01 | … | R-405: nomi dei talenti di Eberron | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2027-01-01 | … | R-406: nomi dei talenti dei Supplementals | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |
-| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-396: regola mista per le immagini grandi (doppia pagina se la piega non tocca… | ✅ scelta di Jfs del 31/12; test dei booklet e del fregio verdi; il volume di tavole resta da approvare |
-| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: i pregen partono dal 14° pulito (91.000 PX dopo il salto del Rubino) e n… | ✅ scelta del DM del 31/12, sostituisce il 15° al primo riposo; 🟡 ARC-09 lo allinea un altro lotto e il registro del ramo di gruppo aspetta il DM |
-| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
-| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
-| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
+| 2027-01-01 | … | R-424 (resta aperto): l'anello nello Zaino reclamato dal doppelganger al Torneo… | 🟡 traccia e statblocco del sicario (GS 13) scritti, rimando dalla Torre, correzioni dalla lettura a freddo (il giocatore solo per il box); restano il collaudo… |
+| 2027-01-01 | … | R-407: capacità dei cammini e oggetti mitici di PF1e, per nome e numeri | 🟡 339 capacità e 104 oggetti; i bonus in prosa restano fuori |
+| 2027-01-01 | … | R-373 (resta aperto): lo stile di mappa v11 della battaglia campale | 🟡 sei mappe generate dal solo repo, uguali a quelle del 25/12; i libretti montano ancora lo stile precedente |
+| 2027-01-01 | … | R-446 (resta aperto): registro delle versioni e dati obbligatori delle schede e… | 🟡 registro con 77 righe e controllo in CI, liste dei sei eroi; rapporto settimanale spento, due dati in sospeso da Jfs |
+| 2027-01-01 | … | R-373 (resta aperto): autori delle icone sulle mappe v11 e rilievi di Sourcery | 🟡 sei autori nominati sui fogli e nel file di attribuzione; confronto su copia non ufficiale |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 686 voci, l'ultima MS-0693 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 692 voci, l'ultima MS-0693 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
