@@ -230,7 +230,7 @@ def scrivi(voci: dict, classi_note: "set[str]") -> str:
 def scarica(cartella: Path) -> None:
     def prendi(url: str, dest: Path) -> None:
         if not dest.exists() or not dest.stat().st_size:
-            subprocess.run(["curl", "-sS", "--retry", "3", "-m", "60", "-o", str(dest), url], check=False)
+            subprocess.run(["curl", "-sS", "-f", "--retry", "3", "-m", "60", "-o", str(dest), url], check=False)
     (cartella / "pagine").mkdir(parents=True, exist_ok=True)
     prendi(SITO + "index.html", cartella / "spells.1.html")
     prima = (cartella / "spells.1.html").read_text(encoding="utf-8", errors="replace")

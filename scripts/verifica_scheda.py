@@ -777,6 +777,24 @@ def _solo_dal_sito(sistema: str) -> "frozenset[str]":
 
 
 @lru_cache(maxsize=None)
+def _coppie_dal_sito(sistema: str) -> "frozenset[tuple[str, str]]":
+    """Le coppie (classe, nome) il cui livello viene solo da `liste_nomi`: un nome può
+    stare in una lista di PCGen per una classe e avere dal solo sito il livello di un'altra."""
+    import lessico_regole as LR
+    from dmcore import sistemi as S
+    d = S.dati(sistema, "creature.liste_incantesimi")
+
+    def coppie(*gruppi: str) -> "set[tuple[str, str]]":
+        return {(c, LR.norma(n)) for g in gruppi for c, livelli in d.get(g, {}).items()
+                for voci in livelli.values() for n in voci}
+    vecchie = coppie("liste", "liste_manuali", "liste_dndtools")
+    nuove = coppie("liste_nomi") - vecchie
+    for classe, altre in d.get("liste_prese", {}).items():
+        nuove |= {(classe, n) for c, n in list(nuove) if c in altre and (classe, n) not in vecchie}
+    return frozenset(nuove)
+
+
+@lru_cache(maxsize=None)
 def _classi_dei_manuali(sistema: str) -> "list[tuple[re.Pattern, str]]":
     """Le classi con una lista che l'SRD non ha, come le nomina una scheda: il nome
     inglese e, dove il lessico lo dà, quello italiano. Le più lunghe per prime
@@ -903,7 +921,8 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
             k = LR.norma(it[k]) if k in it else k
             if k not in nomi and _forma_srd(k) in nomi:
                 k = _forma_srd(k)
-            dal_sito = k in _solo_dal_sito(sistema)
+            dal_sito = (k in _solo_dal_sito(sistema)
+                        or any((c, k) in _coppie_dal_sito(sistema) for c in classe.split("+")))
             base = {"file": VT_rel(p), "riga": i + 1, "verifica": "incantesimi", "incantesimo": nome,
                     "fonte": "prd" if sistema != "dnd35" else "3.5 manuali (solo sito)" if dal_sito else
                     "3.5 manuali (PCGen)" if k in manuale else "srd"}

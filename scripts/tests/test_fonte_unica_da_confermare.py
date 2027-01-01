@@ -43,5 +43,17 @@ class Incantesimi(_ConScheda):
         self.assertEqual([x["regola"] for x in viol], ["incantesimo.livello"])
 
 
+class ProvenienzaPerClasse(_ConScheda):
+    """Rilievi sulla PR 1194: la provenienza si guarda per classe, non solo per nome."""
+
+    def _giudica(self, riga: str, classe: str):
+        return V.incantesimi(self._scheda(f"{classe} 12\n\n**Incantesimi preparati** ({classe})\n{riga}\n", "p.md"))
+
+    def test_un_livello_del_sito_non_accusa_anche_se_il_nome_sta_in_una_lista_vecchia(self):
+        # Ancient Knowledge: PCGen lo ha per altre classi, per lo spellthief lo scrive solo il sito
+        viol, nv = self._giudica("- 0°: *Ancient Knowledge*", "Spellthief")
+        self.assertEqual(viol, [])
+        self.assertTrue(any(x["regola"] == "incantesimo.livello" and MOTIVO in x["testo"] for x in nv), nv)
+
 if __name__ == "__main__":
     unittest.main()
