@@ -5,9 +5,9 @@
 
 > Vista umana del contratto machine-readable [`registry.json`](registry.json). Fonte di verita': `scripts/tools.manifest.json`.
 
-**210 tool** · convenzione exit code `0=ok · 1=errore-dominio · 2=errore-uso`.
+**211 tool** · convenzione exit code `0=ok · 1=errore-dominio · 2=errore-uso`.
 
-**Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), [ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): `python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso da questo stesso manifest. È **read-only per difetto**: senza `--allow-write` parte solo ciò che elenca [`sola_lettura.toml`](../../scripts/sola_lettura.toml) ([ADR-0200](../../plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md)); il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Le voci esposte sono 181: le cartelle di `converters/` non sono programmi e non compaiono.
+**Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), [ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): `python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso da questo stesso manifest. È **read-only per difetto**: senza `--allow-write` parte solo ciò che elenca [`sola_lettura.toml`](../../scripts/sola_lettura.toml) ([ADR-0200](../../plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md)); il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Le voci esposte sono 182: le cartelle di `converters/` non sono programmi e non compaiono.
 
 ## A · Session Prep (incontri · mappe · tesoro)
 
@@ -69,6 +69,7 @@
 | `validate_specchietti.py` | «Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»<br>Gate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json. | --json · --richiedi-tutti · --radice | ✔ | — | — | `0` · `1` · `2` |
 | `validate_state.py` | «Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»<br>Gate su campaign/state.yaml: lo schema piu' le regole di coerenza che uno schema non esprime, fra cui R7 — le righe che NON dichiarano il proprio tempo si contano invece di indovinarle (oggi 58). Limite dichiarato: uno schema vincola la forma, non la verita'; cio' che rende impossibile e' scrivere un fatto senza dire a quale tempo appartiene, dove il canone quel tempo lo dichiara. | --json · --verbose | ✔ | — | — | `0` · `1` · `2` |
 | `verifica_copie_pregen.py` | «La scheda che il giocatore ha in mano dice gli stessi numeri di quella del DM?»<br>Cancello sulle copie delle sette schede pregen di ARC-08: pf, CA, contatto, sprovvista, tiri salvezza, velocità, attacco e danni principali, Attacco Poderoso, usi al giorno e danni di scacciare di ARC08-15, ARC08-01 e Bestiario/png si confrontano con ARC08-02; la storia non conta. Esce 0/1 con file:riga. | --radice · --check | ✔ | — | — | `0` · `1` · `2` |
+| `verifica_dati_scheda.py` | «La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»<br>I dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole. | **lista** · **nuova** · --base | ✔ | — | — | `0` · `1` · `2` |
 
 ## D · Materiali giocatore / DM (Homebrewery V3)
 

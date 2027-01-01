@@ -25671,6 +25671,146 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/verifica_dati_scheda": {
+   "post": {
+    "operationId": "verifica_dati_scheda",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "base": {
+          "description": "Foglio di partenza della lista (.pdf o .txt).",
+          "type": "string"
+         },
+         "lista": {
+          "description": "Lista TOML dei dati obbligatori.",
+          "type": "string"
+         },
+         "nuova": {
+          "description": "Scheda da controllare (.pdf o .txt).",
+          "type": "string"
+         }
+        },
+        "required": [
+         "lista",
+         "nuova"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "I dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/verifica_mappe": {
    "post": {
     "operationId": "verifica_mappe",

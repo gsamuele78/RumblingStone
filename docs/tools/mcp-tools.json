@@ -1778,6 +1778,41 @@
       "deterministic": true
     },
     {
+      "name": "verifica_dati_scheda",
+      "description": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»\n\nI dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+      "use_case": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»",
+      "invocation": "python3 scripts/verifica_dati_scheda.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lista": {
+            "type": "string",
+            "description": "Lista TOML dei dati obbligatori."
+          },
+          "nuova": {
+            "type": "string",
+            "description": "Scheda da controllare (.pdf o .txt)."
+          },
+          "base": {
+            "type": "string",
+            "description": "Foglio di partenza della lista (.pdf o .txt)."
+          }
+        },
+        "required": [
+          "lista",
+          "nuova"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "tutti i dati ci sono",
+        "1": "manca un dato, o un tolto o la base non valgono",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "build_booklet_html",
       "description": "«Voglio il materiale di stasera in un libretto che sembri un manuale vero: come lo impagino?»\n\nBooklet in stile 'pergamena Homebrewery' (stile canonico, ADR-0013) da manifest JSON di capitoli markdown: HTML autonomo (SVG inline, raster data-URI) e/o sorgente Homebrewery V3 .hb.md per il self-hosted/Docker; i .md restano i master (ADR-0003).",
       "use_case": "«Voglio il materiale di stasera in un libretto che sembri un manuale vero: come lo impagino?»",

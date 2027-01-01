@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 210,
+  "tool_count": 211,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -4595,6 +4595,86 @@
       "ci_smoke": "python3 scripts/verifica_copie_pregen.py",
       "tests": [
         "scripts/tests/test_verifica_copie_pregen.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "verifica_dati_scheda",
+      "path": "scripts/verifica_dati_scheda.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/verifica_dati_scheda.py",
+      "summary": "I dati e le regole di una scheda eroe contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+      "use_case": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "python3",
+        "pdftotext"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "lista",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lista TOML dei dati obbligatori."
+        },
+        {
+          "name": "nuova",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scheda da controllare (.pdf o .txt)."
+        },
+        {
+          "name": "--base",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Foglio di partenza della lista (.pdf o .txt)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "docs/reference/dati-obbligatori/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "tutti i dati ci sono",
+        "1": "manca un dato, o un tolto o la base non valgono",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": ""
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_verifica_dati_scheda.py"
       ],
       "docs": [
         "scripts/README-automation.md"
