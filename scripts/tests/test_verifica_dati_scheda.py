@@ -275,3 +275,10 @@ def test_sospeso_non_boccia_e_si_vede(tmp_path):
 def test_sospeso_senza_perche_e_errore(tmp_path):
     r = lancia(tmp_path, "YRSA punti ferita 114 difesa 32", tolti='[[sospeso]]\ndato = "difesa"\n')
     assert r.returncode == 2
+
+
+def test_a_vista_si_stampa_e_non_boccia(tmp_path):
+    voce = '[[a_vista]]\nnome = "Scudetto del PG"\n'
+    r = lancia(tmp_path, "YRSA punti ferita 114 difesa 32", tolti=voce)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "DA GUARDARE A VISTA: Scudetto del PG" in r.stdout

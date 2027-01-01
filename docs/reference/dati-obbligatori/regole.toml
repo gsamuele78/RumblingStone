@@ -1,6 +1,15 @@
 # Dati e regole uguali per ogni eroe. Fonti: il libretto ARC08-18 e il fascicolo
 # delle prove (foglio 07). Il foglio 18 non è fonte di niente.
 
+# FORMA: base = la scheda del reparto (dell'armata). Jfs, 1/1/2027:
+# cmsg_019sykApdKEBBe8D8NJyiFEGLeEzdDytCiWvmUh5dkfWbs e
+# cmsg_019sykApdKEBBe8D8NJyiFEGT67MDAQTeTEoh8ZBTYvedQ.
+# Fogli in /mnt/project-files/:
+#   battaglia-campale/da-stampare-6-gennaio/prima-italiano-31-dicembre/09-battaglia-mulino.pdf
+#     (sha256 9ecb401c4eefe0e7fe13d0396e1e2781c9b778313a3b1148e608a04a38f34cb6; Attacco e Difesa in alto)
+#   campale-chiarezza-2026-12-31/manuale/scheda-esempio.pdf (S5; bonus in colonna, non in alto)
+# Non va data a --tutto-base: è la forma, non i dati dell'eroe.
+
 [[dato]]
 id = "dadi-d20"
 contesto = "comune"
@@ -176,7 +185,51 @@ fonte = "07-battaglia-regole-duello.pdf p4"
 nome = "Sfida al capitano Scorzanera"
 cerca = 'capitano scorzanera|sfidare il capitano|duello col capitano'
 
-# Superato dalle regole nuove col d6; col sì di Jfs diventa un [[tolto]] col suo cmsg_.
+[[dato]]
+id = "attacco-in-alto"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Riquadro ATTACCO col bonus"
+cerca = '(?-i:\bATTACCO\b)'
+
+[[dato]]
+id = "difesa-in-alto"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Riquadro DIFESA col bonus"
+cerca = '(?-i:\bDIFESA\b)'
+
+[[dato]]
+id = "azione-combattere"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Azione Combattere"
+cerca = '\bcombattere\b'
+
+[[dato]]
+id = "azione-difendere"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Azione Difendere"
+cerca = '\bdifendere\b'
+
+[[dato]]
+id = "azione-comandare"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Azione Comandare"
+cerca = '\bcomandare\b'
+
+[[a_vista]]
+nome = "Scudetto del PG accanto al nome"
+
+[[a_vista]]
+nome = "Arte piccola (ritratto dell'eroe)"
+
+[[a_vista]]
+nome = "ATTACCO e DIFESA sono in alto, col numero dell'eroe"
+
+# Non è un taglio deciso: col sì di Jfs diventa un [[tolto]] col suo cmsg_, e va tolto anche da S5.
 [[sospeso]]
 dato = "p-resistere-4"
-perche = "superato dalle regole nuove, conferma di Jfs in attesa; misura in campale-chiarezza-2026-12-31/report/yrsa-D/inventario-yrsa.md riga 8"
+perche = "perso senza decisione, misurato dopo, consigliato lasciarlo fuori, decide Jfs; campale-chiarezza-2026-12-31/report/prove/res4.txt righe 1 e 2"

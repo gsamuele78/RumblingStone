@@ -85,10 +85,12 @@ def carica(percorso: Path, contesto: str) -> dict:
             raise ErroreUso(f'{percorso}: {chiave} è un id cmsg_ oppure "manca"')
     dati = list(lista.get("dato", []))
     sospesi = list(lista.get("sospeso", []))
+    a_vista = list(lista.get("a_vista", []))
     for nome in scheda.get("include", []):
         incluso = toml(percorso.parent / nome)
         dati += incluso.get("dato", [])
         sospesi += incluso.get("sospeso", [])
+        a_vista += incluso.get("a_vista", [])
     richiesti = ("id", "nome", "cerca", "contesto", "fonte")
     if not dati or any(not all(d.get(c) for c in richiesti) for d in dati):
         raise ErroreUso(f"{percorso}: servono [[dato]] con {', '.join(richiesti)}")
@@ -104,6 +106,9 @@ def carica(percorso: Path, contesto: str) -> dict:
         raise ErroreUso(f"{percorso}: [[sospeso]] vuole il dato di un [[dato]] e il perche")
     lista["dato"], lista["tutti"] = dati, tutti
     lista["sospeso"] = {s["dato"]: s["perche"] for s in sospesi}
+    if any(not v.get("nome") for v in a_vista):
+        raise ErroreUso(f"{percorso}: [[a_vista]] vuole il nome")
+    lista["a_vista"] = [v["nome"] for v in a_vista]
     return lista
 
 
@@ -274,6 +279,8 @@ def verifica(lista: dict, nuova: Path, base: Path | None, contesto: str,
         print(f"*** APPROVAZIONE MANCA: nessun messaggio approva i dati del contesto {contesto} ***")
     for p in problemi:
         print(p)
+    for nome in lista["a_vista"]:
+        print(f"DA GUARDARE A VISTA: {nome}")
     if parte_base is not None:
         spariti = sorted(numeri(parte_base) - numeri(parte))
         if spariti:
