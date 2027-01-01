@@ -27,7 +27,8 @@ approvato. Cambiano queste cose.
 
 - Copia DM: lettere e numeri sui bordi e una griglia leggera; riquadri di testo spostati, legenda
   più piccola, riquadro del muro (foglio 4) poco più in basso; i rimandi «continua: foglio 1» e, nei
-  fogli 2 e 3, il segno «la galleria continua: 48 m» e la riga «Nessun orologio».
+  fogli 2 e 3, il segno «la galleria continua: 48 m» e la riga «Nessun orologio»; nei fogli 2 e 3 la barra di scala e il
+  nome della galleria stanno sotto le lettere, con il foglio un poco più alto.
 - Copia giocatori: tolti nemici, mina, puntelli, runa, quote, note e didascalie; lo scavo della mina
   è disegnato come roccia grezza; il foglio 1 tiene la sola pianta dello Zeth-A; titoli e legenda
   nuovi, e le scritte «cantina (da qui scendete)» e «la galleria continua».
@@ -38,7 +39,6 @@ Il DM non le ha ancora riviste.
 
 - I caratteri non sono incorporati negli `.svg`: senza Alegreya SC o EB Garamond il testo cambia.
   I `.png` restano come si vedono qui.
-- Nella copia DM alcune note dei fogli 2 e 3 toccano le lettere dei bordi.
 - I file sono generati da script di lavoro che stanno fuori dal repo: non si ritoccano a mano.
 
 ## Punti in cui disegno e testo non coincidono
