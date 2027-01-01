@@ -1,6 +1,8 @@
 # Dati e regole uguali per ogni eroe. Fonti: il libretto ARC08-18 e il fascicolo
 # delle prove (foglio 07). Il foglio 18 non è fonte di niente.
 
+# Le voci con tipo = "forma" e gli [[a_vista]] si pretendono solo con --forma,
+# dalle schede nate dalla S26 (R-446); le altre voci sono dati di gioco.
 # FORMA: base = la scheda del reparto (dell'armata). Jfs, 1/1/2027:
 # cmsg_019sykApdKEBBe8D8NJyiFEGLeEzdDytCiWvmUh5dkfWbs e
 # cmsg_019sykApdKEBBe8D8NJyiFEGT67MDAQTeTEoh8ZBTYvedQ.
@@ -188,6 +190,7 @@ cerca = 'capitano scorzanera|sfidare il capitano|duello col capitano'
 [[dato]]
 id = "attacco-in-alto"
 contesto = "comune"
+tipo = "forma"
 fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
 nome = "Riquadro ATTACCO col bonus"
 cerca = '(?-i:\bATTACCO\b)'
@@ -195,6 +198,7 @@ cerca = '(?-i:\bATTACCO\b)'
 [[dato]]
 id = "difesa-in-alto"
 contesto = "comune"
+tipo = "forma"
 fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
 nome = "Riquadro DIFESA col bonus"
 cerca = '(?-i:\bDIFESA\b)'

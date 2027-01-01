@@ -8,11 +8,15 @@ e ogni regola che la sua scheda deve dare al giocatore, con il contesto
 etichetta. Le regole uguali per tutti stanno in un file incluso. Un dato
 assente boccia la scheda, a meno che la lista non lo dichiari [[tolto]] con il
 perché e il messaggio (cmsg_) che lo approva, o [[sospeso]] con il perché:
-una regola da confermare, stampata a ogni lancio, che non boccia. Non giudica la leggibilità,
+una regola da confermare, stampata a ogni lancio, che non boccia.
+
+Una voce è un DATO di gioco (il default), obbligatorio per ogni scheda, oppure
+FORMA (`tipo = "forma"`: riquadri e simili), che insieme agli [[a_vista]] si
+pretende solo con --forma, per le schede nate dalla S26. Non giudica la leggibilità,
 l'impaginazione né se le regole sono giuste.
 
     python3 scripts/verifica_dati_scheda.py LISTA.toml SCHEDA.pdf \
-        --contesto hammerfist|prove [--base BASE.pdf] [--tutto-base] [--mutazioni]
+        --contesto hammerfist|prove [--forma] [--base BASE.pdf] [--tutto-base] [--mutazioni]
 
 SCHEDA e BASE sono PDF (letti con pdftotext -layout) o .txt. Con --base si
 controlla che la lista sia quella giusta (sha256, e i dati che citano la base
@@ -45,6 +49,7 @@ from pathlib import Path
 
 CAMPI = ("id", "codice", "base", "sha256", "approvazione", "inizio")
 CONTESTI = ("comune", "hammerfist", "prove")
+TIPI = ("dato", "forma")
 _NUMERO = re.compile(r"\+?\d+")
 _FINE_FRASE = re.compile(r"[.;:!?·•]+(?=\s|$)|\n[ \t]*\n")
 # una riga senza minuscole è un titolo: sta da sola
@@ -72,8 +77,11 @@ def toml(percorso: Path) -> dict:
         raise ErroreUso(f"{percorso}: {e}") from e
 
 
-def carica(percorso: Path, contesto: str) -> dict:
-    """La lista dell'eroe più i file inclusi, coi soli dati del contesto."""
+def carica(percorso: Path, contesto: str, forma: bool = True) -> dict:
+    """La lista dell'eroe più i file inclusi, coi soli dati del contesto.
+
+    Senza `forma` restano fuori le voci `tipo = "forma"` e ciò che si guarda a vista.
+    """
     lista = toml(percorso)
     scheda = lista.get("scheda", {})
     mancano = [c for c in CAMPI if not scheda.get(c)]
@@ -96,8 +104,11 @@ def carica(percorso: Path, contesto: str) -> dict:
         raise ErroreUso(f"{percorso}: servono [[dato]] con {', '.join(richiesti)}")
     if any(d["contesto"] not in CONTESTI for d in dati):
         raise ErroreUso(f"{percorso}: contesto è uno di {', '.join(CONTESTI)}")
+    if any(d.get("tipo", "dato") not in TIPI for d in dati):
+        raise ErroreUso(f"{percorso}: tipo è uno di {', '.join(TIPI)}")
     tutti = {d["id"] for d in dati}
-    dati = [d for d in dati if d["contesto"] in ("comune", contesto)]
+    dati = [d for d in dati if d["contesto"] in ("comune", contesto)
+            and (forma or d.get("tipo") != "forma")]
     if not dati or len({d["id"] for d in dati}) != len(dati):
         raise ErroreUso(f"{percorso}: dati assenti o con lo stesso id nel contesto {contesto}")
     for d in dati:
@@ -108,7 +119,7 @@ def carica(percorso: Path, contesto: str) -> dict:
     lista["sospeso"] = {s["dato"]: s["perche"] for s in sospesi}
     if any(not v.get("nome") for v in a_vista):
         raise ErroreUso(f"{percorso}: [[a_vista]] vuole il nome")
-    lista["a_vista"] = [v["nome"] for v in a_vista]
+    lista["a_vista"] = [v["nome"] for v in a_vista] if forma else []
     return lista
 
 
@@ -297,6 +308,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("lista", type=Path, help="lista TOML dei dati obbligatori")
     ap.add_argument("nuova", type=Path, help="scheda da controllare (.pdf o .txt)")
     ap.add_argument("--contesto", required=True, choices=CONTESTI[1:], help="dove si usa la scheda")
+    ap.add_argument("--forma", action="store_true",
+                    help="pretendi anche la forma (schede nate dalla S26)")
     ap.add_argument("--base", type=Path, help="foglio di partenza della lista (.pdf o .txt)")
     ap.add_argument("--tutto-base", action="store_true",
                     help="ogni frase e numero della base deve esserci (richiede --base)")
@@ -306,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.tutto_base and not args.base:
         ap.error("--tutto-base richiede --base")
     try:
-        lista = carica(args.lista, args.contesto)
+        lista = carica(args.lista, args.contesto, args.forma)
         if not args.mutazioni:
             return verifica(lista, args.nuova, args.base, args.contesto, args.tutto_base)
         scheda = lista["scheda"]

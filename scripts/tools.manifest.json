@@ -16542,9 +16542,45 @@
           "repeatable": false,
           "desc": "Scheda da controllare (.pdf o .txt)."
         },
-        {"name": "--contesto", "type": "str", "required": true, "default": null, "choices": ["hammerfist", "prove"], "repeatable": false, "desc": "Dove si usa la scheda."},
-        {"name": "--tutto-base", "type": "bool", "required": false, "default": false, "choices": null, "repeatable": false, "desc": "Ogni frase e numero della sezione della base deve esserci (richiede --base)."},
-        {"name": "--mutazioni", "type": "bool", "required": false, "default": false, "choices": null, "repeatable": false, "desc": "Misura di copertura: toglie righe e numeri uno alla volta."},
+        {
+          "name": "--contesto",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "hammerfist",
+            "prove"
+          ],
+          "repeatable": false,
+          "desc": "Dove si usa la scheda."
+        },
+        {
+          "name": "--tutto-base",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ogni frase e numero della sezione della base deve esserci (richiede --base)."
+        },
+        {
+          "name": "--mutazioni",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Misura di copertura: toglie righe e numeri uno alla volta."
+        },
+        {
+          "name": "--forma",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Pretendi anche la forma (riquadri, scudetto, ritratto): schede nate dalla S26."
+        },
         {
           "name": "--base",
           "type": "path",

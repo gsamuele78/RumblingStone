@@ -110,6 +110,14 @@ class TestValida(unittest.TestCase):
         self.assertIn("non esiste", self.errori(voce(dati_obbligatori=[buona, buona.replace("yrsa", "no")])))
         self.assertIn("dati_obbligatori", self.errori(voce(dati_obbligatori=[])))
 
+    def test_la_forma_dalla_s26_in_poi(self):
+        lista = "docs/reference/dati-obbligatori/eroe-yrsa.toml"
+        self.assertEqual(self.errori(voce("S26", dati_obbligatori=lista, forma=True),
+                                     voce("S2", dati_obbligatori=lista)), "")
+        self.assertIn("forma", self.errori(voce("S27", dati_obbligatori=lista)))
+        self.assertIn("forma", self.errori(voce("S2", dati_obbligatori=lista, forma=True)))
+        self.assertIn("forma", self.errori(voce("S26", dati_obbligatori=lista, forma="si")))
+
     def test_dati_obbligatori_fuori_posto(self):
         self.assertIn("dati-obbligatori", self.errori(voce(dati_obbligatori="scripts/tools.manifest.json")))
 

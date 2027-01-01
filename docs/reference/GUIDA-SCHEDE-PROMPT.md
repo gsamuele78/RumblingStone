@@ -116,6 +116,7 @@ dice quale. Obbligatoria un'immagine sola con la base a sinistra e la nuova a
 destra, e l'uscita del controllo (schede, reparti, pagine di libretto):
 python3 scripts/verifica_dati_scheda.py LISTA.toml NUOVA.pdf \
     --contesto prove|hammerfist --base BASE.pdf --tutto-base
+Per le schede nate dalla S26 si aggiunge --forma (riquadri, scudetto, ritratto).
 Senza tabella, immagine e uscita la consegna non va mostrata come finita.
 ```
 

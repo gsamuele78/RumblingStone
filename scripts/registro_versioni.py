@@ -71,6 +71,7 @@ CODICE = re.compile(r"^(S[1-9]\d*|[A-Z0-9]+(-[A-Z0-9]+)* v\d+)$")
 MESSAGGIO = re.compile(r"^cmsg_[A-Za-z0-9]+$")
 PR = re.compile(r"#\d+")
 SERVIZIO = {"memoria-storica-coda", CODA.name}
+PRIMA_CON_FORMA = 26    # dalle schede S26 si pretende anche la forma (verifica_dati_scheda --forma)
 LIVELLI = 3     # fin dove si cercano i bundle nella cartella condivisa
 
 
@@ -107,7 +108,7 @@ def valida(dati: object, radice: Path = RADICE) -> "list[str]":
         for c in FACOLTATIVI:
             if c in v and not isinstance(v[c], str):
                 errori.append(f"{nome}: «{c}» deve essere una stringa")
-        ignoti = set(v) - set(TESTI) - set(BOOLEANI) - set(FACOLTATIVI) - {"alias", "dati_obbligatori"}
+        ignoti = set(v) - set(TESTI) - set(BOOLEANI) - set(FACOLTATIVI) - {"alias", "dati_obbligatori", "forma"}
         if ignoti:
             errori.append(f"{nome}: campi non previsti: {', '.join(sorted(ignoti))}")
         alias = v.get("alias", [])
@@ -146,6 +147,11 @@ def valida(dati: object, radice: Path = RADICE) -> "list[str]":
                 errori.append(f"{nome}: dati_obbligatori «{dati_obb}» non è un .toml di {DATI}/")
             elif not (radice / p).is_file():
                 errori.append(f"{nome}: dati_obbligatori «{dati_obb}» non esiste nel repo")
+        if "forma" in v and not isinstance(v["forma"], bool):
+            errori.append(f"{nome}: «forma» deve essere true o false")
+        scheda = re.match(r"S(\d+)$", str(nome))
+        if scheda and _liste(v) and (int(scheda[1]) >= PRIMA_CON_FORMA) != (v.get("forma") is True):
+            errori.append(f"{nome}: «forma» va a true dalle schede S{PRIMA_CON_FORMA} in poi, e solo lì")
         if L.EMAIL.search(json.dumps(v, ensure_ascii=False)):
             errori.append(f"{nome}: contiene un indirizzo email (niente dati personali)")
     return errori
@@ -179,6 +185,8 @@ def _tabella(voci: "list[dict]") -> "list[str]":
         main_ = ("sì" if v["su_main"] else "no") + (f" ({v['pr']})" if v.get("pr") else "")
         che = v["che_cosa"] + (f". {v['nota']}" if v.get("nota") else "")
         dati = "".join(f"<br>dati: `{x}`" for x in _liste(v))
+        if v.get("forma"):
+            dati += "<br>con la forma (`--forma`)"
         out.append("| " + " | ".join([
             f"**{codice}**", L._cella(che, 300) + dati, v["data"], v["stato"], si, main_,
             L._cella(v["percorso"]), L._cella(v["thread"]), L._cella(v["prossimo"])]) + " |")

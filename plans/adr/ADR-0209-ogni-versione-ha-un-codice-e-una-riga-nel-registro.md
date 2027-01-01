@@ -35,14 +35,16 @@ Il thread che mostra o salva una versione scrive la riga nello stesso turno in u
 
 ### Dati obbligatori
 
-Il campo `dati_obbligatori` di una riga nomina uno o più TOML di `docs/reference/dati-obbligatori/`. La versione che la sostituisce passa da quelle liste prima di essere mostrata a Jfs. Oggi ci sono le liste dei sei eroi, più `regole.toml` con le regole comuni. La base dichiarata è il foglio approvato del 25/12, ma le liste chiedono anche regole ed elementi arrivati dopo (i riquadri ATTACCO e DIFESA, per esempio): quel foglio oggi è bocciato. Per il contesto delle prove l'approvazione è `"manca"`, e il controllo lo stampa.
+Il campo `dati_obbligatori` di una riga nomina uno o più TOML di `docs/reference/dati-obbligatori/`. La versione che la sostituisce passa da quelle liste prima di essere mostrata a Jfs. Oggi ci sono le liste dei sei eroi, più `regole.toml` con le regole comuni. La base dichiarata è il foglio approvato del 25/12, ma le liste chiedono anche regole arrivate dopo: quel foglio oggi è bocciato.
+
+Le voci di una lista sono di due tipi. I **dati di gioco** (il tipo di default) valgono per ogni scheda. La **forma** (`tipo = "forma"`, più le voci `[[a_vista]]`: riquadri ATTACCO e DIFESA in alto, scudetto, ritratto) si pretende solo dalle schede nate dalla S26: lo script la controlla con `--forma`, e nel registro le righe da S26 in poi con dati obbligatori portano `"forma": true`, che `--check` esige lì e rifiuta sulle schede precedenti. Per il contesto delle prove l'approvazione è `"manca"`, e il controllo lo stampa.
 
 ```bash
 python3 scripts/verifica_dati_scheda.py LISTA.toml SCHEDA.pdf \
-    --contesto hammerfist|prove [--base BASE.pdf] [--tutto-base] [--mutazioni]
+    --contesto hammerfist|prove [--forma] [--base BASE.pdf] [--tutto-base] [--mutazioni]
 ```
 
-Ogni `[[dato]]` ha `id`, `nome`, `cerca` (regex), `contesto` e `fonte`. Un dato assente boccia la scheda, salvo due casi: un `[[tolto]]` col perché e l'id del messaggio che lo approva, oppure un `[[sospeso]]` col perché, per una regola da confermare, che si stampa a ogni lancio e non boccia. `[[a_vista]]` stampa ciò che va guardato a occhio. Con `--base` si controllano lo sha256 e i dati che citano la base; con `--tutto-base` ogni frase, titolo e riga della sezione della base deve esserci nella scheda, tante volte quante nella base. `--mutazioni` toglie una riga e un numero alla volta e conta quante mancanze il controllo vede. Esce 0 se accetta, 1 se boccia, 2 per un errore d'uso.
+Ogni `[[dato]]` ha `id`, `nome`, `cerca` (regex), `contesto` e `fonte`. Un dato assente boccia la scheda, salvo due casi: un `[[tolto]]` col perché e l'id del messaggio che lo approva, oppure un `[[sospeso]]` col perché, per una regola da confermare, che si stampa a ogni lancio e non boccia. Con `--forma`, `[[a_vista]]` stampa ciò che va guardato a occhio. Con `--base` si controllano lo sha256 e i dati che citano la base; con `--tutto-base` ogni frase, titolo e riga della sezione della base deve esserci nella scheda, tante volte quante nella base. `--mutazioni` toglie una riga e un numero alla volta e conta quante mancanze il controllo vede. Esce 0 se accetta, 1 se boccia, 2 per un errore d'uso.
 
 ### Il rapporto settimanale
 

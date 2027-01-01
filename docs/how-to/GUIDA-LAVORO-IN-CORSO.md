@@ -167,7 +167,10 @@ estensione `.json`:
 Campi facoltativi: `link`, `pr`, `thread_id`, `alias`, `nota`, `aspetta_jfs`,
 `a_rischio`, `dati_obbligatori` (un `.toml` di
 `docs/reference/dati-obbligatori/`, o una lista, controllati con
-`verifica_dati_scheda.py` prima di mostrare la versione che la sostituisce).
+`verifica_dati_scheda.py` prima di mostrare la versione che la sostituisce)
+e `forma` (`true` sulle schede `S26` e successive che hanno dati obbligatori:
+per loro il controllo si lancia con `--forma`, che pretende anche riquadri,
+scudetto e ritratto).
 
 ```bash
 python3 scripts/registro_versioni.py --check-coda   # la forma della coda

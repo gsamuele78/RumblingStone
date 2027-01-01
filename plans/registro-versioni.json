@@ -1021,7 +1021,16 @@
       "thread": "Chiarezza campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
       "prossimo": "controllare e correggere i dati, integrare gesti e capacità dalle schede complete",
-      "link": "cmsg_019sykApdKEBBe8D8NJyiFEGA4z1TAcn6MGZMo6AYgCjj9"
+      "link": "cmsg_019sykApdKEBBe8D8NJyiFEGA4z1TAcn6MGZMo6AYgCjj9",
+      "dati_obbligatori": [
+        "docs/reference/dati-obbligatori/eroe-yrsa.toml",
+        "docs/reference/dati-obbligatori/eroe-harbek.toml",
+        "docs/reference/dati-obbligatori/eroe-dara.toml",
+        "docs/reference/dati-obbligatori/eroe-nala.toml",
+        "docs/reference/dati-obbligatori/eroe-borin.toml",
+        "docs/reference/dati-obbligatori/eroe-ragnhild.toml"
+      ],
+      "forma": true
     },
     {
       "codice": "S27",
@@ -1034,7 +1043,16 @@
       "thread": "Chiarezza campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
       "prossimo": "aspetta Jfs",
-      "aspetta_jfs": "Vanno bene la S27 e le due regole nuove per le prove?"
+      "aspetta_jfs": "Vanno bene la S27 e le due regole nuove per le prove?",
+      "dati_obbligatori": [
+        "docs/reference/dati-obbligatori/eroe-yrsa.toml",
+        "docs/reference/dati-obbligatori/eroe-harbek.toml",
+        "docs/reference/dati-obbligatori/eroe-dara.toml",
+        "docs/reference/dati-obbligatori/eroe-nala.toml",
+        "docs/reference/dati-obbligatori/eroe-borin.toml",
+        "docs/reference/dati-obbligatori/eroe-ragnhild.toml"
+      ],
+      "forma": true
     },
     {
       "codice": "LIBRETTO-CAMPALE v2",
@@ -1082,7 +1100,7 @@
       "percorso": "campale-chiarezza-2026-12-31/libretto-v5/LIBRETTO-CAMPALE-v5.pdf",
       "thread": "Chiarezza campale",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGEaafo6huCZ2vLAA4H8tAvy",
-      "prossimo": "confermare col thread che l'ha scritta"
+      "prossimo": "in corso"
     }
   ]
 }

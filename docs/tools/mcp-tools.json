@@ -1809,6 +1809,10 @@
             "type": "boolean",
             "description": "Misura di copertura: toglie righe e numeri uno alla volta."
           },
+          "forma": {
+            "type": "boolean",
+            "description": "Pretendi anche la forma (riquadri, scudetto, ritratto): schede nate dalla S26."
+          },
           "base": {
             "type": "string",
             "description": "Foglio di partenza della lista (.pdf o .txt)."

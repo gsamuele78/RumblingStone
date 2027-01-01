@@ -4665,6 +4665,15 @@
           "desc": "Misura di copertura: toglie righe e numeri uno alla volta."
         },
         {
+          "name": "--forma",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Pretendi anche la forma (riquadri, scudetto, ritratto): schede nate dalla S26."
+        },
+        {
           "name": "--base",
           "type": "path",
           "required": false,

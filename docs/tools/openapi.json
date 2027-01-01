@@ -25874,6 +25874,10 @@
           ],
           "type": "string"
          },
+         "forma": {
+          "description": "Pretendi anche la forma (riquadri, scudetto, ritratto): schede nate dalla S26.",
+          "type": "boolean"
+         },
          "lista": {
           "description": "Lista TOML dei dati obbligatori.",
           "type": "string"

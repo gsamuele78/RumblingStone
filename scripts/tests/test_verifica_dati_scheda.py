@@ -27,8 +27,9 @@ BASE = """Dadi da venti facce
 """
 
 
-def voce(i, nome, cerca, contesto="comune", fonte="base.txt p1"):
+def voce(i, nome, cerca, contesto="comune", fonte="base.txt p1", tipo=""):
     return (f'[[dato]]\nid = "{i}"\nnome = "{nome}"\ncontesto = "{contesto}"\n'
+            + (f'tipo = "{tipo}"\n' if tipo else "") +
             f'fonte = "{fonte}"\ncerca = \'{cerca}\'\n')
 
 
@@ -297,10 +298,36 @@ class TestVerificaDatiScheda(unittest.TestCase):
 
     def test_a_vista_si_stampa_e_non_boccia(self):
         tmp_path = self.tmp
-        voce = '[[a_vista]]\nnome = "Scudetto del PG"\n'
-        r = lancia(tmp_path, "YRSA punti ferita 114 difesa 32", tolti=voce)
+        vista = '[[a_vista]]\nnome = "Scudetto del PG"\n'
+        r = lancia(tmp_path, "YRSA punti ferita 114 difesa 32", tolti=vista, extra=("--forma",))
         assert r.returncode == 0, r.stdout + r.stderr
         assert "DA GUARDARE A VISTA: Scudetto del PG" in r.stdout
+
+    def test_la_forma_si_pretende_solo_con_forma(self):
+        tmp_path = self.tmp
+        dati = voce("pf", "PF", "ferita") + voce("box", "Riquadro", "ATTACCO", tipo="forma")
+        vista = '[[a_vista]]\nnome = "Scudetto del PG"\n'
+        r = lancia(tmp_path, "YRSA ferita", dati=dati, tolti=vista)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("Scudetto", r.stdout)
+        self.assertIn("1/1 dati presenti", r.stdout)
+        r = lancia(tmp_path, "YRSA ferita", dati=dati, tolti=vista, extra=("--forma",))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("MANCA box", r.stdout)
+        self.assertIn("Scudetto", r.stdout)
+
+    def test_tipo_ignoto_e_errore(self):
+        r = lancia(self.tmp, "YRSA x", dati=voce("x", "x", "x", tipo="boh"))
+        self.assertEqual(r.returncode, 2)
+
+    def test_la_forma_delle_liste_vere(self):
+        for eroe in EROI:
+            lista = vds.carica(LISTE / f"eroe-{eroe}.toml", "hammerfist")
+            forma = {d["id"] for d in lista["dato"] if d.get("tipo") == "forma"}
+            self.assertEqual(forma, {"attacco-in-alto", "difesa-in-alto"}, eroe)
+            senza = vds.carica(LISTE / f"eroe-{eroe}.toml", "hammerfist", forma=False)
+            self.assertFalse(forma & {d["id"] for d in senza["dato"]})
+            self.assertEqual(senza["a_vista"], [])
 
 
 if __name__ == "__main__":
