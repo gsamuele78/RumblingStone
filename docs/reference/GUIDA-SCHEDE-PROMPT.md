@@ -82,6 +82,8 @@ per chiudere il compito.
 
 Quando il compito rifà una scheda, un testo o un file che Jfs ha già visto, al
 brief qui sopra si aggiungono queste sezioni. Le altre restano come sono.
+Per i file che stanno solo fuori dal repo non c'è CI: la sostituisce questa
+consegna, che il coordinatore controlla prima di mostrarla.
 
 ```markdown
 ## Richiesta
@@ -108,10 +110,13 @@ Almeno una che peggiora se si perde qualcosa. Parole, contrasto, Gulpease e
 voti di chi vede solo la versione nuova non bastano.
 
 ## Consegna
-Una tabella richiesta → consegna, con fatto, diverso o non fatto per ogni punto;
-se la forma è diversa da quella chiesta, si dice quale. Accanto, il confronto
-con la base e l'uscita del controllo:
-python3 scripts/verifica_dati_scheda.py LISTA.toml NUOVA.pdf --base BASE.pdf
+Una tabella richiesta → consegna, con le parole di Jfs riga per riga e fatto,
+diverso o non fatto per ogni punto; se la forma è diversa da quella chiesta, si
+dice quale. Obbligatoria un'immagine sola con la base a sinistra e la nuova a
+destra, e l'uscita del controllo (schede, reparti, pagine di libretto):
+python3 scripts/verifica_dati_scheda.py LISTA.toml NUOVA.pdf \
+    --contesto prove|hammerfist --base BASE.pdf --tutto-base
+Senza tabella, immagine e uscita la consegna non va mostrata come finita.
 ```
 
 ## 3 · Scheda prova
