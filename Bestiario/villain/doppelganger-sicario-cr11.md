@@ -9,69 +9,56 @@ tipo: Medium monstrous humanoid (shapechanger), Rogue 10 (ladro, classe nonassoc
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
-ca: 22
-ca-dettaglio: contatto 14, colto alla sprovvista 22 (armatura naturale +4, cuoio borchiato +1 +4, Des +3, anello di protezione +1 deviazione +1; Schivare prodigioso tiene la Des)
-pf: 81
-pf-dado: 4d8+8 (26) + 10d6+20 (55) = 81, medie, non tirate
-ts: Temp +9, Rifl +15, Vol +9
-attributi: For 8 Des 16 Cos 14 Int 10 Sag 12 Car 14
+ca: 24
+ca-dettaglio: contatto 16, colto alla sprovvista 24 (armatura naturale +4, cuoio borchiato +1 +4, Des +5, anello di protezione +1 deviazione +1; Schivare prodigioso tiene la Des)
+pf: 95
+pf-dado: 4d8+12 (30) + 10d6+30 (65) = 95, medie, non tirate
+ts: Temp +10, Rifl +17, Vol +11
+attributi: For 10 Des 20 Cos 16 Int 12 Sag 16 Car 16
 velocita: 9 m
-iniziativa: +7
+iniziativa: +9
 attacchi:
-  - Mischia pugnale +1 +15/+10/+5 (1d4, 19-20/x2; Arma Accurata usa la Des) + attacco furtivo 5d6 (forma umanoide)
-  - Presa +10 (BAB +11, For -1)
-  - Mischia schiaffo +10 (1d6-1), solo in forma naturale (SRD)
+  - Mischia pugnale +1 +17/+12/+7 (1d4+1, 19-20/x2; Arma Accurata) + attacco furtivo 5d6 (forma umanoide), lama unta
+  - Presa +11 (BAB +11, For +0)
+  - Mischia schiaffo +16 (1d6), solo in forma naturale (SRD)
   - Veleno: Ferita, Tempra CD 18 (dose del mandante, non SRD: vedi Note)
 voci:
-  - Talenti (5, 1 + DV/3 = 1 + 14/3 = 5): Schivare, Grande Tempra (SRD); Arma Accurata (per il colpo: Des al posto della For con il pugnale); Iniziativa Migliorata (per il colpo e la fuga); Mobilità (per la fuga: +4 CA contro gli attacchi di opportunità mentre si muove nella folla). Prerequisiti verificati: Schivare richiede Des 13; Mobilità richiede Schivare; Arma Accurata richiede BAB +1.
-  - Capacità di ladro (10): Attacco furtivo 5d6 (1d6 ogni due livelli), Trovare trappole, Eludere (2), Senso delle trappole +3 (9), Schivare prodigioso (4), Schivare prodigioso migliorato (8), Maestria delle abilità (10: Raggirare, Camuffare, Muoversi Silenziosamente) [INFERRED — domanda: è la scelta giusta?; base: la capacità è del Ladro 10 SRD, la scelta dei tre no].
-  - Abilità (gradi totali 17, massimo per abilità di classe; gradi di ladro 104 = (8 + Int 0) × 4 al primo livello + (8) × 9 livelli): Raggirare 23* (+4 se legge la mente, 27), Camuffare 23 (35 recitando e con cambio di forma, 39 con la mente), Percepire Intenzioni 18, Ascoltare 18, Osservare 18, Nascondersi 29, Muoversi Silenziosamente 29, Raccogliere informazioni 8, Diplomazia +3, Intimidire +3 (SRD)
+  - Talenti (5, 1 + DV/3): Schivare, Grande Tempra (SRD); Arma Accurata, Iniziativa Migliorata, Mobilità
+  - Capacità di ladro (10): attacco furtivo 5d6, Trovare trappole, Eludere, Senso delle trappole +3, Schivare prodigioso, Schivare prodigioso migliorato, Maestria delle abilità (Raggirare, Camuffare, Muoversi Silenziosamente) [INFERRED — domanda: è la scelta giusta?; base: la capacità è del Ladro 10 SRD, la scelta delle tre no]
+  - Abilità (111 gradi, massimo 17 per abilità): Raggirare 24 (28 se legge la mente), Camuffare 24 (36 recitando e con il cambio di forma, 40 se legge la mente), Nascondersi 22, Muoversi Silenziosamente 27, Osservare 20, Percepire Intenzioni 20, Ascoltare 12, Diplomazia +7, Intimidire +5, Raccogliere Informazioni +3
 ```
 
-> **Il conto.** Il doppelganger SRD è CR 3, 4 DV, Liv. adj. +4 (SRD). Ladro 10 è una classe **nonassociata**: CR +1 ogni due livelli finché i livelli di classe pareggiano i DV (4), poi +1 per livello. CR = 3 + 2 + 6 = **11**. Il GS non cambia con la build completa: l'array d'élite e gli incrementi di caratteristica non aggiungono CR quando il mostro avanza per livelli di classe (`boost-methods-35.md` §1, §4), e il talento e l'equipaggiamento non contano come CR per il conto del repo.
+> **Il conto.** Il doppelganger SRD è GS 3, 4 DV, modificatore di livello +4. Il ladro è una classe **nonassociata**: GS +1 ogni due livelli finché i livelli di classe pareggiano i DV (4), poi +1 per livello. GS = 3 + 2 + 6 = **11** (`boost-methods-35.md` §3). Array d'élite, incrementi di caratteristica, talenti ed equipaggiamento non aggiungono GS.
 
-**Iniziativa** +7 (Des +3, Iniziativa Migliorata +4) · **Sensi** Ascoltare +18, Osservare +18 (gradi: conto sopra) · **Armatura** leggera (cuoio borchiato +1, penalità di armatura −1 su Nascondersi e Muoversi Silenziosamente, già nei conti)
+> **Caratteristiche.** Array d'élite (Des 15, Cos 14, Car 13, Sag 12, Int 10, For 8), più i modificatori di razza SRD (+2 For, Des, Cos, Int, Car; +4 Sag), più gli incrementi a 8 e 12 DV (Des, Car) e i guanti di destrezza +2.
 
-**Difesa** **CA 22**, contatto 14, colto alla sprovvista 22 (Schivare prodigioso tiene la Des) · **pf 81** (4d8+8 = 26; 10d6+20 = 55; Cos +2 su tutti i DV) · TS Temp +9, Rifl +15, Vol +9 (vedi conto sotto)
+**Iniziativa** +9 (Des +5, Iniziativa Migliorata +4) · **Sensi** scurovisione 18 m, Ascoltare +12, Osservare +20 · **Armatura** leggera.
 
-**Conto della difesa.** CA: 10 + cuoio borchiato +1 (+4) + Des +3 + armatura naturale +4 + anello di protezione +1 (deviazione, +1) = 22. Contatto: 10 + Des +3 + deviazione +1 = 14. Sprovvista: 10 + armatura +4 + naturale +4 + deviazione +1 + Des +3 (Schivare prodigioso) = 22. Pf: 4 × (4,5 + 2) = 26; 10 × (3,5 + 2) = 55. Tiri salvezza (SRD totale già con le caratteristiche del mostro, più il ladro, più mantello): Tempra = 3 (base DV) + 3 (base ladro) + Cos +2 + mantello +1 = **+9**. Riflessi = 4 (base DV) + 7 (base ladro) + Des +3 + mantello +1 = **+15**. Volontà = 4 (base DV) + 3 (base ladro) + Sag +1 + mantello +1 = **+9**. Nota: il +1 da *mantello della resistenza +1* viene dall'equipaggiamento (vedi sotto). 
+**Difesa** **CA 24**, contatto 16, colto alla sprovvista 24 · **pf 95** · TS Temp +10, Rifl +17, Vol +11.
 
-**Attacco** Vel 9 m · **Mischia** pugnale +1 +15/+10/+5 (1d4, 19-20/x2) con attacco furtivo **5d6**. Conto: BAB +11 (4 DV + 7 ladro) + Des +3 (Arma Accurata) + potenziamento +1 = +15. Danno: 1d4, For −1, potenziamento +1: 1d4+0 · **Attacchi speciali** attacco furtivo 5d6, veleno (Ferita); in forma naturale schiaffo +10 (1d6−1) · **Qualità speciali** Cambio di forma (SRD: umanoidi Piccoli e Medi), immune a sonno e incantesimi di charme (SRD), Individuazione dei pensieri (SRD), Senso delle trappole +3, Schivare prodigioso, Schivare prodigioso migliorato (non si può fiancheggiare, salvo ladri con 4 livelli in più), Eludere.
+**Conto della difesa.** CA: 10 + armatura 4 + Des 5 + naturale 4 + deviazione 1 = 24. Contatto: 10 + 5 + 1 = 16. Pf: 4 × (4,5 + 3) = 30; 10 × (3,5 + 3) = 65. Tempra: 1 (DV) + 3 (ladro) + 3 (Cos) + 2 (Grande Tempra) + 1 (mantello) = 10. Riflessi: 4 + 7 + 5 + 1 = 17. Volontà: 4 + 3 + 3 + 1 = 11.
 
-**Individuazione dei pensieri (Su, SRD).** Continua, sospendibile come azione gratuita; Volontà nega; livello dell'incantatore 18 (SRD). La SRD non prevede un tiro per scena. **CD: 14** (non 13: la CD SRD 13 è con Car 13; con Car 14 la CD cresce di 1). Formula INFERRED: CD = 12 + mod. Car, che dà 13 con Car 13 come nella SRD.
+**Attacco** Vel 9 m · **Mischia** pugnale +1 +17/+12/+7 (1d4+1, 19-20/x2), attacco furtivo **5d6**. Conto: BAB +11 (4 dai DV, 7 da ladro) + Des 5 + potenziamento 1 = +17. **Attacchi speciali** attacco furtivo 5d6, veleno · **Qualità speciali** Cambio di forma (SRD: umanoidi Piccoli e Medi), immune a sonno e charme, Individuazione dei pensieri, Senso delle trappole +3, Schivare prodigioso e migliorato, Eludere.
 
-**Veleno (dose del mandante).** Ferita, Tempra CD 18. SRD *Veleno dei drow* (Tempra CD 13): iniziale e secondario **svenimento**, il secondo per 2d4 ore. Questa scheda tiene l'effetto SRD e alza la CD a 18: **non SRD**, dose fuori tabella. Il veleno entra solo con un colpo riuscito (Ferita).
+**Individuazione dei pensieri (Su, SRD).** Continua, sospendibile come azione gratuita; Volontà **CD 15** nega (10 + livello 2 + Car 3; la SRD dice 13 con Car 13); livello dell'incantatore 18. La SRD non prevede un tiro per scena: quello della traccia è una scelta del DM.
 
-**Equipaggiamento (valore 9.727 mo su 16.350 mo, riga PF livello 11; il residuo 6.623 mo non è speso: un sicario che scappa non porta carico).**
-- Pugnale +1: 2.302 mo (Arma Accurata lo usa con la Des).
-- Cuoio borchiato +1: 1.025 mo (armatura −1 di penalità).
-- Mantello della resistenza +1: 1.000 mo (+1 a tutti i TS).
-- Anello di protezione +1: 2.000 mo (+1 deviazione).
-- Stivali degli elfi: 2.500 mo (+10 Nascondersi e Muoversi Silenziosamente).
-- Pozioni di cura ferite moderate ×3: 900 mo.
-- Oggetti di scena (corona di ferro, ascia muta): non magici, nessun prezzo. Sono già nella traccia.
+**Veleno (dose del mandante).** Ferita, Tempra **CD 18**, sulla lama una dose. Chi fallisce sviene per 1d4 ore e perde 2d4 di Forza, come nella scena del Cerchio (`Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md`, «Le tre ondate»). ⚠ **Non SRD**
+
+**Equipaggiamento** (13.877 mo su 16.350): pugnale +1 (2.302), cuoio borchiato +1 (1.175), guanti di destrezza +2 (4.000), mantello della resistenza +1 (1.000), anello di protezione +1 (2.000), stivali degli elfi (2.500, +5 a Muoversi Silenziosamente), 3 pozioni di cura ferite moderate (900). La corona di ferro e l'ascia finta sono oggetti di scena, senza magia.
 
 **Tattiche**
-- *Prima del colpo*: osserva e legge i pensieri (CD 14, Volontà di Artemis) dal margine della scena; cambia forma su Thorik come nella traccia.
-- *Il colpo*: l'ago-pugnale sale alla spalla di Artemis, colta alla sprovvista: attacco furtivo 5d6 sul primo colpo (Des negata, CA sprovvista 21 di Artemis) + veleno. Tiro per colpire: **80%** contro CA sprovvista 21, **55%** contro CA piena 25.
-- *Se resiste*: non combatte a viso aperto. Si allontana con lo zaino, passa la folla (Mobilità), scappa nella città sotto assedio.
-- *Morale*: sotto i 20 pf cambia forma o prende una via di fuga; non si arrende.
+- *Prima del colpo*: legge i pensieri dal margine della scena (CD 15) e prende la faccia di Thorik, come nella traccia.
+- *Il colpo*: il pugnale unto alla spalla di Artemis, colta alla sprovvista: attacco furtivo 5d6 e veleno. Colpisce l'85% delle volte contro CA 21 (sprovvista), il 65% contro CA 25.
+- *Se resiste*: non combatte a viso aperto. Si allontana con lo zaino, passa la folla (Mobilità), scappa nella città assediata.
+- *Morale*: sotto i 20 pf cambia faccia o fugge; non si arrende.
 
-**Boost log:** 2027-01-01 · metodo: classe nonassociata (Ladro 10), SRD Miglioramento dei mostri (incrementi di caratteristica a 8 e 12 DV: Des +1 a 8 DV, Cos +1 a 12 DV), array d'élite 15/14/13/12/10/8 applicato (Des 15, Car 14, Cos 13, Sag 12, Int 10, For 8; con i due incrementi: Des 16, Cos 14), talenti (1 + DV/3 = 5), equipaggiamento da PF NPC Gear livello 11 · GS 3 → 11.
+**Boost log:** 2027-01-01 · classe nonassociata (Ladro 10), array d'élite, incrementi a 8 e 12 DV, equipaggiamento da PNG di livello 11 · GS 3 → 11.
 
-**Benchmark** (PF Tabella 1-1, CR 11: CA 25, pf 145, attacco +19, CD 20): **CA 22, pf 81, attacco +15.** Divergenza voluta: è un sicario che vince un colpo solo e scappa, non un bruto da mischia. Il GS si regge sul colpo (5d6 + veleno), sulle abilità (Raggirare 23, Camuffare 23) e sulla fuga, non sui punti ferita.
+**Benchmark** (PF Tabella 1-1, GS 11: CA 25, pf 145, attacco +19, CD 20): **CA 24, pf 95, attacco +17, CD 18.** Sotto sui punti ferita per scelta: è un sicario che mette un colpo e scappa.
 
-**Note (divergenze dall'SRD, tutte dichiarate):**
-1. Classe Ladro 10: scelta di questa scheda, non canone [INFERRED — domanda: ladro 10?; base: la traccia dice «ladro»].
-2. CD del veleno 18 invece di 13: dose del mandante, non SRD.
-3. Individuazione dei pensieri continua (SRD); il tiro per scena è del DM.
-4. CD della Individuazione dei pensieri 14 con Car 14 [INFERRED — domanda: è la formula giusta?; base: SRD, CD 13 con Car 13 = 12 + mod. Car].
-5. Armatura naturale (+4) sopravvive alla forma umanoide: la SRD toglie solo gli attacchi naturali; è una lettura, non un testo esplicito.
-6. Schivare prodigioso (ladro 4) tiene la Des anche sprovvista: per questo la CA sprovvista è 22 e non 18.
+**Note (divergenze dall'SRD):**
+1. Il veleno ha CD 18 invece di 13 e aggiunge la perdita di Forza: è la dose della scena del Cerchio. ⚠ **Non SRD**
+2. L'armatura naturale resta nella forma umanoide: la SRD toglie solo gli attacchi naturali. È una lettura.
 
 **Domande aperte (INFERRED):**
-- Classe: ladro 10 (questa scheda) o altra? Ladro 8 darebbe GS 9.
-- Veleno: CD 18 e svenimento di 2d4 ore, confermati dal DM?
-- Formula della CD di Individuazione dei pensieri con Car 14 [INFERRED — domanda: quale formula?; base: SRD CD 13 con Car 13].
-- Artemis colta alla sprovvista: CA sprovvista 21 dalla carta, tiro per colpire 80%: si usa la regola o un tiro diverso?
-- Equipaggiamento: il residuo di 6.623 mo non speso è una scelta. Va bene, o si aggiunge altro?
+- Classe: ladro 10 o altra? [INFERRED — domanda: ladro 10?; base: la traccia dice «ladro»; ladro 8 darebbe GS 9]

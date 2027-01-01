@@ -20,9 +20,9 @@ Due notti dopo il Cerchio, leggi solo a lui:
 
 Il doppelganger sta dentro scene che ci sono già: il Mercato Basso, la cena delle fazioni, gli slot fra un round e l'altro. Ha la faccia di un servo o di un venditore.
 
-- *Individuazione dei pensieri* (SRD): Volontà CD 14 (la SRD dà 13 con Car 13; il sicario ha Car 14, e la CD sale di 1: INFERRED, formula 12 + mod. Car), entro 18 m, al terzo round legge solo i pensieri di superficie. Un tiro segreto per scena (scelta del DM: la SRD dà il potere come continuo, senza tiro per scena). Contro la Volontà +8 di Artemis la riuscita è circa 1 su 4 a scena (25%); su tre scene, circa 6 su 10 (58%).
+- *Individuazione dei pensieri* (SRD): Volontà CD 15 (10, più il livello 2, più il Carisma), entro 18 m, al terzo round legge solo i pensieri di superficie. Un tiro segreto per scena: è una scelta del DM, la SRD dà il potere come continuo. Con la Volontà +8 di Artemis riesce 3 volte su 10 a scena; su tre scene, circa 2 su 3.
 - Coglie l'anello solo se Artemis ci sta pensando. Gli serve il pretesto: «Che belle mani, per non portare anelli».
-- Artemis non ha difese speciali, e l'anello nello zaino non lo protegge. Con tre scene di ascolto, il doppelganger ci riesce almeno una volta: con la Volontà +8 della carta, circa 6 su 10 (58%).
+- Artemis non ha difese speciali, e l'anello nello zaino non lo protegge. Con tre scene di ascolto, il doppelganger ci riesce almeno una volta circa 2 volte su 3 (66%).
 - Se non ci riesce ma ti serve la scena, il mandante sa già dello zaino per la voce di un drow sopravvissuto al Cerchio.
 
 **Indizi onesti:** chi supera il tiro sente un formicolio, come di qualcuno che ascolta. La stessa faccia compare in due posti lontani.
@@ -33,9 +33,9 @@ Le divisioni già scritte: la notte del Giorno 31 (agguato degli esploratori, e 
 
 **Che faccia prende: Thorik.** Tordek è in arena sotto gli occhi di tutti. Hella, ibrida di treant, non si imita. Thorik è alle mura, si sposta spesso e nessuno si stupisce se arriva di corsa.
 
-**Come lo blocca.** Gli mette una mano sulla spalla con un ago avvelenato. Artemis si fida, quindi è colto alla sprovvista. Veleno dei drow da ferita, Tempra **CD 18** come al Cerchio (la SRD dice 13: questa è la dose del mandante) ⚠ **Non SRD**. Il veleno entra solo se l'ago colpisce: contro la CA sprovvista 21 di Artemis il tiro del doppelganger (+15) riesce circa 4 volte su 5 (80%; 55% contro la CA piena di 25). Poi, se il colpo entra, Artemis fa la Tempra: con la Tempra +7 della carta succede circa 1 volta su 2, e lei sviene. Messi insieme, il veleno la mette KO circa **2 volte su 5** (40%). Se resiste, si combatte. Scheda del doppelganger: `Bestiario/villain/doppelganger-sicario-cr11.md` (GS 11). In alternativa un oggetto monouso che immobilizza (Volontà), che però il doppelganger deve saper usare: il veleno è più semplice.
+**Come lo blocca.** Gli mette una mano sulla spalla e con l'altra spinge un pugnale dalla lama unta. Artemis si fida, quindi è colto alla sprovvista. Veleno dei drow da ferita, Tempra **CD 18** come al Cerchio (la SRD dice 13: questa è la dose del mandante) ⚠ **Non SRD**: chi fallisce sviene per 1d4 ore e perde 2d4 di Forza. Il colpo del doppelganger (+17) entra contro la CA sprovvista 21 di Artemis 17 volte su 20 (contro la CA 25, 13 su 20); poi la Tempra +7 della carta fallisce una volta su 2. Nell'insieme Artemis sviene circa **4 volte su 10**. Se resiste, il sicario non combatte: scappa con lo zaino (scheda, «Tattiche»). Scheda: `Bestiario/villain/doppelganger-sicario-cr11.md` (GS 11). In alternativa un oggetto monouso che immobilizza (Volontà), che però il doppelganger deve saper usare: il veleno è più semplice.
 
-**Lo zaino.** Prendere un oggetto è un'azione di movimento senza attacchi di opportunità, e quello cercato sta in cima (Manuale del DM). Il ladro deve sapere che cosa cerca, e lo sa dai pensieri.
+**Lo zaino.** Tirare fuori un oggetto dallo Zaino di Heward è un'azione di movimento senza attacchi di opportunità, e quello cercato sta in cima (Manuale del DM, lo zaino). Il ladro deve sapere che cosa cerca, e lo sa dai pensieri.
 
 **Aiuto.** Qualcuno arriva dopo 1d4+1 round (scelta di tavolo).
 
@@ -60,7 +60,7 @@ Consiglio il primo, se il giocatore accetta. Altrimenti il secondo.
 
 **Se riesce.** Il ladro scende nella città sotto assedio e cambia faccia a ogni angolo. Si insegue con Raccogliere Informazioni e Osservare; ha fino all'alba del Giorno 33 per consegnare. Dopo, l'anello è di Zalkatar e Artemis se lo trova contro alla Torre.
 
-`[CANONE — DM 2026-12-30]` **La caccia senza anello.** Si gioca nella seconda serata del 32. Il ladro non ha spazi extradimensionali e tiene l'anello addosso: *individuazione del magico* ne vede l'aura, e al terzo round dice dov'è (1 m di legno o terra, 30 cm di pietra o un foglio di metallo la fermano). Artemis ha la deflagrazione e le invocazioni, *Volo Immondo* compreso; non le ali e i poteri dell'anello. Alla seconda campana qualcuno lima la poterna (Carta E, `DAY3-CITY-SIEGE`): inseguire o tenerla, non tutti e due. Se Artemis insegue il ladro e nessuno tiene la poterna, vale l'esito della carta quando è ignorata. Se resta a tenerla, l'anello parte.
+`[CANONE — DM 2026-12-30]` **La caccia senza anello.** Si gioca nella seconda serata del 32. Il ladro non ha spazi extradimensionali e tiene l'anello addosso: *individuazione del magico* ne vede l'aura, di gran lunga la più forte che il ladro porti, e al terzo round dice dov'è (1 m di legno o terra, 30 cm di pietra, 2,5 cm di metallo o un foglio di piombo la fermano). Artemis ha la deflagrazione e le invocazioni, *Volo Immondo* compreso; non le ali e i poteri dell'anello. Alla seconda campana qualcuno lima la poterna (Carta E, `DAY3-CITY-SIEGE`): inseguire o tenerla, non tutti e due. Se Artemis insegue il ladro e nessuno tiene la poterna, vale l'esito della carta quando è ignorata. Se resta a tenerla, l'anello parte.
 
 **Se fallisce.** Sonjak ha speso il suo tentativo e non ne manda un altro. L'anello resta nello zaino fino alla Torre, dove Zalkatar lo cercherà di persona.
 
