@@ -127,7 +127,7 @@ di tutte le fasi).
 
 | Fase | File master | Arco temporale |
 |---|---|---|
-| P1 Hella | `P1A-Timeline-Quest-Hellas-*` + `P1B-Cerchio-Treant-*` + `P1C-Rituale-*` + `P1C-Debito-della-Radice-SCENA` | Day 20-30 (finestra PG; P1B Day 22-28, P1C Day 25-30) |
+| P1 Hella | `P1A-Timeline-Quest-Hellas-*` + `P1B-Cerchio-Treant-*` + `P1C-Debito-della-Radice-SCENA` (la scena che si gioca; da `P1C-Rituale-*` solo mappe e scale) | Day 20-30 (finestra PG; P1B Day 22-28, P1C Day 25-30) |
 | P2 Lhesper | `P2-LHESPER-OVERVIEW.md` + `FASE1-4` + `ENCOUNTER-*` | Day 25-32 |
 | P2A Torre | `P2A-Torre-PARTE1-4` + `STATBLOCCHI` per livello | Day 28-35 |
 | P2B Torneo Dauth | `P2B-Torneo-PARTE1-3` + `OTTO-PORTE` + `BATTLE-STATS` | Day 25-34 (finestra); Torneo Day 30-32 (fixed) |

@@ -5,7 +5,7 @@
 ## In breve
 
 - **La ferita.** Sotto il Cerchio c'è il seme di Madre dei Funghi piantato dai drow di Sonjak. Intorno gli sta una tela di Lolth, il dono della dea a Sonjak: la tela strappa la Trama, il seme beve. Il Cerchio è vivo ma sanguina.
-- **Il rito.** Hella, sull'altare, scaccia Lolth, ricuce la ferita e riconsacra il Cerchio in tre fasi. Diventa un elementale della natura e porta i treant dalla parte del gruppo per Rethmar. Mentre prega non può difendersi.
+- **Il rito.** Hella, sull'altare, scaccia Lolth, ricuce la ferita e riconsacra il Cerchio in tre fasi. Diventa un elementale della natura e porta i treant dalla parte del gruppo per Rethmar. Mentre prega non può difendersi. Dura 45 round, quattro minuti e mezzo, e non l'ora del vecchio schema.
 - **Le pulsazioni.** Per pulire una ferita bisogna riaprirla: a ogni fase il rito beve la magia tutto attorno. Alla fine la rende, più viva di prima.
 - **Chi attacca.** I drow della Mano Rossa, in tre ondate, per uccidere Hella. Nell'ultima esce dalle radici un Ogre Micelio.
 - **La Custode delle Radici.** Uno spirito che riscuote i debiti della terra. Non attacca e non si può attaccare.
@@ -22,13 +22,13 @@
 ## Nota per il DM
 
 - **Dillo al tavolo prima della serata:** in questa scena i personaggi possono morire. I drow finiscono chi è a terra e non fanno sconti. Poi giocala così.
-- Il buio richiama un fatto dei Reami: nel −339 DR Mystryl morì, ogni magia si fermò e le città volanti di Netheril caddero. Ai giocatori non dire mai quei nomi: la visione è nostra e domestica, senza città.
+- Il buio richiama un fatto dei Reami: nel −339 DR Mystryl morì, ogni magia si fermò e le città volanti di Netheril caddero (follia di Karsus, storia dei Reami, FRCS). Ai giocatori non dire mai quei nomi: la visione è nostra e domestica, senza città.
 
 - Il giocatore di Thorik deve **sapere la conseguenza prima di scegliere**. Dopo il box, in parole tue: «Se resti fino alla fine, la prossima volta che Thorik muore non torna più, e giocherai un altro personaggio».
 - La scelta è **solo sua**. Gli altri possono parlare, non decidere per lui.
 - «Restare» vuol dire stare sull'altare o in un quadretto che lo tocca, **fino al round 45**. Lì può muoversi, lanciare l'ascia e usare ciò che la pulsazione gli lascia.
 - Se lascia quel quadretto **di sua volontà**, anche per un solo passo, se n'è andato: il debito resta e l'offerta non torna. Se lo trascinano via o sviene, il conto si ferma e riprende quando è di nuovo lì.
-- Se il rito si interrompe, non succede niente a nessuno dei due e l'offerta vale al nuovo tentativo. Proposta: il rito si interrompe solo se Hella muore. Se è a terra o la portano via dalla pietra, la preghiera si ferma e riprende da lì quando ci torna.
+- Se il rito si interrompe e Thorik non se n'era andato, non succede niente a nessuno dei due e l'offerta vale al nuovo tentativo. Proposta: il rito si interrompe solo se Hella muore. Se è a terra o la portano via dalla pietra, la preghiera si ferma e riprende da lì quando ci torna. Finché è ferma il conto dei round non avanza: pulsazioni, ondate e il round 45 aspettano con lei.
 
 ## La zona senza magia (regola di casa)
 
@@ -45,7 +45,7 @@ Fuori dall'anello tutto funziona. Capacità straordinarie, talenti e caratterist
 
 **La fase 2.** Gli artefatti restano fiochi: poteri attivi fuori uso, bonus fissi accesi. Il buio pieno è solo nei round 36-38. Se li vuoi pieni fino al buio, in fase 2 non si spegne nulla degli artefatti: la caduta di Artemis e i box del round 15 si spostano al round 35.
 
-**Spegnere gli artefatti è una nostra regola di casa.**
+**Spegnere gli artefatti è una nostra regola di casa.** ⚠ **Non SRD**
 
 **Dove siamo più duri del manuale.** Per la SRD il campo antimagia non tocca gli artefatti. Qui li spegne: in fase 2 i poteri attivi, nel buio anche i bonus fissi.
 
@@ -182,7 +182,7 @@ Al round 16 il volo si spegne, senza discesa lenta. Se Artemis è ancora in aria
 
 > *Le ali d'ombra si sfilacciano come fumo, e sotto di lui c'è solo aria. Il tonfo arriva lontano, dalla parte sbagliata della radura. Un veterano drow è già in piedi accanto a lui, e sulla lama c'è qualcosa di scuro che cola piano. Che fate?*
 
-Se Artemis è già a terra o il giocatore manca, il veterano sceglie Tordek.
+Se Artemis è privo di sensi o morto, o il giocatore manca, il veterano sceglie Tordek.
 
 **Terza pulsazione, round 31**, a tutti.
 
@@ -261,7 +261,7 @@ Alla fine del round 45, a tutti, prima della Custode. Lo riconsacra Hella, a nom
 | La protezione dalla trasformazione forzata | **La perde**: senza anello non scatta nessun intervento contro la cerebromorfosi | La tiene |
 | Alla Torre | Zalkatar lo porta al dito | Come scritto oggi |
 
-**Terza strada: lo tiene nello zaino, come un oggetto maledetto.** Non lo porta e non lo perde. Dentro la zona spenta lo Zaino di Heward non ha il suo spazio magico (deduzione dalla regola dell'antimagia): l'anello sta in una sacca comune, a portata di mano. Fuori, chi lo vuole lo cerca: la traccia è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md`. Senza indossarlo, Artemis perde poteri e protezione come nella prima colonna.
+**Terza strada: lo tiene nello zaino, come un oggetto maledetto.** Non lo porta e non lo perde. Dentro la zona spenta lo Zaino di Heward non ha il suo spazio magico (deduzione dalla regola dell'antimagia): l'anello sta in una sacca comune, a portata di mano. Fuori, chi lo vuole lo cerca: la traccia è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md` (file in arrivo col nodo R-424). Senza indossarlo, Artemis perde poteri e protezione come nella prima colonna.
 
 **Se lo lascia: chi lo prende.** Se un compagno lo raccoglie, nelle sue mani non fa niente e continua a chiamare. Se resta a terra, un drow superstite lo porta a Sonjak, che lo vende a Zalkatar: i due già commerciano (scheda di Sonjak). Nessuno nella scena lo usa: ricompare **alla Torre Invisibile**.
 
@@ -277,7 +277,7 @@ Alla fine del round 45, a tutti, prima della Custode. Lo riconsacra Hella, a nom
 
 > *La Custode è dove stava prima. Posa due dita di legno sul petto di Thorik, fredde come terra scavata di fresco. «Thorik» dice. «Il tuo nome lo cancello. Il tuo ritorno lo tengo io.» Quando le dita si staccano, sulla pelle resta un segno scuro e sottile, come una radice tagliata netta. Dove c'era la Custode, un merlo becca la cenere.*
 
-Scrivi accanto al nome: «non può essere resuscitato».
+Scrivi accanto al nome: «non può essere resuscitato». A fine serata l'esito, qualunque sia, va nello stato del gruppo insieme al resto della sessione.
 
 **Thorik se n'è andato.**
 
@@ -313,4 +313,5 @@ Non tocca le resurrezioni già giocate. Per Thorik il debito viene prima: il suo
 
 - La tela come oggetto e il raggio di 18 m sono proposte di questa scena.
 - Che Hella senta gli artefatti dalle radici è un primo assaggio di *Radici che Sentono*. `[INFERRED — va bene anticiparlo?; base: la Collana lo ottiene con questo rito]`
-- Il box d'arrivo nel file delle mappe ha sette pietre e parla di inverno: la griglia ne ha otto ed è Flamerule, e qui si usa il box di questo file.
+- Il box d'arrivo nel file delle mappe ha sette pietre e parla di inverno: la griglia ne ha otto ed è Flamerule, e qui si usa il box di questo file. Le ondate e i nemici dei file vecchi non si giocano.
+- La Ghianda di Lythiel abbassava le CD delle tre fasi e portava i treant alla fase 3: questa scena non ha quelle prove. `[INFERRED — che cosa fa la Ghianda nel rito nuovo?; base: scheda di Lythiel e HOOKS di Hella §1.5]`
